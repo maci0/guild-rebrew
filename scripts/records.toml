@@ -811,6 +811,9 @@ struct = "D2_CONTROL_TL"
 [records.d2_control.field_records]
 
 [records.d2_control.field_names]
+"0x1e4" = "overlay_sprite_resource_id"
+"0x1e8" = "overlay_sprite_offset_x"
+"0x1ec" = "overlay_sprite_offset_y"
 "0x0" = "id"
 "0x1d0" = "flags"
 
@@ -2162,6 +2165,9 @@ seed_locals = ["d2_RenderAllElements:ent", "d2_DrawValueGauge:elem"]
 table_struct_types = ["D2_CONTROL_TL"]
 
 [records.d2_control_gold.field_names]
+"0x1d4" = "overlay_sprite_resource_id"
+"0x1d8" = "overlay_sprite_offset_x"
+"0x1dc" = "overlay_sprite_offset_y"
 "0x0" = "id"
 "0x4" = "used"
 "0xc" = "data"

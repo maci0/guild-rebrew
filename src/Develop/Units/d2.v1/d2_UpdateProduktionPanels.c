@@ -35,9 +35,9 @@ int io_AppendText(char*, ...);
 void d2_DestroyGuiElement(int id);
 #define D2_WIN_FONT(w) (*(short*) (0xf8f39c + (w) * 0x3c4))
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
-#define D2_CTL_V1E4(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1d4)
-#define D2_CTL_V1E8(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1d8)
-#define D2_CTL_V1EC(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1dc)
+#define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_resource_id)
+#define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_x)
+#define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_y)
 #define D2_CTL_V1F4(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
 #define D2_DESTROY_ELEM d2_DestroyGuiElement
 #else
@@ -47,9 +47,9 @@ void d2_DestroyGuiElement(int id);
 #define D2_WIN_FONT(w) (*(int*) (0x10161cc + (w) * 0x3cc))
 #endif
 #define D2_CTL_V05C(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_05c)
-#define D2_CTL_V1E4(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1e4)
-#define D2_CTL_V1E8(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1e8)
-#define D2_CTL_V1EC(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1ec)
+#define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].overlay_sprite_resource_id)
+#define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].overlay_sprite_offset_x)
+#define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].overlay_sprite_offset_y)
 #define D2_CTL_V1F4(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.real)
 #define D2_DESTROY_ELEM d2_DestroyElement
 #endif
@@ -112,8 +112,8 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 				);
 			}
 			D2_CTL_V05C(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = 1;
-			D2_CTL_V1E8(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = -1;
-			D2_CTL_V1EC(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = -1;
+			D2_CTL_OVERLAY_SPRITE_OFFSET_X(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = -1;
+			D2_CTL_OVERLAY_SPRITE_OFFSET_Y(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = -1;
 			for (y = 0x11, dp = ((Panel*) d2_ProductionPanels)[i].ingredient_image_ids; y < 0xd5; y += 0x31, dp++) {
 				if (dp[-14] != 0) {
 					w = d2_AddWindowImage(
@@ -125,8 +125,8 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 					);
 					*dp = w;
 					D2_CTL_V05C(*dp) = 1;
-					D2_CTL_V1E8(*dp) = -1;
-					D2_CTL_V1EC(*dp) = -1;
+					D2_CTL_OVERLAY_SPRITE_OFFSET_X(*dp) = -1;
+					D2_CTL_OVERLAY_SPRITE_OFFSET_Y(*dp) = -1;
 				}
 			}
 			w = d2_CreateChildWindow(0x43, 4, 0x88, 0x32, 0x10, ((Panel*) d2_ProductionPanels)[i].element_ids[1]);
@@ -146,24 +146,24 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 			}
 			if (n >= stock[1]) {
 				status = 2;
-				D2_CTL_V1E4(*dp) = 0x74f;
+				D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(*dp) = 0x74f;
 			}
 			else {
 				w = off + (((Panel*) d2_ProductionPanels)[i].product_id << 6);
 				prot = (unsigned short*) ((unsigned char*) lpObjektePROT + w +
 										  ((Panel*) d2_ProductionPanels)[i].product_id);
 				if (*(int*) ((unsigned char*) stock + 0x68 + n * 4) < (int) *prot) {
-					D2_CTL_V1E4(*dp) = 0x74e;
+					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(*dp) = 0x74e;
 					if (status <= 1) {
 						status = 1;
 					}
 				}
 				else {
-					D2_CTL_V1E4(*dp) = 0x74d;
+					D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(*dp) = 0x74d;
 				}
 			}
 		}
-		D2_CTL_V1E4(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = status + 0x750;
+		D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(((Panel*) d2_ProductionPanels)[i].element_ids[2]) = status + 0x750;
 		stock[0] = 0;
 		status = *(volatile int*) stock;
 

@@ -156,11 +156,11 @@ void d2_RenderAllElements(int clearAll)
 			surf = d2_ScreenSurface;
 			switch (((D2_CONTROL_VIEW_GOLD*) ent)->kind) {
 			case 1:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4 != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4);
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id != -1) {
+					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id);
 					d2_DrawShapeFrame(
-						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d8,
-						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1dc,
+						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_x,
+						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_y,
 						surf,
 						font,
 						*(unsigned char*) &d2_ResourceOffset
@@ -214,11 +214,11 @@ void d2_RenderAllElements(int clearAll)
 				break;
 			case 5:
 			case 8:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4 != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4);
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id != -1) {
+					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id);
 					d2_DrawShapeFrame(
-						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d8,
-						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1dc,
+						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_x,
+						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_y,
 						surf,
 						font,
 						*(unsigned char*) &d2_ResourceOffset
@@ -641,11 +641,11 @@ done_loop:
 			d2_SetClipRect(left, top, right, bottom);
 			switch (((D2_CONTROL_TL*) ent)->kind) {
 			case 1:
-				if (((D2_CONTROL_TL*) ent)->value_1e4 != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
+				if (((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id != -1) {
+					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id);
 					d2_DrawSpriteFromSet(
-						((D2_CONTROL_TL*) ent)->value_1e8 + (*(int*) (ent + 0x10)),
-						((D2_CONTROL_TL*) ent)->value_1ec + (*(int*) (ent + 0x14)),
+						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_x + (*(int*) (ent + 0x10)),
+						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_y + (*(int*) (ent + 0x14)),
 						d2_ScreenSurface,
 						font,
 						d2_ResourceOffset
@@ -697,11 +697,11 @@ done_loop:
 				break;
 			case 5:
 			case 8:
-				if (((D2_CONTROL_TL*) ent)->value_1e4 != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
+				if (((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id != -1) {
+					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id);
 					d2_DrawSpriteFromSet(
-						((D2_CONTROL_TL*) ent)->value_1e8 + (*(int*) (ent + 0x10)),
-						((D2_CONTROL_TL*) ent)->value_1ec + (*(int*) (ent + 0x14)),
+						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_x + (*(int*) (ent + 0x10)),
+						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_y + (*(int*) (ent + 0x14)),
 						d2_ScreenSurface,
 						font,
 						d2_ResourceOffset

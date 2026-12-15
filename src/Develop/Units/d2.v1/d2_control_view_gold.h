@@ -61,31 +61,31 @@ typedef struct D2_CONTROL_VIEW_GOLD {
 		int s32;
 		char c;
 	} f_7c;
-	int f_80;                    /* +0x080 */
-	int f_84;                    /* +0x084 */
-	int f_88;                    /* +0x088 */
-	int f_8c;                    /* +0x08c */
-	int f_90;                    /* +0x090 */
-	unsigned char pad_94[0x4];   /* +0x094 */
-	int f_98;                    /* +0x098 */
-	unsigned char pad_9c[0x20];  /* +0x09c */
-	char f_bc;                   /* +0x0bc */
-	unsigned char pad_bd[0x103]; /* +0x0bd */
-	int flags;                   /* +0x1c0 */
-	unsigned char pad_1c4[0x8];  /* +0x1c4 */
-	int f_1cc;                   /* +0x1cc */
-	int f_1d0;                   /* +0x1d0 */
-	int f_1d4;                   /* +0x1d4 */
-	int f_1d8;                   /* +0x1d8 */
-	int f_1dc;                   /* +0x1dc */
-	unsigned char f_1e0;         /* +0x1e0 */
-	unsigned char f_1e1;         /* +0x1e1 */
-	unsigned char f_1e2;         /* +0x1e2 */
-	unsigned char pad_1e3[0x1];  /* +0x1e3 */
-	float f_1e4;                 /* +0x1e4 */
-	unsigned char pad_1e8[0xfc]; /* +0x1e8 */
-	int f_2e4;                   /* +0x2e4 */
-	unsigned char pad_2e8[0x4];  /* +0x2e8 */
+	int f_80;                       /* +0x080 */
+	int f_84;                       /* +0x084 */
+	int f_88;                       /* +0x088 */
+	int f_8c;                       /* +0x08c */
+	int f_90;                       /* +0x090 */
+	unsigned char pad_94[0x4];      /* +0x094 */
+	int f_98;                       /* +0x098 */
+	unsigned char pad_9c[0x20];     /* +0x09c */
+	char f_bc;                      /* +0x0bc */
+	unsigned char pad_bd[0x103];    /* +0x0bd */
+	int flags;                      /* +0x1c0 */
+	unsigned char pad_1c4[0x8];     /* +0x1c4 */
+	int f_1cc;                      /* +0x1cc */
+	int f_1d0;                      /* +0x1d0 */
+	int overlay_sprite_resource_id; /* +0x1d4 */
+	int overlay_sprite_offset_x;    /* +0x1d8 */
+	int overlay_sprite_offset_y;    /* +0x1dc */
+	unsigned char f_1e0;            /* +0x1e0 */
+	unsigned char f_1e1;            /* +0x1e1 */
+	unsigned char f_1e2;            /* +0x1e2 */
+	unsigned char pad_1e3[0x1];     /* +0x1e3 */
+	float f_1e4;                    /* +0x1e4 */
+	unsigned char pad_1e8[0xfc];    /* +0x1e8 */
+	int f_2e4;                      /* +0x2e4 */
+	unsigned char pad_2e8[0x4];     /* +0x2e8 */
 } D2_CONTROL_VIEW_GOLD;
 #pragma pack(pop)
 

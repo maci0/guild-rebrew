@@ -21,9 +21,9 @@
 #define D2_GUI_H
 
 typedef struct D2_BILD_GROESSE {
-    char pad00[0x50];
-    short breite;
-    short hoehe;
+	char pad00[0x50];
+	short breite;
+	short hoehe;
 } D2_BILD_GROESSE;
 
 #ifdef REBREW_GOLD
@@ -35,103 +35,106 @@ extern GuiEnt* d2_Controls;
 #else
 /* SIZE 0x2f4 */
 typedef struct D2_CONTROL_TL {
-    int value_000; /* 0x000, 4 byte(s): allocation/index field; address and whole-record views also occur */
-    int value_004; /* 0x004, 4 byte(s): used state in some views */
-    int value_008; /* 0x008, 4 byte(s): element id or value */
-    void * data; /* 0x00c, 4 byte(s): type-specific data pointer; some sources use an integer view */
-    int x; /* 0x010, 4 byte(s): x coordinate */
-    int y; /* 0x014, 4 byte(s): y coordinate */
-    int width; /* 0x018, 4 byte(s): width */
-    int height; /* 0x01c, 4 byte(s): height */
-    int kind; /* 0x020, 4 byte(s): element type */
-    int mode; /* 0x024, 4 byte(s): element mode */
-    int clip_left; /* 0x028, 4 byte(s): left clip bound */
-    int clip_right; /* 0x02c, 4 byte(s): right clip bound */
-    int clip_top; /* 0x030, 4 byte(s): top clip bound */
-    int clip_bottom; /* 0x034, 4 byte(s): bottom clip bound */
-    int value_038; /* 0x038, 4 byte(s): selection or text value */
-    int value_03c; /* 0x03c, 4 byte(s): selection state */
-    void * parent; /* 0x040, 4 byte(s): parent window view; some sources use integer */
-    unsigned char unk_044[0x4]; /* 0x044..0x047 */
-    int value_048; /* 0x048, 4 byte(s): visibility or inherited value */
-    int disabled; /* 0x04c, 4 byte(s): disabled state in some users */
-    int value_050; /* 0x050, 4 byte(s): window/context value; pointer view also used */
-    int value_054; /* 0x054, 4 byte(s): display setting */
-    int value_058; /* 0x058, 4 byte(s): display or dirty state */
-    int value_05c; /* 0x05c, 4 byte(s): visibility or display flag */
-    int value_060; /* 0x060, 4 byte(s): display state */
-    int value_064; /* 0x064, 4 byte(s): element state */
-    int value_068; /* 0x068, 4 byte(s): element state */
-    int value_06c; /* 0x06c, 4 byte(s): center/alignment flag */
-    int value_070; /* 0x070, 4 byte(s): display state */
-    int value_074; /* 0x074, 4 byte(s): dirty state */
-    int value_078; /* 0x078, 4 byte(s): element flag */
-    unsigned char value_07c; /* 0x07c, 1 byte(s): byte setting */
-    unsigned char value_07d; /* 0x07d, 1 byte(s): byte setting */
-    unsigned char unk_07e[0x2]; /* 0x07e..0x07f */
-    int value_080; /* 0x080, 4 byte(s): scale or integer field */
-    int font; /* 0x084, 4 byte(s): font id or control setting */
-    int value_088; /* 0x088, 4 byte(s): type-dependent value, including stored pointer views */
-    /* Provisional overlapping views; bytes[] does not establish a text bound.
+	int value_000;   /* 0x000, 4 byte(s): allocation/index field; address and whole-record views also occur */
+	int value_004;   /* 0x004, 4 byte(s): used state in some views */
+	int value_008;   /* 0x008, 4 byte(s): element id or value */
+	void* data;      /* 0x00c, 4 byte(s): type-specific data pointer; some sources use an integer view */
+	int x;           /* 0x010, 4 byte(s): x coordinate */
+	int y;           /* 0x014, 4 byte(s): y coordinate */
+	int width;       /* 0x018, 4 byte(s): width */
+	int height;      /* 0x01c, 4 byte(s): height */
+	int kind;        /* 0x020, 4 byte(s): element type */
+	int mode;        /* 0x024, 4 byte(s): element mode */
+	int clip_left;   /* 0x028, 4 byte(s): left clip bound */
+	int clip_right;  /* 0x02c, 4 byte(s): right clip bound */
+	int clip_top;    /* 0x030, 4 byte(s): top clip bound */
+	int clip_bottom; /* 0x034, 4 byte(s): bottom clip bound */
+	int value_038;   /* 0x038, 4 byte(s): selection or text value */
+	int value_03c;   /* 0x03c, 4 byte(s): selection state */
+	void* parent;    /* 0x040, 4 byte(s): parent window view; some sources use integer */
+	unsigned char unk_044[0x4]; /* 0x044..0x047 */
+	int value_048;              /* 0x048, 4 byte(s): visibility or inherited value */
+	int disabled;               /* 0x04c, 4 byte(s): disabled state in some users */
+	int value_050;              /* 0x050, 4 byte(s): window/context value; pointer view also used */
+	int value_054;              /* 0x054, 4 byte(s): display setting */
+	int value_058;              /* 0x058, 4 byte(s): display or dirty state */
+	int value_05c;              /* 0x05c, 4 byte(s): visibility or display flag */
+	int value_060;              /* 0x060, 4 byte(s): display state */
+	int value_064;              /* 0x064, 4 byte(s): element state */
+	int value_068;              /* 0x068, 4 byte(s): element state */
+	int value_06c;              /* 0x06c, 4 byte(s): center/alignment flag */
+	int value_070;              /* 0x070, 4 byte(s): display state */
+	int value_074;              /* 0x074, 4 byte(s): dirty state */
+	int value_078;              /* 0x078, 4 byte(s): element flag */
+	unsigned char value_07c;    /* 0x07c, 1 byte(s): byte setting */
+	unsigned char value_07d;    /* 0x07d, 1 byte(s): byte setting */
+	unsigned char unk_07e[0x2]; /* 0x07e..0x07f */
+	int value_080;              /* 0x080, 4 byte(s): scale or integer field */
+	int font;                   /* 0x084, 4 byte(s): font id or control setting */
+	int value_088;              /* 0x088, 4 byte(s): type-dependent value, including stored pointer views */
+	/* Provisional overlapping views; bytes[] does not establish a text bound.
      * Access 0x098 as payload.bytes[0x0c] when a byte operation is required.
      */
-    union {
-        struct {
-            int value_08c; /* 0x08c, 4 byte(s): 4-byte integer or pointer view; inline-byte accesses overlap */
-            int value_090; /* 0x090, 4 byte(s): integer view or start of string */
-            int value_094; /* 0x094, 4 byte(s): integer view */
-            int value_098; /* 0x098, 4 byte(s): integer view; low-byte access also reported */
-            int value_09c; /* 0x09c, 4 byte(s): integer view */
-            int value_0a0; /* 0x0a0, 4 byte(s): integer view */
-            int value_0a4; /* 0x0a4, 4 byte(s): integer view */
-            unsigned char value_0a8; /* 0x0a8, 1 byte(s): first byte of text in some users */
-            unsigned char unk_0a9[0x23]; /* 0x0a9..0x0cb */
-            unsigned char value_0cc; /* 0x0cc, 1 byte(s): first byte of inline text in some users */
-            unsigned char unk_0cd[0x3]; /* 0x0cd..0x0cf */
-            int value_0d0; /* 0x0d0, 4 byte(s): integer/text-length view overlapping text */
-            unsigned char unk_0d4[0x14]; /* 0x0d4..0x0e7 */
-            unsigned char value_0e8; /* 0x0e8, 1 byte(s): text byte in some users */
-            unsigned char unk_0e9[0xe3]; /* 0x0e9..0x1cb */
-        } fields;
-        unsigned char bytes[0x140]; /* 0x08c..0x1cb */
-    } payload; /* 0x08c */
-    int value_1cc; /* 0x1cc, 4 byte(s): text color or display parameter */
-    /* Byte operations on the low byte must retain their original width. */
-    int flags_1d0; /* 0x1d0, 4 byte(s): style flags; low-byte accesses also reported */
-    int value_1d4; /* 0x1d4, 4 byte(s): integer field */
-    int value_1d8; /* 0x1d8, 4 byte(s): integer field */
-    int value_1dc; /* 0x1dc, 4 byte(s): display parameter */
-    int value_1e0; /* 0x1e0, 4 byte(s): display parameter */
-    int value_1e4; /* 0x1e4, 4 byte(s): image/resource or display value */
-    int value_1e8; /* 0x1e8, 4 byte(s): display parameter */
-    int value_1ec; /* 0x1ec, 4 byte(s): display parameter */
-    int value_1f0; /* 0x1f0, 4 byte(s): window or other integer field */
-    union { float real; int bits; } value_1f4; /* 0x1f4, 4 byte(s): float progress or integer bit-pattern view */
-    unsigned char unk_1f8[0xf4]; /* 0x1f8..0x2eb */
-    unsigned char value_2ec; /* 0x2ec, 1 byte(s): interaction byte */
-    unsigned char value_2ed; /* 0x2ed, 1 byte(s): interaction byte */
-    unsigned char unk_2ee[0x2]; /* 0x2ee..0x2ef */
-    void * associated_object; /* 0x2f0, 4 byte(s): associated object pointer; integer views also occur */
+	union {
+		struct {
+			int value_08c; /* 0x08c, 4 byte(s): 4-byte integer or pointer view; inline-byte accesses overlap */
+			int value_090; /* 0x090, 4 byte(s): integer view or start of string */
+			int value_094; /* 0x094, 4 byte(s): integer view */
+			int value_098; /* 0x098, 4 byte(s): integer view; low-byte access also reported */
+			int value_09c; /* 0x09c, 4 byte(s): integer view */
+			int value_0a0; /* 0x0a0, 4 byte(s): integer view */
+			int value_0a4; /* 0x0a4, 4 byte(s): integer view */
+			unsigned char value_0a8;     /* 0x0a8, 1 byte(s): first byte of text in some users */
+			unsigned char unk_0a9[0x23]; /* 0x0a9..0x0cb */
+			unsigned char value_0cc;     /* 0x0cc, 1 byte(s): first byte of inline text in some users */
+			unsigned char unk_0cd[0x3];  /* 0x0cd..0x0cf */
+			int value_0d0;               /* 0x0d0, 4 byte(s): integer/text-length view overlapping text */
+			unsigned char unk_0d4[0x14]; /* 0x0d4..0x0e7 */
+			unsigned char value_0e8;     /* 0x0e8, 1 byte(s): text byte in some users */
+			unsigned char unk_0e9[0xe3]; /* 0x0e9..0x1cb */
+		} fields;
+		unsigned char bytes[0x140]; /* 0x08c..0x1cb */
+	} payload;                      /* 0x08c */
+	int value_1cc;                  /* 0x1cc, 4 byte(s): text color or display parameter */
+	/* Byte operations on the low byte must retain their original width. */
+	int flags_1d0;                  /* 0x1d0, 4 byte(s): style flags; low-byte accesses also reported */
+	int value_1d4;                  /* 0x1d4, 4 byte(s): integer field */
+	int value_1d8;                  /* 0x1d8, 4 byte(s): integer field */
+	int value_1dc;                  /* 0x1dc, 4 byte(s): display parameter */
+	int value_1e0;                  /* 0x1e0, 4 byte(s): display parameter */
+	int overlay_sprite_resource_id; /* 0x1e4, 4 byte(s): image/resource or display value */
+	int overlay_sprite_offset_x;    /* 0x1e8, 4 byte(s): display parameter */
+	int overlay_sprite_offset_y;    /* 0x1ec, 4 byte(s): display parameter */
+	int value_1f0;                  /* 0x1f0, 4 byte(s): window or other integer field */
+	union {
+		float real;
+		int bits;
+	} value_1f4;                 /* 0x1f4, 4 byte(s): float progress or integer bit-pattern view */
+	unsigned char unk_1f8[0xf4]; /* 0x1f8..0x2eb */
+	unsigned char value_2ec;     /* 0x2ec, 1 byte(s): interaction byte */
+	unsigned char value_2ed;     /* 0x2ed, 1 byte(s): interaction byte */
+	unsigned char unk_2ee[0x2];  /* 0x2ee..0x2ef */
+	void* associated_object;     /* 0x2f0, 4 byte(s): associated object pointer; integer views also occur */
 } D2_CONTROL_TL;
 
 typedef struct D2_GUI_ITEM {
-    int id;
-    char pad04[4];
-    int f08;
-    char* data;
-    int x;
-    int y;
-    int w;
-    int f16;
-    int kind;
-    char pad24[4];
-    int f1e;
-    int f20;
-    int f22;
-    int f24;
-    char pad38[0x88 - 0x38];
-    int bild_offset;
-    char pad8c[0x2f4 - 0x8c];
+	int id;
+	char pad04[4];
+	int f08;
+	char* data;
+	int x;
+	int y;
+	int w;
+	int f16;
+	int kind;
+	char pad24[4];
+	int f1e;
+	int f20;
+	int f22;
+	int f24;
+	char pad38[0x88 - 0x38];
+	int bild_offset;
+	char pad8c[0x2f4 - 0x8c];
 } D2_GUI_ITEM;
 extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -155,7 +158,6 @@ void d2_SetElementImage(int element, int bild);
 /* Inferred name and contract; widget kind/flags select the payload. */
 void d2_SetElementValue(int element, ...);
 int d2_GetValueStep(char* sub);
-
 
 /* Inferred from d2:ShowTxt; coordinates are words in Gold and dwords in TL. */
 #ifdef REBREW_GOLD
@@ -252,11 +254,11 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
 int d2_ShowProductionDialog(char* building);
 void d2_StartThievesGuildSpyPicker(unsigned char* building);
 void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude);
-void d2_ShowGeliebteDialog(char *building);
+void d2_ShowGeliebteDialog(char* building);
 void d2_ClearGauge(int* gauge);
 void d2_RunDiebesgildeInfoDialog(char* p);
 void d2_RefreshTownView(unsigned char a0, int a1);
-void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr);
+void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr);
 
 #ifndef REBREW_SERVER
 int d2_DrawPersonTile(int x, int y, int win, void* selection);
@@ -270,7 +272,6 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags);
 void d2_DrawLawCandidateStatus(int* o);
 void d2_SelectControl(int slot);
 void d2_SetBildArgument(int i, int v);
-
 
 #ifndef REBREW_SERVER
 int ConfirmProductionSelection(int unused, char* a);
@@ -494,7 +495,7 @@ void d2_OpenTransporterInfoPanel(unsigned short* e);
 int d2_OpenTutorialMainDialog(void);
 void d2_OpenTutorialProgress(void);
 void d2_OpenUeberfallDialog(char* a);
-extern char * d2_OverlaySprites[];
+extern char* d2_OverlaySprites[];
 void d2_PauseTutorialUpdates(void);
 extern int d2_PlayerStatsActiveTab;
 #include "d2_plot_radius.h"
@@ -511,7 +512,7 @@ int d2_PromptNetworkHost(void);
 int d2_PromptSoeldnerAmountDialog(void);
 void d2_PruneBookmarkSlots(void);
 int d2_QueryElementResourceSize(int id, int* out, int* out2);
-int d2_QuerySurfaceDesc(char *parent, int *out);
+int d2_QuerySurfaceDesc(char* parent, int* out);
 extern int d2_QueuedQuadCount;
 extern int d2_QuickChatLastTick;
 extern char d2_RadioGroups[];
@@ -533,10 +534,10 @@ void d2_RenderMarkupText(int a0, int a1);
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player);
 void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode);
 extern int d2_RenderSurfaceWidth;
-extern void * d2_RenderToSurface;
+extern void* d2_RenderToSurface;
 void d2_ReorderControlStack(int slot);
 void d2_ResetBookmarkSlots(void);
-void d2_ResetDirtyRectOwner(char *p);
+void d2_ResetDirtyRectOwner(char* p);
 int d2_ResetDisplaySurface(void);
 void d2_ResetElementTriple(char* obj);
 void d2_ResetFormBackground(int form_idx);
@@ -578,7 +579,7 @@ void d2_RunChooseOpponentsDialog(int n);
 int d2_RunChoosePlayerDialog(int a0, int a1);
 int d2_RunChooseTalentDialog(void);
 void d2_RunChurchSermonDialog(char* building);
-void d2_RunContactMenu(void *a);
+void d2_RunContactMenu(void* a);
 int d2_RunCourtshipDialog(int entity, int* request);
 int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind);
 int d2_RunDomizilSkillDialog(char* e, int* unused);
@@ -632,7 +633,7 @@ void d2_RunWechselGebuehrenDialog(char* o);
 void d2_RunWeinkellerDialog(void);
 int d2_RunWerbungDialog(unsigned short* target);
 void d2_RunWorldHudLoop(void);
-void d2_RunZigeunerBlutracheDialog(void *arg);
+void d2_RunZigeunerBlutracheDialog(void* arg);
 void d2_RunZigeunerInteriorHud(int a);
 void d2_RunZunftLevel2Menu(int a);
 void d2_RunZunftPreismanipulationDialog(int menu);
@@ -674,7 +675,7 @@ int d2_ShowChooseNetworkDialog(void);
 int d2_ShowChooseProfessionDialog2(void* actor, void* request);
 int d2_ShowDuelChallengeDialog(unsigned char* e);
 void d2_ShowDunkleEcke(char* building, char* a1);
-void d2_ShowFestInvitation(int a0,int a1);
+void d2_ShowFestInvitation(int a0, int a1);
 void d2_ShowGameOptions(void);
 void d2_ShowGebaeudeItemInfoPanel(unsigned short* item);
 int d2_ShowGesetzDialog(char* entity, int* request);
@@ -687,7 +688,7 @@ void d2_ShowLoadingScreen(void);
 void d2_ShowLoanDialog(char* p);
 void d2_ShowMeisterbriefPendingDialog(void);
 void d2_ShowMemoryStats(void);
-int d2_ShowMessageBox(char *text, unsigned int flags);
+int d2_ShowMessageBox(char* text, unsigned int flags);
 int d2_ShowMissionBriefingDialog(int a1, int flags);
 void d2_ShowMissionForEntity(int key);
 void d2_ShowMissionSpecDialog(int a1, int flags);
@@ -769,7 +770,7 @@ void shp_WriteFrameOffsets(const void* src, char* hdr);
 extern char str_dollar_C[];
 extern volatile int tb_TimerPaused;
 extern volatile int tb_TimerTicks;
-extern int * tp_d3_SceneState;
+extern int* tp_d3_SceneState;
 void vfs_ResourceShutdownNoop(void);
 int CloseVideo(int id);
 char* FindVideoById(int id);
@@ -778,10 +779,10 @@ int PlayVideo(int id);
 long PollVideoEvents(int id, long* p1, long* p2);
 void ReleaseVideoInterfaces(char* video);
 void ShutdownVideo(void);
-int d2_DrawShapeFrameHighlighted(int a, int b, int c, char *p, unsigned char index);
+int d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
 void d2_DrawSpritesWithSurfaceRestore(int arg);
 int d2_GetWindowChildByIndex(int a, int b);
-void d2_RunCurseContactDialog(char *p);
+void d2_RunCurseContactDialog(char* p);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_UpdateUiAndPresent(void);
 void d2_UpdateWindowSpriteBounds(int index);

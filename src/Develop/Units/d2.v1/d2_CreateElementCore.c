@@ -51,9 +51,9 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	if (kind == 8) {
 		*&slot->value_05c = 1;
 	}
-	*&slot->value_1e4 = -1;
-	*&slot->value_1e8 = 0;
-	*&slot->value_1ec = 0;
+	*&slot->overlay_sprite_resource_id = -1;
+	*&slot->overlay_sprite_offset_x = 0;
+	*&slot->overlay_sprite_offset_y = 0;
 	switch (kind) {
 	case 1:
 		tp = (char*) *(int*) &((D2_CONTROL_TL*) d2_Controls)[idx].data;

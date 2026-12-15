@@ -81,7 +81,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
 				n++;
-				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
+				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
 				gm_CollectedTradeItemIds[n - one] = e->type.u16;
 			}
 			e = gm_NextEntityQueryMatch();
@@ -104,7 +104,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 				items[n] = t;
 				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
-				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
+				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
 				gm_CollectedTradeItemIds[n] = e->type.u16;
 				n++;
 			}
@@ -128,7 +128,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 				items[n] = t;
 				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 0x23;
-				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
+				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
 				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
 				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
 				sprintf(ROUTE_NAME(t), "%s", d2_ObjektNameTable[gm_CollectedTradeItemIds[n] * 2]);

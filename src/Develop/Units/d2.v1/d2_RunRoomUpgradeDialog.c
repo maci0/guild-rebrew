@@ -61,9 +61,9 @@ typedef struct D2_CONTROL_TL {
 	char pad76[0x1c0 - 0x76];
 	int flags_1d0;
 	char pad1c4[0x1d4 - 0x1c4];
-	int value_1e4;
-	int value_1e8;
-	int value_1ec;
+	int overlay_sprite_resource_id;
+	int overlay_sprite_offset_x;
+	int overlay_sprite_offset_y;
 	char pad1e0[0x1e4 - 0x1e0];
 	union {
 		float real;
@@ -171,9 +171,9 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			ep[1] = handle;
 			((D2_CONTROL_TL*) d2_Controls)[handle].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[handle].flags_1d0 = 3;
-			((D2_CONTROL_TL*) d2_Controls)[handle].value_1e4 = 0x520;
-			((D2_CONTROL_TL*) d2_Controls)[handle].value_1e8 = -2;
-			((D2_CONTROL_TL*) d2_Controls)[handle].value_1ec = -2;
+			((D2_CONTROL_TL*) d2_Controls)[handle].overlay_sprite_resource_id = 0x520;
+			((D2_CONTROL_TL*) d2_Controls)[handle].overlay_sprite_offset_x = -2;
+			((D2_CONTROL_TL*) d2_Controls)[handle].overlay_sprite_offset_y = -2;
 			io_FormatTextBuffer(msg, 0x17d3, *(int*) (id * 8 + 0x14a79c0), val);
 			ep[2] = d2_EqualizeWindowButtonWidths(0x60, cnt + 10, msg, d2_CurrentWindowId);
 			cnt += 0x3c;

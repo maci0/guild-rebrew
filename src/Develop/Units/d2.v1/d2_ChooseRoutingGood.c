@@ -109,7 +109,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 						list[i] = v6;
 						((D2_CONTROL_TL*) (d2_Controls))[v6].value_05c = 1;
 						((D2_CONTROL_TL*) (d2_Controls))[v6].flags_1d0 = 3;
-						((D2_CONTROL_TL*) (d2_Controls))[v6].value_1e4 = 0x525;
+						((D2_CONTROL_TL*) (d2_Controls))[v6].overlay_sprite_resource_id = 0x525;
 						items[i] = p2->type.u16;
 						p2 = gm_NextEntityQueryMatch();
 						i++;

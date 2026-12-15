@@ -791,10 +791,10 @@ symbol = "D2_TEXT_WINDOW"
 size = 972
 native_size = 972
 extent = "allocation"
-evidence = "GoldTL d2_ShowTxt at 0x46fac0 indexes window table at 0x1015f40 with 0x3cc-byte stride; children 0x28, count 0x2c, active 0x290. Rebound after reviewed header/source drift; definition in d2_ShowTxt.c non-GOLD branch, size 972 and offsets unchanged (list 40, count 44, active 656)."
+evidence = "GoldTL d2_ShowTxt at 0x46fac0 uses a 0x3cc-byte window stride, with the children at 0x28, count at 0x2c, and active flag at 0x290."
 cflags = "/O2 /Gd"
 source_hash = "6ba31ea6c241ffa94c69ae3aef33766d9f401799ab405b2c65348988fb5f7204"
-headers_hash = "cb2dd8b6ce7f490b95a5b8bf0a060c6e3069655184ea8b01e967cd4e4cacfbca"
+headers_hash = "54940778b0fb0c9aa498fe6939315658fa1c6ab2a9f0e6f587c6a23b00c6cadf"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -808,14 +808,17 @@ symbol = "D2_CONTROL_TL"
 size = 756
 native_size = 756
 extent = "allocation"
-evidence = "Rebound after removing stray // from SIZE comment in d2_gui.h; definition, native extent 756 and every modeled offset unchanged. Reviewed defining source, headers, compiler context and native binary; control definition unchanged."
+evidence = "The GoldTL control stride is 0x2f4. The renderer at 0x46a110 reads the overlay sprite ID at 0x1e4 and adds the offsets at 0x1e8 and 0x1ec to the control position."
 cflags = "/O2 /Gd"
-source_hash = "189600fb3919e802d20065047e48e0fb624a4a653e81bc9d1c4382db3bb2efe6"
-headers_hash = "eb0315e46015a825d93b6f909cd40f7862cc35c719ad1112ffba32ccd282df92"
+source_hash = "fb91439955e53b7d65cf0be5f344afddde26fa681fa35ba19506e52b0076d280"
+headers_hash = "d150a81ffeb51d39337852b111cda1f3ba68d3aa35f75c20401addb9e48fdb94"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-entry.tl".GOLDTL.offsets]
+overlay_sprite_resource_id = 484
+overlay_sprite_offset_x = 488
+overlay_sprite_offset_y = 492
 [types."ch.action_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/ch_action.h"
 symbol = "CH_ACTION"
@@ -1203,10 +1206,10 @@ symbol = "MAIN_GRAPHICS_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "The Gold native allocation remains 96 bytes. The type definition and modeled offsets are unchanged after symbolizing its callers. Rebound after reviewed source/header drift in d2.v1 scope; definition, size 96 and offsets unchanged (viewport_width 68, viewport_height 72, scaled_width 92)."
+evidence = "Gold native graphics config allocation remains 96 bytes. The type and its viewport offsets are unchanged after renaming control fields."
 cflags = "/O2 /Gd"
 source_hash = "07640a90df66b7474a942179f125e1ff910d949e7a61389355eb7b186c8b1fdf"
-headers_hash = "a5709df6e86b09bbf512d2a657b3fa2ed138dcdd208d2626019687e131ab1cea"
+headers_hash = "4d9bd99e37745ed6a310eab1c059d73f96291a7756033204dc880bef1050c2b3"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
