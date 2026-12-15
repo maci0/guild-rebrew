@@ -135705,8 +135705,8 @@ kind = "FUNCTION"
 ["GOLD.0x005a8a70"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:31:33+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeList774a78.c"
 symbol = "_ls_FreeList774a78"
 kind = "FUNCTION"
@@ -135738,12 +135738,12 @@ measured_at = "2026-12-12T00:56:32+00:00"
 ["GOLD.0x005a8b70"]
 size = 347
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadList774a78.c"
-symbol = "_ls_LoadList774a78"
+updated_by = "rename"
+updated_at = "2026-12-15T16:29:19+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+symbol = "_ls_LoadProdSettings"
 kind = "FUNCTION"
-name = "ls_LoadList774a78"
+name = "ls_LoadProdSettings"
 similarity = 99.295774
 
 ["GOLD.0x005a8b70".verification]
@@ -287584,8 +287584,8 @@ measured_at = "2026-12-12T00:55:29+00:00"
 ["GOLDTL.0x005b1ef0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:31:33+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeList774a78.c"
 symbol = "_ls_FreeList774a78"
 kind = "FUNCTION"
@@ -287617,12 +287617,12 @@ measured_at = "2026-12-12T00:55:29+00:00"
 ["GOLDTL.0x005b1f10"]
 size = 213
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:56:47+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveList774a78.c"
-symbol = "_ls_SaveList774a78"
+updated_by = "rename"
+updated_at = "2026-12-15T16:29:12+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+symbol = "_ls_SaveProdSettings"
 kind = "FUNCTION"
-name = "ls_SaveList774a78"
+name = "ls_SaveProdSettings"
 similarity = 100.0
 
 ["GOLDTL.0x005b1f10".verification]
@@ -287651,12 +287651,12 @@ measured_at = "2026-12-12T00:55:29+00:00"
 size = 347
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadList774a78.c"
-symbol = "_ls_LoadList774a78"
+updated_by = "rename"
+updated_at = "2026-12-15T16:29:19+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+symbol = "_ls_LoadProdSettings"
 kind = "FUNCTION"
-name = "ls_LoadList774a78"
+name = "ls_LoadProdSettings"
 similarity = 99.295774
 
 ["GOLDTL.0x005b1ff0".verification]
@@ -884325,10 +884325,6 @@ evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+ed
 source_hash = "e557f8862dd3ee136151e320e8da627a955029270bc496902b1de11f4065b7cb"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x57ba52. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
-[source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_LoadList774a78.c".ls_LoadList774a78.GOLD]
-source_hash = "1b2b86f37748af3f0d276ee462b2bb1f4c65779ab8cd63286c447b7ec72ae4e8"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8bd6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
 [source.definitions."src/Develop/Units/d2.v1/d2_SelectPlauschTarget.c".d2_SelectPlauschTarget.GOLD]
 source_hash = "12cfbdde9a72375a6b3859196286965b009e5e8e46101226e0f3d4a0d44664ac"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5d8516. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -884728,6 +884724,11 @@ evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416
 [source.definitions."src/Develop/Units/m_alloc/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDDE]
 source_hash = "96df6366e974060b4a106819959b8e98e8b2c573ad88e3c5e8cd9954d5189b45"
 evidence = "Shared definition with GOLDTL. GOLDDE row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDE core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
+
+
+[source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c".ls_LoadProdSettings.GOLD]
+source_hash = "3d7a10e38c100c5fb6d48ec7fa553838b443296ecb7d6cee884d918ea7962c0e"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8bd6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
@@ -895951,11 +895952,11 @@ symbol = "_msx_StopSamplePlayback"
 kind = "FUNCTION"
 ["GOLD.0x005a8a90"]
 size = 213
-updated_by = "rehome"
-updated_at = "2026-12-01T03:56:47+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveList774a78.c"
-name = "ls_SaveList774a78"
-symbol = "_ls_SaveList774a78"
+updated_by = "rename"
+updated_at = "2026-12-15T16:29:12+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+name = "ls_SaveProdSettings"
+symbol = "_ls_SaveProdSettings"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -1030258,8 +1030259,8 @@ symbol = "_ls_FreeList774a78"
 size = 29
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:31:33+00:00"
 
 ["GOLDDE.0x005968f0".verification]
 source_hash = "57e3b0e55c3866e566512a7b714b78739b684757f9a151bcceca85735a9f2f9d"
@@ -1030539,16 +1030540,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDE.0x005969f0"]
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadList774a78.c"
-name = "ls_LoadList774a78"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+name = "ls_LoadProdSettings"
 kind = "FUNCTION"
-symbol = "_ls_LoadList774a78"
+symbol = "_ls_LoadProdSettings"
 size = 347
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 status = "RELOC"
 similarity = 99.295774
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:29:19+00:00"
 
 ["GOLDDE.0x005969f0".verification]
 source_hash = "92ddf9a99ae6dee365a423c48fe2a69db62a279e922e1d87a2bce23109ed8298"
@@ -1087548,15 +1087549,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDE.0x00596910"]
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveList774a78.c"
-name = "ls_SaveList774a78"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+name = "ls_SaveProdSettings"
 kind = "FUNCTION"
-symbol = "_ls_SaveList774a78"
+symbol = "_ls_SaveProdSettings"
 size = 213
 status = "RELOC"
 similarity = 100.0
-updated_by = "rehome"
-updated_at = "2026-12-01T03:56:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:29:12+00:00"
 
 ["GOLDDE.0x00596910".verification]
 source_hash = "256e479a1047e8f6282acc41c7007c84b9aeabbf425ea573f13ee84fc8da8739"

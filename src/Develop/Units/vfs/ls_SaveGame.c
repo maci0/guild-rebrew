@@ -24,7 +24,7 @@ int he_SaveEvents(void* stream);
 int amt_fio_SaveAemter(void* stream);
 int ls_SaveMissionJobs(void* stream);
 int ls_SaveCameraBookmarks(void* stream);
-int ls_SaveList774a78(void* stream);
+int ls_SaveProdSettings(void* stream);
 
 /* Each failing step is written as if/else nesting, not a flat run of `if (x == 0) {cleanup; return 0;}`:
  * flat checks let MSVC6 merge the identical CloseVfsStream/ls_RebindSavedSceneRefs tails into one shared block,
@@ -172,7 +172,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																				return 0;
 																			}
 																			else {
-																				if (ls_SaveList774a78(stream) == 0) {
+																				if (ls_SaveProdSettings(stream) == 0) {
 																					CloseVfsStream(stream);
 																					ls_RebindSavedSceneRefs();
 																					return 0;

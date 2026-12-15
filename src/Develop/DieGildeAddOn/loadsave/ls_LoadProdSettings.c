@@ -11,7 +11,7 @@ char* m_alloc(int, char*);
 /* ADDRESS: GOLD 0x005a8b70 */
 /* ADDRESS: GOLDTL 0x005b1ff0 */
 /* ADDRESS: GOLDDE 0x005969f0 */
-int ls_LoadList774a78(void* fh)
+int ls_LoadProdSettings(void* fh)
 {
 	int listEntryCount;
 	int allocatedEntryIndex;

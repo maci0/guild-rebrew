@@ -40,7 +40,7 @@ int ls_LoadCrimeRecords(void* f);
 int ls_LoadCutscenes(void* fp);
 int ls_LoadGameMatrices(void* x);
 int ls_LoadHistoryState(void* file);
-int ls_LoadList774a78(void* fh);
+int ls_LoadProdSettings(void* fh);
 int ls_LoadMissionJobs(void* stream);
 int ls_LoadNetworkSaveHeader(void);
 int ls_LoadRenderSlots(void* file, int version);

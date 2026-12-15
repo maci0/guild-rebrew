@@ -64,7 +64,7 @@ int ls_LoadCharacter(void* stream);
 int gm_LookupEntityRecordById(int search_id);
 int ls_LoadMissionJobs(void* stream);
 int ls_LoadCameraBookmarks(void* fh);
-int ls_LoadList774a78(void* fh);
+int ls_LoadProdSettings(void* fh);
 int ls_LoadAlchemyDrawSlots(void* file);
 int ls_LoadHighOfficeTargets(void* stream, int version);
 int ls_LoadRoutePoints(int n);
@@ -230,7 +230,7 @@ int ls_LoadSavegame(char* savegamePath)
 		g_f31140 = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10047 && ls_LoadList774a78(stream) == 0) {
+	if (g_623658 >= 0x10047 && ls_LoadProdSettings(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked((int) g_f31140);
 		g_f31140 = 0;

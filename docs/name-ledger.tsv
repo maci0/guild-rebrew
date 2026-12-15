@@ -6751,3 +6751,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	SERVER.0x10025f98	g_const_900	gm_InitialTraitThirdComponentBase	inferred	high	SERVERDE.0x10024fb8	gm_AllocSpieler adds this baseline to the third component of each generated trait triple; both server maps place the constant in game_float_constants.c.obj.
 2026-12-16	GOLDTL.0x005922e0	ls_SaveSlot779d00	ls_SaveCameraBookmarks	inferred	high	GOLD.0x00589d70,GOLDDE.0x00577f90	Persists eleven main_CameraBookmarks records populated by d2_SaveBookmarkSlot and used by d2_FocusBookmarkSlot.
 2026-12-16	GOLDTL.0x00592370	ls_LoadSlot779d00	ls_LoadCameraBookmarks	inferred	high	GOLD.0x00589e00,GOLDDE.0x00578020	Restores the same records during savegame loading.
+2026-12-16	GOLDTL.0x005b1f10	ls_SaveList774a78	ls_SaveProdSettings	inferred	high	GOLD.0x005a8a90,GOLDDE.0x00596910	Serializes hp_ProdEntryList, which production and price routines use.
+2026-12-16	GOLDTL.0x005b1ff0	ls_LoadList774a78	ls_LoadProdSettings	inferred	high	GOLD.0x005a8b70,GOLDDE.0x005969f0	Rebuilds the production settings list from the saved records.

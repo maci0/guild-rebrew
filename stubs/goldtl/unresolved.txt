@@ -15165,7 +15165,7 @@ d2_ScrollMapViewport.c.obj : error LNK2001: unresolved external symbol _d2_CityM
 d2_ScrollMapViewport.c.obj : error LNK2001: unresolved external symbol _d2_CityMapScrollX
 hp_LookupProdEntry.c.obj : error LNK2001: unresolved external symbol _hp_SpecialProdEntries
 hp_prod_settings.c.obj : error LNK2001: unresolved external symbol _str_hp_AddProdSetting
-ls_LoadList774a78.c.obj : error LNK2001: unresolved external symbol _s_6ab408
+ls_LoadProdSettings.c.obj : error LNK2001: unresolved external symbol _s_6ab408
 he_NotifyDomizilStatus.c.obj : error LNK2001: unresolved external symbol _io_MessageFormatBuf
 he_NotifyDomizilAccident.c.obj : error LNK2001: unresolved external symbol _io_MessageFormatBuf
 he_NotifyDomizilEvent.c.obj : error LNK2001: unresolved external symbol _io_MessageFormatBuf

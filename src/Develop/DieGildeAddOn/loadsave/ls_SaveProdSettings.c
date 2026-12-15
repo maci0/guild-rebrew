@@ -5,7 +5,7 @@ int vfs_fwrite(void*, int, int, int);
 /* ADDRESS: GOLD 0x005a8a90 */
 /* ADDRESS: GOLDTL 0x005b1f10 */
 /* ADDRESS: GOLDDE 0x00596910 */
-int ls_SaveList774a78(int fh)
+int ls_SaveProdSettings(int fh)
 {
 	int listEntryCount;
 	char* listEntry;
