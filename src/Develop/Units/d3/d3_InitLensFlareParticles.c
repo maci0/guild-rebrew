@@ -6,36 +6,37 @@ typedef struct D3_LENS_FLARE_PARTICLE {
 	unsigned char r;
 	unsigned char g;
 	unsigned char b;
-	char pad4f[2];
+	char alpha;
+	char pad50;
 	unsigned char flags;
 	char pad52[2];
 } D3_LENS_FLARE_PARTICLE;
 
 /* SIZE 0xdc */
 typedef struct D3_LENS_FLARE_SYSTEM {
-	float a;
-	float b;
-	float c;
+	float gravity;
+	float alpha_decay_rate;
+	float floor_height;
 	char padc[0x28 - 0xc];
 	D3_LENS_FLARE_PARTICLE* particles;
 	char pad2c[0xd8 - 0x2c];
 	int particleCount;
 } D3_LENS_FLARE_SYSTEM;
 
-void d3_InitLensFlareParticles(D3_LENS_FLARE_SYSTEM* s, float a, float b, float c)
+void d3_InitLensFlareParticles(D3_LENS_FLARE_SYSTEM* emitter, float gravity, float alpha_decay_rate, float floor_height)
 {
-	int i;
-	D3_LENS_FLARE_PARTICLE* p;
+	int particle_index;
+	D3_LENS_FLARE_PARTICLE* particle;
 
-	s->a = a;
-	s->b = b;
-	s->c = c;
-	p = s->particles;
-	for (i = 0; i < s->particleCount; i++) {
-		p->flags &= 0xfe;
-		p->b = (rand() & 0x3f) - 0x42;
-		p->g = (rand() & 0x3f) + 0x64;
-		p->r = (rand() & 0x3f) + 0x32;
-		p++;
+	emitter->gravity = gravity;
+	emitter->alpha_decay_rate = alpha_decay_rate;
+	emitter->floor_height = floor_height;
+	particle = emitter->particles;
+	for (particle_index = 0; particle_index < emitter->particleCount; particle_index++) {
+		particle->flags &= 0xfe;
+		particle->b = (rand() & 0x3f) - 0x42;
+		particle->g = (rand() & 0x3f) + 0x64;
+		particle->r = (rand() & 0x3f) + 0x32;
+		particle++;
 	}
 }

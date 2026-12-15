@@ -5,90 +5,95 @@ extern double dbl_9_6;
 int rand(void);
 
 typedef struct LENS_FLARE_PARTICLE {
-    float f00;
-    float f04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    int f20;
-    float f24;
-    float f28;
-    float f2c;
-    unsigned int f30;
-    float f34;
-    float f38;
-    float f3c;
-    float f40;
-    float f44;
-    float f48;
-    char pad4c[3];
-    char f4f;
-    char pad50;
-    char flags;
-    char pad52[2];
+	float velocity_x;
+	float velocity_y;
+	float velocity_z;
+	float f0c;
+	float alpha_level;
+	float f14;
+	float f18;
+	float f1c;
+	int f20;
+	float f24;
+	float f28;
+	float f2c;
+	unsigned int last_update_tick;
+	float f34;
+	float position_x;
+	float position_y;
+	float position_z;
+	float f44;
+	float f48;
+	char color_rgb[3];
+	char alpha;
+	char pad50;
+	char flags;
+	char pad52[2];
 } LENS_FLARE_PARTICLE; /* SIZE 0x54 */
 
 typedef struct LENS_FLARE_EMITTER {
-    float f00;
-    float f04;
-    float f08;
-    char pad0c[0x14];
-    int f20;
-    char pad24[4];
-    LENS_FLARE_PARTICLE* particles;
-    char pad2c[0xac];
-    int count;
+	float gravity;
+	float alpha_decay_rate;
+	float floor_height;
+	char pad0c[0x14];
+	int f20;
+	char pad24[4];
+	LENS_FLARE_PARTICLE* particles;
+	char pad2c[0xac];
+	int count;
 } LENS_FLARE_EMITTER; /* SIZE 0xdc */
 
 /* ADDRESS: GOLDTL 0x004172e0 */
-unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigned int t)
+unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned int current_tick)
 {
-    LENS_FLARE_PARTICLE* p;
-    int i;
-    float dt;
+	LENS_FLARE_PARTICLE* particle;
+	int particle_index;
+	float delta_time;
 
-    i = 0; if (e->f20 != 0) {
-        p = e->particles;
-        e->f20 = 0;
-        for (; i < e->count; i++, p++) {
-            if (!(p->flags & 1)) {
-                p->f38 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
-                p->f3c = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_3_0) - 1.5f;
-                p->f40 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
-                p->f00 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_10) - 5.0f;
-                p->f04 = (float) rand() * 3.0518509447574615e-05f * flt_4 + 0.5f;
-                p->f08 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_9_6) - 4.8f;
-                p->f10 = ((rand() & 0x7f) + 0x7f);
-                p->f30 = t;
-                p->flags = p->flags | 1;
-                p->f48 = (float) rand() * 3.0518509447574615e-05f + 1.0f;
-            }
-        }
-    }
-    p = e->particles;
-    for (i = 0; i < e->count; i++, p++) {
-        if (p->flags & 1) {
-            dt = (float) (t - p->f30) * 0.33333334f;
-            p->f30 = t;
-            p->f38 = dt * p->f00 + p->f38;
-            p->f3c = dt * p->f04 + p->f3c;
-            p->f40 = dt * p->f08 + p->f40;
-            if (p->f3c < e->f08) {
-                p->f3c = e->f08;
-                p->f04 = p->f04 * -0.37f;
-                p->f00 = p->f00 - p->f00 * 0.61f;
-                p->f08 = p->f08 - p->f08 * 0.59f;
-            } else { p->f04 = p->f04 - dt * e->f00; }
-            p->f10 = p->f10 - dt * e->f04;
-            if (p->f10 > 0.0) {
-                p->f4f = (int) p->f10;
-            } else {
-                p->flags = p->flags & 0xfe;
-            }
-        }
-    }
-    return 1;
+	particle_index = 0;
+	if (emitter->f20 != 0) {
+		particle = emitter->particles;
+		emitter->f20 = 0;
+		for (; particle_index < emitter->count; particle_index++, particle++) {
+			if (!(particle->flags & 1)) {
+				particle->position_x = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
+				particle->position_y = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_3_0) - 1.5f;
+				particle->position_z = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
+				particle->velocity_x = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_10) - 5.0f;
+				particle->velocity_y = (float) rand() * 3.0518509447574615e-05f * flt_4 + 0.5f;
+				particle->velocity_z = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_9_6) - 4.8f;
+				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
+				particle->last_update_tick = current_tick;
+				particle->flags = particle->flags | 1;
+				particle->f48 = (float) rand() * 3.0518509447574615e-05f + 1.0f;
+			}
+		}
+	}
+	particle = emitter->particles;
+	for (particle_index = 0; particle_index < emitter->count; particle_index++, particle++) {
+		if (particle->flags & 1) {
+			delta_time = (float) (current_tick - particle->last_update_tick) * 0.33333334f;
+			particle->last_update_tick = current_tick;
+			particle->position_x = delta_time * particle->velocity_x + particle->position_x;
+			particle->position_y = delta_time * particle->velocity_y + particle->position_y;
+			particle->position_z = delta_time * particle->velocity_z + particle->position_z;
+			if (particle->position_y < emitter->floor_height) {
+				particle->position_y = emitter->floor_height;
+				particle->velocity_y = particle->velocity_y * -0.37f;
+				particle->velocity_x = particle->velocity_x - particle->velocity_x * 0.61f;
+				particle->velocity_z = particle->velocity_z - particle->velocity_z * 0.59f;
+			}
+			else {
+				particle->velocity_y = particle->velocity_y - delta_time * emitter->gravity;
+			}
+			particle->alpha_level = particle->alpha_level - delta_time * emitter->alpha_decay_rate;
+			if (particle->alpha_level > 0.0) {
+				particle->alpha = (int) particle->alpha_level;
+			}
+			else {
+				particle->flags = particle->flags & 0xfe;
+			}
+		}
+	}
+	return 1;
 }

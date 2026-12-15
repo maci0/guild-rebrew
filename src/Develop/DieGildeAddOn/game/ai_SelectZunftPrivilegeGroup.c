@@ -1,6 +1,5 @@
 /* SIZE 0x21c */
-typedef struct
-{
+typedef struct {
 	unsigned short id;
 	char pad2[2];
 	int h;
@@ -11,8 +10,7 @@ typedef struct
 	char pad169[0x21c - 0x169];
 } ZUNFT_GROUP_ENTITY;
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int id;
 	unsigned char x8;
@@ -30,12 +28,12 @@ unsigned short gm_RandomMod(int n);
 /* ADDRESS: GOLDDE 0x0048ea50 */
 int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 {
-	float sum;
-	int cnt;
+	float favor_sum;
+	int favor_sample_count;
 	int i;
 	int j;
-	int n;
-	int ord[6];
+	int office_slot_count;
+	int office_group_order[6];
 	ZUNFT_GROUP_SLOT q;
 	ZUNFT_GROUP_SLOT list[6];
 	ZUNFT_GROUP_ENTITY* d;
@@ -46,13 +44,15 @@ int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 	int t;
 
 	for (i = 0; i < 6; i++) {
-		ord[i] = i + 1;
+		office_group_order[i] = i + 1;
 	}
 	if (entity->x168 != 0) {
 		j = entity->x168;
-	} else if (entity->x166 != 0) {
+	}
+	else if (entity->x166 != 0) {
 		j = entity->x166;
-	} else if (entity->x167 != 0) {
+	}
+	else if (entity->x167 != 0) {
 		j = entity->x167;
 	}
 	if (j != 0) {
@@ -62,50 +62,52 @@ int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 		j = (q.x8 - 1) / 3;
 		if (j == 1) {
 			for (i = 0; i < 6; i++) {
-				ord[i] = (i + 4) % 6 + 1;
+				office_group_order[i] = (i + 4) % 6 + 1;
 			}
-		} else if (j == 2) {
+		}
+		else if (j == 2) {
 			for (i = 0; i < 6; i++) {
-				ord[i] = 6 - i;
+				office_group_order[i] = 6 - i;
 			}
 		}
 	}
 	for (i = 6; i != 0; i--) {
 		a = gm_RandomMod(3);
 		b = gm_RandomMod(3);
-		t = ord[a];
-		ord[a] = ord[b];
-		ord[b] = t;
+		t = office_group_order[a];
+		office_group_order[a] = office_group_order[b];
+		office_group_order[b] = t;
 		a = gm_RandomMod(3) + 3;
 		b = gm_RandomMod(3) + 3;
-		t = ord[a];
-		ord[a] = ord[b];
-		ord[b] = t;
+		t = office_group_order[a];
+		office_group_order[a] = office_group_order[b];
+		office_group_order[b] = t;
 	}
 	for (i = 0; i < 5; i++) {
-		cnt = 0;
-		sum = 0;
-		n = amt_CollectOfficeSlotsByGroup(ord[i], 6, list);
-		if (n >= 3) {
-			for (j = 0; j < n - 1; j++) {
+		favor_sample_count = 0;
+		favor_sum = 0;
+		office_slot_count = amt_CollectOfficeSlotsByGroup(office_group_order[i], 6, list);
+		if (office_slot_count >= 3) {
+			for (j = 0; j < office_slot_count - 1; j++) {
 				if (list[j].id != entity->h && list[j].id != -1) {
 					d = gm_LookupEntityRecordById(list[j].id);
-					for (k = j + 1; k < n; k++) {
-						if (d == 0)
+					for (k = j + 1; k < office_slot_count; k++) {
+						if (d == 0) {
 							break;
+						}
 						if (list[k].id != entity->h && list[k].id != -1) {
 							d2 = gm_LookupEntityRecordById(list[k].id);
 							if (d2 != 0) {
-								sum += gm_CalcEntityFavor(d->id, d2->id, 1);
-								sum += gm_CalcEntityFavor(d2->id, d->id, 1);
-								cnt += 2;
+								favor_sum += gm_CalcEntityFavor(d->id, d2->id, 1);
+								favor_sum += gm_CalcEntityFavor(d2->id, d->id, 1);
+								favor_sample_count += 2;
 							}
 						}
 					}
 				}
 			}
-			if (cnt != 0 && sum / cnt > 33.0f) {
-				return ord[i];
+			if (favor_sample_count != 0 && favor_sum / favor_sample_count > 33.0f) {
+				return office_group_order[i];
 			}
 		}
 	}
