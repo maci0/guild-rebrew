@@ -8,11 +8,24 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 #pragma optimize("y", off)
 
+/* SIZE 0x1c */
+typedef struct MSX_DIG_DRIVER {
+	int driver_handle;
+	short format_tag;
+	short channels;
+	int samples_per_sec;
+	int avg_bytes_per_sec;
+	short block_align;
+	short bits_per_sample;
+	int active_sample_count;
+	int sample_handle_limit;
+} MSX_DIG_DRIVER;
+
 /* ADDRESS: GOLDTL 0x0042a120 */
 /* ADDRESS: GOLDDE 0x00424ab0 */
 int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 {
-	char* rec;
+	MSX_DIG_DRIVER* rec;
 	int index;
 	int block;
 	int loaded;
@@ -25,16 +38,16 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	if (((unsigned int) index) >> 31) {
 		goto fail;
 	}
-	rec = m_alloc(0x1c, str_sfx_OpenDigOutput);
+	rec = (MSX_DIG_DRIVER*) m_alloc(0x1c, str_sfx_OpenDigOutput);
 	msx_WaveDrivers[index] = (int*) rec;
-	*(short*) ((char*) msx_WaveDrivers[index] + 4) = 1;
-	*(short*) ((char*) msx_WaveDrivers[index] + 6) = channels;
-	*(int*) ((char*) msx_WaveDrivers[index] + 8) = rate;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->format_tag = 1;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->channels = (short) channels;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->samples_per_sec = rate;
 	block = (unsigned int) bits >> 3;
 	loaded = block * channels;
-	*(int*) ((char*) msx_WaveDrivers[index] + 0xc) = block * channels * rate;
-	*(short*) ((char*) msx_WaveDrivers[index] + 0x10) = loaded;
-	*(short*) ((char*) msx_WaveDrivers[index] + 0x12) = bits;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->avg_bytes_per_sec = block * channels * rate;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->block_align = (short) loaded;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->bits_per_sample = (short) bits;
 	if (AIL_waveOutOpen(msx_WaveDrivers[index], 0, 0, (char*) msx_WaveDrivers[index] + 4) != 0) {
 		m_FreeTracked(msx_WaveDrivers[index]);
 		msx_WaveDrivers[index] = 0;
@@ -88,8 +101,8 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 			rep stosb
 		}
 	}
-	*(int*) ((char*) msx_WaveDrivers[index] + 0x18) = msx_SampleHandleLimit;
-	*(int*) ((char*) msx_WaveDrivers[index] + 0x14) = 0;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->sample_handle_limit = msx_SampleHandleLimit;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->active_sample_count = 0;
 	*out = (int) msx_WaveDrivers[index];
 	return 0;
 }

@@ -6,13 +6,22 @@
 
 extern char str_evt_var[8];
 
+/* SIZE 0x30 */
+typedef struct EVT_VAR_RECORD {
+	int type_word;
+	char name[0x20];
+	int element_count;
+	int f_28;
+	void* data;
+} EVT_VAR_RECORD;
+
 /* ADDRESS: GOLD 0x00428eb0 */
 /* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLDDE 0x004221a0 */
 int evt_AllocVariable(char* obj, int type, int count)
 {
 	int size;
-	int* rec;
+	EVT_VAR_RECORD* rec;
 
 	size = 0;
 	if (type == 1) {
@@ -32,10 +41,10 @@ int evt_AllocVariable(char* obj, int type, int count)
 			int 3
 		}
 	}
-	rec = (int*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108));
-	*rec = (*rec ^ type) & 0xf ^ *rec;
-	*(int*) (*(int*) (obj + 0x114) * 0x30 + 0x2c + *(int*) (obj + 0x108)) = (int) m_alloc(size * count, str_evt_var);
-	memset((void*) *(int*) (*(int*) (obj + 0x114) * 0x30 + 0x2c + *(int*) (obj + 0x108)), 0, size * count);
-	*(int*) (*(int*) (obj + 0x114) * 0x30 + 0x24 + *(int*) (obj + 0x108)) = count;
+	rec = (EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108));
+	rec->type_word = (rec->type_word ^ type) & 0xf ^ rec->type_word;
+	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data = m_alloc(size * count, str_evt_var);
+	memset(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data, 0, size * count);
+	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->element_count = count;
 	return *(int*) (obj + 0x108) + (*(int*) (obj + 0x114))++ * 0x30;
 }
