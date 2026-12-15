@@ -1,9 +1,10 @@
 #ifndef MSX_H
 #define MSX_H
 
-#include <windows.h>
-#include <stddef.h>
 #include "Develop/client_types.h"
+
+#include <stddef.h>
+#include <windows.h>
 
 typedef char MSX_TRACK_SIZE_CHECK[(sizeof(Chan_14cc460) == 0x128) ? 1 : -1];
 typedef char MSX_LOCK_SIZE_CHECK[(sizeof(CRITICAL_SECTION) == 24) ? 1 : -1];
@@ -23,7 +24,7 @@ extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
 extern CRITICAL_SECTION msx_TrackLock;
 
-int msx_GetStreamMsPosition(int streamHandle, int outMsPos);
+int msx_GetStreamMsPosition(int streamHandle, int* outMsPos);
 void msx_PauseStream(int handle, int mode);
 void msx_CloseStream(int handle);
 
@@ -154,7 +155,6 @@ int sbs_UpdateSampleSizes(char* lang);
 int msx_FindSampleIndex(int key);
 #endif
 
-
 #ifndef REBREW_SERVER
 void SetMasterVolume(int vol);
 extern int msx_ActiveAmbientTrackIdx;
@@ -165,31 +165,30 @@ extern int msx_LastLocationCheckTick;
 extern int msx_LastMusicSeason;
 extern char msx_LastOutdoorTrackName[];
 extern int msx_LastReportedDelayPeak;
-extern char * msx_LastSelectedBuilding;
+extern char* msx_LastSelectedBuilding;
 extern __int64 msx_LastThreadUpdateTick;
-extern char * msx_LastVisitedBuilding;
+extern char* msx_LastVisitedBuilding;
 extern char msx_LocationTrackLogBuf[];
 extern float msx_MusicFrequency;
 extern char msx_OutdoorTrackLogBuf[];
 extern int msx_PauseLengthMs;
 extern int msx_PauseStartTime;
 extern __int64 msx_PerfCounterFreq;
-extern int * msx_SampleHandles[16];
+extern int* msx_SampleHandles[16];
 extern char msx_SeasonTrackLogBuf[];
-extern int * msx_StreamHandles[16];
+extern int* msx_StreamHandles[16];
 extern int msx_ThreadStopFlag;
 extern int msx_TrackFadeDuration;
 extern char msx_TrackLogBuffer[];
 extern char msx_VolumeLogBuffer[];
-extern int * msx_WaveDrivers[16];
+extern int* msx_WaveDrivers[16];
 extern int sb_MaxSampleMemory;
 extern char sb_SampleBasePath[];
 extern int sb_SampleFadeDuration;
 extern int sb_StopAllFadeDuration;
 extern int sb_VoicesFadingOut;
-extern void * sbs_ActivePreviewSample;
-extern void * sbs_PreviewSampleData;
+extern void* sbs_ActivePreviewSample;
+extern void* sbs_PreviewSampleData;
 #endif
-
 
 #endif

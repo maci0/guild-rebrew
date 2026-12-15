@@ -16,119 +16,119 @@ int msx_SetStreamVolume(int h, int v);
 /* ADDRESS: GOLDTL 0x00420210 */
 void msx_UpdateTracks(void)
 {
-	int i;
-	Chan_14cc460* c;
-	int n;
-	unsigned int v;
-	unsigned int t;
+	int track_index;
+	Chan_14cc460* track;
+	int fade_duration;
+	unsigned int fade_volume;
+	unsigned int master_fade_elapsed;
 
 	if (msx_TrackDriver != 0) {
-		for (i = 0; i < 10; i++) {
-			c = &msx_Tracks[i];
-			if (c->active == 0) {
+		for (track_index = 0; track_index < 10; track_index++) {
+			track = &msx_Tracks[track_index];
+			if (track->active == 0) {
 				continue;
 			}
-			if (c->handle == 0) {
-				c->active = 0;
-				if (c->next != 0) {
-					if (c->next->handle != 0) {
-						msx_PauseStream(c->next->handle, 0);
-						c->next->active = 1;
+			if (track->handle == 0) {
+				track->active = 0;
+				if (track->next != 0) {
+					if (track->next->handle != 0) {
+						msx_PauseStream(track->next->handle, 0);
+						track->next->active = 1;
 					}
-					c->next->b105 = 0;
-					c->next = 0;
+					track->next->b105 = 0;
+					track->next = 0;
 				}
 				continue;
 			}
-			msx_GetStreamMsPosition(c->handle, &c->f10c);
-			if (c->bAmbient != 0) {
+			msx_GetStreamMsPosition(track->handle, &track->f10c);
+			if (track->bAmbient != 0) {
 				continue;
 			}
-			if (msx_GetStreamStatus(c->handle) != 4 && msx_GetStreamStatus(c->handle) != 0x10) {
-				c->active = 0;
-				c->f114 = 0;
-				msx_CloseStream(c->handle);
-				c->handle = 0;
-				if (c->next != 0 && c->next->handle != 0) {
-					msx_PauseStream(c->next->handle, 0);
-					c->next->active = 1;
-					c->next->b105 = 0;
-					c->next = 0;
+			if (msx_GetStreamStatus(track->handle) != 4 && msx_GetStreamStatus(track->handle) != 0x10) {
+				track->active = 0;
+				track->f114 = 0;
+				msx_CloseStream(track->handle);
+				track->handle = 0;
+				if (track->next != 0 && track->next->handle != 0) {
+					msx_PauseStream(track->next->handle, 0);
+					track->next->active = 1;
+					track->next->b105 = 0;
+					track->next = 0;
 				}
 			}
-			if (c->f114 == 1) {
-				if (c->f10c < c->f110) {
-					c->f10c = c->f110;
+			if (track->f114 == 1) {
+				if (track->f10c < track->f110) {
+					track->f10c = track->f110;
 				}
-				if (c->f120 != 0) {
-					n = c->f120 * msx_TrackFadeDuration / c->f118;
+				if (track->f120 != 0) {
+					fade_duration = track->f120 * msx_TrackFadeDuration / track->f118;
 				}
 				else {
-					n = msx_TrackFadeDuration;
+					fade_duration = msx_TrackFadeDuration;
 				}
-				if (n != 0 && n > c->f10c - c->f110) {
-					c->f11c = (c->f10c - c->f110) * c->f118 / n;
-					if (abs(c->f118 - c->f11c) < 2) {
-						c->f114 = 0;
-						c->f11c = c->f118;
+				if (fade_duration != 0 && fade_duration > track->f10c - track->f110) {
+					track->f11c = (track->f10c - track->f110) * track->f118 / fade_duration;
+					if (abs(track->f118 - track->f11c) < 2) {
+						track->f114 = 0;
+						track->f11c = track->f118;
 					}
 				}
 				else {
-					c->f114 = 0;
-					c->f11c = c->f118;
+					track->f114 = 0;
+					track->f11c = track->f118;
 				}
-				msx_SetStreamVolume(c->handle, c->f11c);
+				msx_SetStreamVolume(track->handle, track->f11c);
 			}
-			else if (c->f114 == 2) {
-				if (c->f10c < c->f110) {
-					c->f10c = c->f110;
+			else if (track->f114 == 2) {
+				if (track->f10c < track->f110) {
+					track->f10c = track->f110;
 				}
-				n = c->f120 * msx_TrackFadeDuration / c->f118;
-				v = 0;
-				if (n != 0 && n > c->f10c - c->f110) {
-					v = (c->f110 - c->f10c + n) * c->f118 / n;
-					c->f11c = v;
-					if (v > 2) {
-						msx_SetStreamVolume(c->handle, v);
+				fade_duration = track->f120 * msx_TrackFadeDuration / track->f118;
+				fade_volume = 0;
+				if (fade_duration != 0 && fade_duration > track->f10c - track->f110) {
+					fade_volume = (track->f110 - track->f10c + fade_duration) * track->f118 / fade_duration;
+					track->f11c = fade_volume;
+					if (fade_volume > 2) {
+						msx_SetStreamVolume(track->handle, fade_volume);
 					}
 					else {
-						c->f114 = 0;
-						c->f11c = 0;
-						msx_SetStreamVolume(c->handle, 0);
-						msx_CloseStream(c->handle);
-						c->handle = 0;
-						c->active = 0;
-						if (c->next != 0) {
-							msx_PauseStream(c->next->handle, 0);
-							c->next->active = 1;
-							c->next->b105 = 0;
-							c->next = 0;
+						track->f114 = 0;
+						track->f11c = 0;
+						msx_SetStreamVolume(track->handle, 0);
+						msx_CloseStream(track->handle);
+						track->handle = 0;
+						track->active = 0;
+						if (track->next != 0) {
+							msx_PauseStream(track->next->handle, 0);
+							track->next->active = 1;
+							track->next->b105 = 0;
+							track->next = 0;
 						}
 					}
 				}
 				else {
-					c->f114 = v;
-					c->f11c = v;
-					msx_SetStreamVolume(c->handle, v);
-					msx_CloseStream(c->handle);
-					c->handle = 0;
-					c->active = 0;
-					if (c->next != 0) {
-						msx_PauseStream(c->next->handle, 0);
-						c->next->active = 1;
-						c->next->b105 = 0;
-						c->next = 0;
+					track->f114 = fade_volume;
+					track->f11c = fade_volume;
+					msx_SetStreamVolume(track->handle, fade_volume);
+					msx_CloseStream(track->handle);
+					track->handle = 0;
+					track->active = 0;
+					if (track->next != 0) {
+						msx_PauseStream(track->next->handle, 0);
+						track->next->active = 1;
+						track->next->b105 = 0;
+						track->next = 0;
 					}
 				}
 			}
 		}
 		if (msx_MasterFadeTarget >= 0.0f) {
-			t = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
-			t -= msx_MasterFadeStartTime;
-			if (t < msx_MasterFadeDuration) {
-				msx_MasterFadeScale =
-					(msx_MasterFadeTarget - msx_MasterFadeStart) / (float) msx_MasterFadeDuration * (float) t +
-					msx_MasterFadeStart;
+			master_fade_elapsed = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
+			master_fade_elapsed -= msx_MasterFadeStartTime;
+			if (master_fade_elapsed < msx_MasterFadeDuration) {
+				msx_MasterFadeScale = (msx_MasterFadeTarget - msx_MasterFadeStart) / (float) msx_MasterFadeDuration *
+										  (float) master_fade_elapsed +
+									  msx_MasterFadeStart;
 			}
 			else {
 				msx_MasterFadeScale = msx_MasterFadeTarget;
