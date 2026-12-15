@@ -521,7 +521,7 @@ impl = ""
 [specials.amt_OfficeRoleTemplates]
 impl = ""
 
-[specials.g_office_float_table]
+[specials.amt_OfficeAffinityMatrix]
 impl = ""
 
 [specials.ch_Create]

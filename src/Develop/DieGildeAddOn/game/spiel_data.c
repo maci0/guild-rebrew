@@ -379,7 +379,7 @@ unsigned char g_stat_table[780] = {
 #undef STAT_ROW
 
 /* Nothing reads these through their own address. */
-int g_spiel_space_fill[16] = {
+int gm_ItemAmountPerTradeUnit[16] = {
 	0x20,
 	0x20,
 	0x20,

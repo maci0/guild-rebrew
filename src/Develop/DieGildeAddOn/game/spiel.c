@@ -6043,9 +6043,9 @@ draw_tail:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2888, work, 8);
 	return idx;
 }
-extern int g_spiel_space_fill[16];
+extern int gm_ItemAmountPerTradeUnit[16];
 /* Client-only unit conversions (TL 0x50b710, 0x50b750, 0x50b780, 0x50b7a0; discarded). An item's
- * amount per trade unit is g_spiel_space_fill[id - 61], 16 entries of 32 for item ids 61..76; the
+ * amount per trade unit is gm_ItemAmountPerTradeUnit[id - 61], 16 entries of 32 for item ids 61..76; the
  * client addresses the table as 0x6995bc, 61 dwords below it, and nothing else reads it. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -6054,7 +6054,8 @@ int gm_AmountToUnits(int amount, unsigned char type)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 5592, "gm_AmountToUnits(): enter", 1);
-	return (int) ((float) amount / g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61] + 0.5);
+	return (int) ((float) amount / gm_ItemAmountPerTradeUnit[*(unsigned short*) &g_entity_slot_table[type * 189] - 61] +
+				  0.5);
 }
 #endif
 
@@ -6063,7 +6064,7 @@ int gm_UnitsToAmount(int units, unsigned char type)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 5602, "gm_UnitsToAmount(): enter", 1);
-	return units * g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61];
+	return units * gm_ItemAmountPerTradeUnit[*(unsigned short*) &g_entity_slot_table[type * 189] - 61];
 }
 
 int gm_UnitsToAmountById(int units, int id)
@@ -6071,7 +6072,7 @@ int gm_UnitsToAmountById(int units, int id)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 5611, "gm_UnitsToAmountById(): enter", 1);
-	return units * g_spiel_space_fill[id - 61];
+	return units * gm_ItemAmountPerTradeUnit[id - 61];
 }
 
 int gm_AmountToUnitsById(int amount, int id)
@@ -6079,7 +6080,7 @@ int gm_AmountToUnitsById(int amount, int id)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 5620, "gm_AmountToUnitsById(): enter", 1);
-	return amount / g_spiel_space_fill[id - 61];
+	return amount / gm_ItemAmountPerTradeUnit[id - 61];
 }
 
 /* ADDRESS: GOLDDE 0x004f6830 */

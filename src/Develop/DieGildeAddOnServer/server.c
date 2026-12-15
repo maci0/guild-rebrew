@@ -2519,7 +2519,7 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 /* ADDRESS: GOLDDE 0x004d4280 */
 int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 {
-	extern float g_office_float_table[7][7];
+	extern float amt_OfficeAffinityMatrix[7][7];
 
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || role == 0 || role >= 30) {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -2555,8 +2555,8 @@ int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 		return 0;
 	}
 #endif
-	*out = g_office_float_table[((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x166]][1]]
-							   [((int (*)[6]) amt_OfficeRoleTemplates)[role][1]];
+	*out = amt_OfficeAffinityMatrix[((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x166]][1]]
+								   [((int (*)[6]) amt_OfficeRoleTemplates)[role][1]];
 	return 1;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

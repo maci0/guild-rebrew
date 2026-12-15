@@ -12348,9 +12348,9 @@ spiel.c.obj : error LNK2001: unresolved external symbol _g_const_2
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitThirdComponentBase
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_2
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_25
-spiel.c.obj : error LNK2001: unresolved external symbol _g_spiel_space_fill
-spiel.c.obj : error LNK2001: unresolved external symbol _g_spiel_space_fill
-spiel.c.obj : error LNK2001: unresolved external symbol _g_spiel_space_fill
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemAmountPerTradeUnit
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemAmountPerTradeUnit
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemAmountPerTradeUnit
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemPricePercentToRatio
 ls_LoadTownData.c.obj : error LNK2001: unresolved external symbol _gm_SeasonTable
 d2_ShowCityTradeInfoDialog.c.obj : error LNK2001: unresolved external symbol _gm_SeasonTable

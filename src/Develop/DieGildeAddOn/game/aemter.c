@@ -316,7 +316,7 @@ int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int d2_ShowModalMessageBox(char* text, int arg);
 #endif
 
-float g_office_float_table[7][7] = {
+float amt_OfficeAffinityMatrix[7][7] = {
 	{1.0f, -2.5f, -2.5f, -2.5f, -5.0f, -5.0f, -10.0f},
 	{1.0f, 0.0f, -2.5f, -5.0f, -2.5f, -7.0f, -10.0f},
 	{1.0f, -2.5f, 0.0f, -2.5f, -5.0f, -5.0f, -10.0f},
