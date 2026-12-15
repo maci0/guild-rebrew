@@ -33,205 +33,217 @@ unsigned int* d2_GrabBit8(
 	unsigned int width,
 	unsigned int height,
 	int pixelData,
-	char a5,
+	char mode,
 	int stride
 )
 {
-	unsigned int v19;
-	unsigned int v16;
-	unsigned int v18;
-	unsigned int v25;
-	unsigned int v24;
-	unsigned int v26;
-	int v28;
-	unsigned int* v7;
-	int v13;
-	int rowOfs;
-	unsigned int v8;
-	char v6;
+	unsigned int scan_count_or_encoded_bytes;
+	unsigned int left_edge_or_row_run_count;
+	unsigned int scan_coordinate;
+	unsigned int right_edge;
+	unsigned int bottom_edge;
+	unsigned int top_edge_or_encoded_row_index;
+	int total_run_count;
+	unsigned int* temporary_shape;
+	int row_address;
+	int source_row_offset;
+	unsigned int column_or_palette_offset;
+	char palette_index;
 
-	char* v9;
-	int* v1;
-	int v10;
-	int* v14;
-	unsigned short v12;
-	unsigned int* v11;
-	int v17[864];
+	char* source_row;
+	int* row_run_count_slot;
+	int bottom_exclusive_or_source_offset;
+	int* run_write_cursor;
+	unsigned short marker_green_blue;
+	unsigned int* packed_shape;
+	int encoded_row_offsets[864];
 
-	v8 = 0;
-	v25 = 0;
-	v16 = width;
-	v24 = 0;
-	v26 = height;
-	v28 = 0;
-	v18 = 0;
-	v19 = height;
-	v7 = m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
-	if ((int) v19 > 0) {
-		v13 = yOffset * SHP_PITCH(stride) + xOffset + pixelData;
+	column_or_palette_offset = 0;
+	right_edge = 0;
+	left_edge_or_row_run_count = width;
+	bottom_edge = 0;
+	top_edge_or_encoded_row_index = height;
+	total_run_count = 0;
+	scan_coordinate = 0;
+	scan_count_or_encoded_bytes = height;
+	temporary_shape = m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
+	if ((int) scan_count_or_encoded_bytes > 0) {
+		row_address = yOffset * SHP_PITCH(stride) + xOffset + pixelData;
 		do {
-			v8 = 0;
+			column_or_palette_offset = 0;
 			if ((int) width > 0) {
 				do {
-					v6 = *(char*) (v13 + v8);
-					if (v6 && (int) v8 > (int) (v25 & 0xffff)) {
-						v25 = v8;
+					palette_index = *(char*) (row_address + column_or_palette_offset);
+					if (palette_index && (int) column_or_palette_offset > (int) (right_edge & 0xffff)) {
+						right_edge = column_or_palette_offset;
 					}
-					v6 = *(char*) (v13 + v8);
-					if (v6 && (int) v8 < (int) (v16 & 0xffff)) {
-						v16 = v8;
+					palette_index = *(char*) (row_address + column_or_palette_offset);
+					if (palette_index && (int) column_or_palette_offset < (int) (left_edge_or_row_run_count & 0xffff)) {
+						left_edge_or_row_run_count = column_or_palette_offset;
 					}
-					v6 = *(char*) (v13 + v8);
-					if (v6 && (int) v18 > (int) (v24 & 0xffff)) {
-						v24 = v18;
+					palette_index = *(char*) (row_address + column_or_palette_offset);
+					if (palette_index && (int) scan_coordinate > (int) (bottom_edge & 0xffff)) {
+						bottom_edge = scan_coordinate;
 					}
-					v6 = *(char*) (v13 + v8);
-					if (v6 && (int) v18 < (int) (v26 & 0xffff)) {
-						v26 = v18;
+					palette_index = *(char*) (row_address + column_or_palette_offset);
+					if (palette_index && (int) scan_coordinate < (int) (top_edge_or_encoded_row_index & 0xffff)) {
+						top_edge_or_encoded_row_index = scan_coordinate;
 					}
-					v8 += 1;
-				} while ((int) v8 < (int) width);
+					column_or_palette_offset += 1;
+				} while ((int) column_or_palette_offset < (int) width);
 			}
-			v18 += 1;
-			v13 += SHP_PITCH(stride);
-		} while ((int) v18 < (int) v19);
+			scan_coordinate += 1;
+			row_address += SHP_PITCH(stride);
+		} while ((int) scan_coordinate < (int) scan_count_or_encoded_bytes);
 	}
-	if ((unsigned short) v25 < (unsigned short) v16 || (unsigned short) v24 < (unsigned short) v26) {
-		v25 = 0;
-		v16 = 0;
-		v24 = 0;
-		v26 = 0;
+	if ((unsigned short) right_edge < (unsigned short) left_edge_or_row_run_count ||
+		(unsigned short) bottom_edge < (unsigned short) top_edge_or_encoded_row_index) {
+		right_edge = 0;
+		left_edge_or_row_run_count = 0;
+		bottom_edge = 0;
+		top_edge_or_encoded_row_index = 0;
 	}
-	v8 = v25 + 1;
-	v10 = v24 + 1;
-	((SHP_SHAPE_HEADER*) v7)->f_4.s16 = v16;
-	((SHP_SHAPE_HEADER*) v7)->f_a.s16 = (short) v10;
-	((SHP_SHAPE_HEADER*) v7)->f_14.s16 = (short) v10;
-	rowOfs = 0;
-	((SHP_SHAPE_HEADER*) v7)->f_6.s16 = (short) v8;
-	((SHP_SHAPE_HEADER*) v7)->f_8.s16 = (unsigned short) v26;
-	((SHP_SHAPE_HEADER*) v7)->f_e.s16 = v16;
-	((SHP_SHAPE_HEADER*) v7)->f_10.s16 = (unsigned short) v26;
-	((SHP_SHAPE_HEADER*) v7)->f_12.s16 = (short) v8;
-	if ((int) v19 > 0) {
+	column_or_palette_offset = right_edge + 1;
+	bottom_exclusive_or_source_offset = bottom_edge + 1;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_4.s16 = left_edge_or_row_run_count;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_a.s16 = (short) bottom_exclusive_or_source_offset;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_14.s16 = (short) bottom_exclusive_or_source_offset;
+	source_row_offset = 0;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_6.s16 = (short) column_or_palette_offset;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_8.s16 = (unsigned short) top_edge_or_encoded_row_index;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_e.s16 = left_edge_or_row_run_count;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_10.s16 = (unsigned short) top_edge_or_encoded_row_index;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_12.s16 = (short) column_or_palette_offset;
+	if ((int) scan_count_or_encoded_bytes > 0) {
 		do {
-			v19 = width;
+			scan_count_or_encoded_bytes = width;
 			if ((int) width > 0) {
 				do {
-					v8 = (unsigned int) *(unsigned char*) (rowOfs + pixelData) * 4;
-					if ((unsigned char) SHP_PALETTE[v8 + 0] == SHP_KEY_RGB.r &&
-						(unsigned char) SHP_PALETTE[v8 + 1] ==
+					column_or_palette_offset = (unsigned int) *(unsigned char*) (source_row_offset + pixelData) * 4;
+					if ((unsigned char) SHP_PALETTE[column_or_palette_offset + 0] == SHP_KEY_RGB.r &&
+						(unsigned char) SHP_PALETTE[column_or_palette_offset + 1] ==
 							(unsigned char) *(unsigned short*) ((char*) &SHP_KEY_RGB + 1) &&
-						(unsigned char) SHP_PALETTE[v8 + 2] ==
+						(unsigned char) SHP_PALETTE[column_or_palette_offset + 2] ==
 							(unsigned char) (*(unsigned short*) ((char*) &SHP_KEY_RGB + 1) >> 8)) {
-						*(char*) (rowOfs + pixelData) = 0;
+						*(char*) (source_row_offset + pixelData) = 0;
 					}
-					v19 -= 1;
-				} while (v19);
+					scan_count_or_encoded_bytes -= 1;
+				} while (scan_count_or_encoded_bytes);
 			}
-			rowOfs += 1;
-		} while (rowOfs < (int) height);
+			source_row_offset += 1;
+		} while (source_row_offset < (int) height);
 	}
-	v19 = 0;
+	scan_count_or_encoded_bytes = 0;
 	if ((int) height > 0) {
-		rowOfs = yOffset * SHP_PITCH(stride) + xOffset;
-		rowOfs += pixelData;
+		source_row_offset = yOffset * SHP_PITCH(stride) + xOffset;
+		source_row_offset += pixelData;
 		do {
-			v18 = 0;
+			scan_coordinate = 0;
 			if ((int) width > 0) {
 				do {
-					v6 = *(char*) (rowOfs + v18);
-					if ((unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 0] ==
+					palette_index = *(char*) (source_row_offset + scan_coordinate);
+					if ((unsigned char) SHP_PALETTE[(unsigned char) palette_index * 4 + 0] ==
 						*(unsigned char*) SHP_MARKER_B_ADDR) {
-						v12 = *(unsigned short*) (SHP_MARKER_B_ADDR + 1);
-						if ((unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 1] == (unsigned char) v12 &&
-							(unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 2] ==
-								(unsigned char) *(unsigned char*) ((char*) &v12 + 1)) {
-							v16 = v18;
-							v26 = v19;
-							*(char*) (rowOfs + v18) = 0;
+						marker_green_blue = *(unsigned short*) (SHP_MARKER_B_ADDR + 1);
+						if ((unsigned char) SHP_PALETTE[(unsigned char) palette_index * 4 + 1] ==
+								(unsigned char) marker_green_blue &&
+							(unsigned char) SHP_PALETTE[(unsigned char) palette_index * 4 + 2] ==
+								(unsigned char) *(unsigned char*) ((char*) &marker_green_blue + 1)) {
+							left_edge_or_row_run_count = scan_coordinate;
+							top_edge_or_encoded_row_index = scan_count_or_encoded_bytes;
+							*(char*) (source_row_offset + scan_coordinate) = 0;
 						}
 					}
-					if ((unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 0] ==
+					if ((unsigned char) SHP_PALETTE[(unsigned char) palette_index * 4 + 0] ==
 						*(unsigned char*) SHP_MARKER_A_ADDR) {
-						v12 = *(unsigned short*) (SHP_MARKER_A_ADDR + 1);
-						if ((unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 1] == (unsigned char) v12 &&
-							(unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 2] ==
-								(unsigned char) *(unsigned char*) ((char*) &v12 + 1)) {
-							v25 = v18;
-							v24 = v19;
-							*(char*) (rowOfs + v18) = 0;
+						marker_green_blue = *(unsigned short*) (SHP_MARKER_A_ADDR + 1);
+						if ((unsigned char) SHP_PALETTE[(unsigned char) palette_index * 4 + 1] ==
+								(unsigned char) marker_green_blue &&
+							(unsigned char) SHP_PALETTE[(unsigned char) palette_index * 4 + 2] ==
+								(unsigned char) *(unsigned char*) ((char*) &marker_green_blue + 1)) {
+							right_edge = scan_coordinate;
+							bottom_edge = scan_count_or_encoded_bytes;
+							*(char*) (source_row_offset + scan_coordinate) = 0;
 						}
 					}
-					v18 += 1;
-				} while ((int) v18 < (int) width);
+					scan_coordinate += 1;
+				} while ((int) scan_coordinate < (int) width);
 			}
-			v19 += 1;
-			rowOfs += SHP_PITCH(stride);
-		} while ((int) v19 < (int) height);
+			scan_count_or_encoded_bytes += 1;
+			source_row_offset += SHP_PITCH(stride);
+		} while ((int) scan_count_or_encoded_bytes < (int) height);
 	}
-	((SHP_SHAPE_HEADER*) v7)->f_16.s16 = v16;
-	((SHP_SHAPE_HEADER*) v7)->f_18.s16 = v26;
-	((SHP_SHAPE_HEADER*) v7)->f_1a.s16 = v25;
-	((SHP_SHAPE_HEADER*) v7)->f_1c.s16 = v24;
-	*v7 = 0x32;
-	v26 = 0;
-	if (((SHP_SHAPE_HEADER*) v7)->f_a.u16 > 0) {
-		v10 = yOffset * SHP_PITCH(stride);
-		v9 = (char*) (v10 + xOffset + pixelData);
-		rowOfs = v10;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_16.s16 = left_edge_or_row_run_count;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_18.s16 = top_edge_or_encoded_row_index;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_1a.s16 = right_edge;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_1c.s16 = bottom_edge;
+	*temporary_shape = 0x32;
+	top_edge_or_encoded_row_index = 0;
+	if (((SHP_SHAPE_HEADER*) temporary_shape)->f_a.u16 > 0) {
+		bottom_exclusive_or_source_offset = yOffset * SHP_PITCH(stride);
+		source_row = (char*) (bottom_exclusive_or_source_offset + xOffset + pixelData);
+		source_row_offset = bottom_exclusive_or_source_offset;
 		do {
-			v16 = 0;
-			v1 = (int*) (*v7 + (int) v7);
-			*v7 = *v7 + 4;
-			v14 = (int*) (*v7 + (int) v7);
-			v17[v26] = (int) v1 - (int) v7;
-			v10 = 0;
-			if (((SHP_SHAPE_HEADER*) v7)->f_6.u16 > 0) {
+			left_edge_or_row_run_count = 0;
+			row_run_count_slot = (int*) (*temporary_shape + (int) temporary_shape);
+			*temporary_shape = *temporary_shape + 4;
+			run_write_cursor = (int*) (*temporary_shape + (int) temporary_shape);
+			encoded_row_offsets[top_edge_or_encoded_row_index] = (int) row_run_count_slot - (int) temporary_shape;
+			bottom_exclusive_or_source_offset = 0;
+			if (((SHP_SHAPE_HEADER*) temporary_shape)->f_6.u16 > 0) {
 				do {
-					*v14 = 0;
-					v14[1] = 0;
-					v6 = *(char*) (v9 + v10);
-					while (!v6 && v10 < (int) (((SHP_SHAPE_HEADER*) v7)->f_6.u16)) {
-						v10 += 1;
-						*v14 = *v14 + 1;
-						v6 = *(char*) (v9 + v10);
+					*run_write_cursor = 0;
+					run_write_cursor[1] = 0;
+					palette_index = *(char*) (source_row + bottom_exclusive_or_source_offset);
+					while (!palette_index &&
+						   bottom_exclusive_or_source_offset < (int) (((SHP_SHAPE_HEADER*) temporary_shape)->f_6.u16)) {
+						bottom_exclusive_or_source_offset += 1;
+						*run_write_cursor = *run_write_cursor + 1;
+						palette_index = *(char*) (source_row + bottom_exclusive_or_source_offset);
 					}
-					while ((v6 = *(char*) (v14[1] + rowOfs + v10 + xOffset + pixelData)) &&
-						   (unsigned int) (v14[1] + v10) < (unsigned int) ((SHP_SHAPE_HEADER*) v7)->f_6.u16) {
-						v14[1] += 1;
-						v6 = *(char*) (v14[1] + rowOfs + v10 + xOffset + pixelData);
+					while ((palette_index = *(char*) (run_write_cursor[1] + source_row_offset +
+													  bottom_exclusive_or_source_offset + xOffset + pixelData)) &&
+						   (unsigned int) (run_write_cursor[1] + bottom_exclusive_or_source_offset) <
+							   (unsigned int) ((SHP_SHAPE_HEADER*) temporary_shape)->f_6.u16) {
+						run_write_cursor[1] += 1;
+						palette_index = *(char*) (run_write_cursor[1] + source_row_offset +
+												  bottom_exclusive_or_source_offset + xOffset + pixelData);
 					}
-					memcpy(&v14[2], (char*) (v9 + v10), v14[1]);
-					if ((unsigned int) v14[1] > 0) {
-						v10 += v14[1] - 1;
+					memcpy(
+						&run_write_cursor[2],
+						(char*) (source_row + bottom_exclusive_or_source_offset),
+						run_write_cursor[1]
+					);
+					if ((unsigned int) run_write_cursor[1] > 0) {
+						bottom_exclusive_or_source_offset += run_write_cursor[1] - 1;
 					}
 					else {
-						v10 += v14[1];
+						bottom_exclusive_or_source_offset += run_write_cursor[1];
 					}
-					((SHP_SHAPE_HEADER*) v7)->f_2e.s32 = ((SHP_SHAPE_HEADER*) v7)->f_2e.s32 + v14[1];
-					v19 = v14[1] + 8;
-					*v7 = *v7 + v19;
-					v14 = (int*) (*v7 + (int) v7);
-					v28 += 1;
-					v16 += 1;
-					v10 += 1;
-				} while (v10 < (int) (((SHP_SHAPE_HEADER*) v7)->f_6.u16));
+					((SHP_SHAPE_HEADER*) temporary_shape)->f_2e.s32 =
+						((SHP_SHAPE_HEADER*) temporary_shape)->f_2e.s32 + run_write_cursor[1];
+					scan_count_or_encoded_bytes = run_write_cursor[1] + 8;
+					*temporary_shape = *temporary_shape + scan_count_or_encoded_bytes;
+					run_write_cursor = (int*) (*temporary_shape + (int) temporary_shape);
+					total_run_count += 1;
+					left_edge_or_row_run_count += 1;
+					bottom_exclusive_or_source_offset += 1;
+				} while (bottom_exclusive_or_source_offset < (int) (((SHP_SHAPE_HEADER*) temporary_shape)->f_6.u16));
 			}
-			v26 += 1;
-			rowOfs += SHP_PITCH(stride);
-			v9 += SHP_PITCH(stride);
-			*v1 = v16;
-		} while ((int) v26 < (int) (((SHP_SHAPE_HEADER*) v7)->f_a.u16));
+			top_edge_or_encoded_row_index += 1;
+			source_row_offset += SHP_PITCH(stride);
+			source_row += SHP_PITCH(stride);
+			*row_run_count_slot = left_edge_or_row_run_count;
+		} while ((int) top_edge_or_encoded_row_index < (int) (((SHP_SHAPE_HEADER*) temporary_shape)->f_a.u16));
 	}
-	((SHP_SHAPE_HEADER*) v7)->f_2a.u32 = *v7;
-	v19 = (unsigned int) ((SHP_SHAPE_HEADER*) v7)->f_a.u16 << 2;
-	*v7 = *v7 + v19;
-	shp_WriteFrameOffsets(v17, (char*) v7);
-	*((char*) v7 + 0xd) = a5;
-	((SHP_SHAPE_HEADER*) v7)->f_26.s32 = v28;
-	v11 = m_alloc(*v7, (char*) SHP_TAG_OUT_ADDR);
-	memcpy(v11, v7, *v7);
-	m_FreeTracked(v7);
-	return v11;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_2a.u32 = *temporary_shape;
+	scan_count_or_encoded_bytes = (unsigned int) ((SHP_SHAPE_HEADER*) temporary_shape)->f_a.u16 << 2;
+	*temporary_shape = *temporary_shape + scan_count_or_encoded_bytes;
+	shp_WriteFrameOffsets(encoded_row_offsets, (char*) temporary_shape);
+	*((char*) temporary_shape + 0xd) = mode;
+	((SHP_SHAPE_HEADER*) temporary_shape)->f_26.s32 = total_run_count;
+	packed_shape = m_alloc(*temporary_shape, (char*) SHP_TAG_OUT_ADDR);
+	memcpy(packed_shape, temporary_shape, *temporary_shape);
+	m_FreeTracked(temporary_shape);
+	return packed_shape;
 }
