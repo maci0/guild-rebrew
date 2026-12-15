@@ -8,11 +8,8 @@ extern char str_GUTE_GUNST[11];
 
 double gm_RandomFloat01(void);
 void d3snd_PlaySoundEffect(int, int, char*, int);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entity_id, unsigned int target_id, unsigned int flags);
 
-/* Aggregates the city records by vote state, averages a weighted random score
- * over them and posts one of three localized messages for the winning side, or
- * -5 when that side has no identified representative. */
 extern char str_MITTLERE_GUNST[15];
 extern char* ch_ContextCharacters[32];
 extern float d3_DaylightCloudFactor;
@@ -20,19 +17,19 @@ extern float d3_DaylightCloudFactor;
 /* ADDRESS: GOLDDE 0x004b10a0 */
 void d3snd_PlayWorkerOrderVoice(void)
 {
-	int* p;
-	int average;
-	int quiet;
-	int loud;
-	register int quietId;
-	register int loudId;
-	int bank;
+	int* context_character_slot;
+	int favor_sum_or_tier;
+	int male_count;
+	int female_count;
+	register int male_speaker_id;
+	register int female_speaker_id;
+	int sample_bank;
 
-	loud = 0;
-	quiet = 0;
-	loudId = 0xffff;
-	quietId = 0xffff;
-	average = 0;
+	female_count = 0;
+	male_count = 0;
+	female_speaker_id = 0xffff;
+	male_speaker_id = 0xffff;
+	favor_sum_or_tier = 0;
 
 	if (gm_RandomFloat01() > 0.4) {
 		return;
@@ -40,72 +37,94 @@ void d3snd_PlayWorkerOrderVoice(void)
 	if (*(volatile int*) &d3snd_WorkerOrderSampleBank == 0) {
 		d3snd_WorkerOrderSampleBank = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
 	}
-	for (p = (int*) ch_ContextCharacters; (int) p < (int) &d3_DaylightCloudFactor; p++) {
-		if (*p == 0) {
+	for (context_character_slot = (int*) ch_ContextCharacters;
+		 (int) context_character_slot < (int) &d3_DaylightCloudFactor;
+		 context_character_slot++) {
+		if (*context_character_slot == 0) {
 			continue;
 		}
-		if (*(char*) (*p + 0x188) == 0) {
+		if (*(char*) (*context_character_slot + 0x188) == 0) {
 			continue;
 		}
-		if (*(char*) (*p + 9) == 0) {
-			quiet++;
-			quietId = *(unsigned short*) *p;
-			average = (gm_CalcEntityFavor(gm_LocalPlayerSlot, quietId, 1) + average);
+		if (*(char*) (*context_character_slot + 9) == 0) {
+			male_count++;
+			male_speaker_id = *(unsigned short*) *context_character_slot;
+			favor_sum_or_tier = (gm_CalcEntityFavor(gm_LocalPlayerSlot, male_speaker_id, 1) + favor_sum_or_tier);
 		}
 		else {
-			loud++;
-			loudId = *(unsigned short*) *p;
-			average = (gm_CalcEntityFavor(gm_LocalPlayerSlot, loudId, 1) + average);
+			female_count++;
+			female_speaker_id = *(unsigned short*) *context_character_slot;
+			favor_sum_or_tier = (gm_CalcEntityFavor(gm_LocalPlayerSlot, female_speaker_id, 1) + favor_sum_or_tier);
 		}
 	}
-	if (quiet + loud != 0) {
-		average /= quiet + loud;
+	if (male_count + female_count != 0) {
+		favor_sum_or_tier /= male_count + female_count;
 	}
-	if (average < 0x32) {
-		average = 0;
+	if (favor_sum_or_tier < 0x32) {
+		favor_sum_or_tier = 0;
 	}
-	else if (average < 0x4b) {
-		average = 1;
+	else if (favor_sum_or_tier < 0x4b) {
+		favor_sum_or_tier = 1;
 	}
-	else if (average > 0x4b) {
-		average = 2;
+	else if (favor_sum_or_tier > 0x4b) {
+		favor_sum_or_tier = 2;
 	}
-	if (quiet < loud) {
-		if (loudId == 0xffff) {
-			if (quietId == loudId) {
+	if (male_count < female_count) {
+		if (female_speaker_id == 0xffff) {
+			if (male_speaker_id == female_speaker_id) {
 				goto no_representative;
 			}
 			return;
 		}
-		if (average == 0) {
-			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
+		if (favor_sum_or_tier == 0) {
+			d3snd_PlaySoundEffect(
+				female_speaker_id,
+				*(volatile int*) &d3snd_WorkerOrderSampleBank,
+				str_SCHLECHTE_GUNST,
+				-1
+			);
 			return;
 		}
-		if (average == 1) {
-			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_MITTLERE_GUNST, -1);
+		if (favor_sum_or_tier == 1) {
+			d3snd_PlaySoundEffect(
+				female_speaker_id,
+				*(volatile int*) &d3snd_WorkerOrderSampleBank,
+				str_MITTLERE_GUNST,
+				-1
+			);
 			return;
 		}
-		if (average >= 2) {
-			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+		if (favor_sum_or_tier >= 2) {
+			d3snd_PlaySoundEffect(female_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
 		}
 	}
 	else {
-		if (quietId == 0xffff) {
+		if (male_speaker_id == 0xffff) {
 		no_representative:
-			bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
-			d3snd_PlaySoundEffect(quietId = -5, bank, str_MITTLERE_GUNST, -1);
+			sample_bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
+			d3snd_PlaySoundEffect(male_speaker_id = -5, sample_bank, str_MITTLERE_GUNST, -1);
 			return;
 		}
-		if (average == 0) {
-			d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
+		if (favor_sum_or_tier == 0) {
+			d3snd_PlaySoundEffect(
+				male_speaker_id,
+				*(volatile int*) &d3snd_WorkerOrderSampleBank,
+				str_SCHLECHTE_GUNST,
+				-1
+			);
 			return;
 		}
-		if (average == 1) {
-			d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_MITTLERE_GUNST, -1);
+		if (favor_sum_or_tier == 1) {
+			d3snd_PlaySoundEffect(
+				male_speaker_id,
+				*(volatile int*) &d3snd_WorkerOrderSampleBank,
+				str_MITTLERE_GUNST,
+				-1
+			);
 			return;
 		}
-		if (average >= 2) {
-			d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+		if (favor_sum_or_tier >= 2) {
+			d3snd_PlaySoundEffect(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
 		}
 	}
 	return;

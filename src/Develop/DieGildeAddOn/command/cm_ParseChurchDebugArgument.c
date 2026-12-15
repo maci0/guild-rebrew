@@ -24,99 +24,99 @@ typedef struct {
 /* ADDRESS: GOLD 0x004b0d40 */
 /* ADDRESS: GOLDTL 0x004b0e80 */
 /* ADDRESS: GOLDDE 0x0049f1a0 */
-int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
+int cm_ParseChurchDebugArgument(int unused_arg1, int unused_arg2, char* argumentText)
 {
-	char m[0xf8];
-	char names[2][16] = {"KATHOLISCH", "EVANGELISCH"};
-	int per;
-	char lo[4];
-	char hi[4];
-	int cnt;
+	char message_bytes[0xf8];
+	char denomination_names[2][16] = {"KATHOLISCH", "EVANGELISCH"};
+	int population_percent;
+	char batch_digits[4];
+	char percent_digits[4];
+	int matching_population;
 	int faith;
-	int i;
-	int n;
-	int num;
-	int k;
+	int scan_index;
+	int digit_count;
+	int batch_size;
+	int affected_count;
 
 	if (*argumentText != '-') {
 		return 0;
 	}
 	argumentText++;
-	for (i = 0; i < 2; i++) {
-		if (memcmp(argumentText, names[i], strlen(names[i])) == 0) {
+	for (scan_index = 0; scan_index < 2; scan_index++) {
+		if (memcmp(argumentText, denomination_names[scan_index], strlen(denomination_names[scan_index])) == 0) {
 			break;
 		}
 	}
-	if (i == 0) {
+	if (scan_index == 0) {
 		faith = 1;
 	}
-	else if (i == 1) {
+	else if (scan_index == 1) {
 		faith = 0;
 	}
 	else {
 		return 0;
 	}
-	argumentText += strlen(names[i]);
+	argumentText += strlen(denomination_names[scan_index]);
 	if (*argumentText != '_') {
 		return 0;
 	}
-	n = 0;
+	digit_count = 0;
 	argumentText++;
-	*(int*) hi = 0;
-	*(int*) lo = 0;
-	while (*argumentText != 0 && *argumentText != '_' && n < 3) {
+	*(int*) percent_digits = 0;
+	*(int*) batch_digits = 0;
+	while (*argumentText != 0 && *argumentText != '_' && digit_count < 3) {
 		if (*argumentText < '0' || *argumentText > '9') {
 			return 0;
 		}
-		hi[n] = *argumentText;
-		n++;
+		percent_digits[digit_count] = *argumentText;
+		digit_count++;
 		argumentText++;
 	}
-	if (*argumentText == 0 || n == 0) {
+	if (*argumentText == 0 || digit_count == 0) {
 		return 0;
 	}
-	n = 0;
+	digit_count = 0;
 	argumentText++;
-	while (*argumentText != 0 && n < 3) {
+	while (*argumentText != 0 && digit_count < 3) {
 		if (*argumentText < '0' || *argumentText > '9') {
 			return 0;
 		}
-		lo[n] = *argumentText;
-		n++;
+		batch_digits[digit_count] = *argumentText;
+		digit_count++;
 		argumentText++;
 	}
-	if (n == 0) {
+	if (digit_count == 0) {
 		return 0;
 	}
-	per = atoi(hi);
-	num = atoi(lo);
-	if (per < 1 || per > 0x50 || num < 1 || num > 8) {
+	population_percent = atoi(percent_digits);
+	batch_size = atoi(batch_digits);
+	if (population_percent < 1 || population_percent > 0x50 || batch_size < 1 || batch_size > 8) {
 		return 0;
 	}
-	cnt = 0;
-	for (i = 0; i < 0x300; i++) {
-		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
-			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type <= 4 &&
-			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].side == faith) {
-			cnt++;
+	matching_population = 0;
+	for (scan_index = 0; scan_index < 0x300; scan_index++) {
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[scan_index].entity_index != 0xffff &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[scan_index].entity_type <= 4 &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[scan_index].side == faith) {
+			matching_population++;
 		}
 	}
-	k = ((float) cnt * per * 0.01f);
-	if (k == 0) {
+	affected_count = ((float) matching_population * population_percent * 0.01f);
+	if (affected_count == 0) {
 		return 1;
 	}
-	num = MAX(MIN(num, k / 3), 1);
-	memset(m, 0, sizeof(m));
-	m[4] = 0x81;
-	((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD*) gm_CityEntity)->entity_id;
-	((CHURCH_DEBUG_MSG*) m)->faith = faith;
-	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
-	m[0x36] = 2;
-	((CHURCH_DEBUG_MSG*) m)->count = k;
-	((CHURCH_DEBUG_MSG*) m)->batch = num;
-	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
-	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
-	*(int*) (m + 0x2e) = 0;
-	cm_SendCopyEntityData(m);
+	batch_size = MAX(MIN(batch_size, affected_count / 3), 1);
+	memset(message_bytes, 0, sizeof(message_bytes));
+	message_bytes[4] = 0x81;
+	((HE_MESSAGE_HEADER*) message_bytes)->f_8.s32 = ((ENTITY_RECORD*) gm_CityEntity)->entity_id;
+	((CHURCH_DEBUG_MSG*) message_bytes)->faith = faith;
+	((HE_MESSAGE_HEADER*) message_bytes)->f_c.s32 = -1;
+	message_bytes[0x36] = 2;
+	((CHURCH_DEBUG_MSG*) message_bytes)->count = affected_count;
+	((CHURCH_DEBUG_MSG*) message_bytes)->batch = batch_size;
+	*(pos14_7f4c00*) (message_bytes + 0x28) = (*&gm_GameTime);
+	((HE_MESSAGE_HEADER*) message_bytes)->game_time_hour.s16 = 8;
+	*(int*) (message_bytes + 0x2e) = 0;
+	cm_SendCopyEntityData(message_bytes);
 	return 1;
 }
