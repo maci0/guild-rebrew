@@ -1,7 +1,7 @@
 /* SIZE 0x8 */
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_quadtree_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct D3_MESH_LINK {
 	char* e;
 	struct D3_MESH_LINK* next;
@@ -21,7 +21,8 @@ char d3_CollectActiveMeshObjects(char* e, char* ctx)
 		n->e = e;
 		if (*(D3_MESH_LINK**) (ctx + 0x40) != 0) {
 			(*(D3_MESH_LINK**) (ctx + 0x40))->next = n;
-		} else {
+		}
+		else {
 			*(D3_MESH_LINK**) (ctx + 0x3c) = n;
 		}
 		*(D3_MESH_LINK**) (ctx + 0x40) = n;

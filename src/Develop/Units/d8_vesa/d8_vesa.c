@@ -14,7 +14,7 @@ typedef struct Vb Vb;
 
 typedef struct {
 	void* m[12];
-	long (__stdcall* Unlock)(Vb* self);
+	long(__stdcall* Unlock)(Vb* self);
 } VbVtbl;
 
 struct Vb {
@@ -25,16 +25,16 @@ typedef struct Device Device;
 
 typedef struct {
 	void* m0[34];
-	long (__stdcall* BeginScene)(Device* self);
-	long (__stdcall* EndScene)(Device* self);
+	long(__stdcall* BeginScene)(Device* self);
+	long(__stdcall* EndScene)(Device* self);
 	void* m36[14];
-	long (__stdcall* SetRenderState)(Device* self, int state, unsigned int value);
+	long(__stdcall* SetRenderState)(Device* self, int state, unsigned int value);
 	void* m51[19];
-	long (__stdcall* DrawPrimitive)(Device* self, int type, unsigned int start, unsigned int count);
+	long(__stdcall* DrawPrimitive)(Device* self, int type, unsigned int start, unsigned int count);
 	void* m71[5];
-	long (__stdcall* SetVertexShader)(Device* self, unsigned int handle);
+	long(__stdcall* SetVertexShader)(Device* self, unsigned int handle);
 	void* m77[6];
-	long (__stdcall* SetStreamSource)(Device* self, unsigned int stream, Vb* vb, unsigned int stride);
+	long(__stdcall* SetStreamSource)(Device* self, unsigned int stream, Vb* vb, unsigned int stride);
 } DeviceVtbl;
 
 struct Device {
@@ -50,19 +50,20 @@ void dd_Line(int x1, int y1, int x2, int y2, int color)
 		ReportClientMessage("dd_Line called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount < 0x40) {
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].x = x1;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].y = y1;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].color = color;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].x = x1;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].y = y1;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].color = color;
 		dd_LineVertexCount++;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].x = x2;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].y = y2;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
-		(*(DD_LINE_VERTEX**)&dd_LineVertexData)[dd_LineVertexCount].color = color;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].x = x2;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].y = y2;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
+		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].color = color;
 		dd_LineVertexCount++;
-	} else {
+	}
+	else {
 		ReportClientMessage("Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!");
 	}
 }
@@ -75,13 +76,16 @@ void dd_EndLines(void)
 		ReportClientMessage("dd_EndLines called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount >= 0) {
-		((Vb*)d3_LineVertexBuffer)->vtbl->Unlock((d3_LineVertexBuffer));
-		if (dd_LineVertexCount > 0 && (*(Device**)&d3_Direct3DDevice8)->vtbl->BeginScene((*(Device**)&d3_Direct3DDevice8)) >= 0) {
-			(*(Device**)&d3_Direct3DDevice8)->vtbl->SetVertexShader((*(Device**)&d3_Direct3DDevice8), 0x44);
-			(*(Device**)&d3_Direct3DDevice8)->vtbl->SetStreamSource((*(Device**)&d3_Direct3DDevice8), 0, (d3_LineVertexBuffer), 0x14);
-			(*(Device**)&d3_Direct3DDevice8)->vtbl->SetRenderState((*(Device**)&d3_Direct3DDevice8), 7, 0);
-			(*(Device**)&d3_Direct3DDevice8)->vtbl->DrawPrimitive((*(Device**)&d3_Direct3DDevice8), 2, 0, dd_LineVertexCount / 2);
-			(*(Device**)&d3_Direct3DDevice8)->vtbl->EndScene((*(Device**)&d3_Direct3DDevice8));
+		((Vb*) d3_LineVertexBuffer)->vtbl->Unlock((d3_LineVertexBuffer));
+		if (dd_LineVertexCount > 0 &&
+			(*(Device**) &d3_Direct3DDevice8)->vtbl->BeginScene((*(Device**) &d3_Direct3DDevice8)) >= 0) {
+			(*(Device**) &d3_Direct3DDevice8)->vtbl->SetVertexShader((*(Device**) &d3_Direct3DDevice8), 0x44);
+			(*(Device**) &d3_Direct3DDevice8)
+				->vtbl->SetStreamSource((*(Device**) &d3_Direct3DDevice8), 0, (d3_LineVertexBuffer), 0x14);
+			(*(Device**) &d3_Direct3DDevice8)->vtbl->SetRenderState((*(Device**) &d3_Direct3DDevice8), 7, 0);
+			(*(Device**) &d3_Direct3DDevice8)
+				->vtbl->DrawPrimitive((*(Device**) &d3_Direct3DDevice8), 2, 0, dd_LineVertexCount / 2);
+			(*(Device**) &d3_Direct3DDevice8)->vtbl->EndScene((*(Device**) &d3_Direct3DDevice8));
 		}
 	}
 	dd_LineVertexCount = -1;

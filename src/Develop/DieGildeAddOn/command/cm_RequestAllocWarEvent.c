@@ -1,8 +1,8 @@
-#include <string.h>
-
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+
+#include <string.h>
 #pragma intrinsic(memcpy, memset)
 
 /* ADDRESS: GOLD 0x004c6060 */
