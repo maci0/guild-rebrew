@@ -4548,11 +4548,28 @@ int __cdecl sub_4c4450(int a)
 	return 0;
 }
 
-void __stdcall thunk_FUN_005ebbac(float* out, float* in)
+/* D3DX8 dispatch wrapper at 0x5ebbac (push 1; call CPU-dispatch init;
+ * jmp *[0x6ad6cc]) entering c_D3DXMatrixTranspose at 0x5ebbbf
+ * (src/library_d3dx8.h). Scaffold only; the stock archive provides the
+ * body in the configured link. */
+void __stdcall D3DXMatrixTransposeDispatch(float* out, float* in)
 {
 }
 
+void __stdcall thunk_FUN_005ebbac(float* out, float* in)
+{
+	D3DXMatrixTransposeDispatch(out, in);
+}
+
 int __cdecl vfs_FlushAndClose(int a)
+{
+	return 0;
+}
+
+/* Three-argument stdcall (@12) reflect dispatch placeholder. The
+ * two-argument (@8) symbol of the same C name lives in
+ * matrix_reflect.c; the decorations are distinct linker symbols. */
+int __stdcall D3DXMatrixReflectDispatch(int a, int b, int c)
 {
 	return 0;
 }
@@ -4569,8 +4586,3 @@ int __cdecl vfs_FlushAndClose(int a)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
-
-int __stdcall D3DXMatrixReflectDispatch(int a, int b, int c)
-{
-	return 0;
-}
