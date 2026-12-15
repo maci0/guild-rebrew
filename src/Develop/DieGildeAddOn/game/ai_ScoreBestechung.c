@@ -1,7 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct Rate {
 	float f;
@@ -16,19 +14,19 @@ typedef struct Actor {
 	char pad8[0x88];
 	Rate rate[13];
 	char pad12c[4];
-	unsigned char kind;      /* 0x130 */
+	unsigned char kind; /* 0x130 */
 	char pad131[0x166 - 0x131];
-	unsigned char kind166;   /* 0x166 */
+	unsigned char kind166; /* 0x166 */
 	unsigned char f167;
-	unsigned char f168;      /* 0x168 */
+	unsigned char f168; /* 0x168 */
 } Actor;
 
 typedef struct Entry {
 	char pad0[0xb0];
-	int id;                  /* 0xb0 */
-	int val;                 /* 0xb4 */
-	int ref1;                /* 0xb8 */
-	int ref2;                /* 0xbc */
+	int id;   /* 0xb0 */
+	int val;  /* 0xb4 */
+	int ref1; /* 0xb8 */
+	int ref2; /* 0xbc */
 } Entry;
 
 extern AM_METHOD am_Methods[];
@@ -46,8 +44,15 @@ char* he_fn_Handlung(void);
 /* ADDRESS: GOLDTL 0x004964e0 */
 /* ADDRESS: GOLD 0x00496b00 */
 /* ADDRESS: GOLDDE 0x00484f80 */
-int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* actor, int busy,
-	char* firstResult, int* secondResult)
+int ai_ScoreBestechung(
+	float* firstScore,
+	float* secondScore,
+	int idx,
+	Actor* actor,
+	int busy,
+	char* firstResult,
+	int* secondResult
+)
 {
 	AM_METHOD* method;
 	Entry* entry;
@@ -75,8 +80,7 @@ int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* ac
 	if (actor->kind166 != 0xd) {
 		v = gm_RichterKatholisch != 0 ? *(int*) (gm_RichterKatholisch + 4) : -1;
 		w = gm_RichterEvangelisch != 0 ? *(int*) (gm_RichterEvangelisch + 4) : -1;
-		for (entry = (Entry*) he_StartHandlungSearch(1, 0, 0x2c); entry != 0;
-			entry = (Entry*) he_fn_Handlung()) {
+		for (entry = (Entry*) he_StartHandlungSearch(1, 0, 0x2c); entry != 0; entry = (Entry*) he_fn_Handlung()) {
 			if (entry->id != actor->id4) {
 				continue;
 			}
@@ -126,16 +130,14 @@ calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {
 			*firstScore += method->effects[i].type == actor->kind
-				? actor->rate[method->effects[i].type].f * method->effects[i].value * 0.02f
-				: actor->rate[method->effects[i].type].f * method->effects[i].value * 0.01f;
-
+							   ? actor->rate[method->effects[i].type].f * method->effects[i].value * 0.02f
+							   : actor->rate[method->effects[i].type].f * method->effects[i].value * 0.01f;
 		}
 		if (method->other_effects[i].value > 0.0f) {
 			*secondScore += method->other_effects[i].type == actor->kind
-				? actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.02f
-				: actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.01f;
+								? actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.02f
+								: actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.01f;
 		}
-
 	}
 	return 1;
 }

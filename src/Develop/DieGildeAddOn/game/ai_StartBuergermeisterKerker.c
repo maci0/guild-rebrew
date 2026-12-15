@@ -1,30 +1,36 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
+#include <string.h>
 
 /* SIZE 0x18 */
 typedef struct {
-    unsigned char type;
-    char pad1[3];
-    int a;
-    int b;
-    int c;
-    int d;
-    float value;
+	unsigned char type;
+	char pad1[3];
+	int a;
+	int b;
+	int c;
+	int d;
+	float value;
 } Msg_49dd90;
 
 extern int gm_FindPublicTreasury(int a0);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
-extern int gm_ResolveEntityById(void **a0, void **a1, void **a2, int a3);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
+extern int gm_ResolveEntityById(void** a0, void** a1, void** a2, int a3);
 extern int gm_SumQueryEntryValues(int a0, unsigned char a1);
 extern unsigned short gm_RandomMod(int a0);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
-extern float gm_GetCityStatsSummary(float *a0);
+extern float gm_GetCityStatsSummary(float* a0);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
 /* ADDRESS: GOLDDE 0x0048c7c0 */
@@ -51,8 +57,8 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 	filterLo = 0x40;
 	if (a3 != 0 && *(unsigned char*) ((char*) a1 + 0x166) == 0xf && a3->type == 0 &&
 		(a0 == 0 || *((char*) a1 + 0x130) == 7 || *((char*) a1 + 0x130) == 6)) {
-		if (((int (*)(unsigned short* a0, int a1, int a2, int a3, int a4, float a5, int* a6)
-			) ai_FindEntityInFavorRange)(a1, 2, filterLo, filterHi, 0, 100.0f, &v9) == 0) {
+		if (((int (*)(unsigned short* a0, int a1, int a2, int a3, int a4, float a5, int* a6))
+				 ai_FindEntityInFavorRange)(a1, 2, filterLo, filterHi, 0, 100.0f, &v9) == 0) {
 			return 0;
 		}
 		gm_ResolveEntityById((void**) &targetEntity, 0, 0, v9);
@@ -85,8 +91,8 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 				}
 			}
 		}
-		v6 = ((int (*)(void* a0, void* a1, char* a2, int a3)
-		) ai_FindMissingBuildingUpgrade)(&v14, &v13, (char*) targetEntity, 0);
+		v6 = ((int (*)(void* a0, void* a1, char* a2, int a3))
+				  ai_FindMissingBuildingUpgrade)(&v14, &v13, (char*) targetEntity, 0);
 		if (v6 != 0) {
 			v12.type = 2;
 			v12.a = v14;

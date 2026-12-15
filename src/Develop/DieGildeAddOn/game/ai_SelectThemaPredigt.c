@@ -1,13 +1,19 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 unsigned short gm_RandomMod(unsigned short n);
 char* gm_LookupEntityRecordById(int id);
 int amt_GetRoleTemplate(int kind, int* out);
 int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned int gm_FindEntityCandidatesInRange(unsigned short* a0, unsigned int a1, unsigned int* a2,
-				  float a3, float a4, unsigned short* a5);
+unsigned int gm_FindEntityCandidatesInRange(
+	unsigned short* a0,
+	unsigned int a1,
+	unsigned int* a2,
+	float a3,
+	float a4,
+	unsigned short* a5
+);
 void cm_BeginPacketFieldDelta(char* obj, int id);
 void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
 void cm_RequestChangeAttribute(void);
@@ -68,16 +74,23 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 			left--;
 			index = (index + 1) % count;
 		} while (left != 0);
-	} else if (kind == 0xa) {
+	}
+	else if (kind == 0xa) {
 		unsigned int code;
 		unsigned int pos;
 
 		code = 0xc00;
-		if (gm_FindEntityCandidatesInRange((unsigned short*) actorEntity, 1, &code, 0.0f,
-				 (float) gm_RandomMod(0x1e) + flt_40_0, (unsigned short*) &pos) == 0) {
+		if (gm_FindEntityCandidatesInRange(
+				(unsigned short*) actorEntity,
+				1,
+				&code,
+				0.0f,
+				(float) gm_RandomMod(0x1e) + flt_40_0,
+				(unsigned short*) &pos
+			) == 0) {
 			goto other;
 		}
-		pick = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(pos & 0xffff)]);
+		pick = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(pos & 0xffff)]);
 	}
 	if (pick != 0) {
 		b = 1;

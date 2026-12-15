@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -18,8 +18,15 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 int gm_ResolveEntityById(void** out, int a, int b, int c);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, unsigned char b);
@@ -49,7 +56,8 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 	if (a1 != 0 && e[0x130] != 7 && e[0x130] != 6) {
 		return 0;
 	}
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 2, f, 0, 100.0f, &a1) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+			 ai_FindEntityInFavorRange)(e, 2, f, 0, 100.0f, &a1) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &q, 0, 0, a1);
@@ -65,7 +73,8 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 			b1.b = 1;
 			if (q[0x5c] < 0x21) {
 				b1.d = 50;
-			} else {
+			}
+			else {
 				b1.d = q[0x5c] < 0x42 ? 30 : 10;
 			}
 			b2.kind = 1;
@@ -87,7 +96,8 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 		if (v1 != -1) {
 			b2.kind = 1;
 			b2.a = v1;
-		} else {
+		}
+		else {
 			b2.kind = 4;
 			b2.a = *(int*) (q + 1);
 		}
@@ -102,19 +112,21 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 	}
 	if (!(*(unsigned char*) (q + 0x5a) & 0x41)) {
 		gm_GetCityStatsSummary((char*) buf);
-	if (*(unsigned char*) q == 0x24) {
-		kind = 0x25;
-		if (gm_RandomMod(0x200) + buf[6] < 1250.0f) {
+		if (*(unsigned char*) q == 0x24) {
+			kind = 0x25;
+			if (gm_RandomMod(0x200) + buf[6] < 1250.0f) {
+				return 0;
+			}
+		}
+		else if (*(unsigned char*) q == 0x25) {
+			kind = 0x26;
+			if (gm_RandomMod(0x400) + buf[6] < 5000.0f) {
+				return 0;
+			}
+		}
+		else {
 			return 0;
 		}
-	} else if (*(unsigned char*) q == 0x25) {
-		kind = 0x26;
-		if (gm_RandomMod(0x400) + buf[6] < 5000.0f) {
-			return 0;
-		}
-	} else {
-		return 0;
-	}
 		if (!((float) gm_GetTypeProductValue(kind) * 0.4f > (float) val)) {
 			o1->kind = 4;
 			o1->a = kind;
