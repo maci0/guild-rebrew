@@ -21,81 +21,118 @@ void gm_AddTime(void*, int, int, int);
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDE 0x00531910 */
-void he_RunSkillDuelEvent(char* a0)
+void he_RunSkillDuelEvent(char* action_record)
 {
-	float dist;
-	char buf[0x100];
-	ENTITY_SLOT* entityA;
-	unsigned short* v4;
-	ENTITY_SLOT* entityC;
-	char* a;
+	float duel_score;
+	char message[0x100];
+	ENTITY_SLOT* defender_entity;
+	unsigned short* attacker_entity;
+	int attacker_entity_id;
+	ENTITY_SLOT* affected_entity;
+	char* duel_action;
 
-	a = a0;
-	entityA = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_ac.s32);
-	v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_b0);
-	entityC = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_b4.s32);
-	if (((HE_ACTION_RECORD*) a)->action_state == -2 || entityA == 0 || v4 == 0 || entityC == 0) {
-		he_FreeAction(a);
-		if (*(int*) (a + 0x74) != 0) {
-			d2_CloseActionPopup(a);
+	duel_action = action_record;
+	defender_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_ac.s32);
+	attacker_entity = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
+	affected_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b4.s32);
+	if (((HE_ACTION_RECORD*) duel_action)->action_state == -2 || defender_entity == 0 || attacker_entity == 0 ||
+		affected_entity == 0) {
+		he_FreeAction(duel_action);
+		if (*(int*) (duel_action + 0x74) != 0) {
+			d2_CloseActionPopup(duel_action);
 		}
 		return;
 	}
-	if (((HE_ACTION_RECORD*) a)->action_state == -1 || (entityC->entity_state.c != 6 && entityC->entity_state.c != 7)) {
-		((HE_ACTION_RECORD*) a)->action_state = 2;
+	if (((HE_ACTION_RECORD*) duel_action)->action_state == -1 ||
+		(affected_entity->entity_state.c != 6 && affected_entity->entity_state.c != 7)) {
+		((HE_ACTION_RECORD*) duel_action)->action_state = 2;
 	}
-	switch (((HE_ACTION_RECORD*) a)->action_state) {
+	switch (((HE_ACTION_RECORD*) duel_action)->action_state) {
 	case 0:
-		d2_CreateActionPopupSlot(a, 0, 0, (char*) ((int) &str_NACHRICHTEN_HS_20 + 0x14), 0x5ec);
-		if (*(int*) (a + 0x74) == 0) {
-			he_FreeAction(a);
+		d2_CreateActionPopupSlot(duel_action, 0, 0, (char*) ((int) &str_NACHRICHTEN_HS_20 + 0x14), 0x5ec);
+		if (*(int*) (duel_action + 0x74) == 0) {
+			he_FreeAction(duel_action);
 			return;
 		}
-		d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
-		io_AppendText((char*) (0x1763), *v4, entityA->entity_index.u16);
-		*(pos14_7f4c00*) (a + 0x44) = gm_GameTime;
-		*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
-		gm_AddTime(a + 0x52, 0x18, 0, 0);
+		d2_SetForm(*(int*) (*(int*) (duel_action + 0x74) + 8), 0);
+		io_AppendText((char*) (0x1763), *attacker_entity, defender_entity->entity_index.u16);
+		*(pos14_7f4c00*) (duel_action + 0x44) = gm_GameTime;
+		*(pos14_7f4c00*) (duel_action + 0x52) = gm_GameTime;
+		gm_AddTime(duel_action + 0x52, 0x18, 0, 0);
 		d3snd_PlaySoundEffect(-7, 0, (char*) &str_NACHRICHTEN_HS_20, 0);
-		(((HE_ACTION_RECORD*) a)->action_state)++;
+		(((HE_ACTION_RECORD*) duel_action)->action_state)++;
 		return;
 	case 1:
-		if (gm_CompareGameTime((void*) &gm_GameTime, a0 + 0x52) > 0) {
-			d2_CloseActionPopup(a);
-			((HE_ACTION_RECORD*) a)->action_state = 2;
+		if (gm_CompareGameTime((void*) &gm_GameTime, action_record + 0x52) > 0) {
+			d2_CloseActionPopup(duel_action);
+			((HE_ACTION_RECORD*) duel_action)->action_state = 2;
 			return;
 		}
-		if (he_ActivePromptActorId == *(int*) (*(int*) (a + 0x74) + 8) && *&d2_DialogButtonAction != -1) {
+		if (he_ActivePromptActorId == *(int*) (*(int*) (duel_action + 0x74) + 8) && *&d2_DialogButtonAction != -1) {
 			if (*&d2_DialogButtonAction == 2) {
-				io_FormatTextBuffer((int) buf, 0x1764, entityC->entity_index.u16, entityA->entity_index.u16);
-				he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
-				cm_RequestCopyEntityData(entityA->entity_id.s32, entityC->entity_id.s32, -0x14, 1);
+				io_FormatTextBuffer(
+					(int) message,
+					0x1764,
+					affected_entity->entity_index.u16,
+					defender_entity->entity_index.u16
+				);
+				he_PostEntityMessage(
+					*(int*) (attacker_entity + 2),
+					*(int*) (attacker_entity + 2),
+					message,
+					0,
+					0x5fa,
+					0
+				);
+				cm_RequestCopyEntityData(defender_entity->entity_id.s32, affected_entity->entity_id.s32, -0x14, 1);
 			}
 			else if (*&d2_DialogButtonAction == 1) {
-				io_FormatTextBuffer((int) buf, 0x1765, entityC->entity_index.u16, entityA->entity_index.u16);
-				he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
-				cm_RequestCopyEntityData(*(int*) (v4 + 2), entityC->entity_id.s32, -0xf, 1);
-				cm_RequestCopyEntityData(entityC->entity_id.s32, *(int*) (v4 + 2), -0xf, 1);
+				io_FormatTextBuffer(
+					(int) message,
+					0x1765,
+					affected_entity->entity_index.u16,
+					defender_entity->entity_index.u16
+				);
+				he_PostEntityMessage(
+					*(int*) (attacker_entity + 2),
+					*(int*) (attacker_entity + 2),
+					message,
+					0,
+					0x5fa,
+					0
+				);
+				cm_RequestCopyEntityData(*(int*) (attacker_entity + 2), affected_entity->entity_id.s32, -0xf, 1);
+				cm_RequestCopyEntityData(affected_entity->entity_id.s32, *(int*) (attacker_entity + 2), -0xf, 1);
 			}
-			d2_CloseActionPopup(a);
-			he_FreeAction(a);
+			d2_CloseActionPopup(duel_action);
+			he_FreeAction(duel_action);
 			return;
 		}
 		return;
 	case 2:
-		dist = gm_CalcSkillDuelScore((char*) v4, (char*) entityA, 4);
-		if (1.0f <= gm_RandomFloat01() + dist) {
-			io_FormatTextBuffer((int) buf, 0x1764, entityC->entity_index.u16, entityA->entity_index.u16);
-			v4 = (unsigned short*) *(int*) (v4 + 2);
-			he_PostEntityMessage((int) v4, (int) v4, buf, 0, 0x5fa, 0);
-			cm_RequestCopyEntityData(entityA->entity_id.s32, entityC->entity_id.s32, -0x14, 1);
+		duel_score = gm_CalcSkillDuelScore((char*) attacker_entity, (char*) defender_entity, 4);
+		if (1.0f <= gm_RandomFloat01() + duel_score) {
+			io_FormatTextBuffer(
+				(int) message,
+				0x1764,
+				affected_entity->entity_index.u16,
+				defender_entity->entity_index.u16
+			);
+			attacker_entity_id = *(int*) (attacker_entity + 2);
+			he_PostEntityMessage(attacker_entity_id, attacker_entity_id, message, 0, 0x5fa, 0);
+			cm_RequestCopyEntityData(defender_entity->entity_id.s32, affected_entity->entity_id.s32, -0x14, 1);
 		}
 		else {
-			io_FormatTextBuffer((int) buf, 0x1765, entityC->entity_index.u16, entityA->entity_index.u16);
-			he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
-			cm_RequestCopyEntityData(*(int*) (v4 + 2), entityC->entity_id.s32, -0xf, 1);
-			cm_RequestCopyEntityData(entityC->entity_id.s32, *(int*) (v4 + 2), -0xf, 1);
+			io_FormatTextBuffer(
+				(int) message,
+				0x1765,
+				affected_entity->entity_index.u16,
+				defender_entity->entity_index.u16
+			);
+			he_PostEntityMessage(*(int*) (attacker_entity + 2), *(int*) (attacker_entity + 2), message, 0, 0x5fa, 0);
+			cm_RequestCopyEntityData(*(int*) (attacker_entity + 2), affected_entity->entity_id.s32, -0xf, 1);
+			cm_RequestCopyEntityData(affected_entity->entity_id.s32, *(int*) (attacker_entity + 2), -0xf, 1);
 		}
-		he_FreeAction(a);
+		he_FreeAction(duel_action);
 	}
 }
