@@ -43,37 +43,38 @@ char* plt_FindPlantInfo(int);
 
 /* ADDRESS: GOLDTL 0x00565ab0 */
 /* ADDRESS: GOLDDE 0x0054bc00 */
-void he_UpdateErnten(char* ev)
+void he_UpdateErnten(char* harvest_action)
 {
-	char* v8;
+	char* worker_script_target;
 	char* plantInfo;
-	BUILDING_RECORD* v4;
-	ENTITY_SLOT* v15;
-	char* v24;
+	BUILDING_RECORD* building;
+	ENTITY_SLOT* worker;
+	char* plant_map;
 	char spname[0x40];
 	char pkt[0xf8];
 	char path[0x80];
 	char erm[0x80];
-	PLANT_RECORD* v5;
+	PLANT_RECORD* harvest_plant;
 
-	v4 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ev)->f_ac.s32);
-	if (v4 != 0) {
-		v24 = v4->plant_map.p;
-		v5 = plt_FindRecordById(v24, ((HE_ACTION_RECORD*) ev)->f_b8);
-		v15 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ev)->f_b0);
-		if (v5 != 0) {
-			if (v15 != 0) {
-				if (v5->f_10 == -1 || v5->f_10 == ((HE_ACTION_RECORD*) ev)->serial) {
-					v8 = v15->f_184.p;
-					plantInfo = plt_FindPlantInfo(v5->f_a.u16);
-					switch (((HE_ACTION_RECORD*) ev)->action_state) {
+	building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) harvest_action)->f_ac.s32);
+	if (building != 0) {
+		plant_map = building->plant_map.p;
+		harvest_plant = plt_FindRecordById(plant_map, ((HE_ACTION_RECORD*) harvest_action)->f_b8);
+		worker = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) harvest_action)->f_b0);
+		if (harvest_plant != 0) {
+			if (worker != 0) {
+				if (harvest_plant->f_10 == -1 || harvest_plant->f_10 == ((HE_ACTION_RECORD*) harvest_action)->serial) {
+					worker_script_target = worker->f_184.p;
+					plantInfo = plt_FindPlantInfo(harvest_plant->f_a.u16);
+					switch (((HE_ACTION_RECORD*) harvest_action)->action_state) {
 					case 0:
-						if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) ev)->f_c0)) {
+						if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) harvest_action)->f_c0)) {
 							return;
 						}
-						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) v4)) {
+						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) building)) {
 							void* found;
-							char* ent = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) v4->type.c];
+							char* ent =
+								(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
 
 							sprintf(erm, "Ernten_start_%s", plantInfo + 2);
 							sprintf(
@@ -88,50 +89,53 @@ void he_UpdateErnten(char* ev)
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 
 								if (script != 0) {
-									sprintf(spname, "sp_%i", ((HE_ACTION_RECORD*) ev)->f_b0);
+									sprintf(spname, "sp_%i", ((HE_ACTION_RECORD*) harvest_action)->f_b0);
 									evt_CallScriptFunction(
 										(char*) script,
 										3,
 										spname,
-										v5->f_14,
-										(int) v5->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8
+										harvest_plant->f_14,
+										(int) harvest_plant->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8
 									);
-									script->f_c94 = (int) v8;
-									*(int*) (v8 + 0x28) = script->f_100;
-									((HE_ACTION_RECORD*) ev)->f_b4.s32 = script->f_100;
+									script->f_c94 = (int) worker_script_target;
+									*(int*) (worker_script_target + 0x28) = script->f_100;
+									((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 = script->f_100;
 								}
 							}
 						}
 						else {
-							((HE_ACTION_RECORD*) ev)->f_c0 = -1;
+							((HE_ACTION_RECORD*) harvest_action)->f_c0 = -1;
 						}
-						*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
-						gm_AddTime(ev + 0x52, 0, 0, 1);
-						((HE_ACTION_RECORD*) ev)->action_state = ((HE_ACTION_RECORD*) ev)->action_state + 1;
+						*(pos14_7f4c00*) (harvest_action + 0x52) = gm_GameTime;
+						gm_AddTime(harvest_action + 0x52, 0, 0, 1);
+						((HE_ACTION_RECORD*) harvest_action)->action_state =
+							((HE_ACTION_RECORD*) harvest_action)->action_state + 1;
 						return;
 					case 1:
-						((HE_ACTION_RECORD*) ev)->f_c0 = -1;
+						((HE_ACTION_RECORD*) harvest_action)->f_c0 = -1;
 						{
-							unsigned short type = v5->f_a.u16;
+							unsigned short type = harvest_plant->f_a.u16;
 							char* def = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[type]);
 
-							*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
+							*(pos14_7f4c00*) (harvest_action + 0x52) = gm_GameTime;
 							gm_AddTime(
-								ev + 0x52,
+								harvest_action + 0x52,
 								0,
-								((double) (v5->f_d.c * ((OBJECT_PROTOTYPE*) def)->value_022) * 0.25),
+								((double) (harvest_plant->f_d.c * ((OBJECT_PROTOTYPE*) def)->value_022) * 0.25),
 								0
 							);
 						}
-						((HE_ACTION_RECORD*) ev)->action_state = ((HE_ACTION_RECORD*) ev)->action_state + 1;
+						((HE_ACTION_RECORD*) harvest_action)->action_state =
+							((HE_ACTION_RECORD*) harvest_action)->action_state + 1;
 						return;
 					case 2:
-						if (((HE_ACTION_RECORD*) ev)->f_b4.s32 != -1) {
-							evt_RequestScriptExit(evt_FindScriptById(((HE_ACTION_RECORD*) ev)->f_b4.s32));
+						if (((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 != -1) {
+							evt_RequestScriptExit(evt_FindScriptById(((HE_ACTION_RECORD*) harvest_action)->f_b4.s32));
 						}
-						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) v4)) {
+						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) building)) {
 							void* found;
-							char* ent = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) v4->type.c];
+							char* ent =
+								(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
 
 							sprintf(erm, "Ernten_end_%s", plantInfo + 2);
 							sprintf(
@@ -146,23 +150,24 @@ void he_UpdateErnten(char* ev)
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 
 								if (script != 0) {
-									sprintf(spname, "sp_%i", ((HE_ACTION_RECORD*) ev)->f_b0);
+									sprintf(spname, "sp_%i", ((HE_ACTION_RECORD*) harvest_action)->f_b0);
 									evt_CallScriptFunction(
 										(char*) script,
 										3,
 										spname,
-										v5->f_14,
-										(int) v5->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8
+										harvest_plant->f_14,
+										(int) harvest_plant->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8
 									);
-									script->f_c94 = (int) v8;
-									*(int*) (v8 + 0x28) = script->f_100;
-									((HE_ACTION_RECORD*) ev)->f_b4.s32 = script->f_100;
+									script->f_c94 = (int) worker_script_target;
+									*(int*) (worker_script_target + 0x28) = script->f_100;
+									((HE_ACTION_RECORD*) harvest_action)->f_b4.s32 = script->f_100;
 								}
 							}
 						}
-						*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
-						gm_AddTime(ev + 0x52, 0, 10, 0);
-						((HE_ACTION_RECORD*) ev)->action_state = ((HE_ACTION_RECORD*) ev)->action_state + 1;
+						*(pos14_7f4c00*) (harvest_action + 0x52) = gm_GameTime;
+						gm_AddTime(harvest_action + 0x52, 0, 10, 0);
+						((HE_ACTION_RECORD*) harvest_action)->action_state =
+							((HE_ACTION_RECORD*) harvest_action)->action_state + 1;
 						return;
 					case 3: {
 						OBJECT_INSTANCE* rec;
@@ -171,30 +176,39 @@ void he_UpdateErnten(char* ev)
 						int k;
 						int c;
 
-						cm_SendChainRecordLookup(((HE_ACTION_RECORD*) ev)->f_ac.s32, v5->f_8.c, v5->f_9.c, 0, 0, -1);
-						rec = gm_QueryEntities(v4->object_list_head.s32, 2, 0, 0x2a, 6);
+						cm_SendChainRecordLookup(
+							((HE_ACTION_RECORD*) harvest_action)->f_ac.s32,
+							harvest_plant->f_8.c,
+							harvest_plant->f_9.c,
+							0,
+							0,
+							-1
+						);
+						rec = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x2a, 6);
 						if (rec != 0) {
 							cm_SendSellObjekt(
 								rec->entity_id.s32,
 								-1,
-								v5->f_a.u16,
-								1 << (v5->f_d.u8 - 1),
+								harvest_plant->f_a.u16,
+								1 << (harvest_plant->f_d.u8 - 1),
 								gm_ActiveTownIndex,
 								0
 							);
 						}
 						k = 0;
-						p = v24 + 0xd;
+						p = plant_map + 0xd;
 						for (;;) {
-							if (*p != -1 && *(int*) (p - 0xd) != ((HE_ACTION_RECORD*) ev)->f_b8 && *p >= v5->f_d.c &&
-								v5->f_a.s16 == *(short*) (p - 3)) {
-								if (v5->f_8.u8 < (unsigned char) p[-5] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 &&
-									(int) v5->f_8.u8 >
+							if (*p != -1 && *(int*) (p - 0xd) != ((HE_ACTION_RECORD*) harvest_action)->f_b8 &&
+								*p >= harvest_plant->f_d.c && harvest_plant->f_a.s16 == *(short*) (p - 3)) {
+								if (harvest_plant->f_8.u8 <
+										(unsigned char) p[-5] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 &&
+									(int) harvest_plant->f_8.u8 >
 										((unsigned char) p[-5] - ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 - 2) &&
-									v5->f_9.u8 < (unsigned char) p[-4] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 &&
-									(int) v5->f_9.u8 >
+									harvest_plant->f_9.u8 <
+										(unsigned char) p[-4] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 &&
+									(int) harvest_plant->f_9.u8 >
 										((unsigned char) p[-4] - ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 - 2)) {
-									rec2 = v24 + k * 0x18;
+									rec2 = plant_map + k * 0x18;
 									if (rec2 != 0) {
 										int id;
 										int first = *(int*) rec2;
@@ -202,9 +216,9 @@ void he_UpdateErnten(char* ev)
 										memset(pkt, 0, 0xf8);
 										pkt[4] = 0x28;
 										((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
-											*(int*) (gm_EntityIdField +
-													 ((HE_ACTION_RECORD*) ev)->house * (int) sizeof(ENTITY_RECORD));
-										id = v4->entity_id.s32;
+											*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) harvest_action)->house *
+																			(int) sizeof(ENTITY_RECORD));
+										id = building->entity_id.s32;
 										((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = id;
 										((HE_MESSAGE_HEADER*) pkt)->f_10 = 1;
 										((HE_MESSAGE_HEADER*) pkt)->f_14 = 0;
@@ -214,7 +228,7 @@ void he_UpdateErnten(char* ev)
 										((HE_MESSAGE_HEADER*) pkt)->game_time_tail.s16 = gm_GameTime.d;
 										pkt[0x36] = 1;
 										*(int*) (pkt + 0x58) = id;
-										*(int*) (pkt + 0x5c) = ((HE_ACTION_RECORD*) ev)->f_b0;
+										*(int*) (pkt + 0x5c) = ((HE_ACTION_RECORD*) harvest_action)->f_b0;
 										*(int*) (pkt + 0x64) = first;
 										cm_SendCopyEntityData((int) pkt);
 									}
@@ -227,21 +241,22 @@ void he_UpdateErnten(char* ev)
 								break;
 							}
 						}
-						((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) v4, 0, v15->entity_index.u16, 0);
-						he_FreeAction(ev);
+						((void (*)(char*, int, int, int))
+							 he_AssignActionSlot)((char*) building, 0, worker->entity_index.u16, 0);
+						he_FreeAction(harvest_action);
 						return;
 					}
 					case -1:
 					case -2:
 						cm_SendChainRecordLookup(
-							((HE_ACTION_RECORD*) ev)->f_ac.s32,
-							v5->f_8.c,
-							v5->f_9.c,
-							v5->f_a.u16,
+							((HE_ACTION_RECORD*) harvest_action)->f_ac.s32,
+							harvest_plant->f_8.c,
+							harvest_plant->f_9.c,
+							harvest_plant->f_a.u16,
 							0,
-							((HE_ACTION_RECORD*) ev)->serial
+							((HE_ACTION_RECORD*) harvest_action)->serial
 						);
-						he_FreeAction(ev);
+						he_FreeAction(harvest_action);
 						return;
 					default:
 						return;
@@ -249,9 +264,9 @@ void he_UpdateErnten(char* ev)
 				}
 			}
 		}
-		if (v15 != 0) {
-			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) v4, 0, v15->entity_index.u16, 0);
+		if (worker != 0) {
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) building, 0, worker->entity_index.u16, 0);
 		}
 	}
-	he_FreeAction(ev);
+	he_FreeAction(harvest_action);
 }
