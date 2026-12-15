@@ -6327,12 +6327,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0069937c"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_filter_extra5"
+name = "gm_FilterBuildingType"
 kind = "GLOBAL"
 type = "unsigned char"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:06+00:00"
 size = 1
 
 ["GOLDTL.0x0069937c".verification]
@@ -6345,12 +6345,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699380"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_query_filter_extra1"
+name = "gm_FilterBuildingId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:15+00:00"
 size = 4
 
 ["GOLDTL.0x00699380".verification]
@@ -6363,12 +6363,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699384"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_query_filter_extra2"
+name = "gm_FilterOwnerSlot"
 kind = "GLOBAL"
 type = "short"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:24+00:00"
 size = 2
 
 ["GOLDTL.0x00699384".verification]
@@ -6381,12 +6381,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699386"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_query_filter_extra3"
+name = "gm_FilterBuildingSlot"
 kind = "GLOBAL"
 type = "short"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:33+00:00"
 size = 2
 
 ["GOLDTL.0x00699386".verification]
@@ -6399,12 +6399,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00699388"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_query_filter_extra4"
+name = "gm_FilterBuildingCategory"
 kind = "GLOBAL"
 type = "unsigned char"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:43+00:00"
 size = 1
 
 ["GOLDTL.0x00699388".verification]
@@ -7560,12 +7560,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773da0"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_query_filter_base"
+name = "gm_FilterCursor"
 kind = "GLOBAL"
 type = "unsigned char *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:27:38+00:00"
 size = 4
 
 ["GOLDTL.0x00773da0".verification]
@@ -16833,14 +16833,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030b84"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_filter_extra5"
+name = "gm_FilterBuildingType"
 kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030b84".verification]
 status = "EXACT"
@@ -16874,14 +16874,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030b88"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_query_filter_extra1"
+name = "gm_FilterBuildingId"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030b88".verification]
 status = "EXACT"
@@ -16894,14 +16894,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030b8c"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_query_filter_extra2"
+name = "gm_FilterOwnerSlot"
 kind = "GLOBAL"
 type = "short"
 size = 2
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030b8c".verification]
 status = "EXACT"
@@ -16914,14 +16914,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030b8e"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_query_filter_extra3"
+name = "gm_FilterBuildingSlot"
 kind = "GLOBAL"
 type = "short"
 size = 2
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030b8e".verification]
 status = "EXACT"
@@ -16934,14 +16934,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030b90"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_query_filter_extra4"
+name = "gm_FilterBuildingCategory"
 kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030b90".verification]
 status = "EXACT"
@@ -19018,13 +19018,13 @@ writer = "verify"
 
 ["SERVER.0x10035464"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_query_filter_base"
+name = "gm_FilterCursor"
 kind = "GLOBAL"
 type = "unsigned char*"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:27:38+00:00"
 storage_kind = "object"
 
 ["SERVER.0x10035464".verification]
@@ -35004,39 +35004,39 @@ updated_at = "2026-12-15T10:22:55+00:00"
 
 ["GOLDDE.0x0071d0c0"]
 kind = "GLOBAL"
-name = "g_query_filter_base"
+name = "gm_FilterCursor"
 type = "unsigned char *"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:27:38+00:00"
 
 ["GOLDDE.0x00643908"]
 kind = "GLOBAL"
-name = "g_query_filter_extra4"
+name = "gm_FilterBuildingCategory"
 type = "unsigned char"
 section = ".data"
 size = 1
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:43+00:00"
 
 ["GOLDDE.0x00643904"]
 kind = "GLOBAL"
-name = "g_query_filter_extra2"
+name = "gm_FilterOwnerSlot"
 type = "short"
 section = ".data"
 size = 2
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:24+00:00"
 
 ["GOLDDE.0x00643900"]
 kind = "GLOBAL"
-name = "g_query_filter_extra1"
+name = "gm_FilterBuildingId"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:15+00:00"
 
 ["GOLDDE.0x0071d0a4"]
 kind = "GLOBAL"
@@ -35049,21 +35049,21 @@ updated_at = "2026-12-15T10:22:46+00:00"
 
 ["GOLDDE.0x006438fc"]
 kind = "GLOBAL"
-name = "g_filter_extra5"
+name = "gm_FilterBuildingType"
 type = "unsigned char"
 section = ".data"
 size = 1
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:06+00:00"
 
 ["GOLDDE.0x00643906"]
 kind = "GLOBAL"
-name = "g_query_filter_extra3"
+name = "gm_FilterBuildingSlot"
 type = "short"
 section = ".data"
 size = 2
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:25:33+00:00"
 
 ["GOLDDE.0x0071d8d4"]
 kind = "GLOBAL"
@@ -125021,26 +125021,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x1002dcdc"]
 storage_kind = "object"
-link_symbol = "_g_filter_extra5"
+link_symbol = "_gm_FilterBuildingType"
 type = "unsigned char"
-name = "g_filter_extra5"
+name = "gm_FilterBuildingType"
 size = 1
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_filter_extra5, 1 B). Referenced by 3 German reloc(s) (first 0x100157a8)."
+note = "Placed at the reference VA in the German server raw link, 1 bytes from spiel_data.c.obj."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dcdc".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "b1bf25dc5d7c59ee930fe8bb67c3cee024b46d4586f57da04eab1636990adca8"
-definition_hash = "b081288e211165e72c859e9bd17f933aa6814e191f3c707a8e761598d070e332"
+status = "EXACT"
+input_hash = "1e2880889dc55511cbd14827f8364228537e85950e1f72463c66915ed361aded"
+definition_hash = "1aca34d9c45448bad61eb73e08d66f64a0482781e34130015c4221531ab08159"
 built_va = "0x1002dcdc"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-15T10:26:41+00:00"
 ["SERVERDE.0x1002dcdd"]
 storage_kind = "span"
 type = "unsigned char[3]"
@@ -125048,9 +125048,9 @@ name = "pad_data_1002dcdd"
 size = 3
 section = ".data"
 kind = "DATA"
-note = "Evidenced 3-byte zero alignment pad between g_filter_extra5 and g_query_filter_extra1 (0x1002dce0)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+note = "Three zero alignment bytes between gm_FilterBuildingType and gm_FilterBuildingId."
+updated_by = "data"
+updated_at = "2026-12-15T10:26:44+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dcdd".verification]
@@ -125063,92 +125063,92 @@ placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x1002dce0"]
 storage_kind = "object"
-link_symbol = "_g_query_filter_extra1"
+link_symbol = "_gm_FilterBuildingId"
 type = "int"
-name = "g_query_filter_extra1"
+name = "gm_FilterBuildingId"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_query_filter_extra1, 4 B). Referenced by 3 German reloc(s) (first 0x10015796)."
+note = "Placed at the reference VA in the German server raw link, 4 bytes from spiel_data.c.obj."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dce0".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "b828a1d4ce41e01575c73e851504ba51c48fb78b9272baefb73558ba38ae3b92"
-definition_hash = "05a09470d9f2b1949bd036480b418e295c366a161a2900427f4c069aee91f163"
+status = "EXACT"
+input_hash = "0558e0c8364bde61afc3fb1cb3b9cc1f838aace49a31c5ce11fccfcfc34ff71e"
+definition_hash = "818996438b15762af1fdb0a15f47a8f47972f7771285b5cc4b1c54411e591c56"
 built_va = "0x1002dce0"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-15T10:26:41+00:00"
 ["SERVERDE.0x1002dce4"]
 storage_kind = "object"
-link_symbol = "_g_query_filter_extra2"
+link_symbol = "_gm_FilterOwnerSlot"
 type = "short"
-name = "g_query_filter_extra2"
+name = "gm_FilterOwnerSlot"
 size = 2
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_query_filter_extra2, 2 B). Referenced by 4 German reloc(s) (first 0x1001578f)."
+note = "Placed at the reference VA in the German server raw link, 2 bytes from spiel_data.c.obj."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dce4".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "ba833e6a48c23faa4c16061c90b1e4b9e8019034ea57d14f7dac39d967ec7acd"
-definition_hash = "df1db6abe1baaafc595b54b5d77ccaeb1dad8a4fc088229710a75801f03639b8"
+status = "EXACT"
+input_hash = "0bc40dd4d7206d268b135cd63a9b11e745603ebdeb06382af84ec6fe8ca5de10"
+definition_hash = "24201de22870f80847097a5921d9e51dd6aa9926a1ad70ec10a9e1b45abab80c"
 built_va = "0x1002dce4"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-15T10:26:41+00:00"
 ["SERVERDE.0x1002dce6"]
 storage_kind = "object"
-link_symbol = "_g_query_filter_extra3"
+link_symbol = "_gm_FilterBuildingSlot"
 type = "short"
-name = "g_query_filter_extra3"
+name = "gm_FilterBuildingSlot"
 size = 2
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_query_filter_extra3, 2 B). Referenced by 3 German reloc(s) (first 0x100157dd)."
+note = "Placed at the reference VA in the German server raw link, 2 bytes from spiel_data.c.obj."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dce6".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "6b974e94847b4b94516f1dffb76adfb0039720f18d9d6ac3363e98891043fd59"
-definition_hash = "b2d36f3272bdd1f52a8f55772375e8812566f07f5f8a9a4c8c3ef86430377e09"
+status = "EXACT"
+input_hash = "cbed35f6c3817809a12f434eadc2ae85ffcd7c314f053ec9faf4a416bd569d72"
+definition_hash = "6c017feba6de08130cddd55482f3b84cdcd5388b33800f713f45864c31cb3bfc"
 built_va = "0x1002dce6"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-15T10:26:41+00:00"
 ["SERVERDE.0x1002dce8"]
 storage_kind = "object"
-link_symbol = "_g_query_filter_extra4"
+link_symbol = "_gm_FilterBuildingCategory"
 type = "unsigned char"
-name = "g_query_filter_extra4"
+name = "gm_FilterBuildingCategory"
 size = 1
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_query_filter_extra4, 1 B). Referenced by 3 German reloc(s) (first 0x10015787)."
+note = "Placed at the reference VA in the German server raw link, 1 bytes from spiel_data.c.obj."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T10:26:41+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dce8".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "5144f3829fe2bdb2095adfd399e775e66bc0937f7e916c3460905403adc7c326"
-definition_hash = "bf3cd668fc6dd642c81d5fc71e5e41ebead54bf1b06328cf68e0dc9a36e14e05"
+status = "EXACT"
+input_hash = "c0a23882ec29c490cbd70135c97ed86b1e04b58926d95aa414c28ed4f506d8d0"
+definition_hash = "fa4e3c6b9529a459ca0a8613abb171a6c63824a9eea8093faff67094f6188e8a"
 built_va = "0x1002dce8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-15T10:26:41+00:00"
 ["SERVERDE.0x1002dce9"]
 storage_kind = "span"
 type = "unsigned char[3]"
@@ -125156,9 +125156,9 @@ name = "pad_data_1002dce9"
 size = 3
 section = ".data"
 kind = "DATA"
-note = "Evidenced 3-byte zero alignment pad between g_query_filter_extra4 and gm_QueryFilterMaxId (0x1002dcec)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+note = "Three zero alignment bytes between gm_FilterBuildingCategory and gm_QueryFilterMaxId."
+updated_by = "data"
+updated_at = "2026-12-15T10:26:44+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dce9".verification]

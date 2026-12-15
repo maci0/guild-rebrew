@@ -7,9 +7,9 @@
 
 /* Player Slot structure - handles player state and data */
 typedef struct PlayerSlot {
-    unsigned int flags;
-    unsigned int id;
-    unsigned char data[0x26425C]; /* Total size 0x264264 */
+	unsigned int flags;
+	unsigned int id;
+	unsigned char data[0x26425C]; /* Total size 0x264264 */
 } PlayerSlot;
 
 /* --- Linked-list node (0x43 bytes, 1-byte packed) ---
@@ -71,12 +71,12 @@ typedef struct LinkedNode {
  * `int entity_id` to offset 4 and every field after it moves. */
 #pragma pack(push, 1)
 typedef struct EntityQueryRecord {
-    char type;                 /* +0x00  0 = free; category via gm_GetBuildingTypeCategory */
-    int entity_id;             /* +0x01  matched against an id by spiel6 / spiel_dumpD */
-    char pad_05[0x20];
-    unsigned short filter_25;  /* +0x25  g_query_filter_extra2 compare */
-    unsigned short slot_index; /* +0x27  index into g_slot_table, scaled by 0x21c */
-    char pad_29[0x80];
+	char type;     /* +0x00  0 = free; category via gm_GetBuildingTypeCategory */
+	int entity_id; /* +0x01  matched against an id by spiel6 / spiel_dumpD */
+	char pad_05[0x20];
+	unsigned short filter_25;  /* +0x25  gm_FilterOwnerSlot compare */
+	unsigned short slot_index; /* +0x27  index into g_slot_table, scaled by 0x21c */
+	char pad_29[0x80];
 } EntityQueryRecord;
 #pragma pack(pop)
 
@@ -88,8 +88,8 @@ typedef struct EntityQueryRecord {
 /* SIZE 0x15 */
 #pragma pack(push, 1)
 typedef struct BuildingDefaults {
-    unsigned char building_type;    /* +0x00 */
-    unsigned short object_ids[10];  /* +0x01 */
+	unsigned char building_type;   /* +0x00 */
+	unsigned short object_ids[10]; /* +0x01 */
 } BuildingDefaults;
 #pragma pack(pop)
 

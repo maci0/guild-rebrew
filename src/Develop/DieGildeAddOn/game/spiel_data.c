@@ -274,15 +274,15 @@ unsigned char g_spiel_byte_table[16] = {
 
 /* Entity query filter defaults (gm_ff_Objekt, gm_StartFilteredEntitySearch,
  * gm_NextEntityQueryMatch, spiel_dumpD.c); 0xff / -1 / 0x7fff mean "any". */
-unsigned char g_filter_extra5 = 0xff;
+unsigned char gm_FilterBuildingType = 0xff;
 
-int g_query_filter_extra1 = -1;
+int gm_FilterBuildingId = -1;
 
-short g_query_filter_extra2 = 0x7fff;
+short gm_FilterOwnerSlot = 0x7fff;
 
-short g_query_filter_extra3 = 0x7fff;
+short gm_FilterBuildingSlot = 0x7fff;
 
-unsigned char g_query_filter_extra4 = 0xff;
+unsigned char gm_FilterBuildingCategory = 0xff;
 
 int g_query_filter_max_id = 0x7fff;
 

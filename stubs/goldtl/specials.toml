@@ -196,25 +196,25 @@ impl = "int g_6a2c00 = -1;"
 [specials.g_6a9b9c]
 impl = "int g_6a9b9c = -1;"
 
-# Native initial value measured at reference row g_query_filter_extra1 (first bytes: ff ff ff ff).
-[specials.g_query_filter_extra1]
-impl = "int g_query_filter_extra1 = -1;"
+# Native initial value measured at reference row gm_FilterBuildingId (first bytes: ff ff ff ff).
+[specials.gm_FilterBuildingId]
+impl = "int gm_FilterBuildingId = -1;"
 
-# Native initial value measured at reference row g_query_filter_extra2 (first bytes: ff 7f).
-[specials.g_query_filter_extra2]
-impl = "short g_query_filter_extra2 = 32767;"
+# Native initial value measured at reference row gm_FilterOwnerSlot (first bytes: ff 7f).
+[specials.gm_FilterOwnerSlot]
+impl = "short gm_FilterOwnerSlot = 32767;"
 
-# Native initial value measured at reference row g_query_filter_extra3 (first bytes: ff 7f).
-[specials.g_query_filter_extra3]
-impl = "short g_query_filter_extra3 = 32767;"
+# Native initial value measured at reference row gm_FilterBuildingSlot (first bytes: ff 7f).
+[specials.gm_FilterBuildingSlot]
+impl = "short gm_FilterBuildingSlot = 32767;"
 
-# Native initial value measured at reference row g_filter_extra5 (first bytes: ff).
-[specials.g_filter_extra5]
-impl = "unsigned char g_filter_extra5 = 255;"
+# Native initial value measured at reference row gm_FilterBuildingType (first bytes: ff).
+[specials.gm_FilterBuildingType]
+impl = "unsigned char gm_FilterBuildingType = 255;"
 
-# Native initial value measured at reference row g_query_filter_extra4 (first bytes: ff).
-[specials.g_query_filter_extra4]
-impl = "unsigned char g_query_filter_extra4 = 255;"
+# Native initial value measured at reference row gm_FilterBuildingCategory (first bytes: ff).
+[specials.gm_FilterBuildingCategory]
+impl = "unsigned char gm_FilterBuildingCategory = 255;"
 
 # Comparison-only capacity from observed access; native storage ownership is unresolved.
 [specials.g_68da68]

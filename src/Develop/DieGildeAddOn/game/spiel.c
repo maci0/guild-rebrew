@@ -28,7 +28,7 @@ extern int gm_FilterTextDest;
 extern char gm_FilterAllowAny;
 extern char gm_FilterAtStart;
 extern int gm_FilterSearchCount;
-extern unsigned char* g_query_filter_base;
+extern unsigned char* gm_FilterCursor;
 #include "../../game_structs.h"
 #include "entity.h"
 #include "game_data.h"
@@ -65,15 +65,15 @@ char* gm_AllocateObjectSlot(void);
 short* gm_ResolveParentEntity(short*);
 int sprintf(char* buffer, const char* format, ...);
 
-extern unsigned char g_filter_extra5;
+extern unsigned char gm_FilterBuildingType;
 
-extern int g_query_filter_extra1;
+extern int gm_FilterBuildingId;
 
-extern short g_query_filter_extra2;
+extern short gm_FilterOwnerSlot;
 
-extern short g_query_filter_extra3;
+extern short gm_FilterBuildingSlot;
 
-extern unsigned char g_query_filter_extra4;
+extern unsigned char gm_FilterBuildingCategory;
 
 void gv_Free3Fields(void* param);
 unsigned short* gm_SetupEntityQuery(unsigned char*);
@@ -2703,7 +2703,7 @@ void* gm_FindKind47ByOwner(int owner)
  *     no-flag advance loop made msvc6 merge every `return 0` into one far
  *     block; without it each entry guard keeps its own inline
  *     `xor eax,eax; pop esi; ret`, as in the reference.
- *   - Both pre-scan loops walk g_query_filter_base itself, and the local is
+ *   - Both pre-scan loops walk gm_FilterCursor itself, and the local is
  *     read from it afterwards.  With a local cursor msvc6 hoisted the global
  *     load above the flag test and threaded the flag-49 loop's exit.
  *   - The scan loop is `while (match == 0)`, so its back edge is the
@@ -2733,19 +2733,19 @@ void* gm_FindNextFilteredEntity(void)
 	}
 	if (gm_FilterAtStart != 0) {
 		gm_FilterAtStart = 0;
-		while (g_query_filter_base < end) {
-			if (*g_query_filter_base != 0) {
+		while (gm_FilterCursor < end) {
+			if (*gm_FilterCursor != 0) {
 				break;
 			}
-			g_query_filter_base += 0xa9;
+			gm_FilterCursor += 0xa9;
 		}
 	}
 	else {
 		do {
-			g_query_filter_base += 0xa9;
-		} while (g_query_filter_base < end && *g_query_filter_base == 0);
+			gm_FilterCursor += 0xa9;
+		} while (gm_FilterCursor < end && *gm_FilterCursor == 0);
 	}
-	list_head = g_query_filter_base;
+	list_head = gm_FilterCursor;
 	if (list_head >= end) {
 		return 0;
 	}
@@ -2753,8 +2753,8 @@ void* gm_FindNextFilteredEntity(void)
 		if (gm_FilterAllowAny != 0) {
 			match = 1;
 		}
-		if (g_filter_extra5 != 0xff) {
-			if (*list_head == g_filter_extra5) {
+		if (gm_FilterBuildingType != 0xff) {
+			if (*list_head == gm_FilterBuildingType) {
 				match = 1;
 			}
 			else {
@@ -2762,8 +2762,8 @@ void* gm_FindNextFilteredEntity(void)
 				goto counted;
 			}
 		}
-		if (g_query_filter_extra1 != -1) {
-			if (*(int*) (list_head + 1) == g_query_filter_extra1) {
+		if (gm_FilterBuildingId != -1) {
+			if (*(int*) (list_head + 1) == gm_FilterBuildingId) {
 				match = 1;
 			}
 			else {
@@ -2771,8 +2771,8 @@ void* gm_FindNextFilteredEntity(void)
 				goto counted;
 			}
 		}
-		if (g_query_filter_extra2 != 0x7fff) {
-			if (*(short*) (list_head + 0x25) == g_query_filter_extra2) {
+		if (gm_FilterOwnerSlot != 0x7fff) {
+			if (*(short*) (list_head + 0x25) == gm_FilterOwnerSlot) {
 				match = 1;
 			}
 			else {
@@ -2780,8 +2780,8 @@ void* gm_FindNextFilteredEntity(void)
 				goto counted;
 			}
 		}
-		if (g_query_filter_extra3 != 0x7fff) {
-			if (*(short*) (list_head + 0x27) == g_query_filter_extra3) {
+		if (gm_FilterBuildingSlot != 0x7fff) {
+			if (*(short*) (list_head + 0x27) == gm_FilterBuildingSlot) {
 				match = 1;
 			}
 			else {
@@ -2789,17 +2789,17 @@ void* gm_FindNextFilteredEntity(void)
 				goto counted;
 			}
 		}
-		if (g_query_filter_extra4 != 0xff) {
+		if (gm_FilterBuildingCategory != 0xff) {
 			match =
 				(*(unsigned char*) ((char*) g_entity_type_table + *list_head + *list_head * 588) ==
-				 g_query_filter_extra4);
+				 gm_FilterBuildingCategory);
 		}
 	counted:
 		gm_FilterSearchCount++;
 		if (match == 0) {
 			while (*list_head == 0 || 1) {
 				list_head += 0xa9;
-				g_query_filter_base = list_head;
+				gm_FilterCursor = list_head;
 				if (list_head >= end) {
 					break;
 				}
@@ -2813,15 +2813,15 @@ void* gm_FindNextFilteredEntity(void)
 		}
 	}
 	if (match == 0) {
-		g_query_filter_base = 0;
+		gm_FilterCursor = 0;
 		list_head = 0;
 	}
 	return list_head;
 }
 #pragma intrinsic(memcpy, memset, strcpy)
 /* Initializes the filter state from a list of (type, value) vararg pairs.
- * Type 0 = extra5 (byte), 1 = extra1 (int), 2 = dynasty string copy,
- * 3 = extra2 (short), 4 = extra3 (short), 5 = extra4 (byte), 6 = field_48.
+ * Tags 0 and 1 select building type and ID. Tag 2 copies text.
+ * Tags 3 through 5 select owner slot, linked slot and prototype category. Tag 6 allows any.
  * Returns the first filtered entity. */
 /* ADDRESS: GOLDDE 0x004ef360 */
 /* ADDRESS: SERVERDE 0x10015870 */
@@ -2834,12 +2834,12 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 		return (unsigned short*) 0;
 	}
 
-	g_filter_extra5 = 0xff;
-	g_query_filter_extra1 = -1;
+	gm_FilterBuildingType = 0xff;
+	gm_FilterBuildingId = -1;
 	gm_FilterTextDest = 0;
-	g_query_filter_extra2 = 0x7fff;
-	g_query_filter_extra3 = 0x7fff;
-	g_query_filter_extra4 = 0xff;
+	gm_FilterOwnerSlot = 0x7fff;
+	gm_FilterBuildingSlot = 0x7fff;
+	gm_FilterBuildingCategory = 0xff;
 	gm_FilterAtStart = 1;
 	gm_FilterSearchCount = 0;
 	gm_FilterAllowAny = 0;
@@ -2854,11 +2854,11 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 			ftype = *(unsigned char*) arg_ptr;
 			switch (ftype) {
 			case 0:
-				g_filter_extra5 = *(char*) (arg_ptr + 1);
+				gm_FilterBuildingType = *(char*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 1:
-				g_query_filter_extra1 = *(arg_ptr + 1);
+				gm_FilterBuildingId = *(arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 2:
@@ -2866,15 +2866,15 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 				strcpy((char*) gm_FilterTextDest, *(char**) arg_ptr);
 				break;
 			case 3:
-				g_query_filter_extra2 = *(short*) (arg_ptr + 1);
+				gm_FilterOwnerSlot = *(short*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 4:
-				g_query_filter_extra3 = *(short*) (arg_ptr + 1);
+				gm_FilterBuildingSlot = *(short*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 5:
-				g_query_filter_extra4 = *(char*) (arg_ptr + 1);
+				gm_FilterBuildingCategory = *(char*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 6:
@@ -2886,7 +2886,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 		}
 	}
 
-	g_query_filter_base = g_entity_ptr;
+	gm_FilterCursor = g_entity_ptr;
 	return (unsigned short*) gm_FindNextFilteredEntity();
 }
 /* ADDRESS: GOLDDE 0x004ef480 */

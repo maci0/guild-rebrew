@@ -2277,7 +2277,7 @@ const float g_player_trait_ranges[1] = {0};
 int gm_MarketDefaults[2720] = {0};
 unsigned short* g_query_base = 0;
 int gm_ObjectQueryVisitedCount = 0;
-unsigned char* g_query_filter_base = 0;
+unsigned char* gm_FilterCursor = 0;
 int g_query_filter_max_id = 0;
 int g_query_filter_owner = 0;
 unsigned short g_query_filter_type = 0;
@@ -4330,15 +4330,15 @@ int g_14b5e14 = 0;
 
 int g_14b5e18 = 0;
 
-unsigned char g_filter_extra5 = 255;
+unsigned char gm_FilterBuildingType = 255;
 
-int g_query_filter_extra1 = -1;
+int gm_FilterBuildingId = -1;
 
-short g_query_filter_extra2 = 32767;
+short gm_FilterOwnerSlot = 32767;
 
-short g_query_filter_extra3 = 32767;
+short gm_FilterBuildingSlot = 32767;
 
-unsigned char g_query_filter_extra4 = 255;
+unsigned char gm_FilterBuildingCategory = 255;
 
 int int_67769c[] = {0};
 
