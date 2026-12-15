@@ -2347,13 +2347,13 @@ void srv_InitBuildingTypeTable(void)
 float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
 {
 	float v;
-	Rec18_68da68 v9;
-	unsigned int v10[9];
+	Rec18_68da68 target_role_template;
+	unsigned int law_entry_words[9];
 	float bonus;
 	int i;
 	int j;
 	int code;
-	int v7;
+	int actor_rank_flags_or_code;
 	int* tbl;
 
 	i = amt_GetOfficeGroup(*(unsigned char*) (target + 0x166));
@@ -2391,23 +2391,23 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 		code = (code & 0x200) ? 0x23 : 0;
 	}
 	if (code != 0) {
-		v7 = *(int*) (actor + 0x1cc);
-		if (v7 & 0x1000) {
-			v7 = 0x26;
+		actor_rank_flags_or_code = *(int*) (actor + 0x1cc);
+		if (actor_rank_flags_or_code & 0x1000) {
+			actor_rank_flags_or_code = 0x26;
 		}
-		else if (v7 & 0x2000) {
-			v7 = 0x27;
+		else if (actor_rank_flags_or_code & 0x2000) {
+			actor_rank_flags_or_code = 0x27;
 		}
-		else if (v7 & 0x800) {
-			v7 = 0x25;
+		else if (actor_rank_flags_or_code & 0x800) {
+			actor_rank_flags_or_code = 0x25;
 		}
-		else if (v7 & 0x400) {
-			v7 = 0x24;
+		else if (actor_rank_flags_or_code & 0x400) {
+			actor_rank_flags_or_code = 0x24;
 		}
 		else {
-			v7 = (v7 & 0x200) ? 0x23 : 0;
+			actor_rank_flags_or_code = (actor_rank_flags_or_code & 0x200) ? 0x23 : 0;
 		}
-		if (v7 == 0) {
+		if (actor_rank_flags_or_code == 0) {
 			j = 0;
 			tbl = (int*) OFFICE_RANK_BASE;
 			do {
@@ -2425,10 +2425,10 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 		}
 	}
 	if (includeRoleBonus != 0) {
-		amt_GetRoleTemplate(*(unsigned char*) (target + 0x166), &v9);
-		gm_GetLawEntry(2, v10);
-		bonus = *(float*) ((char*) &v9 + 0x14);
-		if (v10[6] == 2) {
+		amt_GetRoleTemplate(*(unsigned char*) (target + 0x166), &target_role_template);
+		gm_GetLawEntry(2, law_entry_words);
+		bonus = *(float*) ((char*) &target_role_template + 0x14);
+		if (law_entry_words[6] == 2) {
 			bonus = bonus * 0.75f;
 		}
 		if (*(char*) (actor + 0xc) == *(char*) (target + 0xc)) {

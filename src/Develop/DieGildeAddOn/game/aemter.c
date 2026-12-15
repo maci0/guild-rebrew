@@ -60,7 +60,7 @@ int amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out);
 #if defined(REBREW_SERVER)
 extern void LogMessageInternal(const char* module, unsigned int line, const char* text, int type);
 extern char* g_entity_type_table;
-unsigned char* gm_StartFilteredEntitySearch(int a, int b, int kind);
+unsigned char* gm_StartFilteredEntitySearch(int filter_count, int filter_tag, int filter_value);
 int amt_GetSlotByRole(int role, OFFICE_SLOT* out);
 int amt_ListSlotsOfGroup(int group, int max, OFFICE_SLOT* out);
 int amt_IsNextRoleStep(unsigned char* entity, int role);
@@ -149,13 +149,13 @@ void amt_NotifyOfficeLost(void*, int);
 int cm_GetCommandStatus(int);
 void cm_StepCommandQueue(void);
 void cm_RequestCopyEntityData(int a, int b, int value, int flag);
-void cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
-void cm_BeginPacketFieldDelta(char* a1, int a2);
+void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
+void cm_BeginPacketFieldDelta(char* base, int entity_id);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestChangeBits(int handle, int a, int b, int c, int d);
 void gm_ModifyHealth(int id, int amount);
-void* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+void* gm_StartFilteredEntitySearch(int filter_count, int filter_tag, int filter_value);
 void* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);
@@ -310,7 +310,7 @@ typedef struct {
 
 int gm_MapZunftToBuildingCategory(int k);
 void gm_GenerateShuffledIndices(int a1, int* a2);
-char* gm_FindSlotById(int a1, int a2);
+char* gm_FindSlotById(int market_table_index, int item_id);
 float gm_CalcMarketSlotPriceByObjektId(int a1, int a2);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int d2_ShowModalMessageBox(char* text, int arg);

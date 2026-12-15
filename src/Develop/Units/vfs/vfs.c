@@ -296,9 +296,9 @@ int vfs_CompareFileKey(const char* a, const char** b)
 
 /* ADDRESS: GOLDTL 0x0042e680 */
 /* ADDRESS: GOLDDE 0x00428140 */
-int vfs_ComparePathNoCase(int a1, int* a2)
+int vfs_ComparePathNoCase(int lookup_path, int* entry_path)
 {
-	return strcmpi((const char*) a1, (const char*) *a2);
+	return strcmpi((const char*) lookup_path, (const char*) *entry_path);
 }
 #endif
 
@@ -575,7 +575,7 @@ void vfs_AddPath(
 /* ADDRESS: GOLD 0x0042f4d0 */
 /* ADDRESS: GOLDTL 0x0042ed00 */
 /* ADDRESS: GOLDDE 0x004287c0 */
-void vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, int a6, int a7)
+void vfs_AddFilePath(char* path, void* parent, int source, int stamp, int packed, int archive, int offset)
 {
 	char buf[0x100];
 	char part[0x100];
@@ -595,7 +595,7 @@ void vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, int a6, i
 			s = p + 1;
 			p = strchr(s, '/');
 		}
-		vfs_AddFile(s, (VFS_DIR*) node, (VFS_DIR*) a3, a4, a5, a6, a7);
+		vfs_AddFile(s, (VFS_DIR*) node, (VFS_DIR*) source, stamp, packed, archive, offset);
 	}
 }
 #endif

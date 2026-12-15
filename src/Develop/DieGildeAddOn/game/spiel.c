@@ -1539,10 +1539,7 @@ float gm_GetObjektPrice(int season, int id)
 	return g_const_neg_1_0;
 }
 
-/* Scans the per-entity slot table for an entry whose 16-bit id
- * matches arg2. Each entity owns 0x2a90 bytes at 0x1009b770,
- * holding 0x55 slots of 0x80 bytes; returns the matching slot
- * pointer or NULL. */
+/* Find the item in the market's 0x55 stock slots. */
 
 #if !defined(REBREW_SERVER)
 #include "season_slots.h"
@@ -1551,18 +1548,20 @@ float gm_GetObjektPrice(int season, int id)
 /* ADDRESS: SERVERDE 0x10014af0 */
 /* ADDRESS: GOLDTL 0x005027d0 */
 /* ADDRESS: GOLDDE 0x004ede10 */
-char* gm_FindSlotById(int arg1, int arg2)
+char* gm_FindSlotById(int market_table_index, int item_id)
 {
-	int i;
+	int slot_index;
 
-	for (i = 0; i < 0x55; i++) {
+	for (slot_index = 0; slot_index < 0x55; slot_index++) {
 #if defined(REBREW_SERVER)
-		if (*(unsigned short*) ((int) gm_SeasonalMarketTables + 0x10 + arg1 * 0x2a90 + i * 0x80) == arg2) {
-			return (char*) ((int) gm_SeasonalMarketTables + 0x10 + arg1 * 0x2a90 + i * 0x80);
+		if (*(unsigned short*) ((int) gm_SeasonalMarketTables + 0x10 + market_table_index * 0x2a90 +
+								slot_index * 0x80) == item_id) {
+			return (char*) ((int) gm_SeasonalMarketTables + 0x10 + market_table_index * 0x2a90 + slot_index * 0x80);
 		}
 #else
-		if (((MARKET_STOCK_SLOT*) (gm_MarketStockTable + arg1 * 0x2a90))[i].objekt_id == arg2) {
-			return (char*) &((MARKET_STOCK_SLOT*) (gm_MarketStockTable + arg1 * 0x2a90))[i];
+		if (((MARKET_STOCK_SLOT*) (gm_MarketStockTable + market_table_index * 0x2a90))[slot_index].objekt_id ==
+			item_id) {
+			return (char*) &((MARKET_STOCK_SLOT*) (gm_MarketStockTable + market_table_index * 0x2a90))[slot_index];
 		}
 #endif
 	}
