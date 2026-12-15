@@ -40844,3 +40844,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name nine audio track fields from stream timing, fade interpolation and queued playback. Recheck 15 type layouts after the shared header edit. All 39 function measurements agree, both English clients link, and both rebuilt server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name cutscene readiness packet fields and participant removal locals from their command arguments and entity lookups. Six client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name the client entity view's active cutscene ID from the matching entity slot and participant cleanup. Both English clients link, and both rebuilt server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.

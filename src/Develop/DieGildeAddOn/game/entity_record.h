@@ -178,7 +178,7 @@ typedef struct ENTITY_RECORD_VIEW {
 	int value_1ec;                         /* 0x1ec, 4 bytes: integer masked in item compatibility operation */
 	int value_1f0;                         /* 0x1f0, 4 bytes: flag field */
 	unsigned char unk_1f4[0x18];           /* 0x1f4..0x20b */
-	int value_20c;                         /* 0x20c, 4 bytes: observed integer */
+	int active_cutscene_id;                /* 0x20c, 4 bytes */
 	int relationship_id;                   /* 0x210, 4 bytes: relationship-matrix identifier */
 	unsigned char unk_214;                 /* 0x214, retained existing field */
 	unsigned char unk_215;                 /* 0x215, retained existing field */
