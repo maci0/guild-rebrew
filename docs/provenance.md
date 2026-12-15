@@ -40872,3 +40872,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name Gold sound bank unload accesses through the shared bank, slot, payload and voice layouts. The Gold function measurement agrees, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name the prioritized voice variation index and use the shared sample fields for type, payload and count checks. All six client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name voice startup and update values and use the shared sample fields for variation choice, playback data and last play time. All five client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
