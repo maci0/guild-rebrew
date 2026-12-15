@@ -79,15 +79,15 @@ extern short g_14ce8c0;
 extern short g_14ce8c2;
 extern short g_14cf900;
 extern short g_14cf902;
-extern int g_774a74;
-extern int g_774a6c;
-extern int g_774a70;
-extern int g_774a5c;
-extern int g_774a60;
-extern int g_774a50;
-extern int g_774a44;
-extern int g_774a54;
-extern int g_774a48;
+extern int d2_WindowDragActive;
+extern int d2_WindowDragStartMouseX;
+extern int d2_WindowDragStartMouseY;
+extern int d2_WindowDragStartWindowX;
+extern int d2_WindowDragStartWindowY;
+extern int d2_WindowDragSavedRightBound;
+extern int d2_WindowDragSavedBottomBound;
+extern int d2_WindowDragSavedLeftBound;
+extern int d2_WindowDragSavedTopBound;
 extern int g_6772c4;
 extern int g_6772bc;
 extern int g_6772c0;
@@ -108,44 +108,45 @@ int d2_UpdateWindowDrag(char* w)
 	int r;
 
 	r = 0;
-	if (g_14ce8e8 != 0 && g_774a74 == 0) {
+	if (g_14ce8e8 != 0 && d2_WindowDragActive == 0) {
 		g_6772c4 = 0;
-		g_774a74 = 1;
-		g_774a6c = (int) g_14ce8c0;
-		g_774a70 = (int) g_14ce8c2;
-		g_774a5c = *(int*) (w + 0x268);
-		g_774a60 = *(int*) (w + 0x258);
-		g_774a50 = g_6772bc;
-		g_774a44 = g_6772c0;
-		g_774a54 = g_6b5c80;
-		g_774a48 = g_6b5c84;
-		g_6b5c80 = g_774a6c - g_774a5c;
-		g_6772bc = g_778d24 - g_774a5c - 0x200 + g_774a6c;
-		g_6b5c84 = g_774a70 - g_774a60;
-		g_6772c0 = g_778d20 - g_774a60 - 0x168 + g_774a70;
+		d2_WindowDragActive = 1;
+		d2_WindowDragStartMouseX = (int) g_14ce8c0;
+		d2_WindowDragStartMouseY = (int) g_14ce8c2;
+		d2_WindowDragStartWindowX = *(int*) (w + 0x268);
+		d2_WindowDragStartWindowY = *(int*) (w + 0x258);
+		d2_WindowDragSavedRightBound = g_6772bc;
+		d2_WindowDragSavedBottomBound = g_6772c0;
+		d2_WindowDragSavedLeftBound = g_6b5c80;
+		d2_WindowDragSavedTopBound = g_6b5c84;
+		g_6b5c80 = d2_WindowDragStartMouseX - d2_WindowDragStartWindowX;
+		g_6772bc = g_778d24 - d2_WindowDragStartWindowX - 0x200 + d2_WindowDragStartMouseX;
+		g_6b5c84 = d2_WindowDragStartMouseY - d2_WindowDragStartWindowY;
+		g_6772c0 = g_778d20 - d2_WindowDragStartWindowY - 0x168 + d2_WindowDragStartMouseY;
 	}
 	else if (g_14ce8e8 == 0) {
-		if (g_774a74 != 0) {
-			g_6772c0 = g_774a44;
-			g_6b5c80 = g_774a54;
-			g_6772bc = g_774a50;
-			g_774a6c = 0;
-			g_774a70 = 0;
-			g_6b5c84 = g_774a48;
+		if (d2_WindowDragActive != 0) {
+			g_6772bc = d2_WindowDragSavedRightBound;
+			g_6772c0 = d2_WindowDragSavedBottomBound;
+			g_6b5c80 = d2_WindowDragSavedLeftBound;
+			d2_WindowDragStartMouseX = 0;
+			d2_WindowDragStartMouseY = 0;
+			g_6b5c84 = d2_WindowDragSavedTopBound;
 			g_6772c4 = 1;
 			io_SetMouseCursorPos(g_100f1e8, g_100f1ec);
-			g_774a74 = 0;
+			d2_WindowDragActive = 0;
 			return 0;
 		}
 		goto done;
 	}
-	dx = (int) (float) (g_14cf900 - g_774a6c);
-	dy = (int) (float) (g_14cf902 - g_774a70);
-	if (*(int*) (w + 0x268) != g_774a5c + dx || *(int*) (w + 0x258) != g_774a60 + dy) {
+	dx = (int) (float) (g_14cf900 - d2_WindowDragStartMouseX);
+	dy = (int) (float) (g_14cf902 - d2_WindowDragStartMouseY);
+	if (*(int*) (w + 0x268) != d2_WindowDragStartWindowX + dx ||
+		*(int*) (w + 0x258) != d2_WindowDragStartWindowY + dy) {
 		r = 1;
 	}
-	*(int*) (w + 0x268) = g_774a5c + dx;
-	*(int*) (w + 0x258) = g_774a60 + dy;
+	*(int*) (w + 0x268) = d2_WindowDragStartWindowX + dx;
+	*(int*) (w + 0x258) = d2_WindowDragStartWindowY + dy;
 done:
 	return r;
 }
