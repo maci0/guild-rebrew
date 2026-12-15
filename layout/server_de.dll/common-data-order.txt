@@ -24,11 +24,11 @@ g_const_neg_1_0
 g_const_0_0
 _real@3f800000
 vfs_ArchiveExtensions
-g_type_adjustments
-g_type_adjustments_count
-g_type_adjustments_secondary
-g_type_adjustments_secondary_count
-g_type_multipliers
+amt_OfficeFavorAdjustmentsByStat
+amt_OfficeFavorStatRowCount
+amt_OfficeFavorAdjustmentsByTitle
+amt_OfficeFavorTitleRowCount
+amt_OfficePayLawMultipliers
 _real@447a0000
 g_const_2
 _real@408f400000000000

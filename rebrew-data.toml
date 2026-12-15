@@ -11040,43 +11040,43 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025340"]
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
-name = "g_type_adjustments"
+name = "amt_OfficeFavorAdjustmentsByStat"
 kind = "GLOBAL"
-type = "const struct TypeAdjustment[15]"
+type = "const struct OfficeFavorRow[15]"
 size = 600
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
+note = "Fifteen rows keyed by the actor's mapped stat. Native client office favor functions index the nine values by target office group."
+status = "EXACT"
 
 ["SERVER.0x10025340".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "9566ef47c40d03db7f5db918d9e85c830b48ea66769485f39b30b3f76dce7cc4"
-definition_hash = "096d9aa85677ae070ccb69744deedd4179d7e35526d3a6ecaab8b39bbc13165b"
+definition_hash = "689e0695ac3424f28c4fc2dce16155c0d7e85473c7ecfca026bc47d8374fbf99"
+input_hash = "2f8d253c26d6efa5c5588bfa63a3fa0a086bd00c0ebaa2d77de2ef9ec1c58d5b"
 built_va = "0x10025340"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10025598"]
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
-name = "g_type_adjustments_count"
+name = "amt_OfficeFavorStatRowCount"
 kind = "GLOBAL"
 type = "const int"
 size = 4
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
+note = "Native office favor lookup bound for the stat-keyed table."
+status = "EXACT"
 
 ["SERVER.0x10025598".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "d8b30c92f24bedda1c198d34fc9500e8fcc5f9509f9c85584d3fc2e706541c50"
 definition_hash = "ae0e3a29ce0368bf8af250214188a5451bbd0bc2184c62f4384145dd375f4c6c"
+input_hash = "d8b30c92f24bedda1c198d34fc9500e8fcc5f9509f9c85584d3fc2e706541c50"
 built_va = "0x10025598"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1002559c"]
 file = "src/crt_region/section_spans.c"
@@ -11101,63 +11101,63 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100255a0"]
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
-name = "g_type_adjustments_secondary"
+name = "amt_OfficeFavorAdjustmentsByTitle"
 kind = "GLOBAL"
-type = "const struct TypeAdjustment[5]"
+type = "const struct OfficeFavorRow[5]"
 size = 200
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
+note = "Five rows keyed by title code. Native client office favor functions index the nine values by target office group."
+status = "EXACT"
 
 ["SERVER.0x100255a0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "ba1f433ce19e6ff919594a88678d9c053841cb37bcc2c2c2f6a07ad43cf1ebde"
-definition_hash = "d133a081776efae4b944230774b85115b050e35ecce78ec6199532e16534f6c3"
+definition_hash = "6a4d4a28902ac7c8c885aea51fe7cbad7778cbc9374bde556153956a61eb07c8"
+input_hash = "70e0ebe731257cade3330cb6045ee34e3e91ecba2ea3646babe36090f994a720"
 built_va = "0x100255a0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10025668"]
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
-name = "g_type_adjustments_secondary_count"
+name = "amt_OfficeFavorTitleRowCount"
 kind = "GLOBAL"
 type = "const int"
 size = 4
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
+note = "Native office favor lookup bound for the title-keyed table."
+status = "EXACT"
 
 ["SERVER.0x10025668".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "09b58b9bd36116320c352d867543d4ce4d27174ae08f04ada71f3ff1ab3dc5e9"
 definition_hash = "3ad17ee58b6398af322bf49cf6782cfc9fe93ced174ad5da614eb417310dd003"
+input_hash = "09b58b9bd36116320c352d867543d4ce4d27174ae08f04ada71f3ff1ab3dc5e9"
 built_va = "0x10025668"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1002566c"]
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
-name = "g_type_multipliers"
+name = "amt_OfficePayLawMultipliers"
 kind = "GLOBAL"
 type = "const float[5]"
 size = 20
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
+note = "Five pay multipliers indexed by law 15 in native client office and privilege pay calculations."
+status = "EXACT"
 
 ["SERVER.0x1002566c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "49840a053d96b692de58e5ec2a93ec8ccbe29994b2099f46e877577ddb487722"
 definition_hash = "8d29e8e6ab1f420ef24386a4fc3a0b8df29e220a1b45d7abb9ae41cf7c9fe130"
+input_hash = "49840a053d96b692de58e5ec2a93ec8ccbe29994b2099f46e877577ddb487722"
 built_va = "0x1002566c"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10025680"]
 file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
@@ -116030,9 +116030,9 @@ name = "pad_rdata_10024366"
 size = 2
 section = ".rdata"
 kind = "DATA"
-note = "Two-byte alignment pad between vfs_ArchiveExtensions and g_type_adjustments (0x10024368)."
+note = "Two-byte alignment pad between vfs_ArchiveExtensions and amt_OfficeFavorAdjustmentsByStat (0x10024368)."
 updated_by = "data"
-updated_at = "2026-12-15T07:34:37+00:00"
+updated_at = "2026-12-15T08:39:24+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024366".verification]
@@ -116045,48 +116045,46 @@ placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x10024368"]
 storage_kind = "object"
-link_symbol = "_g_type_adjustments"
-type = "const struct TypeAdjustment[15]"
-name = "g_type_adjustments"
+link_symbol = "_amt_OfficeFavorAdjustmentsByStat"
+type = "const struct OfficeFavorRow[15]"
+name = "amt_OfficeFavorAdjustmentsByStat"
 size = 600
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _g_type_adjustments, 600 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorAdjustmentsByStat, 600 B). Fifteen rows keyed by the actor's mapped stat. Native client office favor functions index the nine values by target office group."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024368".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "26e3c00c40a7e0f9d209b6a8f367859dea65ad4dc2b91067d69f79a32365ad9b"
-definition_hash = "86252f9697b1660ecbc80bcd72096e84300636a45c2220bebd050b219baf3901"
+definition_hash = "3248774770ab6802aada06f5e26aa851c521d30563319efb9322f79556c81dc1"
+input_hash = "71af4f80413c6a55bdc76e67a0019e0ff4599034978e3e5a2367bd2d4994479c"
 built_va = "0x10024368"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x100245c0"]
 storage_kind = "object"
-link_symbol = "_g_type_adjustments_count"
+link_symbol = "_amt_OfficeFavorStatRowCount"
 type = "const int"
-name = "g_type_adjustments_count"
+name = "amt_OfficeFavorStatRowCount"
 size = 4
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _g_type_adjustments_count, 4 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorStatRowCount, 4 B). Native office favor lookup bound for the stat-keyed table."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x100245c0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "52637696ced43522439015bfa299970c8b91c4a2e1d7736caca363353a7005e1"
-definition_hash = "3cc2c086778dde97c91adadd28ad6b030865c6ad42cb536d3fc978380bbcb1e5"
+definition_hash = "d13cdb9502c4a8061fb9d67a614d5c6d0e96f8e634b70c45149995676197071b"
+input_hash = "58069e3df4e620457803b57ba408e8fda27692f9ffeba8960fdd98257cc20e54"
 built_va = "0x100245c0"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x100245c4"]
 storage_kind = "span"
 type = "unsigned char[4]"
@@ -116094,9 +116092,9 @@ name = "pad_rdata_100245c4"
 size = 4
 section = ".rdata"
 kind = "DATA"
-note = "Evidenced 4-byte zero alignment pad between g_type_adjustments_count and g_type_adjustments_secondary (0x100245c8)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+note = "Evidenced 4-byte zero alignment pad between amt_OfficeFavorStatRowCount and amt_OfficeFavorAdjustmentsByTitle (0x100245c8)."
+updated_by = "data"
+updated_at = "2026-12-15T08:39:24+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x100245c4".verification]
@@ -116109,70 +116107,67 @@ placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x100245c8"]
 storage_kind = "object"
-link_symbol = "_g_type_adjustments_secondary"
-type = "const struct TypeAdjustment[5]"
-name = "g_type_adjustments_secondary"
+link_symbol = "_amt_OfficeFavorAdjustmentsByTitle"
+type = "const struct OfficeFavorRow[5]"
+name = "amt_OfficeFavorAdjustmentsByTitle"
 size = 200
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _g_type_adjustments_secondary, 200 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorAdjustmentsByTitle, 200 B). Five rows keyed by title code. Native client office favor functions index the nine values by target office group."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x100245c8".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "0c06f0fc6a85004865a5e4b76b7b690287221833c1bfd04f5a164d5618af3ca3"
-definition_hash = "3404daf8c4b4e49bcd4600dd5470476a02a577a20e95607868ad1800d504f979"
+definition_hash = "cdb69317a9d8af31e708975700cb4ff2cf77b78f5ef06e9b7973e65874a877aa"
+input_hash = "1f9ef0f172f552a609c6c131b79b715449dd6a33d8d550b8519f4da389536b5d"
 built_va = "0x100245c8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x10024690"]
 storage_kind = "object"
-link_symbol = "_g_type_adjustments_secondary_count"
+link_symbol = "_amt_OfficeFavorTitleRowCount"
 type = "const int"
-name = "g_type_adjustments_secondary_count"
+name = "amt_OfficeFavorTitleRowCount"
 size = 4
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _g_type_adjustments_secondary_count, 4 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficeFavorTitleRowCount, 4 B). Native office favor lookup bound for the title-keyed table."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024690".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "de8135a4e21e217dc3b4289b9eefe0f52ddad4ac0a461535d3ceabf6fc90b1a7"
-definition_hash = "a07e44451ca9fbd8bfdcce73bded9e6d4062e88ab92594439063b1c909671708"
+definition_hash = "35aa58f6c91c14438954e4bb83a72dd6d30e75ca5f1ab8e3a1fb61b0cb30ff78"
+input_hash = "2a60cd9b9a6c89e2aa69af3341ebdfdbe4ef193405f50b869148f72b92d07eac"
 built_va = "0x10024690"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x10024694"]
 storage_kind = "object"
-link_symbol = "_g_type_multipliers"
+link_symbol = "_amt_OfficePayLawMultipliers"
 type = "const float[5]"
-name = "g_type_multipliers"
+name = "amt_OfficePayLawMultipliers"
 size = 20
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/type_adjustments.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _g_type_multipliers, 20 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/type_adjustments.c (obj:type_adjustments.c.obj .rdata, _amt_OfficePayLawMultipliers, 20 B). Five pay multipliers indexed by law 15 in native client office and privilege pay calculations."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:40:15+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024694".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "f9c2b2e4849a43a577d4bfcd4e1e9065ae3f01e0431a60e0d66ee7b3984c6786"
-definition_hash = "afb2ea7c18a444f3ce5f8e777379280d3be0c1a6a42ec791e767157e9f16a276"
+definition_hash = "f4309cec58e7a84e5c3ab74b37cbdf7ebc138bffa8049c0d9d8fe1bd87fb6be9"
+input_hash = "dd650023b3ac8a2cfe3451a9b1bcc66d6ad949a37e7b42739efc336a99084b61"
 built_va = "0x10024694"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x100246ac"]
 storage_kind = "span"
 type = "unsigned char[4]"
@@ -136022,3 +136017,135 @@ input_hash = "0a8bd52d7ef64f33e28dc98c9d4d5b94f76c4800bd51869fb412843be2aaa74c"
 built_va = "0x100a58e0"
 placement_method = "link-symbol"
 writer = "verify"
+
+["GOLD.0x005edc90"]
+name = "amt_OfficeFavorAdjustmentsByStat"
+type = "const struct OfficeFavorRow[15]"
+size = 600
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "15 rows at 40-byte stride. The actor's mapped stat selects a row, and the target office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDTL.0x00664f38"]
+name = "amt_OfficeFavorAdjustmentsByStat"
+type = "const struct OfficeFavorRow[15]"
+size = 600
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "15 rows at 40-byte stride. The actor's mapped stat selects a row, and the target office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDDE.0x00617e20"]
+name = "amt_OfficeFavorAdjustmentsByStat"
+type = "const struct OfficeFavorRow[15]"
+size = 600
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "15 rows at 40-byte stride. The actor's mapped stat selects a row, and the target office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLD.0x005edee8"]
+name = "amt_OfficeFavorStatRowCount"
+type = "const int"
+size = 4
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Value 15. The native favor scan compares its cursor to this address as the exclusive end of the stat table. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDTL.0x00665190"]
+name = "amt_OfficeFavorStatRowCount"
+type = "const int"
+size = 4
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Value 15. The native favor scan compares its cursor to this address as the exclusive end of the stat table. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDDE.0x00618078"]
+name = "amt_OfficeFavorStatRowCount"
+type = "const int"
+size = 4
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Value 15. The native favor scan compares its cursor to this address as the exclusive end of the stat table. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLD.0x005edef0"]
+name = "amt_OfficeFavorAdjustmentsByTitle"
+type = "const struct OfficeFavorRow[5]"
+size = 200
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Five rows keyed by target title codes 35 through 39. The actor's office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDTL.0x00665198"]
+name = "amt_OfficeFavorAdjustmentsByTitle"
+type = "const struct OfficeFavorRow[5]"
+size = 200
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Five rows keyed by target title codes 35 through 39. The actor's office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDDE.0x00618080"]
+name = "amt_OfficeFavorAdjustmentsByTitle"
+type = "const struct OfficeFavorRow[5]"
+size = 200
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Five rows keyed by target title codes 35 through 39. The actor's office group selects a value. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLD.0x005edfb8"]
+name = "amt_OfficeFavorTitleRowCount"
+type = "const int"
+size = 4
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDTL.0x00665260"]
+name = "amt_OfficeFavorTitleRowCount"
+type = "const int"
+size = 4
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLDDE.0x00618148"]
+name = "amt_OfficeFavorTitleRowCount"
+type = "const int"
+size = 4
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
+updated_by = "data"
+updated_at = "2026-12-15T08:40:15+00:00"

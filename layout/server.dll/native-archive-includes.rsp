@@ -45,9 +45,9 @@
 /INCLUDE:_extra_lbits
 /INCLUDE:_vfs_ArchiveExtensions
 /INCLUDE:_unz_copyright
-/INCLUDE:_g_type_multipliers
-/INCLUDE:_g_type_adjustments_secondary_count
-/INCLUDE:_g_type_adjustments_secondary
-/INCLUDE:_g_type_adjustments_count
-/INCLUDE:_g_type_adjustments
+/INCLUDE:_amt_OfficePayLawMultipliers
+/INCLUDE:_amt_OfficeFavorTitleRowCount
+/INCLUDE:_amt_OfficeFavorAdjustmentsByTitle
+/INCLUDE:_amt_OfficeFavorStatRowCount
+/INCLUDE:_amt_OfficeFavorAdjustmentsByStat
 /INCLUDE:__imp__AllocConsole@0

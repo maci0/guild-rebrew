@@ -20,11 +20,11 @@ base_length
 base_dist
 unz_copyright
 vfs_ArchiveExtensions
-g_type_adjustments
-g_type_adjustments_count
-g_type_adjustments_secondary
-g_type_adjustments_secondary_count
-g_type_multipliers
+amt_OfficeFavorAdjustmentsByStat
+amt_OfficeFavorStatRowCount
+amt_OfficeFavorAdjustmentsByTitle
+amt_OfficeFavorTitleRowCount
+amt_OfficePayLawMultipliers
 _real@4@4008fa00000000000000
 g_const_2
 _real@8@4008fa00000000000000

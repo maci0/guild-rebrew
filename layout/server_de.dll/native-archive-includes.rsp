@@ -28,11 +28,11 @@
 /INCLUDE:_unz_copyright
 /INCLUDE:_vfs_ArchiveExtensions
 /INCLUDE:_mark
-/INCLUDE:_g_type_adjustments
-/INCLUDE:_g_type_adjustments_count
-/INCLUDE:_g_type_adjustments_secondary
-/INCLUDE:_g_type_adjustments_secondary_count
-/INCLUDE:_g_type_multipliers
+/INCLUDE:_amt_OfficeFavorAdjustmentsByStat
+/INCLUDE:_amt_OfficeFavorStatRowCount
+/INCLUDE:_amt_OfficeFavorAdjustmentsByTitle
+/INCLUDE:_amt_OfficeFavorTitleRowCount
+/INCLUDE:_amt_OfficePayLawMultipliers
 /INCLUDE:_g_cost_rate_table
 /INCLUDE:_g_interval_values
 /INCLUDE:_g_output_adjustments
