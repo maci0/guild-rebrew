@@ -21,70 +21,85 @@ char* d3_FindTextureFrame(int, char);
 #define FLOOR_TEXTURE_FRAME_RATE 0x72
 #define FLOOR_TEXTURE_RECORD_SIZE 0x80
 #define FLOOR_TEXTURE_INDEX(exp) ((exp) >> 7)
+#define FLOOR_FRAME_COUNT(texture) (*(unsigned char*) ((texture) + FLOOR_TEXTURE_FRAME_COUNT))
+#define FLOOR_RATE_FLAGS(texture) (*(unsigned char*) ((texture) + FLOOR_TEXTURE_FRAME_RATE))
 #else
-#define FLOOR_TEXTURE_FRAME_COUNT 0x5c
-#define FLOOR_TEXTURE_FRAME_RATE 0x5e
-#define FLOOR_TEXTURE_RECORD_SIZE 0x70
+#include "Develop/Units/d3/d3_texture_tl.h"
+#define FLOOR_FRAME_COUNT(texture) (((D3_TEXTURE_TL*) (texture))->animation_frame_count)
+#define FLOOR_RATE_FLAGS(texture) (((D3_TEXTURE_TL*) (texture))->animation_rate_flags)
+#define FLOOR_TEXTURE_RECORD_SIZE ((int) sizeof(D3_TEXTURE_TL))
 #define FLOOR_TEXTURE_INDEX(exp) ((exp) / FLOOR_TEXTURE_RECORD_SIZE)
 #endif
+#define FLOOR_ANIMATION_RATE_MASK 0xf
+#define FLOOR_MATERIAL_STRIDE 0x158
+#define FLOOR_MATERIAL_LAST_UPDATE_OFFSET 0x150
+
 /* ADDRESS: GOLD 0x00442ed0 */
 /* ADDRESS: GOLDTL 0x00440670 */
 /* ADDRESS: GOLDDE 0x00439030 */
-void d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char* matList)
+void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material)
 {
-	char* e;
-	float dt;
-	float t[4];
-	int elapsed;
-	int i;
-	unsigned int c;
-	float di;
-	float* o;
-	if (count <= 0) {
+	char* base_texture;
+	float elapsed_ticks_float;
+	float wave_sample[4];
+	int elapsed_ticks;
+	int wave_index;
+	unsigned int remaining_materials;
+	float wave_position;
+	float* wave_output;
+	if (material_count <= 0) {
 		return;
 	}
-	c = count;
+	remaining_materials = material_count;
 	do {
-		e = *(char**) matList;
-		if (e != 0) {
-			if (*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_COUNT) > 0 &&
-				(*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_RATE) & 0xf) > 0) {
-				*(int*) (matList + 4) = d3_FindTextureVariant(
-					FLOOR_TEXTURE_INDEX((int) (e - d3_TextureBank)),
-					(time / d3_TextureFramePeriodByRate[*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_RATE) & 0xf]) %
-						*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_COUNT)
+		base_texture = *(char**) material;
+		if (base_texture != 0) {
+			if (FLOOR_FRAME_COUNT(base_texture) > 0 &&
+				(FLOOR_RATE_FLAGS(base_texture) & FLOOR_ANIMATION_RATE_MASK) > 0) {
+				*(int*) (material + 4) = d3_FindTextureVariant(
+					FLOOR_TEXTURE_INDEX((int) (base_texture - d3_TextureBank)),
+					(animation_time /
+					 d3_TextureFramePeriodByRate[FLOOR_RATE_FLAGS(base_texture) & FLOOR_ANIMATION_RATE_MASK]) %
+						FLOOR_FRAME_COUNT(base_texture)
 				);
 			}
 		}
-		elapsed = time - *(unsigned int*) (matList + 0x150);
-		if (elapsed > 0) {
-			dt = elapsed;
-			*(float*) (matList + 0x148) = fmod(dt * *(float*) (matList + 0xc) + *(float*) (matList + 0x148), 1.0);
-			*(float*) (matList + 0x14c) = fmod(dt * *(float*) (matList + 0x10) + *(float*) (matList + 0x14c), 1.0);
-			for (i = 0; i < 4; i++) {
-				*(float*) (matList + 0x138 + i * 4) = fmod(
-					dt * *(float*) (matList + 0x18 + i * 4) + *(float*) (matList + 0x138 + i * 4),
+		elapsed_ticks = animation_time - *(unsigned int*) (material + FLOOR_MATERIAL_LAST_UPDATE_OFFSET);
+		if (elapsed_ticks > 0) {
+			elapsed_ticks_float = elapsed_ticks;
+			*(float*) (material + 0x148) =
+				fmod(elapsed_ticks_float * *(float*) (material + 0xc) + *(float*) (material + 0x148), 1.0);
+			*(float*) (material + 0x14c) =
+				fmod(elapsed_ticks_float * *(float*) (material + 0x10) + *(float*) (material + 0x14c), 1.0);
+			for (wave_index = 0; wave_index < 4; wave_index++) {
+				*(float*) (material + 0x138 + wave_index * 4) = fmod(
+					elapsed_ticks_float * *(float*) (material + 0x18 + wave_index * 4) +
+						*(float*) (material + 0x138 + wave_index * 4),
 					6.2831854820251465
 				);
 			}
-			for (i = 0; i < 0x10; i++) {
-				di = i;
-				o = (float*) (matList + 0x38 + ((i & 3) + (i >> 2) * 4) * 0x10);
-				t[0] = sin((cos(2.7 * di) * 6.2831854820251465 + *(float*) (matList + 0x138)) + di);
-				t[1] =
-					cos((sin(3.1415927410125732 - dbl_2_4 * di) * 6.2831854820251465 + *(float*) (matList + 0x13c)) +
-						di);
-				t[2] = sin(di - cos(dbl_2_5 * di) * 6.2831854820251465 + *(float*) (matList + 0x140) + 2.2);
-				t[3] =
-					cos(di - sin(dbl_2_6 * di + 3.1415927410125732) * 6.2831854820251465 + *(float*) (matList + 0x144) +
-						4.0);
-				o[0] = t[0] * *(float*) (matList + 0x28);
-				o[1] = t[1] * *(float*) (matList + 0x2c);
-				o[2] = t[2] * *(float*) (matList + 0x30);
-				o[3] = t[3] * *(float*) (matList + 0x34);
+			for (wave_index = 0; wave_index < 0x10; wave_index++) {
+				wave_position = wave_index;
+				wave_output = (float*) (material + 0x38 + ((wave_index & 3) + (wave_index >> 2) * 4) * 0x10);
+				wave_sample[0] =
+					sin((cos(2.7 * wave_position) * 6.2831854820251465 + *(float*) (material + 0x138)) + wave_position);
+				wave_sample[1] =
+					cos((sin(3.1415927410125732 - dbl_2_4 * wave_position) * 6.2831854820251465 +
+						 *(float*) (material + 0x13c)) +
+						wave_position);
+				wave_sample[2] =
+					sin(wave_position - cos(dbl_2_5 * wave_position) * 6.2831854820251465 +
+						*(float*) (material + 0x140) + 2.2);
+				wave_sample[3] =
+					cos(wave_position - sin(dbl_2_6 * wave_position + 3.1415927410125732) * 6.2831854820251465 +
+						*(float*) (material + 0x144) + 4.0);
+				wave_output[0] = wave_sample[0] * *(float*) (material + 0x28);
+				wave_output[1] = wave_sample[1] * *(float*) (material + 0x2c);
+				wave_output[2] = wave_sample[2] * *(float*) (material + 0x30);
+				wave_output[3] = wave_sample[3] * *(float*) (material + 0x34);
 			}
-			*(int*) (matList + 0x150) = time;
+			*(int*) (material + FLOOR_MATERIAL_LAST_UPDATE_OFFSET) = animation_time;
 		}
-		matList += 0x158;
-	} while (--c);
+		material += FLOOR_MATERIAL_STRIDE;
+	} while (--remaining_materials);
 }
