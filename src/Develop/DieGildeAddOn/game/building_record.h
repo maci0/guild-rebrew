@@ -39,8 +39,8 @@ typedef struct BUILDING_RECORD {
 	union {                            /* +0x049 */
 		float f32;
 		int s32;
-	} f_49;
-	int f_4d;                  /* +0x04d */
+	} trade_price_multiplier;
+	int round_activity_value;  /* +0x04d */
 	unsigned char pad_51[0x3]; /* +0x051 */
 	unsigned char f_54;        /* +0x054 */
 	int loan_interest_income;  /* +0x055 */

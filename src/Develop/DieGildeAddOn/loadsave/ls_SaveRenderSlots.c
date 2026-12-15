@@ -2,14 +2,6 @@
 unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 
 extern int d2_ActiveCannonUiState[8];
-extern char gm_CannonTowers[];
-#define ADDR_9A9200 ((int) &d2_ActiveCannonUiState[0])
-#define ADDR_9A9204 ((int) &d2_ActiveCannonUiState[1])
-#define ADDR_9A9208 ((int) &d2_ActiveCannonUiState[2])
-#define ADDR_9A9214 ((int) &d2_ActiveCannonUiState[5])
-#define ADDR_9A9218 ((int) &d2_ActiveCannonUiState[6])
-#define ADDR_9A921C ((int) &d2_ActiveCannonUiState[7])
-#define ADDR_7731F0 ((int) (gm_CannonTowers + 0x38))
 /* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
 /* ADDRESS: GOLDDE 0x004db650 */
@@ -31,22 +23,22 @@ int ls_SaveRenderSlots(int f)
 	if (vfs_fwrite((gm_CannonLastUpdateTime + 0xa), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_9A9200, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_9A9204, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_9A9208, 0xc, 1, stream) <= 0) {
+	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_9A9214, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_9A9218, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_9A921C, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, stream) <= 0) {
 		return 0;
 	}
 	p = (int) &gm_ActiveCharacterCount - 0xb80;

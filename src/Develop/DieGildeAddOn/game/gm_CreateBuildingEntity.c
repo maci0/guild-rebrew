@@ -102,7 +102,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 		geb->wage_percent = 0x64;
 		geb->work_intensity_level = 2;
 		geb->goods_price_percent = 0x64;
-		geb->f_49.s32 = 0x3f800000;
+		geb->trade_price_multiplier.s32 = 0x3f800000;
 		geb->condition_percent.c = 0x64;
 		geb->smoke_script_id = -1;
 		if (owner != 0xffff) {
@@ -229,7 +229,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 0x1f:
 	case 0x20:
 		geb->f_30 = 0x64;
-		geb->f_49.s32 = 0x3f4ccccd;
+		geb->trade_price_multiplier.s32 = 0x3f4ccccd;
 		break;
 	case 0x35:
 	case 0x36:

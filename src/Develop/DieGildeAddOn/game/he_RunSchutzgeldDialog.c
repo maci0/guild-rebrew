@@ -95,7 +95,7 @@ void he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 			);
 			if (actor->f_bc != -1) {
 				msg = gm_StartFilteredEntitySearch(1, 1, actor->f_bc);
-				msg->f_4d = msg->f_4d + actor->f_b4.s32;
+				msg->round_activity_value = msg->round_activity_value + actor->f_b4.s32;
 			}
 		}
 		else if (d2_DialogButtonAction == 1) {

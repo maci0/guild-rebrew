@@ -97,7 +97,9 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, q->f_65.c) * 1.1f);
 			}
 			else {
-				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) * q->f_49.f32);
+				val =
+					(gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) *
+					 q->trade_price_multiplier.f32);
 			}
 		}
 		if (m > 0) {

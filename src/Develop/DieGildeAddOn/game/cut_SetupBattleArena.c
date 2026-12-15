@@ -1,48 +1,52 @@
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-int cut_StartSceneCutscene(char *);
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/Msx/msx.h"
+int cut_StartSceneCutscene(char*);
 void d3_UpdateWeatherAndSkyBlend(void);
 void d3_ResetSkyDomeNormals(int, int);
-int sb_LoadSampleBank(char *, int);
-void *gm_StartFilteredEntitySearch(int, int, int);
-int cut_GetBuildingCombatType(void *);
-int d3_AcquireModel(char *, char *);
+int sb_LoadSampleBank(char*, int);
+void* gm_StartFilteredEntitySearch(int, int, int);
+int cut_GetBuildingCombatType(void*);
+int d3_AcquireModel(char*, char*);
 int d3sm_CreateMap(int, int, int);
 int gm_LookupEntityRecordById(int);
 void d3_CollectCombatArenaMarkers(void);
 void cm_SendSellObjekt(int, int, int, int, int, int);
 void cm_StepCommandQueue(void);
-int cut_SpawnCombatActor(int, char *);
+int cut_SpawnCombatActor(int, char*);
 void SelectTextureSet(int, int, int, int);
 void d3_TraverseSceneObjects(int, int, int, int);
-int sprintf(char *, char *, ...);
-int d3_FindSceneObject(int, int, int, char *);
+int sprintf(char*, const char*, ...);
+int d3_FindSceneObject(int, int, int, char*);
 void d3_SetObjectVisible(int, int);
-void gm_ShuffleBytes(int, void *);
+void gm_ShuffleBytes(int, void*);
 void d3_SetSubtreeVisible(int, int);
 int gm_QueryEntities(int, int, ...);
 void gm_FindRecordById(int);
 int gm_NextEntityQueryMatch(void);
-void d3_TransformPoint(int, int, void *);
+void d3_TransformPoint(int, int, void*);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-void d3_SetNodePosition(int, void *);
+void d3_SetNodePosition(int, void*);
 void d3sm_Rebuild(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
-int gm_CheckEntityType(void *);
+int gm_CheckEntityType(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern char d3_ActiveBombs[];
 extern int cut_BombSampleBank;
 #endif
 #ifdef REBREW_GOLD
-extern unsigned short *cut_CombatDefenderEntity;
+extern unsigned short* cut_CombatDefenderEntity;
 #endif
 extern double dbl_1_1;
-extern int d3_ActiveSky; extern char cut_CameraUpdateEnabled[];
-typedef struct BuildingRow4d1ff0 { unsigned char kind; char fields[0x24c]; } BuildingRow4d1ff0;
+extern int d3_ActiveSky;
+extern char cut_CameraUpdateEnabled[];
+typedef struct BuildingRow4d1ff0 {
+	unsigned char kind;
+	char fields[0x24c];
+} BuildingRow4d1ff0;
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 extern int d2_EntityStatusPopupWinIds[];
 extern char cut_BombThrowSlots[];
@@ -51,33 +55,7 @@ extern float cut_BattleArenaScale;
 extern float d3_CameraPanSpeedScale;
 extern unsigned short* cut_CombatAttackerEntity;
 extern float cut_CombatDamageScale;
-#define ADDR_9BA2E0 ((int) d2_EntityStatusPopupWinIds)
-#define ADDR_9B9EC0 ((int) cut_BombThrowSlots)
-#define ADDR_772EBC ((int) &cut_CombatSampleBank)
-#define ADDR_772EC0 ((int) &cut_CrossbowSampleBank)
-#define ADDR_772EC8 ((int) &cut_DaggerSampleBank)
-#define ADDR_772ECC ((int) &cut_PistolSampleBank)
-#define ADDR_772ED0 ((int) &cut_SwordSampleBank)
-#define ADDR_772ED4 ((int) &cut_AttackerClickSampleBank)
-#define ADDR_772ED8 ((int) &cut_DefenderClickSampleBank)
-#define ADDR_772EDC ((int) &cut_AttackerAttackSampleBank)
-#define ADDR_772EE0 ((int) &cut_DefenderAttackSampleBank)
-#define ADDR_772EE4 ((int) &cut_AttackerOrderSampleBank)
-#define ADDR_772EE8 ((int) &cut_DefenderOrderSampleBank)
-#define ADDR_772EEC ((int) &cut_AttackerTauntSampleBank)
-#define ADDR_772EF0 ((int) &cut_DefenderTauntSampleBank)
-#define ADDR_772EF4 ((int) &cut_AttackerPainSampleBank)
-#define ADDR_772EF8 ((int) &cut_DefenderPainSampleBank)
-#define ADDR_772F00 ((int) &cut_AttackerCombatType)
-#define ADDR_772F04 ((int) &cut_DefenderCombatType)
-#define ADDR_772F0C ((int) &cut_BootMarkerModel)
-#define ADDR_9BA2C0 ((int) &cut_BattleArenaScale)
-#define ADDR_6A2570 ((int) &d3_CameraPanSpeedScale)
-#define ADDR_772EB4 ((int) &cut_ActiveBattleContext)
-#define ADDR_772E98 ((int) &cut_CombatAttackerEntity)
-#define ADDR_68B798 ((int) &cut_CombatDamageScale)
 void cut_ClearBuildingPickMask(void);
-#define ADDR_4D1FD0 ((int) cut_ClearBuildingPickMask)
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0
 #define ADDR_1043378 0xfd7c58
@@ -207,7 +185,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		d3_UpdateWeatherAndSkyBlend();
 		d3_ResetSkyDomeNormals(d3_ActiveSky, 1);
 	}
-	for (p = (int*) ADDR_9BA2E0, i = 0x20; i != 0; i--) {
+	for (p = (int*) ((int) d2_EntityStatusPopupWinIds), i = 0x20; i != 0; i--) {
 		*p++ = -1;
 	}
 	for (p = (int*) ADDR_9B4904; (int) p < (int) ADDR_9B4A44; p += 5) {
@@ -221,7 +199,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	for (p = (int*) &d3_ActiveBombs, i = 0x40; i != 0; i--) {
 		*p++ = 0;
 	}
-	for (p = (int*) ADDR_9B9EC0, i = 0x80; i != 0; i--) {
+	for (p = (int*) ((int) cut_BombThrowSlots), i = 0x80; i != 0; i--) {
 		*p++ = 0;
 	}
 	for (p = (int*) ADDR_9B4A40, i = 0x10e0; i != 0; i--) {
@@ -233,87 +211,100 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	for (p = (int*) ADDR_9B4848; (int) p < (int) ADDR_9B4908; p += 8) {
 		*p = -1;
 	}
-	*(int*) ADDR_772EBC = sb_LoadSampleBank("kampf.sbf", 1);
-	*(int*) ADDR_772EC0 = sb_LoadSampleBank("kampf\\armbrust.sbf", 1);
+	*(int*) ((int) &cut_CombatSampleBank) = sb_LoadSampleBank("kampf.sbf", 1);
+	*(int*) ((int) &cut_CrossbowSampleBank) = sb_LoadSampleBank("kampf\\armbrust.sbf", 1);
 	*&cut_BombSampleBank = sb_LoadSampleBank("kampf\\bombeundtopf.sbf", 1);
-	*(int*) ADDR_772EC8 = sb_LoadSampleBank("kampf\\dolche.sbf", 1);
-	*(int*) ADDR_772ECC = sb_LoadSampleBank("kampf\\pistole.sbf", 1);
-	*(int*) ADDR_772ED0 = sb_LoadSampleBank("kampf\\schwerter.sbf", 1);
+	*(int*) ((int) &cut_DaggerSampleBank) = sb_LoadSampleBank("kampf\\dolche.sbf", 1);
+	*(int*) ((int) &cut_PistolSampleBank) = sb_LoadSampleBank("kampf\\pistole.sbf", 1);
+	*(int*) ((int) &cut_SwordSampleBank) = sb_LoadSampleBank("kampf\\schwerter.sbf", 1);
 	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x10c));
-	t = first != 0 ? *(int*) ADDR_772F00 = cut_GetBuildingCombatType((void*) first) : *(int*) ADDR_772F00;
+	t = first != 0 ? *(int*) ((int) &cut_AttackerCombatType) = cut_GetBuildingCombatType((void*) first)
+				   : *(int*) ((int) &cut_AttackerCombatType);
 	if (t == 2) {
-		*(int*) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
-		*(int*) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
-		*(int*) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
-		*(int*) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
-		*(int*) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
+		*(int*) ((int) &cut_AttackerClickSampleBank) =
+			sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
+		*(int*) ((int) &cut_AttackerAttackSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
+		*(int*) ((int) &cut_AttackerOrderSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
+		*(int*) ((int) &cut_AttackerTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
+		*(int*) ((int) &cut_AttackerPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
 	}
 	else if (t == 1) {
-		*(int*) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
-		*(int*) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
-		*(int*) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
-		*(int*) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
-		*(int*) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
+		*(int*) ((int) &cut_AttackerClickSampleBank) =
+			sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
+		*(int*) ((int) &cut_AttackerAttackSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
+		*(int*) ((int) &cut_AttackerOrderSampleBank) =
+			sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
+		*(int*) ((int) &cut_AttackerTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
+		*(int*) ((int) &cut_AttackerPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
 	}
 	else if (t == 0) {
-		*(int*) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
-		*(int*) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
-		*(int*) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
-		*(int*) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
-		*(int*) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
+		*(int*) ((int) &cut_AttackerClickSampleBank) =
+			sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
+		*(int*) ((int) &cut_AttackerAttackSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
+		*(int*) ((int) &cut_AttackerOrderSampleBank) =
+			sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
+		*(int*) ((int) &cut_AttackerTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
+		*(int*) ((int) &cut_AttackerPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
 	}
 	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x14));
-	t = first != 0 ? *(int*) ADDR_772F04 = cut_GetBuildingCombatType((void*) first) : *(int*) ADDR_772F04;
-	if (t != *(int*) ADDR_772F00) {
+	t = first != 0 ? *(int*) ((int) &cut_DefenderCombatType) = cut_GetBuildingCombatType((void*) first)
+				   : *(int*) ((int) &cut_DefenderCombatType);
+	if (t != *(int*) ((int) &cut_AttackerCombatType)) {
 		if (t == 2) {
-			*(int*) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
-			*(int*) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
-			*(int*) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
-			*(int*) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
-			*(int*) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
+			*(int*) ((int) &cut_DefenderClickSampleBank) =
+				sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
+			*(int*) ((int) &cut_DefenderAttackSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
+			*(int*) ((int) &cut_DefenderOrderSampleBank) =
+				sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
+			*(int*) ((int) &cut_DefenderTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
+			*(int*) ((int) &cut_DefenderPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
 		}
 		else if (t == 1) {
-			*(int*) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
-			*(int*) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
-			*(int*) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
-			*(int*) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
-			*(int*) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
+			*(int*) ((int) &cut_DefenderClickSampleBank) =
+				sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
+			*(int*) ((int) &cut_DefenderAttackSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
+			*(int*) ((int) &cut_DefenderOrderSampleBank) =
+				sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
+			*(int*) ((int) &cut_DefenderTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
+			*(int*) ((int) &cut_DefenderPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
 		}
 		else if (t == 0) {
-			*(int*) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
-			*(int*) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
-			*(int*) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
-			*(int*) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
-			*(int*) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
+			*(int*) ((int) &cut_DefenderClickSampleBank) =
+				sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
+			*(int*) ((int) &cut_DefenderAttackSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
+			*(int*) ((int) &cut_DefenderOrderSampleBank) =
+				sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
+			*(int*) ((int) &cut_DefenderTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
+			*(int*) ((int) &cut_DefenderPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
 		}
 	}
 	else {
-		t = *(int*) ADDR_772ED4;
-		e = *(int*) ADDR_772EDC;
-		ent = *(int*) ADDR_772EE4;
-		*(int*) ADDR_772ED8 = t;
-		containerId = *(int*) ADDR_772EEC;
-		*(int*) ADDR_772EE0 = e;
-		v10 = *(int*) ADDR_772EF4;
-		*(int*) ADDR_772EE8 = ent;
-		*(int*) ADDR_772EF0 = containerId;
-		*(int*) ADDR_772EF8 = v10;
+		t = *(int*) ((int) &cut_AttackerClickSampleBank);
+		e = *(int*) ((int) &cut_AttackerAttackSampleBank);
+		ent = *(int*) ((int) &cut_AttackerOrderSampleBank);
+		*(int*) ((int) &cut_DefenderClickSampleBank) = t;
+		containerId = *(int*) ((int) &cut_AttackerTauntSampleBank);
+		*(int*) ((int) &cut_DefenderAttackSampleBank) = e;
+		v10 = *(int*) ((int) &cut_AttackerPainSampleBank);
+		*(int*) ((int) &cut_DefenderOrderSampleBank) = ent;
+		*(int*) ((int) &cut_DefenderTauntSampleBank) = containerId;
+		*(int*) ((int) &cut_DefenderPainSampleBank) = v10;
 	}
-	*(int*) ADDR_772F0C = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
+	*(int*) ((int) &cut_BootMarkerModel) = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
 	if (cur == 0) {
 		t = *&d3_CurrentFloor;
 		cur = d3sm_CreateMap(t, *(int*) (*&d3_ActiveScene + 0xb4), 2);
 		*(int*) (*&d3_ActiveScene + 0xb0) = cur;
 		cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	}
-	*(float*) ADDR_9BA2C0 = (*(float*) (cur + 0x10) * dbl_1_1);
-	*(int*) ADDR_6A2570 = 0x3e19999a;
+	*(float*) ((int) &cut_BattleArenaScale) = (*(float*) (cur + 0x10) * dbl_1_1);
+	*(int*) ((int) &d3_CameraPanSpeedScale) = 0x3e19999a;
 	cut_CameraUpdateEnabled[0] = 0;
-	*(void**) ADDR_772EB4 = arg;
+	*(void**) ((int) &cut_ActiveBattleContext) = arg;
 	;
 	d3_CollectCombatArenaMarkers();
 	*(int*) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x34));
-	*(int*) ADDR_772E98 = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x38));
+	*(int*) ((int) &cut_CombatAttackerEntity) = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x38));
 	if (cut_CombatActive == ((int*) gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] &&
 		(((unsigned char*) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
@@ -341,7 +332,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	for (p = (int*) ((unsigned char*) arg + 0x80), i = 0x10; i != 0; i--, p++) {
 		if (*p != -1) {
 			e = cut_SpawnCombatActor(*p, "dummy_DEFENSE_ENTRY");
-			*(int*) (e + 0x16c) = *(int*) ADDR_772E98;
+			*(int*) (e + 0x16c) = *(int*) ((int) &cut_CombatAttackerEntity);
 			*(float*) (*(int*) (e + 0x184) + 0x1a0) = (*(float*) (*(int*) (e + 0x184) + 0x1a0) * 1.2);
 			if (*(int*) (e + 0x184) != 0) {
 				t = *(int*) (*(int*) (e + 0x184) + 0x34);
@@ -349,7 +340,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			}
 		}
 	}
-	d3_TraverseSceneObjects(*&d3_ActiveScene, 0, 0xc0, ADDR_4D1FD0);
+	d3_TraverseSceneObjects(*&d3_ActiveScene, 0, 0xc0, ((int) cut_ClearBuildingPickMask));
 	base = (BUILDING_PROTOTYPE*) *&d3_ActiveScene;
 	pp = (int**) &ch_ContextCharacters;
 	for (i = 0x20; i != 0; i--) {
@@ -450,9 +441,9 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		}
 	}
 	if (first != 0) {
-		*(float*) ADDR_68B798 = (float) gm_GetBuildingTechEffect(first, 6, 1) + 1.4f;
+		*(float*) ((int) &cut_CombatDamageScale) = (float) gm_GetBuildingTechEffect(first, 6, 1) + 1.4f;
 	}
 	else {
-		*(float*) ADDR_68B798 = 1.0f;
+		*(float*) ((int) &cut_CombatDamageScale) = 1.0f;
 	}
 }

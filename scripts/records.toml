@@ -523,6 +523,8 @@ param_index = 0
 "0x61" = "scene_object"
 "0x71" = "plant_map"
 "0x95" = "smoke_script_id"
+"0x49" = "trade_price_multiplier"
+"0x4d" = "round_activity_value"
 
 [[records.building_record.name_sources]]
 header = "src/Develop/game_structs.h"

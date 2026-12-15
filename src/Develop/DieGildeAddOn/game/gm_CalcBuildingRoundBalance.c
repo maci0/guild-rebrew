@@ -99,7 +99,7 @@ int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 	}
 finalize:
 	*(int*) (out + 0xc) = total;
-	*(int*) (out + 0x48) = bld->f_4d;
+	*(int*) (out + 0x48) = bld->round_activity_value;
 	sum += total;
 	if (*row == 5) {
 		*(int*) (out + 0x28) = bld->loan_interest_income;

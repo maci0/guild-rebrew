@@ -153,7 +153,7 @@ void he_RunSchutzgeld(char* self)
 			);
 			if (((HE_ACTION_RECORD*) self)->f_bc != -1) {
 				q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_bc);
-				q->f_4d = q->f_4d + ((HE_ACTION_RECORD*) self)->f_b4.s32;
+				q->round_activity_value = q->round_activity_value + ((HE_ACTION_RECORD*) self)->f_b4.s32;
 			}
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			*(pos14_7f4c00*) (self + 0x44) = (*&gm_GameTime);

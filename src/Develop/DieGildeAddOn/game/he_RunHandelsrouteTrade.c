@@ -305,7 +305,7 @@ scan2:
 				amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex) * 1.1);
 			}
 			else {
-				amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex) * pktB->f_49.f32);
+				amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex) * pktB->trade_price_multiplier.f32);
 			}
 			cand = gm_GetMsgField(e2, (char*) r2) -
 				   ((unsigned int) (gm_GetStorageSlotCapacity(e2, r2->type.u16) * r2->f_1c.s32) >> 2);

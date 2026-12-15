@@ -86,7 +86,7 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficulty)
 						else {
 							val =
 								(gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
-								 pkt->f_49.f32);
+								 pkt->trade_price_multiplier.f32);
 						}
 					}
 					if (gm_GetSeasonTreasury(v4, difficulty) >= val * c) {
