@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <stdarg.h>
 #include <string.h>
 
@@ -34,38 +35,37 @@ int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, void* ents);
 
 /* ADDRESS: GOLDTL 0x00414d20 */
 /* ADDRESS: GOLDDE 0x004132d0 */
-int d3_StartCameraFlight(int duration, int count, ...)
+int d3_StartCameraFlight(int duration, int waypoint_name_count, ...)
 {
-	char rec[0x1600];
-	char name[0x60];
-	int h[16];
-	Flags4cf450 fl;
-	int n;
-	int i;
-	int k;
-	int m;
-	int quot;
-	char* s;
-	float* camera;
-	va_list ap;
+	char keyframe_storage[0x1600];
+	char waypoint_name[0x60];
+	int waypoint_objects[16];
+	Flags4cf450 animation_flags;
+	int resolved_waypoint_count;
+	int waypoint_index;
+	int waypoint_handle_or_keyframe_index;
+	int segment_duration;
+	char* script_waypoint_name;
+	float* active_camera;
+	va_list waypoint_args;
 
-	h[12] = 0;
-	h[13] = 0;
-	h[14] = 0;
-	h[15] = 0;
-	n = 0;
-	h[0] = 0;
-	h[1] = 0;
-	h[2] = 0;
-	h[3] = 0;
-	h[4] = 0;
-	h[5] = 0;
-	h[6] = 0;
-	h[7] = 0;
-	h[8] = 0;
-	h[9] = 0;
-	h[10] = 0;
-	h[11] = 0;
+	waypoint_objects[12] = 0;
+	waypoint_objects[13] = 0;
+	waypoint_objects[14] = 0;
+	waypoint_objects[15] = 0;
+	resolved_waypoint_count = 0;
+	waypoint_objects[0] = 0;
+	waypoint_objects[1] = 0;
+	waypoint_objects[2] = 0;
+	waypoint_objects[3] = 0;
+	waypoint_objects[4] = 0;
+	waypoint_objects[5] = 0;
+	waypoint_objects[6] = 0;
+	waypoint_objects[7] = 0;
+	waypoint_objects[8] = 0;
+	waypoint_objects[9] = 0;
+	waypoint_objects[10] = 0;
+	waypoint_objects[11] = 0;
 	if (d3_CameraAnimating != 0) {
 		return 0;
 	}
@@ -73,8 +73,8 @@ int d3_StartCameraFlight(int duration, int count, ...)
 		int dst;
 		int len;
 
-		len = sizeof(rec);
-		dst = (int) rec;
+		len = sizeof(keyframe_storage);
+		dst = (int) keyframe_storage;
 		__asm {
 			mov edi, dst
 			mov ebx, len
@@ -97,8 +97,8 @@ int d3_StartCameraFlight(int duration, int count, ...)
 		int len;
 		int dst;
 
-		len = sizeof(fl);
-		dst = (int) &fl;
+		len = sizeof(animation_flags);
+		dst = (int) &animation_flags;
 		__asm {
 			mov edi, dst
 			mov ebx, len
@@ -117,71 +117,70 @@ int d3_StartCameraFlight(int duration, int count, ...)
 			rep stosb
 		}
 	}
-	fl.a = 1;
-	fl.b = 1;
-	fl.e = 1;
-	fl.c = 1;
-	i = 0;
-	if (count > 0) {
-		va_start(ap, count);
-		for (k = 0; k < count; k++) {
-			s = va_arg(ap, char*);
-			strcpy(name, s);
-			if (name[0] != 0) {
-				m = d3_FindSceneObject(0, 0x160, 0, name);
-				h[n] = m;
-				if (m == 0) {
+	animation_flags.a = 1;
+	animation_flags.b = 1;
+	animation_flags.e = 1;
+	animation_flags.c = 1;
+	if (waypoint_name_count > 0) {
+		va_start(waypoint_args, waypoint_name_count);
+		for (waypoint_index = 0; waypoint_index < waypoint_name_count; waypoint_index++) {
+			script_waypoint_name = va_arg(waypoint_args, char*);
+			strcpy(waypoint_name, script_waypoint_name);
+			if (waypoint_name[0] != 0) {
+				waypoint_handle_or_keyframe_index = d3_FindSceneObject(0, 0x160, 0, waypoint_name);
+				waypoint_objects[resolved_waypoint_count] = waypoint_handle_or_keyframe_index;
+				if (waypoint_handle_or_keyframe_index == 0) {
 					return 0;
 				}
-				n++;
+				resolved_waypoint_count++;
 			}
 		}
-		va_end(ap);
+		va_end(waypoint_args);
 	}
-	quot = duration / n;
-	camera = d3_ActiveCamera;
+	segment_duration = duration / resolved_waypoint_count;
+	active_camera = (float*) d3_ActiveCamera;
 	{
-		Ent4cf450* ents;
-		int e;
+		Ent4cf450* keyframes;
+		int waypoint_object;
 
-		ents = (Ent4cf450*) rec;
-		ents[0].type = quot;
-		ents[0].rot[0] = 0.0f;
-		ents[0].rot[1] = 0.0f;
-		ents[0].rot[2] = 0.0f;
-		ents[0].pos[0] = 0.0f;
-		ents[0].pos[1] = 0.0f;
-		ents[0].pos[2] = 0.0f;
-		m = 1;
-		for (k = 0; k < n; k++) {
-			e = h[k];
-			if (e == 0) {
+		keyframes = (Ent4cf450*) keyframe_storage;
+		keyframes[0].type = segment_duration;
+		keyframes[0].rot[0] = 0.0f;
+		keyframes[0].rot[1] = 0.0f;
+		keyframes[0].rot[2] = 0.0f;
+		keyframes[0].pos[0] = 0.0f;
+		keyframes[0].pos[1] = 0.0f;
+		keyframes[0].pos[2] = 0.0f;
+		waypoint_handle_or_keyframe_index = 1;
+		for (waypoint_index = 0; waypoint_index < resolved_waypoint_count; waypoint_index++) {
+			waypoint_object = waypoint_objects[waypoint_index];
+			if (waypoint_object == 0) {
 				continue;
 			}
-			if ((*(unsigned char*) (e + 0x214) & 0x40) != 0) {
-				ents[m].pos[0] = *(float*) (e + 0x5c);
-				ents[m].pos[1] = *(float*) (e + 0x60);
-				ents[m].pos[2] = *(float*) (e + 0x64);
-				ents[m].rot[0] = *(float*) (e + 0x90);
-				ents[m].rot[1] = *(float*) (e + 0x94);
-				ents[m].rot[2] = *(float*) (e + 0x98);
-				ents[m].pos[0] -= camera[0x13];
-				ents[m].pos[1] -= camera[0x14];
-				ents[m].pos[2] -= camera[0x15];
-				ents[m].rot[0] -= camera[0x21];
-				ents[m].rot[1] -= camera[0x22];
-				ents[m].rot[2] -= camera[0x23];
+			if ((*(unsigned char*) (waypoint_object + 0x214) & 0x40) != 0) {
+				keyframes[waypoint_handle_or_keyframe_index].pos[0] = *(float*) (waypoint_object + 0x5c);
+				keyframes[waypoint_handle_or_keyframe_index].pos[1] = *(float*) (waypoint_object + 0x60);
+				keyframes[waypoint_handle_or_keyframe_index].pos[2] = *(float*) (waypoint_object + 0x64);
+				keyframes[waypoint_handle_or_keyframe_index].rot[0] = *(float*) (waypoint_object + 0x90);
+				keyframes[waypoint_handle_or_keyframe_index].rot[1] = *(float*) (waypoint_object + 0x94);
+				keyframes[waypoint_handle_or_keyframe_index].rot[2] = *(float*) (waypoint_object + 0x98);
+				keyframes[waypoint_handle_or_keyframe_index].pos[0] -= active_camera[0x13];
+				keyframes[waypoint_handle_or_keyframe_index].pos[1] -= active_camera[0x14];
+				keyframes[waypoint_handle_or_keyframe_index].pos[2] -= active_camera[0x15];
+				keyframes[waypoint_handle_or_keyframe_index].rot[0] -= active_camera[0x21];
+				keyframes[waypoint_handle_or_keyframe_index].rot[1] -= active_camera[0x22];
+				keyframes[waypoint_handle_or_keyframe_index].rot[2] -= active_camera[0x23];
 			}
-			ents[m - 1].type = quot;
-			m++;
+			keyframes[waypoint_handle_or_keyframe_index - 1].type = segment_duration;
+			waypoint_handle_or_keyframe_index++;
 		}
-		ents[m].type = 0;
+		keyframes[waypoint_handle_or_keyframe_index].type = 0;
 	}
-	d3_ActiveCameraAnimation = d3_CreateObjectAnimation((char*) camera, fl, n + 1, rec);
+	d3_ActiveCameraAnimation =
+		d3_CreateObjectAnimation((char*) active_camera, animation_flags, resolved_waypoint_count + 1, keyframe_storage);
 	d3_CameraAnimating = 1;
 	return 1;
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-

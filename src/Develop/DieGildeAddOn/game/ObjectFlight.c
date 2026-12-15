@@ -17,41 +17,55 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 
 /* ADDRESS: GOLDTL 0x0040f7c0 */
 /* ADDRESS: GOLDDE 0x0040e5c0 */
-int ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7)
+int ObjectFlight(
+	int* animated_object,
+	int* script_duration,
+	int* waypoint_name_1,
+	int* waypoint_name_2,
+	int* waypoint_name_3,
+	int* waypoint_name_4,
+	int* waypoint_name_5
+)
 {
-	int values[5];
-	int i;
-	int count = 0;
-	int g;
-	int handler;
-	int* o;
+	int waypoint_objects[5];
+	int waypoint_index;
+	int waypoint_count = 0;
+	int waiting_script_task;
+	int flight_handler;
+	int* current_script;
 
-	g = *(int*) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_TASK);
-	handler = (int) ObjectFlight;
-	if (g != 0 && *(int*) (g + 0x44) == handler) {
-		if (*(int*) &*(int*) &d3_CameraAnimating == 0 && *(int*) ((int) &d3_CameraAnimating + 0x4) == 0)
+	waiting_script_task = *(int*) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_TASK);
+	flight_handler = (int) ObjectFlight;
+	if (waiting_script_task != 0 && *(int*) (waiting_script_task + 0x44) == flight_handler) {
+		if (*(int*) &*(int*) &d3_CameraAnimating == 0 && *(int*) ((int) &d3_CameraAnimating + 0x4) == 0) {
 			return 0;
-		*(int*) (*(int*) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT) + 0xc60) = handler;
+		}
+		*(int*) (*(int*) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT) + 0xc60) = flight_handler;
 		return 0;
 	}
-	o = *(int**) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT);
-	if (*(int*) ((int) o + 0xc84) == 1) {
-		*(int*) ((int) o + 0xc60) = handler;
-		o = *(int**) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT);
+	current_script = *(int**) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT);
+	if (*(int*) ((int) current_script + 0xc84) == 1) {
+		*(int*) ((int) current_script + 0xc60) = flight_handler;
+		current_script = *(int**) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT);
 	}
-	if (*a1 == 0) {
-		evt_LogScriptError(o, *(int*) ((int) o + 0x118), (char*) str_ObjectFlight_Could_not_find_object);
+	if (*animated_object == 0) {
+		evt_LogScriptError(
+			current_script,
+			*(int*) ((int) current_script + 0x118),
+			(char*) str_ObjectFlight_Could_not_find_object
+		);
 		return 0;
 	}
-	values[0] = d3_FindSceneObject(0, 0x140, 0, *a3);
-	values[1] = d3_FindSceneObject(0, 0x140, 0, *a4);
-	values[2] = d3_FindSceneObject(0, 0x140, 0, *a5);
-	values[3] = d3_FindSceneObject(0, 0x140, 0, *a6);
-	values[4] = d3_FindSceneObject(0, 0x140, 0, *a7);
-	for (i = 0; i < 5; i++) {
-		if (values[i] != 0)
-			count++;
+	waypoint_objects[0] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_1);
+	waypoint_objects[1] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_2);
+	waypoint_objects[2] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_3);
+	waypoint_objects[3] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_4);
+	waypoint_objects[4] = d3_FindSceneObject(0, 0x140, 0, *waypoint_name_5);
+	for (waypoint_index = 0; waypoint_index < 5; waypoint_index++) {
+		if (waypoint_objects[waypoint_index] != 0) {
+			waypoint_count++;
+		}
 	}
-	d3_CreateFlightAnimation(*a1, *a2 / 0xe, count, values);
+	d3_CreateFlightAnimation(*animated_object, *script_duration / 0xe, waypoint_count, waypoint_objects);
 	return 1;
 }
