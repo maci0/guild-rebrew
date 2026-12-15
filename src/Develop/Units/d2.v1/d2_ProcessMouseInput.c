@@ -62,10 +62,12 @@ extern const char str_MausclickLinks_s_01[];
 #define MOUSE_HOVERED_RECT d2_MouseHoveredRectId
 #define MOUSE_FONT_HEIGHT d2_FontHeight
 #else
-#include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-extern int io_PolledCursorState[]; extern short io_PolledCursorY; extern char str_MausclickLinks_s_01[];
+extern int io_PolledCursorState[];
+extern short io_PolledCursorY;
+extern char str_MausclickLinks_s_01[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 extern D2_RADIO_GROUP g_102cbc4[8];

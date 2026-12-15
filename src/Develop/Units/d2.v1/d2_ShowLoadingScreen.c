@@ -55,7 +55,7 @@ void d2_ResetDisplaySurface(void);
 #define d2_ClearScreen d2_ResetDisplaySurface
 void d2_DrawSpritesWithSurfaceRestore(int);
 #define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
-int d2_AddWindowSlider(int,int,int,int,int,int,int,int);
+int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
 #define d2_AddWindowValueGauge d2_AddWindowSlider
 void d2_UpdateUiAndPresent(void);
 #define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
@@ -98,20 +98,37 @@ void d2_ShowLoadingScreen(void)
 	d2_DirtyMinX = -1;
 	d2_DirtyMaxY = -1;
 	d2_DirtyMinY = -1;
-	d3_SetViewport((float) d2_ViewportWidth, (float) d2_ScreenHeight, 0.0f, 0.0f, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), d2_ViewportWidth, d2_ScreenHeight);
+	d3_SetViewport(
+		(float) d2_ViewportWidth,
+		(float) d2_ScreenHeight,
+		0.0f,
+		0.0f,
+		(*(int*) &d3_ViewportZNear),
+		(*(int*) &d3_ViewportZFar),
+		(*(int*) &d3_ProjectionDist),
+		d2_ViewportWidth,
+		d2_ScreenHeight
+	);
 	if (gm_ClientModeFlags & 4) {
 		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_net);
-	} else {
+	}
+	else {
 		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_game);
 	}
 #if defined(REBREW_GOLD)
-	d2_MoveElement(0, (d2_ScreenHeight - *(short*)(g_f8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30), *(int*)(g_f8f38c + LOADING_WINDOW_INDEX * 0x3c4));
+	d2_MoveElement(
+		0,
+		(d2_ScreenHeight - *(short*) (g_f8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30),
+		*(int*) (g_f8f38c + LOADING_WINDOW_INDEX * 0x3c4)
+	);
 	d2_CenterWindowAxes(LOADING_WINDOW_INDEX, 1);
 #else
-	d2_PositionControl(0,
-		d2_ScreenHeight - g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
-		g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h);
-	d2_PositionWindow(((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl, 1);
+	d2_PositionControl(
+		0,
+		d2_ScreenHeight - g_1015f50[((struct dlgslot*) d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
+		g_1015f50[((struct dlgslot*) d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h
+	);
+	d2_PositionWindow(((struct dlgslot*) d2_FormPageWindows)[d2_LoadingScreenFormId].ctl, 1);
 #endif
 	d2_SetForm(d2_LoadingScreenFormId, 1);
 	d2_AddWindowValueGauge(0, 0, 0x246, 0, 0x246, 0x83, 0x42, d2_CurrentWindowId);
