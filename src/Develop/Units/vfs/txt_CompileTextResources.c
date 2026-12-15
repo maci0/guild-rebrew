@@ -72,12 +72,12 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 
 	char* fileName;
 	FILE* fp;
-	int fileIndex;
+	int source_file_index;
 	int k;
 
-	int fileCount;
-	int startEntry;
-	int defineCount;
+	int source_file_count;
+	int first_source_entry;
+	int header_directive_count;
 	int v44;
 	int label_table_byte_offset;
 	int indentation_limits[10];
@@ -101,11 +101,11 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	indentation_limits[8] = 0xa0;
 	indentation_limits[9] = 0xb4;
 	label_count = 0;
-	startEntry = 0;
+	first_source_entry = 0;
 	block_comment_depth = 0;
-	defineCount = 0;
+	header_directive_count = 0;
 	v44 = 0;
-	fileCount = 0;
+	source_file_count = 0;
 	txt_EntryCount = 0;
 	v10 = 0x80;
 	p = (char*) txt_TextBanks + 0x68;
@@ -225,8 +225,8 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*q = 0;
-			strcpy(included_source_paths[fileCount++], p);
-			if (fileCount > 0x80) {
+			strcpy(included_source_paths[source_file_count++], p);
+			if (source_file_count > 0x80) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
@@ -237,9 +237,9 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	fclose(fp);
 
 	/* Pass 2: compile every listed text file into its binary resource. */
-	for (fileIndex = 0; fileIndex < fileCount; fileIndex++) {
+	for (source_file_index = 0; source_file_index < source_file_count; source_file_index++) {
 		strcpy(line, txt_TextSourceDir);
-		fileName = included_source_paths[fileIndex];
+		fileName = included_source_paths[source_file_index];
 		strcat(line, fileName);
 		fp = (FILE*) fopen(line, "rt");
 		if (fp == 0) {
@@ -260,8 +260,8 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			v10 = 0;
 			if (strstr(line, "#define") != 0) {
 				line[strlen(line) - 1] = 0;
-				sprintf(header_directive_lines[defineCount++], "%s\n", line);
-				if (defineCount > 0x60) {
+				sprintf(header_directive_lines[header_directive_count++], "%s\n", line);
+				if (header_directive_count > 0x60) {
 					MessageBoxA((HWND) 0, "To many defines!", "Error", 0x30);
 				}
 				v10 = strlen(line);
@@ -315,7 +315,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						sprintf(
 							msg,
 							"Syntax error in file %s in line %i: missing ';'",
-							included_source_paths[fileIndex],
+							included_source_paths[source_file_index],
 							lineNo
 						);
 						MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
@@ -413,7 +413,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							sprintf(
 								msg,
 								"String too long in file %s in line %i",
-								included_source_paths[fileIndex],
+								included_source_paths[source_file_index],
 								lineNo
 							);
 							m_FreeTracked(txt_TextBuffer);
@@ -427,7 +427,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							sprintf(
 								msg,
 								"String too long in file %s in line %i",
-								included_source_paths[fileIndex],
+								included_source_paths[source_file_index],
 								lineNo
 							);
 							m_FreeTracked(txt_TextBuffer);
@@ -457,7 +457,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 								sprintf(
 									msg,
 									"String too long in file %s in line %i",
-									included_source_paths[fileIndex],
+									included_source_paths[source_file_index],
 									lineNo
 								);
 								m_FreeTracked(txt_TextBuffer);
@@ -499,7 +499,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		} while ((STREAM_FLAG(fp) & 0x10) == 0);
 		fclose(fp);
 		p = m_alloc(txt_TextBufferSize, "txt_txt:txt_textbuffer");
-		BANK(fileIndex).text = p;
+		BANK(source_file_index).text = p;
 		if (p == 0) {
 			MessageBoxA((HWND) 0, "Memory could not be allocated!", "txt_openText", 0x30);
 			if (txt_TextBuffer != 0) {
@@ -510,13 +510,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		}
 		memset(p, 0, txt_TextBufferSize);
 		v14 = 0;
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
+		for (v10 = first_source_entry; v10 < txt_EntryCount; v10++) {
 			memcpy(
-				BANK(fileIndex).text + v14,
+				BANK(source_file_index).text + v14,
 				&txt_TextBuffer[v10 * 0x1000],
 				strlen(&txt_TextBuffer[v10 * 0x1000]) + 1
 			);
-			txt_TextEntries[v10] = BANK(fileIndex).text + v14;
+			txt_TextEntries[v10] = BANK(source_file_index).text + v14;
 			v14 += (int) strlen(&txt_TextBuffer[v10 * 0x1000]) + 1;
 			if (v14 > txt_TextBufferSize) {
 				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
@@ -534,13 +534,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (q != 0) {
 			*q = 0;
 		}
-		strcpy(BANK(fileIndex).name, fileName);
-		q = strrchr(BANK(fileIndex).name, '.');
+		strcpy(BANK(source_file_index).name, fileName);
+		q = strrchr(BANK(source_file_index).name, '.');
 		if (q != 0) {
 			*q = 0;
 		}
-		BANK(fileIndex).first = startEntry;
-		BANK(fileIndex).count = txt_EntryCount - 1;
+		BANK(source_file_index).first = first_source_entry;
+		BANK(source_file_index).count = txt_EntryCount - 1;
 		strcat(line, ".res");
 		fp = (FILE*) fopen(line, "wb");
 		if (fp == 0) {
@@ -550,26 +550,26 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			return 0;
 		}
 		fseek(fp, 0, 0);
-		v10 = txt_EntryCount - startEntry;
+		v10 = txt_EntryCount - first_source_entry;
 		fwrite(&v10, 4, 1, fp);
-		fwrite(&BANK(fileIndex).first, 4, 1, fp);
-		fwrite(&BANK(fileIndex).count, 4, 1, fp);
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			v14 = (txt_TextEntries[v10] - BANK(fileIndex).text);
+		fwrite(&BANK(source_file_index).first, 4, 1, fp);
+		fwrite(&BANK(source_file_index).count, 4, 1, fp);
+		for (v10 = first_source_entry; v10 < txt_EntryCount; v10++) {
+			v14 = (txt_TextEntries[v10] - BANK(source_file_index).text);
 			fwrite(&v14, 4, 1, fp);
 		}
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
+		for (v10 = first_source_entry; v10 < txt_EntryCount; v10++) {
 			fwrite(txt_TextRecords[v10], 0x50, 1, fp);
 		}
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
+		for (v10 = first_source_entry; v10 < txt_EntryCount; v10++) {
 			fwrite(&txt_EntryVariantKinds[v10], 1, 1, fp);
 		}
-		fwrite((int*) 0x6333c4, 4, 1, fp);
-		fwrite(BANK(fileIndex).text, txt_TextBufferSize, 1, fp);
+		fwrite(&txt_TextBufferSize, 4, 1, fp);
+		fwrite(BANK(source_file_index).text, txt_TextBufferSize, 1, fp);
 		fclose(fp);
 		txt_TextBufferSize = 0;
 		sprintf(msg, "txt_OpenText(): %s compiled!", fileName);
-		startEntry = txt_EntryCount;
+		first_source_entry = txt_EntryCount;
 	}
 
 	/* Pass 3: write the C header for the compiled resources. */
@@ -598,7 +598,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			fputs(line, fp);
 		}
 	}
-	for (v10 = 0; v10 < defineCount; v10++) {
+	for (v10 = 0; v10 < header_directive_count; v10++) {
 		fputs(header_directive_lines[v10], fp);
 	}
 	fclose(fp);
