@@ -70,118 +70,117 @@ extern char gm_EntityIdField[];
 extern char d3_GroupsPath[256];
 /* ADDRESS: GOLDTL 0x005c5310 */
 /* ADDRESS: GOLDDE 0x005a7590 */
-void ob_HandleBepflanzung(char* gebaeude)
+void ob_HandleBepflanzung(char* building)
 {
-	int v1;
+	int can_plant_here;
 
-	int v6;
-	int v16;
+	int preview_object;
+	int plant_count_or_control_id;
 	int v17;
-	unsigned int v18;
-	unsigned int v19;
-	unsigned int v20;
-	unsigned int v21;
-	unsigned int v22;
-	int v23;
-	int v24;
-	int v25;
-	unsigned short* v26;
-	int v3;
+	unsigned int texture_index_or_floor_pick;
+	unsigned int plant_lookup_command_id;
+	int selected_plant_index;
+	int plant_radio_group_id;
+	int plant_type_count;
+	unsigned short* selected_plant_info;
+	int texture_name_address_or_planting_fee;
 
-	int v33;
-	unsigned int v34;
-	int v35;
-	unsigned int v36;
-	int v37;
-	int v38;
-	unsigned int v39;
-	unsigned short* v4;
-	unsigned int v40;
+	int previous_plant_index;
+	unsigned int plant_grid_x;
+	int radio_group_word_index;
+	unsigned int plantable_texture_index;
+	int plant_grid_y;
+	int plant_bar_form_id;
+	unsigned int plant_value_in_credits;
+	unsigned short* query_item_or_plant_info;
+	unsigned int building_plant_zone_table;
 
-	unsigned int v7[8];
-	int v8[8];
+	unsigned int plant_type_ids[8];
+	int plant_control_ids[8];
 	float world[4];
 	float pick[4];
 	float matrix[16];
 	float place[4];
 	unsigned char color[4];
 
-	char v14[256];
-	char v15[256];
+	char preview_object_path[256];
+	char load_error_message[256];
 
-	v40 = *(unsigned int*) (gebaeude + 0x71);
-	v33 = -1;
-	v24 = -1;
+	building_plant_zone_table = *(unsigned int*) (building + 0x71);
+	previous_plant_index = -1;
+	plant_radio_group_id = -1;
 	v17 = 0;
-	v6 = 0;
-	v16 = 0;
+	preview_object = 0;
+	plant_count_or_control_id = 0;
 	pick[0] = 0.0f;
 	pick[1] = 0.0f;
 	pick[2] = 0.0f;
 	pick[3] = 0.0f;
-	v1 = 1;
-	v34 = 0;
-	v37 = 0;
-	v36 = 0;
-	v23 = 0;
-	v26 = 0;
-	v25 = 0;
+	can_plant_here = 1;
+	plant_grid_x = 0;
+	plant_grid_y = 0;
+	plantable_texture_index = 0;
+	selected_plant_index = 0;
+	selected_plant_info = 0;
+	plant_type_count = 0;
 	if (!d3_CurrentFloor) {
 		return;
 	}
-	v18 = 0;
+	texture_index_or_floor_pick = 0;
 	do {
-		v3 = v17 + 0x7e24 + (int) d3_CurrentFloor;
-		if (strstr((char*) v3, "PFLANZBAR")) {
-			v36 = v18;
+		texture_name_address_or_planting_fee = v17 + 0x7e24 + (int) d3_CurrentFloor;
+		if (strstr((char*) texture_name_address_or_planting_fee, "PFLANZBAR")) {
+			plantable_texture_index = texture_index_or_floor_pick;
 		}
 		v17 += 0x40;
-		v18 += 1;
+		texture_index_or_floor_pick += 1;
 	} while (v17 < 0x200);
-	v17 = gm_QueryEntities(*(unsigned int*) (gebaeude + 0x5d), 1, 0, 0xff);
+	v17 = (int) gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xff);
 	if (!v17) {
 		return;
 	}
-	v4 = gm_QueryEntities(*(unsigned int*) ((char*) v17 + 0x14), 1, 4, 0x17);
-	if (v4) {
+	query_item_or_plant_info = gm_QueryEntities(*(unsigned int*) ((char*) v17 + 0x14), 1, 4, 0x17);
+	if (query_item_or_plant_info) {
 		do {
-			v7[v16] = *v4;
-			v16 += 1;
-			v4 = gm_NextEntityQueryMatch();
-		} while (v4);
-		v25 = v16;
+			plant_type_ids[plant_count_or_control_id] = *query_item_or_plant_info;
+			plant_count_or_control_id += 1;
+			query_item_or_plant_info = gm_NextEntityQueryMatch();
+		} while (query_item_or_plant_info);
+		plant_type_count = plant_count_or_control_id;
 	}
-	v38 = d2_LoadForm(d2_ViewportWidth - 0x5f, 0x10a, "Misc\\PlantBar");
-	if (v38 == -1) {
+	plant_bar_form_id = d2_LoadForm(d2_ViewportWidth - 0x5f, 0x10a, "Misc\\PlantBar");
+	if (plant_bar_form_id == -1) {
 		return;
 	}
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, 0);
 	}
-	d2_SetForm(v38, 1);
+	d2_SetForm(plant_bar_form_id, 1);
 	v17 = 0;
-	if (v16 > 0) {
+	if (plant_count_or_control_id > 0) {
 		do {
-			v16 = d2_AddElementToWindow(0x1a, v17 * 0x32, v7[v17] + 0xdf, d2_CurrentWindowId);
-			v8[v17] = v16;
-			if (v24 == -1) {
-				v24 = d2_CreateRadioGroup(1, v16);
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[v16].value_038) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[v16].value_03c) = 1;
+			plant_count_or_control_id =
+				d2_AddElementToWindow(0x1a, v17 * 0x32, plant_type_ids[v17] + 0xdf, d2_CurrentWindowId);
+			plant_control_ids[v17] = plant_count_or_control_id;
+			if (plant_radio_group_id == -1) {
+				plant_radio_group_id = d2_CreateRadioGroup(1, plant_count_or_control_id);
+				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[plant_count_or_control_id].value_038) = 1;
+				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[plant_count_or_control_id].value_03c) = 1;
 			}
 			else {
-				d2_AddToRadioGroup(v24, v16);
+				d2_AddToRadioGroup(plant_radio_group_id, plant_count_or_control_id);
 			}
 			v17 += 1;
-		} while (v17 < v25);
-		v16 = v25;
+		} while (v17 < plant_type_count);
+		plant_count_or_control_id = plant_type_count;
 	}
-	v35 = v24 * 0x23;
+	radio_group_word_index = plant_radio_group_id * 0x23;
 	for (;;) {
-		v18 = d3_PickFloorPoint(d3_CurrentFloor, io_ActiveCursorX, io_ActiveCursorY, 30.0f, pick);
-		if (v18 != 0xffffffff && v6) {
-			v34 = v18 & 0xffff;
-			v37 = (int) v18 >> 0x10;
+		texture_index_or_floor_pick =
+			d3_PickFloorPoint(d3_CurrentFloor, io_ActiveCursorX, io_ActiveCursorY, 30.0f, pick);
+		if (texture_index_or_floor_pick != 0xffffffff && preview_object) {
+			plant_grid_x = texture_index_or_floor_pick & 0xffff;
+			plant_grid_y = (int) texture_index_or_floor_pick >> 0x10;
 #if defined(REBREW_GOLD)
 			d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) matrix);
 #else
@@ -193,47 +192,60 @@ void ob_HandleBepflanzung(char* gebaeude)
 			world[0] += *(float*) (d3_ActiveCamera + 0x4c);
 			world[1] += *(float*) (d3_ActiveCamera + 0x50);
 			world[2] += *(float*) (d3_ActiveCamera + 0x54);
-			d3_SetNodePosition(v6, world);
-			if (*(unsigned char*) (*(int*) d3_CurrentFloor * v37 + *(int*) (d3_CurrentFloor + 0x14) + v34) == v36 &&
-				plt_CheckZoneAvailability(v40, v34, v37, (unsigned char) ((char*) v26)[0x42]) != 0) {
-				v16 = v25;
-				v1 = 1;
-				d3_SetSubtreeColor(v6, 0, 0, 0);
+			d3_SetNodePosition(preview_object, world);
+			if (*(unsigned char*) (*(int*) d3_CurrentFloor * plant_grid_y + *(int*) (d3_CurrentFloor + 0x14) +
+								   plant_grid_x) == plantable_texture_index &&
+				plt_CheckZoneAvailability(
+					building_plant_zone_table,
+					plant_grid_x,
+					plant_grid_y,
+					(unsigned char) ((char*) selected_plant_info)[0x42]
+				) != 0) {
+				plant_count_or_control_id = plant_type_count;
+				can_plant_here = 1;
+				d3_SetSubtreeColor(preview_object, 0, 0, 0);
 			}
 			else {
-				v16 = v25;
-				v1 = 0;
-				d3_SetSubtreeColor(v6, 0xc0, 0x40, 0x40);
+				plant_count_or_control_id = plant_type_count;
+				can_plant_here = 0;
+				d3_SetSubtreeColor(preview_object, 0xc0, 0x40, 0x40);
 			}
 		}
 		else {
-			if (v1) {
-				d3_SetSubtreeColor(v6, 0, 0, 0);
+			if (can_plant_here) {
+				d3_SetSubtreeColor(preview_object, 0, 0, 0);
 			}
 			else {
-				d3_SetSubtreeColor(v6, 0xc0, 0x40, 0x40);
+				d3_SetSubtreeColor(preview_object, 0xc0, 0x40, 0x40);
 			}
 		}
-		v4 = v26;
-		if (io_LeftButtonClicked && v18 != 0xffffffff && v1) {
-			v20 = cm_SendChainRecordLookup(*(unsigned int*) (gebaeude + 1), v34, v37, *v26, 0, 0xffffffff);
-			v17 = cm_GetCommandStatus(v20);
+		query_item_or_plant_info = selected_plant_info;
+		if (io_LeftButtonClicked && texture_index_or_floor_pick != 0xffffffff && can_plant_here) {
+			plant_lookup_command_id = cm_SendChainRecordLookup(
+				*(unsigned int*) (building + 1),
+				plant_grid_x,
+				plant_grid_y,
+				*selected_plant_info,
+				0,
+				0xffffffff
+			);
+			v17 = cm_GetCommandStatus(plant_lookup_command_id);
 			while (!v17) {
 				main_RunFrameLoop(0, 0x677c7);
-				v17 = cm_GetCommandStatus(v20);
+				v17 = cm_GetCommandStatus(plant_lookup_command_id);
 			}
-			v17 = cm_GetCommandResult(v20);
+			v17 = cm_GetCommandResult(plant_lookup_command_id);
 			if (v17) {
-				v39 = (int) eval_ObjektPreis2Credits(*v4, 100);
-				v3 = ((int) v39 * 0.5);
-				if (v3 <= 0x400) {
-					v3 = 0x400;
+				plant_value_in_credits = (int) eval_ObjektPreis2Credits(*query_item_or_plant_info, 100);
+				texture_name_address_or_planting_fee = ((int) plant_value_in_credits * 0.5);
+				if (texture_name_address_or_planting_fee <= 0x400) {
+					texture_name_address_or_planting_fee = 0x400;
 				}
 				cm_RequestMoveCredits(
 					0xffffffff,
 					*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),
 					gm_ActiveTownIndex,
-					v3
+					texture_name_address_or_planting_fee
 				);
 				init_SetPflanzenMap(v17, 0);
 				v17 = *(int*) ((char*) v17 + 0x14);
@@ -251,63 +263,69 @@ void ob_HandleBepflanzung(char* gebaeude)
 		}
 		if (io_LeftButtonClicked) {
 			v17 = 0;
-			if (v16 > 0) {
+			if (plant_count_or_control_id > 0) {
 				do {
-					if (d2_CurrentElementId == v8[v17]) {
-						v23 = *(int*) (v35 * 4 + (char*) d2_RadioGroupItems);
+					if (d2_CurrentElementId == plant_control_ids[v17]) {
+						selected_plant_index = *(int*) (radio_group_word_index * 4 + (char*) d2_RadioGroupItems);
 						break;
 					}
 					v17 += 1;
-				} while (v17 < v16);
+				} while (v17 < plant_count_or_control_id);
 			}
 		}
 		if (io_LastKeyScancode == 'N') {
-			v23 += 1;
-			if (v23 > v16 - 1) {
-				v23 = 0;
+			selected_plant_index += 1;
+			if (selected_plant_index > plant_count_or_control_id - 1) {
+				selected_plant_index = 0;
 			}
-			d2_SelectRadioGroup(v24, v23);
+			d2_SelectRadioGroup(plant_radio_group_id, selected_plant_index);
 		}
 		else if (io_LastKeyScancode == 'J') {
-			v23 -= 1;
-			if (v23 < 0) {
-				v23 = v16 - 1;
+			selected_plant_index -= 1;
+			if (selected_plant_index < 0) {
+				selected_plant_index = plant_count_or_control_id - 1;
 			}
-			d2_SelectRadioGroup(v24, v23);
+			d2_SelectRadioGroup(plant_radio_group_id, selected_plant_index);
 		}
-		v23 = *(int*) (v35 * 4 + (char*) d2_RadioGroupItems);
-		if (v23 != v33) {
-			v4 = (unsigned short*) plt_FindPlantInfo(v7[v23]);
-			v26 = v4;
-			if (v6) {
-				d3_DestroyObject(v6);
+		selected_plant_index = *(int*) (radio_group_word_index * 4 + (char*) d2_RadioGroupItems);
+		if (selected_plant_index != previous_plant_index) {
+			query_item_or_plant_info = (unsigned short*) plt_FindPlantInfo(plant_type_ids[selected_plant_index]);
+			selected_plant_info = query_item_or_plant_info;
+			if (preview_object) {
+				d3_DestroyObject(preview_object);
 			}
-			sprintf(v14, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath, &v4[1]);
-			v6 = ((int (*)(char* a, int b, int c)) d3_LoadObjectFile)(v14, 0, 0);
-			if (!v6) {
-				sprintf(v15, "ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...", v14);
-				ReportClientMessage(v15);
+			sprintf(preview_object_path, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath, &query_item_or_plant_info[1]);
+			preview_object = ((int (*)(char* a, int b, int c)) d3_LoadObjectFile)(preview_object_path, 0, 0);
+			if (!preview_object) {
+				sprintf(
+					load_error_message,
+					"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...",
+					preview_object_path
+				);
+				ReportClientMessage(load_error_message);
 				d2_DialogCloseRequested = 1;
 			}
 			else {
 				memset(color, 0, 4);
 				color[2] = 1;
 				color[0] = 0xdc;
-				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 = ((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 & 0x7f;
-				d3_VisitObjectAttachments(v6, (int) color);
-				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 = ((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 | 0x80;
+				((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 =
+					((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 & 0x7f;
+				d3_VisitObjectAttachments(preview_object, (int) color);
+				((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 =
+					((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 | 0x80;
 			}
-			v33 = v23;
+			previous_plant_index = selected_plant_index;
 		}
 		if (!main_RunFrameLoop((void*) ob_HandleBepflanzung, 0x677cf)) {
-			if (v6) {
-				d3_DestroyObject(v6);
+			if (preview_object) {
+				d3_DestroyObject(preview_object);
 			}
-			d2_ClearRadioGroup(v24);
+			d2_ClearRadioGroup(plant_radio_group_id);
 			if (d2_InfoPanelFormId != -1) {
 				d2_SetFormVisibility(d2_InfoPanelFormId, 1);
 			}
-			d2_DestroyForm(v38);
+			d2_DestroyForm(plant_bar_form_id);
 			return;
 		}
 	}

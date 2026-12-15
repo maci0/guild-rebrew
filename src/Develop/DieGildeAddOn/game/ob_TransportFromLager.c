@@ -13,12 +13,12 @@ extern Slot_778da0 d2_TradeCartUiSlots[8];
 
 #include <stdlib.h>
 
-extern char* g_entity_type_table;    /* 0x00868050 */
-#include "Develop/DieGildeAddOn/game/game_player.h"      /* 0x00774970 */
-extern unsigned char g_slot_table[]; /* 0x007f4ca0 */
-extern float flt_1;                  /* 0x006628a0 */
-extern float flt_0_0;               /* 0x006628a8 */
-extern double dbl_1_0;               /* 0x006629c8 */
+extern char* g_entity_type_table;                   /* 0x00868050 */
+#include "Develop/DieGildeAddOn/game/game_player.h" /* 0x00774970 */
+extern unsigned char g_slot_table[];                /* 0x007f4ca0 */
+extern float flt_1;                                 /* 0x006628a0 */
+extern float flt_0_0;                               /* 0x006628a8 */
+extern double dbl_1_0;                              /* 0x006629c8 */
 
 unsigned short* gm_QueryEntities(int, int, ...);
 void ReportClientMessage(const char*);
@@ -38,172 +38,243 @@ void sb_PlayVoice(int, char*, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005ba0e0 */
 /* ADDRESS: GOLDDE 0x0059c8e0 */
-int ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
-                                  float a5, int a6, int a7)
+int ob_TransportFromLager(
+	int destination_entity_id,
+	char* source_storage_record,
+	char* market_building,
+	int charge_for_goods,
+	int destination_inventory,
+	float production_bonus_factor,
+	int market_index,
+	int trade_flags
+)
 {
-	int* stockSlot;
+	int* trade_ui_slot;
 
-	int query;
-	char* type;
-	int n;
-	char buf[0x100];
+	int destination_storage_slot;
+	char* market_building_prototype;
+	int one_currency_unit;
+	char price_message[0x100];
 
-	query = 0;
-	type = 0;
-	if (a2) {
-		type = g_entity_type_table + (unsigned char)*a2 * 0x24d;
+	destination_storage_slot = 0;
+	market_building_prototype = 0;
+	if (market_building) {
+		market_building_prototype = g_entity_type_table + (unsigned char) *market_building * 0x24d;
 	}
-	if (!a4) {
-		query = (int)gm_QueryEntities(0, 2, 7, 1, a0);
-		if (!query) {
+	if (!destination_inventory) {
+		destination_storage_slot = (int) gm_QueryEntities(0, 2, 7, 1, destination_entity_id);
+		if (!destination_storage_slot) {
 			ReportClientMessage("ob_TransportFromLager(): Could not find lager by id...");
 			return 0;
 		}
 	}
 	cm_BeginCommandSync();
 	{
-		int count;
-		float unitPrice;
-		float countf;
-		float prod;
-		float scale;
-	stockSlot = (int*) &d2_TradeCartUiSlots;
-	do {
-		if (stockSlot[4] != -1 && d2_GetControlValue(stockSlot[4])) {
-			count = d2_GetControlValue(stockSlot[4]);
-			if (!a4) {
-				if (query) {
-					count = gm_GetFreeStorageSlotCapacity((STORAGE_SLOT*) query, *stockSlot, count);
+		int transfer_quantity;
+		float unit_price;
+		float quantity_float;
+		float base_total_price;
+		float inverse_bonus_factor;
+		trade_ui_slot = (int*) &d2_TradeCartUiSlots;
+		do {
+			if (trade_ui_slot[4] != -1 && d2_GetControlValue(trade_ui_slot[4])) {
+				transfer_quantity = d2_GetControlValue(trade_ui_slot[4]);
+				if (!destination_inventory) {
+					if (destination_storage_slot) {
+						transfer_quantity = gm_GetFreeStorageSlotCapacity(
+							(STORAGE_SLOT*) destination_storage_slot,
+							*trade_ui_slot,
+							transfer_quantity
+						);
+					}
 				}
-			} else {
-				count = gm_CheckInventoryCapacity((char*)a4, *stockSlot, count);
-			}
-			if (count > 0) {
-				if (a3) {
-					if (*type == '\n') {
-						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *&dbl_1_1;
-					} else {
-						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *(float*)(a2 + 0x49);
-					}
-					if (a7 == 2 || a7 == 4) {
-						unitPrice = gm_GetSeasonPrice(*stockSlot, a2[0x65]);
-					}
-				} else {
-					unitPrice = 0.0f;
+				else {
+					transfer_quantity =
+						gm_CheckInventoryCapacity((char*) destination_inventory, *trade_ui_slot, transfer_quantity);
 				}
-				countf = count;
-				prod = countf * unitPrice;
-				scale = flt_1 / a5;
-				if (gm_CheckEntityStock(g_slot_table + gm_LocalPlayerSlot * 0x21c,
-				                 (scale * prod), a6) && stockSlot[0xc] >= 0) {
-					n = gm_ConvertUnitsToAmount(1, a6);
-					if (abs((scale * countf * unitPrice - prod)) < n) {
-						a5 = 1.0f;
-					}
-					if (a7 & 8) {
-						if (a4) {
-							if (!d2_DispatchTutorialEvent(0x29, (int)a2, 0, *stockSlot)) {
-								goto next;
-							}
-							d2_DispatchTutorialInput(0x29, (int)a2, 0, *stockSlot);
-						} else {
-							if (!d2_DispatchTutorialEvent(0x27, (int)a2, 0, *stockSlot)) {
-								goto next;
-							}
-							d2_DispatchTutorialInput(0x27, (int)a2, 0, *stockSlot);
+				if (transfer_quantity > 0) {
+					if (charge_for_goods) {
+						if (*market_building_prototype == '\n') {
+							unit_price = gm_GetSeasonPrice(*trade_ui_slot, market_index) * *&dbl_1_1;
 						}
-					} else if (a7 & 1) {
-						if (a4) {
-							if (!d2_DispatchTutorialEvent(0x2a, (int)a2, 0, *stockSlot)) {
-								goto next;
-							}
-							d2_DispatchTutorialInput(0x2a, (int)a2, 0, *stockSlot);
-						} else {
-							if (!d2_DispatchTutorialEvent(0x25, (int)a2, 0, *stockSlot)) {
-								goto next;
-							}
-							d2_DispatchTutorialInput(0x25, (int)a2, 0, *stockSlot);
+						else {
+							unit_price =
+								gm_GetSeasonPrice(*trade_ui_slot, market_index) * *(float*) (market_building + 0x49);
+						}
+						if (trade_flags == 2 || trade_flags == 4) {
+							unit_price = gm_GetSeasonPrice(*trade_ui_slot, market_building[0x65]);
 						}
 					}
-					cm_SendSellObjekt(a0, *(int*)(a1 + 2), *stockSlot, count, a6,
-					             (unitPrice / a5));
-					if (unitPrice != flt_0_0 && a5 != dbl_1_0) {
-						io_FormatTextBuffer(buf, 0xec, (prod * a5 - prod));
-						d2_ShowStatusBanner(buf);
-						sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
+					else {
+						unit_price = 0.0f;
 					}
-					d2_SetElementValue(stockSlot[4], 0, stockSlot[0xc],
-					                   d2_GetControlValue(stockSlot[4]) - count, 0);
-				}
-			}
-		}
-next:
-		stockSlot += 0xe;
-	} while ((int)stockSlot < ((int) &d2_TradeCartUiSlots + 0x1c0));
-	stockSlot = (int*) &d2_StockUiSlots;
-	do {
-		if (stockSlot[4] != -1 && d2_GetControlValue(stockSlot[4])) {
-			count = d2_GetControlValue(stockSlot[4]);
-			if (!a4) {
-				count = gm_GetFreeStorageSlotCapacity((STORAGE_SLOT*) query, *stockSlot, count);
-			} else {
-				count = gm_CheckInventoryCapacity((char*)a4, *stockSlot, count);
-			}
-			if (count > 0) {
-				if (a3) {
-					unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *(float*)(a2 + 0x49);
-				} else {
-					unitPrice = 0.0f;
-				}
-				countf = count;
-				prod = countf * unitPrice;
-				scale = flt_1 / a5;
-				if (gm_CheckEntityStock(g_slot_table + gm_LocalPlayerSlot * 0x21c,
-				                 (scale * prod), a6) && stockSlot[0xc] >= 0) {
-					n = gm_ConvertUnitsToAmount(1, a6);
-					if (abs((scale * countf * unitPrice - prod)) < n) {
-						a5 = 1.0f;
-					}
-					if (a7 & 8) {
-						if (a4) {
-							if (!d2_DispatchTutorialEvent(0x29, (int)a2, 0, *stockSlot)) {
-								goto next2;
-							}
-							d2_DispatchTutorialInput(0x29, (int)a2, 0, *stockSlot);
-						} else {
-							if (!d2_DispatchTutorialEvent(0x27, (int)a2, 0, *stockSlot)) {
-								goto next2;
-							}
-							d2_DispatchTutorialInput(0x27, (int)a2, 0, *stockSlot);
+					quantity_float = transfer_quantity;
+					base_total_price = quantity_float * unit_price;
+					inverse_bonus_factor = flt_1 / production_bonus_factor;
+					if (gm_CheckEntityStock(
+							g_slot_table + gm_LocalPlayerSlot * 0x21c,
+							(inverse_bonus_factor * base_total_price),
+							market_index
+						) &&
+						trade_ui_slot[0xc] >= 0) {
+						one_currency_unit = gm_ConvertUnitsToAmount(1, market_index);
+						if (abs((inverse_bonus_factor * quantity_float * unit_price - base_total_price)) <
+							one_currency_unit) {
+							production_bonus_factor = 1.0f;
 						}
-					} else if (a7 & 1) {
-						if (a4) {
-							if (!d2_DispatchTutorialEvent(0x2a, (int)a2, 0, *stockSlot)) {
-								goto next2;
+						if (trade_flags & 8) {
+							if (destination_inventory) {
+								if (!d2_DispatchTutorialEvent(0x29, (int) market_building, 0, *trade_ui_slot)) {
+									goto next;
+								}
+								d2_DispatchTutorialInput(0x29, (int) market_building, 0, *trade_ui_slot);
 							}
-							d2_DispatchTutorialInput(0x2a, (int)a2, 0, *stockSlot);
-						} else {
-							if (!d2_DispatchTutorialEvent(0x25, (int)a2, 0, *stockSlot)) {
-								goto next2;
+							else {
+								if (!d2_DispatchTutorialEvent(0x27, (int) market_building, 0, *trade_ui_slot)) {
+									goto next;
+								}
+								d2_DispatchTutorialInput(0x27, (int) market_building, 0, *trade_ui_slot);
 							}
-							d2_DispatchTutorialInput(0x25, (int)a2, 0, *stockSlot);
 						}
+						else if (trade_flags & 1) {
+							if (destination_inventory) {
+								if (!d2_DispatchTutorialEvent(0x2a, (int) market_building, 0, *trade_ui_slot)) {
+									goto next;
+								}
+								d2_DispatchTutorialInput(0x2a, (int) market_building, 0, *trade_ui_slot);
+							}
+							else {
+								if (!d2_DispatchTutorialEvent(0x25, (int) market_building, 0, *trade_ui_slot)) {
+									goto next;
+								}
+								d2_DispatchTutorialInput(0x25, (int) market_building, 0, *trade_ui_slot);
+							}
+						}
+						cm_SendSellObjekt(
+							destination_entity_id,
+							*(int*) (source_storage_record + 2),
+							*trade_ui_slot,
+							transfer_quantity,
+							market_index,
+							(unit_price / production_bonus_factor)
+						);
+						if (unit_price != flt_0_0 && production_bonus_factor != dbl_1_0) {
+							io_FormatTextBuffer(
+								price_message,
+								0xec,
+								(base_total_price * production_bonus_factor - base_total_price)
+							);
+							d2_ShowStatusBanner(price_message);
+							sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
+						}
+						d2_SetElementValue(
+							trade_ui_slot[4],
+							0,
+							trade_ui_slot[0xc],
+							d2_GetControlValue(trade_ui_slot[4]) - transfer_quantity,
+							0
+						);
 					}
-					cm_SendSellObjekt(a0, *(int*)(a1 + 2), *stockSlot, count, a6,
-					             (unitPrice / a5));
-					if (unitPrice != flt_0_0 && a5 != dbl_1_0) {
-						io_FormatTextBuffer(buf, 0xec, (prod * a5 - prod));
-						d2_ShowStatusBanner(buf);
-						sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
-					}
-					d2_SetElementValue(stockSlot[4], 0, stockSlot[0xc],
-					                   d2_GetControlValue(stockSlot[4]) - count, 0);
 				}
 			}
-		}
-next2:
-		stockSlot += 0xe;
-	} while ((int)stockSlot < ((int) &d2_StockUiSlots + 0x380));
+		next:
+			trade_ui_slot += 0xe;
+		} while ((int) trade_ui_slot < ((int) &d2_TradeCartUiSlots + 0x1c0));
+		trade_ui_slot = (int*) &d2_StockUiSlots;
+		do {
+			if (trade_ui_slot[4] != -1 && d2_GetControlValue(trade_ui_slot[4])) {
+				transfer_quantity = d2_GetControlValue(trade_ui_slot[4]);
+				if (!destination_inventory) {
+					transfer_quantity = gm_GetFreeStorageSlotCapacity(
+						(STORAGE_SLOT*) destination_storage_slot,
+						*trade_ui_slot,
+						transfer_quantity
+					);
+				}
+				else {
+					transfer_quantity =
+						gm_CheckInventoryCapacity((char*) destination_inventory, *trade_ui_slot, transfer_quantity);
+				}
+				if (transfer_quantity > 0) {
+					if (charge_for_goods) {
+						unit_price =
+							gm_GetSeasonPrice(*trade_ui_slot, market_index) * *(float*) (market_building + 0x49);
+					}
+					else {
+						unit_price = 0.0f;
+					}
+					quantity_float = transfer_quantity;
+					base_total_price = quantity_float * unit_price;
+					inverse_bonus_factor = flt_1 / production_bonus_factor;
+					if (gm_CheckEntityStock(
+							g_slot_table + gm_LocalPlayerSlot * 0x21c,
+							(inverse_bonus_factor * base_total_price),
+							market_index
+						) &&
+						trade_ui_slot[0xc] >= 0) {
+						one_currency_unit = gm_ConvertUnitsToAmount(1, market_index);
+						if (abs((inverse_bonus_factor * quantity_float * unit_price - base_total_price)) <
+							one_currency_unit) {
+							production_bonus_factor = 1.0f;
+						}
+						if (trade_flags & 8) {
+							if (destination_inventory) {
+								if (!d2_DispatchTutorialEvent(0x29, (int) market_building, 0, *trade_ui_slot)) {
+									goto next2;
+								}
+								d2_DispatchTutorialInput(0x29, (int) market_building, 0, *trade_ui_slot);
+							}
+							else {
+								if (!d2_DispatchTutorialEvent(0x27, (int) market_building, 0, *trade_ui_slot)) {
+									goto next2;
+								}
+								d2_DispatchTutorialInput(0x27, (int) market_building, 0, *trade_ui_slot);
+							}
+						}
+						else if (trade_flags & 1) {
+							if (destination_inventory) {
+								if (!d2_DispatchTutorialEvent(0x2a, (int) market_building, 0, *trade_ui_slot)) {
+									goto next2;
+								}
+								d2_DispatchTutorialInput(0x2a, (int) market_building, 0, *trade_ui_slot);
+							}
+							else {
+								if (!d2_DispatchTutorialEvent(0x25, (int) market_building, 0, *trade_ui_slot)) {
+									goto next2;
+								}
+								d2_DispatchTutorialInput(0x25, (int) market_building, 0, *trade_ui_slot);
+							}
+						}
+						cm_SendSellObjekt(
+							destination_entity_id,
+							*(int*) (source_storage_record + 2),
+							*trade_ui_slot,
+							transfer_quantity,
+							market_index,
+							(unit_price / production_bonus_factor)
+						);
+						if (unit_price != flt_0_0 && production_bonus_factor != dbl_1_0) {
+							io_FormatTextBuffer(
+								price_message,
+								0xec,
+								(base_total_price * production_bonus_factor - base_total_price)
+							);
+							d2_ShowStatusBanner(price_message);
+							sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
+						}
+						d2_SetElementValue(
+							trade_ui_slot[4],
+							0,
+							trade_ui_slot[0xc],
+							d2_GetControlValue(trade_ui_slot[4]) - transfer_quantity,
+							0
+						);
+					}
+				}
+			}
+		next2:
+			trade_ui_slot += 0xe;
+		} while ((int) trade_ui_slot < ((int) &d2_StockUiSlots + 0x380));
 	}
 	cm_EndCommandSync();
 	while (!cm_AreQueuedCommandsDone()) {
