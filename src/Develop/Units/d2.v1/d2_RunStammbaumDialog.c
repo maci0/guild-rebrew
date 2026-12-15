@@ -13,7 +13,7 @@
  * Native order: the record tables hold (id, -1, text, x, y, 0) entries. The
  * child walk fills tabB by slot 0/1 then 4/5, tabA holds the two parents and
  * tabC the records whose +2 byte is below 0xa. The last three passes print
- * the labels and the visibility bit comes from the a1 flag bits.
+ * the labels and the visibility bit comes from the treeDisplayFlags flag bits.
  */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -78,7 +78,7 @@ extern char str_Special_Stammbaum[18];
 
 /* ADDRESS: GOLDTL 0x005d0660 */
 /* ADDRESS: GOLDDE 0x005b1ec0 */
-void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
+void d2_RunStammbaumDialog(int rootEntityId, int treeDisplayFlags, int titleTextToken, int frameLoopFlags)
 {
 	char buf[768];
 	TreeRec tabC[5];
@@ -86,16 +86,16 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 	int posC[5];
 	int posB[4];
 	TreeRec tabA[2];
-	int rows;
+	int windowWidth;
 	int posY[2];
-	int win;
-	int count;
+	int windowId;
+	int rebuildTree;
 	int posX[2];
 	int flag;
-	int rows2;
+	int halfWindowWidth;
 	int nc;
 	int w;
-	ENTITY_SLOT* ent;
+	ENTITY_SLOT* rootEntity;
 	int h;
 	int n3;
 	int nb;
@@ -106,27 +106,27 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 		return;
 	}
 	d2_DispatchTutorialInput(6, 0, 0, 0);
-	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(a0);
-	if (!ent) {
+	rootEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(rootEntityId);
+	if (!rootEntity) {
 		return;
 	}
-	win = (int) d2_LoadForm(0, 0, str_Special_Stammbaum);
+	windowId = (int) d2_LoadForm(0, 0, str_Special_Stammbaum);
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(win);
-	d2_SetForm(win, 2);
-	if (a2) {
-		io_AppendText((char*) (a2));
+	d2_CenterDialogWindows(windowId);
+	d2_SetForm(windowId, 2);
+	if (titleTextToken) {
+		io_AppendText((char*) (titleTextToken));
 	}
 	else {
 		io_AppendText((char*) (0x9f));
 	}
-	d2_SetForm(win, 1);
-	count = 1;
+	d2_SetForm(windowId, 1);
+	rebuildTree = 1;
 	d2_DialogButtonAction = -1;
-	rows = TREE_WINDOW_ROWS;
+	windowWidth = TREE_WINDOW_ROWS;
 	for (;;) {
-		if (count) {
-			rows2 = rows / 2;
+		if (rebuildTree) {
+			halfWindowWidth = windowWidth / 2;
 			w = *(short*) ((char*) d2_FileObjTable + 0x1ec2c);
 			h = *(short*) ((char*) d2_FileObjTable + 0x1ec2e);
 			memset(tabA, 0xff, sizeof tabA);
@@ -135,7 +135,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 			nb = 0;
 			memset(tabC, 0xff, sizeof tabC);
 			flag = 0;
-			count = 0;
+			rebuildTree = 0;
 			{
 				ENTITY_SLOT* er;
 				ENTITY_SLOT* rec;
@@ -145,7 +145,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				char* p;
 
 				slot = 0;
-				er = ent;
+				er = rootEntity;
 				tabB[2].id = er->entity_index.s16;
 				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(er->f_5c);
 				if (rec) {
@@ -206,10 +206,10 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 				}
 
-				d2_SetForm(win, 1);
+				d2_SetForm(windowId, 1);
 				d2_ClearPaintbox();
 				d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-				posY[0] = rows2 - w;
+				posY[0] = halfWindowWidth - w;
 				tabA[0].text = d2_AddElementToWindow(posY[0] - 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
 				n3 = w / 2;
 				t0 = posY[0] + n3;
@@ -233,10 +233,10 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					d2_AddElementToWindow(idx, 0xc, 0x4fb, d2_CurrentWindowId);
 					tabA[0].text = -1;
 				}
-				tabA[1].text = d2_AddElementToWindow(rows2 + 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
-				tabA[1].x = (n3 + rows2 + 0x5a);
+				tabA[1].text = d2_AddElementToWindow(halfWindowWidth + 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
+				tabA[1].x = (n3 + halfWindowWidth + 0x5a);
 				tabA[1].y = 0xa;
-				idx = rows2 + 0x5c;
+				idx = halfWindowWidth + 0x5c;
 				if (tabA[1].id != -1) {
 					id = tabA[1].id & 0xffff;
 					d2_AddElementToWindow(
@@ -276,10 +276,10 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						d2_AddElementToWindow(idx, 0x98, 0x4fb, d2_CurrentWindowId);
 						tabB[2].text = -1;
 					}
-					tabB[3].text = d2_AddElementToWindow(rows2 + 0x10, 0x96, 0x5db, d2_CurrentWindowId);
-					tabB[3].x = (n3 + rows2 + 0x10);
+					tabB[3].text = d2_AddElementToWindow(halfWindowWidth + 0x10, 0x96, 0x5db, d2_CurrentWindowId);
+					tabB[3].x = (n3 + halfWindowWidth + 0x10);
 					tabB[3].y = 0x96;
-					idx = rows2 + 0x12;
+					idx = halfWindowWidth + 0x12;
 					if (tabB[3].id != -1) {
 						id = tabB[3].id & 0xffff;
 						d2_AddElementToWindow(
@@ -298,9 +298,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 				}
 				else {
-					idx = rows2 - n3;
+					idx = halfWindowWidth - n3;
 					tabB[2].text = d2_AddElementToWindow(idx, 0x96, 0x5db, d2_CurrentWindowId);
-					tabB[2].x = rows2;
+					tabB[2].x = halfWindowWidth;
 					tabB[2].y = 0x96;
 					idx += 2;
 					if (tabB[2].id != -1) {
@@ -322,9 +322,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				}
 
 				if (nb) {
-					nb = rows / 5;
+					nb = windowWidth / 5;
 					posX[0] = nb + 0x10;
-					t0 = (rows * 4) / 5;
+					t0 = (windowWidth * 4) / 5;
 					posX[1] = t0 - w - 0x10;
 					{
 						char* p;
@@ -437,7 +437,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					int k;
 
 					if (nc & 1) {
-						posC[0] = rows2 - n3;
+						posC[0] = halfWindowWidth - n3;
 						posC[1] = posC[0] - w - 0x28;
 						posC[2] = posC[0] + w + 0x28;
 						posC[3] = posC[1] - w - 0x28;
@@ -465,7 +465,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 					else {
 						posB[0] = posY[0] - 0x14;
-						posB[1] = rows2 + 0x14;
+						posB[1] = halfWindowWidth + 0x14;
 						posB[2] = posB[0] - w - 0x28;
 						posB[3] = posB[1] + w + 0x28;
 						p = (char*) tabC;
@@ -577,7 +577,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							continue;
 						}
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) || ((unsigned char) a1 & 0x10)
+							(((unsigned char) treeDisplayFlags & 1) && !((unsigned char) treeDisplayFlags & 0xc)) ||
+									((unsigned char) treeDisplayFlags & 0x10)
 								? 1
 								: 0;
 						io_FormatTextBuffer(
@@ -587,9 +588,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x100, nb, t0 + rows2 + 3, 0x50, 0x56);
-						if (*(short*) p == ent->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
+						d2_ShowCenteredText(buf + 0x100, nb, t0 + halfWindowWidth + 3, 0x50, 0x56);
+						if (*(short*) p == rootEntity->entity_index.s16) {
+							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, rootEntity->f_54, d2_CurrentWindowId);
 						}
 					}
 					p = (char*) tabA;
@@ -597,7 +598,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						if (*(short*) p == -1) {
 							continue;
 						}
-						if ((unsigned char) a1 & 0xc) {
+						if ((unsigned char) treeDisplayFlags & 0xc) {
 							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) = 0;
 						}
 						else {
@@ -606,9 +607,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc), *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf, nb, t0 + rows2 + 3, 0x50, 0x56);
-						if (*(short*) p == ent->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
+						d2_ShowCenteredText(buf, nb, t0 + halfWindowWidth + 3, 0x50, 0x56);
+						if (*(short*) p == rootEntity->entity_index.s16) {
+							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, rootEntity->f_54, d2_CurrentWindowId);
 						}
 					}
 					p = (char*) tabC;
@@ -617,8 +618,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							continue;
 						}
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
-									((unsigned char) a1 & 2) && ((unsigned char) a1 & 8) &&
+							(((unsigned char) treeDisplayFlags & 1) && !((unsigned char) treeDisplayFlags & 0xc)) ||
+									((unsigned char) treeDisplayFlags & 2) && ((unsigned char) treeDisplayFlags & 8) &&
 										*(unsigned short*) (((char*) &(
 																(ENTITY_RECORD*) gm_EntitySlotTable
 															)[(*(short*) p & 0xffff)]) +
@@ -632,15 +633,15 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x200, nb, t0 + rows2 + 3, 0x50, 0x56);
-						if (*(short*) p == ent->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
+						d2_ShowCenteredText(buf + 0x200, nb, t0 + halfWindowWidth + 3, 0x50, 0x56);
+						if (*(short*) p == rootEntity->entity_index.s16) {
+							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, rootEntity->f_54, d2_CurrentWindowId);
 						}
 					}
 				}
 			}
 		}
-		if (io_RightButtonReleased != 0 && !((unsigned char) a1 & 8)) {
+		if (io_RightButtonReleased != 0 && !((unsigned char) treeDisplayFlags & 8)) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
@@ -681,29 +682,29 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				}
 			}
 			if (rec) {
-				d2_SetFormVisibility(win, 0);
-				if ((unsigned char) a1 & 0x10) {
+				d2_SetFormVisibility(windowId, 0);
+				if ((unsigned char) treeDisplayFlags & 0x10) {
 					d2_ShowSpielerInfoDialog((void*) rec, 0);
 				}
-				else if ((unsigned char) a1 & 8) {
-					if (ent != rec) {
+				else if ((unsigned char) treeDisplayFlags & 8) {
+					if (rootEntity != rec) {
 						d2_ShowSpielerInfoDialog((void*) rec, 1);
 					}
 					else {
 						d2_ShowSpielerInfoDialog((void*) rec, 0);
 					}
 				}
-				d2_SetFormVisibility(win, 1);
+				d2_SetFormVisibility(windowId, 1);
 			}
 			else {
-				count = 1;
+				rebuildTree = 1;
 			}
 		}
-		if (!main_RunFrameLoop((void*) d2_RunStammbaumDialog, a3)) {
+		if (!main_RunFrameLoop((void*) d2_RunStammbaumDialog, frameLoopFlags)) {
 			break;
 		}
 	}
-	d2_DestroyForm(win);
+	d2_DestroyForm(windowId);
 	d2_DispatchTutorialInput(6, 0, 1, 0);
 }
 

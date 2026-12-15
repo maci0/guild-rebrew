@@ -103,8 +103,8 @@ int ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
 int d2_Show(int idx, char* path);
 void d2_InitQuadVertexBuffer(void);
-int d2_SetClipRect(int a0, int a1, int a2, int a3);
-int shp_InitRenderState(int a0, int a1);
+int d2_SetClipRect(int windowHandle, int screenWidth, int a2, int projectName);
+int shp_InitRenderState(int windowHandle, int screenWidth);
 int d2_CreateSurface(void* info, int kind);
 void d2_GetSurfaceDesc(int win, char* buf);
 int d2_LockSurface(int win);
@@ -112,13 +112,13 @@ void d2_ClearSurface(int win);
 void d2_UnlockSurface(int win);
 void d2_WriteSurfacePixel(int x, int y, int r, int g, int b, int win);
 void d2_SelectFont(int handle);
-char* d3_LoadTextureWithDefaultTint(char* name, int a1);
+char* d3_LoadTextureWithDefaultTint(char* name, int screenWidth);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 
 /* ADDRESS: GOLDTL 0x004700a0 */
 /* ADDRESS: GOLDDE 0x004635e0 */
-int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
+int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectName, char* resourceSubpath)
 {
 #if defined(REBREW_GOLD)
 	char path[0x100];
@@ -161,7 +161,7 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	if (OPEN_RESOURCE_FILE) {
 		return 0;
 	}
-	sprintf(path, (const char*) 0x5fea48, a3, a4);
+	sprintf(path, (const char*) 0x5fea48, projectName, resourceSubpath);
 	i = 0;
 	do {
 		c = path[i];
@@ -199,20 +199,20 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 			((int (*)(int, char*)) 0x4688f0)(i, 0);
 		}
 	}
-	*(float*) 0x5fe708 = (float) a1 * *(const float*) 0x5ece38;
-	if (a1 == 0x320) {
+	*(float*) 0x5fe708 = (float) screenWidth * *(const float*) 0x5ece38;
+	if (screenWidth == 0x320) {
 		*(unsigned char*) 0x6ed934 = 0;
 	}
-	else if (a1 == 0x400) {
+	else if (screenWidth == 0x400) {
 		*(unsigned char*) 0x6ed934 = 1;
 	}
-	else if (a1 == 0x480) {
+	else if (screenWidth == 0x480) {
 		*(unsigned char*) 0x6ed934 = 2;
 	}
-	*(int*) 0xf8eee0 = a0;
+	*(int*) 0xf8eee0 = windowHandle;
 	d2_ScreenHeight = screenHeight;
-	d2_ViewportWidth = a1;
-	d2_SetClipRect(0, 0, a1, screenHeight);
+	d2_ViewportWidth = screenWidth;
+	d2_SetClipRect(0, 0, screenWidth, screenHeight);
 
 	*(int*) 0xf8f08c = OPEN_SCREEN_HEIGHT / 2;
 	*(int*) 0xf8f088 = OPEN_SCREEN_WIDTH / 2;
@@ -323,7 +323,7 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	if (d2_ResourceFile) {
 		return 0;
 	}
-	sprintf(path, s_67d6f4, a3, a4);
+	sprintf(path, s_67d6f4, projectName, resourceSubpath);
 	i = 0;
 	do {
 		c = path[i];
@@ -355,7 +355,7 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		fread(d2_FileObjTable + i * 0x54, 0x54, 1, d2_ResourceFile);
 	}
 	fclose(d2_ResourceFile);
-	sprintf(path, s_67d690, a3);
+	sprintf(path, s_67d690, projectName);
 	d2_ResourceFile = fopen(path, s_679070);
 	if (d2_ResourceFile) {
 		d2_ExcludedShapeCount = 0;
@@ -414,20 +414,20 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 			d2_Show(i, 0);
 		}
 	}
-	d2_UiScale = (float) a1 * flt_0_00125;
-	if (a1 == 0x320) {
+	d2_UiScale = (float) screenWidth * flt_0_00125;
+	if (screenWidth == 0x320) {
 		d2_ResourceResolutionTier = 0;
 	}
-	else if (a1 == 0x400) {
+	else if (screenWidth == 0x400) {
 		d2_ResourceResolutionTier = 1;
 	}
-	else if (a1 == 0x480) {
+	else if (screenWidth == 0x480) {
 		d2_ResourceResolutionTier = 2;
 	}
-	d2_ViewportWidth = a1;
-	d2_MainHwnd = a0;
+	d2_ViewportWidth = screenWidth;
+	d2_MainHwnd = windowHandle;
 	d2_ScreenHeight = screenHeight;
-	d2_SetClipRect(0, 0, a1, screenHeight);
+	d2_SetClipRect(0, 0, screenWidth, screenHeight);
 	d2_CenterX = (unsigned int) d3_ScreenWidth >> 1;
 	d2_DialogCenterY = (unsigned int) d3_ScreenHeight >> 1;
 	for (i = 0; i < 0x17; i++) {

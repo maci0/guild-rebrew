@@ -1,8 +1,8 @@
 typedef struct {
 	char pad00[8];
-	int idx;
+	int materialIndex;
 	char pad0c[4];
-	int base;
+	int materialTableBase;
 } D3_BIN_MAT_ENV_CTX;
 
 char* vfs_ReadCString(void* stream, char* text);
@@ -25,7 +25,7 @@ void d3_ReadMatEnvMap(void* stream, D3_BIN_MAT_ENV_CTX* c)
 		*dot = 0;
 	}
 	s = buf;
-	d = (char*) (c->base + c->idx * 0xe0 + 0x80);
+	d = (char*) (c->materialTableBase + c->materialIndex * 0xe0 + 0x80);
 	do {
 		ch = *s++;
 		*d++ = ch;

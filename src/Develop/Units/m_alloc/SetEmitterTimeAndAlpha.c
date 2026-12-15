@@ -7,26 +7,26 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 typedef struct {
 	char pad_0[0xc0];
 	float time_alpha;
-	int x;
-	int y;
-	int z;
+	int positionX;
+	int positionY;
+	int positionZ;
 } EMITTER_TIME_ALPHA;
 #pragma pack(pop)
 
 /* ADDRESS: GOLDTL 0x00410400 */
 /* ADDRESS: GOLDDE 0x0040f200 */
-int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
+int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int* positionZ, int* timeAlpha)
 {
-	char* e;
+	char* emitter;
 
-	e = *a;
-	if (!m_is_tracked(e)) {
+	emitter = *objectRef;
+	if (!m_is_tracked(emitter)) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	((EMITTER_TIME_ALPHA*) e)->x = *x;
-	((EMITTER_TIME_ALPHA*) e)->y = *y;
-	((EMITTER_TIME_ALPHA*) e)->z = *z;
-	((EMITTER_TIME_ALPHA*) e)->time_alpha = *w;
+	((EMITTER_TIME_ALPHA*) emitter)->positionX = *positionX;
+	((EMITTER_TIME_ALPHA*) emitter)->positionY = *positionY;
+	((EMITTER_TIME_ALPHA*) emitter)->positionZ = *positionZ;
+	((EMITTER_TIME_ALPHA*) emitter)->time_alpha = *timeAlpha;
 	return 0;
 }

@@ -1,26 +1,26 @@
 #include "Develop/Units/Msx/msx.h"
 
-int msx_SetSampleVolume(int, int);
+int msx_SetSampleVolume(int sampleHandle, int volume);
 
 /* ADDRESS: GOLDDE 0x00420620 */
 /* ADDRESS: GOLD 0x00427330 */
 /* ADDRESS: GOLDTL 0x00423890 */
-int sb_SetVoiceVolume(int* state, int value)
+int sb_SetVoiceVolume(int* voice, int volume)
 {
-	int r;
+	int driverStatus;
 
-	r = sb_WaveDriver;
-	if (r != 0) {
-		if (state != 0) {
-			if (value >= 0 && value <= 0x7f) {
-				if (state[9] != value) {
-					state[9] = value;
-					return msx_SetSampleVolume(state[0], value);
+	driverStatus = sb_WaveDriver;
+	if (driverStatus != 0) {
+		if (voice != 0) {
+			if (volume >= 0 && volume <= 0x7f) {
+				if (voice[9] != volume) {
+					voice[9] = volume;
+					return msx_SetSampleVolume(voice[0], volume);
 				}
-				return value;
+				return volume;
 			}
-			return value;
+			return volume;
 		}
 	}
-	return r;
+	return driverStatus;
 }

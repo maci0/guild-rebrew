@@ -1,9 +1,9 @@
-typedef struct Box {
+typedef struct D3_AXIS_ALIGNED_BOUNDS {
 	char pad0[0x10];
 	float min[3];
 	float pad1c;
 	float max[3];
-} Box;
+} D3_AXIS_ALIGNED_BOUNDS;
 
 typedef struct Corner {
 	float x;
@@ -16,7 +16,7 @@ typedef struct Corner {
 extern Corner d3_TransformedBoundsCorners[8];
 
 /* ADDRESS: GOLDDE 0x0044a540 */
-Corner* d3_TransformBoundsCorners(Box* b, float* o, float* m)
+Corner* d3_TransformBoundsCorners(D3_AXIS_ALIGNED_BOUNDS* b, float* o, float* m)
 {
 	float x0;
 	float y0;

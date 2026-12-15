@@ -11,8 +11,8 @@ typedef struct GOLDTL_Msg5c30 {
 	int f0;           /* 0x00 */
 	unsigned char f4; /* 0x04 */
 	char pad5[3];
-	int f8; /* 0x08 */
-	int fc; /* 0x0c */
+	int owner_entity_id;    /* 0x08 */
+	int building_entity_id; /* 0x0c */
 	char pad10[0x18];
 	int f28;            /* 0x28 */
 	int f2c;            /* 0x2c */
@@ -20,7 +20,7 @@ typedef struct GOLDTL_Msg5c30 {
 	unsigned short f34; /* 0x34 */
 	unsigned char f36;  /* 0x36 */
 	char pad37[0x21];
-	int f58; /* 0x58 */
+	int building_entity_id_copy; /* 0x58 */
 	char pad5c[0x9c];
 } GOLDTL_Msg5c30; /* SIZE 0xf8 */
 
@@ -139,14 +139,14 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		}
 		memset(&msg, 0, sizeof msg);
 		msg.f4 = 0x1e;
-		msg.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-		msg.fc = buildingEntry->entity_id.s32;
+		msg.owner_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+		msg.building_entity_id = buildingEntry->entity_id.s32;
 		msg.f36 = 1;
 		msg.f28 = gm_GameTime.a;
 		msg.f2c = gm_GameTime.b;
 		msg.f30 = gm_GameTime.c;
 		msg.f34 = gm_GameTime.d;
-		msg.f58 = msg.fc;
+		msg.building_entity_id_copy = msg.building_entity_id;
 		cm_SendLogAction(str_building_upgrade);
 		cm_RequestMoveCredits(
 			-1,
@@ -181,14 +181,14 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	}
 	memset(&msg, 0, sizeof msg);
 	msg.f4 = 0x1e;
-	msg.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-	msg.fc = buildingEntry->entity_id.s32;
+	msg.owner_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+	msg.building_entity_id = buildingEntry->entity_id.s32;
 	msg.f36 = 1;
 	msg.f28 = gm_GameTime.a;
 	msg.f30 = gm_GameTime.c;
 	msg.f2c = gm_GameTime.b;
 	msg.f34 = gm_GameTime.d;
-	msg.f58 = msg.fc;
+	msg.building_entity_id_copy = msg.building_entity_id;
 	cm_SendLogAction(str_building_upgrade);
 	cm_RequestMoveCredits(-1, *(int*) (m + 2), gm_ActiveTownIndex, quotedCost);
 	cm_SendCopyEntityData((char*) &msg);

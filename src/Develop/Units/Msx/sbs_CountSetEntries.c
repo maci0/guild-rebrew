@@ -3,25 +3,26 @@
 SBS_SET_RECORD* sbs_FindSet(char*);
 
 /* ADDRESS: GOLDTL 0x00424700 */
-int sbs_CountSetEntries(char* name)
+int sbs_CountSetEntries(char* setName)
 {
-	int n;
-	SBS_SET_RECORD* p;
-	char* q;
+	int entryCount;
+	SBS_SET_RECORD* setRecord;
+	char* currentNode;
 
-	n = 0;
-	if (name != 0) {
-		p = sbs_FindSet(name);
-		if (p != 0) {
-			for (q = p->f_38.p; q != 0; q = *(char**) (q + 0x104)) {
-				n++;
+	entryCount = 0;
+	if (setName != 0) {
+		setRecord = sbs_FindSet(setName);
+		if (setRecord != 0) {
+			for (currentNode = setRecord->f_38.p; currentNode != 0; currentNode = *(char**) (currentNode + 0x104)) {
+				entryCount++;
 			}
 		}
 	}
 	else {
-		for (q = *(char**) (sbs_BankManager + 0x3c); q != 0; q = *(char**) (q + 0x3c)) {
-			n += sbs_CountSetEntries(q);
+		for (currentNode = *(char**) (sbs_BankManager + 0x3c); currentNode != 0;
+			 currentNode = *(char**) (currentNode + 0x3c)) {
+			entryCount += sbs_CountSetEntries(currentNode);
 		}
 	}
-	return n;
+	return entryCount;
 }

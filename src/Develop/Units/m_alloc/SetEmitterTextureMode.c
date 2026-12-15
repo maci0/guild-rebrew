@@ -1,11 +1,11 @@
 /* SIZE 0x2 */
 typedef struct {
-	unsigned char kind : 5;
-	unsigned char f5 : 1;
-	unsigned char f6 : 1;
-	unsigned char f7 : 1;
-	unsigned char g0 : 1;
-} Bits;
+	unsigned char textureMode : 5;
+	unsigned char flag5 : 1;
+	unsigned char flag6 : 1;
+	unsigned char isTrigger : 1;
+	unsigned char triggerOnce : 1;
+} EMITTER_MODE_FLAGS;
 
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
@@ -21,15 +21,15 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 /* ADDRESS: GOLD 0x0040f750 */
 /* ADDRESS: GOLDTL 0x00410660 */
 /* ADDRESS: GOLDDE 0x0040f460 */
-int SetEmitterTextureMode(char** a, unsigned char* k)
+int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 {
-	char* e;
+	char* emitter;
 
-	e = *a;
-	if (!m_is_tracked(e)) {
+	emitter = *objectRef;
+	if (!m_is_tracked(emitter)) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	((Bits*) (e + TEXTURE_MODE_BITS))->kind = *k;
+	((EMITTER_MODE_FLAGS*) (emitter + TEXTURE_MODE_BITS))->textureMode = *textureMode;
 	return 0;
 }

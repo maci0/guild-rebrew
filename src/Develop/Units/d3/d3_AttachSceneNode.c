@@ -1,24 +1,24 @@
-typedef struct Node {
+typedef struct D3_SCENE_NODE {
 #ifdef REBREW_GOLD
 	char pad0[0x1f0];
 #else
 	char pad0[0x1f4];
 #endif
-	struct Node* next;
-	struct Node* prev;
-	struct Node* parent;
-	struct Node* child;
+	struct D3_SCENE_NODE* next;
+	struct D3_SCENE_NODE* prev;
+	struct D3_SCENE_NODE* parent;
+	struct D3_SCENE_NODE* child;
 	char pad204[0x10];
 	unsigned char root : 1;
-} Node;
+} D3_SCENE_NODE;
 /* SIZE 0x218 */
 
-void d3_AppendObjectSibling(Node* a, Node* b);
-void d3_RegisterSceneObjectTl(Node* b);
+void d3_AppendObjectSibling(D3_SCENE_NODE* a, D3_SCENE_NODE* b);
+void d3_RegisterSceneObjectTl(D3_SCENE_NODE* b);
 
 /* ADDRESS: GOLDTL 0x00439c00 */
 /* ADDRESS: GOLDDE 0x00432b10 */
-void d3_AttachSceneNode(Node* a, Node* b)
+void d3_AttachSceneNode(D3_SCENE_NODE* a, D3_SCENE_NODE* b)
 {
 	b->root = a == 0;
 	if (a != 0) {

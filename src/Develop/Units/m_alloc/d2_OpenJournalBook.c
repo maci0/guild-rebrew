@@ -1,11 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
 #include <string.h>
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Aufklappen_s[13];
 extern char str_Buch_Seite_i_oben_ns_nm[24];
 extern char str_Buch_Seite_i_unten_ns_nm[25];
@@ -23,88 +22,98 @@ extern void sb_PlayVoice(int a0, char* a1, int a2, int a3, int a4, int a5, int a
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDE 0x0051d530 */
-int* d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
+int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, char pageCount, ...)
 {
 	int v4;
-	int* v3;
-	int v5;
-	int index;
-	char* v6;
-	char v8[96];
-	char v9[96];
-	unsigned int* v10;
+	int* journalBook;
+	int pageLimit;
+	int renderedPageIndex;
+	char* pageArguments;
+	char topPageTextureName[96];
+	char bottomPageTextureName[96];
+	unsigned int* formHandleSlot;
 
-	v3 = m_alloc(0x274, str_f3_sv_OpenBook_b);
-	if (v3 == 0) {
+	journalBook = m_alloc(0x274, str_f3_sv_OpenBook_b);
+	if (journalBook == 0) {
 		return 0;
 	}
-	v4 = d3_FindSceneObjectByName(a0, 1);
-	*v3 = v4;
+	v4 = d3_FindSceneObjectByName(sceneObjectName, 1);
+	*journalBook = v4;
 	if (v4 == 0) {
-		m_FreeTracked(v3);
+		m_FreeTracked(journalBook);
 		return 0;
 	}
-	if (a1 != 0) {
+	if (createModelInstance != 0) {
 		d3_SetObjectVisible(v4, 0);
-		v4 = *v3;
-		v3[1] = v4;
-		*v3 = d3_CreateSceneModelObject(*(int*) (v4 + 0x1fc), v4 + 0x4c, v4 + 0x84, a1);
+		v4 = *journalBook;
+		journalBook[1] = v4;
+		*journalBook = d3_CreateSceneModelObject(*(int*) (v4 + 0x1fc), v4 + 0x4c, v4 + 0x84, createModelInstance);
 	}
 	else {
-		v3[1] = 0;
+		journalBook[1] = 0;
 	}
 	v4 = 0;
-	index = 0;
-	*(unsigned char*) (*v3 + 0x215) &= 0xf7;
-	*((char*) v3 + 0x271) = a2;
-	*((char*) v3 + 0x270) = 0;
-	v3[0x9a] = -1;
-	v3[0x9b] = -1;
-	v5 = a2;
-	if (v4 < v5) {
-		v6 = &a2;
-		v10 = (unsigned int*) &v3[0x8a];
-		while (v4 < v5) {
-			v6 = v6 + 4;
-			*v10 = d2_CreateRenderableForm(0, 0, *(unsigned int*) v6);
-			if (*v10 == 0) {
-				m_FreeTracked(v3);
+	renderedPageIndex = 0;
+	*(unsigned char*) (*journalBook + 0x215) &= 0xf7;
+	*((char*) journalBook + 0x271) = pageCount;
+	*((char*) journalBook + 0x270) = 0;
+	journalBook[0x9a] = -1;
+	journalBook[0x9b] = -1;
+	pageLimit = pageCount;
+	if (v4 < pageLimit) {
+		pageArguments = &pageCount;
+		formHandleSlot = (unsigned int*) &journalBook[0x8a];
+		while (v4 < pageLimit) {
+			pageArguments = pageArguments + 4;
+			*formHandleSlot = d2_CreateRenderableForm(0, 0, *(unsigned int*) pageArguments);
+			if (*formHandleSlot == 0) {
+				m_FreeTracked(journalBook);
 				return 0;
 			}
-			v4 = index + 1;
-			sprintf(v8, str_Buch_Seite_i_oben_ns_nm, v4);
-			sprintf(v9, str_Buch_Seite_i_unten_ns_nm, v4);
-			d2_CaptureFormPageTextures(*v10, v8, v9);
+			v4 = renderedPageIndex + 1;
+			sprintf(topPageTextureName, str_Buch_Seite_i_oben_ns_nm, v4);
+			sprintf(bottomPageTextureName, str_Buch_Seite_i_unten_ns_nm, v4);
+			d2_CaptureFormPageTextures(*formHandleSlot, topPageTextureName, bottomPageTextureName);
 			{
 				int i;
-				for (i = 0; i < *(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x318) + 0x1e4); i++) {
-					if (strcmpi(*(char**) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4), v8) == 0) {
-						*(unsigned int*) (*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
-							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
-						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50) =
-							*(unsigned int*) (*(int*) (*v10 * 700 + D2_BOOK_FORM_TABLE_BASE) + 0x20);
+				for (i = 0; i < *(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x318) + 0x1e4); i++) {
+					if (strcmpi(
+							*(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
+							topPageTextureName
+						) == 0) {
+						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
+											  0x50);
+						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
+							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + D2_BOOK_FORM_TABLE_BASE) + 0x20);
 					}
-					else if (strcmpi(*(char**) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4), v9) == 0) {
-						*(unsigned int*) (*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
-							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
-						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50) =
-							*(unsigned int*) (*(int*) (*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 4)) + 0x20);
+					else if (
+						strcmpi(
+							*(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
+							bottomPageTextureName
+						) == 0
+					) {
+						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
+											  0x50);
+						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
+							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 4)) + 0x20);
 					}
 				}
 			}
-			d2_RenderFormToTextures(*v10);
-			if (index > 2) {
-				d2_SetGroupVisibility(*v10, 0);
+			d2_RenderFormToTextures(*formHandleSlot);
+			if (renderedPageIndex > 2) {
+				d2_SetGroupVisibility(*formHandleSlot, 0);
 			}
-			index = v4;
-			v10 = v10 + 1;
+			renderedPageIndex = v4;
+			formHandleSlot = formHandleSlot + 1;
 		}
 	}
 finish:
 	if ((unsigned char) (*(int*) &d3_WBufferEnabled) != 0) {
-		*((char*) v3 + 0x272) = (*(int*) &d3_WBufferEnabled);
+		*((char*) journalBook + 0x272) = (*(int*) &d3_WBufferEnabled);
 		d3_SetFogEnabled(0);
 	}
 	sb_PlayVoice(d3snd_BookSampleBank, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
-	return v3;
+	return journalBook;
 }

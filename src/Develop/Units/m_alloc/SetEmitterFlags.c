@@ -1,39 +1,39 @@
 /* SIZE 0x2 */
 typedef struct {
-	unsigned char kind : 5;
-	unsigned char f5 : 1;
-	unsigned char f6 : 1;
-	unsigned char f7 : 1;
-	unsigned char g0 : 1;
-} Bits;
+	unsigned char textureMode : 5;
+	unsigned char flag5 : 1;
+	unsigned char flag6 : 1;
+	unsigned char isTrigger : 1;
+	unsigned char triggerOnce : 1;
+} EMITTER_MODE_FLAGS;
 
-#include "Develop/Units/m_alloc/m_alloc_checks.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLDTL 0x004104e0 */
 /* ADDRESS: GOLDDE 0x0040f2e0 */
 int SetEmitterFlags(
-	char** a,
-	int* s,
-	unsigned char* k,
-	unsigned char* b5,
-	unsigned char* b6,
-	unsigned char* b7,
-	unsigned char* c0
+	char** objectRef,
+	int* scalePercent,
+	unsigned char* textureMode,
+	unsigned char* flag5,
+	unsigned char* flag6,
+	unsigned char* isTrigger,
+	unsigned char* triggerOnce
 )
 {
-	char* e;
+	char* emitter;
 
-	e = *a;
-	if (!m_is_tracked(e)) {
+	emitter = *objectRef;
+	if (!m_is_tracked(emitter)) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	*(float*) (e + 0xb4) = *s * 0.01f;
-	((Bits*) (e + 0xd4))->kind = *k;
-	((Bits*) (e + 0xd4))->f5 = *b5;
-	((Bits*) (e + 0xd4))->f6 = *b6;
-	((Bits*) (e + 0xd4))->f7 = *b7;
-	((Bits*) (e + 0xd4))->g0 = *c0;
+	*(float*) (emitter + 0xb4) = *scalePercent * 0.01f;
+	((EMITTER_MODE_FLAGS*) (emitter + 0xd4))->textureMode = *textureMode;
+	((EMITTER_MODE_FLAGS*) (emitter + 0xd4))->flag5 = *flag5;
+	((EMITTER_MODE_FLAGS*) (emitter + 0xd4))->flag6 = *flag6;
+	((EMITTER_MODE_FLAGS*) (emitter + 0xd4))->isTrigger = *isTrigger;
+	((EMITTER_MODE_FLAGS*) (emitter + 0xd4))->triggerOnce = *triggerOnce;
 	return 0;
 }

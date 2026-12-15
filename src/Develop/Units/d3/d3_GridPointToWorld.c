@@ -1,25 +1,25 @@
-typedef struct S0045b920 {
-	float ox;
-	float oy;
-	float oz;
+typedef struct D3_TERRAIN_HEIGHT_GRID {
+	float worldOriginX;
+	float worldOriginY;
+	float worldOriginZ;
 	int pad0c;
-	float sx;
-	float sy;
-	float sz;
+	float xStep;
+	float heightScale;
+	float zStep;
 	int pad1c;
-	int n;
+	int gridWidth;
 	int pad24;
-	unsigned char* data;
-} S0045b920;
+	unsigned char* heightSamples;
+} D3_TERRAIN_HEIGHT_GRID;
 /* SIZE 0x2c */
 
 /* ADDRESS: GOLDDE 0x004509e0 */
-char d3_GridPointToWorld(S0045b920* g, int x, int z, float* out)
+char d3_GridPointToWorld(D3_TERRAIN_HEIGHT_GRID* g, int x, int z, float* out)
 {
-	if (g != 0 && x >= 0 && x < g->n && z >= 0 && z < g->n) {
-		out[0] = x * g->sx + g->ox;
-		out[1] = g->data[g->n * z + x] * g->sy + g->oy;
-		out[2] = z * g->sz + g->oz;
+	if (g != 0 && x >= 0 && x < g->gridWidth && z >= 0 && z < g->gridWidth) {
+		out[0] = x * g->xStep + g->worldOriginX;
+		out[1] = g->heightSamples[g->gridWidth * z + x] * g->heightScale + g->worldOriginY;
+		out[2] = z * g->zStep + g->worldOriginZ;
 		return 1;
 	}
 	return 0;

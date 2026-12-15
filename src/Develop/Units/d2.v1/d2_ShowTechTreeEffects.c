@@ -140,12 +140,12 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 					type = gm_SumBuildingComponentValues(building[0], entry);
 				}
 				{
-					int v0;
-					int v1;
+					int effect_value_0;
+					int effect_value_1;
 					gm_GetBuildingTechEffect(building, entry, 0);
-					v0 = gm_GetBuildingTechEffect(building, entry, 0);
-					v1 = gm_GetBuildingTechEffect(building, entry, 1);
-					d2_SetElementValue(elems[i], 0, type, v1, v0);
+					effect_value_0 = gm_GetBuildingTechEffect(building, entry, 0);
+					effect_value_1 = gm_GetBuildingTechEffect(building, entry, 1);
+					d2_SetElementValue(elems[i], 0, type, effect_value_1, effect_value_0);
 				}
 			}
 		}

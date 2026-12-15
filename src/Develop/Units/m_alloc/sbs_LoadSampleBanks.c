@@ -2,10 +2,10 @@
 #pragma optimize("y", off)
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
 #include <string.h>
-#include "Develop/Units/m_alloc/m_alloc.h"
 int sbs_GetFileSize(char*);
 
 /* ADDRESS: GOLDTL 0x00424de0 */
@@ -21,7 +21,7 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	char* p;
 	char* s;
 	char* d;
-	int fn;
+	int fillSize;
 
 	tail = 0;
 	result = 0;
@@ -38,10 +38,10 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		result = -1;
 		goto done;
 	}
-	fn = 0x40;
+	fillSize = 0x40;
 	__asm {
 		mov edi, sbs_BankManager
-		mov ebx, fn
+		mov ebx, fillSize
 		xor eax, eax
 		lea ecx, [edi+edi*2]
 		and ecx, 3
@@ -90,10 +90,10 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 			result = -1;
 			goto done;
 		}
-		fn = 0x108;
+		fillSize = 0x108;
 		__asm {
 			mov edi, node
-			mov ebx, fn
+			mov ebx, fillSize
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -147,10 +147,10 @@ after_banks:
 			result = -1;
 			goto done;
 		}
-		fn = 0x40;
+		fillSize = 0x40;
 		__asm {
 			mov edi, hdr
-			mov ebx, fn
+			mov ebx, fillSize
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -190,10 +190,10 @@ after_banks:
 				result = -1;
 				goto done;
 			}
-			fn = 0x108;
+			fillSize = 0x108;
 			__asm {
 				mov edi, node
-				mov ebx, fn
+				mov ebx, fillSize
 				xor eax, eax
 				lea ecx, [edi+edi*2]
 				and ecx, 3

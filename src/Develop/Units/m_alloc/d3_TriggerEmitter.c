@@ -1,61 +1,61 @@
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
 
 typedef struct {
 	char pad[0xcc];
-	unsigned char b0 : 5;
-	unsigned char b5 : 1;
-} S4105a0;
+	unsigned char fillKind : 5;
+	unsigned char initFill : 1;
+} EMITTER_INIT_FILL;
 typedef struct {
-	unsigned char kind : 5;
-	unsigned char f5 : 1;
-	unsigned char f6 : 1;
-	unsigned char f7 : 1;
-	unsigned char g0 : 1;
-} Bits;
+	unsigned char textureMode : 5;
+	unsigned char flag5 : 1;
+	unsigned char flag6 : 1;
+	unsigned char isTrigger : 1;
+	unsigned char triggerOnce : 1;
+} EMITTER_MODE_FLAGS;
 
 extern char str_SetEmitterInitFill_invalid[];
 extern char str_TriggerEmitter_invalid_handle[];
 
 /* ADDRESS: GOLD 0x0040f690 */
-int evt_SetEmitterInitFill(S4105a0** object, char* flag)
+int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 {
-	S4105a0* p;
+	EMITTER_INIT_FILL* emitter;
 
-	p = *object;
-	if (m_is_tracked(p) == 0) {
+	emitter = *emitterRef;
+	if (m_is_tracked(emitter) == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_SetEmitterInitFill_invalid);
 		return 0;
 	}
-	p->b5 = *flag;
+	emitter->initFill = *initFillValue;
 	return 0;
 }
 
 /* ADDRESS: GOLD 0x0040f800 */
-int evt_SetEmitterTriggerOnce(char** a, unsigned char* v)
+int evt_SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 {
-	char* e;
+	char* emitter;
 
-	e = *a;
-	if (!m_is_tracked(e)) {
+	emitter = *emitterRef;
+	if (!m_is_tracked(emitter)) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	((Bits*) (e + 0xcc))->g0 = *v;
+	((EMITTER_MODE_FLAGS*) (emitter + 0xcc))->triggerOnce = *triggerOnce;
 	return 0;
 }
 
 /* ADDRESS: GOLD 0x0040f8a0 */
-int d3_TriggerEmitter(char** objectRef)
+int d3_TriggerEmitter(char** emitterRef)
 {
-	char* p;
+	char* emitter;
 
-	p = *objectRef;
-	if (m_is_tracked(p) == 0) {
+	emitter = *emitterRef;
+	if (m_is_tracked(emitter) == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_TriggerEmitter_invalid_handle);
 		return 0;
 	}
-	p[0xcd] |= 2;
+	emitter[0xcd] |= 2;
 	return 0;
 }

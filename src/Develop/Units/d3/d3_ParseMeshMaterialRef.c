@@ -1,9 +1,9 @@
-typedef struct Rec38 {
+typedef struct D3_MATERIAL_REFERENCE_RECORD {
 	char pad0[0x24];
 	int a;
-	int b;
+	int materialReferenceIndex;
 	char pad2c[0xc];
-} Rec38;
+} D3_MATERIAL_REFERENCE_RECORD;
 /* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -19,7 +19,7 @@ void d3_ParseMeshMaterialRef(int unused, char* ctx)
 	char* tok;
 
 	tok = strtok(0, " ");
-	(*(Rec38**) (ctx + 0x20))[*(int*) (ctx + 0x18)].a = -1;
-	(*(Rec38**) (ctx + 0x20))[*(int*) (ctx + 0x18)].b = atoi(tok);
+	(*(D3_MATERIAL_REFERENCE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].a = -1;
+	(*(D3_MATERIAL_REFERENCE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].materialReferenceIndex = atoi(tok);
 	*(int*) (ctx + 0x18) += 1;
 }

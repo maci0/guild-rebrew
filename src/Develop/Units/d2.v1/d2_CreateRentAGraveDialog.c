@@ -10,28 +10,28 @@ void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x005720d0 */
-int d2_CreateRentAGraveDialog(int* s, int a2)
+int d2_CreateRentAGraveDialog(int* dialogState, int locationText)
 {
-	if (s[7] == 0) {
+	if (dialogState[7] == 0) {
 		return 0;
 	}
-	s[0] = d2_LoadForm(0, 0, str_Locations_Friedhof_RentAGrave2);
+	dialogState[0] = d2_LoadForm(0, 0, str_Locations_Friedhof_RentAGrave2);
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(s[0]);
-	d2_SetForm(s[0], 0);
+	d2_CenterDialogWindows(dialogState[0]);
+	d2_SetForm(dialogState[0], 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
-	d2_SetForm(s[0], 1);
-	s[1] = d2_CurrentWindowId;
-	io_AppendText(str_CZ_s, a2);
-	d2_SetForm(s[0], 2);
-	s[2] = d2_CurrentWindowId;
-	d2_SetForm(s[0], 3);
-	s[4] = d2_CurrentWindowId;
-	d2_SetForm(s[0], 5);
-	s[5] = d2_CurrentWindowId;
-	d2_SetForm(s[0], 4);
-	s[6] = d2_CurrentWindowId;
+	d2_SetForm(dialogState[0], 1);
+	dialogState[1] = d2_CurrentWindowId;
+	io_AppendText(str_CZ_s, locationText);
+	d2_SetForm(dialogState[0], 2);
+	dialogState[2] = d2_CurrentWindowId;
+	d2_SetForm(dialogState[0], 3);
+	dialogState[4] = d2_CurrentWindowId;
+	d2_SetForm(dialogState[0], 5);
+	dialogState[5] = d2_CurrentWindowId;
+	d2_SetForm(dialogState[0], 4);
+	dialogState[6] = d2_CurrentWindowId;
 	io_AppendText(str_dollar_C);
-	d2_RenderCandidateStatCards(s);
+	d2_RenderCandidateStatCards(dialogState);
 	return 1;
 }

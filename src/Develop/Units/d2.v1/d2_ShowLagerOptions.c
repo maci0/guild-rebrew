@@ -82,7 +82,7 @@ int d2_RunRoomSlotDialog();
 #define v6 (*(int*) (frame + 0x14))
 #define v7 (*(int*) (frame + 0x18))
 #define v26 ((char*) (frame + 0x324))
-#define v2 a0
+#define v2 buildingRecord
 
 /* Record blocks begin at 0x3c/0x134/0x22c; the 0x400-byte text buffer
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
@@ -106,7 +106,7 @@ extern short gm_GameTimeTailWord;
 #define ADDR_1015EA0 ((int) &d2_Controls)
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDE 0x005a05a0 */
-void d2_ShowLagerOptions(unsigned char* a0, int a1)
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 {
 	unsigned int* v1;
 	int v3;
@@ -123,8 +123,8 @@ void d2_ShowLagerOptions(unsigned char* a0, int a1)
 	int v9;
 	int kind;
 	unsigned char frame[0x718];
-	v2 = a0;
-	v3 = d2_CheckOwnerBlocked(a0);
+	v2 = buildingRecord;
+	v3 = d2_CheckOwnerBlocked(buildingRecord);
 	if (v3) {
 		return;
 	}
@@ -133,21 +133,21 @@ void d2_ShowLagerOptions(unsigned char* a0, int a1)
 	kind = kind + kind * 2;
 	kind = kind << 4;
 	kind = kind + (unsigned char) *v2;
-	v3 = a1;
+	v3 = ownerEntityId;
 	kind = kind + kind * 2;
 	v18 = (int) v1 + kind * 4;
 	if (!v3) {
-		v3 = gm_QueryEntities(((BUILDING_RECORD*) a0)->f_5d.u32, 1, 4, 2);
+		v3 = gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->f_5d.u32, 1, 4, 2);
 		if (v3) { /* branch-flip */
 			v3 = *(int*) (v3 + 0x14);
 		}
 		else {
-			v3 = ((BUILDING_RECORD*) a0)->f_5d.s32;
+			v3 = ((BUILDING_RECORD*) buildingRecord)->f_5d.s32;
 		}
 	}
 	v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3, 2, 0, 0x2a, 6);
 	if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3, 2, 0, 0x116, 6), !v4)) &&
-		(v4 = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) a0)->f_5d.u32, 2, 0, 0x2a, 6), !v4)) {
+		(v4 = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->f_5d.u32, 2, 0, 0x2a, 6), !v4)) {
 		return;
 	}
 	d2_DispatchTutorialInput(0x1d, v2, 0, 0);
@@ -174,15 +174,15 @@ void d2_ShowLagerOptions(unsigned char* a0, int a1)
 	d2_ResetBuildingUiSlots();
 	d2_SetOverlayAnimation(0, 0);
 	do {
-		v3 = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) a0)->entity_id.u32);
+		v3 = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
 		while (v3 && !*(int*) (v3 + 0xb0)) {
 			v3 = he_fn_Handlung();
 		}
-		v19 = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) a0)->entity_id.u32);
+		v19 = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
 		while (v19 && !*(int*) (v19 + 0xb4)) {
 			v19 = he_fn_Handlung();
 		}
-		v7 = he_StartHandlungSearch(2, 0, 0x13, 3, ((BUILDING_RECORD*) a0)->entity_id.u32);
+		v7 = he_StartHandlungSearch(2, 0, 0x13, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
 		d2_SetForm(dialogId, 2);
 		if (v4->type.s16 != 0x116) { /* branch-flip */
 			io_AppendText((char*) (0xfe), (unsigned char) v4->f_1c.s16, *(unsigned char*) (v18 + 0x240));
@@ -265,10 +265,12 @@ void d2_ShowLagerOptions(unsigned char* a0, int a1)
 								v31 = 0x12;
 								v38 = 1;
 								v40 = 1;
-								v32 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c +
+								v32 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
+																->slot_index.u16 *
+															0x21c +
 														ADDR_7F4CA4);
 								v41 = 0;
-								v33 = ((BUILDING_RECORD*) a0)->entity_id.u32;
+								v33 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
 								v34 = (*(int*) ADDR_7F4C00);
 								v35 = (*(int*) ADDR_7F4C04);
 								v36 = (*(int*) ADDR_7F4C08);
@@ -319,9 +321,11 @@ void d2_ShowLagerOptions(unsigned char* a0, int a1)
 								v49 = 1;
 								v51 = 0;
 								v52 = 1;
-								v43 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c +
+								v43 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
+																->slot_index.u16 *
+															0x21c +
 														ADDR_7F4CA4);
-								v44 = ((BUILDING_RECORD*) a0)->entity_id.u32;
+								v44 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
 								v45 = (*(int*) ADDR_7F4C00);
 								v46 = (*(int*) ADDR_7F4C04);
 								v48 = (*(int*) ADDR_7F4C0C);
@@ -377,9 +381,11 @@ void d2_ShowLagerOptions(unsigned char* a0, int a1)
 								v53 = 0x13;
 								v60 = 1;
 								v62 = 1;
-								v54 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c +
+								v54 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
+																->slot_index.u16 *
+															0x21c +
 														ADDR_7F4CA4);
-								v55 = ((BUILDING_RECORD*) a0)->entity_id.u32;
+								v55 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
 								v56 = (*(int*) ADDR_7F4C00);
 								v57 = (*(int*) ADDR_7F4C04);
 								v58 = (*(int*) ADDR_7F4C08);

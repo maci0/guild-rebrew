@@ -3,17 +3,17 @@
 
 /* SIZE 0x1c */
 typedef struct PathNode {
-	int type;
-	short mark;
+	int terrain_type;
+	short search_generation;
 	short pad06;
-	float f;
-	float g;
-	float h;
+	float total_cost;
+	float travel_cost;
+	float heuristic_cost;
 	unsigned char flags;
 	unsigned char pad15;
-	unsigned short f16;
-	unsigned short f18;
-	unsigned short parent;
+	unsigned short frontier_next;
+	unsigned short frontier_prev;
+	unsigned short path_parent;
 } PathNode;
 
 typedef struct PathGrid {
@@ -45,11 +45,11 @@ void ReversePathLinks(PathGrid* grid, unsigned short node);
 
 /* ADDRESS: GOLDTL 0x004214c0 */
 /* ADDRESS: GOLDDE 0x0041e390 */
-unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
+unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int terrain_kind)
 {
-	int i;
+	int terrain_type_index;
 	int t;
-	unsigned short goal;
+	unsigned short goal_node;
 	unsigned short node;
 
 	ch_PathGridMask = grid->width - 1;
@@ -72,36 +72,37 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	ch_PathTargetNode = (goal_y << ch_PathGridShift) + goal_x;
 	ch_PathSearchSteps = 0;
 	++ch_PathSearchMark;
-	grid->nodes[node].mark = ch_PathSearchMark;
-	grid->nodes[node].g = 0;
-	grid->nodes[node].h = 0;
-	grid->nodes[node].f = grid->nodes[node].h + grid->nodes[node].g;
+	grid->nodes[node].search_generation = ch_PathSearchMark;
+	grid->nodes[node].travel_cost = 0;
+	grid->nodes[node].heuristic_cost = 0;
+	grid->nodes[node].total_cost = grid->nodes[node].heuristic_cost + grid->nodes[node].travel_cost;
 	grid->nodes[node].flags = 5;
-	grid->nodes[node].f16 = 0xffff;
-	grid->nodes[node].f18 = 0xffff;
-	grid->nodes[node].parent = 0xffff;
+	grid->nodes[node].frontier_next = 0xffff;
+	grid->nodes[node].frontier_prev = 0xffff;
+	grid->nodes[node].path_parent = 0xffff;
 	if (ch_PathStartNode == ch_PathTargetNode) {
 		return node;
 	}
-	goal = ch_PathTargetNode;
-	grid->nodes[goal].mark = ch_PathSearchMark;
-	grid->nodes[goal].g = 0;
-	grid->nodes[goal].h = 0;
-	grid->nodes[goal].f = grid->nodes[goal].h + grid->nodes[goal].g;
-	grid->nodes[goal].flags = 9;
-	grid->nodes[goal].f16 = 0xffff;
-	grid->nodes[goal].f18 = 0xffff;
-	grid->nodes[goal].parent = 0xffff;
-	ch_PathCostTable = &ch_PathTerrainCostMatrix[kind][0];
-	g_14cbc6c = g_678db8[kind];
-	g_14cbc78 = g_678dd0[kind];
-	if (ch_PathCostTable[grid->nodes[node].type] < 0.0 || ch_PathCostTable[grid->nodes[goal].type] < 0.0) {
+	goal_node = ch_PathTargetNode;
+	grid->nodes[goal_node].search_generation = ch_PathSearchMark;
+	grid->nodes[goal_node].travel_cost = 0;
+	grid->nodes[goal_node].heuristic_cost = 0;
+	grid->nodes[goal_node].total_cost = grid->nodes[goal_node].heuristic_cost + grid->nodes[goal_node].travel_cost;
+	grid->nodes[goal_node].flags = 9;
+	grid->nodes[goal_node].frontier_next = 0xffff;
+	grid->nodes[goal_node].frontier_prev = 0xffff;
+	grid->nodes[goal_node].path_parent = 0xffff;
+	ch_PathCostTable = &ch_PathTerrainCostMatrix[terrain_kind][0];
+	g_14cbc6c = g_678db8[terrain_kind];
+	g_14cbc78 = g_678dd0[terrain_kind];
+	if (ch_PathCostTable[grid->nodes[node].terrain_type] < 0.0 ||
+		ch_PathCostTable[grid->nodes[goal_node].terrain_type] < 0.0) {
 		return 0xffff;
 	}
 	ch_PathHeuristicScale = 0;
-	for (i = 1; i < 15; i++) {
-		if (ch_PathCostTable[i] > 0.0) {
-			ch_PathHeuristicScale += ch_PathCostTable[i];
+	for (terrain_type_index = 1; terrain_type_index < 15; terrain_type_index++) {
+		if (ch_PathCostTable[terrain_type_index] > 0.0) {
+			ch_PathHeuristicScale += ch_PathCostTable[terrain_type_index];
 		}
 	}
 	ch_PathHeuristicScale = 7.0f;
@@ -119,22 +120,22 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 		}
 		if ((grid->nodes[node].flags & 0xc) == 0xc) {
 			ReversePathLinks(grid, node);
-			grid->nodes[node].parent = ch_PathMeetNode;
+			grid->nodes[node].path_parent = ch_PathMeetNode;
 			return ch_PathStartNode;
 		}
 		ch_PathGoalNode = ch_PathStartNode;
 		ch_PathForwardFlag = 8;
 		ch_PathReverseFlag = 4;
-		goal = ExpandPathNode(grid, goal);
-		if (goal == 0xffff) {
+		goal_node = ExpandPathNode(grid, goal_node);
+		if (goal_node == 0xffff) {
 			return 0xffff;
 		}
-		if (goal == ch_PathStartNode) {
+		if (goal_node == ch_PathStartNode) {
 			return ch_PathStartNode;
 		}
-		if ((grid->nodes[goal].flags & 0xc) == 0xc) {
+		if ((grid->nodes[goal_node].flags & 0xc) == 0xc) {
 			ReversePathLinks(grid, ch_PathMeetNode);
-			grid->nodes[ch_PathMeetNode].parent = goal;
+			grid->nodes[ch_PathMeetNode].path_parent = goal_node;
 			return ch_PathStartNode;
 		}
 		++ch_PathSearchSteps;

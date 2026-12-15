@@ -5,8 +5,8 @@
 #include <string.h>
 typedef struct Combo {
 	char pad0[4];
-	int f4; /* +0x04 */
-	int f8; /* +0x08 */
+	int caret_base_x_offset; /* +0x04 */
+	int f8;                  /* +0x08 */
 	char pad0c[0x18 - 0x0c];
 	int max_len;         /* +0x18 */
 	int min_len;         /* +0x1c */
@@ -121,7 +121,7 @@ void d2_HandleTextInput(void)
 								(*(Combo**) &tp_d2_SelectedControl)->text,
 								(*(Combo**) &tp_d2_SelectedControl)->text_px
 							) +
-							(*(Combo**) &tp_d2_SelectedControl)->f4;
+							(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
 		if (d2_TextCaretElementId != -1) {
 			d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
 		}
@@ -175,7 +175,7 @@ void d2_HandleTextInput(void)
 									(*(Combo**) &tp_d2_SelectedControl)->text,
 									(*(Combo**) &tp_d2_SelectedControl)->text_px
 								) +
-								(*(Combo**) &tp_d2_SelectedControl)->f4;
+								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
 			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->f8;
 			if (d2_TextCaretElementId == -1) {
 				d2_TextCaretElementId = d2_CreateElement(
@@ -207,8 +207,8 @@ void d2_HandleTextInput(void)
 					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
 					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->f24)) {
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
-				d2_EditCursorPosX <=
-					(*(Combo**) &tp_d2_SelectedControl)->f4 + (*(Combo**) &tp_d2_SelectedControl)->scroll) {
+				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
+										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {
 				if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
 				}

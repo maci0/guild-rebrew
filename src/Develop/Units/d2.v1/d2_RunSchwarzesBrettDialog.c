@@ -5,11 +5,11 @@
 
 typedef struct {
 	char pad0[4];
-	int f4;
+	int handlung_id;
 	char pad8[0x68];
 	int f70;
 	char pad74[0x48];
-	int fbc;
+	int character_entity_id;
 	char padc0[1];
 	unsigned char fc1;
 } D2_SCHWARZES_BRETT_ENTRY;
@@ -96,7 +96,7 @@ void d2_RunSchwarzesBrettDialog(void)
 						goto done;
 					}
 					if (ent->f70 > -1) {
-						p = gm_LookupEntityRecordById(ent->fbc);
+						p = gm_LookupEntityRecordById(ent->character_entity_id);
 						if (p != 0) {
 							d2_SetForm(h, i - 1);
 							io_AppendText((char*) (ADDR_6811B0));
@@ -104,7 +104,7 @@ void d2_RunSchwarzesBrettDialog(void)
 							d2_SetForm(h, i);
 							io_AppendText((char*) (ADDR_6811B0));
 							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i, io_AppendText((char*) (0x1914), 2));
-							*(int*) ((char*) b + k) = ent->f4;
+							*(int*) ((char*) b + k) = ent->handlung_id;
 							d2_SetSlotVisibility(
 								(int*) d2_WindowElementIdView[0xf3 * *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc)],
 								1

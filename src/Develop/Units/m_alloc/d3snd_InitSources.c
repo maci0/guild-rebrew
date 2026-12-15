@@ -1,30 +1,32 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_d3snd_Init[];
-#include <string.h>
 #include "Develop/Units/Msx/client_sound.h"
+
+#include <string.h>
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00418bc0 */
 /* ADDRESS: GOLDDE 0x00416950 */
-int d3snd_InitSources(int a0)
+int d3snd_InitSources(int requestedSourceCount)
 {
 	int result;
-	unsigned int n;
-
+	unsigned int allocationBytes;
 
 	result = 0;
 	if (tp_SoundSources == 0) {
-		if (a0 != 0)
-			d3snd_SourceCount = a0;
-		else
-			a0 = d3snd_SourceCount;
-		n = (unsigned int) a0 * 0x54;
-		tp_SoundSources = m_alloc(n, (const char*) &str_d3snd_Init);
+		if (requestedSourceCount != 0) {
+			d3snd_SourceCount = requestedSourceCount;
+		}
+		else {
+			requestedSourceCount = d3snd_SourceCount;
+		}
+		allocationBytes = (unsigned int) requestedSourceCount * 0x54;
+		tp_SoundSources = m_alloc(allocationBytes, (const char*) &str_d3snd_Init);
 		if (tp_SoundSources != 0) {
-			a0 = d3snd_SourceCount * 0x54;
-	__asm {
+			requestedSourceCount = d3snd_SourceCount * 0x54;
+			__asm {
 		mov edi, tp_SoundSources
-		mov ebx, a0
+		mov ebx, requestedSourceCount
 		xor eax, eax
 		lea ecx, [edi+edi*2]
 		and ecx, 3
@@ -38,11 +40,13 @@ int d3snd_InitSources(int a0)
 	L418bc0fill:
 		add ecx, ebx
 		rep stosb
-	}
-		} else {
+			}
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

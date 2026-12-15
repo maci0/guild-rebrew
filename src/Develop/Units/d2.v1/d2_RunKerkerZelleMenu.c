@@ -12,7 +12,7 @@ extern void d2_AttemptThiefRescue(long);
 extern void ch_DestroyCharacter(void*);
 extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags;
 /* ADDRESS: GOLDTL 0x005af140 */
-void d2_RunKerkerZelleMenu(void* a0, void* a1)
+void d2_RunKerkerZelleMenu(void* buildingEntity, void* visitMessage)
 {
 	register void* esi;
 	register void* edi;
@@ -22,7 +22,7 @@ void d2_RunKerkerZelleMenu(void* a0, void* a1)
 	register int v;
 	register int w;
 
-	v = *(int*) ((char*) a0 + 0x65);
+	v = *(int*) ((char*) buildingEntity + 0x65);
 	esi = 0;
 	edi = 0;
 	ebp = 0;
@@ -39,11 +39,11 @@ void d2_RunKerkerZelleMenu(void* a0, void* a1)
 			}
 			if (((ENTITY_SLOT*) esi)->f_184.vp != 0) {
 				w = *(int*) (((ENTITY_SLOT*) esi)->f_184.p + 0x30);
-				v = *(int*) ((char*) a1 + 2);
+				v = *(int*) ((char*) visitMessage + 2);
 				if (w != v) {
 					cm_RequestChrMoveToUniverse(
 						((ENTITY_SLOT*) esi)->entity_id.vp,
-						*(int*) ((char*) a0 + 1),
+						*(int*) ((char*) buildingEntity + 1),
 						v,
 						0x6a69a8
 					);

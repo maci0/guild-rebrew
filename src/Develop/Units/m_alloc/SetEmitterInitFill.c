@@ -2,7 +2,7 @@
 typedef struct {
 	char pad[0xd4];
 	unsigned char b0 : 5;
-	unsigned char b5 : 1;
+	unsigned char initFill : 1;
 } EMITTER_INIT_FILL;
 
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
@@ -23,6 +23,6 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** emitterHandle, char* fillValue)
 		);
 		return 0;
 	}
-	emitter->b5 = *fillValue;
+	emitter->initFill = *fillValue;
 	return 0;
 }

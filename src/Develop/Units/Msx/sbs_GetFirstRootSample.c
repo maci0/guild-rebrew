@@ -3,19 +3,19 @@
 int strncpy(int, int, int);
 
 /* ADDRESS: GOLDTL 0x00424760 */
-int* sbs_GetFirstRootSample(int dst, int size)
+int* sbs_GetFirstRootSample(int outputNameBuffer, int bufferSize)
 {
-	int* p;
-	int* n;
+	int* bankManager;
+	int* firstSample;
 	int* result;
 
 	result = 0;
-	p = (int*) sbs_BankManager;
-	if (p != 0) {
-		n = (int*) p[0x38 / 4];
-		if (n != 0) {
-			strncpy(dst, (int) n, size);
-			result = n;
+	bankManager = (int*) sbs_BankManager;
+	if (bankManager != 0) {
+		firstSample = (int*) bankManager[0x38 / 4];
+		if (firstSample != 0) {
+			strncpy(outputNameBuffer, (int) firstSample, bufferSize);
+			result = firstSample;
 		}
 	}
 	return result;

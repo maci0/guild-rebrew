@@ -1,18 +1,18 @@
 #include "Develop/Units/Msx/msx.h"
 
-void msx_SetSampleLoopCount(int, int);
+void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
 
 /* ADDRESS: GOLDDE 0x00420680 */
 /* ADDRESS: GOLD 0x00427390 */
 /* ADDRESS: GOLDTL 0x004238f0 */
-void sb_SetVoiceLoopCount(int* p, int value)
+void sb_SetVoiceLoopCount(int* voice, int loopCount)
 {
 	if (*(int*) ((char*) &sb_WaveDriver) == 0) {
 		return;
 	}
-	if (p == 0) {
+	if (voice == 0) {
 		return;
 	}
-	*(int*) ((char*) p + 0xc) = value;
-	msx_SetSampleLoopCount(*p, value);
+	*(int*) ((char*) voice + 0xc) = loopCount;
+	msx_SetSampleLoopCount(*voice, loopCount);
 }

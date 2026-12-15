@@ -20,10 +20,18 @@ unsigned int d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 #endif
 
 /* Block-encodes the colour-keyed sprite rectangle found inside the plane at
- * a5 (stride a7, origin a1) and returns the packed block buffer. */
+ * sourcePixels (stride rowStride, origin originX) and returns the packed block buffer. */
 /* ADDRESS: GOLD 0x0047a7c0 */
 /* ADDRESS: GOLDTL 0x00477e70 */
-char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7)
+char* shp_EncodeSpriteBlock(
+	int originX,
+	int originY,
+	int width,
+	int height,
+	int sourcePixels,
+	unsigned char spriteMode,
+	int rowStride
+)
 {
 	unsigned short miny;
 	unsigned short minx;
@@ -55,7 +63,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	i = 0;
 	if (height > 0) {
-		p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
+		p = (char*) (sourcePixels + (originX + originY * SHP_PITCH(rowStride)) * 2);
 		do {
 			j = 0;
 			if (width > 0) {
@@ -80,7 +88,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 				} while (j < width);
 			}
 			i++;
-			p += SHP_PITCH(a7) * 2;
+			p += SHP_PITCH(rowStride) * 2;
 		} while (i < height);
 	}
 	if (maxx < minx || maxy < miny) {
@@ -103,9 +111,9 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	((SHP_SHAPE_HEADER*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER*) b)->f_0.s32 = 0x32;
 	color = SHP_PACK_RGB(shp_KeyColor.r, shp_KeyColor.g, shp_KeyColor.b);
-	g = (char*) a5;
+	g = (char*) sourcePixels;
 	{
-		for (i = 0, rowstride = a2 * SHP_PITCH(a7); i < ((SHP_SHAPE_HEADER*) b)->f_a.u16;) {
+		for (i = 0, rowstride = originY * SHP_PITCH(rowStride); i < ((SHP_SHAPE_HEADER*) b)->f_a.u16;) {
 			bytes = ((SHP_SHAPE_HEADER*) b)->f_0.s32;
 			total = 0;
 			block = b + bytes;
@@ -116,25 +124,25 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 				for (j = 0; j < ((SHP_SHAPE_HEADER*) b)->f_6.u16;) {
 					*(int*) q = 0;
 					*(int*) (q + 4) = 0;
-					if (*(unsigned short*) (g + (rowstride + a1 + j) * 2) == (unsigned short) color) {
+					if (*(unsigned short*) (g + (rowstride + originX + j) * 2) == (unsigned short) color) {
 						while (1) {
 							if (j >= ((SHP_SHAPE_HEADER*) b)->f_6.u16) {
 								break;
 							}
 							j++;
 							(*(int*) q)++;
-							if (*(unsigned short*) (g + (rowstride + a1 + j) * 2) != (unsigned short) color) {
+							if (*(unsigned short*) (g + (rowstride + originX + j) * 2) != (unsigned short) color) {
 								break;
 							}
 						}
 					}
 					*(int*) q = *(int*) q * 2;
 					while ((unsigned int) (j + *(int*) (q + 4)) < ((SHP_SHAPE_HEADER*) b)->f_6.u16 &&
-						   *(unsigned short*) (g + (rowstride + a1 + j + *(int*) (q + 4)) * 2) != (unsigned short) color
-					) {
+						   *(unsigned short*) (g + (rowstride + originX + j + *(int*) (q + 4)) * 2) !=
+							   (unsigned short) color) {
 						(*(int*) (q + 4))++;
 					}
-					memcpy(q + 8, g + (rowstride + a1 + j) * 2, *(int*) (q + 4) * 2);
+					memcpy(q + 8, g + (rowstride + originX + j) * 2, *(int*) (q + 4) * 2);
 					count = *(int*) (q + 4);
 					if ((unsigned int) count > 0) {
 						j = j + count - 1;
@@ -152,13 +160,13 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 			}
 			*(int*) block = total;
 			i++;
-			rowstride = rowstride + SHP_PITCH(a7);
+			rowstride = rowstride + SHP_PITCH(rowStride);
 		}
 	}
 	((SHP_SHAPE_HEADER*) b)->f_2a.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32;
 	((SHP_SHAPE_HEADER*) b)->f_0.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32 + (((SHP_SHAPE_HEADER*) b)->f_a.u16 << 2);
 	shp_WriteFrameOffsets(&offs[0], b);
-	b[0xd] = a8;
+	b[0xd] = spriteMode;
 	((SHP_SHAPE_HEADER*) b)->f_26.s32 = runs;
 	out = (char*) m_alloc(((SHP_SHAPE_HEADER*) b)->f_0.s32, str_shp_t_ShapeHeader);
 	q = out;

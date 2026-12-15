@@ -1,9 +1,9 @@
 /* SIZE 0x38 */
-typedef struct Face {
+typedef struct D3_MESH_FACE_RECORD {
 	int pad[6];
-	int idx[3];
+	int vertexIndices[3];
 	int rest[5];
-} Face;
+} D3_MESH_FACE_RECORD;
 
 int vfs_ReadDwordTL(void* stream, void* dst);
 
@@ -13,9 +13,9 @@ void d3_ReadFaceIndices(void* stream, char* ctx)
 	int t;
 
 	vfs_ReadDwordTL(stream, &t);
-	(*(Face**) (ctx + 0x20))[*(int*) (ctx + 0x18)].idx[0] = *(int*) (ctx + 0x2c) + t;
+	(*(D3_MESH_FACE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].vertexIndices[0] = *(int*) (ctx + 0x2c) + t;
 	vfs_ReadDwordTL(stream, &t);
-	(*(Face**) (ctx + 0x20))[*(int*) (ctx + 0x18)].idx[1] = *(int*) (ctx + 0x2c) + t;
+	(*(D3_MESH_FACE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].vertexIndices[1] = *(int*) (ctx + 0x2c) + t;
 	vfs_ReadDwordTL(stream, &t);
-	(*(Face**) (ctx + 0x20))[*(int*) (ctx + 0x18)].idx[2] = *(int*) (ctx + 0x2c) + t;
+	(*(D3_MESH_FACE_RECORD**) (ctx + 0x20))[*(int*) (ctx + 0x18)].vertexIndices[2] = *(int*) (ctx + 0x2c) + t;
 }
