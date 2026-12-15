@@ -29980,7 +29980,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x006960a8"]
-name = "g_SpyHeadSets"
+name = "gm_SpyHeadSets"
 file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 kind = "DATA"
 type = "HEAD_SET[3]"
@@ -29988,19 +29988,20 @@ size = 204
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-11-30T05:43:40+00:00"
+updated_at = "2026-12-15T08:10:50+00:00"
+note = "All 204 bytes match at raw-link symbol 0x6cc900. Native VA has no current placement match."
 
 ["GOLD.0x00617378"]
-name = "g_SpyHeadSets"
+name = "gm_SpyHeadSets"
 file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 kind = "DATA"
 type = "HEAD_SET[3]"
 size = 204
 section = ".data"
 storage_kind = "object"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-15T08:10:50+00:00"
+note = "All 204 bytes match at raw-link symbol 0x5d6978. Native VA has no current placement match."
 
 ["GOLD.0x00617378".verification]
 status = "EXACT"
@@ -30011,7 +30012,7 @@ built_va = "0x617378"
 placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLDDE.0x00640628"]
-name = "g_SpyHeadSets"
+name = "gm_SpyHeadSets"
 file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 kind = "DATA"
 type = "HEAD_SET[3]"
@@ -30019,7 +30020,8 @@ size = 204
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-11-30T05:43:40+00:00"
+updated_at = "2026-12-15T08:10:50+00:00"
+note = "All 204 bytes match the German client object. Linked placement has not been measured."
 
 ["GOLDTL.0x00696540"]
 name = "gm_BuildingOpenHours"

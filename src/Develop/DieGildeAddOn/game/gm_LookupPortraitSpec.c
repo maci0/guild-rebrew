@@ -1,19 +1,20 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 extern unsigned char g_entity_type_bytes[];
 extern char gm_WorkerMaleHeadSets[];
 extern char gm_WorkerFemaleHeadSets[];
-extern char g_SpyHeadSets[];
+extern char gm_SpyHeadSets[];
 extern char gm_FemaleHeadSets[];
 extern char gm_MaleHeadSets[];
 int gm_RandomMod(unsigned short);
 void gm_ResolveHeadIconSlots(void*);
 
 typedef struct {
-    int id;
-    char name[0x30];
-    int value[4];
+	int id;
+	char name[0x30];
+	int value[4];
 } CHARACTER_PORTRAIT_SPEC;
 
 /* ADDRESS: GOLD 0x004fb390 */
@@ -56,7 +57,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 		return (CHARACTER_PORTRAIT_SPEC*) (0x91ac40 + i * 0x44);
 	}
 	if ((gm_EntitySlotTable[off + 2] - 0x11) == 0) {
-		return &((CHARACTER_PORTRAIT_SPEC*) g_SpyHeadSets)[(unsigned short) gm_RandomMod(3)];
+		return &((CHARACTER_PORTRAIT_SPEC*) gm_SpyHeadSets)[(unsigned short) gm_RandomMod(3)];
 	}
 	if (g_entity_type_bytes[off]) {
 		if (gm_EntitySlotTable[off + 9] == 0) {
