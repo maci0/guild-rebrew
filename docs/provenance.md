@@ -40656,3 +40656,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Format Gold drawing surface callers while keeping the D3 declarations ahead of the dialog helpers. All seven affected client measurements retain their matches. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name the shared Gold UI drawing surface from screen setup, dirty rectangle flushes and resource shutdown. Keep its placeholder at the same linked address. Both English clients link, all 14,083 client measurements agree, and both existing server DLLs and all 1,446 server data checks match. Strict lint and 280 tests pass, and the checkpoint has no new findings. Naming scope approved by the repository owner.
+
+- 2026-12-16. Format three Gold control table callers before naming the shared placeholder. Their measured bytes and match statuses are unchanged. Naming scope approved by the repository owner.
