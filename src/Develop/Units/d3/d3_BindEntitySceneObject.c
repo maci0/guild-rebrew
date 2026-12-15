@@ -19,19 +19,19 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		sprintf(obj, "gb_%s", t + 1);
 		*(char**) (ent + 0x61) = obj;
 		if ((((BUILDING_PROTOTYPE*) t)->category) != 10) {
-			*(int*) (obj + 0x220) = 3;
+			((D3_OBJECT*) obj)->scene_kind = 3;
 			if (*(int*) (obj + 0x218) == d3_OBJECT_HIDDEN && (ent[0x5a] & 1) == 0) {
 				d3_SetSubtreeVisible(obj, 1);
 			}
 		}
 		else {
-			*(int*) (obj + 0x220) = 0;
+			((D3_OBJECT*) obj)->scene_kind = 0;
 			((D3_OBJECT*) obj)->pick_mask = 0;
 		}
 		break;
 	case 1:
 		sprintf(obj, "ob_%s", ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) ent]) + 1);
-		*(int*) (obj + 0x220) = 4;
+		((D3_OBJECT*) obj)->scene_kind = 4;
 		break;
 	}
 	d3_ResolveSceneObjectProtoId(obj);

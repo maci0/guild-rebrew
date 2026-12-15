@@ -75,7 +75,7 @@ void d3_InitSceneObject(char* o)
 	o[0x217] &= 0xf3;
 #endif
 	*(int*) (o + 0x218) = 1;
-	*(int*) (o + 0x220) = 0;
+	((D3_OBJECT*) o)->scene_kind = 0;
 	((D3_OBJECT*) o)->pick_mask = 0;
 	*(int*) (o + 0x40) = 0;
 	*(int*) (o + 0x1d0) = 0;

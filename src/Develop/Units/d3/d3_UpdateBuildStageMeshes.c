@@ -66,11 +66,11 @@ void d3_UpdateBuildStageMeshes(int action)
 		idx = 0;
 		while (idx < list.count) {
 			slot = (int) list.items[idx];
-			if (*(int*) (slot + 0x220) == 5 &&
+			if (((D3_OBJECT*) slot)->scene_kind == 5 &&
 				!(*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
 				goto next_mark;
 			}
-			*(int*) (slot + 0x220) = 5;
+			((D3_OBJECT*) slot)->scene_kind = 5;
 			slot = (int) list.items[idx];
 			if ((*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK) && d3_SceneCellTree != 0) {
 				d3_RemoveSubTreeFromCellTree(slot, d3_SceneCellTree);
@@ -97,12 +97,13 @@ void d3_UpdateBuildStageMeshes(int action)
 		int item;
 
 		item = (int) list.items[idx];
-		if (*(int*) (item + 0x220) != 5 || (*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
+		if (((D3_OBJECT*) item)->scene_kind != 5 ||
+			(*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
 			if ((*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK) && d3_SceneCellTree != 0) {
 				d3_RemoveSubTreeFromCellTree(item, d3_SceneCellTree);
 			}
 			item = (int) list.items[idx];
-			*(int*) (item + 0x220) = 5;
+			((D3_OBJECT*) item)->scene_kind = 5;
 			item = (int) list.items[idx];
 			*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) &= BUILD_MESH_CLEAR_MASK;
 		}

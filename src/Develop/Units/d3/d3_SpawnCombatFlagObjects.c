@@ -27,7 +27,7 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 		obj = d3_CreateSceneModelObject(0, pos, dir, "ub_FLUCHTFLAGGE");
 		d3_CombatFlagObjects[cut_CombatUnitCount] = obj;
 		strcpy(obj, "sp_ESCAPE");
-		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x220) = 4;
+		((D3_OBJECT*) d3_CombatFlagObjects[cut_CombatUnitCount])->scene_kind = 4;
 		((D3_OBJECT*) d3_CombatFlagObjects[cut_CombatUnitCount])->pick_mask = 1;
 		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) =
 			(*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) & 0xfd) | 1;
@@ -46,7 +46,7 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 		SelectTextureSet(obj, ((D3_OBJECT_VIEW_TL*) obj)->kontext.vp, 1, 1);
 		sprintf(d3_CombatFlagObjects[cut_CombatUnitCount], "sp_CONQUER_%i", cut_CombatUnitCount);
 		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x204) = 0;
-		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x220) = 4;
+		((D3_OBJECT*) d3_CombatFlagObjects[cut_CombatUnitCount])->scene_kind = 4;
 		((D3_OBJECT*) d3_CombatFlagObjects[cut_CombatUnitCount])->pick_mask = 1;
 		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) =
 			(*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) & 0xfd) | 1;

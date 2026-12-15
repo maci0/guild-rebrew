@@ -77,7 +77,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			}
 			sprintf(obj, "CONQUER_FLAG");
 			*(int*) (obj + FLAG_OWNER_OFF) = 0;
-			*(int*) (obj + 0x220) = 4;
+			((D3_OBJECT*) obj)->scene_kind = 4;
 			((D3_OBJECT*) obj)->pick_mask = 1;
 			*(unsigned char*) (obj + FLAG_BITS_OFF) =
 				(*(unsigned char*) (obj + FLAG_BITS_OFF) & FLAG_BITS_MASK) | FLAG_BITS_OR;
