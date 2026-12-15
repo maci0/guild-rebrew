@@ -40146,3 +40146,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Restore the byte-verified CRT call spellings in plant.c after `f951e4f5f` introduced unresolved server symbols. The rebuilt English server DLL matches the reference.
 
 - 2026-12-15. Continue the maintainer's naming audit in the paired person subform. Name the text pointers, parameters, locals, and visible geometry. Preserve native record offsets and verify the Gold function at its original RELOC score of 95.041322%.
+
+- 2026-12-15. Restore the previous _strupr call in the building upgrade command. The extra C underscore in `f951e4f5f` requested an undefined decorated symbol from the Gold CRT.
