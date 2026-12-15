@@ -64,9 +64,9 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 {
 	int v10;
 	int v14;
-	int v18;
+	int label_count;
 	int lineNo;
-	int v20;
+	int block_comment_depth;
 	char* p;
 	char* q;
 
@@ -80,29 +80,29 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	int defineCount;
 	int v44;
 	int label_table_byte_offset;
-	int starts[10];
+	int indentation_limits[10];
 	char line[0xc8];
 	char msg[0x100];
 	char path[0x104];
 	char label_path_scratch[0x80];
-	char rec[10][0xc4];
+	char label_paths_by_depth[10][0xc4];
 	char decimal_index_text[0x14];
 	char header_directive_lines[0x60][0x100];
 	char included_source_paths[0x80][0x100];
 
-	starts[0] = 0;
-	starts[1] = 0x14;
-	starts[2] = 0x28;
-	starts[3] = 0x3c;
-	starts[4] = 0x50;
-	starts[5] = 0x64;
-	starts[6] = 0x78;
-	starts[7] = 0x8c;
-	starts[8] = 0xa0;
-	starts[9] = 0xb4;
-	v18 = 0;
+	indentation_limits[0] = 0;
+	indentation_limits[1] = 0x14;
+	indentation_limits[2] = 0x28;
+	indentation_limits[3] = 0x3c;
+	indentation_limits[4] = 0x50;
+	indentation_limits[5] = 0x64;
+	indentation_limits[6] = 0x78;
+	indentation_limits[7] = 0x8c;
+	indentation_limits[8] = 0xa0;
+	indentation_limits[9] = 0xb4;
+	label_count = 0;
 	startEntry = 0;
-	v20 = 0;
+	block_comment_depth = 0;
 	defineCount = 0;
 	v44 = 0;
 	fileCount = 0;
@@ -266,16 +266,16 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				}
 				v10 = strlen(line);
 			}
-			if (v20 != 0) {
+			if (block_comment_depth != 0) {
 				if (strchr(line, '"') == 0 && strstr(line, "*/") != 0) {
-					v20 = 0;
+					block_comment_depth = 0;
 				}
 				v10 = strlen(line);
 			}
 			while (line[v10++] == ' ') {
 			}
 			v10--;
-			label_table_byte_offset = v18 * 0x50;
+			label_table_byte_offset = label_count * 0x50;
 			for (v14 = v10; (unsigned int) v10 < strlen(line); v10++, v14++) {
 				p = line + v10;
 				switch (line[v10]) {
@@ -283,7 +283,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					v14 += 4;
 					continue;
 				case '(':
-					if (txt_ParseTextVariants(p, v18) == 0) {
+					if (txt_ParseTextVariants(p, label_count) == 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
@@ -295,18 +295,18 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					continue;
 				case '/':
 					if (line[v10 + 1] == '*') {
-						v20++;
+						block_comment_depth++;
 						if (strstr(line + v10 + 1, "*/") != 0) {
-							v20--;
+							block_comment_depth--;
 						}
 					}
 					v10 = strlen(line);
 					break;
 				case '*':
 					if (line[v10 + 1] == '/') {
-						v20--;
+						block_comment_depth--;
 					}
-					if (v20 < 0) {
+					if (block_comment_depth < 0) {
 						sprintf(msg, "txt_TextOpen(): nested comments found. in file %s in line %i", fileName, lineNo);
 					}
 					break;
@@ -324,7 +324,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						fclose(fp);
 						return 0;
 					}
-					txt_LabelEntryIndices[v18] = txt_EntryCount;
+					txt_LabelEntryIndices[label_count] = txt_EntryCount;
 					v44 = v10;
 					while ((unsigned int) v44 < strlen(line) && line[v44] != 0xa && line[v44] != 0x20 &&
 						   line[v44] != 9) {
@@ -333,30 +333,30 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					memset((char*) txt_LabelNames + label_table_byte_offset, 0, 0x50);
 					strncpy((char*) txt_LabelNames + label_table_byte_offset, line + v10, v44 - v10);
 					for (k = 0; k < 8; k++) {
-						if (v14 <= starts[k]) {
-							txt_LabelDepths[v18] = k;
-							memset(rec[k], 0, 0x80);
-							starts[k] = v14;
-							starts[k + 1] = v14 + 0xa;
+						if (v14 <= indentation_limits[k]) {
+							txt_LabelDepths[label_count] = k;
+							memset(label_paths_by_depth[k], 0, 0x80);
+							indentation_limits[k] = v14;
+							indentation_limits[k + 1] = v14 + 0xa;
 							memset((char*) txt_FullLabelNames + label_table_byte_offset, 0, 0x50);
 							if (k == 0) {
-								strncpy(rec[0], line + v10, v44 - v10);
-								strcpy(label_path_scratch, rec[0]);
+								strncpy(label_paths_by_depth[0], line + v10, v44 - v10);
+								strcpy(label_path_scratch, label_paths_by_depth[0]);
 								for (q = (char*) 1; (int) q < 8; q++) {
-									starts[(int) q] = v14 + (int) q * 0xa;
+									indentation_limits[(int) q] = v14 + (int) q * 0xa;
 								}
 								k = 0;
 							}
 							else {
-								strcpy(rec[k], rec[k - 1]);
-								strncat(rec[k], line + v10, v44 - v10);
-								strcpy(label_path_scratch, rec[k - 1]);
-								strcat(label_path_scratch, rec[k]);
+								strcpy(label_paths_by_depth[k], label_paths_by_depth[k - 1]);
+								strncat(label_paths_by_depth[k], line + v10, v44 - v10);
+								strcpy(label_path_scratch, label_paths_by_depth[k - 1]);
+								strcat(label_path_scratch, label_paths_by_depth[k]);
 							}
-							strcpy((char*) txt_FullLabelNames + label_table_byte_offset, rec[k]);
-							v18++;
+							strcpy((char*) txt_FullLabelNames + label_table_byte_offset, label_paths_by_depth[k]);
+							label_count++;
 							label_table_byte_offset += 0x50;
-							if (v18 > 0x4800) {
+							if (label_count > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
 								MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
 								m_FreeTracked(txt_TextBuffer);
@@ -479,7 +479,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						(char*) txt_FullLabelNames + label_table_byte_offset - 0x50
 					);
 					strcat(txt_TextRecords[txt_EntryCount], "+");
-					itoa(txt_EntryCount - txt_LabelEntryIndices[v18 - 1], decimal_index_text, 10);
+					itoa(txt_EntryCount - txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
 					strcat(txt_TextRecords[txt_EntryCount], decimal_index_text);
 					txt_TextBufferSize++;
 					if (++txt_EntryCount > 0x4800) {
@@ -587,7 +587,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	}
 	fseek(fp, 0, 0);
 	{
-		for (v10 = 0; v10 < v18; v10++) {
+		for (v10 = 0; v10 < label_count; v10++) {
 			memset(line, 0, 0xc8);
 			strcpy(line, "#define ");
 			strcat(line, txt_FullLabelNames[v10]);
@@ -608,7 +608,7 @@ success:
 		m_FreeTracked(txt_TextBuffer);
 		txt_TextBuffer = 0;
 	}
-	txt_LabelCount = v18;
+	txt_LabelCount = label_count;
 	hst_CommandlineErrorFlag = 1;
 	return 1;
 }
