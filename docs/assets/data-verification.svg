@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="1260" viewBox="0 0 715 1260" role="img" style="max-width:100%;height:auto" aria-labelledby="title description"><style>@media (forced-colors: active) { text, path { fill: CanvasText; } path.hollow { fill-rule: evenodd; } rect { fill: none; stroke: CanvasText; } }</style>
 <title id="title">Data verification</title>
-<desc id="description">Three bars per target: verified initialized .data and .rdata bytes, verified catalogued data records including BSS/views, and EXACT records at their reference VA. Displacement, drift and unchecked or untracked data remain separate. Stored content verdicts do not establish storage ownership. server.dll: Initialized data bytes verified: 66,175 / 66,664 bytes (99.2%). Verified records (incl. BSS/views): 491 / 548 records (89.5%). EXACT records at reference VA: 491 / 548 records (89.5%). 0 displaced, 0 other drift, 57 unchecked records. Bytes: 0 drift, 489 unchecked, 0 untracked. Europa1400Gold_TL.exe: Initialized data bytes verified: 0 / 335,380 bytes (0.0%). Verified records (incl. BSS/views): 2 / 3,298 records (0.0%). EXACT records at reference VA: 0 / 3,298 records (0.0%). 16 displaced, 4 other drift, 3,276 unchecked records. Bytes: 517 drift, 164,394 unchecked, 170,469 untracked. Europa1400Gold.exe: Initialized data bytes verified: 150,846 / 280,072 bytes (53.8%). Verified records (incl. BSS/views): 2,244 / 2,435 records (92.1%). EXACT records at reference VA: 2,244 / 2,435 records (92.1%). 4 displaced, 0 other drift, 187 unchecked records. Bytes: 0 drift, 1,567 unchecked, 127,659 untracked. GildeGold_TL.exe: Initialized data bytes verified: 0 / 294,992 bytes (0.0%). Verified records (incl. BSS/views): 0 / 3,007 records (0.0%). EXACT records at reference VA: 0 / 3,007 records (0.0%). 0 displaced, 0 other drift, 3,007 unchecked records. Bytes: 0 drift, 155,721 unchecked, 139,271 untracked. server_de.dll: Initialized data bytes verified: 58,524 / 58,524 bytes (100.0%). Verified records (incl. BSS/views): 693 / 693 records (100.0%). EXACT records at reference VA: 693 / 693 records (100.0%). 0 displaced, 0 other drift, 0 unchecked records. Bytes: 0 drift, 0 unchecked, 0 untracked.</desc>
+<desc id="description">Three bars per target: verified initialized .data and .rdata bytes, verified catalogued data records including BSS/views, and EXACT records at their reference VA. Displacement, drift and unchecked or untracked data remain separate. Stored content verdicts do not establish storage ownership. server.dll: Initialized data bytes verified: 66,175 / 66,664 bytes (99.2%). Verified records (incl. BSS/views): 491 / 548 records (89.5%). EXACT records at reference VA: 491 / 548 records (89.5%). 0 displaced, 0 other drift, 57 unchecked records. Bytes: 0 drift, 489 unchecked, 0 untracked. Europa1400Gold_TL.exe: Initialized data bytes verified: 0 / 335,380 bytes (0.0%). Verified records (incl. BSS/views): 2 / 3,298 records (0.0%). EXACT records at reference VA: 0 / 3,298 records (0.0%). 16 displaced, 4 other drift, 3,276 unchecked records. Bytes: 517 drift, 164,394 unchecked, 170,469 untracked. Europa1400Gold.exe: Initialized data bytes verified: 149,886 / 280,072 bytes (53.5%). Verified records (incl. BSS/views): 2,243 / 2,435 records (92.1%). EXACT records at reference VA: 2,243 / 2,435 records (92.1%). 4 displaced, 0 other drift, 188 unchecked records. Bytes: 0 drift, 2,527 unchecked, 127,659 untracked. GildeGold_TL.exe: Initialized data bytes verified: 0 / 294,992 bytes (0.0%). Verified records (incl. BSS/views): 0 / 3,007 records (0.0%). EXACT records at reference VA: 0 / 3,007 records (0.0%). 0 displaced, 0 other drift, 3,007 unchecked records. Bytes: 0 drift, 155,721 unchecked, 139,271 untracked. server_de.dll: Initialized data bytes verified: 58,524 / 58,524 bytes (100.0%). Verified records (incl. BSS/views): 693 / 693 records (100.0%). EXACT records at reference VA: 693 / 693 records (100.0%). 0 displaced, 0 other drift, 0 unchecked records. Bytes: 0 drift, 0 unchecked, 0 untracked.</desc>
 <rect width="715" height="1260" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814" text-anchor="start">Data verification</text>
@@ -38,20 +38,20 @@
 <text x="40" y="488" font-size="13" fill="#544940" text-anchor="start">Bytes: 517 drift · 164,394 unchecked · 170,469 untracked</text>
 <rect x="24" y="512" width="667" height="204" rx="2" fill="#fff" stroke="#6f6259"/>
 <text x="40" y="539" font-size="15" fill="#251814" text-anchor="start">Europa1400Gold.exe</text>
-<text x="40" y="563" font-size="14" fill="#544940" text-anchor="start">Initialized data bytes verified · 150,846 / 280,072 bytes</text>
-<text x="675" y="563" font-size="19" fill="#0f7a42" text-anchor="end">53.8%</text>
+<text x="40" y="563" font-size="14" fill="#544940" text-anchor="start">Initialized data bytes verified · 149,886 / 280,072 bytes</text>
+<text x="675" y="563" font-size="19" fill="#0f7a42" text-anchor="end">53.5%</text>
 <rect x="40" y="572" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="572" width="342.00" height="10" fill="#0f7a42"/>
-<text x="40" y="606" font-size="14" fill="#544940" text-anchor="start">Verified records (incl. BSS/views) · 2,244 / 2,435 records</text>
+<rect x="40" y="572" width="339.83" height="10" fill="#0f7a42"/>
+<text x="40" y="606" font-size="14" fill="#544940" text-anchor="start">Verified records (incl. BSS/views) · 2,243 / 2,435 records</text>
 <text x="675" y="606" font-size="19" fill="#00686e" text-anchor="end">92.1%</text>
 <rect x="40" y="615" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="615" width="585.19" height="10" fill="#00686e"/>
-<text x="40" y="649" font-size="14" fill="#544940" text-anchor="start">EXACT records at reference VA · 2,244 / 2,435 records</text>
+<rect x="40" y="615" width="584.93" height="10" fill="#00686e"/>
+<text x="40" y="649" font-size="14" fill="#544940" text-anchor="start">EXACT records at reference VA · 2,243 / 2,435 records</text>
 <text x="675" y="649" font-size="19" fill="#5b3fa8" text-anchor="end">92.1%</text>
 <rect x="40" y="658" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="658" width="585.19" height="10" fill="#5b3fa8"/>
-<text x="40" y="688" font-size="13" fill="#544940" text-anchor="start">4 displaced · 0 other drift · 187 unchecked records</text>
-<text x="40" y="704" font-size="13" fill="#544940" text-anchor="start">Bytes: 0 drift · 1,567 unchecked · 127,659 untracked</text>
+<rect x="40" y="658" width="584.93" height="10" fill="#5b3fa8"/>
+<text x="40" y="688" font-size="13" fill="#544940" text-anchor="start">4 displaced · 0 other drift · 188 unchecked records</text>
+<text x="40" y="704" font-size="13" fill="#544940" text-anchor="start">Bytes: 0 drift · 2,527 unchecked · 127,659 untracked</text>
 <rect x="24" y="728" width="667" height="204" rx="2" fill="#fff" stroke="#6f6259"/>
 <text x="40" y="755" font-size="15" fill="#251814" text-anchor="start">GildeGold_TL.exe</text>
 <text x="40" y="779" font-size="14" fill="#544940" text-anchor="start">Initialized data bytes verified · 0 / 294,992 bytes</text>
