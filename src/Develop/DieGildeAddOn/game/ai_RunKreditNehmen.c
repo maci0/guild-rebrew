@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/ai_credit_method_records.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -30,11 +31,15 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 	char* p2;
 	int v;
 	char msg[0xf8];
+	AI_CREDIT_ACTION* credit_action;
+	AI_CREDIT_TERMS* credit_terms;
 
-	if (*action == 4 && *terms == 0x14) {
-		gm_ResolveEntityById((void**) (&p1), 0, 0, *(int*) (action + 4));
+	credit_action = (AI_CREDIT_ACTION*) action;
+	credit_terms = (AI_CREDIT_TERMS*) terms;
+	if (credit_action->kind == 4 && credit_terms->kind == 0x14) {
+		gm_ResolveEntityById((void**) (&p1), 0, 0, credit_action->lender_building_id);
 		if (p1 != 0) {
-			gm_ResolveEntityById((void**) (&p2), 0, 0, *(int*) (action + 8));
+			gm_ResolveEntityById((void**) (&p2), 0, 0, credit_action->loan_target_building_id);
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x23;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD*) gm_EntitySlotTable)[p1->slot_index.u16].entity_id;
@@ -46,16 +51,16 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 			msg[0x36] = 0x12;
 			((HE_MESSAGE_23*) msg)->f_58 = p1->entity_id.s32;
 			((HE_MESSAGE_23*) msg)->f_5c = *(int*) (actor + 4);
-			((HE_MESSAGE_23*) msg)->f_60 = *(int*) (terms + 4);
-			((HE_MESSAGE_23*) msg)->f_64 = *(int*) (terms + 8);
-			((HE_MESSAGE_23*) msg)->f_6c = *(int*) (terms + 0x10);
-			v = *(int*) (terms + 4);
+			((HE_MESSAGE_23*) msg)->f_60 = credit_terms->principal_amount;
+			((HE_MESSAGE_23*) msg)->f_64 = credit_terms->unknown_08;
+			((HE_MESSAGE_23*) msg)->f_6c = credit_terms->unknown_10;
+			v = credit_terms->principal_amount;
 			cm_SendLogAction(str_AI_Kredit);
 			cm_RequestMoveCredits(
 				*(int*) (actor + 4),
 				p1->entity_id.s32,
 				(*(char*) &gm_ActiveTownIndex),
-				*(int*) (terms + 4)
+				credit_terms->principal_amount
 			);
 			cm_SendCopyEntityData(msg);
 			if (p2 != 0) {

@@ -1,7 +1,13 @@
+#include "Develop/DieGildeAddOn/game/ai_credit_method_records.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* lpGebaeudePROT;
-typedef struct { unsigned char kind; unsigned char unknown01[0x246]; unsigned char level; unsigned char unknown248[5]; } BUILDING_ROW;
+typedef struct {
+	unsigned char kind;
+	unsigned char unknown01[0x246];
+	unsigned char level;
+	unsigned char unknown248[5];
+} BUILDING_ROW;
 extern char* lpGebaeudeINST;
 extern char gm_ActiveTownIndex;
 extern int gm_ResidenceBuildingMaskLo;
@@ -139,8 +145,8 @@ found:
 						v = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
 						if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + flt_0_25) {
 							r = B - A;
-							*(int*) (decisionMsg + 8) = r;
-							*decisionMsg = 0x12;
+							((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
+							((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 							return ai_StartKreditNehmen(
 								0x10,
 								(short*) entityRec,
@@ -205,8 +211,8 @@ found:
 					i = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
 					if ((float) (B - A) / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
 						r = B - A;
-						*(int*) (decisionMsg + 8) = r;
-						*decisionMsg = 0x12;
+						((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
+						((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 						return ai_StartKreditNehmen(
 							0x10,
 							(short*) entityRec,
