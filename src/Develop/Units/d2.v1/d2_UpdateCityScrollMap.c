@@ -150,7 +150,7 @@ void d2_UpdateCityScrollMap(int* state)
 			if (i != -1 && i == *(int*) (p - 4)) {
 				w = *(unsigned short*) (*(int*) p + 0x27);
 				if (w != 0xffff && *(unsigned char*) (w * 0x21c + ADDR_7F4CA2) < 10) {
-					MAP_PERSON((char*) (ADDR_7F4CA0 + w * 0x21c));
+					MAP_PERSON(gm_EntitySlotTable + w * 0x21c);
 					i = d2_CurrentElementId;
 				}
 			}
@@ -159,11 +159,9 @@ void d2_UpdateCityScrollMap(int* state)
 		} while (n < state[0x9e9]);
 	}
 	d2_CurrentWindowId = state[2];
-	list = (int*) ADDR_14D0020;
-	slot = slot + 795;
-	slot = slot + 796;
-	do {
-		obj = *list;
+	for (i = 0; i < 0x300; i++) {
+		slot = state + 0x637 + i;
+		obj = (int) ch_CharacterSlots[i];
 		if (obj == 0) {
 			goto next;
 		}
@@ -172,9 +170,9 @@ void d2_UpdateCityScrollMap(int* state)
 		}
 		e = *(char**) (obj + 0x34);
 		d3_TransformPoint(e, e + 0x4c, pos);
-		x = (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10) - *(int*) (view + 0x20) * 0.5);
+		x = (((double) pos[0] - *(float*) view) / *(float*) (view + 0x10) - *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5);
 		x = x * flt_5_33;
-		y = (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18) - *(int*) (view + 0x20) * 0.5);
+		y = (((double) pos[2] - *(float*) (view + 8)) / *(float*) (view + 0x18) - *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5);
 		y = y * flt_5_33;
 		q = (fabs(x) / (d2_CityMapWidth * 0.5f));
 		qy = (fabs(y) / (d2_CityMapHeight * 0.5f));
@@ -267,9 +265,8 @@ void d2_UpdateCityScrollMap(int* state)
 			*slot = -1;
 		}
 	next:
-		slot += 1;
-		list += 1;
-	} while (list < (int*) ADDR_14D0C20);
+		;
+	}
 	if (io_UpKeyDown) {
 		d2_ScrollWindow(0, -4, d2_CurrentWindowId);
 		return;

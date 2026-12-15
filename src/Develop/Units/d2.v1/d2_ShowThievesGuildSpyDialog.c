@@ -148,10 +148,10 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 							for (i = 0; i < 8; i = i + 1) {
 								msg.ids[i] = -1;
 							}
-							msg.owner = *((int*) (obj + 1));
 							msg.type = 0x40;
-							msg.flag = 1;
 							msg.value = gm_EntitySlotTable[gm_LocalPlayerSlot].field4;
+							msg.flag = 1;
+							msg.owner = *((int*) (obj + 1));
 							msg.owner2 = *((int*) (d2_VisitedBuilding + 1));
 							t = (char*) &gm_EntitySlotTable[0].field4;
 							i = 0;

@@ -60,6 +60,7 @@ void d2_RunAmtCandidatesDialog(int office)
 	int count;
 	int again;
 	int i;
+	int id;
 	HE_ACTION_RECORD* j;
 	D2_AMT_CANDIDATE_REC* rp;
 
@@ -114,8 +115,8 @@ void d2_RunAmtCandidatesDialog(int office)
 				if (!ent) {
 					continue;
 				}
-				rp->text2 = 0;
 				rp->text1 = ent[0xc] ? 0x6c9 : 0x6ca;
+				rp->text2 = 0;
 				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) &&
 					(*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = he_StartHandlungSearch(1, 0, 0x6f);
@@ -128,8 +129,9 @@ void d2_RunAmtCandidatesDialog(int office)
 						j = he_fn_Handlung();
 					}
 				}
+				id = *(int*) (ent + 4);
 				rp->text3 = 0;
-				if (CountMatchingStraftatEntries(*(int*) (ent + 4), gm_LocalPlayerSlot) > 0) {
+				if (CountMatchingStraftatEntries(id, gm_LocalPlayerSlot) > 0) {
 					rp->text3 = 0x6cd;
 				}
 				else {

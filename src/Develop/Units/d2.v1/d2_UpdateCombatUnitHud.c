@@ -1,3 +1,4 @@
+#if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
@@ -51,8 +52,6 @@ extern int cut_CombatSelectedUnitCount;
 #define HUD_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_008)
 #endif
 
-/* ADDRESS: GOLDTL 0x004d0a20 */
-/* ADDRESS: GOLDDE 0x004bdd10 */
 void d2_UpdateCombatUnitHud(void)
 {
 	char buf[0x100];
@@ -155,3 +154,140 @@ void d2_UpdateCombatUnitHud(void)
 		}
 	}
 }
+#else
+typedef struct {
+	int icon;
+	int frame;
+	int win;
+	int unused_00c;
+	int text;
+	int name;
+	int label;
+	char *unit;
+} GUI_ENTRY;
+
+typedef struct {
+	int value_000;
+	int value_004;
+	int value_008;
+	unsigned char pad_00c[0x2c];
+	int value_038;
+	unsigned char pad_03c[0x2b8];
+} D2_CONTROL_VIEW;
+
+extern int g_100f1dc;
+extern int g_67d370;
+extern int *g_1015ea0;
+extern int g_772eb8;
+extern int g_772514;
+extern GUI_ENTRY g_9b4840[6];
+extern int g_10161bc[];
+extern char g_67d444[];
+extern char g_68b838[];
+extern char g_6b5c60[];
+
+void ResetDisplayCounters(void);
+void d2_SetSlotVisibility(int slot, int flag);
+void d2_AddDisplayCounter(int key, int amt);
+void d2_SetElementValue(int id, ...);
+float gm_GetEntityHealthRatio(char *ent);
+void io_FormatTextBuffer(char *output, char *format_selector, ...);
+void d2_SetLabelText(int i, const char *s);
+int gm_GetUnitWeaponSpec(char *obj);
+void d2_DestroyElement(int id);
+int d2_AddElementToWindow(int x, int y, int a3, int win);
+void d2_SetElementScale(int id, int scale);
+unsigned short *gm_FindEntityActiveItem(char *entity);
+int sprintf(char *buffer, const char *format, ...);
+long _ftol(double);
+/* ADDRESS: GOLDTL 0x004d0a20 */
+/* ADDRESS: GOLDDE 0x004bdd10 */
+void d2_UpdateCombatUnitHud(void)
+{
+	char buf[0x100];
+	GUI_ENTRY *q;
+	int *r;
+	int val;
+	int saved;
+	unsigned short *item;
+	int i;
+
+	if (g_100f1dc != -1) {
+		q = g_9b4840;
+		do {
+			if (q->win != -1 && g_67d370 == q->icon) {
+				if (((D2_CONTROL_VIEW *)g_1015ea0)[q->icon].value_038 != 0) {
+					*(char *)((int)q->unit + 0x188) = 1;
+				}
+				else {
+					*(char *)((int)q->unit + 0x188) = 0;
+				}
+			}
+			q++;
+		} while ((int)q < (int)(g_9b4840 + 6));
+	}
+	ResetDisplayCounters();
+	g_772eb8 = 0;
+	for (i = 0; i < 6; i++) {
+		if (g_9b4840[i].win != -1) {
+			if (*(int *) (*(int *) (*(int *) (g_9b4840[i].unit + 0x184) + 0x34) + 0x218) == 1) {
+				d2_SetSlotVisibility(g_10161bc[g_9b4840[i].win * 243], 0);
+				d2_SetSlotVisibility(g_10161bc[g_9b4840[i].frame * 243], 0);
+			}
+			else {
+				if (g_9b4840[i].unit[0x188] != 0) {
+					d2_AddDisplayCounter(*(int *)(g_9b4840[i].unit + 0x18c), 1);
+					d2_SetElementValue(g_9b4840[i].icon, 1);
+					g_772eb8 += 1;
+				}
+				else {
+					d2_SetElementValue(g_9b4840[i].icon, 0);
+				}
+				io_FormatTextBuffer(buf, g_68b838, *(unsigned short *)g_9b4840[i].unit, (int)(gm_GetEntityHealthRatio(g_9b4840[i].unit) * 100.0));
+				d2_SetLabelText(g_9b4840[i].text, buf);
+				r = (int *)gm_GetUnitWeaponSpec(g_9b4840[i].unit);
+				if (r != 0 && *r != 0) {
+					if (g_9b4840[i].name != -1) {
+						val = ((D2_CONTROL_VIEW *)g_1015ea0)[g_9b4840[i].name].value_008;
+						if (val != *r + 0xdf) {
+							saved = g_9b4840[i].name;
+							if (saved != -1) {
+								d2_DestroyElement(saved);
+							}
+							goto relabel;
+						}
+						goto have_label;
+					}
+				relabel:
+					g_772514 = g_9b4840[i].win;
+					g_9b4840[i].name = d2_AddElementToWindow(0x54, 0xf, *r + 0xdf, g_772514);
+					d2_SetElementScale(g_9b4840[i].name, -2);
+				have_label:
+					if (g_9b4840[i].label != -1) {
+						val = r[0x16];
+						if (val == 1 || val == 2) {
+							item = gm_FindEntityActiveItem(g_9b4840[i].unit);
+							if (item != 0) {
+								sprintf(buf, g_67d444, *(int *)((char *)item + 0x20));
+								d2_SetLabelText(g_9b4840[i].label, buf);
+							}
+							else {
+								saved = g_9b4840[i].label;
+								if (saved != -1) {
+									d2_SetLabelText(saved, g_6b5c60);
+								}
+							}
+						}
+						else {
+							saved = g_9b4840[i].label;
+							if (saved != -1) {
+								d2_SetLabelText(saved, g_6b5c60);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+#endif

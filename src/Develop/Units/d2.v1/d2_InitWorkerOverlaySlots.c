@@ -1,3 +1,95 @@
+#if defined(REBREW_GOLD)
+typedef short D2_TEXT_COORD;
+
+typedef struct D2_CONTROL_GOLD {
+	char pad_000[0x4c];
+	int field_004c;
+	char pad_0050[0x1c0 - 0x50];
+	int field_01c0;
+	char pad_01c4[0x2e8 - 0x1c4];
+	char *field_02e8;
+} D2_CONTROL_GOLD;
+
+extern int g_6f40a0;
+extern char *g_6f40a4[3];
+extern int g_6f40b0[3];
+extern int g_6f40bc[3];
+extern int g_6ed938;
+extern char *g_6f1bc8;
+extern D2_CONTROL_GOLD *g_f8f080;
+extern char *g_1440ab4;
+
+int d2_SetForm(int k, int i);
+int io_AppendText(char *format_selector, ...);
+int gm_CollectEntityCarts(char *a, void **out);
+int gm_FindHeadIconIndex(char *name);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+unsigned short *gm_StartFilteredEntitySearch(int arg_count, ...);
+int gm_EntityAccumulate(void *entity);
+void io_FormatTextBuffer(char *output, int format_selector, ...);
+int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char *text, int win);
+void d2_AssignElementFont(int id, int value);
+void d2_SetControlText(int id, char *text);
+/* ADDRESS: GOLD 0x005aa850 */
+void d2_InitWorkerOverlaySlots(char *windowContext, char *entityName)
+{
+	int workerIcons[4];
+	char buf[512];
+	int *p;
+	int i;
+	char *name;
+	int id;
+
+	g_6f40a0 = 0;
+	p = &g_6f40bc[0];
+	do {
+		p[-3] = -1;
+		p[0] = -1;
+		p++;
+	} while ((int)p < 0x6f40c8);
+	d2_SetForm(*(int *)(windowContext + 0x234), 1);
+	io_AppendText("$C");
+	io_AppendText((char *)0x1a1f);
+	d2_SetForm(*(int *)(windowContext + 0x234), 3);
+	g_6f40a0 = gm_CollectEntityCarts(entityName, (void **)g_6f40a4);
+	if (g_6f40a0 > 3) {
+		g_6f40a0 = 3;
+	}
+	for (i = 0; i < g_6f40a0; i++) {
+		workerIcons[0] = gm_FindHeadIconIndex("arbeiter_MANN");
+		workerIcons[1] = gm_FindHeadIconIndex("handwerker_MANN");
+		workerIcons[2] = gm_FindHeadIconIndex("handwerker2_MANN");
+		workerIcons[3] = gm_FindHeadIconIndex("handwerker3_MANN");
+		d2_AddElementToWindow(0xe, i * 0x6e + 8, 0x5db, g_6ed938);
+		d2_AddElementToWindow(0x10, i * 0x6e + 10, workerIcons[*(int *)(g_6f40a4[i] + 2) & 3] + 0x639, g_6ed938);
+		d2_AddElementToWindow(0x50, i * 0x78, *(unsigned short *)g_6f40a4[i] + 0x4b1, g_6ed938);
+		if (*(int *)(g_6f40a4[i] + 0x24) != 0) {
+			name = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(*(int *)(g_6f40a4[i] + 0x24) + 0xb4));
+			if (name != 0) {
+				io_FormatTextBuffer(buf, 0x1a3e, name);
+			}
+		} else {
+			name = (char *)gm_EntityAccumulate(g_6f40a4[i]);
+			if (*name == 'D') {
+				name = g_6f1bc8;
+			}
+			io_FormatTextBuffer(buf, 0x1a3e, name);
+		}
+		id = d2_ShowTxt(0, i * 0x78 + 0x48, buf, g_6ed938);
+		g_6f40bc[i] = id;
+		d2_AssignElementFont(id, 0x56);
+		if (entityName != name) {
+			id = d2_AddElementToWindow(0, i * 0x78 + 0x5a, 5, g_6ed938);
+			g_6f40b0[i] = id;
+			g_f8f080[id].field_004c = 1;
+			g_f8f080[g_6f40b0[i]].field_02e8 = name;
+			d2_AssignElementFont(g_6f40b0[i], 0x56);
+			d2_SetControlText(g_6f40b0[i], g_1440ab4);
+			g_f8f080[g_6f40b0[i]].field_01c0 = 3;
+		}
+	}
+}
+#else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifndef REBREW_GOLD
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
@@ -138,3 +230,4 @@ void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
 		} while (i < d2_WorkerOverlayCartCount);
 	}
 }
+#endif

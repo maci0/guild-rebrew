@@ -71,7 +71,10 @@ void cut_ResolveDuelShot(char* task)
 		else {
 			cut_DuelHitPointsDeltaA = cut_DuelHitPointsDeltaA + n;
 		}
-		d3_ScheduleActionTimer(foe, (*(float*) (foe + 0x1c) * dbl_0_01 * n), 0);
+		{
+			double d = *(float*) (foe + 0x1c) * dbl_0_01;
+			d3_ScheduleActionTimer(foe, (int) (d * n), 0);
+		}
 	}
 	else {
 		n = 0;

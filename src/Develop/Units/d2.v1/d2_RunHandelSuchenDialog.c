@@ -1,3 +1,246 @@
+#if defined(REBREW_GOLD)
+#include <string.h>
+
+typedef struct {
+	unsigned char pad00[0xac];
+	unsigned char f_ac;
+	unsigned char padad;
+	unsigned short f_ae;
+} HE_ACTION;
+
+typedef struct {
+	unsigned char pad00[0x4c];
+	int f4c;
+	unsigned char pad50[0x24];
+	short f74;
+	unsigned char pad76[0x14a];
+	int f1c0;
+	unsigned char pad1c4[8];
+	int f1cc;
+	int f1d0;
+	unsigned char pad1d4[0x118];
+} D2_CONTROL;
+
+typedef struct {
+	int a;
+	int b;
+	int c;
+	short d;
+} POS14;
+
+typedef struct {
+	int f00;
+	unsigned char kind;
+	unsigned char pad05[3];
+	int f08;
+	int f0c;
+	unsigned char pad10[0x18];
+	int f28;
+	int f2c;
+	int f30;
+	unsigned short f34;
+	unsigned char f36;
+	unsigned char pad37;
+	unsigned int list[6];
+	unsigned char pad50[8];
+	unsigned char f58;
+	unsigned char pad59;
+	unsigned short f5a;
+	unsigned char pad5c[4];
+	int f60;
+	unsigned char pad64[0x94];
+} D2_HANDEL_SUCHEN_REQ;
+
+extern int g_6ed938;
+extern unsigned char g_f8f128[];
+extern D2_CONTROL *g_f8f080;
+extern char *g_143c860[];
+extern int g_f8a668;
+extern int g_5fe710;
+extern unsigned char g_770b84[];
+extern POS14 g_770ae0;
+extern int g_14401c4;
+extern int g_14673a0;
+extern int g_6f22a0;
+
+unsigned short *gm_QueryEntities(int container_id, int arg_count, ...);
+int d2_CheckOwnerBlocked(void *entity);
+HE_ACTION *he_StartHandlungSearch(int n, ...);
+HE_ACTION *he_fn_Handlung(void);
+int d2_LoadForm(short x, short y, char *name);
+void d2_CenterTopLevelWindows(int k);
+int d2_SetForm(int k, int i);
+void d2_DrawWindowFrame(int wnd, int page, int icon);
+int io_AppendText(char *format_selector, ...);
+void d2_OpenPlayerBar(int unused, char arg);
+void d2_ResetBuildingUiSlots(void);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+void d2_SetControlText(int id, char *text);
+void d2_SetElementEnabledVisibility(int idx, int flag);
+void d2_SetOverlayAnimation(int unused_arg, int resource_id);
+void fcn_0058d800(int a0, int a1);
+void fcn_0058dde0(int a0, int a1, int a2, int a3);
+int main_RunFrameLoop(int a0, unsigned int flags);
+void io_FormatTextBuffer(char *output, int format_selector, ...);
+void fcn_004c2d20(void);
+void sv_ClearObjectSelection(void);
+int cm_SendCopyEntityData(void *packet);
+int cm_GetCommandStatus(int i);
+int cm_GetCommandResult(int slot_idx);
+void fcn_00521180(int a0, int a1);
+void d2_RestoreHudAfterDialog(void);
+void d2_FreeWindowSlot(int index);
+void d3_EndCameraAndUiMode(void);
+/* ADDRESS: GOLD 0x00595ae0 */
+void d2_RunHandelSuchenDialog(int gebaeude, int a1)
+{
+	int i;
+	int h;
+	int x;
+	int sel;
+	int cnt;
+	char *p;
+	unsigned int ids[7];
+	int total;
+	int handles[3];
+	D2_HANDEL_SUCHEN_REQ req;
+	char text[256];
+
+	ids[0] = 0x1c1;
+	ids[1] = 0x1c2;
+	ids[2] = 0x1c3;
+	ids[6] = (unsigned int)gm_QueryEntities(*(int *)(gebaeude + 0x5d), 2, 6, 0, 0x2a);
+	if (d2_CheckOwnerBlocked((void *)gebaeude))
+		return;
+	for (i = 3; i < 6; i++) {
+		ids[i] = 0;
+	}
+	h = (int)he_StartHandlungSearch(2, 0, 0x15, 3, *(int *)(gebaeude + 1));
+	while (h) {
+		i = 0;
+		do {
+			if (*(unsigned short *)(h + 0xae) == ids[i]) {
+				ids[i + 3] += *(unsigned char *)(h + 0xac);
+				break;
+			}
+			i++;
+		} while (i < 3);
+		h = (int)he_fn_Handlung();
+	}
+	total = d2_LoadForm(0, 0, (char *)0x62a634);
+	d2_CenterTopLevelWindows(total);
+	d2_SetForm(total, 0);
+	d2_DrawWindowFrame(g_6ed938, 0x70f, 0x741);
+	d2_SetForm(total, 3);
+	io_AppendText((char *)0x1806);
+	d2_OpenPlayerBar(gebaeude, 0);
+	d2_ResetBuildingUiSlots();
+	d2_CenterTopLevelWindows(total);
+	d2_SetForm(total, 2);
+	x = *(short *)(g_f8f128 + g_6ed938 * 0x3c4) / 2 - 0xa8;
+	for (i = 0; i < 3; i++) {
+		h = d2_AddElementToWindow((short)(x + 0x28), (short)(i * 0x50 + 0x19), ids[i] + 0xdf, g_6ed938);
+		g_f8f080[h].f4c = 1;
+		g_f8f080[h].f1c0 = 3;
+		g_f8f080[h].f1cc = 100;
+		g_f8f080[h].f1d0 = 0x10;
+		g_f8f080[h].f74 = 0x54;
+		d2_SetControlText(h, g_143c860[(int)ids[i] * 2]);
+		handles[i] = h;
+		d2_SetElementEnabledVisibility(h, 1);
+	}
+	d2_SetOverlayAnimation(0, 0);
+	fcn_0058d800(gebaeude, ids[6]);
+	fcn_0058dde0(total, 1, 0, gebaeude);
+	sel = main_RunFrameLoop((int)d2_RunHandelSuchenDialog, 0x677c7);
+	while (sel) {
+		fcn_0058d800(gebaeude, ids[6]);
+		fcn_0058dde0(total, 1, 0, gebaeude);
+		for (i = 3; i < 6; i++) {
+			ids[i] = 0;
+		}
+		h = (int)he_StartHandlungSearch(2, 0, 0x15, 3, *(int *)(gebaeude + 1));
+		while (h) {
+			i = 0;
+			do {
+				if (*(unsigned short *)(h + 0xae) == ids[i]) {
+					ids[i + 3] += *(unsigned char *)(h + 0xac);
+					break;
+				}
+				i++;
+			} while (i < 3);
+			h = (int)he_fn_Handlung();
+		}
+		d2_SetForm(total, 2);
+		for (i = 0; i < 3; i++) {
+			d2_SetElementEnabledVisibility(handles[i], 1);
+			if (ids[i + 3] == 1) {
+				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int)ids[i] * 2 + 0x9a8);
+			} else if ((int)ids[i + 3] > 1) {
+				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int)ids[i] * 2 + 0x9a8);
+			} else {
+				io_FormatTextBuffer(text, (int)0x5f8318, (int)ids[i] * 2 + 0x9a8);
+			}
+			d2_SetControlText(handles[i], text);
+		}
+		if (g_f8a668 != -1) {
+			for (sel = 0; sel < 3; sel++) {
+				if (handles[sel] == g_5fe710)
+					goto found;
+			}
+			goto skip_req;
+		found:
+			if (sel != -1) {
+				memset(&req, 0, 0xf8);
+				req.kind = 0x15;
+				req.f36 = 1;
+				req.f08 = *(int *)(g_770b84 + *(unsigned short *)(gebaeude + 0x27) * 0x21c);
+				req.f0c = *(int *)(gebaeude + 1);
+				req.f28 = g_770ae0.a;
+				req.f2c = g_770ae0.b;
+				req.f30 = g_770ae0.c;
+				req.f34 = g_770ae0.d;
+				req.f5a = ids[sel];
+				req.f60 = *(int *)(a1 + 2);
+				cnt = 0;
+				p = (char *)g_770b84;
+				do {
+					if (cnt >= 6)
+						break;
+					if (p[0x184] != 0) {
+						req.list[cnt] = *(unsigned int *)p;
+						cnt++;
+					}
+					p += 0x21c;
+				} while ((int)p < 0x7d5f84);
+				for (i = cnt; i < 6; i++) {
+					req.list[i] = -1;
+				}
+				req.f58 = cnt;
+				if (cnt != 0) {
+					fcn_004c2d20();
+					sv_ClearObjectSelection();
+					sel = cm_SendCopyEntityData(&req);
+					while (!cm_GetCommandStatus(sel)) {
+						main_RunFrameLoop(0, 0x20007);
+					}
+					cm_GetCommandResult(sel);
+				} else {
+					fcn_00521180(g_14401c4, 4);
+				}
+			}
+		skip_req: ;
+		} else if (g_14673a0 != 0) {
+			g_6f22a0 = 1;
+		}
+		sel = main_RunFrameLoop((int)d2_RunHandelSuchenDialog, 0x677c7);
+	}
+	sv_ClearObjectSelection();
+	d2_RestoreHudAfterDialog();
+	d2_FreeWindowSlot(total);
+	return d3_EndCameraAndUiMode();
+}
+#else
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -254,3 +497,4 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	D2_DESTROY_FORM(total);
 	return d3_EndCameraAndUiMode();
 }
+#endif

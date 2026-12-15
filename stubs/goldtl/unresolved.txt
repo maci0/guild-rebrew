@@ -15795,3 +15795,11 @@ DINPUT.lib(dilib2.obj) : error LNK2001: unresolved external symbol _GUID_Key
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_ZAxis
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_YAxis
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_XAxis
+cut_ShowSessionDialog.c.obj : error LNK2001: unresolved external symbol _g_68bfb8
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_1015ea0
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_10161bc
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_67d444
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_68b838
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_6b5c60
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_772eb8
+d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_9b4840
