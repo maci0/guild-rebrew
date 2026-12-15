@@ -1,8 +1,8 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Berufe_Messagebox_Meisterpruefung[];
@@ -54,14 +54,17 @@ void he_RunMeisterpruefungNotice(char* u)
 				if (n <= 0xc) {
 					r = sb_FindBankByName("BERUF_TRAINING_SPIELER_MAENNLICH");
 					d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 1, 0);
-				} else {
+				}
+				else {
 					r = sb_FindBankByName("ADDON_BERUF_TRAINING_SPIELER_MAENNLICH");
 					d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_MAENNLICH", n - 0xd, 0);
 				}
-			} else if (n <= 0xc) {
+			}
+			else if (n <= 0xc) {
 				r = sb_FindBankByName("BERUF_TRAINING_SPIELER_WEIBLICH");
 				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 1, 0);
-			} else {
+			}
+			else {
 				r = sb_FindBankByName("ADDON_BERUF_TRAINING_SPIELER_WEIBLICH");
 				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 0xd, 0);
 			}
@@ -82,7 +85,8 @@ void he_RunMeisterpruefungNotice(char* u)
 			d2_CloseActionPopup(u);
 			he_FreeAction(u);
 			return;
-		} else if (d2_DialogButtonAction != 1) {
+		}
+		else if (d2_DialogButtonAction != 1) {
 			break;
 		}
 	case -2:

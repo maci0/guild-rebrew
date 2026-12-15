@@ -1,12 +1,12 @@
+#include "Develop/DieGildeAddOn/game/bard_event.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/bard_event.h"
 #define MAXV(a, b) ((a) < (b) ? (b) : (a))
 #define MINV(a, b) ((b) < (a) ? (b) : (a))
 
 int gm_AccumulateTyped2(unsigned short* e);
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void cm_RequestChangeBits(int, int, int, int, int);
@@ -45,8 +45,9 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 	cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.s32, gm_ActiveTownIndex, a2);
 	cm_RequestChangeBits(((ENTITY_SLOT*) entity)->entity_id.s32, 0x1c8, 4, 0x20000, 0);
 	p = gm_GetBardEventEntry(a3);
-	if (p == 0)
+	if (p == 0) {
 		return;
+	}
 	if (p->f_0 == 0 && p->f_4 <= 4) {
 		c = gm_RandomMod(8) + 8;
 		c = (c < 252.0f - entity[p->f_4 + 0x80] ? c : 252.0f - entity[p->f_4 + 0x80]);
@@ -57,10 +58,16 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 	}
 	if (p->f_0 == 1) {
 		for (i = 0; i < 768; i++) {
-			rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
-			if (rec->entity_id.s32 != ((ENTITY_SLOT*) entity)->entity_id.s32
-			    && gm_MapEntityStatRange(rec->age.u8) == p->f_4)
-				cm_RequestCopyEntityData(((ENTITY_SLOT*) entity)->entity_id.s32, rec->entity_id.s32, gm_RandomMod(4) + 3, 0);
+			rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
+			if (rec->entity_id.s32 != ((ENTITY_SLOT*) entity)->entity_id.s32 &&
+				gm_MapEntityStatRange(rec->age.u8) == p->f_4) {
+				cm_RequestCopyEntityData(
+					((ENTITY_SLOT*) entity)->entity_id.s32,
+					rec->entity_id.s32,
+					gm_RandomMod(4) + 3,
+					0
+				);
+			}
 		}
 	}
 }

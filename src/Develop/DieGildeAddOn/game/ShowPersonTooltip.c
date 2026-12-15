@@ -45,7 +45,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 	io_AppendText("$Z$[%1N3$]", w->entity_index.u16);
 	d2_SetForm(0, 4);
 	memset(&info, 0, sizeof(info));
-	info.who = (char *) w;
+	info.who = (char*) w;
 	if (d2_BuildPersonStatusDesc(&info) != 0) {
 		d2_DrawPersonTile(0xa6, 5, d2_CurrentWindowId, &info);
 	}
@@ -53,12 +53,12 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 	if (w->entity_state.c != 0x14) {
 		io_AppendText((char*) (0x2b), (int) gm_GetEntityAge(w->entity_index.u16));
 	}
-	io_AppendText((char*) (0x2c), (w->gender.c != 0 ? 0x18f : 0x130) + w->age.u8,
-	    gm_GetOppositeStatIndex(w->age.u8));
+	io_AppendText((char*) (0x2c), (w->gender.c != 0 ? 0x18f : 0x130) + w->age.u8, gm_GetOppositeStatIndex(w->age.u8));
 	io_AppendText((char*) (0x2d));
 	if (w->f_166.c == 0 && w->grade.c == 0) {
 		io_AppendText("$3>%s$A", 0x253);
-	} else {
+	}
+	else {
 		if (w->f_166.c != 0) {
 			io_AppendText("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->f_166.u8);
 		}
@@ -72,7 +72,8 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 	q = gm_LookupEntityRecordById(w->f_5c);
 	if (q != 0 && q->health.u8 > 0) {
 		io_AppendText((char*) (0x30), q->entity_index.u16);
-	} else {
+	}
+	else {
 		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 			if (e->f_ac.s32 == w->entity_id.s32) {
 				break;
@@ -80,7 +81,8 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 		}
 		if (e != 0 && (q = gm_LookupEntityRecordById(e->f_b0)) != 0) {
 			io_AppendText((char*) (0x31), q->entity_index.u16);
-		} else {
+		}
+		else {
 			io_AppendText((char*) (0x32));
 		}
 	}
@@ -88,7 +90,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 	any = 0;
 	io_AppendText((char*) (0x34));
 	for (i = 0; i < 5; i++) {
-		q = gm_LookupEntityRecordById(((int*) (((char *) w) + 0x68))[i]);
+		q = gm_LookupEntityRecordById(((int*) (((char*) w) + 0x68))[i]);
 		if (q != 0) {
 			io_AppendText("$3>%1N1$A", q->entity_index.u16);
 			any = 1;
@@ -101,7 +103,7 @@ void ShowPersonTooltip(ENTITY_SLOT* w)
 	for (i = 0; i < 5; i++) {
 		io_FormatTextBuffer(buf, "%s:", i + 0x16b7);
 		d2_ShowTxt(0, i * 15, buf, d2_CurrentWindowId);
-		d2_DrawSkillBar(0x64, i * 15 + 2, (char *) w, i, 0x4df);
+		d2_DrawSkillBar(0x64, i * 15 + 2, (char*) w, i, 0x4df);
 	}
 	do {
 		if (io_RightButtonReleased != 0) {

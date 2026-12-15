@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/net/net.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -34,10 +34,11 @@ int gm_CanEvaluateMaster(ENTITY_SLOT* e)
 	if (idx == 0xffff) {
 		return 0;
 	}
-	if (((Ent*)gm_EntitySlotTable)[idx].kind == 7) {
+	if (((Ent*) gm_EntitySlotTable)[idx].kind == 7) {
 		return 0;
 	}
-	if (nt_ClientSocket != -1 && ((Ent*)gm_EntitySlotTable)[idx].kind != 6 && ((Ent*)gm_EntitySlotTable)[idx].seed % gm_PlayerCount != nt_LocalShardIndex) {
+	if (nt_ClientSocket != -1 && ((Ent*) gm_EntitySlotTable)[idx].kind != 6 &&
+		((Ent*) gm_EntitySlotTable)[idx].seed % gm_PlayerCount != nt_LocalShardIndex) {
 		return 0;
 	}
 	return 1;

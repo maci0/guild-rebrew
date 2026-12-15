@@ -1,8 +1,9 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+
+#include <string.h>
 extern char* lpGebaeudePROT;
 extern char* gm_CityEntity;
 extern int gm_PowerOfTwoMasks[];

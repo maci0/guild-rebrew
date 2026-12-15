@@ -1,12 +1,12 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 
 extern char* d2_CurrentWindow;
@@ -30,8 +30,8 @@ int d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
-#define MEISTER_WINDOW_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
-#define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->height)
+#define MEISTER_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
+#define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
 #define MEISTER_ADD_GAUGE d2_AddWindowSlider
 #define MEISTER_CONFIRM_ACTION 0
 #else
@@ -58,7 +58,7 @@ int d2_RunMeisterpruefungDialog(void)
 	int base;
 	int r;
 
-	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]);
+	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]);
 	n = gm_GetOppositeStatIndex(slot->age.u8) + 1;
 	h = d2_LoadForm(0, 0, "locations\\wohnsitz\\meisterpruefung");
 	d2_CenterDialogWindows(h);
@@ -73,8 +73,7 @@ int d2_RunMeisterpruefungDialog(void)
 		d2_SetForm(h, 1);
 		io_AppendText((char*) (0x15bb));
 		d2_SetForm(h, 2);
-		io_AppendText((char*) (0x15bf), slot->entity_index.u16, 4,
-		    base + slot->age.u8 - 1);
+		io_AppendText((char*) (0x15bf), slot->entity_index.u16, 4, base + slot->age.u8 - 1);
 		if (n % 2 != 0) {
 			io_AppendText((char*) (0x15c0));
 		}
@@ -87,24 +86,34 @@ int d2_RunMeisterpruefungDialog(void)
 		d2_SetForm(h, 2);
 		if (slot->gender.c != 0) {
 			base = 0x18f;
-		} else {
+		}
+		else {
 			base = 0x130;
 		}
-		io_AppendText((char*) (0x15bd), slot->entity_index.u16,
-		    base + slot->age.u8 - 1);
+		io_AppendText((char*) (0x15bd), slot->entity_index.u16, base + slot->age.u8 - 1);
 	}
 	else {
 		if (n >= 7) {
-			d2_SetForm(h, 1); io_AppendText((char*) (0x15bb)); d2_SetForm(h, 2);
+			d2_SetForm(h, 1);
+			io_AppendText((char*) (0x15bb));
+			d2_SetForm(h, 2);
 			io_AppendText((char*) (0x15be), slot->entity_index.u16);
 		}
 		else {
-			d2_SetForm(h, 1); io_AppendText((char*) (0x15bb)); d2_SetForm(h, 2);
+			d2_SetForm(h, 1);
+			io_AppendText((char*) (0x15bb));
+			d2_SetForm(h, 2);
 			io_AppendText((char*) (0x15bc), slot->entity_index.u16, info);
-			d = MEISTER_ADD_GAUGE(0x1c,
-			    MEISTER_WINDOW_HEIGHT - 0x3c,
-			    MEISTER_WINDOW_WIDTH - 0x40, 0, 0x64, 0x83,
-			    0x42, d2_CurrentWindowId);
+			d = MEISTER_ADD_GAUGE(
+				0x1c,
+				MEISTER_WINDOW_HEIGHT - 0x3c,
+				MEISTER_WINDOW_WIDTH - 0x40,
+				0,
+				0x64,
+				0x83,
+				0x42,
+				d2_CurrentWindowId
+			);
 			d2_SetElementValue(d, 0, 0x64, (int) (grade * 100.0f));
 		}
 	}

@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* lpObjektePROT;
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 int gm_MapBuildingCatToGuildSlot(unsigned char typ);
 int gm_GetBuildingUiFlags(void* geb, void* a1, void* a2);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);

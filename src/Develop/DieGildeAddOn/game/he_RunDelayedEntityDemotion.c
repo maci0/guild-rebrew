@@ -1,9 +1,9 @@
 #include <string.h>
 
 /* SIZE 0xf8 */
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
