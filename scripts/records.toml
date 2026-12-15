@@ -414,6 +414,8 @@ struct = "ENTITY_RECORD_VIEW"
 
 [records.entity_slot.field_names]
 "0x2c" = "affliction_flags"
+"0x124" = "drive_focus_decay_increment"
+"0x128" = "drive_focus_decay_damping"
 "0x131" = "current_method_id"
 "0x132" = "saved_method_id"
 "0x164" = "occupation_code"
