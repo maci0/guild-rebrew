@@ -1,5 +1,3 @@
-
-
 void d3_SetNodePosition(char*, float*);
 
 /* ADDRESS: GOLD 0x00455a10 */
