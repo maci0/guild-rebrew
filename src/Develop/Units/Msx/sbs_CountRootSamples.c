@@ -5,15 +5,15 @@
 /* ADDRESS: GOLDTL 0x004246c0 */
 int sbs_CountRootSamples(void)
 {
-	char* p;
-	int n;
+	char* entry;
+	int sample_count;
 
-	n = 0;
-	p = (char*) sbs_BankManager;
-	p = ((SBS_SET_RECORD*) p)->first_sample.p;
-	while (p != 0) {
-		p = ((SBS_SAMPLE_ENTRY*) p)->next_sample;
-		n++;
+	sample_count = 0;
+	entry = (char*) sbs_BankManager;
+	entry = ((SBS_SET_RECORD*) entry)->first_sample.p;
+	while (entry != 0) {
+		entry = ((SBS_SAMPLE_ENTRY*) entry)->next_sample;
+		sample_count++;
 	}
-	return n;
+	return sample_count;
 }

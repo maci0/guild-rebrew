@@ -3,15 +3,15 @@
 int strncpy(int, int, int);
 
 /* ADDRESS: GOLDTL 0x00424870 */
-int sbs_GetRootSetName(int nameBuf, int bufSize)
+int sbs_GetRootSetName(int name_buffer, int buffer_size)
 {
-	int r = 0;
+	int result = 0;
 
 	if ((int) sbs_BankManager != 0) {
-		strncpy(nameBuf, (int) sbs_BankManager, bufSize);
+		strncpy(name_buffer, (int) sbs_BankManager, buffer_size);
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
