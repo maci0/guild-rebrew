@@ -1,16 +1,14 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-
 /* SIZE 0xe */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -28,8 +26,7 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	char pad8[0x180];
@@ -38,8 +35,7 @@ typedef struct
 } Player;
 /* SIZE 0x21c */
 
-typedef struct
-{
+typedef struct {
 	unsigned char x0;
 	char pad1[0x24c];
 } Shop;
@@ -48,9 +44,9 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int g_14abc44;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern char s_6ac79c[];
 
 char* he_StartHandlungSearch(int, int, int, int, int);
@@ -76,7 +72,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 	Packet pkt;
 	char buf[0x800];
 	int kind;
-	BUILDING_PROTOTYPE * t;
+	BUILDING_PROTOTYPE* t;
 	int cnt;
 	char* p;
 	int s;
@@ -84,7 +80,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 	int i;
 
 	cnt = 0;
-	t = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[obj[0]];
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[obj[0]];
 	if (t->category == 4) {
 		kind = 1;
 	}
@@ -119,10 +115,10 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 					if (n >= 3) {
 						break;
 					}
-					if (((Player*)gm_EntitySlotTable)[i].x188 != 0) {
+					if (((Player*) gm_EntitySlotTable)[i].x188 != 0) {
 						memset(&pkt, 0, sizeof(pkt));
 						pkt.type = 0x16;
-						pkt.x8 = ((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
+						pkt.x8 = ((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
 						pkt.xc = *(int*) (obj + 1);
 						pkt.name = (*&gm_GameTime);
 						pkt.x36 = 1;
@@ -132,14 +128,14 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 						else {
 							pkt.x60 = -1;
 						}
-						pkt.x5c = ((Player*)gm_EntitySlotTable)[i].x4;
+						pkt.x5c = ((Player*) gm_EntitySlotTable)[i].x4;
 						pkt.x58 = targetId;
 						cm_SendCopyEntityData(&pkt);
 						n++;
 					}
 				}
 				if (n == 0) {
-					d2_ShowModalMessageBox((char*) g_14abc44, 0);
+					d2_ShowModalMessageBox(txt_TextEntries[6729], 0);
 				}
 				else {
 					d3snd_PlayWorkerOrderVoice();

@@ -9855,10 +9855,7 @@ ls_LoadAvatarStates.c.obj : error LNK2001: unresolved external symbol _str_Incon
 ls_LoadCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
 ls_SaveCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
 ls_LoadList774a78.c.obj : error LNK2001: unresolved external symbol _s_6ab408
-ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _g_14ac5fc
-ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _g_14ac5f0
 ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network_s_SRV
-ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _g_14ac600
 ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network_s_SAV
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network_s_SAV
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionMapOrSpeed
@@ -10547,7 +10544,6 @@ d2_ConfirmPatrol.c.obj : error LNK2001: unresolved external symbol _g_14abc98
 d2_SelectBetriebsPruefungTarget.c.obj : error LNK2001: unresolved external symbol _g_14abc98
 GOLD.d2_CollectPromotionPeers.c.obj : error LNK2001: unresolved external symbol _ls_DynamicEntitySaveEntries
 ls_SaveDynamicEntities.c.obj : error LNK2001: unresolved external symbol _ls_DynamicEntitySaveEntries
-GOLD.d2_OpenTaschendiebstahlDialog.c.obj : error LNK2001: unresolved external symbol _g_14abc44
 GOLD.d2_OpenTaschendiebstahlDialog.c.obj : error LNK2001: unresolved external symbol _s_6aa490
 d2_UpdateMouseHoverAndScroll.c.obj : error LNK2001: unresolved external symbol _g_5fe710
 GOLD.d2_ShowPokerHandsDialog.c.obj : error LNK2001: unresolved external symbol _g_5fe710

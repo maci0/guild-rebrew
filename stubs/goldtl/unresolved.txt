@@ -12524,10 +12524,7 @@ ls_StartNetworkGame.c.obj : error LNK2001: unresolved external symbol _main_Citi
 d2_StartLocalSessionSetup.c.obj : error LNK2001: unresolved external symbol _main_CitiesDataPath
 main_Menue.c.obj : error LNK2001: unresolved external symbol _main_CitiesDataPath
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _main_CitiesDataPath
-ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _g_14ac5fc
-ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _g_14ac5f0
 ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network_s_SRV
-ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _g_14ac600
 ls_LoadNetworkGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network_s_SAV
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network_s_SAV
 gm_InitCityAndTradeState.c.obj : error LNK2001: unresolved external symbol _gm_TradeRouteInitGateFlag
@@ -14830,9 +14827,6 @@ d2_RunRaeuberlagerMenu.c.obj : error LNK2001: unresolved external symbol _d2_Die
 d2_ConfirmUeberfall.c.obj : error LNK2001: unresolved external symbol _s_6aa464
 d2_ConfirmEinbruch.c.obj : error LNK2001: unresolved external symbol _s_6aa464
 d2_OpenUeberfallDialog.c.obj : error LNK2001: unresolved external symbol _g_14abd70
-d2_RunTaschendiebstahlDialog.c.obj : error LNK2001: unresolved external symbol _g_14abc44
-d2_OpenTaschendiebstahlDialog.c.obj : error LNK2001: unresolved external symbol _g_14abc44
-d2_ShowTrainingDialog.c.obj : error LNK2001: unresolved external symbol _g_14abc44
 d2_RunWorkerTrainingDialog.c.obj : error LNK2001: unresolved external symbol _g_14abc44
 d2_RunTaschendiebstahlDialog.c.obj : error LNK2001: unresolved external symbol _s_6aa490
 d2_OpenTaschendiebstahlDialog.c.obj : error LNK2001: unresolved external symbol _s_6aa490

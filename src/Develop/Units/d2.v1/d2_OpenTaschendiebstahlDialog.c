@@ -1,11 +1,9 @@
 #include "Develop/client_types.h"
 
-
 /* SIZE 0xe */
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-typedef struct
-{
+typedef struct {
 	int x0;
 	unsigned char type;
 	char pad5[3];
@@ -22,8 +20,7 @@ typedef struct
 } Packet;
 /* SIZE 0xf8 */
 
-typedef struct
-{
+typedef struct {
 	unsigned short x0;
 	char pad2[2];
 	int x4;
@@ -38,8 +35,8 @@ typedef struct
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int g_14abc44;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern char s_6aa490[];
 
 int d2_LoadForm(int, int, char*);
@@ -84,14 +81,26 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
-				for (p = he_StartHandlungSearch(3, 0, 0x49, 2, *(unsigned short*) (d2_VisitedBuilding + 0x27), 3, *(int*) (d2_VisitedBuilding + 1)); p != 0; p = he_fn_Handlung()) {
+				for (p = he_StartHandlungSearch(
+						 3,
+						 0,
+						 0x49,
+						 2,
+						 *(unsigned short*) (d2_VisitedBuilding + 0x27),
+						 3,
+						 *(int*) (d2_VisitedBuilding + 1)
+					 );
+					 p != 0;
+					 p = he_fn_Handlung()) {
 					if (((HE_ACTION_RECORD*) p)->f_ac.s32 == *(int*) (e + 1)) {
 						break;
 					}
 				}
 				if (p == 0) {
 					pkt.type = 0x49;
-					pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (d2_VisitedBuilding + 0x27)].entity_id);
+					pkt.x8 =
+						(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (d2_VisitedBuilding + 0x27)]
+							   .entity_id);
 					pkt.xc = *(int*) (d2_VisitedBuilding + 1);
 					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 1;
@@ -105,13 +114,14 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 						if (n >= 8) {
 							break;
 						}
-						if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {
-							pkt.ids[n] = ((Player**)ch_ContextCharacters)[i]->x4;
+						if (((Player**) ch_ContextCharacters)[i] != 0 &&
+							((Player**) ch_ContextCharacters)[i]->x188 != 0) {
+							pkt.ids[n] = ((Player**) ch_ContextCharacters)[i]->x4;
 							n++;
 						}
 					}
 					if (n == 0) {
-						d2_ShowModalMessageBox(g_14abc44, 0);
+						d2_ShowModalMessageBox((int) txt_TextEntries[6729], 0);
 					}
 					else {
 						r = 1;
@@ -124,8 +134,10 @@ int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 					r = 1;
 					d2_DialogCloseRequested = 2;
 					for (i = 0; i < 32; i++) {
-						if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {
-							((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, ((Player**)ch_ContextCharacters)[i]->x0, p);
+						if (((Player**) ch_ContextCharacters)[i] != 0 &&
+							((Player**) ch_ContextCharacters)[i]->x188 != 0) {
+							((void (*)(int, int, int, char*))
+								 he_AssignActionSlot)(0, 0, ((Player**) ch_ContextCharacters)[i]->x0, p);
 						}
 					}
 				}

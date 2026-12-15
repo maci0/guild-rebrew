@@ -5,6 +5,7 @@
  * network scene check fails, 0 after a completed startup. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
 #pragma intrinsic(strcpy)
@@ -14,8 +15,12 @@ char* strrchr(const char* s, int c);
 char* strcpy(char* dst, const char* src);
 
 __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* module, char* name, unsigned long size);
-__declspec(dllimport
-) int __stdcall WritePrivateProfileStringA(const char* sec, const char* key, const char* value, const char* file);
+__declspec(dllimport) int __stdcall WritePrivateProfileStringA(
+	const char* sec,
+	const char* key,
+	const char* value,
+	const char* file
+);
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 void d2_ShowNetworkLoadStatus(unsigned int a0);
@@ -64,7 +69,7 @@ int ls_StartNetworkGame(char* path)
 	int i;
 	char* p;
 
-	sprintf(text, *(char**) 0x14ac600, *&gm_PlayerCount);
+	sprintf(text, txt_TextEntries[7352], *&gm_PlayerCount);
 	d2_ShowNetworkLoadStatus((unsigned int) text);
 	*&nt_NetSyncFlags = 0;
 	do {
@@ -75,13 +80,13 @@ int ls_StartNetworkGame(char* path)
 		if (*path == 0) {
 			sprintf(path, "%s/AUGSBURG.NET", main_CitiesDataPath);
 		}
-		d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f0);
+		d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7348]);
 		if (ls_SendGame(path) == 0) {
 			return 1;
 		}
 	}
 	flag = *&nt_NetSyncFlags & 1;
-	d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f4);
+	d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7349]);
 	if (ls_WaitAndLoadNetSave() == 0) {
 		return 2;
 	}
@@ -179,11 +184,11 @@ int ls_StartNetworkGame(char* path)
 		cm_StepCommandQueue();
 	}
 	if (flag != 0) {
-		d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f8);
+		d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7350]);
 		gm_InitCityAndTradeState(*&gm_ActiveTownIndex);
 	}
 	sv_WaitForNetworkSync(0x24087);
-	d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5fc);
+	d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7351]);
 	init_LocalData();
 	sv_WaitForNetworkSync(0x24087);
 	if (flag != 0) {

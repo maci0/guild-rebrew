@@ -10,12 +10,10 @@ typedef struct {
 
 extern char str_gamedata_network_s_SAV[];
 extern char str_gamedata_network_s_SRV[];
-extern char* g_14ac600;
 extern unsigned char gm_PlayerCount;
-extern char* g_14ac5f0;
-extern char* g_14ac5fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 
 void main_PumpWindowMessages(void);
 void cm_StepCommandQueue(void);
@@ -33,8 +31,8 @@ int ls_LoadNetworkGame(char* name)
 	char text[512];
 
 	sprintf(path, str_gamedata_network_s_SAV, name);
-	sprintf(text, g_14ac600, gm_PlayerCount);
-	d2_ShowNetworkLoadStatus(text);
+	sprintf(text, txt_TextEntries[7352], gm_PlayerCount);
+	d2_ShowNetworkLoadStatus((unsigned int) text);
 	nt_NetSyncFlags = 0;
 	do {
 		main_PumpWindowMessages();
@@ -42,7 +40,7 @@ int ls_LoadNetworkGame(char* name)
 	} while (nt_NetSyncFlags == 0);
 	if (nt_NetSyncFlags & 1) {
 		sprintf(save, str_gamedata_network_s_SRV, name);
-		d2_ShowNetworkLoadStatus(g_14ac5f0);
+		d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7348]);
 		if (ls_SendGame(save) == 0) {
 			return 1;
 		}
@@ -55,9 +53,9 @@ int ls_LoadNetworkGame(char* name)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	ls_LoadSavegame(path, 5);
+	((int (*)(char*, int)) ls_LoadSavegame)(path, 5);
 	sv_WaitForNetworkSync(0x24087);
-	d2_ShowNetworkLoadStatus(g_14ac5fc);
+	d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7351]);
 	init_LocalData();
 	d2_SuppressOverlay = 0;
 	return 0;
