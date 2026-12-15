@@ -165,7 +165,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					goto slotnext;
 				}
 				flags = *(unsigned char*) (slot + 0x6d);
-				*(int*) ((char*) fs + 0x50) = ((D3_ANIM*) owner)->f_150;
+				*(int*) ((char*) fs + 0x50) = ((D3_ANIM*) owner)->first_frame;
 				if (flags & 0x10) {
 					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->frame_count - 1;
 					if (*(unsigned char*) (owner + 0x169) == 0) {
@@ -173,7 +173,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					}
 				}
 				else {
-					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->f_154;
+					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->last_frame;
 				}
 				hi_v = *(int*) ((char*) fs + 0x08);
 				*(int*) ((char*) fs + 0x2c) = ((D3_ANIM*) owner)->frame_count;

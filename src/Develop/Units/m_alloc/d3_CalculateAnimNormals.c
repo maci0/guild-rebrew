@@ -34,7 +34,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		frame = anim->frame_data + i * 0xc0;
 		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, str_d3_anim_CalculateAnimNormals);
 		if (*(int*) (frame + 0xbc) != 0) {
-			for (j = 0; j < anim->f_140; j++) {
+			for (j = 0; j < anim->vertex_count; j++) {
 				points[j * 4 + 0] =
 					*(float*) (mesh->vertexPositions + j * 12) + *(float*) (*(int*) (frame + 0xbc) + j * 12);
 				points[j * 4 + 1] =
@@ -44,7 +44,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 			}
 		}
 		else {
-			for (j = 0; j < anim->f_140; j++) {
+			for (j = 0; j < anim->vertex_count; j++) {
 				sum[0] = (float) *(unsigned char*) (*(int*) (frame + 0xb4) + j * 3) * *(float*) (frame + 0x14) +
 						 *(float*) (frame + 0x08);
 				sum[1] = (float) *(unsigned char*) (*(int*) (frame + 0xb4) + j * 3 + 1) * *(float*) (frame + 0x18) +
@@ -71,7 +71,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		pmax[0] = -1e+10f;
 		pmax[1] = -1e+10f;
 		pmax[2] = -1e+10f;
-		for (j = 0; j < anim->f_140; j++) {
+		for (j = 0; j < anim->vertex_count; j++) {
 			if (!(points[j * 4 + 0] > pmin[0])) {
 				pmin[0] = points[j * 4 + 0];
 			}

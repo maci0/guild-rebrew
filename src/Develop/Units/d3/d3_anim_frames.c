@@ -65,7 +65,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 			}
 		}
 		if (object != 0) {
-			if (object->f_140 == *(int*) (context + 0x8)) {
+			if (object->vertex_count == *(int*) (context + 0x8)) {
 				if (slot < 3) {
 					d3_SceneRenderLock++;
 					entry = context + 0x1c + slot * 0x7c;
@@ -79,10 +79,10 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(int*) (entry + 0x3c) = 100;
 					object->reference_count += 1;
 					object->f_158 = d3_CurrentTick;
-					if (object->f_168 == 0) {
+					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x10) != 0) {
 							d3_CalculateAnimNormals((char*) object, *(char**) (context + 0x10));
-							object->f_168 = 1;
+							object->normals_calculated = 1;
 						}
 					}
 					*(D3_ANIMATION_OPTIONS*) (entry + 0x6c) = options;
@@ -105,7 +105,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) (entry + 0xc) = 0;
 					}
 					else {
-						*(int*) (entry + 0xc) = object->f_150;
+						*(int*) (entry + 0xc) = object->first_frame;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->frame_count - 1;
@@ -113,8 +113,8 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) (entry + 4) = d3_StepAnimFrame(
 							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
 							*(int*) entry,
-							object->f_150,
-							object->f_154,
+							object->first_frame,
+							object->last_frame,
 							object->frame_count
 						);
 					}
@@ -157,7 +157,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 			}
 		}
 		if (object != 0) {
-			if (object->f_140 == *(int*) (context + 0x310)) {
+			if (object->vertex_count == *(int*) (context + 0x310)) {
 				if (slot < 3) {
 					d3_SceneRenderLock++;
 					entry = context + 0x328 + slot * 0x7c;
@@ -171,10 +171,10 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(int*) (entry + 0x3c) = 100;
 					object->reference_count += 1;
 					object->f_158 = d3_CurrentTick;
-					if (object->f_168 == 0) {
+					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x318) != 0) {
 							d3_CalculateAnimNormals((char*) object, *(char**) (context + 0x318));
-							object->f_168 = 1;
+							object->normals_calculated = 1;
 						}
 					}
 					*(D3_ANIMATION_OPTIONS*) (entry + 0x6c) = options;
@@ -197,7 +197,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) (entry + 0xc) = 0;
 					}
 					else {
-						*(int*) (entry + 0xc) = object->f_150;
+						*(int*) (entry + 0xc) = object->first_frame;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->frame_count - 1;
@@ -205,8 +205,8 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) (entry + 4) = d3_StepAnimFrame(
 							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
 							*(int*) entry,
-							object->f_150,
-							object->f_154,
+							object->first_frame,
+							object->last_frame,
 							object->frame_count
 						);
 					}

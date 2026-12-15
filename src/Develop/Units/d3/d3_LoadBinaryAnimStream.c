@@ -112,9 +112,9 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 					header_or_frame_value = frameCount;
 					((D3_ANIM*) animation)->frame_count = header_or_frame_value;
 					animation[0x169] = loop;
-					((D3_ANIM*) animation)->f_150 = 0;
+					((D3_ANIM*) animation)->first_frame = 0;
 					animation[0x168] = 0;
-					((D3_ANIM*) animation)->f_154 = header_or_frame_value - 1;
+					((D3_ANIM*) animation)->last_frame = header_or_frame_value - 1;
 					header_or_frame_value = (header_or_frame_value + header_or_frame_value * 2) << 6;
 					((D3_ANIM*) animation)->frame_data = m_alloc(header_or_frame_value, ANIM_FRAME_TABLE_ALLOC_TAG);
 				}
@@ -150,21 +150,21 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 			if (token_or_frame_value == 0x29) {
 				vfs_ReadDwordTL(stream, &first_frame_override);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->f_150 = first_frame_override;
+					((D3_ANIM*) animation)->first_frame = first_frame_override;
 				}
 				token_or_frame_value = vfs_ReadStreamToken(stream);
 			}
 			if (token_or_frame_value == 0x2a) {
 				vfs_ReadDwordTL(stream, &last_frame_override);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->f_154 = last_frame_override;
+					((D3_ANIM*) animation)->last_frame = last_frame_override;
 				}
 				token_or_frame_value = vfs_ReadStreamToken(stream);
 			}
-			if (animation != 0 && ((D3_ANIM*) animation)->f_150 > ((D3_ANIM*) animation)->f_154) {
-				header_or_frame_value = ((D3_ANIM*) animation)->f_154;
-				((D3_ANIM*) animation)->f_154 = ((D3_ANIM*) animation)->f_150;
-				((D3_ANIM*) animation)->f_150 = header_or_frame_value;
+			if (animation != 0 && ((D3_ANIM*) animation)->first_frame > ((D3_ANIM*) animation)->last_frame) {
+				header_or_frame_value = ((D3_ANIM*) animation)->last_frame;
+				((D3_ANIM*) animation)->last_frame = ((D3_ANIM*) animation)->first_frame;
+				((D3_ANIM*) animation)->first_frame = header_or_frame_value;
 			}
 			for (header_or_frame_value = 0; header_or_frame_value < frameCount; header_or_frame_value++) {
 				frame_time = -1;
@@ -182,15 +182,17 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 					if (has_vertex_chunks != 0 && token_or_frame_value == 0x19) {
 						vfs_ReadDwordTL(stream, &vertex_count);
 						if (animation != 0) {
-							if (((D3_ANIM*) animation)->f_140 == 0) {
+							if (((D3_ANIM*) animation)->vertex_count == 0) {
 								if (vertex_count_override >= 0) {
-									((D3_ANIM*) animation)->f_140 = vertex_count_override;
+									((D3_ANIM*) animation)->vertex_count = vertex_count_override;
 								}
 								else {
-									((D3_ANIM*) animation)->f_140 = vertex_count;
+									((D3_ANIM*) animation)->vertex_count = vertex_count;
 								}
 							}
-							else if (vertex_count_override == -1 && ((D3_ANIM*) animation)->f_140 != vertex_count) {
+							else if (
+								vertex_count_override == -1 && ((D3_ANIM*) animation)->vertex_count != vertex_count
+							) {
 								ReportClientMessage(ANIM_VERTEX_COUNT_ERROR);
 							}
 						}
@@ -347,18 +349,18 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				if (uv_face_count_override >= 0) {
 					uv_face_count = uv_face_count_override;
 				}
-				if (((D3_ANIM*) animation)->f_150 < 0) {
-					((D3_ANIM*) animation)->f_150 = 0;
+				if (((D3_ANIM*) animation)->first_frame < 0) {
+					((D3_ANIM*) animation)->first_frame = 0;
 				}
 				token_or_frame_value = ((D3_ANIM*) animation)->frame_count;
-				if (((D3_ANIM*) animation)->f_150 >= token_or_frame_value) {
-					((D3_ANIM*) animation)->f_150 = token_or_frame_value - 1;
+				if (((D3_ANIM*) animation)->first_frame >= token_or_frame_value) {
+					((D3_ANIM*) animation)->first_frame = token_or_frame_value - 1;
 				}
-				if (((D3_ANIM*) animation)->f_154 < 0) {
-					((D3_ANIM*) animation)->f_154 = 0;
+				if (((D3_ANIM*) animation)->last_frame < 0) {
+					((D3_ANIM*) animation)->last_frame = 0;
 				}
-				if (((D3_ANIM*) animation)->f_154 >= token_or_frame_value) {
-					((D3_ANIM*) animation)->f_154 = token_or_frame_value - 1;
+				if (((D3_ANIM*) animation)->last_frame >= token_or_frame_value) {
+					((D3_ANIM*) animation)->last_frame = token_or_frame_value - 1;
 				}
 				for (header_or_frame_value = 0; header_or_frame_value < frameCount - 1; header_or_frame_value++) {
 					token_or_frame_value = (int) ((D3_ANIM*) animation)->frame_data;
@@ -403,7 +405,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x2c) = 0;
 				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x30) = 0;
 				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x34) = 0;
-				for (header_or_frame_value = 0; header_or_frame_value < ((D3_ANIM*) animation)->f_140;
+				for (header_or_frame_value = 0; header_or_frame_value < ((D3_ANIM*) animation)->vertex_count;
 					 header_or_frame_value++) {
 					*(int*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) + header_or_frame_value * 0xc) =
 						0;
@@ -415,7 +417,8 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				for (header_or_frame_value = 0; header_or_frame_value < frameCount; header_or_frame_value++) {
 					if (animation[0x169] != 0) {
 						frame_or_vertex_byte_offset = 0;
-						for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->f_140;
+						for (attachment_or_vertex_index = 0;
+							 attachment_or_vertex_index < ((D3_ANIM*) animation)->vertex_count;
 							 attachment_or_vertex_index++) {
 							*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
 												header_or_frame_value * 0xc0 + 0xbc) +

@@ -84,7 +84,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					buildingExpired = 1;
 				}
 				flags = SB(slot + 0x6d);
-				lo = ((D3_ANIM*) owner)->f_150;
+				lo = ((D3_ANIM*) owner)->first_frame;
 				zero = 0;
 				if (flags & 0x10) {
 					hi = ((D3_ANIM*) owner)->frame_count - 1;
@@ -93,7 +93,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					}
 				}
 				else {
-					hi = ((D3_ANIM*) owner)->f_154;
+					hi = ((D3_ANIM*) owner)->last_frame;
 				}
 				max = ((D3_ANIM*) owner)->frame_count;
 				SB(slot + 0x6d) = (flags & ~0x20);
