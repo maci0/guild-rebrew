@@ -27,13 +27,21 @@ void d2_DrawMagentaHistoryGraph(GRAPH_VALUE cur, int w, int h)
 	base = (h - 0x16);
 	x = 0x2d;
 	for (i = 1; i < 16; i++) {
-		prevValue = (CLAMP0(gm_CityHistorySamples[i - 1].c));
-		nextValue = (CLAMP0(gm_CityHistorySamples[i].c));
+		prevValue = (CLAMP0(gm_CityHistorySamples[i - 1].missing_residence_rate));
+		nextValue = (CLAMP0(gm_CityHistorySamples[i].missing_residence_rate));
 		nx = x + step;
 		d2_DrawLine(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0xee);
 		x = nx;
 	}
-	prevValue = (CLAMP0(gm_CityHistorySamples[15].c));
+	prevValue = (CLAMP0(gm_CityHistorySamples[15].missing_residence_rate));
 	nextValue = (CLAMP0(cur.c));
-	d2_DrawLine(step * 15 + 0x2d, (base - prevValue * scale), step * 16 + 0x2d, (base - nextValue * scale), 0xee, 0x10, 0xee);
+	d2_DrawLine(
+		step * 15 + 0x2d,
+		(base - prevValue * scale),
+		step * 16 + 0x2d,
+		(base - nextValue * scale),
+		0xee,
+		0x10,
+		0xee
+	);
 }

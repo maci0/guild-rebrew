@@ -109,13 +109,13 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].b, 4, 1, (void*) stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].c, 4, 1, (void*) stream)) {
+		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].missing_residence_rate, 4, 1, (void*) stream)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].d, 4, 1, (void*) stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].e, 4, 1, (void*) stream)) {
+		if (!ls_ReadVfsDataChecked(&gm_CityHistorySamples[entryIndex].city_population, 4, 1, (void*) stream)) {
 			return 0;
 		}
 	}

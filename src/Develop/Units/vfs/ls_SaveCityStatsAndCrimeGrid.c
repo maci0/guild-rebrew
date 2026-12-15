@@ -108,13 +108,13 @@ int ls_SaveCityStatsAndCrimeGrid(char* saveStream)
 		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].b, 4, 1, saveStream) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].c, 4, 1, saveStream) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].missing_residence_rate, 4, 1, saveStream) <= 0) {
 			return 0;
 		}
 		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].d, 4, 1, saveStream) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].e, 4, 1, saveStream) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].city_population, 4, 1, saveStream) <= 0) {
 			return 0;
 		}
 	}

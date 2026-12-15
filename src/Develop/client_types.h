@@ -329,9 +329,9 @@ typedef struct {
 typedef struct {
 	float a;
 	float b;
-	float c;
+	float missing_residence_rate;
 	float d;
-	float e;
+	float city_population;
 } GRAPH_SAMPLE;
 
 /* g_99ec2c */
