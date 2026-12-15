@@ -5,6 +5,7 @@ int msx_FindStreamIndex(int);
 typedef int(__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425340 */
+/* ADDRESS: GOLDTL 0x0042ae10 */
 int msx_SetStreamVolume(int streamHandle, int volume)
 {
 	int r = 0;

@@ -5,6 +5,7 @@ int msx_FindSampleHandleIndex(int);
 typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLDDE 0x00425080 */
+/* ADDRESS: GOLDTL 0x0042a880 */
 int msx_EndSample(int sampleHandle)
 {
 	int r = 0;

@@ -10,6 +10,8 @@ extern unsigned char msx_AudioVolumeSettings[4];
 void msx_SetAmbientVolume(int);
 
 /* ADDRESS: GOLDDE 0x005c3af0 */
+/* ADDRESS: GOLD 0x005d6060 */
+/* ADDRESS: GOLDTL 0x005e2590 */
 void msx_ApplyAudioSettings(void)
 {
 	float s;

@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int, int);
 
+/* ADDRESS: GOLDTL 0x0042b0c0 */
 int msx_RegisterStreamCallback(int streamHandle, int callback)
 {
 	int r = 0;

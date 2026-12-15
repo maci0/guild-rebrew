@@ -6,6 +6,8 @@ int msx_FindStreamDriverIndex(int);
 int msx_FindStreamIndex(int);
 
 /* ADDRESS: GOLDDE 0x00425210 */
+/* ADDRESS: GOLD 0x0042bf20 */
+/* ADDRESS: GOLDTL 0x0042ac40 */
 int msx_CloseStream(int streamId)
 {
 	int r = 0;

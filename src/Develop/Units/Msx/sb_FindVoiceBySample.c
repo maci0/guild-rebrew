@@ -48,6 +48,7 @@ VOICE_ENTRY* sb_FindVoiceBySample(int key, int* idx)
 
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDE 0x0041f640 */
+/* ADDRESS: GOLD 0x00426350 */
 char* sb_FindOldestUnusedSample(void)
 {
 	char* o;
@@ -227,6 +228,7 @@ done:
 
 /* ADDRESS: GOLDTL 0x004232f0 */
 /* ADDRESS: GOLDDE 0x004200a0 */
+/* ADDRESS: GOLD 0x00426db0 */
 void snd_ReleaseAllSampleBanks(void)
 {
 	Bank* bank;

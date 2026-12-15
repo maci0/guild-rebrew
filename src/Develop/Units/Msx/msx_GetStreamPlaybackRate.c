@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
+/* ADDRESS: GOLDTL 0x0042af40 */
 int msx_GetStreamPlaybackRate(int streamHandle, int* out)
 {
 	int result = 0;

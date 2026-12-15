@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
+/* ADDRESS: GOLDTL 0x0042b000 */
 int msx_GetStreamLoopCount(int streamHandle, int* output)
 {
 	int r = 0;

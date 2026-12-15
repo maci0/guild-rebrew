@@ -1,5 +1,6 @@
 char* sbs_FindSet(int);
 
+/* ADDRESS: GOLDTL 0x00423a10 */
 char* sbs_GetLastSetSample(int set_id)
 {
 	char* p;

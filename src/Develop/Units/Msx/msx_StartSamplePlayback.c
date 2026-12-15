@@ -5,6 +5,7 @@ __declspec(dllimport) void __stdcall AIL_start_sample(int);
 typedef void(__stdcall* MSX_START_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and starts an allocated sample handle. */
+/* ADDRESS: GOLD 0x0042bd30 */
 int msx_StartSamplePlayback(int sampleHandle)
 {
 	int result = 0;

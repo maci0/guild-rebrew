@@ -1,5 +1,6 @@
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x00424840 */
 char* sbs_GetNextSet(char* p, char* dst, int n)
 {
 	if (p != 0) {

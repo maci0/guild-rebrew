@@ -4,6 +4,7 @@
 #include <stdio.h>
 extern char str_wb[3];
 
+/* ADDRESS: GOLDTL 0x004254c0 */
 int sbs_SaveBankFile(char* path)
 {
 	int r;

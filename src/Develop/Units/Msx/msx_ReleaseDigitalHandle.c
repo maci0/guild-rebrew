@@ -5,6 +5,8 @@ extern MSX_DIGITAL_HANDLE_RELEASE_FN imp_AIL_digital_handle_release;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x00424d20 */
+/* ADDRESS: GOLD 0x0042ba30 */
+/* ADDRESS: GOLDTL 0x0042a390 */
 int msx_ReleaseDigitalHandle(int* audio)
 {
 	int r = 0;

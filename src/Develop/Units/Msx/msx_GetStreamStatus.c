@@ -5,6 +5,8 @@ extern MSX_STREAM_STATUS_FN imp_AIL_stream_status;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x00425400 */
+/* ADDRESS: GOLD 0x0042c110 */
+/* ADDRESS: GOLDTL 0x0042af10 */
 int msx_GetStreamStatus(int streamIdArg)
 {
 	if (msx_Initialized != 0) {

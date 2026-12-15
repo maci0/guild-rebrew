@@ -7,6 +7,8 @@
 int msx_GetTimerHighestDelay(void);
 
 /* ADDRESS: GOLDDE 0x0041cc20 */
+/* ADDRESS: GOLD 0x00423930 */
+/* ADDRESS: GOLDTL 0x0041fc10 */
 void msx_SetTrackVolume(Chan_14cc460* track, int volume)
 {
 	if (msx_TrackDriver != 0 && track != 0) {
@@ -23,6 +25,8 @@ void msx_SetTrackVolume(Chan_14cc460* track, int volume)
 }
 
 /* ADDRESS: GOLDDE 0x0041cd80 */
+/* ADDRESS: GOLD 0x00423a90 */
+/* ADDRESS: GOLDTL 0x0041fd70 */
 Chan_14cc460* msx_StartTrack(const char* name, int restart)
 {
 	Chan_14cc460* c;
@@ -50,6 +54,8 @@ Chan_14cc460* msx_StartTrack(const char* name, int restart)
 }
 
 /* ADDRESS: GOLDDE 0x0041ce20 */
+/* ADDRESS: GOLD 0x00423b30 */
+/* ADDRESS: GOLDTL 0x0041fe10 */
 int msx_StartTrackInternal(Chan_14cc460* c, int restart)
 {
 	char path[0x100];
@@ -135,6 +141,8 @@ int msx_StartTrackInternal(Chan_14cc460* c, int restart)
 }
 
 /* ADDRESS: GOLDDE 0x0041d0e0 */
+/* ADDRESS: GOLD 0x00423df0 */
+/* ADDRESS: GOLDTL 0x00420120 */
 void msx_StopTrack(Chan_14cc460* hTrack, int fade)
 {
 	if (msx_TrackDriver != 0) {
@@ -155,6 +163,8 @@ void msx_StopTrack(Chan_14cc460* hTrack, int fade)
 }
 
 /* ADDRESS: GOLDDE 0x0041d540 */
+/* ADDRESS: GOLD 0x00424250 */
+/* ADDRESS: GOLDTL 0x004205e0 */
 Chan_14cc460* FindTrackByName(const char* name)
 {
 	int i;
@@ -168,6 +178,8 @@ Chan_14cc460* FindTrackByName(const char* name)
 }
 
 /* ADDRESS: GOLDDE 0x0041d5b0 */
+/* ADDRESS: GOLD 0x004242c0 */
+/* ADDRESS: GOLDTL 0x00420650 */
 Chan_14cc460* msx_FindActiveTrack(void)
 {
 	int i;
@@ -181,6 +193,8 @@ Chan_14cc460* msx_FindActiveTrack(void)
 }
 
 /* ADDRESS: GOLDDE 0x0041d5f0 */
+/* ADDRESS: GOLD 0x00424300 */
+/* ADDRESS: GOLDTL 0x00420690 */
 Chan_14cc460* FindFreeTrack(void)
 {
 	int i;
@@ -199,6 +213,8 @@ Chan_14cc460* FindFreeTrack(void)
 }
 
 /* ADDRESS: GOLDDE 0x0041d660 */
+/* ADDRESS: GOLD 0x00424370 */
+/* ADDRESS: GOLDTL 0x00420700 */
 void msx_StartTrackFade(Chan_14cc460* hTrack, int mode)
 {
 	if (hTrack == 0) {
@@ -217,12 +233,16 @@ void msx_StartTrackFade(Chan_14cc460* hTrack, int mode)
 }
 
 /* ADDRESS: GOLDDE 0x0041d6c0 */
+/* ADDRESS: GOLD 0x004243d0 */
+/* ADDRESS: GOLDTL 0x00420760 */
 void SetTrackPath(const char* path)
 {
 	strcpy(msx_TrackPath, path);
 }
 
 /* ADDRESS: GOLDDE 0x0041d6e0 */
+/* ADDRESS: GOLD 0x004243f0 */
+/* ADDRESS: GOLDTL 0x00420780 */
 Chan_14cc460* msx_StartAmbientTrack(const char* name, int a)
 {
 	Chan_14cc460* c;
@@ -256,6 +276,8 @@ Chan_14cc460* msx_StartAmbientTrack(const char* name, int a)
 }
 
 /* ADDRESS: GOLDDE 0x0041d7a0 */
+/* ADDRESS: GOLD 0x004244b0 */
+/* ADDRESS: GOLDTL 0x00420840 */
 void msx_StopAmbientTrack(Chan_14cc460* hTrack)
 {
 	if (msx_AmbientDriver != 0) {

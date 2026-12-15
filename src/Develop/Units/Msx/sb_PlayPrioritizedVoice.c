@@ -9,6 +9,8 @@ void sb_LoadEntry(char* bank, char* sample);
 int sb_StartVoice(Voice* v, int a, int b);
 
 /* ADDRESS: GOLDDE 0x00420340 */
+/* ADDRESS: GOLD 0x00427050 */
+/* ADDRESS: GOLDTL 0x004235b0 */
 Voice* sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, int pan, int vol, int a)
 {
 	Voice* v;

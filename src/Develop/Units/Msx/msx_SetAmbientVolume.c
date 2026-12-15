@@ -3,6 +3,7 @@ __declspec(dllimport) void __stdcall EnterCriticalSection(int);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(int);
 
 /* ADDRESS: GOLDDE 0x0041cd40 */
+/* ADDRESS: GOLDTL 0x0041fd30 */
 void msx_SetAmbientVolume(void* a)
 {
 	if (*(int*) &msx_AmbientDriver != 0) {

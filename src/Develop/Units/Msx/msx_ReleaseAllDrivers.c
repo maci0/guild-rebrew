@@ -2,6 +2,8 @@
 #include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDDE 0x00424d60 */
+/* ADDRESS: GOLD 0x0042ba70 */
+/* ADDRESS: GOLDTL 0x0042a3d0 */
 int msx_ReleaseAllDrivers(void)
 {
 	int r = 0;

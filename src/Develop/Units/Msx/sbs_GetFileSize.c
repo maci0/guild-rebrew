@@ -1,6 +1,7 @@
 #include <stdio.h>
 extern char str_rb[3];
 
+/* ADDRESS: GOLDTL 0x00423920 */
 long sbs_GetFileSize(char* path)
 {
 	FILE* f;

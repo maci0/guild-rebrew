@@ -3,6 +3,7 @@ int msx_FindWaveDriverIndex(char*);
 
 /* ADDRESS: GOLD 0x0042c240 */
 /* ADDRESS: GOLDDE 0x00425530 */
+/* ADDRESS: GOLDTL 0x0042b180 */
 int msx_FindFreeStreamSlot(char* context)
 {
 	int i;

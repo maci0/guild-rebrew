@@ -8,6 +8,8 @@ typedef SOUND_VOICE Voice;
 void msx_InitSample(int h);
 
 /* ADDRESS: GOLDDE 0x0041f830 */
+/* ADDRESS: GOLD 0x00426540 */
+/* ADDRESS: GOLDTL 0x004229b0 */
 Voice* sb_AllocVoice(void)
 {
 	Voice* best;

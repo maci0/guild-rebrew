@@ -19,6 +19,7 @@ void msx_StartSample(int a0);
 #endif
 
 /* Inferred name: configures and starts an allocated voice. */
+/* ADDRESS: GOLD 0x00427110 */
 int sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
 {
 	int result;

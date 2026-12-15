@@ -2,6 +2,7 @@
 
 int strncpy(int, int, int);
 
+/* ADDRESS: GOLDTL 0x00424870 */
 int sbs_GetRootSetName(int nameBuf, int bufSize)
 {
 	int r = 0;

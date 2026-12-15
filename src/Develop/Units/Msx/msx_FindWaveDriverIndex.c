@@ -3,6 +3,8 @@
 #define MSX_WAVE_DRIVER_COUNT 16
 
 /* ADDRESS: GOLDDE 0x004254d0 */
+/* ADDRESS: GOLD 0x0042c1e0 */
+/* ADDRESS: GOLDTL 0x0042b120 */
 int msx_FindWaveDriverIndex(int waveDriver)
 {
 	int i;

@@ -2,6 +2,8 @@
 char* sb_FindSampleByName(int, int);
 
 /* ADDRESS: GOLDDE 0x00420250 */
+/* ADDRESS: GOLD 0x00426f60 */
+/* ADDRESS: GOLDTL 0x004234a0 */
 int sb_IsSampleType2(int bank, int name)
 {
 	char* entry;

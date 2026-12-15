@@ -23,6 +23,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00422150 */
 /* ADDRESS: GOLDDE 0x0041f010 */
+/* ADDRESS: GOLD 0x00425d20 */
 void sb_UpdateVoices(void)
 {
 	int now;

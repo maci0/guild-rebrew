@@ -3,6 +3,7 @@ int msx_FindWaveDriverIndex(char*);
 
 /* ADDRESS: GOLD 0x0042c200 */
 /* ADDRESS: GOLDDE 0x004254f0 */
+/* ADDRESS: GOLDTL 0x0042b140 */
 int msx_FindFreeSampleSlot(char* audioDevice)
 {
 	int i;

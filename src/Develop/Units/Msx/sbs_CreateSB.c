@@ -4,6 +4,7 @@ void sbs_DestroySB(void);
 char* m_alloc(int size, char* tag);
 char* strncpy(char* dst, const char* src, unsigned int n);
 
+/* ADDRESS: GOLDTL 0x00423d50 */
 int sbs_CreateSB(char* s)
 {
 	int n;

@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef void(__stdcall* f)(int, int, int);
 
+/* ADDRESS: GOLDTL 0x0042a620 */
 int msx_SetSampleType(int sampleHandle, int format, int flags)
 {
 	int r = 0;

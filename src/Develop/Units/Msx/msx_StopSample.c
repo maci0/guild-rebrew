@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef void(__stdcall* MSX_STOP_SAMPLE_FN)(int);
 
+/* ADDRESS: GOLDTL 0x0042a820 */
 int msx_StopSample(int key)
 {
 	int r = 0;

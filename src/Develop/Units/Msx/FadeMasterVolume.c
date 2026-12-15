@@ -5,6 +5,8 @@
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x0041d490 */
+/* ADDRESS: GOLD 0x004241a0 */
+/* ADDRESS: GOLDTL 0x00420530 */
 void FadeMasterVolume(float targetScale, int duration)
 {
 	if (msx_TrackDriver == 0 || targetScale < 0.0f || targetScale > 1.0f) {

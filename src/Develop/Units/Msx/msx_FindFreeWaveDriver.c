@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004254b0 */
+/* ADDRESS: GOLD 0x0042c1c0 */
+/* ADDRESS: GOLDTL 0x0042b100 */
 int msx_FindFreeWaveDriver(void)
 {
 	int i;

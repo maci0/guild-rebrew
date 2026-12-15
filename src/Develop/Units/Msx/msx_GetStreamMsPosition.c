@@ -6,6 +6,7 @@ typedef int(__stdcall* f)(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00425430 */
 /* ADDRESS: GOLD 0x0042c140 */
+/* ADDRESS: GOLDTL 0x0042b040 */
 int msx_GetStreamMsPosition(int streamHandle, int outMsPos)
 {
 	int r = 0;

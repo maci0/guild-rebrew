@@ -3,6 +3,7 @@
 typedef int(__stdcall* AIL_SET_SAMPLE_FILE_FN)(int, int, int);
 typedef void(__stdcall* AIL_LAST_ERROR_FN)(void);
 
+/* ADDRESS: GOLDTL 0x0042a580 */
 int msx_SetSampleFile(int sampleHandle, int fileData)
 {
 	int result = 0;

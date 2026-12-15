@@ -3,6 +3,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x0041f790 */
+/* ADDRESS: GOLD 0x004264a0 */
+/* ADDRESS: GOLDTL 0x00422910 */
 int sb_EnsureSampleMemory(int need)
 {
 	char* s;

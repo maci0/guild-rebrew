@@ -35,6 +35,7 @@ extern char str_Pause_starting_at_d_pauseLength_is_d[];
 extern char str_Random_decision_interrupt_running_track_s_propab[];
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDE 0x004b0380 */
+/* ADDRESS: GOLD 0x004c2000 */
 void msx_StopOutdoorTrackOnSeason(void)
 {
 	int now;

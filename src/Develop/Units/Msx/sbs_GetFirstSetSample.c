@@ -4,6 +4,7 @@
 #include <string.h>
 SBS_SET_RECORD* sbs_FindSet(char*);
 
+/* ADDRESS: GOLDTL 0x004247c0 */
 char* sbs_GetFirstSetSample(char* name, char* dst, int n)
 {
 	char* r = 0;

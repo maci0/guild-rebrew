@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
+/* ADDRESS: GOLDTL 0x0042af80 */
 int msx_GetStreamVolume(int streamHandle, int* outVolume)
 {
 	int result = 0;

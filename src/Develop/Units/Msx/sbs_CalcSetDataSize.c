@@ -1,6 +1,7 @@
 void* sbs_FindSet(int);
 int sbs_CountSetEntries(int);
 
+/* ADDRESS: GOLDTL 0x00423ce0 */
 int sbs_CalcSetDataSize(int set_id)
 {
 	int* entry;

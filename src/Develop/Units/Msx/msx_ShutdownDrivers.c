@@ -4,6 +4,7 @@ void msx_CloseAllStreams(void);
 
 /* ADDRESS: GOLDDE 0x0041cbd0 */
 /* ADDRESS: GOLD 0x004238e0 */
+/* ADDRESS: GOLDTL 0x0041fb80 */
 void msx_ShutdownDrivers(void)
 {
 	msx_ThreadStopFlag = 1;

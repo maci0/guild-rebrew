@@ -1,5 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
+/* ADDRESS: GOLDTL 0x00423d20 */
 int sbs_GetSetSampleSize(int set_id, int name)
 {
 	int r;

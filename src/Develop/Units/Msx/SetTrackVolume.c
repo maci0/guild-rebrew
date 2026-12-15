@@ -1,5 +1,6 @@
 #include "msx.h"
 
+/* ADDRESS: GOLDTL 0x0041fbd0 */
 void SetTrackVolume(const char* name, int volume)
 {
 	Chan_14cc460* p;

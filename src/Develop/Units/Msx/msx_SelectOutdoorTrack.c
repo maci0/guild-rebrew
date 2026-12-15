@@ -15,6 +15,7 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004c2430 */
 /* ADDRESS: GOLDDE 0x004aff50 */
+/* ADDRESS: GOLD 0x004c1bd0 */
 void msx_SelectOutdoorTrack(void)
 {
 	char* dst;

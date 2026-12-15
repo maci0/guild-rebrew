@@ -2,6 +2,7 @@
 
 char* sbs_FindSet(int id);
 
+/* ADDRESS: GOLDTL 0x00423c50 */
 char* sbs_FindSetSample(int id, const char* name)
 {
 	char* r;

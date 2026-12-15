@@ -19,6 +19,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc.h"
 void sb_StopVoice(Voice* v, int a);
 
+/* ADDRESS: GOLDTL 0x00423010 */
 void sb_StopAllVoices(int fade)
 {
 	int i;

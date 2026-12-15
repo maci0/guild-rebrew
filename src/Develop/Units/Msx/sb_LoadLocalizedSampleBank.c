@@ -6,6 +6,8 @@ int sprintf(char*, char*, ...);
 int sb_LoadSampleBank(char*, int);
 
 /* ADDRESS: GOLDDE 0x004b0bb0 */
+/* ADDRESS: GOLD 0x004c2830 */
+/* ADDRESS: GOLDTL 0x004c3100 */
 int sb_LoadLocalizedSampleBank(char* name, int flags)
 {
 	char buf[0x104];

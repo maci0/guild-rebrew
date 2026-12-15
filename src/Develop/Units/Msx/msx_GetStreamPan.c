@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
+/* ADDRESS: GOLDTL 0x0042afc0 */
 int msx_GetStreamPan(int streamHandle, int* outPan)
 {
 	int result = 0;

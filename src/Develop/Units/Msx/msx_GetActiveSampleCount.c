@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
+/* ADDRESS: GOLDTL 0x0042a660 */
 int msx_GetActiveSampleCount(int* input, int* out)
 {
 	int r = 0;

@@ -21,6 +21,8 @@ struct Bank {
 extern char sb_VoicePoolBase[];
 
 /* ADDRESS: GOLDDE 0x0041f3b0 */
+/* ADDRESS: GOLD 0x004260c0 */
+/* ADDRESS: GOLDTL 0x00422530 */
 Sample* sb_FindSampleByName(Bank* bank, const char* name)
 {
 	Sample* r;

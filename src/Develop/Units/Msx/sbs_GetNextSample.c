@@ -1,5 +1,6 @@
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x00424790 */
 char* sbs_GetNextSample(char* p, char* dst, int n)
 {
 	if (p != 0) {

@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/sbs_set_record.h"
 SBS_SET_RECORD* sbs_FindSet(char*);
 
+/* ADDRESS: GOLDTL 0x00424700 */
 int sbs_CountSetEntries(char* name)
 {
 	int n;

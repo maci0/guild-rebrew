@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x00423a50 */
 char* sbs_FindRootSample(char* s)
 {
 	char* g;

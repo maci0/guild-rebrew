@@ -1,6 +1,7 @@
 #include <stdio.h>
 extern char str_rb[3];
 
+/* ADDRESS: GOLDTL 0x00423bf0 */
 int sbs_ReadSampleFile(char* path, int* d)
 {
 	int r;

@@ -1,5 +1,6 @@
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x00423b80 */
 int sbs_GetAudioFormat(const char* name)
 {
 	int r;

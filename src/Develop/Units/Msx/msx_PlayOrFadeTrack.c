@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/msx.h"
 
+/* ADDRESS: GOLDTL 0x004c2ce0 */
 void msx_PlayOrFadeTrack(char* snd)
 {
 	if (msx_MusicEnabled != 0 && msx_MusicFrequency != flt_0_0) {

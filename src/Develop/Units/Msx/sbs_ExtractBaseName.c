@@ -1,5 +1,6 @@
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x00423b20 */
 int sbs_ExtractBaseName(char* path, char* out, int n)
 {
 	int r = 0;

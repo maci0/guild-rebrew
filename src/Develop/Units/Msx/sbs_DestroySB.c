@@ -4,6 +4,7 @@ void sbs_FreeSampleBank(int);
 void sbs_UnloadSoundBanks(int);
 void m_FreeTracked(int);
 
+/* ADDRESS: GOLDTL 0x00425810 */
 int sbs_DestroySB(void)
 {
 	int r = 0;

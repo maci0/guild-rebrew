@@ -9,6 +9,7 @@
  * of the given building. */
 /* ADDRESS: GOLDTL 0x004c3170 */
 /* ADDRESS: GOLDDE 0x004b0c20 */
+/* ADDRESS: GOLD 0x004c28a0 */
 void sb_LoadBuildingVoiceBanks(unsigned char* b)
 {
 	char greet[256] = "";

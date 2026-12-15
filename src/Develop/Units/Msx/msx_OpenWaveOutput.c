@@ -24,6 +24,7 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 #define msx_SetSampleHandleLimit ((int (*)(int)) 0x42bb40)
 
 /* Inferred name: opens a wave driver and allocates its handle tables. */
+/* ADDRESS: GOLD 0x0042b7c0 */
 int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 {
 	char* rec;

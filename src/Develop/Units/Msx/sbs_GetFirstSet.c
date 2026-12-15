@@ -2,6 +2,7 @@
 
 int strncpy(int, int, int);
 
+/* ADDRESS: GOLDTL 0x00424810 */
 int* sbs_GetFirstSet(int nameBuf, int bufSize)
 {
 	int* p;

@@ -175,7 +175,6 @@ int msx_GetSampleLoopCount(int sampleHandle, int* output)
 }
 #endif
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042aaa0 */
 /* ADDRESS: GOLD 0x0042be80 */
 /* ADDRESS: GOLDDE 0x00425170 */
@@ -188,17 +187,6 @@ int msx_GetSampleStatus(int sampleHandle)
 	}
 	return r;
 }
-#else
-int msx_GetSampleStatus(int sampleHandle)
-{
-	int r = -1;
-
-	if (msx_Initialized != 0 && msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-		r = imp_AIL_sample_status(sampleHandle);
-	}
-	return r;
-}
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0042aad0 */

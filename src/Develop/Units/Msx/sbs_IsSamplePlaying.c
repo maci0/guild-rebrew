@@ -1,5 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
+/* ADDRESS: GOLDTL 0x00425520 */
 int sbs_IsSamplePlaying(void)
 {
 	int r;

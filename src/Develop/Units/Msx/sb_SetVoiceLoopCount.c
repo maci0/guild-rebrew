@@ -3,6 +3,8 @@
 void msx_SetSampleLoopCount(int, int);
 
 /* ADDRESS: GOLDDE 0x00420680 */
+/* ADDRESS: GOLD 0x00427390 */
+/* ADDRESS: GOLDTL 0x004238f0 */
 void sb_SetVoiceLoopCount(int* p, int value)
 {
 	if (*(int*) ((char*) &sb_WaveDriver) == 0) {

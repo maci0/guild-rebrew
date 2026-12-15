@@ -3,6 +3,8 @@
 int _strnicmp(int, int, int);
 
 /* ADDRESS: GOLDDE 0x0041f580 */
+/* ADDRESS: GOLD 0x00426290 */
+/* ADDRESS: GOLDTL 0x00422700 */
 int* sb_FindBankByName(int key)
 {
 	int* node;

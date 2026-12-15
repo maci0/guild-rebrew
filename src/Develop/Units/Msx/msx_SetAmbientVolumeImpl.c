@@ -1,5 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
+/* ADDRESS: GOLD 0x00423a50 */
 void msx_SetAmbientVolumeImpl(int lautstaerke)
 {
 	if (msx_AmbientDriver) {

@@ -2,6 +2,8 @@
 #include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDDE 0x00424df0 */
+/* ADDRESS: GOLD 0x0042bb00 */
+/* ADDRESS: GOLDTL 0x0042a460 */
 void msx_ReacquireAllWaveDrivers(int window, int message)
 {
 	int driverCursor;

@@ -2,6 +2,7 @@
 
 int strncpy(int, int, int);
 
+/* ADDRESS: GOLDTL 0x00424760 */
 int* sbs_GetFirstRootSample(int dst, int size)
 {
 	int* p;

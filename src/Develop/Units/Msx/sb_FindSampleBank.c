@@ -1,6 +1,8 @@
 #include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDDE 0x0041f740 */
+/* ADDRESS: GOLD 0x00426450 */
+/* ADDRESS: GOLDTL 0x004228c0 */
 char* sb_FindSampleBank(char* key)
 {
 	char* p;

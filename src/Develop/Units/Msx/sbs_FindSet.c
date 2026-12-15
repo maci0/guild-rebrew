@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x00423ac0 */
 char* sbs_FindSet(char* s)
 {
 	char* g;

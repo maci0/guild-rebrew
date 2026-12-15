@@ -1,5 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
+/* ADDRESS: GOLDTL 0x004224f0 */
 void sb_ResetVoice(int* voice)
 {
 	if (sb_WaveDriver != 0 && voice != 0) {

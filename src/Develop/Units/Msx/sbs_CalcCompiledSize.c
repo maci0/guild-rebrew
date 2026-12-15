@@ -4,6 +4,7 @@ int sbs_CountRootSamples(void);
 int sbs_CountSets(void);
 int sbs_CountSetEntries(int);
 
+/* ADDRESS: GOLDTL 0x00423960 */
 int sbs_CalcCompiledSize(void)
 {
 	int r = 0;
