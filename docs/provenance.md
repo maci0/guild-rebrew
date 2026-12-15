@@ -40980,3 +40980,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Use named texture reference counts, alias indices and memory-count flags in lookup and accounting. Three Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name texture bank setup inputs and use the verified texture stride and reference count in setup and shutdown. Both Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name the animation slot reference count, frame count, frame index and rate flags from frame loading and period lookup. All three client measurements match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.

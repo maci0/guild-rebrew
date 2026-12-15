@@ -1,24 +1,24 @@
 #if defined(REBREW_GOLD)
 typedef struct {
 	char pad00[0x40];
-	int f40;
+	int reference_count;
 	char pad44[0x50 - 0x44];
 	int x50;
 	char pad54[0x70 - 0x54];
-	unsigned char frames;
-	unsigned char f5d;
-	unsigned char f5e;
+	unsigned char animation_frame_count;
+	unsigned char animation_frame_index;
+	unsigned char animation_rate_flags;
 	char pad73[0x80 - 0x73];
 } D3_TEX_ANIM_SLOT;
 /* SIZE 0x80 */
 #else
 typedef struct {
 	char pad00[0x40];
-	int f40;
+	int reference_count;
 	char pad44[0x5c - 0x44];
-	unsigned char frames;
-	unsigned char f5d;
-	unsigned char f5e;
+	unsigned char animation_frame_count;
+	unsigned char animation_frame_index;
+	unsigned char animation_rate_flags;
 	char pad5f[0x70 - 0x5f];
 } D3_TEX_ANIM_SLOT;
 /* SIZE 0x70 */
@@ -56,11 +56,12 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 		n = *(int*) (*(char**) (m + 0x10) + 0x1e0);
 		for (i = 0; i < n; i++) {
 			e = arr[i];
-			if (e != 0 && e->frames > 0 && e->f5d == 0 && (e->f5e & 0xf) > 0 && e->f40 > 0) {
+			if (e != 0 && e->animation_frame_count > 0 && e->animation_frame_index == 0 &&
+				(e->animation_rate_flags & 0xf) > 0 && e->reference_count > 0) {
 				x50 = e->x50;
 				res = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
 					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
-					(t / ((unsigned int*) 0x5ebc60)[e->f5e & 0xf] + h) % e->frames
+					(t / ((unsigned int*) 0x5ebc60)[e->animation_rate_flags & 0xf] + h) % e->animation_frame_count
 				);
 				m = *(char**) (*(char**) (o + 0x1cc) + 4);
 				for (j = 0; j < mat_count; j++) {
@@ -88,10 +89,12 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 		n = *(int*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1e4);
 		for (i = 0; i < n; i++) {
 			e = arr[i];
-			if (e != 0 && e->frames > 0 && e->f5d == 0 && (e->f5e & 0xf) > 0 && e->f40 > 0) {
+			if (e != 0 && e->animation_frame_count > 0 && e->animation_frame_index == 0 &&
+				(e->animation_rate_flags & 0xf) > 0 && e->reference_count > 0) {
 				arr[n + i] = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
 					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
-					(t / (unsigned int) d3_TextureFramePeriodByRate[e->f5e & 0xf] + h) % e->frames
+					(t / (unsigned int) d3_TextureFramePeriodByRate[e->animation_rate_flags & 0xf] + h) %
+						e->animation_frame_count
 				);
 			}
 		}
