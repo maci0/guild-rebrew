@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_floor_cell.h"
+#include "Develop/Units/d3/d3_floor_material.h"
 
 #include <math.h>
 typedef struct IDev IDev;
@@ -165,8 +166,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					}
 					col = (int) f;
 					*(unsigned int*) (o + 0xc) = ((col | 0xffffff00) << 8 | (col & 0xff)) << 8 | (col & 0xff);
-					*(float*) (o + 0x10) = (float) span_column + *(float*) (patch_record + 0x148);
-					*(float*) (o + 0x14) = (float) span_end_field[-2] + *(float*) (patch_record + 0x14c);
+					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
+					*(float*) (o + 0x14) = (float) span_end_field[-2] + ((D3_FLOOR_MATERIAL*) patch_record)->v_scroll;
 					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;
 				}
@@ -233,8 +234,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 						}
 					}
 					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
-					*(float*) (o + 0x10) = (float) span_column + *(float*) (patch_record + 0x148);
-					*(float*) (o + 0x14) = (float) span_end_field[-2] + *(float*) (patch_record + 0x14c);
+					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
+					*(float*) (o + 0x14) = (float) span_end_field[-2] + ((D3_FLOOR_MATERIAL*) patch_record)->v_scroll;
 					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;
 				}
