@@ -4,19 +4,20 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x00423ac0 */
-char* sbs_FindSet(char* s)
+char* sbs_FindSet(char* set_name)
 {
-	char* g;
-	char* p;
+	char* bank_manager;
+	char* sample_set;
 
-	p = 0;
-	g = (char*) sbs_BankManager;
-	if (g != 0) {
-		for (p = ((SBS_SET_RECORD*) g)->next_set.p; p != 0; p = ((SBS_SET_RECORD*) p)->next_set.p) {
-			if (strcmp(p, s) == 0) {
+	sample_set = 0;
+	bank_manager = (char*) sbs_BankManager;
+	if (bank_manager != 0) {
+		for (sample_set = ((SBS_SET_RECORD*) bank_manager)->next_set.p; sample_set != 0;
+			 sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p) {
+			if (strcmp(sample_set, set_name) == 0) {
 				break;
 			}
 		}
 	}
-	return p;
+	return sample_set;
 }

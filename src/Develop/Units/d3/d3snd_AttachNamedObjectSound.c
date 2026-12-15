@@ -2,19 +2,19 @@ void* d3_FindSceneObject(int a, int b, int c, int d);
 void* sb_PrepareVoice(int a, int b);
 int d3snd_AttachSoundSource(void* a, void* b, int c, int d);
 
-int d3snd_AttachNamedObjectSound(int a1, int a2, int a3, int a4)
+int d3snd_AttachNamedObjectSound(int sample_name, int object_name, int volume, int range_bits)
 {
-	void* p;
-	void* q;
-	int result;
+	void* scene_object;
+	void* voice;
+	int sound_source_handle;
 
-	result = 0;
-	p = d3_FindSceneObject(0, 0x140, 0, a2);
-	if (p != 0) {
-		q = sb_PrepareVoice(0, a1);
-		if (q != 0) {
-			result = d3snd_AttachSoundSource(q, p, a3, a4);
+	sound_source_handle = 0;
+	scene_object = d3_FindSceneObject(0, 0x140, 0, object_name);
+	if (scene_object != 0) {
+		voice = sb_PrepareVoice(0, sample_name);
+		if (voice != 0) {
+			sound_source_handle = d3snd_AttachSoundSource(voice, scene_object, volume, range_bits);
 		}
 	}
-	return result;
+	return sound_source_handle;
 }

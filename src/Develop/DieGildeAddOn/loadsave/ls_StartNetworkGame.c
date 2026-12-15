@@ -23,9 +23,9 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(
 );
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
-void d2_ShowNetworkLoadStatus(unsigned int a0);
-void gm_InitCityAndTradeState(char a0);
-void gm_RestockTownMarket(char a0);
+void d2_ShowNetworkLoadStatus(unsigned int message);
+void gm_InitCityAndTradeState(char town_index);
+void gm_RestockTownMarket(char town_index);
 int ls_WaitAndLoadNetSave(void);
 void main_PumpWindowMessages(void);
 void cm_StepCommandQueue(void);
@@ -33,21 +33,31 @@ void sv_WaitForNetworkSync(int id);
 void cm_SendRandomMarktSlotDelta(int i);
 int gm_ConvertUnitsToAmount(int timeout, char who);
 int d3_FindFreeSceneContext(void);
-int d3_SelectSceneContext(int a0, int a1);
+int d3_SelectSceneContext(int context_index, int force);
 int d3_ClearSceneState(void);
-int d3_LoadScene(char* name, int a1, int a2);
-int d2_SetFormVisibility(int a0, int a1);
-int d2_ClearSurface(int a0);
-int gm_RandomMod(unsigned short a0);
-int d2_SetBackdropResource(int a0);
+int d3_LoadScene(char* filename, int stream, int progress);
+int d2_SetFormVisibility(int form_id, int visible);
+int d2_ClearSurface(int surface);
+int gm_RandomMod(unsigned short modulus);
+int d2_SetBackdropResource(int resource_id);
 int d2_RenderAndPresentFrame(void);
 void cm_RequestSysMessage(char id, char* args);
-int cm_SendAllocClientSpieler(int a0, int a1, short a2, char a3, int a4, char a5, char a6, char* a7, char* a8);
+int cm_SendAllocClientSpieler(
+	int motherId,
+	int fatherId,
+	short look,
+	char face,
+	int seed,
+	char hair,
+	char body,
+	char* name,
+	char* familyName
+);
 int cm_GetCommandStatus(int i);
 int cm_GetCommandResult(int i);
-int d2_ShowMissionForEntity(int a0);
-int cm_RequestMoveCredits(int a0, int a1, char a2, int a3);
-void cm_SetGameSpeedSetting(int a0);
+int d2_ShowMissionForEntity(int entity_id);
+int cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
+void cm_SetGameSpeedSetting(int speed);
 
 extern int d2_LoadingScreenFormId;
 extern char d2_MenuPlayerSetup[];
@@ -60,13 +70,13 @@ int ls_StartNetworkGame(char* path)
 	char text[512];
 	char file[260];
 	int msg[31];
-	int flag;
+	int is_host;
 	int session;
-	int handle;
-	int stamp;
+	int player_entity_record;
+	int mission_seed;
 	int result;
-	int engine;
-	int i;
+	int previous_scene_context_index;
+	int town_index;
 	char* p;
 
 	sprintf(text, txt_TextEntries[7352], *&gm_PlayerCount);
@@ -85,7 +95,7 @@ int ls_StartNetworkGame(char* path)
 			return 1;
 		}
 	}
-	flag = *&nt_NetSyncFlags & 1;
+	is_host = *&nt_NetSyncFlags & 1;
 	d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7349]);
 	if (ls_WaitAndLoadNetSave() == 0) {
 		return 2;
@@ -95,7 +105,7 @@ int ls_StartNetworkGame(char* path)
 	*(int*) p = *(int*) "\\game.INI";
 	*(int*) (p + 4) = *(int*) ((char*) "\\game.INI" + 4);
 	*(short*) (p + 8) = *(short*) ((char*) "\\game.INI" + 8);
-	engine = d3_CurrentContextIndex;
+	previous_scene_context_index = d3_CurrentContextIndex;
 	d2_SuppressOverlay = 0;
 	session = d3_FindFreeSceneContext();
 	d3_SelectSceneContext(session, 0);
@@ -103,7 +113,7 @@ int ls_StartNetworkGame(char* path)
 	d2_SetFormVisibility(d2_LoadingScreenFormId, 0);
 	d2_SuppressOverlay = 1;
 	d3_ClearSceneState();
-	d3_SelectSceneContext(engine, 0);
+	d3_SelectSceneContext(previous_scene_context_index, 0);
 	d2_SetFormVisibility(d2_LoadingScreenFormId, 1);
 	WritePrivateProfileStringA("Network", "Name", d2_MenuPlayerSetup + 0x0a, file);
 	WritePrivateProfileStringA("Network", "Familienname", d2_MenuPlayerSetup + 0x2a, file);
@@ -144,13 +154,13 @@ int ls_StartNetworkGame(char* path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	handle = cm_GetCommandResult(session);
+	player_entity_record = cm_GetCommandResult(session);
 	if (*&nt_NetSyncFlags & 1) {
 		*(unsigned char*) &gm_SelectedMissionIndex = 0xff;
 		msg[0] = -1;
-		stamp = timeGetTime();
-		gm_RandomSeed = stamp;
-		msg[1] = stamp;
+		mission_seed = timeGetTime();
+		gm_RandomSeed = mission_seed;
+		msg[1] = mission_seed;
 		cm_RequestSysMessage(9, (char*) msg);
 	}
 	while (*(unsigned char*) &gm_SelectedMissionIndex == 0xfe) {
@@ -161,11 +171,11 @@ int ls_StartNetworkGame(char* path)
 		if (*(unsigned char*) &gm_SelectedMissionIndex != 5) {
 			gm_RandomSeed = timeGetTime();
 		}
-		gm_AllocRandomMissionJob(*(int*) (handle + 4), *&gm_SelectedMissionIndex, 1);
+		gm_AllocRandomMissionJob(*(int*) (player_entity_record + 4), *&gm_SelectedMissionIndex, 1);
 	}
 	if (main_PostInitMenuFlag != 0) {
 		cm_RequestMoveCredits(
-			*(int*) (handle + 4),
+			*(int*) (player_entity_record + 4),
 			-1,
 			*&gm_ActiveTownIndex,
 			gm_ConvertUnitsToAmount(500000, *&gm_ActiveTownIndex)
@@ -173,7 +183,7 @@ int ls_StartNetworkGame(char* path)
 	}
 	else {
 		cm_RequestMoveCredits(
-			*(int*) (handle + 4),
+			*(int*) (player_entity_record + 4),
 			-1,
 			*&gm_ActiveTownIndex,
 			gm_ConvertUnitsToAmount(2000, *&gm_ActiveTownIndex)
@@ -183,7 +193,7 @@ int ls_StartNetworkGame(char* path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	if (flag != 0) {
+	if (is_host != 0) {
 		d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7350]);
 		gm_InitCityAndTradeState(*&gm_ActiveTownIndex);
 	}
@@ -191,30 +201,30 @@ int ls_StartNetworkGame(char* path)
 	d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7351]);
 	init_LocalData();
 	sv_WaitForNetworkSync(0x24087);
-	if (flag != 0) {
+	if (is_host != 0) {
 		gm_RestockTownMarket(*&gm_ActiveTownIndex);
-		i = 0;
+		town_index = 0;
 		p = (char*) &gm_TownTable;
 		do {
 			if (*p == 0) {
 				break;
 			}
-			gm_UpdateMarketStockSlots(i);
-			cm_SendRandomMarktSlotDelta(i);
+			gm_UpdateMarketStockSlots(town_index);
+			cm_SendRandomMarktSlotDelta(town_index);
 			p += 0x2f4;
-			i++;
+			town_index++;
 		} while ((int) p < 0x868c30);
 		cm_SetGameSpeedSetting(2);
 	}
 	d2_SuppressOverlay = 0;
 	if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex <= 5) {
-		engine = d3_CurrentContextIndex;
+		previous_scene_context_index = d3_CurrentContextIndex;
 		session = d3_FindFreeSceneContext();
 		d3_SelectSceneContext(session, 0);
 		d3_LoadScene("scenes/*network.ed3", 0, 0);
-		d2_ShowMissionForEntity(*(int*) (handle + 4));
+		d2_ShowMissionForEntity(*(int*) (player_entity_record + 4));
 		d3_ClearSceneState();
-		d3_SelectSceneContext(engine, 0);
+		d3_SelectSceneContext(previous_scene_context_index, 0);
 	}
 	return 0;
 }

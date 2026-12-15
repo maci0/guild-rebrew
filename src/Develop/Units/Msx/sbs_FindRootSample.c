@@ -5,19 +5,20 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x00423a50 */
-char* sbs_FindRootSample(char* s)
+char* sbs_FindRootSample(char* sample_name)
 {
-	char* g;
-	char* p;
+	char* bank_manager;
+	char* sample_entry;
 
-	p = 0;
-	g = (char*) sbs_BankManager;
-	if (g != 0) {
-		for (p = ((SBS_SET_RECORD*) g)->first_sample.p; p != 0; p = ((SBS_SAMPLE_ENTRY*) p)->next_sample) {
-			if (strcmp(p, s) == 0) {
+	sample_entry = 0;
+	bank_manager = (char*) sbs_BankManager;
+	if (bank_manager != 0) {
+		for (sample_entry = ((SBS_SET_RECORD*) bank_manager)->first_sample.p; sample_entry != 0;
+			 sample_entry = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample) {
+			if (strcmp(sample_entry, sample_name) == 0) {
 				break;
 			}
 		}
 	}
-	return p;
+	return sample_entry;
 }
