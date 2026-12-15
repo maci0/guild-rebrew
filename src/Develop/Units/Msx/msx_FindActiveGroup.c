@@ -5,19 +5,19 @@
 /* ADDRESS: GOLDDE 0x004b0310 */
 int msx_FindActiveGroup(void)
 {
-	int i;
-	int v;
-	char* p;
+	int group_index;
+	int first_group_id;
+	char* group_record;
 
-	i = 0;
-	p = (char*) msx_LocationTrackGroups;
+	group_index = 0;
+	group_record = (char*) msx_LocationTrackGroups;
 	do {
-		if (p[0x112] != 0) {
-			return i;
+		if (group_record[0x112] != 0) {
+			return group_index;
 		}
-		v = *(int*) p;
-		i++;
-		p += 0x114;
-	} while (v != 0);
+		first_group_id = *(int*) group_record;
+		group_index++;
+		group_record += 0x114;
+	} while (first_group_id != 0);
 	return -1;
 }

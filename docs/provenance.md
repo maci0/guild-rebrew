@@ -40288,3 +40288,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Name server command queue locals and UI hover values from their reads and writes. Name the generated window index from its use in the texture setter and retain the packed layout. Both English clients link, both server DLLs match their references, and 14,083 client measurements and 73 server.c checks are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
 
 - 2026-12-15. Name particle emitter slots, fade ages, and fade reciprocals from the update loops. Keep the shared tick or color field named for both uses and retain the edition layouts. Both English clients link, both server DLLs match their references, and all 14,083 client measurements are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
+
+- 2026-12-15. Name location track selection, active group traversal, and current outdoor track locals from their lookups and playback calls. Both English clients link, both server DLLs match their references, and all 14,083 client measurements are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.

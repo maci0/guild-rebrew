@@ -48,7 +48,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 	char* visited;
 	char* interior;
 	char* lastv;
-	Chan_14cc460* p;
+	Chan_14cc460* current_track;
 	BUILDING_PROTOTYPE* bp;
 
 	now = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
@@ -71,44 +71,44 @@ void msx_StopOutdoorTrackOnSeason(void)
 					str_Outdoortrack_s_stopped_because_of_seasonchange,
 					msx_LocationTrackGroups[slot].name
 				);
-				p = tp_msx_CurrentTrack;
+				current_track = tp_msx_CurrentTrack;
 				msx_LocationTrackGroups[slot].score -= 0x1e;
 				msx_LocationTrackGroups[slot].active = 0;
-				if (p != 0) {
-					msx_StopTrack((Chan_14cc460*) p, 1);
+				if (current_track != 0) {
+					msx_StopTrack((Chan_14cc460*) current_track, 1);
 					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
-					p = 0;
+					current_track = 0;
 					msx_PauseStartTime = 1;
-					tp_msx_CurrentTrack = p;
+					tp_msx_CurrentTrack = current_track;
 				}
 			}
 			else {
-				p = tp_msx_CurrentTrack;
+				current_track = tp_msx_CurrentTrack;
 			}
 			msx_LocationTrackGroups[slot].name[0] = 0;
-			if (p != 0) {
-				sprintf(msx_SeasonTrackLogBuf, str_Track_still_running_after_seasonchange_is_s, (char*) p);
+			if (current_track != 0) {
+				sprintf(msx_SeasonTrackLogBuf, str_Track_still_running_after_seasonchange_is_s, (char*) current_track);
 			}
 			return;
 		}
 		msx_LastMusicSeason = gm_GetSeason((int*) &gm_GameTime);
 		return;
 	}
-	p = tp_msx_CurrentTrack;
-	if (p != 0) {
-		if (p->active != 0 || p->b105 != 0) {
+	current_track = tp_msx_CurrentTrack;
+	if (current_track != 0) {
+		if (current_track->active != 0 || current_track->b105 != 0) {
 			goto check;
 		}
 		slot = msx_FindActiveGroup();
 		if (slot >= 0) {
 			msx_LocationTrackGroups[slot].active = 0;
-			if (p->f108 - p->f10c < 0x4e20) {
+			if (current_track->f108 - current_track->f10c < 0x4e20) {
 				msx_LocationTrackGroups[slot].name[0] = 0;
 			}
 			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[slot].name);
-			p = tp_msx_CurrentTrack;
+			current_track = tp_msx_CurrentTrack;
 		}
-		strcpy(msx_LastOutdoorTrackName, (char*) p);
+		strcpy(msx_LastOutdoorTrackName, (char*) current_track);
 		tp_msx_CurrentTrack = 0;
 		msx_PauseStartTime = now;
 		msx_PauseLengthMs = ((flt_1_0 - msx_MusicFrequency) * flt_240000_0);
