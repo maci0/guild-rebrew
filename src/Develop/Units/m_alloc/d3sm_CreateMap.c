@@ -6,7 +6,7 @@ extern char str_d3_sm_Create[13];
 extern char str_d3_sm_CreateHeight[19];
 extern char str_d3_sm_CreateEntries[20];
 
-void d3sm_Rebuild(char*, int*);
+void d3sm_Rebuild(int* m, unsigned char* t);
 
 /* ADDRESS: GOLDTL 0x0045b700 */
 /* ADDRESS: GOLDDE 0x004507c0 */
