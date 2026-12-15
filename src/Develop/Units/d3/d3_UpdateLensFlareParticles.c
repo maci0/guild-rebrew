@@ -23,8 +23,8 @@ typedef struct LENS_FLARE_PARTICLE {
 	float position_y;
 	float position_z;
 	float f44;
-	float f48;
-	char color_rgb[3];
+	float point_size;
+	char color_bgr[3];
 	char alpha;
 	char pad50;
 	char flags;
@@ -36,11 +36,11 @@ typedef struct LENS_FLARE_EMITTER {
 	float alpha_decay_rate;
 	float floor_height;
 	char pad0c[0x14];
-	int f20;
+	int spawn_requested;
 	char pad24[4];
 	LENS_FLARE_PARTICLE* particles;
 	char pad2c[0xac];
-	int count;
+	int particle_count;
 } LENS_FLARE_EMITTER; /* SIZE 0xdc */
 
 /* ADDRESS: GOLDTL 0x004172e0 */
@@ -51,10 +51,10 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 	float delta_time;
 
 	particle_index = 0;
-	if (emitter->f20 != 0) {
+	if (emitter->spawn_requested != 0) {
 		particle = emitter->particles;
-		emitter->f20 = 0;
-		for (; particle_index < emitter->count; particle_index++, particle++) {
+		emitter->spawn_requested = 0;
+		for (; particle_index < emitter->particle_count; particle_index++, particle++) {
 			if (!(particle->flags & 1)) {
 				particle->position_x = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
 				particle->position_y = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_3_0) - 1.5f;
@@ -65,12 +65,12 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
 				particle->last_update_tick = current_tick;
 				particle->flags = particle->flags | 1;
-				particle->f48 = (float) rand() * 3.0518509447574615e-05f + 1.0f;
+				particle->point_size = (float) rand() * 3.0518509447574615e-05f + 1.0f;
 			}
 		}
 	}
 	particle = emitter->particles;
-	for (particle_index = 0; particle_index < emitter->count; particle_index++, particle++) {
+	for (particle_index = 0; particle_index < emitter->particle_count; particle_index++, particle++) {
 		if (particle->flags & 1) {
 			delta_time = (float) (current_tick - particle->last_update_tick) * 0.33333334f;
 			particle->last_update_tick = current_tick;
