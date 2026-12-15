@@ -40622,3 +40622,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Format the shared shutdown caller before naming its cleanup routines. Sorting includes and removing one blank line retains the 122-byte RELOC result in all three client editions. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name shutdown helpers for sound sources, preloaded sample banks and head-icon entries from their allocations and consumers. Preserve each edition's cleanup implementation and all nine bindings. Refresh type evidence for changed declaration headers and retain all 89 type contracts. Both rebuilt server DLLs match their references, all 1,446 server data rows verify exactly, and strict lint and 280 tests pass. Naming scope approved by the repository owner.
+
+- 2026-12-16. Use gm_FreeHeadIconTable after the first spelling reduced the isolated MSVC match for gm_AllocSpieler. The alternate name describes the same table and restores the 3689-byte RELOC result. Naming scope approved by the repository owner.

@@ -17,7 +17,7 @@ void cm_InitCommandQueuePool(void);
 void main_ShutdownGameModules(void)
 {
 	io_SaveIniSettings();
-	gm_FreeHeadIconEntries();
+	gm_FreeHeadIconTable();
 	main_ReleasePreloadedSampleBanks();
 	evt_ShutdownScripts();
 	main_CloseFrameRateTimer();

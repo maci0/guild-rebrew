@@ -103066,11 +103066,11 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-15T16:37:11+00:00"
+updated_at = "2026-12-15T16:41:41+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FreeHeadIconEntries"
+symbol = "_gm_FreeHeadIconTable"
 kind = "FUNCTION"
-name = "gm_FreeHeadIconEntries"
+name = "gm_FreeHeadIconTable"
 similarity = 100.0
 
 ["GOLD.0x004fdfb0".verification]
@@ -251376,11 +251376,11 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-15T16:37:11+00:00"
+updated_at = "2026-12-15T16:41:41+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FreeHeadIconEntries"
+symbol = "_gm_FreeHeadIconTable"
 kind = "FUNCTION"
-name = "gm_FreeHeadIconEntries"
+name = "gm_FreeHeadIconTable"
 similarity = 100.0
 
 ["GOLDTL.0x00500a20".verification]
@@ -1027040,14 +1027040,14 @@ status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDE.0x004ec190"]
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FreeHeadIconEntries"
+name = "gm_FreeHeadIconTable"
 kind = "FUNCTION"
-symbol = "_gm_FreeHeadIconEntries"
+symbol = "_gm_FreeHeadIconTable"
 size = 29
 status = "RELOC"
 similarity = 100.0
 updated_by = "rename"
-updated_at = "2026-12-15T16:37:11+00:00"
+updated_at = "2026-12-15T16:41:41+00:00"
 
 ["GOLDDE.0x004ec190".verification]
 source_hash = "4f8b9848b9547acd98b6d11cdde2ef64ae77f371dd4fdfdddf763352261d6375"
