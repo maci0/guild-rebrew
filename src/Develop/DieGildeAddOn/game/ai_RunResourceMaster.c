@@ -23,7 +23,7 @@ typedef struct Ent {
 	char pad3[5];
 	unsigned char f8; /* 0x008 */
 	char pad9[0x15c];
-	unsigned char f165; /* 0x165 */
+	unsigned char worker_role_id; /* 0x165 */
 	char pad166[6];
 	int f16c; /* 0x16c */
 	char pad170[0xc];
@@ -418,7 +418,7 @@ after:
 		worker_entity = gm_EntitySlotTable;
 		for (; worker_entity < &gm_EntitySlotTable[0x300]; worker_entity++) {
 			if (worker_entity->f8 > 0 && worker_entity->id != 0xffff && worker_entity->f2 != 0xa &&
-				worker_entity->f16c == v && worker_entity->f165 != 0 && worker_entity->f184 != 0 &&
+				worker_entity->f16c == v && worker_entity->worker_role_id != 0 && worker_entity->f184 != 0 &&
 				*(int*) (worker_entity->f184 + 0x2c) == *(int*) ((char*) v + 1) &&
 				(worker_entity->host == 0 || *(unsigned char*) worker_entity->host != 0x28) &&
 				!(trade_action_found != 0 && (char*) meister == (char*) worker_entity)) {

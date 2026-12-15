@@ -27,7 +27,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	int* building_type_ptr;
 	ushort* workplace_entity;
 	char* q;
-	char worker_type;
+	char worker_role_id;
 
 	workplace_entity = (ushort*) 0;
 	if (nt_ClientSocket != -1) {
@@ -109,9 +109,9 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 			}
 		}
 	}
-	worker_type = cmd->role_id;
-	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' || worker_type == '\x0f' ||
-		worker_type == '\x14' || worker_type == '\x13') {
+	worker_role_id = cmd->role_id;
+	if (worker_role_id == '\x02' || worker_role_id == '\x01' || worker_role_id == '\x10' || worker_role_id == '\x0f' ||
+		worker_role_id == '\x14' || worker_role_id == '\x13') {
 		building_type_ptr = ahm_QueryEntityBuildingType((char*) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(citizen_entity->entity_id.s32, 0x154, 1);

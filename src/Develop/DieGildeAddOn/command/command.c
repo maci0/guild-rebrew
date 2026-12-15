@@ -6640,7 +6640,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	char* citizen_entity;
 	int* building_type_ptr;
 	ushort* workplace_entity;
-	char worker_type;
+	char worker_role_id;
 
 	workplace_entity = (ushort*) 0;
 	*(int*) (cmd + 0x1f) = gm_NextObjectId;
@@ -6708,9 +6708,9 @@ int cm_ExEmployWorker(int cmd, char* result)
 	if (*(int*) (citizen_entity + 0x184) == 0 && workplace_entity != (ushort*) 0) {
 		sim_StartEntityQueryByType((uchar*) workplace_entity);
 	}
-	worker_type = *(char*) (cmd + 0x1d);
-	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' || worker_type == '\x0f' ||
-		worker_type == '\x14' || worker_type == '\x13') {
+	worker_role_id = *(char*) (cmd + 0x1d);
+	if (worker_role_id == '\x02' || worker_role_id == '\x01' || worker_role_id == '\x10' || worker_role_id == '\x0f' ||
+		worker_role_id == '\x14' || worker_role_id == '\x13') {
 		building_type_ptr = ahm_QueryEntityBuildingType((int) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(*(int*) (citizen_entity + 4), 0x154, 1);

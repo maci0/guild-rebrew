@@ -1297,7 +1297,7 @@ char* sim_CreateCitizen(
 	unsigned int citizen_type,
 	int parent_id,
 	unsigned char occupation_code,
-	unsigned char stat_b,
+	unsigned char worker_role_id,
 	unsigned short* workplace
 );
 

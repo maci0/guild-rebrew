@@ -19,8 +19,8 @@ extern int gm_RandomMod(unsigned short range);
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
 void plt_TableLookup(unsigned int a, unsigned short* b);
 extern unsigned char g_slot_table[];
-/* 0x10035a05: the byte at +0x165 of each 0x21c-byte g_slot_table record. */
-#define g_stat_b_array ((unsigned char*) g_slot_table + 0x165)
+/* Worker role byte in each entity slot. */
+#define SIM_WORKER_ROLE_IDS ((unsigned char*) g_slot_table + 0x165)
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 #if !defined(REBREW_SERVER)
@@ -716,7 +716,7 @@ char* sim_CreateCitizen(
 	unsigned int citizen_type,
 	int parent_id,
 	unsigned char occupation_code,
-	unsigned char stat_b,
+	unsigned char worker_role_id,
 	unsigned short* workplace
 )
 {
@@ -730,7 +730,7 @@ char* sim_CreateCitizen(
 			goto error;
 		}
 		if ((flags & 2) != 0) {
-			g_stat_b_array[new_entity_slot * 0x21c] = stat_b;
+			SIM_WORKER_ROLE_IDS[new_entity_slot * 0x21c] = worker_role_id;
 			gm_EntityOccupationCode[new_entity_slot * 0x21c] = occupation_code;
 		}
 	}
@@ -742,7 +742,7 @@ char* sim_CreateCitizen(
 							  parent_id,
 							  0,
 							  (unsigned int) occupation_code,
-							  (unsigned int) stat_b,
+							  (unsigned int) worker_role_id,
 							  2
 						  ) &
 						  0xffff;
