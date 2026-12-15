@@ -20125,26 +20125,26 @@ measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x100358a2"]
 file = "src/bss_layout/bss_late.c"
-name = "g_entity_state_base"
+name = "gm_EntitySlotKind"
 kind = "GLOBAL"
 type = "char[2]"
 size = 2
 section = ".bss"
-status = "EXACT"
-note = "Legacy extern retained for VC6 symbol order; field view of g_slot_table + 2, no separate allocation."
+note = "Kind field at byte 2 of the first ordinary entity slot. Native scans step 0x21c bytes between the fields."
 updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_at = "2026-12-15T09:25:27+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
+link_symbol = "_gm_EntitySlotKind"
+status = "EXACT"
 
 ["SERVER.0x100358a2".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "6511b9af2278e248539fe33c476855b528aaf0a50d98443187f6d17988f0dd71"
-definition_hash = "766dd725179870ee4f6ed06215da494d9d27aec35fffabd2820aaef2ed6cc550"
+definition_hash = "10dc130f5f3cd64dcc5d6d84b0cb2c71a249a423737bd78c2fe2689715e7481e"
+input_hash = "62e22950988b54d18c479fd3efe1124d0d9a0485df6d62b38a1d83d9de0422b1"
 built_va = "0x100358a2"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x100358a4"]
 file = "src/bss_layout/bss_late.c"
@@ -20429,26 +20429,26 @@ measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x1009aca2"]
 file = "src/bss_layout/bss_late.c"
-name = "g_dynamic_entities"
+name = "gm_EntityKindScanEnd"
 kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".bss"
-status = "EXACT"
 storage_kind = "alias"
 backing = "g_entity_base"
-updated_by = "data"
-updated_at = "2026-12-07T16:37:02+00:00"
-note = "Interior view of g_entity_base at +2; unsigned char, 1 byte; backing unsigned char[2752] at 0x1009aca0, no separate allocation."
+updated_by = "verify"
+updated_at = "2026-12-15T09:25:27+00:00"
+note = "Exclusive ordinary entity kind scan bound, at byte 2 of the dynamic entity table. The bound is 768 entity slot strides after the first kind field."
+link_symbol = "_gm_EntityKindScanEnd"
+status = "EXACT"
 
 ["SERVER.0x1009aca2".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "7cf48d6c96748a16ead684f75f62ca341491b3e10a9af99840f798950533e0e1"
-definition_hash = "ef0a6fe46faeda9c4b50056f5405ae83d61ec5efb8e4bfa554ad7b35b77e2a4f"
+definition_hash = "35bf233bd820ac15849af5a633524f254c59f0f8661f8d48b6d7b62c29f7ab7a"
+input_hash = "0fb2499e69ffa821f3ae3a6c652047f9f38d67fab9e3cef5e6bb6b878886e9da"
 built_va = "0x1009aca2"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1009aca3"]
 file = "src/bss_layout/bss_late.c"

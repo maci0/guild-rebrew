@@ -175,9 +175,9 @@ extern int g_cmdline_parsed;                                               /* 0x
 
 /* ADDRESS: SERVER 0x10034638 */
 extern int m_AllocationBalance;
-extern int g_entity_id_field;     /* 0x100358A4 */
-extern int g_entity_ref_table;    /* 0x100358FC */
-extern char g_dynamic_entities[]; /* 0x1009ACA2 */
+extern int g_entity_id_field;       /* 0x100358A4 */
+extern int g_entity_ref_table;      /* 0x100358FC */
+extern char gm_EntityKindScanEnd[]; /* 0x1009ACA2 */
 #if !defined(REBREW_SERVERDE)
 extern int gm_EntityReferenceScanEnd; /* 0x1009ACFC */
 #endif

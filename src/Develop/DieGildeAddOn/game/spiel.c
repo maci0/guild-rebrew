@@ -166,7 +166,7 @@ extern int gm_ObjectQueryTraversalStackPopBase[1];
 /* Round-558: same-size majority types that still emit BSS commons.
  * Incomplete [] does not emit; sized arrays broke .text layout. */
 
-/* Indexed as `char g_entity_state_base[]` by cm_ExAllocCharacter.c and
+/* Indexed as `char gm_EntitySlotKind[]` by cm_ExAllocCharacter.c and
    gm_Open.c; metadata records a 2-byte object at 0x100358a2 (round 925). */
 
 /* Indexed as `unsigned char g_entity_type_bytes[]` by sim.c, spiel62.c and

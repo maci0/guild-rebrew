@@ -106,7 +106,7 @@ extern void gm_ResetAllEntities(void);
 extern char gm_SeasonalMarketTables[];
 extern unsigned int g_entity_records[768];
 extern unsigned int g_entity_slot_table[];
-extern char g_entity_state_base[2];
+extern char gm_EntitySlotKind[2];
 extern unsigned char g_entity_type_bytes[1];
 
 /* Client only: in server builds even this unused typedef

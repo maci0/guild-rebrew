@@ -6833,7 +6833,7 @@ int cm_ExAllocCharacter(int cmd, char* result)
 	}
 	idx = entity * 0x21c;
 	g_entity_records[entity * 0x87] = 0;
-	g_entity_state_base[idx] = 0xd;
+	gm_EntitySlotKind[idx] = 0xd;
 	if (*(unsigned char*) (cmd + 0x21) != 0) {
 		gm_AllocObjekt(*(unsigned int*) ((char*) &g_entity_id_field + idx), *(unsigned char*) (cmd + 0x21), 1);
 	}

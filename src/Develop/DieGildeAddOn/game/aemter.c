@@ -3256,8 +3256,8 @@ int amt_ProcessOfficeElections(void)
 #if defined(REBREW_SERVER)
 int amt_GetGroupVacancyFlags(int group)
 {
-	extern char g_entity_state_base[2];
-	extern char g_dynamic_entities[];
+	extern char gm_EntitySlotKind[2];
+	extern char gm_EntityKindScanEnd[];
 	OFFICE_SLOT list[6];
 	unsigned char* holder;
 	unsigned char* setter;
@@ -3284,7 +3284,7 @@ int amt_GetGroupVacancyFlags(int group)
 			}
 		}
 		else if (list[i].status == 3 && list[i].pcount > 0) {
-			for (e = (unsigned char*) g_entity_state_base; e < (unsigned char*) g_dynamic_entities; e += 0x21c) {
+			for (e = (unsigned char*) gm_EntitySlotKind; e < (unsigned char*) gm_EntityKindScanEnd; e += 0x21c) {
 				if (e[0x166] == (unsigned char) list[i].mamt) {
 					flags |= 1;
 					if ((e[0] == 6 || e[0] == 7) && e[0x1af] == 0) {

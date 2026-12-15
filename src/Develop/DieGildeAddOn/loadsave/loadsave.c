@@ -2927,13 +2927,13 @@ int srv_RecvGame(void)
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	entity_state_ptr = (char*) &g_entity_state_base;
+	entity_state_ptr = (char*) &gm_EntitySlotKind;
 	do {
 		if (*(unsigned short*) (entity_state_ptr - 2) != 0xffff && *entity_state_ptr == '\x06') {
 			*entity_state_ptr = '\x05';
 		}
 		entity_state_ptr = entity_state_ptr + 0x21c;
-	} while ((int) entity_state_ptr < (int) ((char*) &g_entity_state_base + 0x65400));
+	} while ((int) entity_state_ptr < (int) ((char*) &gm_EntitySlotKind + 0x65400));
 	load_status = ls_LoadTownData(file_handle);
 	if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)

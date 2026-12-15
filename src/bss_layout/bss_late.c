@@ -19,7 +19,7 @@ char g_gap_1003588f = 0;
 char g_gap_10035890[16] = {0};
 #endif
 unsigned char g_slot_table[2] = {0};
-short g_entity_state_base = 0;
+short gm_EntitySlotKind = 0;
 int g_entity_id_field = 0;
 char g_slot_table_layout_at_8[84] = {0};
 int g_entity_ref_table = 0;
@@ -32,7 +32,7 @@ char g_slot_table_layout_at_360[4] = {0};
 unsigned int g_entity_records[1] = {0};
 char g_slot_table_layout_at_368[414352] = {0};
 unsigned char g_entity_base[2] = {0};
-unsigned char g_dynamic_entities = 0;
+unsigned char gm_EntityKindScanEnd = 0;
 char g_entity_base_layout_at_3 = 0;
 char g_entity_base_layout_at_4[88] = {0};
 #if defined(REBREW_SERVERDE)
