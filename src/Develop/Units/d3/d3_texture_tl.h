@@ -6,20 +6,20 @@
 #pragma pack(push, 1)
 /* SIZE 0x70 */
 typedef struct D3_TEXTURE_TL {
-    char f_0; /* +0x000 */
-    unsigned char pad_1[0x43]; /* +0x001 */
-    int f_44; /* +0x044 */
-    unsigned char pad_48[0x8]; /* +0x048 */
-    union { /* +0x050 */
-        int s32;
-        void *vp;
-        void **vpp;
-    } f_50;
-    char f_54; /* +0x054 */
-    unsigned char pad_55[0xb]; /* +0x055 */
-    int f_60; /* +0x060 */
-    int f_64; /* +0x064 */
-    unsigned char pad_68[0x8]; /* +0x068 */
+	char f_0;                  /* +0x000 */
+	unsigned char pad_1[0x43]; /* +0x001 */
+	int alias_texture_index;   /* +0x044 */
+	unsigned char pad_48[0x8]; /* +0x048 */
+	union {                    /* +0x050 */
+		int s32;
+		void* vp;
+		void** vpp;
+	} texture_handle;
+	char texture_flags;        /* +0x054 */
+	unsigned char pad_55[0xb]; /* +0x055 */
+	int format;                /* +0x060 */
+	int width;                 /* +0x064 */
+	unsigned char pad_68[0x8]; /* +0x068 */
 } D3_TEXTURE_TL;
 #pragma pack(pop)
 

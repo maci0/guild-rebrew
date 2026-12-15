@@ -11,13 +11,13 @@ char d3_ReloadTexture(char* a)
 {
 	void** t;
 
-	if (a != 0 && (a[0x54] & 2) == 0) {
-		t = ((D3_TEXTURE_TL*) a)->f_50.vpp;
+	if (a != 0 && (((D3_TEXTURE_TL*) a)->texture_flags & 2) == 0) {
+		t = ((D3_TEXTURE_TL*) a)->texture_handle.vpp;
 		if (t != 0) {
-			(*(int*)&d3_LastReleaseRefCount) = ((Fn1) ((void**) *t)[2])(t);
-			((D3_TEXTURE_TL*) a)->f_50.vp = 0;
+			(*(int*) &d3_LastReleaseRefCount) = ((Fn1) ((void**) *t)[2])(t);
+			((D3_TEXTURE_TL*) a)->texture_handle.vp = 0;
 		}
-		if (((D3_TEXTURE_TL*) a)->f_44 != 0 && *a != '*') {
+		if (((D3_TEXTURE_TL*) a)->alias_texture_index != 0 && *a != '*') {
 			d3_LoadTextureSurfaceTl(a);
 		}
 	}

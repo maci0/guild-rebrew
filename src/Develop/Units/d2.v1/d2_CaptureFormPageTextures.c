@@ -1,8 +1,8 @@
-#include <string.h>
-#include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
-
 #include "Develop/Units/d3/d3_texture_tl.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 typedef struct Obj {
 	char pad0[0x190];
 	int used;
@@ -51,7 +51,16 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 		upperTex = d3_FindTextureByName(upper);
 		if (upperTex != 0) {
 			d3_SetTextureColorKey(upperTex, 1);
-			d2_BlitSurfaceToTexture(0, 0, *(int*) (upperTex + 0x74), *(int*) (upperTex + 0x74), *(int*) (upperTex + 0x60), 0, 0, form->h2);
+			d2_BlitSurfaceToTexture(
+				0,
+				0,
+				*(int*) (upperTex + 0x74),
+				*(int*) (upperTex + 0x74),
+				*(int*) (upperTex + 0x60),
+				0,
+				0,
+				form->h2
+			);
 		}
 	}
 	if (lower != 0) {
@@ -59,7 +68,16 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 		lowerTex = d3_FindTextureByName(lower);
 		if (lowerTex != 0) {
 			d3_SetTextureColorKey(lowerTex, 1);
-			d2_BlitSurfaceToTexture(0, 0, *(int*) (lowerTex + 0x74), *(int*) (form->h2 + 8) - *(int*) (upperTex + 0x74), *(int*) (lowerTex + 0x60), 0, *(int*) (upperTex + 0x74), form->h2);
+			d2_BlitSurfaceToTexture(
+				0,
+				0,
+				*(int*) (lowerTex + 0x74),
+				*(int*) (form->h2 + 8) - *(int*) (upperTex + 0x74),
+				*(int*) (lowerTex + 0x60),
+				0,
+				*(int*) (upperTex + 0x74),
+				form->h2
+			);
 		}
 	}
 	d2_BlitSurfaceToSurface(0, 0, *(int*) (form->h1 + 4), *(int*) (form->h1 + 8), form->h2, 0, 0, form->h1);
@@ -73,14 +91,23 @@ void d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
 	char* upperTex;
 	char* lowerTex;
 
-	form = &((Obj*)d2_Forms)[slot];
+	form = &((Obj*) d2_Forms)[slot];
 	upperTex = 0;
 	if (upperName) {
 		strcpy(form->name1, upperName);
 		upperTex = d3_FindTextureByName(upperName);
 		if (upperTex) {
 			d3_SetTextureFormatAndReload(upperTex, d3_RenderPixelFormat);
-			d2_BlitBufferToSurface(0, 0, ((D3_TEXTURE_TL*) upperTex)->f_64, ((D3_TEXTURE_TL*) upperTex)->f_64, ((D3_TEXTURE_TL*) upperTex)->f_50.s32, 0, 0, form->h1);
+			d2_BlitBufferToSurface(
+				0,
+				0,
+				((D3_TEXTURE_TL*) upperTex)->width,
+				((D3_TEXTURE_TL*) upperTex)->width,
+				((D3_TEXTURE_TL*) upperTex)->texture_handle.s32,
+				0,
+				0,
+				form->h1
+			);
 		}
 	}
 	if (lowerName) {
@@ -88,7 +115,16 @@ void d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
 		lowerTex = d3_FindTextureByName(lowerName);
 		if (lowerTex) {
 			d3_SetTextureFormatAndReload(lowerTex, d3_RenderPixelFormat);
-			d2_BlitBufferToSurface(0, 0, ((D3_TEXTURE_TL*) lowerTex)->f_64, *(int*) (form->h2 + 8), ((D3_TEXTURE_TL*) lowerTex)->f_50.s32, 0, ((D3_TEXTURE_TL*) upperTex)->f_64, (int) form->h2);
+			d2_BlitBufferToSurface(
+				0,
+				0,
+				((D3_TEXTURE_TL*) lowerTex)->width,
+				*(int*) (form->h2 + 8),
+				((D3_TEXTURE_TL*) lowerTex)->texture_handle.s32,
+				0,
+				((D3_TEXTURE_TL*) upperTex)->width,
+				(int) form->h2
+			);
 		}
 	}
 }
