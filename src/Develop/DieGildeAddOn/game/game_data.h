@@ -432,7 +432,7 @@ extern double g_const_0_001;
 extern double g_const_0_2;
 extern const float g_const_0_25;
 extern const float g_const_0_2f;
-extern float g_const_0_6;
+extern float gm_ChildBaselineDecayWeight;
 extern const float g_const_1_over_252;
 extern double gm_InitialExtraTraitBias;
 extern const float g_const_2f;

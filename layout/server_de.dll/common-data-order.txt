@@ -65,7 +65,7 @@ gm_TitleWealthThresholds
 gm_DynastyInitialAttributeBase
 g_const_0_2
 gm_InitialTraitRanges
-g_const_0_6
+gm_ChildBaselineDecayWeight
 gm_InitialExtraTraitScale
 gm_InitialTraitThirdComponentBase
 gm_ItemMakerWeightReciprocal

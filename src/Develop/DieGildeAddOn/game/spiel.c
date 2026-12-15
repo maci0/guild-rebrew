@@ -5974,7 +5974,7 @@ unsigned short gm_AllocSpieler(
 		*(int*) (slot + 0x54) = *(int*) (mother + 0x54);
 	}
 	*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
-	*(float*) (slot + 0x14) = (float) ((gm_RandomQuadratic() * 7.0f + 30.0f) * g_const_0_6 +
+	*(float*) (slot + 0x14) = (float) ((gm_RandomQuadratic() * 7.0f + 30.0f) * gm_ChildBaselineDecayWeight +
 									   (*(float*) (father + 0x14) + *(float*) (mother + 0x14)) * g_const_0_2);
 	*(int*) (slot + 0x20) = 0x41400000; /* 12.0f */
 	*(float*) (slot + 0x10) =

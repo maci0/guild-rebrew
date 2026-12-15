@@ -114,7 +114,7 @@ extern float g_const_42_0;                       /* 0x100257BC */
 extern float gv_WorkerStatSeedStep;              /* 0x100257C0 */
 extern double g_const_half;                      /* 0x100257D0 */
 extern double g_const_0_2;                       /* 0x10025810 */
-extern float g_const_0_6;                        /* 0x10025F88 */
+extern float gm_ChildBaselineDecayWeight;        /* 0x10025F88 */
 extern double gm_InitialExtraTraitScale;         /* 0x10025F90 */
 extern double gm_InitialTraitThirdComponentBase; /* 0x10025F98 */
 extern double gm_ItemMakerWeightReciprocal;      /* 0x10025FA0 */

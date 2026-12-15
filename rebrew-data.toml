@@ -12044,14 +12044,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025f88"]
 file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
-name = "g_const_0_6"
+name = "gm_ChildBaselineDecayWeight"
 kind = "GLOBAL"
 type = "const float"
 size = 4
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T20:39:11+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025f88".verification]
 status = "EXACT"
@@ -116909,26 +116909,26 @@ writer = "verify"
 measured_at = "2026-12-15T17:11:42+00:00"
 ["SERVERDE.0x10024fa8"]
 storage_kind = "object"
-link_symbol = "_g_const_0_6"
+link_symbol = "_gm_ChildBaselineDecayWeight"
 type = "const float"
-name = "g_const_0_6"
+name = "gm_ChildBaselineDecayWeight"
 size = 4
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_const_0_6, 4 B). Referenced by 1 German reloc(s) (first 0x1001774d)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_ChildBaselineDecayWeight, 4 B). Referenced by 1 German reloc(s) (first 0x1001774d)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T20:39:11+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024fa8".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "214d6a987e5a21c1104a863260e231994c77363f9703a0b1f57841a0a3da51cc"
-definition_hash = "0fae19ace396d6c0ca99fb6e7a5ab1a5fee4c3a2fba3dd661160816dafb23ada"
+definition_hash = "13be2117ea3df09ddea6238ada094f8b49fb8f0b96f47481f83fd7c39c76d54e"
+input_hash = "cc9b2f84a910be6e78e45b62cb7660ba325244e364ede216ae206ed3dce3289f"
 built_va = "0x10024fa8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
+measured_at = "2026-12-15T20:39:11+00:00"
 ["SERVERDE.0x10024fac"]
 storage_kind = "span"
 type = "unsigned char[4]"

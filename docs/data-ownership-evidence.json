@@ -7621,7 +7621,7 @@
       "va": "0x100256b0"
     },
     {
-      "name": "g_const_0_6",
+      "name": "gm_ChildBaselineDecayWeight",
       "proof": "Declared x86 scalar or fixed C array extent",
       "size": 4,
       "va": "0x10025f88"

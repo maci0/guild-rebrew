@@ -12342,7 +12342,7 @@ gm_CanDeleteEntity.c.obj : error LNK2001: unresolved external symbol _gm_EntityC
 gm_AllocClientSpieler.c.obj : error LNK2001: unresolved external symbol _gm_EntityCount
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialStatProfiles
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitRanges
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_6
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ChildBaselineDecayWeight
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitScale
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitBias
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitThirdComponentBase

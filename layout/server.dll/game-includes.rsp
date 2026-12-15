@@ -256,7 +256,7 @@
 /INCLUDE:_gm_ItemPriceCacheWriteScale
 /INCLUDE:_g_const_0_2
 /INCLUDE:_g_const_0_25
-/INCLUDE:_g_const_0_6
+/INCLUDE:_gm_ChildBaselineDecayWeight
 /INCLUDE:_gm_ItemPriceKind3CachedMultiplier
 /INCLUDE:_gm_RandUnitScale
 /INCLUDE:_gm_ItemMakerWeightReciprocal

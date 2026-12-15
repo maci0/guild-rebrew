@@ -438,7 +438,7 @@ __declspec(selectany) const float gm_InitialTraitRanges[17][28] = {
 	 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
-__declspec(selectany) const float g_const_0_6 = 0.6000000238418579f;
+__declspec(selectany) const float gm_ChildBaselineDecayWeight = 0.6000000238418579f;
 
 __declspec(selectany) const double gm_InitialExtraTraitScale = 8.0;
 
