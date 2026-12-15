@@ -1,19 +1,12 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-typedef struct Rate {
-	float f;
-	int x4;
-	int x8;
-} Rate;
 
 typedef struct Actor {
 	unsigned short w0;
 	char pad2[2];
 	int id4;
-	char pad8[0x88];
-	Rate rate[13];
-	char pad12c[4];
+	char pad8[0x130 - 8];
 	unsigned char current_drive_id; /* 0x130 */
 	char pad131[0x166 - 0x131];
 	unsigned char kind166; /* 0x166 */
@@ -130,13 +123,17 @@ calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {
 			*firstScore += method->effects[i].type == actor->current_drive_id
-							   ? actor->rate[method->effects[i].type].f * method->effects[i].value * 0.02f
-							   : actor->rate[method->effects[i].type].f * method->effects[i].value * 0.01f;
+							   ? ((const ENTITY_RECORD*) actor)->drives[method->effects[i].type].score *
+									 method->effects[i].value * 0.02f
+							   : ((const ENTITY_RECORD*) actor)->drives[method->effects[i].type].score *
+									 method->effects[i].value * 0.01f;
 		}
 		if (method->other_effects[i].value > 0.0f) {
 			*secondScore += method->other_effects[i].type == actor->current_drive_id
-								? actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.02f
-								: actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.01f;
+								? ((const ENTITY_RECORD*) actor)->drives[method->other_effects[i].type].score *
+									  method->other_effects[i].value * 0.02f
+								: ((const ENTITY_RECORD*) actor)->drives[method->other_effects[i].type].score *
+									  method->other_effects[i].value * 0.01f;
 		}
 	}
 	return 1;

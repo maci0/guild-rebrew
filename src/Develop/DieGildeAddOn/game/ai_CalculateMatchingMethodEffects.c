@@ -1,19 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
-typedef struct Rate {
-	float f;
-	int x4;
-	int x8;
-} Rate;
-
-typedef struct Actor {
-	char pad0[0x90];
-	Rate rate[13];
-	char pad12c[4];
-	unsigned char kind;
-	char pad131[0x218 - 0x131];
-	unsigned char flags;
-} Actor;
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 
 extern AM_METHOD am_Methods[];
 
@@ -21,46 +7,51 @@ extern AM_METHOD am_Methods[];
 /* ADDRESS: GOLD 0x004a4ae0 */
 /* ADDRESS: GOLDDE 0x00492f50 */
 int ai_CalculateMatchingMethodEffects(
-	float* s1,
-	float* s2,
-	int idx,
+	float* first_score,
+	float* second_score,
+	int method_index,
 	void* actor,
 	int unused,
 	void* firstResult,
 	void* secondResult
 )
 {
-	Actor* e = actor;
-	AM_METHOD* t;
-	float k;
-	int found;
+	const ENTITY_RECORD* entity = actor;
+	AM_METHOD* method;
+	float matching_divisor;
+	int has_relevant_effect;
 	int i;
 
-	*s1 = 0;
-	*s2 = 0;
-	t = &am_Methods[idx];
-	if (t->flags & e->flags) {
-		k = 40.0f;
-		found = 1;
+	*first_score = 0;
+	*second_score = 0;
+	method = &am_Methods[method_index];
+	if (method->flags & ((const ENTITY_RECORD_VIEW*) actor)->value_218) {
+		matching_divisor = 40.0f;
+		has_relevant_effect = 1;
 	}
 	else {
-		k = 50.0f;
-		found = 0;
+		matching_divisor = 50.0f;
+		has_relevant_effect = 0;
 	}
-	for (i = 0; !found && i < 4; i++) {
-		if (t->effects[i].type == e->kind && t->effects[i].value > 0.0f) {
-			found = 1;
+	for (i = 0; !has_relevant_effect && i < 4; i++) {
+		if (method->effects[i].type == entity->current_drive_id && method->effects[i].value > 0.0f) {
+			has_relevant_effect = 1;
 		}
 	}
-	for (i = 0; !found && i < 4; i++) {
-		if (t->other_effects[i].type == e->kind && t->other_effects[i].value > 0.0f) {
-			found = 1;
+	for (i = 0; !has_relevant_effect && i < 4; i++) {
+		if (method->other_effects[i].type == entity->current_drive_id && method->other_effects[i].value > 0.0f) {
+			has_relevant_effect = 1;
 		}
 	}
 	for (i = 0; i < 4; i++) {
-		*s1 += t->effects[i].type == e->kind ? t->effects[i].value / k * e->rate[t->effects[i].type].f : 0.0f;
-		*s2 += t->other_effects[i].type == e->kind ? t->other_effects[i].value / k * e->rate[t->other_effects[i].type].f
-												   : 0.0f;
+		*first_score +=
+			method->effects[i].type == entity->current_drive_id
+				? method->effects[i].value / matching_divisor * entity->drives[method->effects[i].type].score
+				: 0.0f;
+		*second_score += method->other_effects[i].type == entity->current_drive_id
+							 ? method->other_effects[i].value / matching_divisor *
+								   entity->drives[method->other_effects[i].type].score
+							 : 0.0f;
 	}
-	return found;
+	return has_relevant_effect;
 }
