@@ -196,9 +196,8 @@ extern unsigned char g_before_locktable[0x34];
 
 extern unsigned char g_before_g_old_sbh_region_head[0x8];
 
-/* Complete CRT OldSbhRegion (0x2020 B) at 0x10031b78; the SERVER span
- * g_before_old_sbh_p_starting_region[0x201f] at 0x10031b79 views its tail.
- * That span lives in crt_region/section_spans.c, not here. */
+/* Complete CRT OldSbhRegion (0x2020 B) at 0x10031b78; its tail from
+ * 0x10031b79 is the _dpad_10031b79 span in crt_region/section_spans.c. */
 
 extern unsigned char g_before_g_rterrlist[0x350];
 
