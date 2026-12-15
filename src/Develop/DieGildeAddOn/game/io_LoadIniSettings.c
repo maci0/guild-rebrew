@@ -38,53 +38,53 @@ extern char str_cur_res[8];
 
 #if defined(REBREW_GOLDDE)
 #define d3_OptTextureScale (*(unsigned char*) INI_CFG(0x05))
-#define g_776664 (*(unsigned char*) INI_CFG(0x04))
+#define io_IniGfxDetails (*(unsigned char*) INI_CFG(0x04))
 #define d3_OptLodHandling (*(unsigned char*) INI_CFG(0x06))
 #define d3_OptShadowDetail (*(unsigned char*) INI_CFG(0x07))
-#define g_776668 (*(unsigned char*) INI_CFG(0x08))
-#define g_776669 (*(unsigned char*) INI_CFG(0x09))
-#define g_77666a (*(unsigned char*) INI_CFG(0x0a))
-#define g_77666b (*(unsigned char*) INI_CFG(0x0b))
-#define g_77666c (*(unsigned char*) INI_CFG(0x0c))
-#define g_776670 (*(float*) INI_CFG(0x10))
-#define g_776674 (*(float*) INI_CFG(0x14))
-#define g_776678 (*(float*) INI_CFG(0x18))
-#define g_77667c (*(float*) INI_CFG(0x1c))
-#define g_776680 (*(float*) INI_CFG(0x20))
-#define g_776684 (*(float*) INI_CFG(0x24))
-#define g_776688 (*(float*) INI_CFG(0x28))
-#define g_77668c (*(float*) INI_CFG(0x2c))
-#define g_776690 (*(float*) INI_CFG(0x30))
-#define g_776694 (*(float*) INI_CFG(0x34))
-#define g_776698 (*(float*) INI_CFG(0x38))
-#define g_77669c (*(float*) INI_CFG(0x3c))
-#define g_776660 (*(unsigned char*) INI_CFG(0x00))
-#define g_7766a0 (*(unsigned char*) INI_CFG(0x40))
-#define g_7766a1 (*(unsigned char*) INI_CFG(0x41))
-#define g_7766a2 (*(unsigned char*) INI_CFG(0x42))
-#define g_7766a3 (*(unsigned char*) INI_CFG(0x43))
-#define g_7766a4 (*(unsigned char*) INI_CFG(0x44))
-#define g_7766a8 (*(unsigned int*) INI_CFG(0x48))
-#define g_7766b0 (*(unsigned int*) INI_CFG(0x50))
-#define g_7766ac (*(unsigned char*) INI_CFG(0x4c))
-#define g_7766b4 (*(unsigned int*) INI_CFG(0x54))
-#define g_7766b9 (*(unsigned char*) INI_CFG(0x59))
-#define g_7766ba (*(unsigned char*) INI_CFG(0x5a))
-#define g_7766fc (*(unsigned int*) INI_CFG(0x9c))
-#define g_776700 (*(unsigned int*) INI_CFG(0xa0))
-#define g_776704 (*(unsigned int*) INI_CFG(0xa4))
-#define g_776708 (*(unsigned char*) INI_CFG(0xa8))
-#define g_776709 (*(unsigned char*) INI_CFG(0xa9))
-#define g_77670a (*(unsigned char*) INI_CFG(0xaa))
-#define g_77670b (*(unsigned char*) INI_CFG(0xab))
-#define g_77670c (*(unsigned char*) INI_CFG(0xac))
-#define g_7e1fa0 (*(unsigned int*) INI_ARR(0x00))
-#define g_7e1fa4 (*(unsigned int*) INI_ARR(0x04))
-#define g_7e1fa8 (*(unsigned int*) INI_ARR(0x08))
-#define g_7e1fac (*(unsigned int*) INI_ARR(0x0c))
-#define g_7e1fb0 (*(unsigned int*) INI_ARR(0x10))
-#define g_7e1fb4 (*(unsigned int*) INI_ARR(0x14))
-#define g_7e1fb8 (*(unsigned int*) INI_ARR(0x18))
+#define io_IniFloorMipmapping (*(unsigned char*) INI_CFG(0x08))
+#define io_IniCameraLimits (*(unsigned char*) INI_CFG(0x09))
+#define io_IniFloorLod (*(unsigned char*) INI_CFG(0x0a))
+#define io_IniCharacterDetail (*(unsigned char*) INI_CFG(0x0b))
+#define io_IniFogPlane (*(unsigned char*) INI_CFG(0x0c))
+#define io_IniBrightnessRed (*(float*) INI_CFG(0x10))
+#define io_IniBrightnessGreen (*(float*) INI_CFG(0x14))
+#define io_IniBrightnessBlue (*(float*) INI_CFG(0x18))
+#define io_IniBrightnessMaster (*(float*) INI_CFG(0x1c))
+#define io_IniContrastRed (*(float*) INI_CFG(0x20))
+#define io_IniContrastGreen (*(float*) INI_CFG(0x24))
+#define io_IniContrastBlue (*(float*) INI_CFG(0x28))
+#define io_IniContrastMaster (*(float*) INI_CFG(0x2c))
+#define io_IniGammaRed (*(float*) INI_CFG(0x30))
+#define io_IniGammaGreen (*(float*) INI_CFG(0x34))
+#define io_IniGammaBlue (*(float*) INI_CFG(0x38))
+#define io_IniGammaMaster (*(float*) INI_CFG(0x3c))
+#define io_IniGfxPreset (*(unsigned char*) INI_CFG(0x00))
+#define io_IniMasterVolume (*(unsigned char*) INI_CFG(0x40))
+#define io_IniEffectsVolume (*(unsigned char*) INI_CFG(0x41))
+#define io_IniMusicVolume (*(unsigned char*) INI_CFG(0x42))
+#define io_IniSpeechVolume (*(unsigned char*) INI_CFG(0x43))
+#define io_IniMusicFrequency (*(unsigned char*) INI_CFG(0x44))
+#define io_IniGameSpeed (*(unsigned int*) INI_CFG(0x48))
+#define io_IniMouseSpeed (*(unsigned int*) INI_CFG(0x50))
+#define io_IniCameraSpeed (*(unsigned char*) INI_CFG(0x4c))
+#define io_IniScrollSpeed (*(unsigned int*) INI_CFG(0x54))
+#define io_IniNightWatchman (*(unsigned char*) INI_CFG(0x59))
+#define io_IniShowCursorText (*(unsigned char*) INI_CFG(0x5a))
+#define io_IniHistoryMode (*(unsigned int*) INI_CFG(0x9c))
+#define io_IniMission (*(unsigned int*) INI_CFG(0xa0))
+#define io_IniNetworkMission (*(unsigned int*) INI_CFG(0xa4))
+#define io_IniPanelMode (*(unsigned char*) INI_CFG(0xa8))
+#define io_IniHelpEvents (*(unsigned char*) INI_CFG(0xa9))
+#define io_IniDifficulty (*(unsigned char*) INI_CFG(0xaa))
+#define io_IniHints (*(unsigned char*) INI_CFG(0xab))
+#define io_IniPanelHelp (*(unsigned char*) INI_CFG(0xac))
+#define io_IniOpponentA (*(unsigned int*) INI_ARR(0x00))
+#define io_IniOpponentB (*(unsigned int*) INI_ARR(0x04))
+#define io_IniOpponentC (*(unsigned int*) INI_ARR(0x08))
+#define io_IniOpponentD (*(unsigned int*) INI_ARR(0x0c))
+#define io_IniOpponentE (*(unsigned int*) INI_ARR(0x10))
+#define io_IniOpponentF (*(unsigned int*) INI_ARR(0x14))
+#define io_IniOpponentG (*(unsigned int*) INI_ARR(0x18))
 #define str_ini_texture_scale INI_KEY(0x26c)
 #define str_ini_details INI_KEY(0x264)
 #define str_ini_lod_handling INI_KEY(0x254)
@@ -136,7 +136,7 @@ extern char str_cur_res[8];
 #define str_ini_opponent_e INI_KEY(0x018)
 #define str_ini_opponent_f INI_KEY(0x00c)
 #define str_ini_opponent_g INI_KEY(0x000)
-#define g_7766bc ((char*) INI_CFG(0x5c))
+#define io_IniCityName ((char*) INI_CFG(0x5c))
 #else
 extern char g_6a81bc[5];
 extern char g_6a463c[9];
@@ -145,53 +145,53 @@ extern char g_6a4710[6];
 extern char g_6a471c[4];
 extern char g_7e22c0[260];
 extern unsigned char d3_OptTextureScale;
-extern unsigned char g_776664;
+extern unsigned char io_IniGfxDetails;
 extern unsigned char d3_OptLodHandling;
 extern unsigned char d3_OptShadowDetail;
-extern unsigned char g_776668;
-extern unsigned char g_776669;
-extern unsigned char g_77666a;
-extern unsigned char g_77666b;
-extern unsigned char g_77666c;
-extern float g_776670;
-extern float g_776674;
-extern float g_776678;
-extern float g_77667c;
-extern float g_776680;
-extern float g_776684;
-extern float g_776688;
-extern float g_77668c;
-extern float g_776690;
-extern float g_776694;
-extern float g_776698;
-extern float g_77669c;
-extern unsigned char g_776660;
-extern unsigned char g_7766a0;
-extern unsigned char g_7766a1;
-extern unsigned char g_7766a2;
-extern unsigned char g_7766a3;
-extern unsigned char g_7766a4;
-extern unsigned int g_7766a8;
-extern unsigned int g_7766b0;
-extern unsigned char g_7766ac;
-extern unsigned int g_7766b4;
-extern unsigned char g_7766b9;
-extern unsigned char g_7766ba;
-extern unsigned int g_7766fc;
-extern unsigned int g_776700;
-extern unsigned int g_776704;
-extern unsigned char g_776708;
-extern unsigned char g_776709;
-extern unsigned char g_77670a;
-extern unsigned char g_77670b;
-extern unsigned char g_77670c;
-extern unsigned int g_7e1fa0;
-extern unsigned int g_7e1fa4;
-extern unsigned int g_7e1fa8;
-extern unsigned int g_7e1fac;
-extern unsigned int g_7e1fb0;
-extern unsigned int g_7e1fb4;
-extern unsigned int g_7e1fb8;
+extern unsigned char io_IniFloorMipmapping;
+extern unsigned char io_IniCameraLimits;
+extern unsigned char io_IniFloorLod;
+extern unsigned char io_IniCharacterDetail;
+extern unsigned char io_IniFogPlane;
+extern float io_IniBrightnessRed;
+extern float io_IniBrightnessGreen;
+extern float io_IniBrightnessBlue;
+extern float io_IniBrightnessMaster;
+extern float io_IniContrastRed;
+extern float io_IniContrastGreen;
+extern float io_IniContrastBlue;
+extern float io_IniContrastMaster;
+extern float io_IniGammaRed;
+extern float io_IniGammaGreen;
+extern float io_IniGammaBlue;
+extern float io_IniGammaMaster;
+extern unsigned char io_IniGfxPreset;
+extern unsigned char io_IniMasterVolume;
+extern unsigned char io_IniEffectsVolume;
+extern unsigned char io_IniMusicVolume;
+extern unsigned char io_IniSpeechVolume;
+extern unsigned char io_IniMusicFrequency;
+extern unsigned int io_IniGameSpeed;
+extern unsigned int io_IniMouseSpeed;
+extern unsigned char io_IniCameraSpeed;
+extern unsigned int io_IniScrollSpeed;
+extern unsigned char io_IniNightWatchman;
+extern unsigned char io_IniShowCursorText;
+extern unsigned int io_IniHistoryMode;
+extern unsigned int io_IniMission;
+extern unsigned int io_IniNetworkMission;
+extern unsigned char io_IniPanelMode;
+extern unsigned char io_IniHelpEvents;
+extern unsigned char io_IniDifficulty;
+extern unsigned char io_IniHints;
+extern unsigned char io_IniPanelHelp;
+extern unsigned int io_IniOpponentA;
+extern unsigned int io_IniOpponentB;
+extern unsigned int io_IniOpponentC;
+extern unsigned int io_IniOpponentD;
+extern unsigned int io_IniOpponentE;
+extern unsigned int io_IniOpponentF;
+extern unsigned int io_IniOpponentG;
 extern char str_ini_texture_scale[];
 extern char str_ini_details[];
 extern char str_ini_lod_handling[];
@@ -243,11 +243,11 @@ extern char str_ini_opponent_d[];
 extern char str_ini_opponent_e[];
 extern char str_ini_opponent_f[];
 extern char str_ini_opponent_g[];
-extern char g_7766bc[64];
+extern char io_IniCityName[64];
 #endif
 /* Named in every edition: GOLDDE raw-address stores here kept loads and pushes in English order. */
-extern unsigned char g_7766b8;
-extern unsigned char g_7766bb;
+extern unsigned char io_IniInvertMouse;
+extern unsigned char io_IniShowBuildingInfo;
 extern unsigned int g_6acf68[6];
 extern unsigned int g_6acf80;
 extern unsigned int g_6acf84;
@@ -261,69 +261,76 @@ void io_LoadIniSettings(void)
 	unsigned int off;
 	unsigned int percentage;
 	d3_OptTextureScale = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_texture_scale, 0, INI_PATH);
-	g_776664 = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_details, 0, INI_PATH);
+	io_IniGfxDetails = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_details, 0, INI_PATH);
 	d3_OptLodHandling = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_lod_handling, 0, INI_PATH);
 	d3_OptShadowDetail = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_shadow_detail, 0, INI_PATH);
-	g_776668 = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_floor_mipmapping, 0, INI_PATH);
-	g_776669 = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_camera_limits, 0, INI_PATH);
-	g_77666a = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_floor_lod, 0, INI_PATH);
-	g_77666b = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_character_detail, 1, INI_PATH);
-	g_77666c = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_fog_plane, 0, INI_PATH);
+	io_IniFloorMipmapping = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_floor_mipmapping, 0, INI_PATH);
+	io_IniCameraLimits = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_camera_limits, 0, INI_PATH);
+	io_IniFloorLod = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_floor_lod, 0, INI_PATH);
+	io_IniCharacterDetail = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_character_detail, 1, INI_PATH);
+	io_IniFogPlane = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_fog_plane, 0, INI_PATH);
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_brightness_r, 0, INI_PATH);
-	g_776674 =
-		GetPrivateProfileIntA(INI_SEC_GFX, (g_776670 = percentage * 0.01f, str_ini_brightness_g), 0, INI_PATH) * 0.01f;
+	io_IniBrightnessGreen = GetPrivateProfileIntA(
+								INI_SEC_GFX,
+								(io_IniBrightnessRed = percentage * 0.01f, str_ini_brightness_g),
+								0,
+								INI_PATH
+							) *
+							0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_brightness_b, 0, INI_PATH);
-	g_776678 = (float) percentage * 0.01f;
+	io_IniBrightnessBlue = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_brightness_a, 0x32, INI_PATH);
-	g_77667c = (float) percentage * 0.01f;
+	io_IniBrightnessMaster = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_contrast_r, 100, INI_PATH);
-	g_776680 = (float) percentage * 0.01f;
+	io_IniContrastRed = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_contrast_g, 100, INI_PATH);
-	g_776684 = (float) percentage * 0.01f;
+	io_IniContrastGreen = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_contrast_b, 100, INI_PATH);
-	g_776688 = (float) percentage * 0.01f;
+	io_IniContrastBlue = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_contrast_a, 100, INI_PATH);
-	g_77668c = (float) percentage * 0.01f;
+	io_IniContrastMaster = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_gamma_r, 100, INI_PATH);
-	g_776690 = (float) percentage * 0.01f;
+	io_IniGammaRed = (float) percentage * 0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_gamma_g, 100, INI_PATH);
-	g_776698 =
-		GetPrivateProfileIntA(INI_SEC_GFX, (g_776694 = percentage * 0.01f, str_ini_gamma_b), 100, INI_PATH) * 0.01f;
+	io_IniGammaBlue =
+		GetPrivateProfileIntA(INI_SEC_GFX, (io_IniGammaGreen = percentage * 0.01f, str_ini_gamma_b), 100, INI_PATH) *
+		0.01f;
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_gamma_a, 100, INI_PATH);
-	g_776660 = GetPrivateProfileIntA(INI_SEC_GFX, (g_77669c = percentage * 0.01f, str_ini_gfx_set), 0, INI_PATH);
+	io_IniGfxPreset =
+		GetPrivateProfileIntA(INI_SEC_GFX, (io_IniGammaMaster = percentage * 0.01f, str_ini_gfx_set), 0, INI_PATH);
 	resIndex = GetPrivateProfileIntA(INI_SEC_GFX, INI_KEY_RES, 0, INI_PATH);
 	main_ResolutionIndex = resIndex;
 	off = (*(unsigned int*) &main_ResolutionIndex & 255) * 8;
 	g_6acf80 = *(unsigned int*) ((char*) g_6acf68 + off);
 	g_6acf84 = *(unsigned int*) (((char*) g_6acf68 + 4) + off);
-	g_7766a0 = GetPrivateProfileIntA(INI_SEC_SND, str_ini_master_vol, 0, INI_PATH);
-	g_7766a1 = GetPrivateProfileIntA(INI_SEC_SND, str_ini_sfx_vol, 0, INI_PATH);
-	g_7766a2 = GetPrivateProfileIntA(INI_SEC_SND, str_ini_msx_vol, 0, INI_PATH);
-	g_7766a3 = GetPrivateProfileIntA(INI_SEC_SND, str_ini_speech_vol, 0, INI_PATH);
-	g_7766a4 = GetPrivateProfileIntA(INI_SEC_SND, str_ini_msx_freq, 0, INI_PATH);
-	g_7766a8 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_speed, 0, INI_PATH);
-	g_7766b0 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_mouse_speed, 0, INI_PATH);
-	g_7766ac = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_camera_speed, 0, INI_PATH);
-	g_7766b4 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_scroll_speed, 0, INI_PATH);
-	g_7766b8 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_invert_mouse, 0, INI_PATH);
-	g_7766b9 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_nachtwaechter, 1, INI_PATH);
-	g_7766ba = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_show_cursor_txt, 1, INI_PATH);
-	g_7766bb = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_show_geb_info, 1, INI_PATH);
-	g_7766b8 = 0;
-	GetPrivateProfileStringA(INI_SEC_GAME, str_ini_stadt, INI_DEF_STR, g_7766bc, 0x40, INI_PATH);
-	g_7766fc = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_historie, 0, INI_PATH);
-	g_776700 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_mission, 1, INI_PATH);
-	g_776704 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_net_mission, 1, INI_PATH);
-	g_776708 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_panel_mode, 1, INI_PATH);
-	g_776709 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_help_events, 1, INI_PATH);
-	g_77670a = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_difficulty, 1, INI_PATH);
-	g_77670b = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_hints, 1, INI_PATH);
-	g_77670c = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_panel_help, 1, INI_PATH);
-	g_7e1fa0 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_a, 2, INI_PATH);
-	g_7e1fa4 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_b, 2, INI_PATH);
-	g_7e1fa8 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_c, 2, INI_PATH);
-	g_7e1fac = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_d, 2, INI_PATH);
-	g_7e1fb0 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_e, 2, INI_PATH);
-	g_7e1fb4 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_f, 2, INI_PATH);
-	g_7e1fb8 = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_g, 2, INI_PATH);
+	io_IniMasterVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_master_vol, 0, INI_PATH);
+	io_IniEffectsVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_sfx_vol, 0, INI_PATH);
+	io_IniMusicVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_msx_vol, 0, INI_PATH);
+	io_IniSpeechVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_speech_vol, 0, INI_PATH);
+	io_IniMusicFrequency = GetPrivateProfileIntA(INI_SEC_SND, str_ini_msx_freq, 0, INI_PATH);
+	io_IniGameSpeed = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_speed, 0, INI_PATH);
+	io_IniMouseSpeed = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_mouse_speed, 0, INI_PATH);
+	io_IniCameraSpeed = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_camera_speed, 0, INI_PATH);
+	io_IniScrollSpeed = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_scroll_speed, 0, INI_PATH);
+	io_IniInvertMouse = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_invert_mouse, 0, INI_PATH);
+	io_IniNightWatchman = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_nachtwaechter, 1, INI_PATH);
+	io_IniShowCursorText = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_show_cursor_txt, 1, INI_PATH);
+	io_IniShowBuildingInfo = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_show_geb_info, 1, INI_PATH);
+	io_IniInvertMouse = 0;
+	GetPrivateProfileStringA(INI_SEC_GAME, str_ini_stadt, INI_DEF_STR, io_IniCityName, 0x40, INI_PATH);
+	io_IniHistoryMode = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_historie, 0, INI_PATH);
+	io_IniMission = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_mission, 1, INI_PATH);
+	io_IniNetworkMission = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_net_mission, 1, INI_PATH);
+	io_IniPanelMode = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_panel_mode, 1, INI_PATH);
+	io_IniHelpEvents = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_help_events, 1, INI_PATH);
+	io_IniDifficulty = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_difficulty, 1, INI_PATH);
+	io_IniHints = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_hints, 1, INI_PATH);
+	io_IniPanelHelp = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_panel_help, 1, INI_PATH);
+	io_IniOpponentA = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_a, 2, INI_PATH);
+	io_IniOpponentB = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_b, 2, INI_PATH);
+	io_IniOpponentC = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_c, 2, INI_PATH);
+	io_IniOpponentD = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_d, 2, INI_PATH);
+	io_IniOpponentE = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_e, 2, INI_PATH);
+	io_IniOpponentF = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_f, 2, INI_PATH);
+	io_IniOpponentG = GetPrivateProfileIntA(INI_SEC_GAME, str_ini_opponent_g, 2, INI_PATH);
 }
