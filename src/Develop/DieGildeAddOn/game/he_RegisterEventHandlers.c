@@ -1,6 +1,6 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 void he_EventCreateHandler34Noop();
 void he_EventDispatchHandler34Noop();
@@ -24,7 +24,7 @@ void he_StartAction0x2e(char* entity);
 void he_HandleAction0x2e(void);
 void he_StartSkillDuelEvent(void);
 void he_RunSkillDuelEvent(void);
-void he_StartFreeActionStub(void);
+void he_StartFreeAction(void);
 void he_UpdateFest(void);
 void he_InitInvitation(void);
 void he_RunInvitation(void);
@@ -113,7 +113,7 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(47, (void*) he_StartSkillDuelEvent, (void*) he_RunSkillDuelEvent) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(48, (void*) he_StartFreeActionStub, (void*) he_RunFreeActionStub) != 0) {
+	if (he_RegisterHandler(48, (void*) he_StartFreeAction, (void*) he_RunFreeAction) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(55, (void*) he_StartFest, (void*) he_UpdateFest) != 0) {
@@ -265,13 +265,15 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(122, (void*) he_InitPoliticians, (void*) he_RunPoliticians) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
+	if (he_RegisterHandler(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) !=
+		0) {
 		return 1;
 	}
 	if (he_RegisterHandler(125, (void*) he_InitOfficeAudit, (void*) he_RunOfficeAudit) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) != 0) {
+	if (he_RegisterHandler(126, (void*) he_StartMeisterpruefungNotice, (void*) he_RunMeisterpruefungNoticePrompt) !=
+		0) {
 		return 1;
 	}
 	if (he_RegisterHandler(127, (void*) he_AllocAction0x7f, (void*) he_RunAction0x7f) != 0) {
@@ -283,7 +285,8 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(129, (void*) he_StartSideChange, (void*) he_RunAction0x81) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(130, (void*) he_StartAction0x82SkillModifier, (void*) he_HandleAction0x82SkillModifier) != 0) {
+	if (he_RegisterHandler(130, (void*) he_StartAction0x82SkillModifier, (void*) he_HandleAction0x82SkillModifier) !=
+		0) {
 		return 1;
 	}
 	if (he_RegisterHandler(134, (void*) he_AllocDailyCouncilEvent, (void*) he_RunDailyCouncilEvent) != 0) {

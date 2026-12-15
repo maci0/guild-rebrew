@@ -121,7 +121,7 @@ int he_IsEntityEligibleForAccident(unsigned short* e);
 
 #ifndef REBREW_SERVER
 void he_NotifyContractBatch(void* recipient, int sourceName, int count, int total);
-void he_RunFreeActionStub(char* u);
+void he_RunFreeAction(char* u);
 #endif
 
 #ifndef REBREW_SERVER

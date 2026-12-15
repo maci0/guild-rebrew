@@ -268748,12 +268748,12 @@ updated_by = "test"
 ["GOLDTL.0x0054b800"]
 size = 5
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StartFreeActionStub.c"
-symbol = "_he_StartFreeActionStub"
+updated_by = "rename"
+updated_at = "2026-12-15T18:51:24+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_StartFreeAction.c"
+symbol = "_he_StartFreeAction"
 kind = "FUNCTION"
-name = "he_StartFreeActionStub"
+name = "he_StartFreeAction"
 similarity = 100.0
 
 ["GOLDTL.0x0054b800".verification]
@@ -922682,12 +922682,12 @@ changed_at = "2026-11-07T17:02:36.996553+00:00"
 updated_by = "verify"
 ["GOLDTL.0x0054b810"]
 size = 5
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_RunFreeActionStub.c"
+updated_by = "rename"
+updated_at = "2026-12-15T18:51:29+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunFreeAction.c"
 kind = "FUNCTION"
-name = "he_RunFreeActionStub"
-symbol = "_he_RunFreeActionStub"
+name = "he_RunFreeAction"
+symbol = "_he_RunFreeAction"
 status = "RELOC"
 similarity = 100.0
 

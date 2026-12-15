@@ -6794,3 +6794,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x006f0455	g_6f0455	shp_GoldKeyColorGreen	inferred	high		Second byte of the RGB key-color record. The Gold placeholder retains its linked address.
 2026-12-16	GOLD.0x006f0456	g_6f0456	shp_GoldKeyColorBlue	inferred	high		Third byte of the RGB key-color record. The Gold placeholder retains its linked address.
 2026-12-16	GOLD.0x006ed92c	g_6ed92c	d2_GoldUiDrawingSurface	inferred	high		Screen setup draws into it, dirty rectangle flushes copy from it, and resource shutdown destroys it. The placeholder retains its Gold linked address.
+2026-12-16	GOLDTL.0x0054b800	he_StartFreeActionStub	he_StartFreeAction	inferred	high	-	Event 48 start callback forwards to he_FreeAction.
+2026-12-16	GOLDTL.0x0054b810	he_RunFreeActionStub	he_RunFreeAction	inferred	high	-	Event 48 run callback forwards to he_FreeAction.

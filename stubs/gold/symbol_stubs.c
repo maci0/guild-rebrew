@@ -6003,7 +6003,7 @@ void __cdecl he_RunEventMessagebox(void)
 {
 }
 
-void __cdecl he_RunFreeActionStub(char* u)
+void __cdecl he_RunFreeAction(char* u)
 {
 }
 
@@ -6164,7 +6164,7 @@ void __cdecl he_StartFest(char* e)
 {
 }
 
-void __cdecl he_StartFreeActionStub(void)
+void __cdecl he_StartFreeAction(void)
 {
 }
 
