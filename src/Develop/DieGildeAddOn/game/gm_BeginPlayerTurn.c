@@ -215,7 +215,7 @@ void gm_BeginPlayerTurn(void)
 	Ev evs[2];
 	Ev tm;
 	unsigned char arr[TURN_SUMMARY_BYTES];
-	ENTITY_TABLE_ENTRY* v5;
+	ENTITY_TABLE_ENTRY* local_player_entry;
 	int season;
 	void* hp;
 	void* wait;
@@ -224,7 +224,8 @@ void gm_BeginPlayerTurn(void)
 	int w;
 	unsigned short roll;
 
-	v5 = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(*(unsigned int*) &gm_LocalPlayerSlot & 0xffff));
+	local_player_entry =
+		(ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(*(unsigned int*) &gm_LocalPlayerSlot & 0xffff));
 	hp = 0;
 	gm_GetSeason((int*) &gm_GameTime);
 	pos.clock.a = gm_GameTime.a;
@@ -236,9 +237,9 @@ void gm_BeginPlayerTurn(void)
 	}
 	season = gm_QuerySeason((pos14_7f4c00*) &pos);
 	ahm_DealPlayerPrototypes();
-	v5->f_58 = 0.5f;
-	v5->f_5c = 1.0f;
-	v5->f_60 = 1.0f;
+	local_player_entry->f_58 = 0.5f;
+	local_player_entry->f_5c = 1.0f;
+	local_player_entry->f_60 = 1.0f;
 
 	if (cut_PendingCutscenesReady != 0) {
 		d2_DirtyMinX = 0;

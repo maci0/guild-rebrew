@@ -40798,3 +40798,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name the cutscene timing thresholds, sample bank, fog start tick, entity index and reused fog blend and packet value. All three measurements agree and both English clients link. Both existing server DLLs match their references. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name the battle arena's sound banks, cargo container and cart placement buffer from their assignments and calls. Separate the reused sound bank and container locals. Target measurements agree and both English clients link. Both existing server DLLs match their references. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name the local player entry, clamped work minutes and resolved news participants from their lookup and use. All eight measurements agree, both English clients link, and both server DLLs match. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
