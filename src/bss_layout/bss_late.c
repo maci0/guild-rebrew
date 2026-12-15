@@ -65,14 +65,14 @@ char g_city_records_layout_at_188[2836] = {0};
 #endif
 char g_gap_100a9810[16] = {0};
 char g_relationship_matrix_primary[589824] = {0};
-int g_manufacturer_types[25] = {0};
+int gm_ManufacturerPrototypeByType[25] = {0};
 char g_gap_10139884[24] = {0};
 int g_dispatch_table_a[1] = {0};
 int g_dispatch_table_b[20488] = {0};
 unsigned char* g_entity_ptr = 0;
 char g_gap_1014d8c4[28] = {0};
 char g_relationship_matrix_secondary[589824] = {0};
-int g_minimum_manufacturer[732] = {0};
+int gm_ObjektNr2MinimalHersteller[732] = {0};
 char* g_item_def_table = 0;
 int g_aux_entity_count = 0;
 char g_gap_101de458[8] = {0};

@@ -20895,36 +20895,37 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10139820"]
 file = "src/bss_layout/bss_late.c"
-name = "g_manufacturer_types"
+name = "gm_ManufacturerPrototypeByType"
 kind = "GLOBAL"
 type = "int[25]"
 size = 100
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:47:35+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10139820".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "eb0d3e7b2401f84837ddf09eb9e3268e2d0144cdc731b6ee2a325288f8a807d6"
-definition_hash = "9b93d74698cc44fb82599e7a00c14de6cf349d8ebaa8d73ddea8b9b07322a893"
+input_hash = "1d245c8371e5c701b0aa4043a30ac2fa864957246c7a33fe90a7887ed4ceca4b"
+definition_hash = "15d818a1eec629f5cf9d7d131910be43db881923b6aac53a4de224d6ad7d0f73"
 built_va = "0x10139820"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-15T07:47:35+00:00"
 
 ["SERVER.0x10139884"]
 file = "src/bss_layout/bss_late.c"
-name = "layout_after_g_manufacturer_types"
+name = "layout_after_manufacturer_prototypes"
 kind = "DATA"
 type = "char[24]"
 size = 24
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_at = "2026-12-15T07:47:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10139884"
-note = "Layout span between g_manufacturer_types and g_dispatch_table_a in the English server map; byte offset 100 from g_manufacturer_types."
+note = "Layout span between gm_ManufacturerPrototypeByType and g_dispatch_table_a in the English server map."
 status = "EXACT"
 
 ["SERVER.0x10139884".verification]
@@ -21043,23 +21044,24 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x101dd8e0"]
 file = "src/bss_layout/bss_late.c"
-name = "g_minimum_manufacturer"
+name = "gm_ObjektNr2MinimalHersteller"
 kind = "GLOBAL"
 type = "int[732]"
 size = 2928
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:47:35+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x101dd8e0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "9e5b21896258b831bb168f7de21feb347f8cf97688d5eb7807a690bb815711ab"
-definition_hash = "0a17a8370ebea9e70c45547ebe8befb60e65cda5e28e40d2e634cdf9237e9a01"
+input_hash = "cc8ed5cad7a815ab761be0d9732a6c67f04f799b16c5d43ceab2e1070bd12f72"
+definition_hash = "d7a859cf00492ed2645b57a3b6a2ae0ff4178bda8832f5f73f790bd7ebbf2d65"
 built_va = "0x101dd8e0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-15T07:47:35+00:00"
 
 ["SERVER.0x101de450"]
 file = "src/bss_layout/bss_late.c"
