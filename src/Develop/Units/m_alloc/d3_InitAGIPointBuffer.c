@@ -2,6 +2,7 @@ char str_d3_io_a_AGIPointBuffer[] = "d3_io_a:AGIPointBuffer";
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <stdlib.h>
 #include <string.h>
 
