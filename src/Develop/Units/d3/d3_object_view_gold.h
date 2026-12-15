@@ -77,15 +77,15 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 	union {                     /* +0x1bc */
 		float f32;
 		int s32;
-	} f_1bc;
+	} matrixTranslationX;
 	union { /* +0x1c0 */
 		float f32;
 		int s32;
-	} f_1c0;
+	} matrixTranslationY;
 	union { /* +0x1c4 */
 		float f32;
 		int s32;
-	} f_1c4;
+	} matrixTranslationZ;
 	unsigned char pad_1c8[0x4]; /* +0x1c8 */
 	union {                     /* +0x1cc */
 		char* p;
@@ -116,7 +116,7 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 	union {    /* +0x1f8 */
 		char* p;
 		int s32;
-	} f_1f8;
+	} parent;
 	union { /* +0x1fc */
 		char* p;
 		int s32;

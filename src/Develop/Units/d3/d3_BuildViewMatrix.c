@@ -35,17 +35,17 @@ void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* o
 
 	parent = node->eltern.p;
 	if (flag != 0) {
-		node->f_1bc = 0.0f;
-		node->f_1c0 = 0.0f;
-		node->f_1c4 = 0.0f;
+		node->matrixTranslationX = 0.0f;
+		node->matrixTranslationY = 0.0f;
+		node->matrixTranslationZ = 0.0f;
 	}
 	else {
 		mat[12] += node->transformOffsetX.f32;
 		mat[13] += node->transformOffsetY.f32;
 		mat[14] += node->transformOffsetZ.f32;
-		node->f_1bc = node->positionX.f32 - node->transformOffsetX.f32 + node->positionOffsetX.f32;
-		node->f_1c0 = node->positionY.f32 - node->transformOffsetY.f32 + node->positionOffsetY.f32;
-		node->f_1c4 = node->positionZ.f32 - node->transformOffsetZ.f32 + node->positionOffsetZ.f32;
+		node->matrixTranslationX = node->positionX.f32 - node->transformOffsetX.f32 + node->positionOffsetX.f32;
+		node->matrixTranslationY = node->positionY.f32 - node->transformOffsetY.f32 + node->positionOffsetY.f32;
+		node->matrixTranslationZ = node->positionZ.f32 - node->transformOffsetZ.f32 + node->positionOffsetZ.f32;
 	}
 	if (parent != 0) {
 		D3DXMatrixMultiplyDispatch(tmp, mat, (float*) (((char*) node) + 0x18c));

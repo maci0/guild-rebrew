@@ -973,6 +973,9 @@ seed_params = [
 "0x200" = "d3_object_tl"
 
 [records.d3_object_tl.field_names]
+"0x1bc" = "matrixTranslationX"
+"0x1c0" = "matrixTranslationY"
+"0x1c4" = "matrixTranslationZ"
 "0x18c" = "transformXX"
 "0x190" = "transformXY"
 "0x194" = "transformXZ"
@@ -1052,6 +1055,10 @@ seed_params = [
 "0x1fc" = "d3_object_gold"
 
 [records.d3_object_gold.field_names]
+"0x1bc" = "matrixTranslationX"
+"0x1c0" = "matrixTranslationY"
+"0x1c4" = "matrixTranslationZ"
+"0x1f8" = "parent"
 "0x4c" = "positionX"
 "0x50" = "positionY"
 "0x54" = "positionZ"

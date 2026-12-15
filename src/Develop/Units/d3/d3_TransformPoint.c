@@ -25,7 +25,7 @@ void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 	out[0] = obj->positionOffsetX.f32 + in[0];
 	out[1] = obj->positionOffsetY.f32 + in[1];
 	out[2] = obj->positionOffsetZ.f32 + in[2];
-	obj = (D3_OBJECT_VIEW_GOLD*) obj->f_1f8.p;
+	obj = (D3_OBJECT_VIEW_GOLD*) obj->parent.p;
 	while (obj != 0) {
 		x = obj->transformOffsetX.f32 + out[0];
 		y = obj->transformOffsetY.f32 + out[1];
@@ -42,7 +42,7 @@ void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 		out[0] += obj->positionOffsetX.f32;
 		out[1] += obj->positionOffsetY.f32;
 		out[2] += obj->positionOffsetZ.f32;
-		obj = (D3_OBJECT_VIEW_GOLD*) obj->f_1f8.p;
+		obj = (D3_OBJECT_VIEW_GOLD*) obj->parent.p;
 	}
 }
 #else

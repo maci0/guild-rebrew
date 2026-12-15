@@ -11,19 +11,19 @@ void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* ou
 	float t[16];
 	char* parent;
 
-	parent = o->f_1f8.p;
+	parent = o->parent.p;
 	if ((char) flags) {
-		o->f_1bc.s32 = 0;
-		o->f_1c0.s32 = 0;
-		o->f_1c4.s32 = 0;
+		o->matrixTranslationX.s32 = 0;
+		o->matrixTranslationY.s32 = 0;
+		o->matrixTranslationZ.s32 = 0;
 	}
 	else {
 		m[12] += o->transformOffsetX.f32;
 		m[13] += o->transformOffsetY.f32;
 		m[14] += o->transformOffsetZ.f32;
-		o->f_1bc.f32 = o->positionX.f32 - o->transformOffsetX.f32 + o->positionOffsetX.f32;
-		o->f_1c0.f32 = o->positionY.f32 - o->transformOffsetY.f32 + o->positionOffsetY.f32;
-		o->f_1c4.f32 = o->positionZ.f32 - o->transformOffsetZ.f32 + o->positionOffsetZ.f32;
+		o->matrixTranslationX.f32 = o->positionX.f32 - o->transformOffsetX.f32 + o->positionOffsetX.f32;
+		o->matrixTranslationY.f32 = o->positionY.f32 - o->transformOffsetY.f32 + o->positionOffsetY.f32;
+		o->matrixTranslationZ.f32 = o->positionZ.f32 - o->transformOffsetZ.f32 + o->positionOffsetZ.f32;
 	}
 	if (parent != 0) {
 		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), t);

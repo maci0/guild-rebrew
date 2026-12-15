@@ -111,9 +111,9 @@ typedef struct D3_OBJECT_VIEW_TL {
 	float transformZY;          /* +0x1b0 */
 	float transformZZ;          /* +0x1b4 */
 	unsigned char pad_1b8[0x4]; /* +0x1b8 */
-	float f_1bc;                /* +0x1bc */
-	float f_1c0;                /* +0x1c0 */
-	float f_1c4;                /* +0x1c4 */
+	float matrixTranslationX;   /* +0x1bc */
+	float matrixTranslationY;   /* +0x1c0 */
+	float matrixTranslationZ;   /* +0x1c4 */
 	unsigned char pad_1c8[0x4]; /* +0x1c8 */
 	union {                     /* +0x1cc */
 		int* ip;
