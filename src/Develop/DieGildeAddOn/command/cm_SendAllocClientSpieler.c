@@ -22,7 +22,7 @@ int cm_SendAllocClientSpieler(
 	char buf[0x9c];
 	CM_ALLOC_CLIENT_SPIELER_CMD* buf_record = (CM_ALLOC_CLIENT_SPIELER_CMD*) buf;
 
-	buf[0] = cmdt_ALLOC_CLIENT_SPIELER;
+	buf_record->command_id = cmdt_ALLOC_CLIENT_SPIELER;
 	buf_record->mother_id = motherId;
 	buf_record->father_id = fatherId;
 	buf_record->look.s16 = look;
@@ -30,7 +30,7 @@ int cm_SendAllocClientSpieler(
 	buf_record->random_seed = seed;
 	buf_record->hair = hair;
 	buf_record->body.c = body;
-	strncpy(buf + 0x25, name, 0x10);
-	strncpy(buf + 0x35, familyName, 0x10);
+	strncpy(buf_record->name, name, sizeof(buf_record->name));
+	strncpy(buf_record->family_name, familyName, sizeof(buf_record->family_name));
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

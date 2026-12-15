@@ -66,15 +66,15 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 	}
 	off = entity * 0x21c;
 	cm_LastEntityId = *(int*) (gm_EntitySlotTable + off + 4);
-	strncpy(gm_EntitySlotTable + off + 0x30, (char*) cmd + 0x25, 0x10);
+	strncpy(gm_EntitySlotTable + off + 0x30, cmd->name, sizeof(cmd->name));
 	entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((gm_EntitySlotTable + off));
 	if (entry != 0) {
 		entry->f_0 = *(unsigned short*) (gm_EntitySlotTable + off + 0x50);
-		strncpy((char*) entry + 2, (char*) cmd + 0x35, 0x10);
-		strncpy(gm_EntitySlotTable + off + 0x40, (char*) cmd + 0x35, 0x10);
+		strncpy((char*) entry + 2, cmd->family_name, sizeof(cmd->family_name));
+		strncpy(gm_EntitySlotTable + off + 0x40, cmd->family_name, sizeof(cmd->family_name));
 		r2 = gm_LookupEntityRecordById(*(int*) (gm_EntitySlotTable + off + 0x60));
 		if (r2 != 0) {
-			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
+			strncpy(r2 + 0x40, cmd->family_name, sizeof(cmd->family_name));
 		}
 		entry->f_88.f32 = -1.0f;
 	}

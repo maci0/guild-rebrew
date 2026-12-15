@@ -2504,6 +2504,7 @@ seed_params = ["cm_ExProdObjekt:0"]
 struct_name = "CM_ALLOC_CLIENT_SPIELER_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
+existing_header = true
 stride = 0x9c
 tables = []
 table_addrs = []
@@ -2515,6 +2516,7 @@ seed_params = ["cm_ExAllocClientSpieler:0"]
 [records.cm_alloc_client_spieler_cmd.field_records]
 
 [records.cm_alloc_client_spieler_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "entity_id"
 "0x14" = "mother_id"
 "0x18" = "father_id"
@@ -2523,3 +2525,5 @@ seed_params = ["cm_ExAllocClientSpieler:0"]
 "0x1f" = "random_seed"
 "0x23" = "hair"
 "0x24" = "body"
+"0x25" = "name"
+"0x35" = "family_name"
