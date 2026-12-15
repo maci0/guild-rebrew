@@ -14,7 +14,7 @@ struct ALLOC_CHAR_RECORD {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
-extern unsigned int(__stdcall* imp_timeGetTime)(void);
+__declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
@@ -34,7 +34,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 		gm_NextEntityId = *(int*) (request + 0x10);
 	}
 	else {
-		*(int*) (request + 0x22) = imp_timeGetTime();
+		*(int*) (request + 0x22) = timeGetTime();
 	}
 	if (response != 0) {
 		response[0] = 2;
