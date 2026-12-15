@@ -9,7 +9,7 @@ int cm_ExClearEvidenceLink(CM_CLEAR_EVIDENCE_LINK_CMD* command, char* response)
 	int i;
 
 	for (i = 0; i < 0x800; i++) {
-		if (cm_CrimeEvidenceLinks[i].owner == command->f_14 && cm_CrimeEvidenceLinks[i].key == command->f_10) {
+		if (cm_CrimeEvidenceLinks[i].owner == command->owner_id && cm_CrimeEvidenceLinks[i].key == command->key) {
 			cm_CrimeEvidenceLinks[i].owner = -1;
 			cm_CrimeEvidenceLinks[i].key = -1;
 			if (response != 0) {

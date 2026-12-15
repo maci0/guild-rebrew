@@ -13,7 +13,7 @@ int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 	ENTITY_SLOT* entity_slot;
 	int candidate_health;
 
-	entity_slot = (ENTITY_SLOT*) gm_LookupEntityRecordById(cmd->f_10);
+	entity_slot = (ENTITY_SLOT*) gm_LookupEntityRecordById(cmd->entity_id);
 	if (result != 0) {
 		result[0] = 2;
 		result[1] = 0;
@@ -22,7 +22,7 @@ int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 	if (entity_slot == 0) {
 		return 1;
 	}
-	candidate_health = cmd->f_14 + entity_slot->f_194.s32;
+	candidate_health = cmd->health_delta + entity_slot->f_194.s32;
 	entity_slot->f_194.s32 = MIN(MAX(candidate_health, 0), 0x32);
 	if (result != 0) {
 		result[0] = 1;

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
-	unsigned short* s;
-	int id;
-	int arg;
-	int dir;
-	int pad;
+	unsigned short* special_object_slot;
+	int callback_arg0;
+	int callback_arg1;
+	int effect_direction;
+	int callback_done;
 } Req;
 /* SIZE 0x14 */
 
@@ -29,17 +29,17 @@ int ai_RunSecurityObject(char* e, int* p)
 	}
 	d = gm_LookupSpecialObject(*s);
 	if (d) {
-		r.s = s;
-		r.id = -1;
-		r.arg = -1;
-		r.dir = 0;
-		r.pad = 0;
+		r.special_object_slot = s;
+		r.callback_arg0 = -1;
+		r.callback_arg1 = -1;
+		r.effect_direction = 0;
+		r.callback_done = 0;
 		if (gm_UseSpecialObject(e, &r) == 1) {
-			if (r.dir == 1) {
+			if (r.effect_direction == 1) {
 				g_100993c = g_100991c * d[3];
 				return 0x22;
 			}
-			if (r.dir == -1) {
+			if (r.effect_direction == -1) {
 				g_100993c = g_100991c * d[3] * -0.5f;
 			}
 			return 0x22;

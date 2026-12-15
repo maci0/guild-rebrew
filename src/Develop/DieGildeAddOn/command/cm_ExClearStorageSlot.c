@@ -14,21 +14,21 @@ int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 	OBJECT_INSTANCE* container_object;
 	OBJECT_INSTANCE* stored_object;
 
-	request->f_10 = cm_ResolveSpecialEntityId(request, request->f_10);
-	if (gm_ResolveEntityById(0, (void**) (&container_object), 0, request->f_10) == 0) {
+	request->entity_id = cm_ResolveSpecialEntityId(request, request->entity_id);
+	if (gm_ResolveEntityById(0, (void**) (&container_object), 0, request->entity_id) == 0) {
 		return 1;
 	}
 	if (container_object->type.s16 != 0x2a && container_object->type.s16 != 0x116) {
 		return 1;
 	}
-	stored_object = gm_QueryEntities(container_object->children, 1, 0, request->f_14);
+	stored_object = gm_QueryEntities(container_object->children, 1, 0, request->item_id);
 	if (stored_object == 0) {
 		return 1;
 	}
 	if (stored_object->f_e != 1) {
 		return 1;
 	}
-	gm_RemoveObjectByType((void**) &container_object->children, request->f_14);
+	gm_RemoveObjectByType((void**) &container_object->children, request->item_id);
 	if (result != 0) {
 		*result = 1;
 	}

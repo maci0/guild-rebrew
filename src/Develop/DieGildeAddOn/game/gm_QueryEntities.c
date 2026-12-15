@@ -2,16 +2,16 @@
  * combination returns NULL without the LogMessageInternal call. */
 
 extern char* lpObjektePROT;
-extern int g_69938c;
-extern unsigned int g_699390;
-extern unsigned short g_699394;
+extern int gm_QueryFilterMaxId;
+extern unsigned int gm_QueryFilterOwner;
+extern unsigned short gm_QueryFilterType;
 extern unsigned char gm_QueryFilterState;
-extern unsigned char g_773d9a;
-extern unsigned char g_773d98;
-extern unsigned char g_773d99;
+extern unsigned char gm_QueryFilterFlag3;
+extern unsigned char gm_QueryFilterFlag1;
+extern unsigned char gm_QueryFilterFlag2;
 extern char gm_QueryActive;
-extern int g_773d94;
-extern int g_868058;
+extern int gm_QueryResultCount;
+extern int gm_QueryMatchCount;
 extern unsigned short* lpObjekteINST;
 extern unsigned short* gm_QueryCursor;
 
@@ -25,23 +25,23 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 	unsigned char flag1;
 	unsigned char flag2;
 
-	if ((*(int*)&lpObjektePROT) == 0) {
+	if ((*(int*) &lpObjektePROT) == 0) {
 		return (unsigned short*) 0;
 	}
 
-	g_69938c = 0x7fff;
-	g_699390 = 0xffffffff;
-	g_699394 = 0xffff;
+	gm_QueryFilterMaxId = 0x7fff;
+	gm_QueryFilterOwner = 0xffffffff;
+	gm_QueryFilterType = 0xffff;
 	gm_QueryFilterState = 0xff;
-	g_773d9a = 0;
+	gm_QueryFilterFlag3 = 0;
 
 	flag1 = 0;
-	g_773d98 = flag1;
+	gm_QueryFilterFlag1 = flag1;
 	flag2 = 0;
-	g_773d99 = flag2;
+	gm_QueryFilterFlag2 = flag2;
 	gm_QueryActive = 1;
-	g_773d94 = 0;
-	g_868058 = 0;
+	gm_QueryResultCount = 0;
+	gm_QueryMatchCount = 0;
 
 	if (arg_count > 0) {
 		arg_ptr = &arg_count;
@@ -52,16 +52,16 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 			switch (*(unsigned char*) arg_ptr) {
 			case 0:
 				arg_ptr++;
-				g_69938c = *(unsigned short*) arg_ptr;
+				gm_QueryFilterMaxId = *(unsigned short*) arg_ptr;
 				break;
 			case 1:
-				g_699390 = *(arg_ptr + 1);
+				gm_QueryFilterOwner = *(arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 2:
 				break;
 			case 3:
-				g_699394 = *(short*) (arg_ptr + 1);
+				gm_QueryFilterType = *(short*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 4:
@@ -69,7 +69,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 				arg_ptr++;
 				break;
 			case 5:
-				g_773d9a = 1;
+				gm_QueryFilterFlag3 = 1;
 				break;
 			case 6:
 				flag2 = 1;
@@ -81,14 +81,14 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 			i--;
 		} while (i != 0);
 
-		g_773d98 = flag1;
-		g_773d99 = flag2;
+		gm_QueryFilterFlag1 = flag1;
+		gm_QueryFilterFlag2 = flag2;
 
 		if (flag1 != 0) {
 			if (flag2 != 0) {
 				return (unsigned short*) 0;
 			}
-			container_id = (*(int*)&lpObjekteINST);
+			container_id = (*(int*) &lpObjekteINST);
 			goto query_tail;
 		}
 	}

@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 
 extern char lb_QuickChatBuffer[];
 extern char str_dollar_A[3];
@@ -21,11 +22,11 @@ int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 {
 	unsigned short* p;
 
-	p = gm_LookupEntityRecordById(command->f_10);
+	p = gm_LookupEntityRecordById(command->entity_id);
 	if (p == 0) {
 		return 1;
 	}
-	gm_SetEntityLevel(*p, command->f_14);
+	gm_SetEntityLevel(*p, command->level);
 	ch_AssignHeadIcon(p);
 	if (result != 0) {
 		result[0] = 1;
@@ -53,8 +54,9 @@ int cm_ExBroadcastChatMessage(char* cmd, char* result)
 			n++;
 			p = strstr(p + 2, str_dollar_A);
 		}
-		if (n > 5)
+		if (n > 5) {
 			lb_QuickChatBuffer[0] = 0;
+		}
 	}
 	for (i = 0; i < 8; i++) {
 		if (*(int*) (cmd + 0x10 + i * 4) == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {

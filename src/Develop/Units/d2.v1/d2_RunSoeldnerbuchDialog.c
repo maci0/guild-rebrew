@@ -63,19 +63,19 @@ typedef struct {
 /* SIZE 0xf8 */
 
 typedef struct {
-	int x;               /* +0x00 */
-	int y;               /* +0x04 */
-	unsigned char* obj;  /* +0x08 */
-	int icon;            /* +0x0c */
-	int bar;             /* +0x10 */
-	int label;           /* +0x14 */
-	int value;           /* +0x18 */
-	int x1c;             /* +0x1c */
-	unsigned char state; /* +0x20 */
+	int row_x;                    /* +0x00 */
+	int row_y;                    /* +0x04 */
+	unsigned char* entity_record; /* +0x08 */
+	int selection_element;        /* +0x0c */
+	int relation_gauge;           /* +0x10 */
+	int name_label;               /* +0x14 */
+	int value_label;              /* +0x18 */
+	int portrait_element;         /* +0x1c */
+	unsigned char row_state;      /* +0x20 */
 	char pad21[0x28 - 0x21];
-	int a[6]; /* +0x28 */
+	int extra_element_ids[6]; /* +0x28 */
 	char pad40[0x58 - 0x40];
-	int win; /* +0x58 */
+	int window_id; /* +0x58 */
 } Row;
 /* SIZE 0x5c */
 
@@ -278,8 +278,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 	f.tv3 = *(int*) (ADDR_1015F4C + n) / 2;
 	f.tv2 = *(int*) (ADDR_1015F50 + n) / 2;
 	for (i = 0; i < 12; i++) {
-		f.rows[i].obj = 0;
-		f.rows[i].icon = -1;
+		f.rows[i].entity_record = 0;
+		f.rows[i].selection_element = -1;
 	}
 
 	f.pIt = (int*) (winp + 0x22c);
@@ -299,32 +299,33 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			}
 		}
 		d2_SetForm(*f.pIt, 3);
-		f.rows[i].win = *f.pIt;
+		f.rows[i].window_id = *f.pIt;
 		f.tv = f.cnt % 2 * f.tv3 + 0x10;
-		f.rows[i].x = f.tv;
-		f.rows[i].y = f.cnt / 2 * f.tv2 + 0x11;
+		f.rows[i].row_x = f.tv;
+		f.rows[i].row_y = f.cnt / 2 * f.tv2 + 0x11;
 		f.tv = f.tv + 0x18;
-		f.rows[i].icon = d2_AddElementToWindow(f.tv, f.rows[i].y, 0x5db, *(int*) ADDR_772514);
+		f.rows[i].selection_element = d2_AddElementToWindow(f.tv, f.rows[i].row_y, 0x5db, *(int*) ADDR_772514);
 		if (i == 0) {
-			f.hRadio = d2_CreateRadioGroup(1, f.rows[i].icon);
+			f.hRadio = d2_CreateRadioGroup(1, f.rows[i].selection_element);
 		}
 		else {
-			d2_AddToRadioGroup(f.hRadio, f.rows[i].icon);
+			d2_AddToRadioGroup(f.hRadio, f.rows[i].selection_element);
 		}
 		f.tv -= 0x36;
-		f.rows[i].label =
-			d2_EqualizeWindowButtonWidths(f.tv, f.rows[i].y - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
-		GUI(f.rows[i].icon).value_05c = 1;
-		GUI(f.rows[i].label).width = 0xa0;
-		GUI(f.rows[i].label).value_06c = 1;
-		f.rows[i].value = d2_EqualizeWindowButtonWidths(f.tv, f.rows[i].y + 0x44, str_empty, *(int*) ADDR_772514);
-		f.rows[i].obj = 0;
-		GUI(f.rows[i].value).width = 0xa0;
-		GUI(f.rows[i].value).value_06c = 1;
-		f.rows[i].x1c = -1;
-		f.rows[i].bar = -1;
+		f.rows[i].name_label =
+			d2_EqualizeWindowButtonWidths(f.tv, f.rows[i].row_y - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
+		GUI(f.rows[i].selection_element).value_05c = 1;
+		GUI(f.rows[i].name_label).width = 0xa0;
+		GUI(f.rows[i].name_label).value_06c = 1;
+		f.rows[i].value_label =
+			d2_EqualizeWindowButtonWidths(f.tv, f.rows[i].row_y + 0x44, str_empty, *(int*) ADDR_772514);
+		f.rows[i].entity_record = 0;
+		GUI(f.rows[i].value_label).width = 0xa0;
+		GUI(f.rows[i].value_label).value_06c = 1;
+		f.rows[i].portrait_element = -1;
+		f.rows[i].relation_gauge = -1;
 		for (n = 0; n < 6; n++) {
-			((int*) f.rows[i].a)[n] = -1;
+			((int*) f.rows[i].extra_element_ids)[n] = -1;
 		}
 		i++;
 		f.cnt++;
@@ -362,7 +363,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 					gm_ConvertUnitsToAmount(n, gm_ActiveTownIndex),
 					gm_ActiveTownIndex
 				)) {
-				f.pIt = (int*) &f.rows[0].obj;
+				f.pIt = (int*) &f.rows[0].entity_record;
 				f.pg = f.cnt;
 				if (f.pg > 0) {
 					do {
@@ -413,7 +414,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		}
 		if (n > 0) {
 			for (i = 0; i < n; i++) {
-				f.rows[i].obj = 0;
+				f.rows[i].entity_record = 0;
 			}
 		}
 		f.nSlots = gm_CollectBuildingObjectSlots(building, f.slots);
@@ -430,7 +431,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				if (y >= n) {
 					break;
 				}
-				if (f.rows[y].obj == (unsigned char*) p) {
+				if (f.rows[y].entity_record == (unsigned char*) p) {
 					break;
 				}
 			}
@@ -441,8 +442,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				if (y >= n) {
 					break;
 				}
-				if (f.rows[y].obj == 0) {
-					f.rows[y].obj = (unsigned char*) p;
+				if (f.rows[y].entity_record == 0) {
+					f.rows[y].entity_record = (unsigned char*) p;
 					break;
 				}
 			}
@@ -454,19 +455,19 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			f.pg = f.cnt;
 			i = 0;
 			while (f.pg > 0) {
-				if (f.rows[i].obj != f.old[i].obj) {
-					if (f.rows[i].x1c != -1) {
-						d2_DestroyElement(f.rows[i].x1c);
-						f.rows[i].x1c = -1;
+				if (f.rows[i].entity_record != f.old[i].entity_record) {
+					if (f.rows[i].portrait_element != -1) {
+						d2_DestroyElement(f.rows[i].portrait_element);
+						f.rows[i].portrait_element = -1;
 					}
-					if (f.rows[i].bar != -1) {
-						d2_DestroyElement(f.rows[i].bar);
-						f.rows[i].bar = -1;
+					if (f.rows[i].relation_gauge != -1) {
+						d2_DestroyElement(f.rows[i].relation_gauge);
+						f.rows[i].relation_gauge = -1;
 					}
 					for (y = 0; y < 6; y++) {
-						if (f.rows[i].a[y] != -1) {
-							d2_DestroyElement(f.rows[i].a[y]);
-							f.rows[i].a[y] = -1;
+						if (f.rows[i].extra_element_ids[y] != -1) {
+							d2_DestroyElement(f.rows[i].extra_element_ids[y]);
+							f.rows[i].extra_element_ids[y] = -1;
 						}
 					}
 				}
@@ -482,18 +483,22 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		if (n > 0) {
 			r = f.rows;
 			do {
-				if (r->obj != 0) {
-					if (r->x1c == -1) {
-						d2_SetForm(r->win, 3);
-						r->x1c =
-							d2_AddElementToWindow(r->x + 0x1a, r->y, *(int*) (r->obj + 0x18c), *(int*) ADDR_772514);
-						gm_FormatEntityTitleAndName(*(unsigned short*) r->obj, 1, 1, f.txtNum);
-						d2_SetLabelText(r->label, f.txtNum);
-						GUI(r->label).value_06c = 1;
-						GUI(r->label).width = 0xa0;
-						r->bar = d2_AddWindowValueGauge(
-							r->x + 0xc,
-							r->y + 0x32,
+				if (r->entity_record != 0) {
+					if (r->portrait_element == -1) {
+						d2_SetForm(r->window_id, 3);
+						r->portrait_element = d2_AddElementToWindow(
+							r->row_x + 0x1a,
+							r->row_y,
+							*(int*) (r->entity_record + 0x18c),
+							*(int*) ADDR_772514
+						);
+						gm_FormatEntityTitleAndName(*(unsigned short*) r->entity_record, 1, 1, f.txtNum);
+						d2_SetLabelText(r->name_label, f.txtNum);
+						GUI(r->name_label).value_06c = 1;
+						GUI(r->name_label).width = 0xa0;
+						r->relation_gauge = d2_AddWindowValueGauge(
+							r->row_x + 0xc,
+							r->row_y + 0x32,
 							0x40,
 							0,
 							0x64,
@@ -501,13 +506,14 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 							0x42,
 							*(int*) ADDR_772514
 						);
-						r->state = 1;
-						GUI(r->bar).disabled = 1;
+						r->row_state = 1;
+						GUI(r->relation_gauge).disabled = 1;
 					}
-					if (r->bar != -1) {
-						f.tv = gm_GetEntityRelation(*(unsigned short*) ADDR_774970, *(unsigned short*) r->obj);
+					if (r->relation_gauge != -1) {
+						f.tv =
+							gm_GetEntityRelation(*(unsigned short*) ADDR_774970, *(unsigned short*) r->entity_record);
 						percent = (f.tv + 128.0) * 100.0;
-						d2_CreateGuiWindow(r->bar, 0, 0x64, (percent * 0.00392156862745098));
+						d2_CreateGuiWindow(r->relation_gauge, 0, 0x64, (percent * 0.00392156862745098));
 					}
 				}
 				else if (f.pg != 0 && ((char*) f.pg)[0xac] == 0x13 && *f.pIt != 0) {
@@ -522,24 +528,24 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 							}
 						}
 					}
-					r->state = 2;
-					d2_SetLabelText(r->label, f.txtWorker);
-					GUI(r->label).width = 0xa0;
-					GUI(r->label).height = 0x28;
+					r->row_state = 2;
+					d2_SetLabelText(r->name_label, f.txtWorker);
+					GUI(r->name_label).width = 0xa0;
+					GUI(r->name_label).height = 0x28;
 				}
 				else {
-					if (r->x1c != -1) {
-						d2_DestroyElement(r->x1c);
-						r->x1c = -1;
+					if (r->portrait_element != -1) {
+						d2_DestroyElement(r->portrait_element);
+						r->portrait_element = -1;
 					}
-					if (r->bar != -1) {
-						d2_DestroyElement(r->bar);
-						r->bar = -1;
+					if (r->relation_gauge != -1) {
+						d2_DestroyElement(r->relation_gauge);
+						r->relation_gauge = -1;
 					}
 					for (y = 0; y < 6; y++) {
-						if (r->a[y] != -1) {
-							d2_DestroyElement(r->a[y]);
-							r->a[y] = -1;
+						if (r->extra_element_ids[y] != -1) {
+							d2_DestroyElement(r->extra_element_ids[y]);
+							r->extra_element_ids[y] = -1;
 						}
 					}
 					{
@@ -553,11 +559,11 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 							}
 						}
 					}
-					r->state = 0;
-					d2_SetLabelText(r->label, f.txtDefault);
-					GUI(r->label).width = 0xa0;
-					GUI(r->label).height = 0x28;
-					d2_SetLabelText(r->value, str_empty);
+					r->row_state = 0;
+					d2_SetLabelText(r->name_label, f.txtDefault);
+					GUI(r->name_label).width = 0xa0;
+					GUI(r->name_label).height = 0x28;
+					d2_SetLabelText(r->value_label, str_empty);
 				}
 				r++;
 				f.pIt++;
@@ -565,7 +571,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			} while (f.tv3 != 0);
 		}
 
-		if (f.hB != -1 && f.hA != -1 && f.rows[f.hA].obj == 0) {
+		if (f.hB != -1 && f.hA != -1 && f.rows[f.hA].entity_record == 0) {
 			f.hA = -1;
 			f.hB = -1;
 			f.hC = -1;
@@ -579,7 +585,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			goto L870d;
 		}
 		for (i = 0; i < 12; i++) {
-			if (f.rows[i].icon != *(int*) ADDR_67D370) {
+			if (f.rows[i].selection_element != *(int*) ADDR_67D370) {
 				continue;
 			}
 			for (y = 0; y < 3; y++) {
@@ -590,7 +596,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			f.hB = -1;
 			f.hC = -1;
 			f.hD = -1;
-			if (f.rows[i].obj == 0) {
+			if (f.rows[i].entity_record == 0) {
 				n = gm_GetHireWage(
 					(unsigned char*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) (building + 0x27)
 
@@ -599,22 +605,22 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 					-1,
 					1
 				);
-				d2_SetForm(f.rows[i].win, 2);
-				f.hC = d2_GetWindowListItem(f.rows[i].win, 2, io_AppendText((char*) 0x1a22, n, (char*) 0x220));
+				d2_SetForm(f.rows[i].window_id, 2);
+				f.hC = d2_GetWindowListItem(f.rows[i].window_id, 2, io_AppendText((char*) 0x1a22, n, (char*) 0x220));
 			}
-			else if (f.rows[i].state == 1) {
-				d2_SetForm(f.rows[i].win, 2);
+			else if (f.rows[i].row_state == 1) {
+				d2_SetForm(f.rows[i].window_id, 2);
 				io_AppendText(str_dollar_C);
 				f.hB = d2_GetWindowListItem(
-					f.rows[i].win,
+					f.rows[i].window_id,
 					2,
-					io_AppendText((char*) 0x1a21, *(unsigned short*) f.rows[i].obj)
+					io_AppendText((char*) 0x1a21, *(unsigned short*) f.rows[i].entity_record)
 				);
-				if (*(f.rows[i].obj + 0x165) == f.ent[0x230]) {
+				if (*(f.rows[i].entity_record + 0x165) == f.ent[0x230]) {
 					f.hD = d2_GetWindowListItem(
-						f.rows[i].win,
+						f.rows[i].window_id,
 						2,
-						io_AppendText((char*) 0x1a25, *(unsigned short*) f.rows[i].obj)
+						io_AppendText((char*) 0x1a25, *(unsigned short*) f.rows[i].entity_record)
 					);
 				}
 			}
@@ -671,14 +677,14 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				f.msg.f2c = *(int*) ADDR_7F4C04;
 				f.msg.f30 = *(int*) ADDR_7F4C08;
 				f.msg.w34 = *(short*) ADDR_7F4C0C;
-				*(int*) &f.msg.b58 = *(int*) (f.rows[f.hA].obj + 4);
+				*(int*) &f.msg.b58 = *(int*) (f.rows[f.hA].entity_record + 4);
 				cm_SendCopyEntityData(&f.msg);
 				f.hA = -1;
 			}
 			goto L870d;
 		}
 		if (*(int*) ADDR_67D370 == f.hD && f.hA != -1) {
-			p = (char*) f.rows[f.hA].obj;
+			p = (char*) f.rows[f.hA].entity_record;
 			if (*(int*) (p + 0x174) < 4) {
 				io_FormatTextBuffer(f.text, (char*) 0x1a27, 4);
 				d2_ShowModalMessageBox(f.text, 0);

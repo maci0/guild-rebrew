@@ -5,10 +5,10 @@
 #pragma pack(push, 1)
 /* SIZE 0x9c */
 typedef struct CM_CLEAR_EVIDENCE_LINK_CMD {
-    unsigned char pad_0[0x10]; /* +0x000 */
-    int f_10; /* +0x010 */
-    int f_14; /* +0x014 */
-    unsigned char pad_18[0x84]; /* +0x018 */
+	unsigned char pad_0[0x10];  /* +0x000 */
+	int key;                    /* +0x010 */
+	int owner_id;               /* +0x014 */
+	unsigned char pad_18[0x84]; /* +0x018 */
 } CM_CLEAR_EVIDENCE_LINK_CMD;
 #pragma pack(pop)
 

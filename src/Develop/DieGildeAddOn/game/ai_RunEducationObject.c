@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
-	unsigned short* s;
-	int id;
-	int arg;
-	int dir;
-	int pad;
+	unsigned short* special_object_slot;
+	int callback_arg0;
+	int callback_arg1;
+	int effect_direction;
+	int callback_done;
 } Req;
 /* SIZE 0x14 */
 
@@ -29,17 +29,17 @@ int ai_RunEducationObject(char* entity, int* action)
 	}
 	objData = gm_LookupSpecialObject(*slot);
 	if (objData) {
-		req.s = slot;
-		req.id = -1;
-		req.arg = -1;
-		req.dir = 0;
-		req.pad = 0;
+		req.special_object_slot = slot;
+		req.callback_arg0 = -1;
+		req.callback_arg1 = -1;
+		req.effect_direction = 0;
+		req.callback_done = 0;
 		if (gm_UseSpecialObject(entity, &req) == 1) {
-			if (req.dir == 1) {
+			if (req.effect_direction == 1) {
 				g_10096ec = g_10096cc * objData[3];
 				return 0x1e;
 			}
-			if (req.dir == -1) {
+			if (req.effect_direction == -1) {
 				g_10096ec = -(g_10096cc * objData[3]);
 			}
 			return 0x1e;

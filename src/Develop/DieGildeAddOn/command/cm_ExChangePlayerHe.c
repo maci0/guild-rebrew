@@ -13,12 +13,17 @@ int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 {
 	ENTITY_SLOT* e;
 
-	e = gm_LookupEntityRecordById(x->f_10);
+	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(x->entity_id);
 	if (e == 0) {
 		ReportClientMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
 	}
 	if (e->entity_index.u16 != 0xffff) {
-		he_AssignActionSlot((struct BUILDING_RECORD*) e->home_building.s32, (char*) x->f_14, e->entity_index.u16, 0);
+		he_AssignActionSlot(
+			(struct BUILDING_RECORD*) e->home_building.s32,
+			(char*) x->scene_object,
+			e->entity_index.u16,
+			0
+		);
 	}
 	if (out != 0) {
 		out[0] = 1;

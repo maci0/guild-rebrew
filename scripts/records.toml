@@ -1310,6 +1310,11 @@ seed_params = ["cm_ExModifyHealth:0"]
 
 [records.cm_modify_health_cmd.field_records]
 
+[records.cm_modify_health_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "health_delta"
+
+
 # Inferred command view: cm_ExSetEntityLevel reads the payload written by cm_RequestSetEntityLevel.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_set_entity_level_cmd]
@@ -1324,6 +1329,11 @@ producer_functions = []
 seed_params = ["cm_ExSetEntityLevel:0"]
 
 [records.cm_set_entity_level_cmd.field_records]
+
+[records.cm_set_entity_level_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "level"
+
 
 # Inferred command view: cm_ExModifyEntityLevel reads the payload written by cm_RequestModifyEntityLevel.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
@@ -1401,6 +1411,11 @@ seed_params = ["cm_ExAssignResidence:0"]
 
 [records.cm_assign_residence_cmd.field_records]
 
+[records.cm_assign_residence_cmd.field_names]
+"0x10" = "building_id"
+"0x14" = "entity_id"
+
+
 # Inferred command view: cm_ExClearStorageSlot reads the payload written by cm_RequestClearLagerslot.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_clear_storage_slot_cmd]
@@ -1415,6 +1430,11 @@ producer_functions = []
 seed_params = ["cm_ExClearStorageSlot:0"]
 
 [records.cm_clear_storage_slot_cmd.field_records]
+
+[records.cm_clear_storage_slot_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "item_id"
+
 
 # Inferred command view: cm_ExChangePlayerHe reads the payload written by cm_RequestChangePlayerHe.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
@@ -1431,6 +1451,11 @@ seed_params = ["cm_ExChangePlayerHe:0"]
 
 [records.cm_change_player_he_cmd.field_records]
 
+[records.cm_change_player_he_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "scene_object"
+
+
 # Inferred command view: cm_ExClearEvidenceLink reads the payload written by cm_RequestClearEvidenceLink.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_clear_evidence_link_cmd]
@@ -1445,6 +1470,11 @@ producer_functions = []
 seed_params = ["cm_ExClearEvidenceLink:0"]
 
 [records.cm_clear_evidence_link_cmd.field_records]
+
+[records.cm_clear_evidence_link_cmd.field_names]
+"0x10" = "key"
+"0x14" = "owner_id"
+
 
 # Inferred command view: cm_ExLinkEvidence reads the payload written by cm_RequestLinkEvidence.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.

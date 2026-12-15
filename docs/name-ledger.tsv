@@ -6044,3 +6044,11 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLDTL.0x0067a218	s_67a218	str_d3_anim_CalculateAnimNormals	attested	high		Original GoldTL NUL-terminated literal, 29 bytes in .data.
 2026-12-15	GOLDTL.0x0067a238	s_67a238	str_d3_anim_CalculateAnimNormals_normals	attested	high		Original GoldTL NUL-terminated literal, 38 bytes in .data.
 2026-12-15	GOLDTL.0x0067a260	s_67a260	str_d3_anim_CalculateAnimNormals_points	attested	high		Original GoldTL NUL-terminated literal, 37 bytes in .data.
+2026-12-15	GOLDTL.0x0069938c	g_69938c	gm_QueryFilterMaxId	inferred	high	GOLD.0x0061a65c,GOLDDE.0x0064390c	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00699390	g_699390	gm_QueryFilterOwner	inferred	high	GOLD.0x0061a660,GOLDDE.0x00643910	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00699394	g_699394	gm_QueryFilterType	inferred	high	GOLD.0x0061a664,GOLDDE.0x00643914	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00773d94	g_773d94	gm_QueryResultCount	inferred	high	GOLD.0x006f1be4,GOLDDE.0x0071d0b4	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00773d98	g_773d98	gm_QueryFilterFlag1	inferred	high	GOLD.0x006f1be8,GOLDDE.0x0071d0b8	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00773d99	g_773d99	gm_QueryFilterFlag2	inferred	high	GOLD.0x006f1be9,GOLDDE.0x0071d0b9	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00773d9a	g_773d9a	gm_QueryFilterFlag3	inferred	high	GOLD.0x006f1bea,GOLDDE.0x0071d0ba	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x00868058	g_868058	gm_QueryMatchCount	inferred	high	GOLD.0x007e3f38,GOLDDE.0x008100f8	Existing client data identities; query writer and iterator use the same field.

@@ -6,8 +6,8 @@
 /* SIZE 0x9c */
 typedef struct CM_CLEAR_STORAGE_SLOT_CMD {
 	unsigned char pad_0[0x10];  /* +0x000 */
-	int f_10;                   /* +0x010 */
-	unsigned short f_14;        /* +0x014 */
+	int entity_id;              /* +0x010 */
+	unsigned short item_id;     /* +0x014 */
 	unsigned char pad_16[0x86]; /* +0x016 */
 } CM_CLEAR_STORAGE_SLOT_CMD;
 #pragma pack(pop)
