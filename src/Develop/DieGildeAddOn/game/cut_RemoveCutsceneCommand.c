@@ -8,27 +8,27 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
  * down and reports success into the result packet. */
 /* ADDRESS: GOLDTL 0x004cd500 */
 /* ADDRESS: GOLDDE 0x004bace0 */
-int cut_RemoveCutsceneCommand(int* cmd, unsigned char* result)
+int cut_RemoveCutsceneCommand(int* command, unsigned char* result)
 {
-	unsigned char* rec;
-	int h;
-	ENTITY_SLOT* p;
-	int i;
+	unsigned char* cutscene;
+	int participant_id;
+	ENTITY_SLOT* participant;
+	int participant_index;
 
-	rec = cut_FindCutsceneById(*(int*) ((char*) cmd + 0x10));
-	if (rec == 0) {
+	cutscene = cut_FindCutsceneById(*(int*) ((char*) command + 0x10));
+	if (cutscene == 0) {
 		return 1;
 	}
-	for (i = 0; i < (int) rec[0x30]; i++) {
-		h = *(int*) (rec + 0x34 + i * 4);
-		if (h != -1) {
-			p = gm_LookupEntityRecordById(h);
-			if (p != 0 && p->cutscene_id == *(int*) rec) {
-				p->cutscene_id = -1;
+	for (participant_index = 0; participant_index < (int) cutscene[0x30]; participant_index++) {
+		participant_id = *(int*) (cutscene + 0x34 + participant_index * 4);
+		if (participant_id != -1) {
+			participant = gm_LookupEntityRecordById(participant_id);
+			if (participant != 0 && participant->cutscene_id == *(int*) cutscene) {
+				participant->cutscene_id = -1;
 			}
 		}
 	}
-	cut_FreeCutscene(*(int*) ((char*) cmd + 0x10));
+	cut_FreeCutscene(*(int*) ((char*) command + 0x10));
 	if (result != 0) {
 		result[0] = 1;
 		result[1] = 0;
