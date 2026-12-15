@@ -50,7 +50,7 @@ void he_StartDuellChallenge(char* t)
 		(secondEntity->f_1c8.s32 & 0x200)) {
 		*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) t)->f_84 = cm_SendSetHE(-1, t);
+		((HE_ACTION_RECORD*) t)->pending_command_id = cm_SendSetHE(-1, t);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) t)->f_b4.s32 != 0) {

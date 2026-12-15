@@ -45,10 +45,11 @@ void he_RunAction53(char* e)
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84) == 0) {
+	if (((HE_ACTION_RECORD*) e)->pending_command_id != -1 &&
+		cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->pending_command_id) == 0) {
 		return;
 	}
-	((HE_ACTION_RECORD*) e)->f_84 = -1;
+	((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 	if (a == 0) {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 		cm_SendSetHE(-1, e);
@@ -87,5 +88,5 @@ void he_RunAction53(char* e)
 		return;
 	}
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }

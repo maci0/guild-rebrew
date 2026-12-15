@@ -92,11 +92,11 @@ void he_RunUeberfall(char* obj)
 	int v11;
 	unsigned char mode;
 
-	code = ((HE_ACTION_RECORD*) obj)->f_84;
+	code = ((HE_ACTION_RECORD*) obj)->pending_command_id;
 	if (code != -1 && !cm_GetCommandStatus(code)) {
 		return;
 	}
-	((HE_ACTION_RECORD*) obj)->f_84 = -1;
+	((HE_ACTION_RECORD*) obj)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) obj)->action_state) {
 	case 0:
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
@@ -119,7 +119,7 @@ void he_RunUeberfall(char* obj)
 				*(unsigned int*) (obj + 0xe4) /= count;
 			}
 			else {
-				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 				((HE_ACTION_RECORD*) obj)->f_e4 = 0;
 				return;
 			}
@@ -136,7 +136,7 @@ void he_RunUeberfall(char* obj)
 		}
 		cur = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_dc.s32);
 		if (cur == 0) {
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(1, obj);
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->f_e0 = *(int*) cur;
@@ -364,7 +364,7 @@ label_56b858:
 		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, limit, 0);
 		return;
 	}
-	((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+	((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 	return;
 #if defined(REBREW_GOLD)
 #undef gm_GameTime

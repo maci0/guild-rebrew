@@ -1,8 +1,7 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
@@ -23,5 +22,5 @@ void he_StartElectionCampaign(char* p)
 	*(int*) (p + 0xb6) = 0;
 	((HE_ACTION_RECORD*) p)->f_b4.s16 = (gm_RandomMod(4) + 0x13);
 	((HE_ACTION_RECORD*) p)->f_c0 = 1;
-	((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(0, (unsigned char*) p);
+	((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(0, (unsigned char*) p);
 }

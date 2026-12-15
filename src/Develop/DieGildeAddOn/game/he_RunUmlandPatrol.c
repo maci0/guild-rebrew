@@ -84,7 +84,7 @@ void he_RunUmlandPatrol(char* obj)
 				iter += 4;
 			}
 			gm_AddTime(time, 0, 5, 0);
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(1, obj);
 			return;
 		case 1:
 			iter = obj + 0x8c;
@@ -93,7 +93,7 @@ void he_RunUmlandPatrol(char* obj)
 				if (rec != 0 && *(int*) (rec + 0x184) != 0) {
 					if (*(int*) (*(char**) (rec + 0x184) + 0x128) != 0) {
 						gm_AddTime(time, 0, 4, 0);
-						((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
+						((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(1, obj);
 						return;
 					}
 				}
@@ -102,14 +102,14 @@ void he_RunUmlandPatrol(char* obj)
 			}
 			*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
 			gm_AddTime(time, 0, 0xa, 0);
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
 			return;
 		case 2:
 			stamp = *(pos14_7f4c00*) (obj + 0x44);
 			gm_AddTime(&stamp, 0x18, 0, 0);
 			if (gm_CompareGameTime(&gm_GameTime, &stamp) > 0) {
 				gm_AddTime(time, 0, 2, 0);
-				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
+				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, obj);
 				return;
 			}
 			found = he_StartHandlungSearch(1, 0, 0x48);
@@ -173,7 +173,7 @@ void he_RunUmlandPatrol(char* obj)
 					((HE_ACTION_RECORD*) obj)->f_d8 = cm_EnqueueStagedPacket(msg);
 					((HE_ACTION_RECORD*) obj)->action_state = 3;
 					gm_AddTime(time, 0, 0xa, 0);
-					((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(3, obj);
+					((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(3, obj);
 					return;
 				}
 			}
@@ -188,29 +188,29 @@ void he_RunUmlandPatrol(char* obj)
 					he_CharacterBehavior(obj, (int) pos);
 				}
 			}
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
 			return;
 		case 3:
 			gm_AddTime(time, 0, 1, 0);
 			if (((int (*)(short)) cm_GetCommandStatus)(((HE_ACTION_RECORD*) obj)->f_d8) == 0) {
-				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(3, obj);
+				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(3, obj);
 				return;
 			}
 			rec = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_d8);
 			if (!(rec != 0)) {
 				((HE_ACTION_RECORD*) obj)->f_d4 = *(int*) rec;
-				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(4, obj);
+				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(4, obj);
 				return;
 			}
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, (obj));
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, (obj));
 			return;
 		case 4:
 			gm_AddTime(time, 0, 5, 0);
 			if (cut_FindCutsceneById(((HE_ACTION_RECORD*) obj)->f_d4) != 0) {
-				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(4, obj);
+				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(4, obj);
 				return;
 			}
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, obj);
 			return;
 		case 5:
 			iter = obj + 0x8c;
@@ -236,7 +236,7 @@ void he_RunUmlandPatrol(char* obj)
 				he_FreeAction(obj);
 				return;
 			}
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 

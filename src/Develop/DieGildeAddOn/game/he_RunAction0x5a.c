@@ -20,7 +20,7 @@ void he_RunAction0x5a(char* a0)
 				if ((((HE_ACTION_RECORD*) a0)->flags.u8 & 2) != 0) {
 					*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 					gm_AddTime((unsigned int*) (a0 + 0x52), 0, 2, 0);
-					((HE_ACTION_RECORD*) a0)->f_84 = cm_SendSetHE(-1, a0);
+					((HE_ACTION_RECORD*) a0)->pending_command_id = cm_SendSetHE(-1, a0);
 				}
 			}
 		}

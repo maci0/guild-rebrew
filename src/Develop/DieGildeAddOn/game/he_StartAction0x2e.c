@@ -1,10 +1,10 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_empty[];
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+#include "Develop/client_types.h"
 
 #pragma pack(push, 1)
 typedef struct {
@@ -37,7 +37,7 @@ void he_StartAction0x2e(char* entity)
 
 	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_ac.s32);
 	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_b0);
-	((HE_ACTION_RECORD*) entity)->f_84 = -1;
+	((HE_ACTION_RECORD*) entity)->pending_command_id = -1;
 	if ((entity[0x78] & 2) == 0) {
 		return;
 	}

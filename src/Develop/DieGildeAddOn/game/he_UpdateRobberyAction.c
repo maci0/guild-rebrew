@@ -73,7 +73,7 @@ void he_UpdateRobberyAction(char* action)
 	} while (i < 4);
 	if (n == 4) {
 		gm_AddTime(action + 0x52, 0, 1, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) action)->action_state == -2) {
@@ -149,7 +149,7 @@ void he_UpdateRobberyAction(char* action)
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 		sprintf(text, str_GOTO_START_i, ent->entity_id.s32);
 		return;
 	case 0:
@@ -158,7 +158,7 @@ void he_UpdateRobberyAction(char* action)
 		ent0:
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 1, 0);
-			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 			return;
 		}
 		memberPtr = action + 0xc4;
@@ -179,7 +179,7 @@ void he_UpdateRobberyAction(char* action)
 		sprintf(text, str_GOTO_TARGET_i, ent->entity_id.s32);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(2, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(2, action);
 		return;
 	case 2:
 		i = 0;
@@ -196,7 +196,7 @@ void he_UpdateRobberyAction(char* action)
 		} while (i < 4);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(3, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(3, action);
 		return;
 	case 0x400:
 		memberPtr = action + 0xc4;
@@ -206,7 +206,7 @@ void he_UpdateRobberyAction(char* action)
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
 				if (actor != 0 && actor->f_184.s32 != 0 && *(int*) (actor->f_184.s32 + 0x128) != 0) {
 					gm_AddTime(action + 0x52, 0, 4, 0);
-					((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(0x400, action);
+					((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0x400, action);
 					return;
 				}
 			}
@@ -216,7 +216,7 @@ void he_UpdateRobberyAction(char* action)
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		((HE_ACTION_RECORD*) action)->f_d4 = -1;
 		gm_AddTime(action + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(3, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(3, action);
 		return;
 	case 3:
 		i = ((HE_ACTION_RECORD*) action)->f_d8;
@@ -224,7 +224,7 @@ void he_UpdateRobberyAction(char* action)
 			if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_GameTime) > 0x1e0) {
 				*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 				gm_AddTime(action + 0x52, 0, 2, 0);
-				((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(1, action);
+				((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
 				return;
 			}
 			ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4 + ((HE_ACTION_RECORD*) action)->f_d8 * 4));
@@ -232,7 +232,7 @@ void he_UpdateRobberyAction(char* action)
 			if (ent == 0) {
 				*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 				gm_AddTime(action + 0x52, 0, 2, 0);
-				((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(1, action);
+				((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
 				return;
 			}
 			memberPtr = action + 0xc4;
@@ -259,21 +259,21 @@ void he_UpdateRobberyAction(char* action)
 			}
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 2, 0);
-			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(2, action);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(2, action);
 			sprintf(text, str_GOTO_NEXT_i, ent->entity_id.s32);
 			return;
 		}
 		if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_GameTime) > 0x1e0) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 2, 0);
-			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(1, action);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
 			return;
 		}
 		((HE_ACTION_RECORD*) action)->f_d8 = 0;
 		action[0xdc] = (action[0xdc] + 1);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(0, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0, action);
 		return;
 	default:
 		return;

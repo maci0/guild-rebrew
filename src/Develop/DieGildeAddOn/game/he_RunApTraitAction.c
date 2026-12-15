@@ -37,10 +37,11 @@ void he_RunApTraitAction(char* t)
 	if (t[0x78] & 4) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) t)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) t)->f_84) == 0) {
+	if (((HE_ACTION_RECORD*) t)->pending_command_id != -1 &&
+		cm_GetCommandStatus(((HE_ACTION_RECORD*) t)->pending_command_id) == 0) {
 		return;
 	}
-	((HE_ACTION_RECORD*) t)->f_84 = -1;
+	((HE_ACTION_RECORD*) t)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) t)->action_state) {
 	case 0:
 		e = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) t)->house]);

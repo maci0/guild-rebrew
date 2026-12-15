@@ -34,11 +34,12 @@ void he_RunKredit(int loanEvent)
 	int n;
 	int time;
 
-	if (((HE_ACTION_RECORD*) loanEvent)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) loanEvent)->f_84)) {
+	if (((HE_ACTION_RECORD*) loanEvent)->pending_command_id != -1 &&
+		!cm_GetCommandStatus(((HE_ACTION_RECORD*) loanEvent)->pending_command_id)) {
 		return;
 	}
 	n = ((HE_ACTION_RECORD*) loanEvent)->action_state;
-	((HE_ACTION_RECORD*) loanEvent)->f_84 = -1;
+	((HE_ACTION_RECORD*) loanEvent)->pending_command_id = -1;
 	if (n < -2) {
 		return;
 	}
@@ -54,7 +55,7 @@ void he_RunKredit(int loanEvent)
 				if (!n) {
 					io_FormatTextBuffer(buf, 0x18e7, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
 					he_PostEntityMessage(slot->entity_id.s32, -1, buf, 0, 0x5ff, 0);
-					((HE_ACTION_RECORD*) loanEvent)->f_84 = cm_SendSetHE(-1, loanEvent);
+					((HE_ACTION_RECORD*) loanEvent)->pending_command_id = cm_SendSetHE(-1, loanEvent);
 					return;
 				}
 				f = (((HE_ACTION_RECORD*) loanEvent)->f_b4.s32 * (((HE_ACTION_RECORD*) loanEvent)->f_c0 * dbl_0_01));

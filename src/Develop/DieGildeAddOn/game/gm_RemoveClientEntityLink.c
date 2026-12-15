@@ -1,6 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 int cm_SendSetHE(int a, char* q);
 int d3_GetContextIndex(int x);
@@ -20,7 +19,7 @@ void gm_RemoveClientEntityLink(char* p)
 	save = d3_CurrentContextIndex;
 	q = *(char**) (p + 0x24);
 	if (q != 0 && (q[0x78] & 2)) {
-		((HE_ACTION_RECORD*) q)->f_84 = cm_SendSetHE(-1, q);
+		((HE_ACTION_RECORD*) q)->pending_command_id = cm_SendSetHE(-1, q);
 	}
 	r = *(char**) (p + 0x3b);
 	if (r != 0) {

@@ -1,11 +1,10 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int size;
 	int c;
@@ -55,7 +54,7 @@ void d2_StartEntfuehrungDialog(char* building)
 				d2_ShowModalMessageBox(g_14aba0c, 0);
 				return;
 			}
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(-1, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(-1, p);
 		}
 	}
 	memset(&req, 0, sizeof(req));
@@ -63,7 +62,7 @@ void d2_StartEntfuehrungDialog(char* building)
 	req.a = 0;
 	req.size = 0x400;
 	req.kind = 6;
-	req.c = (*(int*)&gm_TargetPersonTypeMask);
+	req.c = (*(int*) &gm_TargetPersonTypeMask);
 	req.d = gm_TargetPersonFilter;
 	io_FormatTextBuffer(text, 0x19b8);
 	d2_InitPlayerBar(building, 0);

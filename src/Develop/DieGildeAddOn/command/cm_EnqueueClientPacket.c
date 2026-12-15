@@ -45,13 +45,13 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	}
 	cm_CommandTick = n;
 	*p = *queuedInput;
-	p->crc = ahm_GetCommandPayloadSize((unsigned char*) p);
-	p->flag = 0;
-	p->seq = seq;
-	p->cur = cm_CommandTick;
-	p->nextseq = 0;
+	p->packet_size = ahm_GetCommandPayloadSize((unsigned char*) p);
+	p->sender_connection_slot = 0;
+	p->status_slot_index = seq;
+	p->command_tick = cm_CommandTick;
+	p->next_fragment_tick = 0;
 	if (queuedInput->type == 0x20 && queuedInput->data[0] == 0xe) {
-		cm_LastSyncCount = p->cur;
+		cm_LastSyncCount = p->command_tick;
 	}
 	cm_CommandStatusQueue[seq].status = 0;
 	cm_CommandStatusQueue[seq].sequence_id = seq;
@@ -69,7 +69,7 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	}
 	p->next = 0;
 	if (cm_StagedRawPacketLen != 0) {
-		p->nextseq = cm_FlushPendingDataPackets();
+		p->next_fragment_tick = cm_FlushPendingDataPackets();
 	}
 	return seq;
 }

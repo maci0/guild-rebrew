@@ -83,7 +83,7 @@ void he_RunCityPopulationEvent(char* p)
 		((HE_ACTION_RECORD*) p)->f_ac.s32 = 0;
 		*(float*) (p + 0xb0) = *(float*) (p + 0xb0) * 0.0f;
 		gm_AddTime(p + 0x52, 0, 0, 5);
-		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
+		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(1, p);
 		return;
 	case 1:
 		gm_GetCityStatsSummary((char*) ts);
@@ -93,13 +93,13 @@ void he_RunCityPopulationEvent(char* p)
 		gm_AddTime(p + 0x52, 1, 0, 0);
 		if (ts[3] < 0.1) {
 			*(float*) (p + 0xb0) = (2.0f - ts[9]) * *(float*) (p + 0xb0);
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(2, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(2, p);
 			return;
 		}
 		else if (0.3 < ts[3]) {
 			*(float*) (p + 0xb0) = fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
 			((HE_ACTION_RECORD*) p)->f_b4.f32 = fabs(((HE_ACTION_RECORD*) p)->f_b4.f32);
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(6, p);
 			return;
 		}
 		COPY_UI(p);
@@ -111,7 +111,7 @@ void he_RunCityPopulationEvent(char* p)
 		inc_anim7:
 			((HE_ACTION_RECORD*) p)->f_58 += 1;
 		anim7:
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(7, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(7, p);
 			return;
 		}
 		f = gm_RandomFloat01();
@@ -121,13 +121,13 @@ void he_RunCityPopulationEvent(char* p)
 				cm_RequestAllocSpieler(0xff, idx, idx, gm_RandomMod(0xc) + 0xf, -1, 0, 0, 2);
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(3, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(3, p);
 			return;
 		}
 		*(float*) (p + 0xb0) -= ((HE_ACTION_RECORD*) p)->f_b4.f32;
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);
-		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(2, p);
+		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(2, p);
 		return;
 	case 3: {
 		int n;
@@ -139,13 +139,13 @@ void he_RunCityPopulationEvent(char* p)
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_b8) == 0) {
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(3, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(3, p);
 			return;
 		}
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_b8) == 2) {
 			gm_AddTime(p + 0x52, 1, 0, 0);
 			((HE_ACTION_RECORD*) p)->f_b8 = idx;
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(6, p);
 			return;
 		}
 		idx = (int) cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_b8);
@@ -155,7 +155,7 @@ void he_RunCityPopulationEvent(char* p)
 		if (obj == 0) {
 			gm_AddTime(p + 0x52, 1, 0, 0);
 			((HE_ACTION_RECORD*) p)->f_b8 = -1;
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(6, p);
 			return;
 		}
 		found = 0;
@@ -189,7 +189,7 @@ void he_RunCityPopulationEvent(char* p)
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);
 		((HE_ACTION_RECORD*) p)->f_ac.s32 += 1;
-		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
+		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(1, p);
 		return;
 	}
 	case 6: {
@@ -221,13 +221,13 @@ void he_RunCityPopulationEvent(char* p)
 			((HE_ACTION_RECORD*) p)->f_b8 = idx;
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0x1e, 0);
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(1, p);
 			return;
 		}
 		*(float*) (p + 0xb0) -= ((HE_ACTION_RECORD*) p)->f_b4.f32;
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);
-		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
+		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(6, p);
 		return;
 	}
 	case 7: {
@@ -281,13 +281,13 @@ void he_RunCityPopulationEvent(char* p)
 			((HE_ACTION_RECORD*) p)->f_58 = 0;
 			((HE_ACTION_RECORD*) p)->f_52 += 1;
 			((HE_ACTION_RECORD*) p)->f_56.s16 = 6;
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(0, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(0, p);
 			return;
 		}
 		if (((HE_ACTION_RECORD*) p)->f_56.u16 < 0xf) {
 			COPY_UI(p);
 			((HE_ACTION_RECORD*) p)->f_58 += 1;
-			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(0, p);
+			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(0, p);
 			return;
 		}
 		goto anim7;

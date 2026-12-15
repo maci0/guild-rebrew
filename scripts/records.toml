@@ -639,6 +639,7 @@ skip_files = [
 
 [records.he_action.field_names]
 "0x70" = "action_state"
+"0x84" = "pending_command_id"
 "0x88" = "event_gfx_slot"
 
 [[records.he_action.name_sources]]

@@ -24,13 +24,14 @@ int cm_ReassembleQueuedCommand(CLIENT_QUEUED_PACKET* request)
 	CLIENT_QUEUED_PACKET* previous;
 	int offset;
 
-	if (!request->nextseq) {
+	if (!request->next_fragment_tick) {
 		return 0;
 	}
 	part = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
 	while (part) {
-		if (part->flag == request->flag && part->cur == request->nextseq) {
-			request->nextseq = 0;
+		if (part->sender_connection_slot == request->sender_connection_slot &&
+			part->command_tick == request->next_fragment_tick) {
+			request->next_fragment_tick = 0;
 			break;
 		}
 		part = part->next;
@@ -52,18 +53,19 @@ int cm_ReassembleQueuedCommand(CLIENT_QUEUED_PACKET* request)
 		if (!part) {
 			return 0;
 		}
-		while (part->flag != previous->flag || part->cur != previous->nextseq) {
+		while (part->sender_connection_slot != previous->sender_connection_slot ||
+			   part->command_tick != previous->next_fragment_tick) {
 			part = part->next;
 			if (!part) {
 				return 0;
 			}
 		}
-		previous->nextseq = 0;
+		previous->next_fragment_tick = 0;
 		previous = part;
 		memcpy(cm_IncomingPacketData + offset, part->data, 128);
 		part->type = 0;
 		offset += 128;
 	}
-	part->nextseq = 0;
+	part->next_fragment_tick = 0;
 	return cm_ReassembledCommandLen;
 }

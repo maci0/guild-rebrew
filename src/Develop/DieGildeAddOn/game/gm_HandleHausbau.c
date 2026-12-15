@@ -133,11 +133,11 @@ void gm_HandleHausbau(char* a0)
 	buildAction = (int) a0;
 	savedContext = d3_CurrentContextIndex;
 	v15 = 0;
-	if (((HE_ACTION_RECORD*) buildAction)->f_84 != -1 &&
-		!cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_84)) {
+	if (((HE_ACTION_RECORD*) buildAction)->pending_command_id != -1 &&
+		!cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->pending_command_id)) {
 		return;
 	}
-	((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
+	((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 	v8 = ((HE_ACTION_RECORD*) buildAction)->action_state + 2;
 	switch (v8) {
 	case 2:
@@ -161,7 +161,7 @@ void gm_HandleHausbau(char* a0)
 			}
 			else {
 			LfailB:
-				((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+				((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 				return;
 			}
 		}
@@ -169,12 +169,12 @@ void gm_HandleHausbau(char* a0)
 			((HE_ACTION_RECORD*) buildAction)->f_cc.s32 =
 				gm_DebitCityTreasury(((HE_ACTION_RECORD*) buildAction)->f_b4.s32);
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_84 =
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id =
 			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 3:
-		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 		if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 4) {
 			break;
 		}
@@ -182,10 +182,10 @@ void gm_HandleHausbau(char* a0)
 			break;
 		}
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_cc.s32) == 2) {
-			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			return;
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_84 =
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id =
 			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
@@ -200,12 +200,12 @@ void gm_HandleHausbau(char* a0)
 			1
 		);
 		((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = v13;
-		((HE_ACTION_RECORD*) buildAction)->f_84 =
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id =
 			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 5:
-		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 		if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 4) {
 			break;
 		}
@@ -221,15 +221,15 @@ void gm_HandleHausbau(char* a0)
 			((HE_ACTION_RECORD*) buildAction)->f_10 = ((BUILDING_RECORD*) v15)->entity_id.s32;
 		}
 		else {
-			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			return;
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_84 =
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id =
 			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 6:
-		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!v15) {
 			((HE_ACTION_RECORD*) buildAction)->action_state = -1;
@@ -243,7 +243,7 @@ void gm_HandleHausbau(char* a0)
 			(void*) buildAction
 		);
 		if (!v8) {
-			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
@@ -265,11 +265,11 @@ void gm_HandleHausbau(char* a0)
 		return;
 
 	case 7:
-		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 		d3_SelectSceneContext(0, 1);
 		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!v15 || !lc_GetGebaeudeBauplatz(v16, (int) v15)) {
-			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
@@ -294,7 +294,7 @@ void gm_HandleHausbau(char* a0)
 			v11 += 0xa9;
 		} while (v11 < 0xa900);
 		if (!v13) {
-			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
@@ -324,7 +324,7 @@ void gm_HandleHausbau(char* a0)
 		return;
 
 	case 8:
-		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
+		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 0x14, 0);
 		if (((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0]) {
 			break;
@@ -332,7 +332,7 @@ void gm_HandleHausbau(char* a0)
 		d3_SelectSceneContext(0, 1);
 		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!lc_GetGebaeudeBauplatz(v16, (int) v15)) {
-			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
+			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}

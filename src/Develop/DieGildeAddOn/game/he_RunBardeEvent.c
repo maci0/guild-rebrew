@@ -48,10 +48,11 @@ void he_RunBardeEvent(char* obj)
 		he_FreeAction(obj);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) obj)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->f_84) == 0) {
+	if (((HE_ACTION_RECORD*) obj)->pending_command_id != -1 &&
+		cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->pending_command_id) == 0) {
 		return;
 	}
-	((HE_ACTION_RECORD*) obj)->f_84 = -1;
+	((HE_ACTION_RECORD*) obj)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) obj)->action_state) {
 	case 0:
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
@@ -66,7 +67,7 @@ void he_RunBardeEvent(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_56.u16 = 10;
 		((HE_ACTION_RECORD*) obj)->f_58 = 0;
 		cm_SendSetHE(1, obj);
-		((HE_ACTION_RECORD*) obj)->f_84 = -1;
+		((HE_ACTION_RECORD*) obj)->pending_command_id = -1;
 		return;
 	case 1:
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
@@ -83,7 +84,7 @@ void he_RunBardeEvent(char* obj)
 			he_PostEntityMessage(*(int*) (j + 2), ((HE_ACTION_RECORD*) obj)->serial, buf, 0, 0x601, (void*) &str_empty);
 		}
 		gm_AddTime(obj + 0x52, 0, 5, 0);
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
 		return;
 	case 2:
 		base = (int*) (obj + 0x52);
@@ -144,9 +145,9 @@ void he_RunBardeEvent(char* obj)
 			((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 = 0;
 		}
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(0, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(0, obj);
 		}
-		((HE_ACTION_RECORD*) obj)->f_84 = -1;
+		((HE_ACTION_RECORD*) obj)->pending_command_id = -1;
 		return;
 	}
 }

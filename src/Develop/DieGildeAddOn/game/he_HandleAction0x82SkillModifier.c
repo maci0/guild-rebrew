@@ -13,7 +13,7 @@ void he_HandleAction0x82SkillModifier(char* u)
 			return;
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+		((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 	}
 	else {
 		he_FreeAction(u);

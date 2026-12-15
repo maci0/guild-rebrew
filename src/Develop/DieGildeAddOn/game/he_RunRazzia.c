@@ -70,10 +70,11 @@ void he_RunRazzia(char* e)
 		n = 1;
 		((HE_ACTION_RECORD*) e)->action_state = 1;
 	}
-	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84)) {
+	if (((HE_ACTION_RECORD*) e)->pending_command_id != -1 &&
+		!cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->pending_command_id)) {
 		return;
 	}
-	((HE_ACTION_RECORD*) e)->f_84 = -1;
+	((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		if (!e[0x78] & 2) {
@@ -115,7 +116,7 @@ void he_RunRazzia(char* e)
 			} while (i != 0);
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(2, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(2, e);
 			return;
 		}
 	case 1:
@@ -163,7 +164,7 @@ void he_RunRazzia(char* e)
 				he_FreeAction(e);
 				return;
 			}
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			return;
 		}
 	case 2:
@@ -197,10 +198,10 @@ void he_RunRazzia(char* e)
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 			if (s) {
-				((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(3, e);
+				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
 				return;
 			}
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(2, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(2, e);
 			return;
 		}
 	case 3:
@@ -416,5 +417,5 @@ void he_RunRazzia(char* e)
 label_54e513:
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }

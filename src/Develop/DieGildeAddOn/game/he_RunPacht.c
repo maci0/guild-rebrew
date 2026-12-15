@@ -87,7 +87,7 @@ void he_RunPacht(char* e)
 		(((HE_ACTION_RECORD*) e)->f_52)++;
 		((HE_ACTION_RECORD*) e)->f_56.s16 = 0xd;
 		((HE_ACTION_RECORD*) e)->f_58 = 0x1e;
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(1, e);
 		return;
 	case 1:
 		memset(L.ids, 0xff, sizeof(L.ids));
@@ -162,7 +162,7 @@ void he_RunPacht(char* e)
 		}
 		*(Pos_554b90*) (e + 0x52) = gm_GameTime;
 		gm_AddTime(0x52 + e, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	}
 }

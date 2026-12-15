@@ -22,15 +22,16 @@ void he_HandleAction0x2e(char* u)
 		if (u[0x78] & 4) {
 			return;
 		}
-		if (((HE_ACTION_RECORD*) u)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_84) == 0) {
+		if (((HE_ACTION_RECORD*) u)->pending_command_id != -1 &&
+			cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->pending_command_id) == 0) {
 			return;
 		}
-		((HE_ACTION_RECORD*) u)->f_84 = -1;
+		((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 		a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (b == 0 || a == 0) {
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
 		}
 		if (((HE_ACTION_RECORD*) u)->action_state != 0) {
@@ -42,7 +43,7 @@ void he_HandleAction0x2e(char* u)
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+		((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 	}
 	else {
 		he_FreeAction(u);

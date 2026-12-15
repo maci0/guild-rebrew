@@ -41,7 +41,7 @@ void he_StartHauchDesVerfalls(char* e)
 					0
 				);
 			}
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			he_FreeAction(e);
 			return;
 		}

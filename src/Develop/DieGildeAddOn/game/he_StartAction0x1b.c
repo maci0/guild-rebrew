@@ -75,7 +75,7 @@ void he_StartGebVerkaufen(char* u)
 					cm_RequestMoveCredits(h->entity_id, e->entity_id.s32, gm_ActiveTownIndex, v);
 				}
 			}
-			((HE_ACTION_RECORD*) u)->f_84 = -1;
+			((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 			return;
 		}
 	}

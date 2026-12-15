@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/Units/d2.v1/d2_window_view.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b5e04;
@@ -74,7 +74,7 @@ int d2_RunSpionageDialog(char* rec)
 				io_FormatTextBuffer(buf, 0x42c1, *(unsigned short*) p);
 				if (d2_ShowModalMessageBox(buf, 0x101) != 0) {
 					*(pos14_7f4c00*) (((char*) q) + 0x52) = gm_GameTime;
-					q->f_84 = cm_SendSetHE(-1, (unsigned char*) q);
+					q->pending_command_id = cm_SendSetHE(-1, (unsigned char*) q);
 				}
 				return 0;
 			}

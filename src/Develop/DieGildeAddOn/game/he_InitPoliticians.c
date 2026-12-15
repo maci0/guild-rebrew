@@ -32,6 +32,6 @@ void he_InitPoliticians(char* o)
 		*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 		((HE_ACTION_RECORD*) o)->f_56.s16 = 0xb;
 		((HE_ACTION_RECORD*) o)->f_58 = 0;
-		((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(0, o);
+		((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(0, o);
 	}
 }

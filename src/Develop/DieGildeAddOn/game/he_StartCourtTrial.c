@@ -1,7 +1,6 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
@@ -46,7 +45,7 @@ void he_StartCourtTrial(char* action)
 			io_FormatTextBuffer(buf, 0x1bbe, accuser->entity_index.u16, accused->entity_index.u16);
 			he_PostEntityMessage(accuser->entity_id.s32, accuser->entity_id.s32, buf, 0, 0x5f5, 0);
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 			return;
 		}
 		if (*(int*) (action + 0xc5) > *(int*) (existing + 0xc5)) {
@@ -57,6 +56,11 @@ void he_StartCourtTrial(char* action)
 		*(short*) (action + 0xc9) = 0xa;
 		*(int*) (action + 0xcb) = 0;
 	}
-	((HE_ACTION_RECORD*) action)->f_d4 = cm_RequestUpdateStraftatState(((HE_ACTION_RECORD*) action)->f_ac.s32, ((HE_ACTION_RECORD*) action)->f_b0, ((HE_ACTION_RECORD*) action)->serial, 1);
-	((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(0, action);
+	((HE_ACTION_RECORD*) action)->f_d4 = cm_RequestUpdateStraftatState(
+		((HE_ACTION_RECORD*) action)->f_ac.s32,
+		((HE_ACTION_RECORD*) action)->f_b0,
+		((HE_ACTION_RECORD*) action)->serial,
+		1
+	);
+	((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0, action);
 }

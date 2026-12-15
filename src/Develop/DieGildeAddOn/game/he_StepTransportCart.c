@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char d3_Universes[];
 
 /* Transport event step: on the first call starts the transport (flag */
@@ -24,7 +24,7 @@ typedef struct Slot21c {
 /* SIZE 0x21c */
 
 typedef struct Handler {
-	void(* fn)(void*, int);
+	void (*fn)(void*, int);
 	int arg;
 } Handler;
 /* SIZE 8 */
@@ -80,29 +80,35 @@ void he_StepTransportCart(char* e)
 	if (r == 0) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers(e, (char *) r);
+	he_ApplyTransportSpeedModifiers(e, (char*) r);
 	if (e[0xd0] == 0) {
 		cm_SendCancelCharacterActions(r->entity_id.s32);
 		ch_StartMovement(r->entity_id.s32, ((BUILDING_RECORD*) c)->entity_id.s32, -1, 0, 1, "Trans");
 		((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(s44->entity_id.s32, b->entity_id.s32, r->entity_id.s32);
 		e[0xd0] = 1;
-	} else {
+	}
+	else {
 		o = r->f_3b;
 		if (o != 0 && *(int*) (o + 0x128) == 0 &&
-		    ((*(int*) (o + 0x88) == (int) &d3_Universes && CompareVector3WithinTolerance((float*) (*(char**) (o + 0x34) + 0x4c), (float*) (e + 0xd8), 100.0f)) ||
-		     ((HE_ACTION_RECORD*) e)->f_d4 > 6)) {
+			((*(int*) (o + 0x88) == (int) &d3_Universes &&
+			  CompareVector3WithinTolerance((float*) (*(char**) (o + 0x34) + 0x4c), (float*) (e + 0xd8), 100.0f)) ||
+			 ((HE_ACTION_RECORD*) e)->f_d4 > 6)) {
 			if (!gm_IsWarehouse(c)) {
-				((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(((BUILDING_RECORD*) c)->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
+				((HE_ACTION_RECORD*) e)->f_ec =
+					cm_RequestMoveObjekt(((BUILDING_RECORD*) c)->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
 				cm_SendCreateAction0x38(r->entity_id.s32, 0);
 			}
 			cm_RequestChangeBits(r->entity_id.s32, 0x13, 1, 0, 0x40);
-			if (gm_IsWarehouse(c)) {
+			if (gm_IsWarehouse(c)) { /* NOLINT(bugprone-branch-clone): Preserve the two warehouse checks. */
 				io_FormatTextBuffer(buf, 0x1c43);
-			} else if (lv->kind != 0x1d && lv->kind != 0x1f) {
+			}
+			else if (lv->kind != 0x1d && lv->kind != 0x1f) {
 				io_FormatTextBuffer(buf, 0x1c41, 1, 0x1c39, b, ((BUILDING_RECORD*) c)->slot_index.u16, c);
-			} else if (gm_IsWarehouse(c)) {
+			}
+			else if (gm_IsWarehouse(c)) {
 				io_FormatTextBuffer(buf, 0x1c43);
-			} else {
+			}
+			else {
 				io_FormatTextBuffer(buf, 0x1c44, c);
 			}
 			k = gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].kind;
@@ -121,16 +127,35 @@ void he_StepTransportCart(char* e)
 				if (!(r->f_20.c & 1) && e[0xf2] == 0) {
 					h = gm_FindBuildingPrimarySlot(c);
 					if (h != 0) {
-						he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id, r->entity_id.s32, buf, 0, 0x608,
-						             ((BUILDING_RECORD*) c)->entity_id.s32, ((OBJECT_INSTANCE*) h)->entity_id.s32, 0, 0);
-					} else {
-						he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id, r->entity_id.s32, buf, 0, 0x608,
-						             ((BUILDING_RECORD*) c)->entity_id.s32, -1, 0, 0);
+						he_MessageBoxQuickjump(
+							gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id,
+							r->entity_id.s32,
+							buf,
+							0,
+							0x608,
+							((BUILDING_RECORD*) c)->entity_id.s32,
+							((OBJECT_INSTANCE*) h)->entity_id.s32,
+							0,
+							0
+						);
+					}
+					else {
+						he_MessageBoxQuickjump(
+							gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id,
+							r->entity_id.s32,
+							buf,
+							0,
+							0x608,
+							((BUILDING_RECORD*) c)->entity_id.s32,
+							-1,
+							0,
+							0
+						);
 					}
 				}
 			}
 		done:
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(3, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
 		}
 	}
 	d3_SelectSceneContext(saved, 1);

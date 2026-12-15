@@ -67,7 +67,8 @@ void he_RunSpionage(char* ctx)
 	if (((HE_ACTION_RECORD*) ctx)->flags.u8 & 4) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) ctx)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) ctx)->f_84)) {
+	if (((HE_ACTION_RECORD*) ctx)->pending_command_id != -1 &&
+		!cm_GetCommandStatus(((HE_ACTION_RECORD*) ctx)->pending_command_id)) {
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) ctx)->action_state) {
@@ -92,12 +93,12 @@ void he_RunSpionage(char* ctx)
 			);
 			he_AssignActionSlot(0, 0, *(unsigned short*) ent, (unsigned char*) ctx);
 			*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(1, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(1, ctx);
 			return;
 		}
 		((HE_ACTION_RECORD*) ctx)->f_d8 = -1;
 		*(pos14_7f4c00*) (ctx + 0x52) = *(pos14_7f4c00*) (ctx + 0xc8);
-		((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(4, ctx);
+		((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(4, ctx);
 		return;
 	case 1: {
 		int mask;
@@ -130,7 +131,7 @@ void he_RunSpionage(char* ctx)
 		((HE_ACTION_RECORD*) ctx)->f_bc = idx;
 		if (hit == 0) {
 			gm_AddTime(ctx + 0x52, 0, 1, 0);
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 			return;
 		}
 		io_FormatTextBuffer(text, (int) &str_Spionage_next_target_G, hit);
@@ -140,30 +141,30 @@ void he_RunSpionage(char* ctx)
 			ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, s_67ed14);
 			gm_AddTime(ctx + 0x52, 0, 5, 0);
 			((HE_ACTION_RECORD*) ctx)->f_b4.s32 = hit->entity_id.s32;
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(2, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(2, ctx);
 			return;
 		}
 		gm_AddTime(ctx + 0x52, 0, 1, 0);
-		((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+		((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 		return;
 	}
 	case 2:
 		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_b4.s32);
 		gm_AddTime(ctx + 0x52, 0, 5, 0);
 		if (hit == 0) {
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 			return;
 		}
 		ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ctx)->f_d8);
 		if (ent == 0) {
 			gm_AddTime(ctx + 0x52, 0, 1, 0);
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 			return;
 		}
 		if (gm_IsEntityAtBuilding(ent, hit) == 0) {
 			((HE_ACTION_RECORD*) ctx)->action_state = 2;
 			gm_AddTime(ctx + 0x52, 0, 5, 0);
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(2, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(2, ctx);
 			return;
 		}
 		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_ac.s32);
@@ -171,13 +172,13 @@ void he_RunSpionage(char* ctx)
 			if (gm_CompareGameTime(ctx + 0xc8, &gm_GameTime) == -1) {
 				cm_SendCancelCharacterActions(*(int*) (ent + 4));
 				ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, s_67ed14);
-				((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(3, ctx);
+				((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(3, ctx);
 				return;
 			}
-			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(1, ctx);
+			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(1, ctx);
 			return;
 		}
-		((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+		((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 		return;
 	case 3:
 		gm_AddTime(ctx + 0x52, 0, 5, 0);
@@ -187,7 +188,7 @@ void he_RunSpionage(char* ctx)
 			if (ent != 0 && gm_IsEntityAtBuilding(ent, hit) == 0) {
 				((HE_ACTION_RECORD*) ctx)->action_state = 3;
 				gm_AddTime(ctx + 0x52, 0, 5, 0);
-				((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(3, ctx);
+				((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(3, ctx);
 				return;
 			}
 			rec = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ctx)->f_c4.s32);
@@ -203,11 +204,11 @@ void he_RunSpionage(char* ctx)
 				);
 			}
 		}
-		((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+		((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 		return;
 	case 4:
 		gm_AddTime(ctx + 0x52, 0, 1, 0);
-		((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
+		((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 		return;
 	default:
 		return;

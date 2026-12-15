@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_Loesegeld[];
 extern char* cm_PacketDeltaBase;
@@ -37,19 +37,18 @@ void d2_AttemptThiefRescue(char* rec)
 	HE_ACTION_RECORD* act;
 
 	ent = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 540);
-	ent2 = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable
-	    + (unsigned int) *(unsigned short*) (rec + 0x27) * 540);
+	ent2 = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable + (unsigned int) *(unsigned short*) (rec + 0x27) * 540);
 	d2_SetOverlayAnimation(0, 0);
 	io_FormatTextBuffer(text, 0x3fea, ent->f_1b1.u8 * 2);
 	if (d2_ShowModalMessageBox(text, 0x11) == 0) {
 		goto done;
 	}
-	if (d2_CheckActionBlocker((char *) ent, ent->f_1b1.u8 * 2) == 0) {
+	if (d2_CheckActionBlocker((char*) ent, ent->f_1b1.u8 * 2) == 0) {
 		goto done;
 	}
-	f = gm_GetEntitySkill((char *) ent, 4);
-	f = gm_GetEntitySkill((char *) ent, 3) + f;
-	f = gm_GetEntitySkill((char *) ent, 2) + f;
+	f = gm_GetEntitySkill((char*) ent, 4);
+	f = gm_GetEntitySkill((char*) ent, 3) + f;
+	f = gm_GetEntitySkill((char*) ent, 2) + f;
 	f = f * 0.2f + 0.15f;
 	cm_RequestModifyHealth(ent->entity_id.s32, -(int) ent->f_1b1.u8 * 2);
 	if (gm_RandomFloat01() < f) {
@@ -60,21 +59,19 @@ void d2_AttemptThiefRescue(char* rec)
 		cm_RequestChangeAttribute();
 		cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
 		if (ent->f_184.s32 != 0) {
-			if (he_GetEntityHomeTarget((char *) ent, &a, &b, 0) != 0) {
-				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0,
-				    (char*) &str_Loesegeld);
+			if (he_GetEntityHomeTarget((char*) ent, &a, &b, 0) != 0) {
+				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0, (char*) &str_Loesegeld);
 			}
 		}
 		act = he_StartHandlungSearch(1, 0, 0x3d);
 		while (act != 0) {
-			if (act->f_b0 == *(int*) (rec + 1)
-			    && ent->entity_id.s32 == act->f_ac.s32) {
+			if (act->f_b0 == *(int*) (rec + 1) && ent->entity_id.s32 == act->f_ac.s32) {
 				break;
 			}
 			act = he_fn_Handlung();
 		}
 		if (act != 0) {
-			act->f_84 = cm_SendSetHE(-1, (char *) act);
+			act->pending_command_id = cm_SendSetHE(-1, (char*) act);
 		}
 		io_FormatTextBuffer(line, 0x3feb);
 		he_PostEntityMessage(ent->entity_id.s32, -1, line, 0, 0x5f3, 0);

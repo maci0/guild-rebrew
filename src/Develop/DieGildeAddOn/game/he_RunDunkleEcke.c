@@ -62,8 +62,8 @@ void he_RunDunkleEcke(char* dlg)
 	if (((HE_ACTION_RECORD*) dlg)->flags.u8 & 4) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) dlg)->f_84 != -1) {
-		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) dlg)->f_84) == 0) {
+	if (((HE_ACTION_RECORD*) dlg)->pending_command_id != -1) {
+		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) dlg)->pending_command_id) == 0) {
 			return;
 		}
 	}
@@ -77,11 +77,11 @@ void he_RunDunkleEcke(char* dlg)
 			v = *(int*) ((char*) p + 4);
 			((HE_ACTION_RECORD*) dlg)->f_ac.s32 = v;
 			gm_AddTime((int*) (dlg + 0x52), 0, 1, 0);
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(1, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(1, dlg);
 			return;
 		}
 		gm_AddTime((int*) (dlg + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(4, dlg);
+		((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(4, dlg);
 		return;
 	}
 	case 1: {
@@ -118,7 +118,7 @@ void he_RunDunkleEcke(char* dlg)
 		((HE_ACTION_RECORD*) dlg)->f_c4.s32 = scan;
 		if (hit == 0) {
 			gm_AddTime((int*) (dlg + 0x52), 0, 1, 0);
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(-1, dlg);
 			return;
 		}
 		io_FormatTextBuffer(text, DUNKLE_TEXT_SINK, (void*) hit);
@@ -128,11 +128,11 @@ void he_RunDunkleEcke(char* dlg)
 			ch_StartMovement(e->entity_id.s32, hit->entity_id.s32, -1, 0, 1, "Dunkle Ecke");
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) dlg)->f_b8 = hit->entity_id.s32;
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(2, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(2, dlg);
 			return;
 		}
 		gm_AddTime((int*) (dlg + 0x52), 0, 1, 0);
-		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
+		((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(-1, dlg);
 		return;
 	}
 	case 2: {
@@ -142,19 +142,19 @@ void he_RunDunkleEcke(char* dlg)
 		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b8);
 		gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 		if (hit == 0) {
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(-1, dlg);
 			return;
 		}
 		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) dlg)->f_ac.s32);
 		if (e == 0) {
 			gm_AddTime((int*) (dlg + 0x52), 0, 1, 0);
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(-1, dlg);
 			return;
 		}
 		if (gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
 			((HE_ACTION_RECORD*) dlg)->action_state = 2;
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(2, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(2, dlg);
 			return;
 		}
 		((HE_ACTION_RECORD*) dlg)->f_bc = ((HE_ACTION_RECORD*) dlg)->f_bc - 1;
@@ -185,10 +185,10 @@ void he_RunDunkleEcke(char* dlg)
 				0,
 				"Dunkle Ecke"
 			);
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(3, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(3, dlg);
 			return;
 		}
-		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(1, dlg);
+		((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(1, dlg);
 		return;
 	}
 	case 3: {
@@ -214,7 +214,7 @@ void he_RunDunkleEcke(char* dlg)
 		if (e != 0 && gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
 			((HE_ACTION_RECORD*) dlg)->action_state = 3;
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(3, dlg);
+			((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(3, dlg);
 			return;
 		}
 		{
@@ -297,7 +297,7 @@ void he_RunDunkleEcke(char* dlg)
 			);
 		}
 	fail:
-		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
+		((HE_ACTION_RECORD*) dlg)->pending_command_id = cm_SendSetHE(-1, dlg);
 		return;
 	}
 	case 4: {

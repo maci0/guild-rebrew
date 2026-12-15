@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_he_TransportStadtStadt_character_action_not_atta[90];
 extern int main_FrameHandlerStack[];
 #define TRANSPORT_ADDR_7746C4 ((int) &d2_VisitedBuilding)
@@ -18,23 +18,22 @@ int d2_RunTradeInventoryPanel(int, int);
 
 #include <stdio.h>
 
-extern unsigned short *gm_StartFilteredEntitySearch(int, ...);
-extern void *gm_FindRecordById(int);
-extern int gm_IsWarehouse(unsigned char *);
-extern void *gm_QueryEntities(int, int, ...);
-extern char *d3sm_GetObjectSuperMap(char *);
-extern char d3sm_3D2SuperMap(char *, float *, int *, int *, float *);
+extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern void* gm_FindRecordById(int);
+extern int gm_IsWarehouse(unsigned char*);
+extern void* gm_QueryEntities(int, int, ...);
+extern char* d3sm_GetObjectSuperMap(char*);
+extern char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 extern void d3_SelectSceneContext(int, int);
-extern void d3_TransformPoint(char *, char *, float *);
+extern void d3_TransformPoint(char*, char*, float*);
 extern void cm_SendCreateAction0x38(int, int);
 extern void cm_RequestWalkOnPath(int, int, int, int);
 extern int cm_RequestMoveObjekt(int, int, int);
 extern void cm_RequestChangeBits(int, int, int, int, int);
-extern int cm_SendSetHE(int, char *);
-extern char *gm_FindBuildingPrimarySlot(unsigned char *);
-extern void io_FormatTextBuffer(char *, int, ...);
-extern void he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
-					   int, int);
+extern int cm_SendSetHE(int, char*);
+extern char* gm_FindBuildingPrimarySlot(unsigned char*);
+extern void io_FormatTextBuffer(char*, int, ...);
+extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0055df80 */
 /* ADDRESS: GOLDDE 0x00544190 */
@@ -196,7 +195,7 @@ void he_TransportStadtStadt(char* transportEvent)
 			}
 		}
 		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = ((HE_ACTION_RECORD*) transportEvent)->f_b4.s32;
-		((HE_ACTION_RECORD*) transportEvent)->f_84 = cm_SendSetHE(3, transportEvent);
+		((HE_ACTION_RECORD*) transportEvent)->pending_command_id = cm_SendSetHE(3, transportEvent);
 		if (!*(int*) (v6 + 0x128) && ((HE_ACTION_RECORD*) transportEvent)->f_d4 > 6 &&
 			!CompareVector3WithinTolerance((float*) (*(int*) (v6 + 0x34) + 0x4c), (float*) v7, 100.0f)) {
 			sprintf(

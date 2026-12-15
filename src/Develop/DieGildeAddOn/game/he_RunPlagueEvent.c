@@ -73,7 +73,7 @@ void he_RunPlagueEvent(char* ev)
 	if (((HE_ACTION_RECORD*) ev)->flags.u8 & 4) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) ev)->f_84 != -1 && !cm_GetCommandStatus(*(unsigned int*) (ev + 0x84))) {
+	if (((HE_ACTION_RECORD*) ev)->pending_command_id != -1 && !cm_GetCommandStatus(*(unsigned int*) (ev + 0x84))) {
 		return;
 	}
 	if (((HE_ACTION_RECORD*) ev)->action_state == 5) {

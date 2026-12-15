@@ -78,7 +78,7 @@ void he_RunDeathPact(char* event)
 			switch (state) {
 			case 0:
 				he_AssignActionSlot(0, 0, ent->entity_index.u16, (unsigned char*) event);
-				((HE_ACTION_RECORD*) event)->f_84 = -1;
+				((HE_ACTION_RECORD*) event)->pending_command_id = -1;
 				((HE_ACTION_RECORD*) event)->action_state += 1;
 				return;
 			case 1:

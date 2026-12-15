@@ -5,11 +5,11 @@
 /* SIZE 0x99 */
 typedef struct pkt99 {
 	unsigned char type;
-	unsigned short crc;
-	unsigned char flag;
-	int seq;
-	int cur;
-	int nextseq;
+	unsigned short packet_size;
+	unsigned char sender_connection_slot;
+	int status_slot_index;
+	int command_tick;
+	int next_fragment_tick;
 	unsigned char data[0x80];
 	char f_90;
 	struct pkt99* prev;

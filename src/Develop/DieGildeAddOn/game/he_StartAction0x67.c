@@ -1,7 +1,7 @@
 /* SIZE 0xe */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(char*, int, int, int);
@@ -15,6 +15,6 @@ void he_StartPacht(char* e)
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
 		((HE_ACTION_RECORD*) e)->f_56.s16 = 9;
 		((HE_ACTION_RECORD*) e)->f_58 = 0;
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 	}
 }

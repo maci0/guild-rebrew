@@ -43,8 +43,8 @@ void he_RunBefoerdern(char* action)
 	char* d;
 
 	o = action;
-	if (((HE_ACTION_RECORD*) o)->f_84 != -1) {
-		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) o)->f_84)) {
+	if (((HE_ACTION_RECORD*) o)->pending_command_id != -1) {
+		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) o)->pending_command_id)) {
 			return;
 		}
 	}
@@ -73,7 +73,7 @@ void he_RunBefoerdern(char* action)
 				return;
 			}
 			((HE_ACTION_RECORD*) o)->f_b0 = -1;
-			((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(2, o);
+			((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(2, o);
 			return;
 		case 2:
 			if (ent->f_184.s32 == 0) {

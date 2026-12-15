@@ -18,12 +18,12 @@ void he_AllocPlagueEvent(char* o)
 	for (p = he_StartHandlungSearch(1, 0, 0x59); p != 0; p = he_fn_Handlung()) {
 		if (p != o) {
 			*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(-1, o);
+			((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(-1, o);
 			return;
 		}
 	}
 	((HE_ACTION_RECORD*) o)->action_state = 5;
 	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);
-	((HE_ACTION_RECORD*) o)->f_84 = -1;
+	((HE_ACTION_RECORD*) o)->pending_command_id = -1;
 	cm_SendSetHE(5, o);
 }

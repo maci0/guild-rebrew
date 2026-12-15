@@ -177,7 +177,7 @@ void gm_HandleLoesegeld(char* action)
 					he_FreeAction(action);
 					return;
 				}
-				((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+				((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 			}
 			break;
 		case -2:

@@ -46,7 +46,7 @@ typedef struct HE_ACTION_RECORD {
 	unsigned char pad_79[0x3]; /* +0x079 */
 	void* data;                /* +0x07c */
 	unsigned char pad_80[0x4]; /* +0x080 */
-	int f_84;                  /* +0x084 */
+	int pending_command_id;    /* +0x084 */
 	union {                    /* +0x088 */
 		int* ip;
 		int s32;

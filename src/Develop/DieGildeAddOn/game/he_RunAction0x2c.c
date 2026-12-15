@@ -42,11 +42,11 @@ void he_RunAction0x2c(char* action)
 	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4) {
 		return;
 	}
-	waitId = ((HE_ACTION_RECORD*) action)->f_84;
+	waitId = ((HE_ACTION_RECORD*) action)->pending_command_id;
 	if (waitId != -1 && !cm_GetCommandStatus(waitId)) {
 		return;
 	}
-	((HE_ACTION_RECORD*) action)->f_84 = -1;
+	((HE_ACTION_RECORD*) action)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		kind = cm_GetCommandStatus(((HE_ACTION_RECORD*) action)->f_d4);
@@ -150,7 +150,7 @@ void he_RunAction0x2c(char* action)
 		gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x2d, 0);
 		cm_EnqueueStagedPacket(pkt);
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 		return;
 	}
 }

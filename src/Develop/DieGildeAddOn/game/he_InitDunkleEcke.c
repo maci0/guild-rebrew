@@ -1,14 +1,11 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-
-
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Dunkle_Ecke[];
 
 unsigned short gm_RandomMod(int);
@@ -45,7 +42,8 @@ void he_InitDunkleEcke(char* u)
 	*(pos14_7f4c00*) (u + 0x44) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 	for (e = he_StartHandlungSearch(1, 0, 0x74); e != 0; e = he_fn_Handlung()) {
-		if (((HE_ACTION_RECORD*) e)->serial != ((HE_ACTION_RECORD*) u)->serial && ((HE_ACTION_RECORD*) e)->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
+		if (((HE_ACTION_RECORD*) e)->serial != ((HE_ACTION_RECORD*) u)->serial &&
+			((HE_ACTION_RECORD*) e)->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
 			break;
 		}
 	}
@@ -60,12 +58,13 @@ void he_InitDunkleEcke(char* u)
 				cm_AppendPacketFieldDelta(4, 1, q - cm_PacketDeltaBase + 0x28, &t);
 				cm_RequestChangeAttribute();
 				cm_SendLogAction(str_Dunkle_Ecke);
-				((HE_ACTION_RECORD*) u)->f_ac.s32 = cm_SendAllocCharacter(0xe, o->entity_id.s32, -1, 0, 0, 0, "DunkleEcke");
-				((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(0, u);
+				((HE_ACTION_RECORD*) u)->f_ac.s32 =
+					cm_SendAllocCharacter(0xe, o->entity_id.s32, -1, 0, 0, 0, "DunkleEcke");
+				((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(0, u);
 				cm_SendTraceEnd(str_Dunkle_Ecke);
 				return;
 			}
 		}
 	}
-	((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+	((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 }

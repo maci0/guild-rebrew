@@ -105,11 +105,11 @@ void he_RunTransport(char* e)
 	char buf[1128];
 	pos14_7f4c00 stamp;
 
-	if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) e)->f_84) != -1) {
+	if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) e)->pending_command_id) != -1) {
 		if (!cm_GetCommandStatus(n)) {
 			return;
 		}
-		((HE_ACTION_RECORD*) e)->f_84 = -1;
+		((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 	}
 	p44 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	p45 = gm_StartFilteredEntitySearch(1, 0, 0x45);
@@ -129,7 +129,7 @@ void he_RunTransport(char* e)
 		}
 		((HE_ACTION_RECORD*) e)->f_e8 = -1;
 		gm_AddTime(e + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) e)->action_state + 1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(((HE_ACTION_RECORD*) e)->action_state + 1, e);
 		return;
 	case 1:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
@@ -182,7 +182,7 @@ void he_RunTransport(char* e)
 					0
 				);
 				cm_SendKillTransporter(*(int*) (q + 2));
-				((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 				return;
 			}
 		}
@@ -243,7 +243,7 @@ void he_RunTransport(char* e)
 			if (TRANSPORT_VISITED_BUILDING == r || TRANSPORT_INTERIOR_BUILDING == r) {
 				sb_PlayVoice(TRANSPORT_VOICE_HANDLE, TRANSPORT_VOICE_TAG, 1, 0x3f, 0x7f, 0, 0);
 			}
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(3, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
 			return;
 		}
 		break;
@@ -252,10 +252,10 @@ void he_RunTransport(char* e)
 			break;
 		}
 		if (e[0xf2] != 0) {
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(4, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(4, e);
 			return;
 		}
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	case 4:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
@@ -267,7 +267,7 @@ void he_RunTransport(char* e)
 			c = *(unsigned char*) (r + 0x65);
 		}
 		he_UnloadTransportCargoAtStop(pB0, c);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(5, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(5, e);
 		return;
 	case 5:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
@@ -287,7 +287,7 @@ void he_RunTransport(char* e)
 				c = *(unsigned char*) (r + 0x65);
 			}
 			he_BuyTransportCargoAtStop(pB0, c);
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			return;
 		}
 		r = e + 0x52;
@@ -307,10 +307,10 @@ void he_RunTransport(char* e)
 		}
 		goto transport_success;
 	transport_success:
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(1, e);
 		return;
 	ret_minus1:
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	case -1:
 		r = (char*) gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);

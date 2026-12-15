@@ -1,10 +1,11 @@
-#include <stdio.h>
-#include <math.h>
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <math.h>
+#include <stdio.h>
 #if defined(REBREW_GOLD)
 #define TRANSPORT_ENTITY_ID_BASE (gm_EntitySlotTable + 4)
 #else
@@ -101,17 +102,14 @@ void he_AllocTransport(char* action)
 	}
 
 	idx = second->type.u8;
-	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[idx].category == 10 && query != 0 &&
-	    (query->f_20.u8 & 1) != 0) {
+	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx].category == 10 && query != 0 && (query->f_20.u8 & 1) != 0) {
 		best = second;
 		fbest = 1e8f;
-		d3_TransformPoint((char*) search.first->f_61.s32,
-		             (float*) (search.first->f_61.s32 + 0x4c), points.pold);
+		d3_TransformPoint((char*) search.first->f_61.s32, (float*) (search.first->f_61.s32 + 0x4c), points.pold);
 		p = gm_StartFilteredEntitySearch(1, 5, 10);
 		if (p != 0) {
 			do {
-				d3_TransformPoint((char*) p->f_61.s32,
-				             (float*) (p->f_61.s32 + 0x4c), points.pnew);
+				d3_TransformPoint((char*) p->f_61.s32, (float*) (p->f_61.s32 + 0x4c), points.pnew);
 				dx = (double) points.pnew[0] - points.pold[0];
 				dy = (double) points.pnew[1] - points.pold[1];
 				dz = (double) points.pnew[2] - points.pold[2];
@@ -156,13 +154,16 @@ void he_AllocTransport(char* action)
 
 	if (found_first && !search.found_second) {
 		((HE_ACTION_RECORD*) action)->f_c8.s32 = 2;
-	} else if (!found_first) {
+	}
+	else if (!found_first) {
 		if (search.found_second) {
 			((HE_ACTION_RECORD*) action)->f_c8.s32 = 1;
-		} else {
+		}
+		else {
 			((HE_ACTION_RECORD*) action)->f_c8.s32 = 3;
 		}
-	} else {
+	}
+	else {
 		((HE_ACTION_RECORD*) action)->f_c8.s32 = 4;
 		if (search.first == second) {
 			ReportClientMessage("he_AllocTransport(): Start and goal are the same!");
@@ -180,18 +181,17 @@ void he_AllocTransport(char* action)
 		rec = gm_SearchTable67(query->f_1c.s32);
 		idx = query->f_12.u8;
 		node = query->f_3b;
-		f = ((float) idx * 0.01f * 0.5 +
-		             0.9);
+		f = ((float) idx * 0.01f * 0.5 + 0.9);
 		*(float*) (node + 0x1a0) = f;
 		if (query->type.s16 == 0x136) {
 			*(float*) (node + 0x1a0) = (f - 0.4);
-		} else if (query->type.s16 == 0x135) {
+		}
+		else if (query->type.s16 == 0x135) {
 			*(float*) (node + 0x1a0) = (f + 0.3);
 		}
 		if (rec != 0) {
 			v = gm_GetBuildingTechEffect((unsigned char*) rec, 0x11, 1);
-			f = (float) ((double) v * 0.01 + 1.0) *
-			    *(float*) (node + 0x1a0);
+			f = (float) ((double) v * 0.01 + 1.0) * *(float*) (node + 0x1a0);
 			*(float*) (node + 0x1a0) = f;
 			*(float*) (action + 0xc0) = f;
 		}
@@ -199,32 +199,42 @@ void he_AllocTransport(char* action)
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
 			cm_RequestChangeBits(query->entity_id.s32, 0x13, 1, 0x40, 0);
 		}
-		*(int*) (((char *) query) + 0x24) = (int) action;
+		*(int*) (((char*) query) + 0x24) = (int) action;
 		((HE_ACTION_RECORD*) action)->f_10 = query->entity_id.s32;
 
 		if ((query->f_20.u8 & 1) != 0) {
-			gm_CalcEntityInventoryStats((char *) query, &stats);
+			gm_CalcEntityInventoryStats((char*) query, &stats);
 			if (stats.total > 0) {
 				((HE_ACTION_RECORD*) action)->f_cc.s32 = stats.total / 16000 + gm_RandomMod(2);
-			} else {
+			}
+			else {
 				((HE_ACTION_RECORD*) action)->f_cc.s32 = 0;
 			}
-			((HE_ACTION_RECORD*) action)->f_cc.s32 = ((HE_ACTION_RECORD*) action)->f_cc.s32 > 2 ? 2 : ((HE_ACTION_RECORD*) action)->f_cc.s32;
+			((HE_ACTION_RECORD*) action)->f_cc.s32 =
+				((HE_ACTION_RECORD*) action)->f_cc.s32 > 2 ? 2 : ((HE_ACTION_RECORD*) action)->f_cc.s32;
 			if (((HE_ACTION_RECORD*) action)->f_cc.s32 != 0) {
-				sprintf(nbuf, "he_AllocTransport(): master choose eskorte type %i", ((HE_ACTION_RECORD*) action)->f_cc.s32);
+				sprintf(
+					nbuf,
+					"he_AllocTransport(): master choose eskorte type %i",
+					((HE_ACTION_RECORD*) action)->f_cc.s32
+				);
 				query->f_25.c[3] = action[0xcc];
 				v = gm_CalcEscortCost(stats.total, query->f_25.c[3]);
 				if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
-					cm_RequestTransferCurrencyNoKill(-1, *(int*) (TRANSPORT_ENTITY_ID_BASE +
-					              ((HE_ACTION_RECORD*) action)->house * 0x21c),
-					             gm_ActiveTownIndex, v);
+					cm_RequestTransferCurrencyNoKill(
+						-1,
+						*(int*) (TRANSPORT_ENTITY_ID_BASE + ((HE_ACTION_RECORD*) action)->house * 0x21c),
+						gm_ActiveTownIndex,
+						v
+					);
 				}
-			} else {
+			}
+			else {
 				query->f_25.c[3] = 0;
 			}
 		}
 
-		((HE_ACTION_RECORD*) action)->f_84 = -1;
+		((HE_ACTION_RECORD*) action)->pending_command_id = -1;
 		((HE_ACTION_RECORD*) action)->f_ec = -1;
 		return;
 	}

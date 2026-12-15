@@ -53,11 +53,11 @@ void he_RunAction0x6f(char* e)
 	}
 	if (a == 0) {
 		gm_AddTime(e + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) e)->action_state == 2) {
-		r = cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84);
+		r = cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->pending_command_id);
 		if (r == 0) {
 			return;
 		}
@@ -82,7 +82,7 @@ void he_RunAction0x6f(char* e)
 				1
 			);
 			gm_AddTime(e + 0x52, 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			return;
 		}
 		if (((HE_ACTION_RECORD*) e)->action_state == 3) {
@@ -99,10 +99,10 @@ void he_RunAction0x6f(char* e)
 		he_RegisterApEvent(((HE_ACTION_RECORD*) e)->house, buf, -((HE_ACTION_RECORD*) e)->f_b8, 0);
 		(((HE_ACTION_RECORD*) e)->f_b4.s32)++;
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 		return;
 	}
 	cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x800000);
 	gm_AddTime(e + 0x52, 0, 2, 0);
-	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }

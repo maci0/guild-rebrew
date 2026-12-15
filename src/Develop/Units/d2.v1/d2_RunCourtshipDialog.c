@@ -1,11 +1,10 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
-
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 char* he_StartHandlungSearch(int n, ...);
 char* he_fn_Handlung(void);
 char* gm_LookupEntityRecordById(int a1);
@@ -28,8 +27,8 @@ int d2_RunWerbungSelectDialog(char*, int*);
 
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_privillegien_werbung2[22];
 extern pos14_7f4c00 gm_GameTime;
 
@@ -200,7 +199,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 						gm_AddTime(e + 0x52, 0, 1, 0);
 					}
 					e[0xba] = 0;
-					((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, (unsigned char*) e);
+					((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, (unsigned char*) e);
 					cm_RequestMoveCredits(-1, *(int*) (entity + 4), gm_ActiveTownIndex, q);
 					d2_ShowModalMessageBox(buf2, 0);
 					mode = mode;
@@ -211,7 +210,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 				p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 				io_FormatTextBuffer(buf3, 0x1cfa, p->entity_index.u16);
 				e[0xba] = 0;
-				((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, (unsigned char*) e);
+				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, (unsigned char*) e);
 				d2_ShowModalMessageBox(buf3, 0);
 				d2_DialogCloseRequested = 1;
 			}

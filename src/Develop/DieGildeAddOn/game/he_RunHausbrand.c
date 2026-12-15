@@ -92,11 +92,11 @@ void he_RunHausbrand(char* action)
 	int d;
 	float f;
 
-	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) action)->f_84) != -1) {
+	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) action)->pending_command_id) != -1) {
 		if (!cm_GetCommandStatus(n)) {
 			return;
 		}
-		((HE_ACTION_RECORD*) action)->f_84 = -1;
+		((HE_ACTION_RECORD*) action)->pending_command_id = -1;
 	}
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
@@ -177,7 +177,7 @@ void he_RunHausbrand(char* action)
 					}
 				}
 				else if (((HE_ACTION_RECORD*) action)->flags.u8 & 2) {
-					((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+					((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 					return;
 				}
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -303,7 +303,7 @@ void he_RunHausbrand(char* action)
 				return;
 			}
 		}
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 		return;
 	case 0xfffffffe:
 	case 0xffffffff: {

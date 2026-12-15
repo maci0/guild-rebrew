@@ -3,9 +3,7 @@
 #include "Develop/client_types.h"
 
 #pragma pack(push, 1)
-/* Queue node (0x99 stride): type byte at +0, links at +0x91/+0x95.
- * Links sit 3 bytes before CLIENT_QUEUED_PACKET.prev/next (+0x94/+0x98);
- * cm_InitCommandQueuePool writes the same +0x91/+0x95 offsets. */
+/* Queue links share CLIENT_QUEUED_PACKET offsets 0x91 and 0x95. */
 typedef struct CM_QUEUE_NODE_99 {
 	unsigned char type;
 	char pad[0x90];

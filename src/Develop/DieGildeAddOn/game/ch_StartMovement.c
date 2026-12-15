@@ -3,11 +3,11 @@
 #pragma pack(1)
 typedef struct pkt99 {
 	unsigned char type;
-	unsigned short crc;
-	unsigned char flag;
-	int seq;
-	int cur;
-	int nextseq;
+	unsigned short packet_size;
+	unsigned char sender_connection_slot;
+	int status_slot_index;
+	int command_tick;
+	int next_fragment_tick;
 	int who;
 	int key;
 	int target;
@@ -26,7 +26,6 @@ char* gm_QueryEntities(int, int, int, int);
 char* gm_SetupEntityQuery(char*);
 int cm_EnqueueClientPacket(pkt99*);
 
-
 /* ADDRESS: GOLD 0x004c52e0 */
 /* ADDRESS: GOLDTL 0x004c5da0 */
 /* ADDRESS: GOLDDE 0x004b3660 */
@@ -43,10 +42,12 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 	pkt.key = key;
 	pkt.target = target;
 	pkt.mode = mode;
-	if (text != 0)
+	if (text != 0) {
 		strncpy(pkt.text, text, 0x1f);
-	else
+	}
+	else {
 		pkt.text[0] = 0;
+	}
 	if (name != 0) {
 		s = name;
 		do {
@@ -54,12 +55,14 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 			pkt.name[s - name] = c;
 			s++;
 		} while (c != 0);
-	} else {
+	}
+	else {
 		pkt.name[0] = 0;
 	}
 	e = gm_LookupEntityRecordById(who);
-	if (e != 0 && e[8] == 0)
+	if (e != 0 && e[8] == 0) {
 		return -1;
+	}
 	if (mode == 0 && target == -1) {
 		s = gm_SearchTable67(key);
 		if (s != 0) {
@@ -69,7 +72,8 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 					pkt.target = *(int*) (q + 2);
 					goto send;
 				}
-			} else {
+			}
+			else {
 				q = gm_SetupEntityQuery(s);
 				if (q != 0) {
 					pkt.target = *(int*) (q + 2);

@@ -30,7 +30,7 @@ void he_StartCourtship(char* e)
 	if (a == 0 || b == 0 || a->gender.c == b->gender.c) {
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	}
 	if (a->spouse_entity_id != -1) {
@@ -52,7 +52,7 @@ void he_StartCourtship(char* e)
 		if (f->f_b0 == a->entity_id.s32) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			return;
 		}
 	}
@@ -66,6 +66,6 @@ void he_StartCourtship(char* e)
 	e[0xba] = 0;
 	he_RollTripletEventScores(e, (unsigned short*) a, (unsigned short*) b);
 	e[0xbb] = 0;
-	((HE_ACTION_RECORD*) e)->f_84 = -1;
+	((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 	cm_SendSetHE(0, e);
 }

@@ -34,5 +34,5 @@ void he_AllocKillPlayer(char* e)
 	((HE_ACTION_RECORD*) e)->f_b4.s32 = -1;
 	*(struct pos14*) (e + 0x52) = *(struct pos14*) (e + 0x44);
 	((HE_ACTION_RECORD*) e)->f_b0 = -1;
-	((HE_ACTION_RECORD*) e)->f_84 = -1;
+	((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 }

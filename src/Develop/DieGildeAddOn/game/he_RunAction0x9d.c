@@ -23,15 +23,16 @@ void he_RunAction0x9d(char* u)
 		if (u[0x78] & 4) {
 			return;
 		}
-		if (((HE_ACTION_RECORD*) u)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_84) == 0) {
+		if (((HE_ACTION_RECORD*) u)->pending_command_id != -1 &&
+			cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->pending_command_id) == 0) {
 			return;
 		}
-		((HE_ACTION_RECORD*) u)->f_84 = -1;
+		((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		h2 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (h2 == 0 ||
 			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_index == 0xffff) {
-			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
 		}
 		h = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house]);
@@ -41,11 +42,11 @@ void he_RunAction0x9d(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 			((HE_ACTION_RECORD*) u)->f_56.s16 = 6;
 			((HE_ACTION_RECORD*) u)->f_58 = gm_RandomMod(4) * 15 + 5;
-			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(1, u);
 			break;
 		case 1:
 			he_ChargeOrCurseZigeuner(h, ((HE_ACTION_RECORD*) u)->f_ac.s32);
-			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			break;
 		}
 	}

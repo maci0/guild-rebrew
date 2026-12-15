@@ -52,7 +52,7 @@ int he_RunHauchDesVerfalls(char* event)
 	switch (((HE_ACTION_RECORD*) event)->action_state) {
 	case 0:
 		((void (*)(int, int, unsigned int, int)) he_AssignActionSlot)(0, 0, p->entity_index.u16, (int) event);
-		((HE_ACTION_RECORD*) event)->f_84 = s;
+		((HE_ACTION_RECORD*) event)->pending_command_id = s;
 		return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 	case 1:
 		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);

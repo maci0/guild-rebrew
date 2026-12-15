@@ -66,5 +66,5 @@ void he_AllocGebaeudeBauen(char* u)
 	}
 	io_FormatTextBuffer(text, (int) "he_AllocGebaeudeBauen: %1N1", ((HE_ACTION_RECORD*) u)->house);
 	d3_SelectSceneContext(saved, 1);
-	((HE_ACTION_RECORD*) u)->f_84 = -1;
+	((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 }

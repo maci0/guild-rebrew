@@ -65,20 +65,21 @@ void he_StepCourtshipAction(char* e)
 	if (a == 0 || b == 0 || a->gender.u8 == b->gender.u8) {
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84) == 0) {
+	if (((HE_ACTION_RECORD*) e)->pending_command_id != -1 &&
+		cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->pending_command_id) == 0) {
 		return;
 	}
-	((HE_ACTION_RECORD*) e)->f_84 = -1;
+	((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		v = gm_CanCourtEntity(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 		if (v == -0x405) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			io_FormatTextBuffer(text, 0x42f6, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
@@ -86,7 +87,7 @@ void he_StepCourtshipAction(char* e)
 		if (v == -0x406) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 			io_FormatTextBuffer(text, 0x42f7, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
@@ -124,7 +125,7 @@ void he_StepCourtshipAction(char* e)
 			if (e[0xb8] >= e[0xb9]) {
 				*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-				((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(1, e);
+				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(1, e);
 				return;
 			}
 			if (a->entity_state.u8 == 6) {
@@ -150,7 +151,7 @@ void he_StepCourtshipAction(char* e)
 			((HE_ACTION_RECORD*) e)->f_56.u16 = 8;
 			e[0xba] = 1;
 			he_RollTripletEventScores(e, (unsigned char*) a, (unsigned char*) b);
-			((HE_ACTION_RECORD*) e)->f_84 = -1;
+			((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 			cm_SendSetHE(0, e);
 			return;
 		}
@@ -189,14 +190,14 @@ void he_StepCourtshipAction(char* e)
 		cm_SendTraceEnd(str_werbung);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(5, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(5, e);
 		return;
 	case 2:
 	case 3:
 		return;
 	case 4:
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 		return;
 	case 5:
 		if ((a->spouse_entity_id == b->entity_id.s32) & (b->spouse_entity_id == a->entity_id.s32)) {
@@ -266,7 +267,7 @@ void he_StepCourtshipAction(char* e)
 			}
 			e[0xbb] = 1;
 			*(pos14_7f4c00*) (e + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
-			((HE_ACTION_RECORD*) e)->f_84 = -1;
+			((HE_ACTION_RECORD*) e)->pending_command_id = -1;
 			cm_SendSetHE(4, e);
 			cm_SendAllocCutscene(msg);
 			return;
@@ -319,5 +320,5 @@ Lneg:
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 Lsend:
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
 }

@@ -110,7 +110,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	u->action_state = 0;
 	u->slot = 0;
 	u->data = 0;
-	u->unk_84 = -1;
+	u->pending_command_id = -1;
 	for (k = 0; k < 8; k++) {
 		u->unk_8c[k] = t->extra[k];
 	}

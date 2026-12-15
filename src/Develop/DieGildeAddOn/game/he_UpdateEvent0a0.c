@@ -37,7 +37,8 @@ void he_UpdateEvent0a0(char* p)
 	int r;
 	int gfx;
 
-	if (((HE_ACTION_RECORD*) p)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_84) == 0) {
+	if (((HE_ACTION_RECORD*) p)->pending_command_id != -1 &&
+		cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->pending_command_id) == 0) {
 		return;
 	}
 	if (((HE_ACTION_RECORD*) p)->action_state == -1 || ((HE_ACTION_RECORD*) p)->action_state == -2) {
@@ -83,6 +84,6 @@ void he_UpdateEvent0a0(char* p)
 	}
 	if (((HE_ACTION_RECORD*) p)->action_state == 1 && (((HE_ACTION_RECORD*) p)->flags.u8 & 4) == 0) {
 		he_AwardEvent0a0Bonus(p);
-		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(-1, p);
+		((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(-1, p);
 	}
 }

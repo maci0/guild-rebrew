@@ -1,6 +1,5 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -23,5 +22,5 @@ void he_AllocDailyCouncilEvent(char* e)
 	((HE_ACTION_RECORD*) e)->f_b0 = 0x1b;
 	((HE_ACTION_RECORD*) e)->f_b4.s32 = -1;
 	((HE_ACTION_RECORD*) e)->f_b8 = -1;
-	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, e);
+	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(0, e);
 }

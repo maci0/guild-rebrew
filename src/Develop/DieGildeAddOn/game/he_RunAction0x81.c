@@ -68,13 +68,13 @@ void he_RunAction0x81(char* rec)
 	if (cnt < want) {
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (rec + 0x52), left, 5, left);
-		((HE_ACTION_RECORD*) rec)->f_84 = cm_SendSetHE(-1, rec);
+		((HE_ACTION_RECORD*) rec)->pending_command_id = cm_SendSetHE(-1, rec);
 	}
 	else {
 		((HE_ACTION_RECORD*) rec)->f_b0 = ((HE_ACTION_RECORD*) rec)->f_b0 - 1;
 		((HE_ACTION_RECORD*) rec)->f_ac.s32 = ((HE_ACTION_RECORD*) rec)->f_ac.s32 - want;
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (rec + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) rec)->f_84 = cm_SendSetHE(0, rec);
+		((HE_ACTION_RECORD*) rec)->pending_command_id = cm_SendSetHE(0, rec);
 	}
 }

@@ -44,7 +44,7 @@ void he_StartAction0x90(char* u)
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	for (o = he_StartHandlungSearch(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->f_10); o != 0; o = he_fn_Handlung()) {
 		if (o != u) {
-			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(-1, u);
 			return;
 		}
 	}

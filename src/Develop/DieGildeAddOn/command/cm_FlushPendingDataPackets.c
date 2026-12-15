@@ -40,14 +40,14 @@ int cm_FlushPendingDataPackets(void)
 		seq = (cm_CommandTick += 1) & 0x7fff;
 		p = &cm_ClientPacketPool[seq];
 		p->type = 7;
-		p->crc = ahm_GetCommandPayloadSize((unsigned char*) p);
+		p->packet_size = ahm_GetCommandPayloadSize((unsigned char*) p);
 		*(PKT99_PAYLOAD*) p->data = *(PKT99_PAYLOAD*) (cm_RawPacketPayloadBuf + state.daten_offset);
-		p->flag = 0;
-		p->seq = seq;
-		p->cur = cm_CommandTick;
-		p->nextseq = 0;
+		p->sender_connection_slot = 0;
+		p->status_slot_index = seq;
+		p->command_tick = cm_CommandTick;
+		p->next_fragment_tick = 0;
 		if (state.voriges != 0) {
-			state.voriges->nextseq = cm_CommandTick;
+			state.voriges->next_fragment_tick = cm_CommandTick;
 		}
 		state.voriges = p;
 		cm_CommandStatusQueue[seq].status = 0;

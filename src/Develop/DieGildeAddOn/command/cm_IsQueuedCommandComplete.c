@@ -11,11 +11,11 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 	int len;
 	int off;
 
-	if (n->type == 7 || n->nextseq == 0) {
+	if (n->type == 7 || n->next_fragment_tick == 0) {
 		return 1;
 	}
 	for (p = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); p != 0; p = p->next) {
-		if (p->flag == n->flag && p->cur == n->nextseq) {
+		if (p->sender_connection_slot == n->sender_connection_slot && p->command_tick == n->next_fragment_tick) {
 			break;
 		}
 	}
@@ -26,7 +26,7 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 	q = p;
 	for (off = 0x7e; off < len; off += 0x80) {
 		for (p = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); p != 0; p = p->next) {
-			if (p->flag == q->flag && p->cur == q->nextseq) {
+			if (p->sender_connection_slot == q->sender_connection_slot && p->command_tick == q->next_fragment_tick) {
 				break;
 			}
 		}

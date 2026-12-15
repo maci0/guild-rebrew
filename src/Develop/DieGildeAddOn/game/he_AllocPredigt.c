@@ -1,10 +1,7 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 #pragma pack(1)
 /* SIZE 0x7 */
 struct target7 {
@@ -49,6 +46,6 @@ void he_AllocPredigt(char* u)
 		t.id = -1;
 		cm_RequestAllocThemaPredigt(found->entity_id.s32, t);
 	}
-	((HE_ACTION_RECORD*) u)->f_84 = -1;
+	((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 	cm_SendSetHE(0, u);
 }

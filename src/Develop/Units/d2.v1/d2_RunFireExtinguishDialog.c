@@ -96,7 +96,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 					if (ent != 0) {
 						do {
 							if (ent->f_ac.s32 == b->entity_id.s32) {
-								ent->f_84 = cm_SendSetHE(-1, (int) ent);
+								ent->pending_command_id = cm_SendSetHE(-1, (int) ent);
 								d2_ShowModalMessageBox((*(int*) FIRE_SUCCESS_SLOT), 4);
 								break;
 							}

@@ -167,11 +167,12 @@ void he_RunRouteSupervisor(char* h)
 	if (!gm_InWorldHud) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) h)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) h)->f_84)) {
+	if (((HE_ACTION_RECORD*) h)->pending_command_id != -1 &&
+		!cm_GetCommandStatus(((HE_ACTION_RECORD*) h)->pending_command_id)) {
 		return;
 	}
 	phase = ((HE_ACTION_RECORD*) h)->action_state;
-	((HE_ACTION_RECORD*) h)->f_84 = -1;
+	((HE_ACTION_RECORD*) h)->pending_command_id = -1;
 	if (phase >= -2) {
 		if (phase >= 0) {
 			if (phase == 0) {

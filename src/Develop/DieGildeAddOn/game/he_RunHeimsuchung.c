@@ -39,12 +39,12 @@ void he_RunHeimsuchung(char* obj)
 	if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
 		return;
 	}
-	h = ((HE_ACTION_RECORD*) obj)->f_84;
+	h = ((HE_ACTION_RECORD*) obj)->pending_command_id;
 	if (h != -1 && cm_GetCommandStatus(h) == 0) {
 		return;
 	}
 	state = ((HE_ACTION_RECORD*) obj)->action_state;
-	((HE_ACTION_RECORD*) obj)->f_84 = -1;
+	((HE_ACTION_RECORD*) obj)->pending_command_id = -1;
 	switch (state) {
 	case 0:
 		if (cm_GetCommandStatus(-1) == 0) {
@@ -54,7 +54,7 @@ void he_RunHeimsuchung(char* obj)
 		res = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 		if (res == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->f_bc =
@@ -66,7 +66,7 @@ void he_RunHeimsuchung(char* obj)
 		if (*(int*) (lager->f_184.s32 + 0x128) != 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 			gm_AddTime(obj + 0x52, 0, 4, 0);
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
 			return;
 		}
 		if (gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32) != 0) {
@@ -80,16 +80,16 @@ void he_RunHeimsuchung(char* obj)
 					obj + 0x52
 				);
 			}
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(3, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(3, obj);
 			return;
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 		return;
 	case 3:
 		if (lager->home_building.s32 == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->f_bc = ch_StartMovement(
@@ -100,12 +100,12 @@ void he_RunHeimsuchung(char* obj)
 			0,
 			"HEIMSUCHUNG"
 		);
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(4, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(4, obj);
 		return;
 	case 4:
 		if (lager->home_building.s32 == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
 		if (*(int*) (lager->f_184.s32 + 0x128) != 0) {
@@ -115,7 +115,7 @@ void he_RunHeimsuchung(char* obj)
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		he_AssignActionSlot(0, 0, lager->entity_index.u16, 0);
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(5, obj);
 		h = ((HE_ACTION_RECORD*) obj)->f_b8 >> 1;
 		if (h < 1) {
 			h = 1;
@@ -123,7 +123,7 @@ void he_RunHeimsuchung(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_52 = ((HE_ACTION_RECORD*) obj)->f_52 + h + 1;
 		return;
 	case 5:
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+		((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 		return;
 	}
 }

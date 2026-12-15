@@ -26,7 +26,7 @@ int cm_EnqueueCommand(char* src)
 	}
 	cm_CommandQueueFreeHead = (char*) ((CLIENT_QUEUED_PACKET*) cm_CommandQueueFreeHead)->next;
 	memcpy(node, src, sizeof(*node));
-	node->crc = ahm_GetCommandPayloadSize((unsigned char*) node);
+	node->packet_size = ahm_GetCommandPayloadSize((unsigned char*) node);
 	tail = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
 	if (tail != 0) {
 		while (tail->next != 0) {

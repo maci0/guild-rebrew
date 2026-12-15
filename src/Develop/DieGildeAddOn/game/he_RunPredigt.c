@@ -61,11 +61,11 @@ void he_RunPredigt(int action)
 	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4) {
 		return;
 	}
-	v4 = ((HE_ACTION_RECORD*) action)->f_84;
+	v4 = ((HE_ACTION_RECORD*) action)->pending_command_id;
 	if (v4 != -1 && !cm_GetCommandStatus(v4)) {
 		return;
 	}
-	((HE_ACTION_RECORD*) action_id)->f_84 = 0xffffffff;
+	((HE_ACTION_RECORD*) action_id)->pending_command_id = 0xffffffff;
 	gm_ResolveEntityById(&building_record, 0, 0, ((HE_ACTION_RECORD*) action_id)->f_10);
 	if (!building_record) {
 		cm_SendSetHE(0xffffffff, action_id);
@@ -130,30 +130,30 @@ void he_RunPredigt(int action)
 		}
 		gm_AddTime(action_id + 0x52, 0x18, 0, 0);
 		((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-		((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
+		((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
 		break;
 	}
 	case 1:
 		gm_AddTime(action_id + 0x52, ((gm_RandomMod(2) & 0xffff) + 1), 0, 0);
-		((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(2, action_id);
+		((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(2, action_id);
 		break;
 	case 0:
 		building_kind = gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].kind;
 		if (building_kind == 6 || building_kind == 7) {
 			if (preaching_object && ((OBJECT_INSTANCE*) preaching_object)->f_21.c[1]) {
 				gm_AddTime(action_id + 0x52, 1, 0, 0);
-				((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(1, action_id);
+				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
 			}
 			else {
 				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
 				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-				((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
+				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
 			}
 		}
 		else if (!preaching_object) {
 			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
 			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-			((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
+			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
 			return;
 		}
 		else if (
@@ -163,12 +163,12 @@ void he_RunPredigt(int action)
 			)
 		) {
 			gm_AddTime(action_id + 0x52, 1, 0, 0);
-			((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(1, action_id);
+			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
 		}
 		else {
 			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
 			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-			((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
+			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
 		}
 		break;
 	}

@@ -16,7 +16,7 @@ void he_AllocApTraitAction(char* action)
 		 existing = he_fn_Handlung()) {
 		if (existing != action) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 			return;
 		}
 	}

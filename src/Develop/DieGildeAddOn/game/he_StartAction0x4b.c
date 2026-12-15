@@ -1,6 +1,6 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char str_NACHRICHTEN_HS_20[];
 
@@ -17,7 +17,7 @@ void he_StartAction0x4b(char* u)
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;
 
-	((HE_ACTION_RECORD*) u)->f_84 = -1;
+	((HE_ACTION_RECORD*) u)->pending_command_id = -1;
 	if (u[0x78] & 4) {
 		return;
 	}

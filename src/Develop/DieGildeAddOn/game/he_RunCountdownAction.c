@@ -18,6 +18,6 @@ void he_RunCountdownAction(char* action)
 		(((HE_ACTION_RECORD*) action)->f_ac.s32)--;
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0x18, 0, 0);
-		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(0, action);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0, action);
 	}
 }
