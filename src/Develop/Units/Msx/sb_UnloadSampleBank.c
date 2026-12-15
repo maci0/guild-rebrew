@@ -1,25 +1,24 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-#include "Develop/Units/Msx/sb_sample_bank_path.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
-char* sb_FindVoiceBySample(int, int*);
+SOUND_VOICE* sb_FindVoiceBySample(int, int*);
 void sb_StopVoice(void*, int);
-#define I32(p) (*(int*) (p))
 /* ADDRESS: GOLD 0x00426ba0 */
 int sb_UnloadSampleBank(char* target)
 {
-	char* previous;
-	char* bank;
-	char* voice;
-	char* sample;
+	SB_SAMPLE_BANK* previous_bank;
+	SB_SAMPLE_BANK* bank;
+	SOUND_VOICE* voice;
+	SB_BANK_SAMPLE_SLOT* sample_slot;
 	char* file_path;
 	int sample_index;
 	int result;
 	int voice_index;
 	result = 0;
-	previous = 0;
+	previous_bank = 0;
 	if (!sb_WaveDriver) {
 		return 1;
 	}
@@ -27,51 +26,49 @@ int sb_UnloadSampleBank(char* target)
 		result = -1;
 	}
 	else {
-		bank = (char*) sb_BankListHead;
+		bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 		while (bank) {
-			if (bank == target) {
-				if (--I32(bank + 0x140) <= 0) {
-					if (previous) {
-						*(char**) (previous + 0x13c) = *(char**) (bank + 0x13c);
+			if ((char*) bank == target) {
+				if (--bank->reference_count <= 0) {
+					if (previous_bank) {
+						previous_bank->next_bank = bank->next_bank;
 					}
 					else {
-						sb_BankListHead = *(int**) (bank + 0x13c);
+						sb_BankListHead = (char*) bank->next_bank;
 					}
-					file_path = ((SB_SAMPLE_BANK_PATH_VIEW*) target)->file_path;
+					file_path = ((SB_SAMPLE_BANK*) target)->file_path;
 					sprintf(
 						sb_LogBuffer,
 						"Unloading Samplebank %s ... MemUsed before unloading %d bytes.",
 						file_path,
 						MemUsed
 					);
-					for (sample_index = 0; sample_index < I32(bank + 0x134); sample_index++) {
-						sample = *(char**) (bank + 0x138) + sample_index * 0x40;
-						if (*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38)) {
+					for (sample_index = 0; sample_index < bank->sample_count; sample_index++) {
+						sample_slot = &bank->sample_slots[sample_index];
+						if (bank->sample_slots[sample_index].loaded_payload) {
 							voice_index = 0;
-							voice = sb_FindVoiceBySample((int) sample, &voice_index);
+							voice = sb_FindVoiceBySample((int) sample_slot, &voice_index);
 							while (voice) {
 								sb_StopVoice(voice, 0);
 								voice_index++;
-								I32(voice + 4) = 0;
-								voice = sb_FindVoiceBySample(
-									(int) (*(char**) (bank + 0x138) + sample_index * 0x40),
-									&voice_index
-								);
+								voice->sample = 0;
+								voice = sb_FindVoiceBySample((int) &bank->sample_slots[sample_index], &voice_index);
 							}
-							if ((*(char**) (bank + 0x138) + sample_index * 0x40)[0x36] == 1) {
-								MemUsed +=
-									-12 - I32(*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) + 4);
+							if (bank->sample_slots[sample_index].sample_type == 1) {
+								MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
+										   bank->sample_slots[sample_index].loaded_payload->sample_size_or_entries.s32;
 							}
 							else {
 								MemUsed +=
-									-12 - I32(*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) + 8);
+									-(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
+									bank->sample_slots[sample_index].loaded_payload->sample_data_or_group_size.s32;
 							}
-							m_FreeTracked(*(void**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38));
-							I32(*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) = 0;
-							I32(*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) = 0;
+							m_FreeTracked(bank->sample_slots[sample_index].loaded_payload);
+							bank->sample_slots[sample_index].loaded_payload = 0;
+							bank->sample_slots[sample_index].loaded_payload = 0;
 						}
 					}
-					MemUsed += -0x144 - I32(bank + 0x134) * 0x40;
+					MemUsed += -(int) sizeof(SB_SAMPLE_BANK) - bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
 					sprintf(
 						sb_LogBuffer,
 						"Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.",
@@ -82,8 +79,8 @@ int sb_UnloadSampleBank(char* target)
 				}
 				break;
 			}
-			previous = bank;
-			bank = *(char**) (bank + 0x13c);
+			previous_bank = bank;
+			bank = bank->next_bank;
 		}
 	}
 	return result;
