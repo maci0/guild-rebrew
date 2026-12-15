@@ -182,13 +182,13 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	memset(&msg, 0, sizeof msg);
 	msg.f4 = 0x1e;
 	msg.owner_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-	msg.building_entity_id = buildingEntry->entity_id.s32;
-	msg.f36 = 1;
+	msg.building_entity_id_copy = buildingEntry->entity_id.s32;
 	msg.game_time = gm_GameTime.a;
-	msg.game_time_slice_dword = gm_GameTime.c;
 	msg.game_time_hour = gm_GameTime.b;
+	msg.game_time_slice_dword = gm_GameTime.c;
 	msg.game_time_tail_word = gm_GameTime.d;
-	msg.building_entity_id_copy = msg.building_entity_id;
+	msg.f36 = 1;
+	msg.building_entity_id = msg.building_entity_id_copy;
 	cm_SendLogAction(str_building_upgrade);
 	cm_RequestMoveCredits(-1, *(int*) (m + 2), gm_ActiveTownIndex, quotedCost);
 	cm_SendCopyEntityData((char*) &msg);
