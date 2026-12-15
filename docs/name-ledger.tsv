@@ -6000,3 +6000,10 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLD.0x0143fc38	g_143fc38	d2_SubformNamePairSeparatorText	inferred	high	-	Centered text drawn between two formatted person names in d2_PopulateSubformListA. Comparison scaffold only.
 2026-12-15	GOLD.0x0143fc3c	g_143fc3c	d2_SubformNamePairRightText	inferred	high	-	Per-item value selected for the right-aligned label in d2_PopulateSubformListA. Comparison scaffold only.
 2026-12-15	GOLD.0x005c0530	param_1 / param_2 / param_3 / param_4 / param_5	dialog / selectedForm / textForm / itemCount / items	inferred	high	-	Arguments follow the d2_ClearAndScrollSubform and d2_EnableDialogItems call roles. The paired subform implementation corroborates the roles.
+2026-12-15	GOLDTL.0x00772864	g_772864	gm_CannonShotVelocityY	inferred	high	-	gm_ComputeCannonShot assigns shot.velocity[1]. ai_FireCannonVolley uses it as Y velocity. Client comparison scaffold only.
+2026-12-15	GOLDTL.0x00772868	g_772868	gm_CannonShotVelocityZ	inferred	high	-	gm_ComputeCannonShot assigns shot.velocity[2]. ai_FireCannonVolley uses it as Z velocity. Client comparison scaffold only.
+2026-12-15	GOLDTL.0x00772884	g_772884	gm_CannonShotDirectionY	inferred	high	-	gm_ComputeCannonShot assigns shot.direction[1]. ai_FireCannonVolley uses it in the spread vector's Y component. Client comparison scaffold only.
+2026-12-15	GOLDTL.0x00772888	g_772888	gm_CannonShotDirectionZ	inferred	high	-	gm_ComputeCannonShot assigns shot.direction[2]. ai_FireCannonVolley uses it in the spread vector's Z component. Client comparison scaffold only.
+2026-12-15	GOLDTL.0x004a4680	t	effect_cursor	inferred	high	GOLD.0x004a4c10; GOLDDE.0x00493080	ai_ComputeActionScore advances this cursor through eight-byte effect records and reads the effect type and magnitude.
+2026-12-15	GOLDTL.0x005107f0	a1	sceneSlotId	inferred	high	GOLDDE.0x004fb4c0	d3_DetachEntitySceneSubtree passes the ID to both scene-slot release and subtree removal.
+2026-12-15	GOLDDE.0x004254d0	16	MSX_WAVE_DRIVER_COUNT	inferred	high	-	The search walks the 16 wave-driver slots declared by the shared audio headers.

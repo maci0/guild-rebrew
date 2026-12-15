@@ -135,43 +135,43 @@ int msx_GetSamplePan(int sampleHandle, int* out)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042aa20 */
 /* ADDRESS: GOLDDE 0x00425130 */
-int msx_SetSampleLoopCount(int a1, int a2)
+int msx_SetSampleLoopCount(int sampleHandle, int loopCount)
 {
-	int r = 0;
+	int result = 0;
 
 	if (*&msx_Initialized != 0) {
-		if (msx_FindSampleHandleIndex(a1) >= 0) {
-			AIL_set_sample_loop_count(a1, a2);
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
+			AIL_set_sample_loop_count(sampleHandle, loopCount);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 #endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0042aa60 */
-int msx_GetSampleLoopCount(int a1, int* output)
+int msx_GetSampleLoopCount(int sampleHandle, int* output)
 {
-	int r = 0;
+	int result = 0;
 
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleHandleIndex(a1) >= 0) {
-			*output = (*(fn_int_int*) 0x006623f0)(a1);
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
+			*output = (*(fn_int_int*) 0x006623f0)(sampleHandle);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 #endif
 
@@ -202,22 +202,22 @@ int msx_GetSampleStatus(int sampleHandle)
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0042aad0 */
-int msx_GetSamplePositionMs(int a1, int a2)
+int msx_GetSamplePositionMs(int sampleHandle, int outPositionMs)
 {
-	int result = 0;
+	int callResult = 0;
 
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleHandleIndex(a1) >= 0) {
-			(*(fn_void_int_int_int*) 0x6623f4)(a1, a2, 0);
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
+			(*(fn_void_int_int_int*) 0x6623f4)(sampleHandle, outPositionMs, 0);
 		}
 		else {
-			result = -1;
+			callResult = -1;
 		}
 	}
 	else {
-		result = -1;
+		callResult = -1;
 	}
-	return result;
+	return callResult;
 }
 #endif
 

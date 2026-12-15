@@ -15,7 +15,7 @@ char* gm_AllocGebaeude(unsigned char, int);
 int cm_CreateGebaeude(int cmd, char* result)
 {
 	char* building;
-	int field_id;
+	int resolved_entity_id;
 	int i;
 
 	if (nt_ClientSocket != -1) {
@@ -25,14 +25,15 @@ int cm_CreateGebaeude(int cmd, char* result)
 		i = 0xffff;
 	}
 	else {
-		field_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x16));
-		*(int*) (cmd + 0x16) = field_id;
+		resolved_entity_id = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x16));
+		*(int*) (cmd + 0x16) = resolved_entity_id;
 		i = 0;
 		while ((unsigned short) i < 0x300) {
-			if (*(unsigned short*) ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable
+			if (*(unsigned short*) ((unsigned char*) &(
+					(ENTITY_RECORD*) gm_EntitySlotTable
 				)[(unsigned int) (unsigned short) i]) != (unsigned short) 0xffff &&
-				*(int*) ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) (unsigned short) i] + 4
-				) == field_id) {
+				*(int*) ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) (unsigned short) i] +
+						 4) == resolved_entity_id) {
 				break;
 			}
 			i = i + 1;

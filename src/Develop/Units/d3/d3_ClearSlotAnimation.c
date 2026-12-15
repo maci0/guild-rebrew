@@ -11,19 +11,19 @@ void d3_InvalidateSubTreeFlags(char*, int);
 
 /* ADDRESS: GOLDDE 0x00411820 */
 /* ADDRESS: GOLD 0x00411b00 */
-int d3_ClearSlotAnimation(char* p, int a2)
+int d3_ClearSlotAnimation(char* sceneObject, int animationName)
 {
 	int i;
-	char* q;
-	int e;
+	char* animationList;
+	int slotAnimationName;
 
 	for (i = 0; i < 3; i++) {
-		q = *(char**) (p + 0x1ec);
-		if (q != 0) {
-			e = *(int*) (q + i * 0x7c + D3_ANIMATION_SLOT_OFFSET);
-			if (e != 0 && strcmpi(e, a2) == 0) {
-				d3_RemoveObjectAnimation(*(char**) (p + 0x1ec) + 0xf4, a2);
-				d3_InvalidateSubTreeFlags(p, 0);
+		animationList = *(char**) (sceneObject + 0x1ec);
+		if (animationList != 0) {
+			slotAnimationName = *(int*) (animationList + i * 0x7c + D3_ANIMATION_SLOT_OFFSET);
+			if (slotAnimationName != 0 && strcmpi(slotAnimationName, animationName) == 0) {
+				d3_RemoveObjectAnimation(*(char**) (sceneObject + 0x1ec) + 0xf4, animationName);
+				d3_InvalidateSubTreeFlags(sceneObject, 0);
 			}
 		}
 	}

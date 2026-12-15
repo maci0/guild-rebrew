@@ -5,20 +5,20 @@
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x0041d490 */
-void FadeMasterVolume(float fade, int time)
+void FadeMasterVolume(float targetScale, int duration)
 {
-	if (msx_TrackDriver == 0 || fade < 0.0f || fade > 1.0f) {
+	if (msx_TrackDriver == 0 || targetScale < 0.0f || targetScale > 1.0f) {
 		return;
 	}
 	EnterCriticalSection(&msx_TrackLock);
-	if (time == 0) {
-		msx_MasterFadeScale = fade;
+	if (duration == 0) {
+		msx_MasterFadeScale = targetScale;
 		SetMasterVolume(msx_MasterVolume);
 		LeaveCriticalSection(&msx_TrackLock);
 		return;
 	}
-	msx_MasterFadeDuration = time;
-	msx_MasterFadeTarget = fade;
+	msx_MasterFadeDuration = duration;
+	msx_MasterFadeTarget = targetScale;
 	msx_MasterFadeStart = msx_MasterFadeScale;
 	msx_MasterFadeStartTime = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
 	LeaveCriticalSection(&msx_TrackLock);

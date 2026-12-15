@@ -40150,3 +40150,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Restore the previous _strupr call in the building upgrade command. The extra C underscore in `f951e4f5f` requested an undefined decorated symbol from the Gold CRT.
 
 - 2026-12-15. Remove the duplicate GoldTL D3DXMatrixReflect scaffold added in `3f6c6657a`. The selected stock d3dx8 archive already provides the two-argument native symbol. Keep the distinct dispatch placeholder.
+
+- 2026-12-15. Continue the maintainer's naming audit across command, AI, graphics, audio, allocation, and VFS code. Infer names from packet consumers, callers, pointer flow, and native operand roles. Four cannon vector names retain the comparison scaffolds. Compare 236 affected function measurements across Gold, GoldTL, and German GoldTL with no changes in rank or similarity. Both English client links pass and both server DLLs match their references. Defer candidates that need unrelated formatting or more evidence.

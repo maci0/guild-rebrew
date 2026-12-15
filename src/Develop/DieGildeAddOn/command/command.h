@@ -16,7 +16,7 @@ extern int lb_ExPlayerReadyStatus(unsigned int* cmd, unsigned char* result);
 extern int lb_ExLobbyServerCommand(unsigned int* cmd, int result);
 extern int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg);
 #ifndef REBREW_SERVER
-int cm_SendSlotReleaseById(int a1);
+int cm_SendSlotReleaseById(int slot_id);
 int cm_AppendDesireDelta(unsigned char kind, int value);
 #endif
 
@@ -74,7 +74,12 @@ void cm_RecycleCommandQueueNode(char* node);
 void cm_RequestCancelEntityEvent(int entity_id);
 int cm_RequestChTalkAction(char* actorName, int arg1, int arg2, char* targetName);
 void cm_RequestChangePlayerHe(int entity_id, int kind, int unused);
-void cm_RequestChrMoveToUniverse(int a1, int a2, int a3, char* dummyName);
+void cm_RequestChrMoveToUniverse(
+	int character_id,
+	int first_destination_value,
+	int second_destination_value,
+	char* dummy_name
+);
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text);
 void cm_RequestClearEvidenceLink(int key, int owner, int unused);
 void cm_RequestClearLagerslot(int entity_id, unsigned short item_id);

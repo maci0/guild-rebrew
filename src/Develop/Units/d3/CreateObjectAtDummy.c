@@ -7,22 +7,22 @@ void d3_UpdateObjectLighting(int);
 /* ADDRESS: GOLDDE 0x0040d660 */
 int CreateObjectAtDummy(int* a1, char** dummy)
 {
-	char pos[0x10];
+	char transformedPosition[0x10];
 #if defined(REBREW_GOLD)
-	int obj;
+	int createdObject;
 #endif
 
 	if (*dummy == 0) {
 		return 0;
 	}
-	d3_TransformPoint(*dummy, *dummy + 0x4c, pos);
+	d3_TransformPoint(*dummy, *dummy + 0x4c, transformedPosition);
 #if defined(REBREW_GOLD)
-	obj = d3_CreateSceneModelObject(0, pos, *dummy + 0x84, *a1);
-	if (obj != 0) {
-		d3_UpdateObjectLighting(obj);
+	createdObject = d3_CreateSceneModelObject(0, transformedPosition, *dummy + 0x84, *a1);
+	if (createdObject != 0) {
+		d3_UpdateObjectLighting(createdObject);
 	}
-	return obj;
+	return createdObject;
 #else
-	return d3_CreateSceneModelObject(0, pos, *dummy + 0x84, *a1);
+	return d3_CreateSceneModelObject(0, transformedPosition, *dummy + 0x84, *a1);
 #endif
 }

@@ -195,43 +195,43 @@ int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 }
 
 /* ADDRESS: GOLD 0x0042c0d0 */
-int msx_SetStreamPosition(int a1, int a2)
+int msx_SetStreamPosition(int streamHandle, int positionMs)
 {
-	int r;
+	int result;
 
-	r = 0;
+	result = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(a1) >= 0) {
-			(*(AIL_SET_STREAM_POSITION_FN*) 0x5eb330)(a1, a2);
+		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+			(*(AIL_SET_STREAM_POSITION_FN*) 0x5eb330)(streamHandle, positionMs);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 
 /* ADDRESS: GOLD 0x0042c180 */
-int msx_GetStreamPosition(int a1, int a2)
+int msx_GetStreamPosition(int streamHandle, int outPositionMs)
 {
-	int r;
+	int result;
 
-	r = 0;
+	result = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(a1) >= 0) {
-			(*(AIL_GET_STREAM_POSITION_FN*) 0x5eb2e8)(a1, a2, r);
+		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+			(*(AIL_GET_STREAM_POSITION_FN*) 0x5eb2e8)(streamHandle, outPositionMs, result);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 
 /* ADDRESS: GOLD 0x0042c280 */

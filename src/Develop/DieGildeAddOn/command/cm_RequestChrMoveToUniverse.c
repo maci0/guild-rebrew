@@ -6,16 +6,21 @@
 /* ADDRESS: GOLD 0x004c51b0 */
 /* ADDRESS: GOLDTL 0x004c5c00 */
 /* ADDRESS: GOLDDE 0x004b3530 */
-void cm_RequestChrMoveToUniverse(int a1, int a2, int a3, char* dummyName)
+void cm_RequestChrMoveToUniverse(
+	int character_id,
+	int first_destination_value,
+	int second_destination_value,
+	char* dummy_name
+)
 {
 	char buf[0x9c];
 
 	buf[0] = 0x30;
-	*(int*) (buf + 0x10) = a1;
-	*(int*) (buf + 0x14) = a2;
-	*(int*) (buf + 0x18) = a3;
-	if (strlen(dummyName) < 0x20) {
-		strcpy(buf + 0x1c, dummyName);
+	*(int*) (buf + 0x10) = character_id;
+	*(int*) (buf + 0x14) = first_destination_value;
+	*(int*) (buf + 0x18) = second_destination_value;
+	if (strlen(dummy_name) < 0x20) {
+		strcpy(buf + 0x1c, dummy_name);
 	}
 	else {
 		ReportClientMessage("cm_RequestChrMoveToUniverse(): dummyname is too long...");

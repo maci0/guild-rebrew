@@ -16,18 +16,18 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	register int _dummy_reg_41 = 0;
 	register int _dummy_reg_98 = 0;
 	int _dummy_reg_50 = 0;
-	float v8;
+	float other_effect_divisor;
 	register int _dummy_reg_17 = 0;
-	float v9;
-	char* t;
-	float v10;
+	float severity_adjustment;
+	char* effect_cursor;
+	float matching_effect_divisor;
 	float contribution;
 	int retval;
 	AM_METHOD* method;
 	int i;
-	register int found;
+	register int has_relevant_effect;
 
-	v9 = 0.0f;
+	severity_adjustment = 0.0f;
 	if (p4 == 0) {
 		base = 1.0f;
 	}
@@ -36,88 +36,94 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	}
 	{
 		register int bonus = gm_SumStraftatSeverity(*(int*) (s + 4));
-		v9 = base + (float) bonus;
-		v9 = (*(float*) (s + 0x10c) - 2.0f) * v9;
+		severity_adjustment = base + (float) bonus;
+		severity_adjustment = (*(float*) (s + 0x10c) - 2.0f) * severity_adjustment;
 	}
 	*o0 = 0.0f;
 	*o1 = 0.0f;
 	method = &am_Methods[idx];
 	if (((unsigned char) method->flags) & (*(unsigned char*) (s + 0x218))) {
-		v10 = flt_40_0;
+		matching_effect_divisor = flt_40_0;
 		if (0) {
 		}
-		v8 = flt_50_0;
-		found = 1;
+		other_effect_divisor = flt_50_0;
+		has_relevant_effect = 1;
 	}
 	else {
-		v10 = flt_50_0;
-		v8 = flt_100_0;
-		found = 0;
+		matching_effect_divisor = flt_50_0;
+		other_effect_divisor = flt_100_0;
+		has_relevant_effect = 0;
 	}
 	i = 0;
-	if (!found) {
-		t = (char*) &method->effects[0].value;
-		for (; !found && i < 4; i++, t += 8) {
-			if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
-				found = 1;
+	if (!has_relevant_effect) {
+		effect_cursor = (char*) &method->effects[0].value;
+		for (; !has_relevant_effect && i < 4; i++, effect_cursor += 8) {
+			if (*(effect_cursor - 4) == s[0x130] && *(float*) effect_cursor > 0.0f) {
+				has_relevant_effect = 1;
 			}
 		}
 	}
 	i = 0;
-	if (!found) {
-		t = (char*) &method->other_effects[0].value;
-		for (; !found && i < 4; i++, t += 8) {
-			if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
-				found = 1;
+	if (!has_relevant_effect) {
+		effect_cursor = (char*) &method->other_effects[0].value;
+		for (; !has_relevant_effect && i < 4; i++, effect_cursor += 8) {
+			if (*(effect_cursor - 4) == s[0x130] && *(float*) effect_cursor > 0.0f) {
+				has_relevant_effect = 1;
 			}
 		}
 	}
-	t = (char*) method->effects;
+	effect_cursor = (char*) method->effects;
 	for (i = 4; i != 0; --i) {
-		if (*(float*) (t + 4) > 0.0f) {
-			if (*(unsigned char*) t == *(unsigned char*) (s + 0x130)) {
-				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc) * *(float*) (t + 4)) / (v10 + v9);
+		if (*(float*) (effect_cursor + 4) > 0.0f) {
+			if (*(unsigned char*) effect_cursor == *(unsigned char*) (s + 0x130)) {
+				contribution =
+					(*(float*) (s + (*(unsigned char*) effect_cursor + 0xc) * 0xc) * *(float*) (effect_cursor + 4)) /
+					(matching_effect_divisor + severity_adjustment);
 			}
 			else {
-				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc) * *(float*) (t + 4)) / (v8 + v9);
+				contribution =
+					(*(float*) (s + (*(unsigned char*) effect_cursor + 0xc) * 0xc) * *(float*) (effect_cursor + 4)) /
+					(other_effect_divisor + severity_adjustment);
 			}
 			*o0 += contribution;
 		}
 		else {
-			contribution = *(float*) (t + 4);
-			if (*(unsigned char*) t == *(unsigned char*) (s + 0x130)) {
-				contribution = contribution / v10;
+			contribution = *(float*) (effect_cursor + 4);
+			if (*(unsigned char*) effect_cursor == *(unsigned char*) (s + 0x130)) {
+				contribution = contribution / matching_effect_divisor;
 			}
 			else {
-				contribution = contribution / v8;
+				contribution = contribution / other_effect_divisor;
 			}
 			if (0) {
 			}
-			contribution = contribution * *(float*) (s + (*(unsigned char*) t + 0xc) * 0xc);
+			contribution = contribution * *(float*) (s + (*(unsigned char*) effect_cursor + 0xc) * 0xc);
 			*o0 += contribution;
 		}
-		if (*(float*) (t + 0x44) > 0.0f) {
-			if (*(unsigned char*) (t + 0x40) == *(unsigned char*) (s + 0x130)) {
-				contribution =
-					(*(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc) * *(float*) (t + 0x44)) / (v10 + v9);
+		if (*(float*) (effect_cursor + 0x44) > 0.0f) {
+			if (*(unsigned char*) (effect_cursor + 0x40) == *(unsigned char*) (s + 0x130)) {
+				contribution = (*(float*) (s + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
+								*(float*) (effect_cursor + 0x44)) /
+							   (matching_effect_divisor + severity_adjustment);
 			}
 			else {
-				contribution =
-					(*(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc) * *(float*) (t + 0x44)) / (v8 + v9);
+				contribution = (*(float*) (s + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
+								*(float*) (effect_cursor + 0x44)) /
+							   (other_effect_divisor + severity_adjustment);
 			}
 		}
 		else {
-			contribution = *(float*) (t + 0x44);
-			if (!(*(unsigned char*) (t + 0x40) != *(unsigned char*) (s + 0x130))) {
-				contribution = contribution / v10;
+			contribution = *(float*) (effect_cursor + 0x44);
+			if (!(*(unsigned char*) (effect_cursor + 0x40) != *(unsigned char*) (s + 0x130))) {
+				contribution = contribution / matching_effect_divisor;
 			}
 			else {
-				contribution = contribution / v8;
+				contribution = contribution / other_effect_divisor;
 			}
-			contribution *= *(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc);
+			contribution *= *(float*) (s + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc);
 		}
 		*o1 += contribution;
-		t += 8;
+		effect_cursor += 8;
 	}
-	return (unsigned int) found;
+	return (unsigned int) has_relevant_effect;
 }

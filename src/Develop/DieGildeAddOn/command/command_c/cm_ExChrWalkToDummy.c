@@ -22,7 +22,7 @@ char* ch_CreateAction(char*, int, int);
 /* ADDRESS: GOLD 0x004c9830 */
 /* ADDRESS: GOLDTL 0x004ca3d0 */
 /* ADDRESS: GOLDDE 0x004b7bb0 */
-int cm_ExChrWalkToDummy(char* a1, char* a2)
+int cm_ExChrWalkToDummy(char* command, char* result)
 {
 	int saved;
 	char buf[0x80];
@@ -35,22 +35,22 @@ int cm_ExChrWalkToDummy(char* a1, char* a2)
 
 	s = 0;
 	r = 0;
-	sprintf(buf, "sp_%i", *(int*) (a1 + 0x10));
+	sprintf(buf, "sp_%i", *(int*) (command + 0x10));
 	character = ch_FindCharacterByName(buf);
 	if (character == 0) {
 		return 1;
 	}
-	if (*(int*) (a1 + 0x18) != -1) {
-		s = gm_FindRecordById(*(int*) (a1 + 0x18));
+	if (*(int*) (command + 0x18) != -1) {
+		s = gm_FindRecordById(*(int*) (command + 0x18));
 	}
 	else {
-		r = gm_SearchTable67(*(int*) (a1 + 0x14));
+		r = gm_SearchTable67(*(int*) (command + 0x14));
 	}
 	saved = d3_CurrentContextIndex;
-	if (*(int*) (a1 + 0x18) != -1) {
+	if (*(int*) (command + 0x18) != -1) {
 		k = init_EnsureObjektSceneContext(s);
 	}
-	else if (*(int*) (a1 + 0x14) != -1) {
+	else if (*(int*) (command + 0x14) != -1) {
 		k = init_AllocateGebaeudeSceneSlot(r);
 	}
 	else {
@@ -62,9 +62,9 @@ int cm_ExChrWalkToDummy(char* a1, char* a2)
 	if (ch_SceneBusyTable[k * CHR_DUMMY_SCENE_STRIDE] != 0) {
 		return 3;
 	}
-	if (a1[0x1c] != 0) {
+	if (command[0x1c] != 0) {
 		d3_SelectSceneContext(k, 1);
-		dummy = d3_FindSceneObject(0, 0x160, 0, a1 + 0x1c);
+		dummy = d3_FindSceneObject(0, 0x160, 0, command + 0x1c);
 		d3_SelectSceneContext(saved, 1);
 		if (dummy == 0) {
 			return 4;
@@ -79,10 +79,10 @@ int cm_ExChrWalkToDummy(char* a1, char* a2)
 		ch_QueueStandUpAnimation(character, "sitzend/aufstehen");
 		ch_CreateAction(character, 0x39, k);
 	}
-	if (a2 != 0) {
-		a2[0] = 1;
-		a2[1] = 0;
-		*(int*) (a2 + 6) = 0;
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
 	}
 	return 0;
 }

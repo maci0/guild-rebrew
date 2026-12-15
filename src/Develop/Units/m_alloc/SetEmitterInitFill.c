@@ -10,11 +10,11 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004105a0 */
 /* ADDRESS: GOLDDE 0x0040f3a0 */
-int SetEmitterInitFill(EMITTER_INIT_FILL** a1, char* fill)
+int SetEmitterInitFill(EMITTER_INIT_FILL** emitterHandle, char* fillValue)
 {
 	EMITTER_INIT_FILL* emitter;
 
-	emitter = *a1;
+	emitter = *emitterHandle;
 	if (m_is_tracked(emitter) == 0) {
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
@@ -23,6 +23,6 @@ int SetEmitterInitFill(EMITTER_INIT_FILL** a1, char* fill)
 		);
 		return 0;
 	}
-	emitter->b5 = *fill;
+	emitter->b5 = *fillValue;
 	return 0;
 }

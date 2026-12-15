@@ -13,14 +13,14 @@ typedef struct {
 /* ADDRESS: GOLD 0x004cc8e0 */
 /* ADDRESS: GOLDTL 0x004cd460 */
 /* ADDRESS: GOLDDE 0x004bac40 */
-int cm_ExDisasterCommand(void* a1, char* result)
+int cm_ExDisasterCommand(void* command, char* result)
 {
 	if (result != 0) {
 		((CM_COMMAND_REPLY*) result)->code = 2;
 		((CM_COMMAND_REPLY*) result)->subcode = 0;
 		((CM_COMMAND_REPLY*) result)->result = 0;
 	}
-	if (gm_DispatchDisasterCommand(((char*) a1 + 0x10)) == 0) {
+	if (gm_DispatchDisasterCommand(((char*) command + 0x10)) == 0) {
 		return 1;
 	}
 	if (result != 0) {

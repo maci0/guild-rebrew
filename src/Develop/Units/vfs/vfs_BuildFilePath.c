@@ -1,58 +1,58 @@
 #include <string.h>
 
 /* Inferred name: builds a file or directory path up to a stop ancestor. */
-char* vfs_BuildFilePath(unsigned int* a0, char* a1, char* a2, char* out)
+char* vfs_BuildFilePath(unsigned int* file, char* rootDirectory, char* stopDirectory, char* outputPath)
 {
 	char buf[0x100];
-	char* cur;
-	char** link;
-	char* tmp;
+	char* currentDirectory;
+	char** directoryLink;
+	char* stopCandidate;
 
-	if (a1 == 0) {
+	if (rootDirectory == 0) {
 		return 0;
 	}
-	if (a1 != a2) {
-		strcpy(out, a1);
-		if (a0 != 0) {
-			strcat(out, (char*) *a0);
-			link = (char**) (a1 + 0x110);
-			if (*link == 0) {
+	if (rootDirectory != stopDirectory) {
+		strcpy(outputPath, rootDirectory);
+		if (file != 0) {
+			strcat(outputPath, (char*) *file);
+			directoryLink = (char**) (rootDirectory + 0x110);
+			if (*directoryLink == 0) {
 				goto done;
 			}
 			do {
-				cur = *link;
-				tmp = a2;
-				if (cur == tmp) {
+				currentDirectory = *directoryLink;
+				stopCandidate = stopDirectory;
+				if (currentDirectory == stopCandidate) {
 					goto done;
 				}
-				strcpy(buf, cur);
-				strcat(buf, out);
-				strcpy(out, buf);
-				link = (char**) (cur + 0x110);
-			} while (*(char**) (cur + 0x110) != 0);
-			return out;
+				strcpy(buf, currentDirectory);
+				strcat(buf, outputPath);
+				strcpy(outputPath, buf);
+				directoryLink = (char**) (currentDirectory + 0x110);
+			} while (*(char**) (currentDirectory + 0x110) != 0);
+			return outputPath;
 		}
 		else {
-			out[strlen(out) - 1] = '\0';
-			link = (char**) (a1 + 0x110);
-			if (*link == 0) {
+			outputPath[strlen(outputPath) - 1] = '\0';
+			directoryLink = (char**) (rootDirectory + 0x110);
+			if (*directoryLink == 0) {
 				goto done;
 			}
 			do {
-				cur = *link;
-				tmp = a2;
-				if (cur == tmp) {
+				currentDirectory = *directoryLink;
+				stopCandidate = stopDirectory;
+				if (currentDirectory == stopCandidate) {
 					goto done;
 				}
-				strcpy(buf, cur);
-				strcat(buf, out);
-				strcpy(out, buf);
-				link = (char**) (cur + 0x110);
-			} while (*(char**) (cur + 0x110) != 0);
-			return out;
+				strcpy(buf, currentDirectory);
+				strcat(buf, outputPath);
+				strcpy(outputPath, buf);
+				directoryLink = (char**) (currentDirectory + 0x110);
+			} while (*(char**) (currentDirectory + 0x110) != 0);
+			return outputPath;
 		}
 	}
-	strcpy(out, (char*) *a0);
+	strcpy(outputPath, (char*) *file);
 done:
-	return out;
+	return outputPath;
 }

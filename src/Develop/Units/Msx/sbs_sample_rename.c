@@ -7,11 +7,11 @@
 char* sbs_FindRootSample(int);
 
 /* ADDRESS: GOLDTL 0x00423f60 */
-int sbs_RenameRootSample(int a1, char* src)
+int sbs_RenameRootSample(int sampleNameAddress, char* src)
 {
 	char* dest;
 
-	dest = sbs_FindRootSample(a1);
+	dest = sbs_FindRootSample(sampleNameAddress);
 	if (dest != 0) {
 		strcpy(dest, src);
 		return 0;

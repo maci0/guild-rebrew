@@ -13,15 +13,15 @@ typedef struct {
 /* ADDRESS: GOLD 0x004cb890 */
 /* ADDRESS: GOLDTL 0x004cc410 */
 /* ADDRESS: GOLDDE 0x004b9bf0 */
-int cm_ExAssignOffice(char* a1, char* output)
+int cm_ExAssignOffice(char* command, char* result)
 {
-	int status;
+	int validation_result;
 
-	status = amt_ValidateOfficeApplication((unsigned char*) (a1 + 0x10));
-	if (output != 0) {
-		((CM_COMMAND_REPLY*) output)->code = (status == 0) + 1;
-		((CM_COMMAND_REPLY*) output)->subcode = 0;
-		((CM_COMMAND_REPLY*) output)->result = 0;
+	validation_result = amt_ValidateOfficeApplication((unsigned char*) (command + 0x10));
+	if (result != 0) {
+		((CM_COMMAND_REPLY*) result)->code = (validation_result == 0) + 1;
+		((CM_COMMAND_REPLY*) result)->subcode = 0;
+		((CM_COMMAND_REPLY*) result)->result = 0;
 	}
-	return (status == 0);
+	return (validation_result == 0);
 }

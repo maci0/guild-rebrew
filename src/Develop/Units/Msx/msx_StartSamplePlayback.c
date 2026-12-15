@@ -5,20 +5,20 @@ __declspec(dllimport) void __stdcall AIL_start_sample(int);
 typedef void(__stdcall* MSX_START_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and starts an allocated sample handle. */
-int msx_StartSamplePlayback(int a1)
+int msx_StartSamplePlayback(int sampleHandle)
 {
-	int r = 0;
+	int result = 0;
 
 	if (*&msx_Initialized != 0) {
-		if (msx_FindSampleIndex(a1) >= 0) {
-			AIL_start_sample(a1);
+		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+			AIL_start_sample(sampleHandle);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

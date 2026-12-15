@@ -5,33 +5,33 @@
 char* sbs_FindSet(char*);
 
 /* ADDRESS: GOLDTL 0x00423de0 */
-int sbs_RenameCurrentSet(char* s)
+int sbs_RenameCurrentSet(char* newSetName)
 {
-	int r = 0;
+	int result = 0;
 
 	if (sbs_BankManager != 0) {
-		strncpy(sbs_BankManager, s, 0x32);
+		strncpy(sbs_BankManager, newSetName, 0x32);
 		sbs_BankCount++;
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }
 
 /* ADDRESS: GOLDTL 0x00423f20 */
-int sbs_RenameNamedSet(char* a1, char* s)
+int sbs_RenameNamedSet(char* setName, char* newSetName)
 {
-	int r = 0;
+	int result = 0;
 	char* p;
 
-	p = sbs_FindSet(a1);
+	p = sbs_FindSet(setName);
 	if (p != 0) {
-		strncpy(p, s, 0x32);
+		strncpy(p, newSetName, 0x32);
 		sbs_BankCount++;
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

@@ -145,7 +145,7 @@ extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
 
 /* ADDRESS: GOLDTL 0x004230e0 */
 /* ADDRESS: GOLDDE 0x0041fe90 */
-int sb_ReleaseSampleBank(char* a0)
+int sb_ReleaseSampleBank(char* bankToRelease)
 {
 	int i;
 	char* bank;
@@ -162,7 +162,7 @@ int sb_ReleaseSampleBank(char* a0)
 	if (sb_WaveDriver == 0) {
 		return 1;
 	}
-	if (MemUsed == 0 || a0 == 0) {
+	if (MemUsed == 0 || bankToRelease == 0) {
 		r = -1;
 		goto done;
 	}
@@ -171,7 +171,7 @@ int sb_ReleaseSampleBank(char* a0)
 		goto done;
 	}
 	do {
-		if (bank == a0) {
+		if (bank == bankToRelease) {
 			goto found;
 		}
 		prev = bank;
@@ -189,7 +189,7 @@ found:
 	else {
 		sb_BankListHead = *(char**) (bank + 0x13c);
 	}
-	name = a0 + 0x32;
+	name = bankToRelease + 0x32;
 	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, name, MemUsed);
 	i = 0;
 	if (*(int*) (bank + 0x134) > 0) {

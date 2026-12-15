@@ -7,15 +7,15 @@
 int msx_GetTimerHighestDelay(void);
 
 /* ADDRESS: GOLDDE 0x0041cc20 */
-void msx_SetTrackVolume(Chan_14cc460* p, int a2)
+void msx_SetTrackVolume(Chan_14cc460* track, int volume)
 {
-	if (msx_TrackDriver != 0 && p != 0) {
+	if (msx_TrackDriver != 0 && track != 0) {
 		EnterCriticalSection(&msx_TrackLock);
-		p->f118 = a2;
-		if (p->f114 == 0 && p->active != 0) {
-			p->f11c = a2;
-			if (p->handle != 0) {
-				msx_SetStreamVolume(p->handle, a2);
+		track->f118 = volume;
+		if (track->f114 == 0 && track->active != 0) {
+			track->f11c = volume;
+			if (track->handle != 0) {
+				msx_SetStreamVolume(track->handle, volume);
 			}
 		}
 		LeaveCriticalSection(&msx_TrackLock);

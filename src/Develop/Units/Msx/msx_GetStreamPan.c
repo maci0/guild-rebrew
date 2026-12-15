@@ -2,20 +2,20 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
-int msx_GetStreamPan(int a1, int* out)
+int msx_GetStreamPan(int streamHandle, int* outPan)
 {
-	int r = 0;
+	int result = 0;
 
 	if (msx_Initialized != 0) {
-		if (msx_FindStreamIndex(a1) >= 0) {
-			*out = (*(f*) 0x00662434)(a1);
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
+			*outPan = (*(f*) 0x00662434)(streamHandle);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

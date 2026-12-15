@@ -5,13 +5,13 @@ int msx_FindStreamIndex(int);
 typedef void(__stdcall* MSX_START_STREAM_FN)(int);
 
 /* ADDRESS: GOLDDE 0x004252d0 */
-int msx_StartStream(int a1)
+int msx_StartStream(int streamHandle)
 {
 	int result = 0;
 
 	if (*&msx_Initialized != 0) {
-		if (msx_FindStreamIndex(a1) >= 0) {
-			AIL_start_stream(a1);
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
+			AIL_start_stream(streamHandle);
 		}
 		else {
 			result = -1;

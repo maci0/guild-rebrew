@@ -2602,7 +2602,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	char* t_b;
 	char* t_d;
 	unsigned int i;
-	char* field_cursor;
+	char* field_descriptor_cursor;
 	char* base;
 	int addr;
 	int kind;
@@ -2629,14 +2629,14 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	else {
 		base = t_d;
 	}
-	field_cursor = (char*) cmd + 0x15;
+	field_descriptor_cursor = (char*) cmd + 0x15;
 	for (i = 0; i < *(unsigned char*) (cmd + 0x14); i++) {
-		kind = *(signed char*) field_cursor;
-		field_cursor++;
-		n = *(signed char*) field_cursor;
-		field_cursor++;
-		addr = *(unsigned short*) field_cursor + (int) base;
-		field_cursor += 2;
+		kind = *(signed char*) field_descriptor_cursor;
+		field_descriptor_cursor++;
+		n = *(signed char*) field_descriptor_cursor;
+		field_descriptor_cursor++;
+		addr = *(unsigned short*) field_descriptor_cursor + (int) base;
+		field_descriptor_cursor += 2;
 		if (t_d != 0) {
 			if (addr == (int) t_d + 4) {
 				LogMessageInternal(
@@ -2648,7 +2648,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 				return 1;
 			}
 			if (addr == (int) t_d + 0x5c) {
-				entity_id = *(int*) field_cursor + *(int*) (t_d + 0x5c);
+				entity_id = *(int*) field_descriptor_cursor + *(int*) (t_d + 0x5c);
 				rec = (char*) gm_LookupEntityRecordById(entity_id);
 				if (rec == 0) {
 					LogMessageInternal(
@@ -2673,17 +2673,17 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 		switch (kind) {
 		case 1:
 			if ((unsigned) n > 0) {
-				field_cursor += n;
+				field_descriptor_cursor += n;
 			}
 			break;
 		case 2:
 			if ((unsigned) n > 0) {
-				field_cursor += 2 * n;
+				field_descriptor_cursor += 2 * n;
 			}
 			break;
 		case 4:
 			if ((unsigned) n > 0) {
-				field_cursor += 4 * n;
+				field_descriptor_cursor += 4 * n;
 			}
 			break;
 		}
@@ -3163,7 +3163,7 @@ int cm_RejectCommand(void)
 int cm_ExAllocRaum(int cmd, char* result)
 {
 	char* building;
-	int field_id;
+	int resolved_entity_id;
 	int i;
 
 	*(int*) (cmd + 0x10) = gm_NextObjectId;
@@ -3171,12 +3171,12 @@ int cm_ExAllocRaum(int cmd, char* result)
 		i = 0xffff;
 	}
 	else {
-		field_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x16));
-		*(int*) (cmd + 0x16) = field_id;
+		resolved_entity_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x16));
+		*(int*) (cmd + 0x16) = resolved_entity_id;
 		i = 0;
 		while ((ushort) i < 0x300) {
 			if (*(ushort*) (g_slot_table + (uint) (ushort) i * 0x21c) != (ushort) 0xffff &&
-				*(int*) (g_slot_table + (uint) (ushort) i * 0x21c + 4) == field_id) {
+				*(int*) (g_slot_table + (uint) (ushort) i * 0x21c + 4) == resolved_entity_id) {
 				break;
 			}
 			i = i + 1;
@@ -3218,7 +3218,7 @@ int cm_ExAllocSpieler(int cmd, char* result)
 {
 	int seed;
 	uint entity_index;
-	int field_id;
+	int resolved_entity_id;
 	char* entity_ptr;
 
 	*(int*) (cmd + 0x10) = gm_NextObjectId;
@@ -3230,9 +3230,9 @@ int cm_ExAllocSpieler(int cmd, char* result)
 		seed = 0;
 	}
 	else {
-		field_id = gm_GetFieldByType((char*) cmd, seed);
-		*(int*) (cmd + 0x1f) = field_id;
-		seed = (int) gm_StartFilteredEntitySearch(1, 1, field_id);
+		resolved_entity_id = gm_GetFieldByType((char*) cmd, seed);
+		*(int*) (cmd + 0x1f) = resolved_entity_id;
+		seed = (int) gm_StartFilteredEntitySearch(1, 1, resolved_entity_id);
 		if (seed == 0) {
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -4696,15 +4696,15 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 /* ADDRESS: SERVERDE 0x1000d710 */
 int cm_ExAllocObjekt(int cmd, char* result)
 {
-	int field_id;
+	int resolved_entity_id;
 	char* game_obj;
 	char* entity;
 	unsigned int slot_idx;
 
 	*(int*) (cmd + 0x35) = gm_NextObjectId;
-	field_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
-	*(int*) (cmd + 0x10) = field_id;
-	game_obj = gm_AllocObjekt(field_id, (unsigned int) *(unsigned short*) (cmd + 0x14), 1);
+	resolved_entity_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	*(int*) (cmd + 0x10) = resolved_entity_id;
+	game_obj = gm_AllocObjekt(resolved_entity_id, (unsigned int) *(unsigned short*) (cmd + 0x14), 1);
 	if (game_obj == (char*) 0) {
 		return 1;
 	}
@@ -5915,8 +5915,8 @@ void he_NotifyCrimeRecorded(char*, char*);
 int cm_ExAddStraftat(char* src, char* out)
 {
 	STRAFTAT_RECORD* rec;
-	unsigned int v13;
-	unsigned int v14;
+	unsigned int grid_cell_x;
+	unsigned int grid_cell_y;
 	char* p;
 	Straftat* ent;
 	Area area;
@@ -5965,10 +5965,10 @@ int cm_ExAddStraftat(char* src, char* out)
 				srv_SeedRandom(*(int*) (src + 0x39));
 			}
 		}
-		gm_AddNeighborhoodLawEffect(taeter, *(char*) (src + 0x2c), &v13, &v14);
+		gm_AddNeighborhoodLawEffect(taeter, *(char*) (src + 0x2c), &grid_cell_x, &grid_cell_y);
 		gm_ResolveEntityById((void**) &p, 0, 0, taeter);
 		if (p == 0) {
-			cm_CrimeGridCellToWorld(v13, v14, &area);
+			cm_CrimeGridCellToWorld(grid_cell_x, grid_cell_y, &area);
 		}
 		else {
 			if (*(int*) (p + 0x61) != 0) {

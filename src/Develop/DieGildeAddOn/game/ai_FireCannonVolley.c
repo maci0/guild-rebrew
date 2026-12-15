@@ -9,13 +9,13 @@ extern int gm_CannonShotDamage;
 extern float gm_CannonOriginX;
 extern float gm_CannonOriginY;
 extern float gm_CannonOriginZ;
-extern float g_772864;
-extern float g_772868;
+extern float gm_CannonShotVelocityY;
+extern float gm_CannonShotVelocityZ;
 extern float gm_CannonSpreadAxisX;
 extern float gm_CannonSpreadAxisY;
 extern float gm_CannonSpreadAxisZ;
-extern float g_772884;
-extern float g_772888;
+extern float gm_CannonShotDirectionY;
+extern float gm_CannonShotDirectionZ;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_50_0;
 extern float flt_neg_3_0;
@@ -85,8 +85,8 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	speed = (factor * entry->f04 - entry->f00) * ((float) gm_CannonShotPower * 0.01f) + entry->f00;
 	if (gm_CannonAmmoKind == 1) {
 		pos.x = flt_50_0 * gm_CannonShotVelocity[0];
-		pos.y = g_772864 * flt_50_0;
-		pos.z = g_772868 * flt_50_0;
+		pos.y = gm_CannonShotVelocityY * flt_50_0;
+		pos.z = gm_CannonShotVelocityZ * flt_50_0;
 		pos.x += gm_CannonOriginX;
 		pos.y += gm_CannonOriginY;
 		pos.z += gm_CannonOriginZ;
@@ -106,11 +106,11 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	}
 	if (gm_CannonAmmoKind == 2) {
 		pos.x = flt_40_0 * gm_CannonShotVelocity[0] + gm_CannonOriginX;
-		pos.y = flt_40_0 * g_772864 + gm_CannonOriginY;
-		pos.z = flt_40_0 * g_772868 + gm_CannonOriginZ;
+		pos.y = flt_40_0 * gm_CannonShotVelocityY + gm_CannonOriginY;
+		pos.z = flt_40_0 * gm_CannonShotVelocityZ + gm_CannonOriginZ;
 		pos2.x = flt_40_0 * gm_CannonShotVelocity[0] + gm_CannonOriginX;
-		pos2.y = flt_40_0 * g_772864 + gm_CannonOriginY;
-		pos2.z = flt_40_0 * g_772868 + gm_CannonOriginZ;
+		pos2.y = flt_40_0 * gm_CannonShotVelocityY + gm_CannonOriginY;
+		pos2.z = flt_40_0 * gm_CannonShotVelocityZ + gm_CannonOriginZ;
 		delta.x = gm_CannonSpreadAxisX * flt_5_0;
 		delta.y = gm_CannonSpreadAxisY * flt_5_0;
 		delta.z = gm_CannonSpreadAxisZ * flt_5_0;
@@ -141,8 +141,8 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	}
 	if (gm_CannonAmmoKind == 3) {
 		tx = flt_40_0 * gm_CannonShotVelocity[0];
-		ty = flt_40_0 * g_772864;
-		tz = flt_40_0 * g_772868;
+		ty = flt_40_0 * gm_CannonShotVelocityY;
+		tz = flt_40_0 * gm_CannonShotVelocityZ;
 		pos3.x = tx + gm_CannonOriginX;
 		pos3.y = ty + gm_CannonOriginY;
 		pos3.z = tz + gm_CannonOriginZ;
@@ -153,14 +153,14 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		pos.y = ty + gm_CannonOriginY;
 		pos.z = tz + gm_CannonOriginZ;
 		delta.x = gm_CannonShotDirection[0] * flt_5_0;
-		delta.y = g_772884 * flt_5_0;
-		delta.z = g_772888 * flt_5_0;
+		delta.y = gm_CannonShotDirectionY * flt_5_0;
+		delta.z = gm_CannonShotDirectionZ * flt_5_0;
 		pos.x += delta.x;
 		pos.y += delta.y;
 		pos.z += delta.z;
 		delta.x = flt_neg_3_0 * gm_CannonShotDirection[0];
-		delta.y = flt_neg_3_0 * g_772884;
-		delta.z = flt_neg_3_0 * g_772888;
+		delta.y = flt_neg_3_0 * gm_CannonShotDirectionY;
+		delta.z = flt_neg_3_0 * gm_CannonShotDirectionZ;
 		pos3.x += delta.x;
 		pos3.y += delta.y;
 		pos3.z += delta.z;

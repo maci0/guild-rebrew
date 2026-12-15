@@ -3,14 +3,14 @@
 #pragma intrinsic(strlen, strcpy, strcat)
 
 /* ADDRESS: GOLDDE 0x0040ebd0 */
-int RenameObject(int* a1, int* sourceRef)
+int RenameObject(int* destinationNameRef, int* sourceNameRef)
 {
-	char* dst;
+	char* destinationName;
 
-	dst = (char*) *a1;
-	if (dst == 0) {
+	destinationName = (char*) *destinationNameRef;
+	if (destinationName == 0) {
 		return 0;
 	}
-	strcpy(dst, (char*) *sourceRef);
+	strcpy(destinationName, (char*) *sourceNameRef);
 	return 1;
 }

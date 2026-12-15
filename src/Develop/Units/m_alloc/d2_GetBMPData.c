@@ -7,81 +7,95 @@
 extern char str_gfx_tGetBMPData[16];
 
 /* ADDRESS: GOLDTL 0x004754b0 */
-unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
+unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char flipRows)
 {
-	BITMAPINFOHEADER hdr;
-	unsigned char v10[2];
-	void* f;
-	int v9;
-	int v12;
+	BITMAPINFOHEADER bitmapHeader;
+	unsigned char rlePair[2];
+	void* bitmapFile;
+	int rowIndex;
+	int rowOffset;
 
-	f = _wfopen(path, str_rb);
-	if (f) {
-		fseek(f, 0xe, 0);
-		fread(&hdr, 1, 0x28, f);
-		if (!hdr.biClrUsed) {
-			hdr.biClrUsed = 0x100;
+	bitmapFile = _wfopen(bitmapPath, (const wchar_t*) str_rb);
+	if (bitmapFile) {
+		fseek(bitmapFile, 0xe, 0);
+		fread(&bitmapHeader, 1, 0x28, bitmapFile);
+		if (!bitmapHeader.biClrUsed) {
+			bitmapHeader.biClrUsed = 0x100;
 		}
-		fseek(f, hdr.biClrUsed * 4 + 0x36, 0);
-		if (hdr.biCompression == 1) {
-			v12 = 0;
-			v9 = 0;
-			while (v9 < abs(hdr.biHeight)) {
-				fread(v10, 1, 2, f);
-				if (!v10[0]) {
-					switch (v10[1]) {
+		fseek(bitmapFile, bitmapHeader.biClrUsed * 4 + 0x36, 0);
+		if (bitmapHeader.biCompression == 1) {
+			rowOffset = 0;
+			rowIndex = 0;
+			while (rowIndex < abs(bitmapHeader.biHeight)) {
+				fread(rlePair, 1, 2, bitmapFile);
+				if (!rlePair[0]) {
+					switch (rlePair[1]) {
 					case 0:
-						v12 = 0;
-						v9++;
+						rowOffset = 0;
+						rowIndex++;
 						break;
 					case 1:
-						v9 = hdr.biHeight;
+						rowIndex = bitmapHeader.biHeight;
 						break;
 					case 2:
-						fread(v10, 1, 2, f);
-						v12 += v10[0];
-						v9 += v10[1];
+						fread(rlePair, 1, 2, bitmapFile);
+						rowOffset += rlePair[0];
+						rowIndex += rlePair[1];
 						break;
 					default:
-						if ((v10[1] & 1) == 1) {
-							fread((char*) pixels + hdr.biWidth * v9 + v12, v10[1] + 1, 1, f);
+						if ((rlePair[1] & 1) == 1) {
+							fread(
+								(char*) pixelBuffer + bitmapHeader.biWidth * rowIndex + rowOffset,
+								rlePair[1] + 1,
+								1,
+								bitmapFile
+							);
 						}
 						else {
-							fread((char*) pixels + hdr.biWidth * v9 + v12, v10[1], 1, f);
+							fread(
+								(char*) pixelBuffer + bitmapHeader.biWidth * rowIndex + rowOffset,
+								rlePair[1],
+								1,
+								bitmapFile
+							);
 						}
-						v12 += v10[1];
+						rowOffset += rlePair[1];
 						break;
 					}
 				}
 				else {
-					memset((char*) pixels + hdr.biWidth * v9 + v12, v10[1], v10[0]);
-					v12 += v10[0];
+					memset((char*) pixelBuffer + bitmapHeader.biWidth * rowIndex + rowOffset, rlePair[1], rlePair[0]);
+					rowOffset += rlePair[0];
 				}
 			}
 		}
 		else {
-			fread(pixels, hdr.biHeight, hdr.biWidth, f);
+			fread(pixelBuffer, bitmapHeader.biHeight, bitmapHeader.biWidth, bitmapFile);
 		}
-		fclose(f);
-		if (a3 && hdr.biHeight > 0) {
-			void* q;
-			int i;
-			int n;
-			int last;
+		fclose(bitmapFile);
+		if (flipRows && bitmapHeader.biHeight > 0) {
+			void* temporaryRow;
+			int row;
+			int halfHeight;
+			int lastRow;
 
-			q = m_alloc(hdr.biWidth, str_gfx_tGetBMPData);
-			v9 = 0;
-			n = hdr.biHeight / 2;
-			if (v9 < n) {
-				last = hdr.biHeight - 1;
-				for (; v9 < n; v9++, last--) {
-					i = v9;
-					memcpy(q, (char*) pixels + hdr.biWidth * i, hdr.biWidth);
-					memcpy((char*) pixels + hdr.biWidth * i, (char*) pixels + hdr.biWidth * last, hdr.biWidth);
-					memcpy((char*) pixels + hdr.biWidth * last, q, hdr.biWidth);
+			temporaryRow = m_alloc(bitmapHeader.biWidth, str_gfx_tGetBMPData);
+			rowIndex = 0;
+			halfHeight = bitmapHeader.biHeight / 2;
+			if (rowIndex < halfHeight) {
+				lastRow = bitmapHeader.biHeight - 1;
+				for (; rowIndex < halfHeight; rowIndex++, lastRow--) {
+					row = rowIndex;
+					memcpy(temporaryRow, (char*) pixelBuffer + bitmapHeader.biWidth * row, bitmapHeader.biWidth);
+					memcpy(
+						(char*) pixelBuffer + bitmapHeader.biWidth * row,
+						(char*) pixelBuffer + bitmapHeader.biWidth * lastRow,
+						bitmapHeader.biWidth
+					);
+					memcpy((char*) pixelBuffer + bitmapHeader.biWidth * lastRow, temporaryRow, bitmapHeader.biWidth);
 				}
 			}
-			m_FreeTracked(q);
+			m_FreeTracked(temporaryRow);
 		}
 		return 1;
 	}

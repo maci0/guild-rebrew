@@ -6,13 +6,13 @@ void d3_RemoveSubTreeFromCellTree(int, int);
 
 /* ADDRESS: GOLDTL 0x005107f0 */
 /* ADDRESS: GOLDDE 0x004fb4c0 */
-void d3_DetachEntitySceneSubtree(int a1)
+void d3_DetachEntitySceneSubtree(int sceneSlotId)
 {
 	int handle;
 
-	d3_ReleaseSceneSlotById(a1);
+	d3_ReleaseSceneSlotById(sceneSlotId);
 	handle = *&d3_SceneCellTree;
 	if (handle != 0) {
-		d3_RemoveSubTreeFromCellTree(a1, handle);
+		d3_RemoveSubTreeFromCellTree(sceneSlotId, handle);
 	}
 }

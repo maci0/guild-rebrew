@@ -2,20 +2,20 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int);
 
-int msx_GetStreamVolume(int a1, int* out)
+int msx_GetStreamVolume(int streamHandle, int* outVolume)
 {
-	int r = 0;
+	int result = 0;
 
 	if (msx_Initialized != 0) {
-		if (msx_FindStreamIndex(a1) >= 0) {
-			*out = (*(f*) 0x00662430)(a1);
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
+			*outVolume = (*(f*) 0x00662430)(streamHandle);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

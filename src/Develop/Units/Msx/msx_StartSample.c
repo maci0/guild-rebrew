@@ -5,20 +5,20 @@ int msx_FindSampleHandleIndex(int);
 typedef void(__stdcall* MSX_START_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLDDE 0x00425020 */
-int msx_StartSample(int a1)
+int msx_StartSample(int sampleHandle)
 {
-	int r = 0;
+	int result = 0;
 
 	if (*&msx_Initialized != 0) {
-		if (msx_FindSampleHandleIndex(a1) >= 0) {
-			AIL_start_sample(a1);
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
+			AIL_start_sample(sampleHandle);
 		}
 		else {
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

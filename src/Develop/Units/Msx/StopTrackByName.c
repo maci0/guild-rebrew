@@ -1,15 +1,15 @@
 #include "msx.h"
 
-void StopTrackByName(const char* name, int a2)
+void StopTrackByName(const char* name, int fade)
 {
-	Chan_14cc460* p;
+	Chan_14cc460* track;
 
 	if (msx_TrackDriver != 0) {
 		EnterCriticalSection(&msx_TrackLock);
-		p = FindTrackByName(name);
+		track = FindTrackByName(name);
 		LeaveCriticalSection(&msx_TrackLock);
-		if (p != 0) {
-			msx_StopTrack(p, a2);
+		if (track != 0) {
+			msx_StopTrack(track, fade);
 		}
 	}
 }

@@ -11,7 +11,7 @@ extern char str_Avatar_not_found_in_savegame[];
 int ls_LoadAvatarStates(void* file)
 {
 	unsigned char val;
-	char fc[5];
+	char avatarKeyText[5];
 	unsigned int n;
 	int key;
 	char buf[256];
@@ -43,13 +43,13 @@ int ls_LoadAvatarStates(void* file)
 				goto next;
 			}
 		}
-		*(int*) &fc[1] = 0;
-		fc[3] = key;
-		fc[2] = ((unsigned int) key >> 8);
-		fc[4] = 0;
-		fc[1] = ((unsigned int) key >> 16);
-		fc[0] = ((unsigned int) key >> 24);
-		sprintf(buf, str_Avatar_not_found_in_savegame, fc);
+		*(int*) &avatarKeyText[1] = 0;
+		avatarKeyText[3] = key;
+		avatarKeyText[2] = ((unsigned int) key >> 8);
+		avatarKeyText[4] = 0;
+		avatarKeyText[1] = ((unsigned int) key >> 16);
+		avatarKeyText[0] = ((unsigned int) key >> 24);
+		sprintf(buf, str_Avatar_not_found_in_savegame, avatarKeyText);
 	next:;
 	}
 	for (k = 0; k < 32; k++) {

@@ -23,9 +23,9 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	unsigned char* rgb;
 	unsigned int level;
 	unsigned short* lut;
-	float fb;
-	float fg;
-	float fr;
+	float blueValue;
+	float greenValue;
+	float redValue;
 
 	idx = 0;
 	used = 0x100 - (unsigned int) entry[0xc1];
@@ -45,14 +45,14 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
-		fb = b;
-		fg = g;
-		fr = r;
+		blueValue = b;
+		greenValue = g;
+		redValue = r;
 		for (level = 0; level < 0x3f; level++) {
 			lut[level * 0x100] = d3_PackSurfaceRgb(
-				d3_LerpRangeInt(0.0f, fr, 62.0f, level),
-				d3_LerpRangeInt(0.0f, fg, 62.0f, level),
-				d3_LerpRangeInt(0.0f, fb, 62.0f, level)
+				d3_LerpRangeInt(0.0f, redValue, 62.0f, level),
+				d3_LerpRangeInt(0.0f, greenValue, 62.0f, level),
+				d3_LerpRangeInt(0.0f, blueValue, 62.0f, level)
 			);
 		}
 		entry[0xc1]--;
