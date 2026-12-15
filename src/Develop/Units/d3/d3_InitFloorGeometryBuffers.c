@@ -11,9 +11,9 @@ void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
 	int i, j, side;
 	D3_FLOOR_CHUNK_GOLD* chunk;
 	void** mip;
-	if (floor->f_1c.vp == 0) {
+	if (floor->lightMask.vp == 0) {
 		side = floor->heightGridSide.s32;
-		floor->f_1c.vp = m_alloc((unsigned int) side * side + 1, (char*) 0x5fbb0c);
+		floor->lightMask.vp = m_alloc((unsigned int) side * side + 1, (char*) 0x5fbb0c);
 	}
 	i = 0;
 	mip = (void**) (((char*) floor) + 0x24);

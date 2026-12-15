@@ -29,19 +29,19 @@ typedef struct D3_FLOOR_GOLD {
 	union { /* +0x01c */
 		unsigned char* up;
 		void* vp;
-	} f_1c;
+	} lightMask;
 	union { /* +0x020 */
 		int s32;
 		void* vp;
-	} f_20;
+	} lightOffsets;
 	union { /* +0x024 */
 		int s32;
 		void* vp;
-	} f_24;
-	void* f_28;                 /* +0x028 */
-	void* f_2c;                 /* +0x02c */
-	unsigned char pad_30[0x70]; /* +0x030 */
-	union {                     /* +0x0a0 */
+	} fullResolutionSubdivision;
+	void* halfResolutionSubdivision;    /* +0x028 */
+	void* quarterResolutionSubdivision; /* +0x02c */
+	unsigned char pad_30[0x70];         /* +0x030 */
+	union {                             /* +0x0a0 */
 		float f32;
 		unsigned int u32;
 	} f_a0;
@@ -53,9 +53,9 @@ typedef struct D3_FLOOR_GOLD {
 		unsigned int u32;
 	} f_c4;
 	unsigned char pad_c8[0x8];    /* +0x0c8 */
-	float f_d0;                   /* +0x0d0 */
-	float f_d4;                   /* +0x0d4 */
-	float f_d8;                   /* +0x0d8 */
+	float lightRed;               /* +0x0d0 */
+	float lightGreen;             /* +0x0d4 */
+	float lightBlue;              /* +0x0d8 */
 	unsigned char pad_dc[0x1904]; /* +0x0dc */
 	union {                       /* +0x19e0 */
 		char* p;

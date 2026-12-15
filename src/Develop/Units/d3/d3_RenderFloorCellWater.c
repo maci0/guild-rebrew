@@ -199,7 +199,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 						f = *(float*) WATER_COLOR_CHANNEL_MAX_VA;
 					}
 					col = (int) f;
-					lighting_sample = *((unsigned char*) *(char**) (floor + 0x1c) + idx);
+					lighting_sample = *((unsigned char*) ((D3_FLOOR_TL*) floor)->lightMask + idx);
 					base = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
 					if (lighting_sample < 0) {
 						f = base * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA +

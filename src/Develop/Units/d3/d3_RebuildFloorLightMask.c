@@ -42,12 +42,12 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	volatile int step;
 	volatile int steps[3];
 
-	if ((self->f_1c70.c & 2) != 0 || self->f_1c.vp == 0) {
+	if ((self->f_1c70.c & 2) != 0 || self->lightMask.vp == 0) {
 		return;
 	}
 	d3_InvalidateFloorChunks((char*) self);
 	width = self->heightGridSide.s32;
-	mask = self->f_1c.up;
+	mask = self->lightMask.up;
 	memset(mask, 0, width * width);
 	context[0] = (char*) self;
 	context[1] = 0;
@@ -55,14 +55,14 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	light = context[1];
 	if (light != 0) {
 		strength = *(float*) (light + 0x94) * *(float*) 0x5eb7ac;
-		self->f_d0 = *(float*) (light + 0x5c) * *(float*) 0x5eba6c;
-		self->f_d4 = *(float*) (light + 0x60) * *(float*) 0x5eba6c;
-		self->f_d8 = *(float*) (light + 0x64) * *(float*) 0x5eba6c;
+		self->lightRed = *(float*) (light + 0x5c) * *(float*) 0x5eba6c;
+		self->lightGreen = *(float*) (light + 0x60) * *(float*) 0x5eba6c;
+		self->lightBlue = *(float*) (light + 0x64) * *(float*) 0x5eba6c;
 		d3_TransformDirection(light, d3_UnitAxisVectors, direction);
 		gradient = self->f_b8;
 		gradient *= self->f_c4.f32;
 		gradient += gradient;
-		mask = self->f_1c.up;
+		mask = self->lightMask.up;
 		heights = self->heightMap.up;
 		vertical = self->f_b8;
 		vertical *= self->f_a0.f32;
@@ -102,9 +102,9 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		}
 	}
 	else {
-		self->f_d0 = 255.0f;
-		self->f_d4 = 255.0f;
-		self->f_d8 = 255.0f;
+		self->lightRed = 255.0f;
+		self->lightGreen = 255.0f;
+		self->lightBlue = 255.0f;
 	}
 	steps[0] = 1;
 	steps[1] = 2;
@@ -112,11 +112,11 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	for (level = 0; level < 3; ++level) {
 		step = steps[level];
 		size = self->heightGridSide.s32 / step;
-		output = ((unsigned char**) ((char*) self + 0x24))[level];
+		output = ((unsigned char**) &self->fullResolutionSubdivision)[level];
 		for (y = 0; y < size - 1; ++y) {
 			out_cell = output;
 			for (x = 0; x < size - 1; ++x) {
-				corners = self->f_1c.up + (self->heightGridSide.s32 * y + x) * step;
+				corners = self->lightMask.up + (self->heightGridSide.s32 * y + x) * step;
 				corner0 = corners[0] >> 7;
 				corner1 = corners[step] >> 7;
 				corner2 = corners[self->heightGridSide.s32 * step] >> 7;

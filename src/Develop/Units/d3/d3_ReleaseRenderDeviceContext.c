@@ -96,9 +96,9 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		m_FreeTracked((void*) a->waterHeightMap.s32);
 		a->waterHeightMap.s32 = 0;
 	}
-	if (a->f_1c != 0) {
-		m_FreeTracked((void*) a->f_1c);
-		a->f_1c = 0;
+	if (a->lightMask != 0) {
+		m_FreeTracked((void*) a->lightMask);
+		a->lightMask = 0;
 	}
 	if (a->f_20 != 0) {
 		m_FreeTracked((void*) a->f_20);

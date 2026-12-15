@@ -23,7 +23,7 @@ typedef struct D3_FLOOR_TL {
 		int s32;
 		void* vp;
 	} waterHeightMap;
-	int f_1c;                  /* +0x01c */
+	int lightMask;             /* +0x01c */
 	int f_20;                  /* +0x020 */
 	int f_24;                  /* +0x024 */
 	unsigned char pad_28[0x8]; /* +0x028 */

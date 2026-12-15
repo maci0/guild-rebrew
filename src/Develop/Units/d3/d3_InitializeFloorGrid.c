@@ -19,16 +19,16 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 
 	floor->waterTextureSlot.c = 255;
 	n = floor->heightGridSide.u32;
-	floor->f_24.vp = m_alloc(n * n, "d3_fl:Divide0");
+	floor->fullResolutionSubdivision.vp = m_alloc(n * n, "d3_fl:Divide0");
 	n = floor->heightGridSide.u32;
-	floor->f_28 = m_alloc((n * n) >> 2, (char*) 0x5fbb54);
+	floor->halfResolutionSubdivision = m_alloc((n * n) >> 2, (char*) 0x5fbb54);
 	n = floor->heightGridSide.u32;
-	floor->f_2c = m_alloc((n * n) >> 4, (char*) 0x5fbb44);
+	floor->quarterResolutionSubdivision = m_alloc((n * n) >> 4, (char*) 0x5fbb44);
 	n = floor->heightGridSide.u32;
-	floor->f_1c.vp = m_alloc(n * n, (char*) 0x5fbb38);
-	if (floor->f_20.vp == 0) {
+	floor->lightMask.vp = m_alloc(n * n, (char*) 0x5fbb38);
+	if (floor->lightOffsets.vp == 0) {
 		n = floor->heightGridSide.u32;
-		floor->f_20.vp = m_alloc(n * n * 4, (char*) 0x5fbb24);
+		floor->lightOffsets.vp = m_alloc(n * n * 4, (char*) 0x5fbb24);
 	}
 	count = 0x64;
 	chunk[0] = ((char*) floor) + 0xe0;

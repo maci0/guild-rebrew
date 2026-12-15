@@ -65,7 +65,7 @@ void d3_SaveFloor(int stream, char* model)
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
 		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->heightMap.s32);
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-		vfs_WriteArray(stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->f_20.s32);
+		vfs_WriteArray(stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->lightOffsets.s32);
 		vfs_WriteByte(stream, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32 != 0);
 		if (((D3_FLOOR_GOLD*) model)->waterHeightMap.s32) {
 			vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->waterRegionCount);

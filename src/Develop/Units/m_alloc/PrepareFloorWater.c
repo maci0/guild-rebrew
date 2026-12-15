@@ -1054,16 +1054,16 @@ void PrepareFloorWater(char* floor)
 					case 8:
 					case 9:
 					case 14:
-						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->f_24.s32 + scan_limit_or_buffer + column_index) |=
-							0x80;
+						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->fullResolutionSubdivision.s32 +
+										   scan_limit_or_buffer + column_index) |= 0x80;
 						break;
 					case 2:
 					case 4:
 					case 6:
 					case 11:
 					case 13:
-						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->f_24.s32 + scan_limit_or_buffer + column_index) &=
-							0x7f;
+						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->fullResolutionSubdivision.s32 +
+										   scan_limit_or_buffer + column_index) &= 0x7f;
 						break;
 					}
 					column_index++;
