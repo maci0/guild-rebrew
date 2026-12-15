@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 extern char str_l[3];
 extern char str_r[3];
@@ -9,49 +10,51 @@ int d3snd_PlaySource(int, int, int, int);
 /* ADDRESS: GOLD 0x005126d0 */
 /* ADDRESS: GOLDTL 0x00515e10 */
 /* ADDRESS: GOLDDE 0x00500880 */
-void d3snd_PlayNamedSceneSound(char* p)
+void d3snd_PlayNamedSceneSound(char* scene_object)
 {
-	char buf[0x100];
-	char* s;
-	char* d;
-	int si;
-	int bn;
-	int br;
-	int v;
-	int h;
+	char sample_name[0x100];
+	char* name_cursor;
+	char* sample_name_cursor;
+	int prepared_voice;
+	char* loop_marker;
+	char* repeat_marker;
+	int loop_count;
+	int repeat_interval;
+	int playback_range;
+	int sound_source_handle;
 
-	if (strncmp(p, str_sfx, 4) != 0) {
+	if (strncmp(scene_object, str_sfx, 4) != 0) {
 		return;
 	}
 
-	s = p + 4;
-	d = buf;
+	name_cursor = scene_object + 4;
+	sample_name_cursor = sample_name;
 	do {
-		*d = *s;
-		d++;
-	} while (*s++ != 0);
+		*sample_name_cursor = *name_cursor;
+		sample_name_cursor++;
+	} while (*name_cursor++ != 0);
 
-	bn = (int) strstr(buf, str_l);
-	br = (int) strstr(buf, str_r);
-	bn = (bn == 0);
-	if (br != 0) {
-		br = 0x7d0;
-		bn = 0;
+	loop_marker = strstr(sample_name, str_l);
+	repeat_marker = strstr(sample_name, str_r);
+	loop_count = (loop_marker == 0);
+	if (repeat_marker != 0) {
+		repeat_interval = 0x7d0;
+		loop_count = 0;
 	}
 	else {
-		br = 0;
+		repeat_interval = 0;
 	}
 
 	if (d3snd_SoundEnabled != 0) {
-		si = (int) sb_PrepareVoice(0, buf);
-		if (si != 0) {
-			v = (int) (*(float*) (p + 0x68)) + 0x32;
-			h = d3snd_AttachSoundSource((void*) si, p, 0x7f, v);
-			if (h != 0) {
-				d3snd_PlaySource(h, 0, bn, br);
+		prepared_voice = (int) sb_PrepareVoice(0, sample_name);
+		if (prepared_voice != 0) {
+			playback_range = (int) (*(float*) (scene_object + 0x68)) + 0x32;
+			sound_source_handle = d3snd_AttachSoundSource((void*) prepared_voice, scene_object, 0x7f, playback_range);
+			if (sound_source_handle != 0) {
+				d3snd_PlaySource(sound_source_handle, 0, loop_count, repeat_interval);
 			}
 		}
 	}
 
-	*(int*) (p + 0x224) = 0;
+	*(int*) (scene_object + 0x224) = 0;
 }
