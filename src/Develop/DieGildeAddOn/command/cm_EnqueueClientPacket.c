@@ -23,55 +23,55 @@ CLIENT_QUEUED_PACKET* cm_ClientPacketQueueHead;
 /* ADDRESS: GOLDDE 0x004b1d40 */
 int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 {
-	CLIENT_QUEUED_PACKET* p;
-	CLIENT_QUEUED_PACKET* q;
-	CLIENT_QUEUED_PACKET* last;
-	int n;
-	int seq;
+	CLIENT_QUEUED_PACKET* packet;
+	CLIENT_QUEUED_PACKET* queued_packet;
+	CLIENT_QUEUED_PACKET* queue_tail;
+	int next_command_tick;
+	int status_slot;
 
 	if (nt_ConnectionClosed != 0) {
 		return -1;
 	}
-	n = cm_CommandTick + 1;
-	seq = n & 0x7fff;
-	p = &cm_ClientPacketPool[seq];
-	if (nt_ClientSocket != -1 && (*(CLIENT_QUEUED_PACKET**) &nt_SendBuffer) == p) {
+	next_command_tick = cm_CommandTick + 1;
+	status_slot = next_command_tick & 0x7fff;
+	packet = &cm_ClientPacketPool[status_slot];
+	if (nt_ClientSocket != -1 && (*(CLIENT_QUEUED_PACKET**) &nt_SendBuffer) == packet) {
 		return -1;
 	}
-	for (q = cm_ClientPacketQueueHead; q != 0; q = q->next) {
-		if (q == p) {
+	for (queued_packet = cm_ClientPacketQueueHead; queued_packet != 0; queued_packet = queued_packet->next) {
+		if (queued_packet == packet) {
 			return -1;
 		}
 	}
-	cm_CommandTick = n;
-	*p = *queuedInput;
-	p->packet_size = ahm_GetCommandPayloadSize((unsigned char*) p);
-	p->sender_connection_slot = 0;
-	p->status_slot_index = seq;
-	p->command_tick = cm_CommandTick;
-	p->next_fragment_tick = 0;
+	cm_CommandTick = next_command_tick;
+	*packet = *queuedInput;
+	packet->packet_size = ahm_GetCommandPayloadSize((unsigned char*) packet);
+	packet->sender_connection_slot = 0;
+	packet->status_slot_index = status_slot;
+	packet->command_tick = cm_CommandTick;
+	packet->next_fragment_tick = 0;
 	if (queuedInput->type == 0x20 && queuedInput->data[0] == 0xe) {
-		cm_LastSyncCount = p->command_tick;
+		cm_LastSyncCount = packet->command_tick;
 	}
-	cm_CommandStatusQueue[seq].status = 0;
-	cm_CommandStatusQueue[seq].sequence_id = seq;
-	last = cm_ClientPacketQueueHead;
-	if (last != 0) {
-		while (last->next != 0) {
-			last = last->next;
+	cm_CommandStatusQueue[status_slot].status = 0;
+	cm_CommandStatusQueue[status_slot].sequence_id = status_slot;
+	queue_tail = cm_ClientPacketQueueHead;
+	if (queue_tail != 0) {
+		while (queue_tail->next != 0) {
+			queue_tail = queue_tail->next;
 		}
-		p->prev = last;
-		last->next = p;
+		packet->prev = queue_tail;
+		queue_tail->next = packet;
 	}
 	else {
-		cm_ClientPacketQueueHead = p;
-		p->prev = 0;
+		cm_ClientPacketQueueHead = packet;
+		packet->prev = 0;
 	}
-	p->next = 0;
+	packet->next = 0;
 	if (cm_StagedRawPacketLen != 0) {
-		p->next_fragment_tick = cm_FlushPendingDataPackets();
+		packet->next_fragment_tick = cm_FlushPendingDataPackets();
 	}
-	return seq;
+	return status_slot;
 }
 
 /* Client-only; the German server compiles the functions above. */
