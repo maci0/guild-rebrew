@@ -40988,3 +40988,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name AI recipe pricing and ingredient planning locals from recipe lookup, supplier selection and purchase limits. All bound Rebrew measurements match baseline. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name mesh clip flags and triangle vertices from the frustum plane tests and face classification. The Gold function measurement matches baseline. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name side-change and graveyard theft locals from entity selection, inventory queries and packet updates. All bound Rebrew measurements match baseline. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
