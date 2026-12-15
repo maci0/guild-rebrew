@@ -8,11 +8,11 @@ __declspec(align(16))
 char g_gap_10035878[8] = {0};
 #endif
 int gm_CurrentYear = 0;
-unsigned short g_current_hour = 0;
+unsigned short gm_CurrentHour = 0;
 char g_gap_10035886 = 0;
 char g_gap_10035887 = 0;
-int g_clock_copy_mid = 0;
-short g_clock_copy_tail = 0;
+int gm_ClockMinuteSecondSlice = 0;
+short gm_ClockSecondHighWord = 0;
 char g_gap_1003588e = 0;
 char g_gap_1003588f = 0;
 #if !defined(REBREW_SERVERDE)

@@ -1031,92 +1031,90 @@ void gm_CollectPopulationStats(void)
 }
 #endif
 
-/* Advances the game clock by one tick. Updates day/hour/minute
- * counters, triggers periodic events (taxes, production cycles),
- * and notifies connected clients of time changes. */
+/* Advance the packed game clock and carry elapsed time into the day count. */
 
 #pragma pack(push, 1)
 /* SIZE 0xe */
 typedef struct {
-	int x00;            /* +0x00 */
-	unsigned short x04; /* +0x04 */
-	int x06;            /* +0x06 */
-	int x0a;            /* +0x0a */
+	int day;             /* +0x00 */
+	unsigned short hour; /* +0x04 */
+	int minute;          /* +0x06 */
+	int second;          /* +0x0a */
 } SIM_CLOCK;
 #pragma pack(pop)
 
 #if defined(REBREW_SERVER)
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10014020 */
-void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
+void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add, int seconds_to_add)
 {
-	unsigned short* p4 = &clock->x04;
-	int minutes;
-	int days;
+	unsigned short* hour_field = &clock->hour;
+	int hours;
+	int day_carry;
 
 	/* Each of the three carries takes its own argument: the target reads
-	 * [esp+0x10] before `push esi` (arg4), [esp+0x10] after the push
-	 * (arg3) and [esp+0xc] after it (arg2).
+	 * [esp+0x10] before `push esi` (seconds_to_add), [esp+0x10] after the push
+	 * (minutes_to_add) and [esp+0xc] after it (hours_to_add).
 	 *
 	 * Three shapes are load-bearing for the byte match:
 	 *   - `#pragma optimize("a", on)` (assume no aliasing) lets msvc6 hoist
-	 *     the x04 read above the x06 store at 0x64, matching the target's
+	 *     the hour read above the minute store at 0x64, matching the target's
 	 *     `xor esi,esi; mov si,[ecx+4]; mov [ecx+6],edx` order.  Without it
 	 *     the two are transposed and the body scores 187/197.
-	 *   - The two 60-minute carries are written without temporaries: each
+	 *   - Both base-60 carries are written without temporaries: each
 	 *     sum appears twice, once under `/ 60` and once under `% 60`, and
 	 *     msvc6 CSEs the pair into one imul/idiv chain.  Naming a sum in a
 	 *     local costs 5 bytes (192 against the 197-byte target).
-	 *   - Both `minutes < 0` and the fallthrough exit through one tail store
-	 *     to x04.  With a `return` inside the branch and a duplicated store,
+	 *   - Both `hours < 0` and the fallthrough exit through one tail store
+	 *     to hour.  With a `return` inside the branch and a duplicated store,
 	 *     loop 2's `mov [ecx],esi` schedules ahead of `dec edx` (194/197);
 	 *     merged, the store sinks below the decrement as the target has it.
 	 *
-	 * `minutes += *(volatile int*) &arg2` is required: read plain, msvc6
+	 * `hours += *(volatile int*) &hours_to_add` is required: read plain, msvc6
 	 * folds the load into `add esi,[esp+0xc]` and the tail loses 76 bytes.
-	 * `p4`, a plain `unsigned short*` alias of x04, gives the target's
+	 * `hour_field`, a plain `unsigned short*` alias of hour, gives the target's
 	 * `xor esi,esi` + `mov si,word[ecx+4]`; a volatile ushort read emits a
 	 * 6-byte `and esi,0xffff` instead. */
 #if defined(REBREW_SERVERDE)
-	clock->x06 = clock->x06 + (arg4 + clock->x0a) / 60;
-	clock->x0a = (arg4 + clock->x0a) % 60;
-	clock->x04 = (unsigned short) (clock->x04 + (arg3 + clock->x06) / 60);
-	minutes = *p4;
-	clock->x06 = (arg3 + clock->x06) % 60;
-	minutes += *(volatile int*) &arg2;
-	while (minutes >= 24) {
-		clock->x00++;
-		minutes -= 24;
+	clock->minute = clock->minute + (seconds_to_add + clock->second) / 60;
+	clock->second = (seconds_to_add + clock->second) % 60;
+	clock->hour = (unsigned short) (clock->hour + (minutes_to_add + clock->minute) / 60);
+	hours = *hour_field;
+	clock->minute = (minutes_to_add + clock->minute) % 60;
+	hours += *(volatile int*) &hours_to_add;
+	while (hours >= 24) {
+		clock->day++;
+		hours -= 24;
 	}
-	if (minutes < 0) {
-		int x00 = *(volatile int*) &clock->x00;
-		unsigned int d = (unsigned int) (-1 - minutes) / 24 + 1;
-		clock->x00 = x00 - d;
-		minutes += d * 24;
+	if (hours < 0) {
+		int previous_day = *(volatile int*) &clock->day;
+		unsigned int day_borrow = (unsigned int) (-1 - hours) / 24 + 1;
+		clock->day = previous_day - day_borrow;
+		hours += day_borrow * 24;
 	}
-	clock->x04 = (unsigned short) minutes;
+	clock->hour = (unsigned short) hours;
 #else
-	clock->x06 = clock->x06 + (arg4 + clock->x0a) / 60;
-	clock->x0a = (arg4 + clock->x0a) % 60;
-	clock->x04 = (unsigned short) (clock->x04 + (arg3 + clock->x06) / 60);
-	clock->x06 = (arg3 + clock->x06) % 60;
-	minutes = *p4;
-	minutes += *(volatile int*) &arg2;
-	if (minutes >= 24) {
-		days = (unsigned int) minutes / 24;
-		minutes = minutes - days * 24;
+	clock->minute = clock->minute + (seconds_to_add + clock->second) / 60;
+	clock->second = (seconds_to_add + clock->second) % 60;
+	clock->hour = (unsigned short) (clock->hour + (minutes_to_add + clock->minute) / 60);
+	clock->minute = (minutes_to_add + clock->minute) % 60;
+	hours = *hour_field;
+	hours += *(volatile int*) &hours_to_add;
+	if (hours >= 24) {
+		day_carry = (unsigned int) hours / 24;
+		hours = hours - day_carry * 24;
 		do {
-			clock->x00++;
-		} while (--days != 0);
+			clock->day++;
+		} while (--day_carry != 0);
 	}
-	if (minutes < 0) {
-		days = (unsigned int) (23 - minutes) / 24;
-		minutes = minutes + days * 24;
+	if (hours < 0) {
+		day_carry = (unsigned int) (23 - hours) / 24;
+		hours = hours + day_carry * 24;
 		do {
-			clock->x00--;
-		} while (--days != 0);
+			clock->day--;
+		} while (--day_carry != 0);
 	}
-	clock->x04 = (unsigned short) minutes;
+	clock->hour = (unsigned short) hours;
 #endif
 }
 #pragma optimize("", on)

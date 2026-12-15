@@ -74,11 +74,12 @@ extern char gm_ObjectQueryAllowUnfilteredMatch; /* 0x1003545E */
 extern unsigned short* gm_QueryCursor;          /* 0x10035468 */
 extern int gm_CurrentYear;                      /* 0x10035880 */
 /* ADDRESS: SERVER 0x10035884 */
-extern unsigned short g_current_hour; /* 0x10035884 */
+
+extern unsigned short gm_CurrentHour; /* 0x10035884 */
 /* ADDRESS: SERVER 0x10035888 */
-extern int g_clock_copy_mid; /* 0x10035888 */
+extern int gm_ClockMinuteSecondSlice; /* 0x10035888 */
 /* ADDRESS: SERVER 0x1003588c */
-extern short g_clock_copy_tail; /* 0x1003588C */
+extern short gm_ClockSecondHighWord; /* 0x1003588C */
 /* ADDRESS: SERVER 0x1009aca0 */
 extern unsigned char g_entity_base[]; /* 0x1009ACA0 */
 /* ADDRESS: SERVER 0x100a8c30 */

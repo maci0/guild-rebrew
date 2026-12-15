@@ -30,7 +30,7 @@ extern unsigned char g_slot_table[];
 #endif
 
 extern char g_office_slots[0x3f0];
-extern unsigned short g_current_hour;
+extern unsigned short gm_CurrentHour;
 void* gm_LookupEntityRecordById(int entityId);
 int sprintf(char* buffer, const char* format, ...);
 extern void srv_InitBuildingTypeTable(void);
@@ -1408,7 +1408,7 @@ int amt_ClearEntityLinks(char* entity)
 	int result;
 	int state_tmp;
 
-	default_val = (unsigned short) g_current_hour;
+	default_val = (unsigned short) gm_CurrentHour;
 	result = 0;
 	slot = (OFFICE_SLOT*) g_office_slots;
 	for (i = 0; i < 0x2a; i++) {
@@ -4244,7 +4244,7 @@ void amt_UpdateEntityLinks(char* entity, int arg2)
 	int i;
 	int result;
 
-	default_val = (unsigned short) g_current_hour;
+	default_val = (unsigned short) gm_CurrentHour;
 	result = 0;
 	slot = (OFFICE_SLOT*) g_office_slots;
 	for (i = 0; i < 0x2a; i++) {

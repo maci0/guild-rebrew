@@ -738,10 +738,10 @@ send_start_commands:
 				 * at cmd+0x10, so the 0x10035888 word lands at cmd+0x18.
 				 * Target writes it as [esp+0x30]; the buffer base is
 				 * esp+0x18 after the two argument pushes. */
-				sync_hour_dword = *(unsigned int*) &g_current_hour;
+				sync_hour_dword = *(unsigned int*) &gm_CurrentHour;
 				sync_year_dword = *(unsigned int*) &gm_CurrentYear;
-				sync_clock_tail_word = *(unsigned short*) &g_clock_copy_tail;
-				sync_clock_middle_dword = *(unsigned int*) &g_clock_copy_mid;
+				sync_clock_tail_word = *(unsigned short*) &gm_ClockSecondHighWord;
+				sync_clock_middle_dword = *(unsigned int*) &gm_ClockMinuteSecondSlice;
 				*(unsigned int*) (cmd_buffer_primary + 0x10) = sync_year_dword;
 				*(unsigned int*) (cmd_buffer_primary + 0x14) = sync_hour_dword;
 				cmd_buffer_primary[0] = 0x1e;
@@ -757,7 +757,7 @@ send_start_commands:
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
-		if (*(unsigned short*) &g_current_hour >= 0x17) {
+		if (*(unsigned short*) &gm_CurrentHour >= 0x17) {
 			phase_complete = 1;
 			player_slot = (unsigned int*) srv_ConnectionSlots;
 			do {

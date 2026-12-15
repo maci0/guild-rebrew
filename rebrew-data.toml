@@ -19970,13 +19970,13 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x10035884"]
 file = "src/bss_layout/bss_late.c"
-name = "g_current_hour"
+name = "gm_CurrentHour"
 kind = "GLOBAL"
 type = "unsigned short"
 size = 2
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_at = "2026-12-15T11:05:40+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -20037,13 +20037,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035888"]
 file = "src/bss_layout/bss_late.c"
-name = "g_clock_copy_mid"
+name = "gm_ClockMinuteSecondSlice"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_at = "2026-12-15T11:05:40+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -20058,13 +20058,13 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x1003588c"]
 file = "src/bss_layout/bss_late.c"
-name = "g_clock_copy_tail"
+name = "gm_ClockSecondHighWord"
 kind = "GLOBAL"
 type = "short"
 size = 2
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_at = "2026-12-15T11:05:40+00:00"
 storage_kind = "object"
 status = "EXACT"
 
