@@ -668223,15 +668223,16 @@ changed_at = "2026-10-20T07:07:37.755231+00:00"
 updated_by = "test"
 ["GOLDTL.0x0055a920"]
 size = 538
-file = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
-symbol = "_he_RunAction0x81"
-name = "he_RunAction0x81"
+file = "src/Develop/DieGildeAddOn/game/he_RunSideChange.c"
+symbol = "_he_RunSideChange"
+name = "he_RunSideChange"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_at = "2026-12-15T22:44:22+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 91.875
+moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
 ["GOLDTL.0x0055a920".verification]
 source_hash = "91018b6bc0e50b49ff48d1cd5be8b7ed2a53dce243ab9d482900d79a3a0978d3"
@@ -802672,14 +802673,15 @@ symbol = "_d3_CalcBoxFrustumMask"
 kind = "FUNCTION"
 ["GOLD.0x005527f0"]
 size = 538
-updated_by = "verify"
-updated_at = "2026-12-03T04:32:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
-name = "he_RunAction0x81"
-symbol = "_he_RunAction0x81"
+updated_by = "rehome"
+updated_at = "2026-12-15T22:44:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunSideChange.c"
+name = "he_RunSideChange"
+symbol = "_he_RunSideChange"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 91.875
+moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
 ["GOLD.0x005527f0".verification]
 source_hash = "91018b6bc0e50b49ff48d1cd5be8b7ed2a53dce243ab9d482900d79a3a0978d3"
@@ -1014848,15 +1014850,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDE.0x00540bd0"]
-file = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
-name = "he_RunAction0x81"
+file = "src/Develop/DieGildeAddOn/game/he_RunSideChange.c"
+name = "he_RunSideChange"
 kind = "FUNCTION"
-symbol = "_he_RunAction0x81"
+symbol = "_he_RunSideChange"
 size = 538
 status = "SIZE_MISMATCH"
 similarity = 91.875
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-15T22:44:22+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
 ["GOLDDE.0x00540bd0".verification]
 source_hash = "91018b6bc0e50b49ff48d1cd5be8b7ed2a53dce243ab9d482900d79a3a0978d3"

@@ -203,7 +203,7 @@ he_RunAhmAction0x98.c.obj : error LNK2001: unresolved external symbol _gm_GameTi
 he_RunAhmBoostEssence.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_RunAhmRefineRecipe.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_RunAction0x7f.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
-he_RunAction0x81.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
+he_RunSideChange.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_RunAction0x90.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_RunAction0x9d.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_RunAction0x0c.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
@@ -593,7 +593,7 @@ he_RunBuildingExpansion.c.obj : error LNK2001: unresolved external symbol _gm_En
 he_RunAbbau.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RunAction0x27.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RunAction0x7f.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
-he_RunAction0x81.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
+he_RunSideChange.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RemoveAction0x92Favor.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RemoveActionActor.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RestartAction03b.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable

@@ -16,7 +16,7 @@ int cm_SendSetHE(char, char*);
 
 /* ADDRESS: GOLDTL 0x0055a920 */
 /* ADDRESS: GOLDDE 0x00540bd0 */
-void he_RunAction0x81(char* action_record)
+void he_RunSideChange(char* action_record)
 {
 	int changed_entity_count;
 	int destination_side;

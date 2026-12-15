@@ -50,7 +50,7 @@ void he_NotifyContractDefault(void* recipient, int entryName);
 void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding);
 void he_RunAction0x17(char* e);
 int he_RunAction0x52(int* action);
-void he_RunAction0x81(char* rec);
+void he_RunSideChange(char* rec);
 void he_RunAction0x9d(char* u);
 void he_RunAhmBoostEssence(char* u);
 void he_RunBetriebsPruefung(char* event);

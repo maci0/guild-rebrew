@@ -6574,7 +6574,7 @@ he_RunHireMasterJob.c.obj : error LNK2001: unresolved external symbol _gm_Entity
 he_StepTransportCart.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_StepTransportCarrier.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RunAction0x7f.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
-he_RunAction0x81.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
+he_RunSideChange.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 d2_ShowTitleAward.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 he_RunUpgradeDummy.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 RunSimKrankheiten.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
@@ -7210,7 +7210,7 @@ he_RunDailyCouncilEvent.c.obj : error LNK2001: unresolved external symbol _gm_Ga
 he_InitTitleAward.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 d2_ShowTitleAward.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_DetectNearbyPatrolAction.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
-he_RunAction0x81.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
+he_RunSideChange.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_StartAction0x82SkillModifier.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_HandleAction0x82SkillModifier.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 he_AllocDailyCouncilEvent.c.obj : error LNK2001: unresolved external symbol _gm_GameTime

@@ -282,7 +282,7 @@ int he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(128, (void*) he_StartCountdownAction, (void*) he_RunCountdownAction) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(129, (void*) he_StartSideChange, (void*) he_RunAction0x81) != 0) {
+	if (he_RegisterHandler(129, (void*) he_StartSideChange, (void*) he_RunSideChange) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(130, (void*) he_StartAction0x82SkillModifier, (void*) he_HandleAction0x82SkillModifier) !=
