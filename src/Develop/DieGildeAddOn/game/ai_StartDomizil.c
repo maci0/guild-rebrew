@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 int gm_CheckDomizilActionState(char*, char**);
 int he_StartHandlungSearch(int, ...);
@@ -11,63 +12,76 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 /* ADDRESS: GOLDTL 0x0048d6c0 */
 /* ADDRESS: GOLD 0x0048e110 */
 /* ADDRESS: GOLDDE 0x0047c590 */
-int ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4)
+int ai_StartDomizil(
+	int action_code,
+	char* actor_or_home,
+	int action_phase,
+	int* out_action_request,
+	int* out_site_request
+)
 {
-	int v12[6];
-	int v13[6];
-	int first;
-	int second;
-	int* tail_src;
-	char* entity = a1;
+	int site_or_build_request[6];
+	int upgrade_or_site_request[6];
+	int required_funds;
+	int available_funds;
+	int* site_request_source;
+	char* entity = actor_or_home;
 
-	if (gm_CheckDomizilActionState(a1, &a1) && a2 == 0 && (a0 == 0x40 || a0 == 0) &&
-	    he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
-		if (a1 != 0) {
-			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) a1].level < 3 &&
-			    !(a1[0x5a] & 0x41)) {
-				v13[1] = *(unsigned char*) a1 + 1;
-				v13[2] = 1;
-				*(unsigned char*) v12 = 4;
-				v12[1] = *(int*) (a1 + 1);
-				v12[2] = 1;
-				first = (gm_GetTypeProductValue(v13[1]) * 0.3f);
-				if (ai_PrepareBuildSite(a0, entity, 0, v13, v12, 0) != 0) {
-					second = (gm_SumQueryEntryValues(*(int*) (entity + 0x178), gm_ActiveTownIndex) * 0.95f);
-					if (second < first) {
-					int rem;
-						rem = first - second;
-						if ((float) rem / first < 0.25f) {
-							a3[2] = rem;
-							*(char*) a3 = 0x12;
-							return ((int (*)(int, char*, int, int*, int*)) ai_StartKreditNehmen)(0x40, entity, 0, a3, a4);
+	if (gm_CheckDomizilActionState(actor_or_home, &actor_or_home) && action_phase == 0 &&
+		(action_code == 0x40 || action_code == 0) &&
+		he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) entity) == 0) {
+		if (actor_or_home != 0) {
+			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) actor_or_home].level < 3 &&
+				!(actor_or_home[0x5a] & 0x41)) {
+				upgrade_or_site_request[1] = *(unsigned char*) actor_or_home + 1;
+				upgrade_or_site_request[2] = 1;
+				*(unsigned char*) site_or_build_request = 4;
+				site_or_build_request[1] = *(int*) (actor_or_home + 1);
+				site_or_build_request[2] = 1;
+				required_funds = (gm_GetTypeProductValue(upgrade_or_site_request[1]) * 0.3f);
+				if (ai_PrepareBuildSite(action_code, entity, 0, upgrade_or_site_request, site_or_build_request, 0) !=
+					0) {
+					available_funds = (gm_SumQueryEntryValues(*(int*) (entity + 0x178), gm_ActiveTownIndex) * 0.95f);
+					if (available_funds < required_funds) {
+						int shortfall;
+						shortfall = required_funds - available_funds;
+						if ((float) shortfall / required_funds < 0.25f) {
+							out_action_request[2] = shortfall;
+							*(char*) out_action_request = 0x12;
+							return ((int (*)(int, char*, int, int*, int*))
+										ai_StartKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
 						}
-					} else {
-						memcpy(a3, v13, sizeof(v13));
-						tail_src = v12;
+					}
+					else {
+						memcpy(out_action_request, upgrade_or_site_request, sizeof(upgrade_or_site_request));
+						site_request_source = site_or_build_request;
 						goto do_copy40;
 					}
 				}
 			}
-		} else {
-			*(unsigned char*) v12 = 5;
-			v12[1] = 0x4b;
-			v12[2] = 1;
-			if (ai_PrepareBuildSite(a0, entity, 0, v12, v13, 1) != 0) {
-				first = gm_CalcBuildingCost(entity, v12[1]);
-				second = (gm_SumQueryEntryValues(*(int*) (entity + 0x178), gm_ActiveTownIndex) * 0.95f);
-				if (second < first) {
-					int rem;
-					rem = first - second;
-					if ((float) rem / first < 0.25f) {
-						a3[2] = rem;
-						*(char*) a3 = 0x12;
-						return ((int (*)(int, char*, int, int*, int*)) ai_StartKreditNehmen)(0x40, entity, 0, a3, a4);
+		}
+		else {
+			*(unsigned char*) site_or_build_request = 5;
+			site_or_build_request[1] = 0x4b;
+			site_or_build_request[2] = 1;
+			if (ai_PrepareBuildSite(action_code, entity, 0, site_or_build_request, upgrade_or_site_request, 1) != 0) {
+				required_funds = gm_CalcBuildingCost(entity, site_or_build_request[1]);
+				available_funds = (gm_SumQueryEntryValues(*(int*) (entity + 0x178), gm_ActiveTownIndex) * 0.95f);
+				if (available_funds < required_funds) {
+					int shortfall;
+					shortfall = required_funds - available_funds;
+					if ((float) shortfall / required_funds < 0.25f) {
+						out_action_request[2] = shortfall;
+						*(char*) out_action_request = 0x12;
+						return ((int (*)(int, char*, int, int*, int*))
+									ai_StartKreditNehmen)(0x40, entity, 0, out_action_request, out_site_request);
 					}
-				} else {
-					memcpy(a3, v12, sizeof(v12));
-					tail_src = v13;
-do_copy40:
-					memcpy(a4, tail_src, 24);
+				}
+				else {
+					memcpy(out_action_request, site_or_build_request, sizeof(site_or_build_request));
+					site_request_source = upgrade_or_site_request;
+				do_copy40:
+					memcpy(out_site_request, site_request_source, 24);
 					return 0x40;
 				}
 			}
