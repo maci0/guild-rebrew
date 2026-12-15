@@ -1,22 +1,27 @@
-typedef int (__stdcall* D3_TEX_RELEASE_FN)(void*);
+#include "Develop/Units/d3/d3_texture_tl.h"
+
+typedef int(__stdcall* D3_TEX_RELEASE_FN)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
 /* ADDRESS: GOLDDE 0x00451030 */
-void d3_ReleaseTextureInterface(char* p)
+void d3_ReleaseTextureInterface(char* texture_record)
 {
-	void* q;
+	D3_TEXTURE_TL* texture = (D3_TEXTURE_TL*) texture_record;
+	void* texture_interface;
 
-	if (p[0] == 0x2a) {
-		q = *(void**) (p + 0x50);
-		if (q != 0) {
-			*(int*) &d3_LastReleaseRefCount = ((D3_TEX_RELEASE_FN) ((int*) *(int*) q)[2])(q);
-			*(int*) (p + 0x50) = 0;
+	if (texture->name_first_char == '*') {
+		texture_interface = texture->texture_handle.vp;
+		if (texture_interface != 0) {
+			*(int*) &d3_LastReleaseRefCount =
+				((D3_TEX_RELEASE_FN) ((int*) *(int*) texture_interface)[2])(texture_interface);
+			texture->texture_handle.s32 = 0;
 		}
 		return;
 	}
-	q = *(void**) (p + 0x50);
-	if (q != 0) {
-		*(int*) &d3_LastReleaseRefCount = ((D3_TEX_RELEASE_FN) ((int*) *(int*) q)[2])(q);
-		*(int*) (p + 0x50) = 0;
+	texture_interface = texture->texture_handle.vp;
+	if (texture_interface != 0) {
+		*(int*) &d3_LastReleaseRefCount =
+			((D3_TEX_RELEASE_FN) ((int*) *(int*) texture_interface)[2])(texture_interface);
+		texture->texture_handle.s32 = 0;
 	}
 }
