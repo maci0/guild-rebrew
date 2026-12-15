@@ -27,7 +27,7 @@ extern short g_14673e6, g_14673e8, g_14673ea;
 extern int g_14673ec, g_14673f0, g_14673f8, g_14673fc;
 extern int g_1467400, g_1467404, g_146740c;
 extern int g_1467410, g_1467414, g_146741c, g_1467420, g_1467424;
-extern int g_5f3234, io_GoldMouseRightBound, io_GoldMouseBottomBound, g_5f3240;
+extern int io_GoldMouseSensitivityLevel, io_GoldMouseRightBound, io_GoldMouseBottomBound, io_GoldCursorOsBypass;
 extern int io_GoldMouseLeftBound, io_GoldMouseTopBound, io_GoldMouseAcquireFlags;
 extern float g_5eb910;
 
@@ -115,17 +115,17 @@ void io_PollMouseInput(void)
 
 		switch (ev.offset) {
 		case 0:
-			v = (int) ((g_5f3234 * g_5eb910) * ev.data);
+			v = (int) ((io_GoldMouseSensitivityLevel * g_5eb910) * ev.data);
 			g_14673e0 += (short) v;
 			g_14673e6 = (short) v;
 			break;
 		case 4:
-			v = (int) ((g_5f3234 * g_5eb910) * ev.data);
+			v = (int) ((io_GoldMouseSensitivityLevel * g_5eb910) * ev.data);
 			g_14673e2 += (short) v;
 			g_14673e8 = (short) v;
 			break;
 		case 8:
-			v = (g_5f3234 * ev.data) >> 8;
+			v = (io_GoldMouseSensitivityLevel * ev.data) >> 8;
 			if (v > 0) {
 				g_1467424 = 1;
 			}
@@ -205,7 +205,7 @@ void io_PollMouseInput(void)
 	if (io_GoldMouseAcquireFlags & 4) {
 		GetCursorPos(&pt);
 		ScreenToClient(g_146735c, &pt);
-		if (g_5f3240 == 0) {
+		if (io_GoldCursorOsBypass == 0) {
 			g_14673e0 += (short) (pt.x - g_1467380);
 			g_14673e2 += (short) pt.y - g_1467382;
 			pt.x = (short) g_1467380;

@@ -4,16 +4,16 @@ extern short g_1467380;
 extern short g_1467382;
 extern short g_14683c0;
 extern short g_14683c2;
-extern int g_6f26bc;
-extern int g_6f26b4;
-extern int g_6f26b8;
-extern int g_6f26a4;
-extern int g_6f26a8;
+extern int d2_GoldWindowDragActive;
+extern int d2_GoldDragStartCursorX;
+extern int d2_GoldDragStartCursorY;
+extern int d2_GoldDragStartWindowX;
+extern int d2_GoldDragStartWindowY;
 extern int d2_GoldDragSavedMouseRightBound;
 extern int d2_GoldDragSavedMouseBottomBound;
 extern int d2_GoldDragSavedMouseLeftBound;
 extern int d2_GoldDragSavedMouseTopBound;
-extern int g_5f3240;
+extern int io_GoldCursorOsBypass;
 extern int io_GoldMouseRightBound;
 extern int io_GoldMouseBottomBound;
 extern int io_GoldMouseLeftBound;
@@ -32,44 +32,44 @@ int d2_UpdateWindowDrag(char* w)
 	int r;
 
 	r = 0;
-	if (g_14673a8 != 0 && g_6f26bc == 0) {
-		g_5f3240 = 0;
-		g_6f26bc = 1;
-		g_6f26b4 = (int) g_1467380;
-		g_6f26b8 = (int) g_1467382;
-		g_6f26a4 = *(int*) (w + 0x258);
-		g_6f26a8 = *(int*) (w + 0x248);
+	if (g_14673a8 != 0 && d2_GoldWindowDragActive == 0) {
+		io_GoldCursorOsBypass = 0;
+		d2_GoldWindowDragActive = 1;
+		d2_GoldDragStartCursorX = (int) g_1467380;
+		d2_GoldDragStartCursorY = (int) g_1467382;
+		d2_GoldDragStartWindowX = *(int*) (w + 0x258);
+		d2_GoldDragStartWindowY = *(int*) (w + 0x248);
 		d2_GoldDragSavedMouseRightBound = io_GoldMouseRightBound;
 		d2_GoldDragSavedMouseBottomBound = io_GoldMouseBottomBound;
 		d2_GoldDragSavedMouseLeftBound = io_GoldMouseLeftBound;
 		d2_GoldDragSavedMouseTopBound = io_GoldMouseTopBound;
-		io_GoldMouseLeftBound = g_6f26b4 - g_6f26a4;
-		io_GoldMouseRightBound = g_6f4ee8 - g_6f26a4 - 0x200 + g_6f26b4;
-		io_GoldMouseTopBound = g_6f26b8 - g_6f26a8;
-		io_GoldMouseBottomBound = g_6f4ee4 - g_6f26a8 - 0x168 + g_6f26b8;
+		io_GoldMouseLeftBound = d2_GoldDragStartCursorX - d2_GoldDragStartWindowX;
+		io_GoldMouseRightBound = g_6f4ee8 - d2_GoldDragStartWindowX - 0x200 + d2_GoldDragStartCursorX;
+		io_GoldMouseTopBound = d2_GoldDragStartCursorY - d2_GoldDragStartWindowY;
+		io_GoldMouseBottomBound = g_6f4ee4 - d2_GoldDragStartWindowY - 0x168 + d2_GoldDragStartCursorY;
 	}
 	else if (g_14673a8 == 0) {
-		if (g_6f26bc != 0) {
+		if (d2_GoldWindowDragActive != 0) {
 			io_GoldMouseBottomBound = d2_GoldDragSavedMouseBottomBound;
 			io_GoldMouseLeftBound = d2_GoldDragSavedMouseLeftBound;
 			io_GoldMouseRightBound = d2_GoldDragSavedMouseRightBound;
-			g_6f26b4 = 0;
-			g_6f26b8 = 0;
+			d2_GoldDragStartCursorX = 0;
+			d2_GoldDragStartCursorY = 0;
 			io_GoldMouseTopBound = d2_GoldDragSavedMouseTopBound;
-			g_5f3240 = 1;
+			io_GoldCursorOsBypass = 1;
 			io_SetMouseCursorPos(g_f8a674, g_f8a676);
-			g_6f26bc = 0;
+			d2_GoldWindowDragActive = 0;
 			return 0;
 		}
 		goto done;
 	}
-	dx = (int) (float) (g_14683c0 - g_6f26b4);
-	dy = (int) (float) (g_14683c2 - g_6f26b8);
-	if (*(int*) (w + 0x258) != g_6f26a4 + dx || *(int*) (w + 0x248) != g_6f26a8 + dy) {
+	dx = (int) (float) (g_14683c0 - d2_GoldDragStartCursorX);
+	dy = (int) (float) (g_14683c2 - d2_GoldDragStartCursorY);
+	if (*(int*) (w + 0x258) != d2_GoldDragStartWindowX + dx || *(int*) (w + 0x248) != d2_GoldDragStartWindowY + dy) {
 		r = 1;
 	}
-	*(int*) (w + 0x258) = g_6f26a4 + dx;
-	*(int*) (w + 0x248) = g_6f26a8 + dy;
+	*(int*) (w + 0x258) = d2_GoldDragStartWindowX + dx;
+	*(int*) (w + 0x248) = d2_GoldDragStartWindowY + dy;
 done:
 	return r;
 }
