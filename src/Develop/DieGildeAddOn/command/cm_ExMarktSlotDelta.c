@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/cm_market_slot_delta.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 
+/* ADDRESS: GOLD 0x004cb730 */
+/* ADDRESS: GOLDTL 0x004cc2b0 */
 /* ADDRESS: GOLDDE 0x004b9a90 */
 int cm_ExMarktSlotDelta(char* x, char* out)
 {
