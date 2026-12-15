@@ -1,7 +1,7 @@
 #ifndef CM_COMMAND_ID_H
 #define CM_COMMAND_ID_H
 
-/* Inferred names; evidence: command.c g_dispatch_table[106], unique handler slots; client packet byte zero and payload-size switch. */
+/* Inferred names; evidence: command.c cm_CommandDispatchTable[106], unique handler slots; client packet byte zero and payload-size switch. */
 typedef enum CM_COMMAND_ID {
 	cmdt_ALLOC_RAUM = 0xa,
 	cmdt_ALLOC_SPIELER = 0xb,

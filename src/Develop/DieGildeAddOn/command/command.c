@@ -2052,7 +2052,7 @@ int cm_ChkCutsceneReady();
 /* clang-format on */
 #endif
 
-int (*g_dispatch_table[106])(unsigned char* pkt, int param) = {
+int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChkCommandType,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
 	(int (*)(unsigned char*, int)) cm_RejectCommand,
