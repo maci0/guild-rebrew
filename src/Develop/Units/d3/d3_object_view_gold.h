@@ -62,17 +62,17 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 	int f_94;                   /* +0x094 */
 	int f_98;                   /* +0x098 */
 	unsigned char pad_9c[0xf0]; /* +0x09c */
-	float f_18c;                /* +0x18c */
-	float f_190;                /* +0x190 */
-	float f_194;                /* +0x194 */
+	float transformXX;          /* +0x18c */
+	float transformXY;          /* +0x190 */
+	float transformXZ;          /* +0x194 */
 	unsigned char pad_198[0x4]; /* +0x198 */
-	float f_19c;                /* +0x19c */
-	float f_1a0;                /* +0x1a0 */
-	float f_1a4;                /* +0x1a4 */
+	float transformYX;          /* +0x19c */
+	float transformYY;          /* +0x1a0 */
+	float transformYZ;          /* +0x1a4 */
 	unsigned char pad_1a8[0x4]; /* +0x1a8 */
-	float f_1ac;                /* +0x1ac */
-	float f_1b0;                /* +0x1b0 */
-	float f_1b4;                /* +0x1b4 */
+	float transformZX;          /* +0x1ac */
+	float transformZY;          /* +0x1b0 */
+	float transformZZ;          /* +0x1b4 */
 	unsigned char pad_1b8[0x4]; /* +0x1b8 */
 	union {                     /* +0x1bc */
 		float f32;

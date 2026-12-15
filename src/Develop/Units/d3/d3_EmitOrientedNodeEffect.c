@@ -22,19 +22,22 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	float s[3];
 
 	d3_TransformPoint(effectNode, effectNode + 0x4c, base);
-	s[0] = (((D3_OBJECT_VIEW_TL*) effectNode)->f_19c + ((D3_OBJECT_VIEW_TL*) effectNode)->f_18c) * *(float*) 0x6628a8 -
-		   ((D3_OBJECT_VIEW_TL*) effectNode)->f_1ac * *(float*) 0x6628a0;
+	s[0] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYX + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXX) *
+			   *(float*) 0x6628a8 -
+		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZX * *(float*) 0x6628a0;
 	level[0] = 0.0f;
 	level[1] = 0.0f;
 	level[2] = -1.0f;
 	angles[0] = 0.0f;
 	angles[1] = 0.0f;
 	angles[2] = 0.0f;
-	s[1] = (((D3_OBJECT_VIEW_TL*) effectNode)->f_1a0 + ((D3_OBJECT_VIEW_TL*) effectNode)->f_190) * *(float*) 0x6628a8 -
-		   ((D3_OBJECT_VIEW_TL*) effectNode)->f_1b0 * *(float*) 0x6628a0;
+	s[1] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYY + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXY) *
+			   *(float*) 0x6628a8 -
+		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZY * *(float*) 0x6628a0;
 	dir[1] = 0.0f;
-	s[2] = (((D3_OBJECT_VIEW_TL*) effectNode)->f_1a4 + ((D3_OBJECT_VIEW_TL*) effectNode)->f_194) * *(float*) 0x6628a8 -
-		   ((D3_OBJECT_VIEW_TL*) effectNode)->f_1b4 * *(float*) 0x6628a0;
+	s[2] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYZ + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXZ) *
+			   *(float*) 0x6628a8 -
+		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZZ * *(float*) 0x6628a0;
 	pos[0] = s[0] * *(float*) 0x665e1c;
 	pos[1] = s[1] * *(float*) 0x665e1c;
 	pos[2] = s[2] * *(float*) 0x665e1c;
