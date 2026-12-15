@@ -703934,7 +703934,13 @@ kind = "LIBRARY"
 ["GOLD.0x004c4fa0"]
 size = 46
 updated_by = "rehome"
-updated_at = "2026-12-15T02:15:21+00:00"
+updated_at = "2026-11-28T00:42:38+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_SendAllocCutscene.c"
+name = "cm_SendAllocCutscene"
+symbol = "_cm_SendAllocCutscene"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x004c4fa0".verification]
 source_hash = "ed71e2c47a5f675899fd30a4c95bf32c97936a90917c4bfdd26795a65005aeea"
@@ -703991,7 +703997,6 @@ measured_at = "2026-10-22T08:35:55+00:00"
 
 ["GOLD.0x004c4fa0".binding_history.replacement]
 
-
 [["GOLD.0x004c4fa0".binding_history]]
 action = "rebind"
 reason = "Reviewed Gold native provider 0x004c4fa0: 46B extent, entry0x004c4fa0, closed native RET/tailcall CFG; references/prologue/terminators/neighbor evidence .scratch/sol/19/gold-providers/needed-evidence/004c4fa0.json. Live native call at0x4b08c2 from0x4b0640. Restore only the retired/unbound Gold identity; no byte-recovery claim. Explicit project-lead restoration subset authorization."
@@ -704023,45 +704028,6 @@ file = "src/Develop/Unassigned/GOLD.fcn_004c4fa0.c"
 name = "fcn_004c4fa0"
 symbol = "_fcn_004c4fa0"
 kind = "FUNCTION"
-
-[["GOLD.0x004c4fa0".binding_history]]
-action = "retire"
-reason = "Duplicate GOLD twin of cm_EnqueueStagedPacket: identical 46B body (opcode 0x27, stage 0x114, enqueue) at GOLD 0x4c4fa0, GOLDTL 0x4c5980, GOLDDE 0x4b3320; cm_EnqueueStagedPacket.c is the shared definition name used by all callers, cm_SendAllocCutscene is a divergent single-edition alias. Superseded by rehome of GOLD row to cm_EnqueueStagedPacket.c; native evidence preserved."
-changed_at = "2026-12-15T02:15:21.397078+00:00"
-counterpart_va = 0
-
-["GOLD.0x004c4fa0".binding_history.previous]
-size = 46
-file = "src/Develop/DieGildeAddOn/command/cm_SendAllocCutscene.c"
-name = "cm_SendAllocCutscene"
-symbol = "_cm_SendAllocCutscene"
-kind = "FUNCTION"
-status = "RELOC"
-similarity = 100.0
-
-["GOLD.0x004c4fa0".binding_history.previous.verification]
-source_hash = "ed71e2c47a5f675899fd30a4c95bf32c97936a90917c4bfdd26795a65005aeea"
-reference_hash = "d4c5253d796e88f57a91e2d17972b09b73041d24eee5c9c33ed379a3091b23bc"
-reference_size = "46"
-headers_hash = "9cb50d9b4a4d27402b2a0ceedcd6ca195be88589ed954e00d74b5f56b9c10e04"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x4c4fa0"
-context_hash = ""
-defines = "REBREW_GOLD"
-input_hash = "939dc9f6da14a53376c9c574b5b9c0c8923e93eac4fb35ec44ae46b829e3b55c"
-aligned_pairs = 11
-target_instructions = 11
-candidate_instructions = 11
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-12-12T00:56:29+00:00"
-
-["GOLD.0x004c4fa0".binding_history.replacement]
 ["GOLD.0x00461690"]
 size = 47
 updated_by = "rehome"
