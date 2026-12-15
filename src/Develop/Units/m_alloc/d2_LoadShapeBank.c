@@ -6,22 +6,22 @@ extern char str_rb[3];
 char* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLDTL 0x00479f70 */
-char* d2_LoadShapeBank(const char* name)
+char* d2_LoadShapeBank(const char* bank_path)
 {
-	FILE* f;
-	int len;
-	char* buf;
+	FILE* bank_file;
+	int bank_size;
+	char* bank_bytes;
 
-	f = fopen(name, str_rb);
-	if (!f) {
+	bank_file = fopen(bank_path, str_rb);
+	if (!bank_file) {
 		return 0;
 	}
-	fseek(f, 0, SEEK_END);
-	len = ftell(f);
-	fseek(f, 0, SEEK_SET);
-	buf = m_alloc(len, "d2:shp:GrabShape:Bank");
-	memset(buf, 0, len);
-	fread(buf, len, 1, f);
-	fclose(f);
-	return buf;
+	fseek(bank_file, 0, SEEK_END);
+	bank_size = ftell(bank_file);
+	fseek(bank_file, 0, SEEK_SET);
+	bank_bytes = m_alloc(bank_size, "d2:shp:GrabShape:Bank");
+	memset(bank_bytes, 0, bank_size);
+	fread(bank_bytes, bank_size, 1, bank_file);
+	fclose(bank_file);
+	return bank_bytes;
 }

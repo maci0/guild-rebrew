@@ -7,20 +7,20 @@ int vfs_fseek(char* f, int off, int whence);
 int vfs_ReadData(char* buf, int size, int count, char* f);
 
 /* ADDRESS: GOLDTL 0x00401470 */
-int bio_rd_array_debug(void* f, int count, void** out, const char* tag)
+int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const char* tag)
 {
-	int size;
-	int n;
+	int element_size;
+	int stored_count;
 
-	vfs_ReadDwordTL(f, &size);
-	vfs_ReadDwordTL(f, &n);
-	if (n != count) {
-		vfs_fseek(f, n * size, 1);
-		*out = 0;
+	vfs_ReadDwordTL(stream, &element_size);
+	vfs_ReadDwordTL(stream, &stored_count);
+	if (stored_count != expected_count) {
+		vfs_fseek(stream, stored_count * element_size, 1);
+		*array_out = 0;
 		ReportClientMessage("array count mismatch");
 		return 0;
 	}
-	*out = m_alloc(size * count, tag);
-	vfs_ReadData(*out, count, size, f);
-	return size;
+	*array_out = m_alloc(element_size * expected_count, tag);
+	vfs_ReadData(*array_out, expected_count, element_size, stream);
+	return element_size;
 }
