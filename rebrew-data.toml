@@ -3133,16 +3133,15 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLD.0x006f1bdc"]
 file = "src/Develop/DieGildeAddOn/game/game_data.h"
-name = "g_query_limit"
+name = "gm_ActiveObjectCount"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
 storage_kind = "alias"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "rename"
+updated_at = "2026-12-15T07:51:25+00:00"
 
 ["GOLD.0x006f1bdc".verification]
 status = "EXACT"
@@ -18784,23 +18783,23 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035450"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_query_limit"
+name = "gm_ActiveObjectCount"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:58:25+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10035450".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "d43437cdd2563195eff2084f8b6c41467dff2c5cee268652f6e396d508dd2027"
-definition_hash = "15983515e5cd5cc0b5dd50457c424e779017c88fb1927c737bffecf0e9fcc406"
+definition_hash = "79a4fb08fa69fcd8189e84bb98923632629cd5f493064a761b0c03e94437e486"
+input_hash = "eb14b14232987be34809bb3dce66d4d36b27e6efe753a4ea6eeedd7f759c3afe"
 built_va = "0x10035450"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10035454"]
 file = "src/bss_layout/bss_head2.c"
@@ -18893,23 +18892,23 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035458"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_query_count"
+name = "gm_ObjectQueryVisitedCount"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:58:25+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10035458".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "9f64ef861e2110fc0519e04248d1330e27dbc8ab2e016328703f848102d4b251"
-definition_hash = "c7c42f1f8cd418cf0e0e083f36bcda04bad1036a16c0bbd0de415f554b5696ef"
+definition_hash = "7ec932c2d452c00dedccc82ffd4745d71aa5908e95e0760dc75a40e0830ba885"
+input_hash = "c1f05bfe65a825d9171731562b6206bad9844ff6080744bb89be029f3aa307c7"
 built_va = "0x10035458"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1003545c"]
 file = "src/bss_layout/bss_head2.c"
@@ -20694,23 +20693,23 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100a8c38"]
 file = "src/bss_layout/bss_late.c"
-name = "g_query_match_count"
+name = "gm_ObjectQueryTraversalDepth"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:58:25+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x100a8c38".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "aec7d483e5135779d47e39b8c4ff5bdc2a6e2d2b05f2be753cda1abe955058d9"
-definition_hash = "92215bd84e264e4364da98e9ed869d87d7216190c8ea6a80abd7e9fd4ae2f2c3"
+definition_hash = "c6d32f2ba5c75c6f5e9eed9fdad4dd02bf79660755bde7aba6aa244b740a9701"
+input_hash = "8c1ee250293f94f6675b032ac5fe843368ee922147c93292362580957029beb9"
 built_va = "0x100a8c38"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x100a8c3c"]
 file = "src/bss_layout/bss_late.c"
@@ -31535,10 +31534,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLDTL.0x00773d8c"]
 kind = "GLOBAL"
-name = "g_query_limit"
+name = "gm_ActiveObjectCount"
 size = 4
 type = "int"
 section = ".data"
+updated_by = "data"
+updated_at = "2026-12-15T07:51:43+00:00"
 
 ["GOLD.0x006f1c24"]
 kind = "GLOBAL"
@@ -34948,10 +34949,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x0071d0ac"]
 kind = "GLOBAL"
-name = "g_query_limit"
+name = "gm_ActiveObjectCount"
 size = 4
 type = "int"
 section = ".data"
+updated_by = "data"
+updated_at = "2026-12-15T07:51:45+00:00"
 
 ["GOLDDE.0x00810100"]
 kind = "GLOBAL"

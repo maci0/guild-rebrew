@@ -1089,7 +1089,7 @@ void gm_CleanupObjectEntities(void)
 			else {
 				gm_ClearObjektResources((LinkedNode*) ((char*) g_query_base + i * 0x43));
 				*(unsigned short*) ((char*) g_query_base + i * 0x43) = 0;
-				g_query_limit--;
+				gm_ActiveObjectCount--;
 			}
 		}
 	}
@@ -1194,7 +1194,7 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
 	}
 	if (existing != NULL) {
 		entity_cursor = (char*) g_query_base;
-		for (i = 0; i < g_query_limit; entity_cursor += 0x43) {
+		for (i = 0; i < gm_ActiveObjectCount; entity_cursor += 0x43) {
 			if (*(unsigned short*) entity_cursor != 0) {
 				if (*(int*) (entity_cursor + 2) == entity_id) {
 					*existing = entity_cursor;
@@ -1609,13 +1609,13 @@ void* gm_NextEntityQueryMatch(void)
 	if (gm_QueryActive != 0) {
 		gm_QueryActive = 0;
 		if (g_query_flag2 != 0 && *(int*) ((char*) current + 0x14) != 0) {
-			g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) current + 0x14);
-			g_query_match_count++;
+			g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) current + 0x14);
+			gm_ObjectQueryTraversalDepth++;
 			goto have_depth;
 		}
 	}
 have_depth:
-	while (g_query_count < g_query_limit) {
+	while (gm_ObjectQueryVisitedCount < gm_ActiveObjectCount) {
 		filter_type_cache = g_query_filter_type;
 		if (current == (unsigned short*) 0) {
 			break;
@@ -1676,7 +1676,7 @@ have_depth:
 				matched_ent = current;
 			}
 			current = (unsigned short*) ((char*) current + 0x43);
-			g_query_count++;
+			gm_ObjectQueryVisitedCount++;
 			gm_QueryCursor = current;
 		}
 		else {
@@ -1689,19 +1689,19 @@ have_depth:
 				int fld;
 				fld = *(int*) ((char*) current + 0x14);
 				if (fld != 0 && g_query_flag2 != 0) {
-					g_dispatch_table_b[g_query_match_count] = fld;
+					g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = fld;
 					goto lab_43e;
 				}
 			}
 			else {
-				if (g_query_flag2 != 0 && g_query_match_count != 0) {
-					current = (unsigned short*) g_dispatch_table_a[g_query_match_count];
-					g_query_match_count--;
+				if (g_query_flag2 != 0 && gm_ObjectQueryTraversalDepth != 0) {
+					current = (unsigned short*) g_dispatch_table_a[gm_ObjectQueryTraversalDepth];
+					gm_ObjectQueryTraversalDepth--;
 					gm_QueryCursor = current;
 					if (*(int*) ((char*) current + 0x14) != 0) {
-						g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) current + 0x14);
+						g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) current + 0x14);
 					lab_43e:
-						g_query_match_count++;
+						gm_ObjectQueryTraversalDepth++;
 					}
 				}
 			}
@@ -1736,20 +1736,20 @@ void* gm_NextQueryItemMatch(void)
 	if (gm_QueryActive != 0) {
 		gm_QueryActive = 0;
 		if (g_query_flag2 != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-			g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) cur + 0x14);
-			g_query_match_count++;
+			g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+			gm_ObjectQueryTraversalDepth++;
 		}
 		if (*cur != 0) {
-			g_query_count = 1;
+			gm_ObjectQueryVisitedCount = 1;
 		}
 	}
 	else if (g_query_flag1 != 0) {
 		cur = (unsigned short*) ((char*) cur + 0x43);
 		gm_QueryCursor = cur;
 		if (*cur != 0) {
-			g_query_count++;
+			gm_ObjectQueryVisitedCount++;
 		}
-		while (g_query_count < g_query_limit && *cur == 0) {
+		while (gm_ObjectQueryVisitedCount < gm_ActiveObjectCount && *cur == 0) {
 			cur = (unsigned short*) ((char*) cur + 0x43);
 			gm_QueryCursor = cur;
 		}
@@ -1759,24 +1759,24 @@ void* gm_NextQueryItemMatch(void)
 		gm_QueryCursor = cur;
 		if (cur != 0) {
 			if (g_query_flag2 != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-				g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) cur + 0x14);
-				g_query_match_count++;
+				g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+				gm_ObjectQueryTraversalDepth++;
 			}
 		}
 		else {
-			if (g_query_flag2 == 0 || g_query_match_count == 0) {
+			if (g_query_flag2 == 0 || gm_ObjectQueryTraversalDepth == 0) {
 				return 0;
 			}
-			cur = (unsigned short*) g_dispatch_table_a[g_query_match_count];
-			g_query_match_count--;
+			cur = (unsigned short*) g_dispatch_table_a[gm_ObjectQueryTraversalDepth];
+			gm_ObjectQueryTraversalDepth--;
 			gm_QueryCursor = cur;
 			if (*(int*) ((char*) cur + 0x14) != 0) {
-				g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) cur + 0x14);
-				g_query_match_count++;
+				g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+				gm_ObjectQueryTraversalDepth++;
 			}
 		}
 	}
-	if (g_query_count >= g_query_limit) {
+	if (gm_ObjectQueryVisitedCount >= gm_ActiveObjectCount) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\game\\spiel.c",
@@ -1821,9 +1821,9 @@ void* gm_NextQueryItemMatch(void)
 			cur = (unsigned short*) ((char*) cur + 0x43);
 			gm_QueryCursor = cur;
 			if (*cur != 0) {
-				g_query_count++;
+				gm_ObjectQueryVisitedCount++;
 			}
-			while (g_query_count < g_query_limit && *cur == 0) {
+			while (gm_ObjectQueryVisitedCount < gm_ActiveObjectCount && *cur == 0) {
 				cur = (unsigned short*) ((char*) cur + 0x43);
 				gm_QueryCursor = cur;
 			}
@@ -1833,24 +1833,24 @@ void* gm_NextQueryItemMatch(void)
 			gm_QueryCursor = cur;
 			if (cur != 0) {
 				if (g_query_flag2 != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-					g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) cur + 0x14);
-					g_query_match_count++;
+					g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+					gm_ObjectQueryTraversalDepth++;
 				}
 			}
 			else {
-				if (g_query_flag2 == 0 || g_query_match_count == 0) {
+				if (g_query_flag2 == 0 || gm_ObjectQueryTraversalDepth == 0) {
 					return 0;
 				}
-				cur = (unsigned short*) g_dispatch_table_a[g_query_match_count];
-				g_query_match_count--;
+				cur = (unsigned short*) g_dispatch_table_a[gm_ObjectQueryTraversalDepth];
+				gm_ObjectQueryTraversalDepth--;
 				gm_QueryCursor = cur;
 				if (*(int*) ((char*) cur + 0x14) != 0) {
-					g_dispatch_table_b[g_query_match_count] = *(int*) ((char*) cur + 0x14);
-					g_query_match_count++;
+					g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+					gm_ObjectQueryTraversalDepth++;
 				}
 			}
 		}
-		if (g_query_count > g_query_limit || (char*) cur >= (char*) g_query_base + 0x14f218) {
+		if (gm_ObjectQueryVisitedCount > gm_ActiveObjectCount || (char*) cur >= (char*) g_query_base + 0x14f218) {
 			gm_QueryCursor = 0;
 			return 0;
 		}
@@ -1885,8 +1885,8 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 	flag2 = 0;
 	g_query_flag2 = flag2;
 	gm_QueryActive = 1;
-	g_query_count = 0;
-	g_query_match_count = 0;
+	gm_ObjectQueryVisitedCount = 0;
+	gm_ObjectQueryTraversalDepth = 0;
 
 	if (arg_count > 0) {
 		arg_ptr = &arg_count;
@@ -2010,7 +2010,7 @@ int gm_RemoveObjectByType(int a, int b)
 		prev->next = node->next;
 	}
 	node->type = 0;
-	g_query_limit--;
+	gm_ActiveObjectCount--;
 	return 0;
 }
 /* ADDRESS: GOLDDE 0x004ee250 */
@@ -2071,7 +2071,7 @@ int gm_RemoveLinkedNodeById(GM_REMOVE_LINKED_NODE_PARAMS)
 		prev->next = node->next;
 	}
 	node->type = 0;
-	g_query_limit--;
+	gm_ActiveObjectCount--;
 	return 0;
 }
 #undef GM_REMOVE_LINKED_NODE_PARAMS
@@ -2268,7 +2268,7 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 	slot[0x13] = 0;
 	*(int*) (slot + 0x14) = 0;
 	*(int*) (slot + 0x3f) = 0;
-	g_query_limit++;
+	gm_ActiveObjectCount++;
 	extra = slot + 0x1c;
 	memset(extra, 0, 0x1f);
 
@@ -3776,7 +3776,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 	int comp;
 	int alloc_count;
 
-	if (g_item_def_table == NULL || g_entity_type_table == NULL || g_query_limit + 0x40 >= 0x5008) {
+	if (g_item_def_table == NULL || g_entity_type_table == NULL || gm_ActiveObjectCount + 0x40 >= 0x5008) {
 		return NULL;
 	}
 

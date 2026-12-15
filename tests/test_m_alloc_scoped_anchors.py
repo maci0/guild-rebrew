@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 M_ALLOC = ROOT / "src/Develop/Units/m_alloc"
 
 EXPECTED = {
-    "d3_SetEffectPosition.c": {
+    "d3_scene_helpers.c": {
         "d3_SetEffectPosition": [
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
@@ -337,7 +337,8 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         assert include in text, name
         assert call in text, name
     snow = (M_ALLOC / "d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
-    assert "#include <string.h>" in snow and "memcpy(" in snow
+    assert "#include <string.h>" in snow
+    assert "memcpy(" in snow
     dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
     assert "#pragma optimize" in dig
     wave = (M_ALLOC / "msx_ReleaseWaveDriver.c").read_text(encoding="latin-1")
@@ -345,13 +346,19 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     assert "AIL_waveOutClose(*waveDriver);" in wave
     assert "0x6623a8" not in wave
     init_sb = (M_ALLOC / "sb_Init.c").read_text(encoding="latin-1")
-    assert "#include <stdlib.h>" in init_sb and "#include <time.h>" in init_sb
-    assert "srand(time(0));" in init_sb and "sprintf(sb_LogBuffer" in init_sb
+    assert "#include <stdlib.h>" in init_sb
+    assert "#include <time.h>" in init_sb
+    assert "srand(time(0));" in init_sb
+    assert "sprintf(sb_LogBuffer" in init_sb
     bank = (M_ALLOC / "sb_LoadSampleBank.c").read_text(encoding="latin-1")
-    assert "#include <string.h>" in bank and "strcpy(bankPath" in bank
-    assert "strncpy(bank->title" in bank and "fread(&bankHeader" in bank
+    assert "#include <string.h>" in bank
+    assert "strcpy(bankPath" in bank
+    assert "strncpy(bank->title" in bank
+    assert "fread(&bankHeader" in bank
     add = (M_ALLOC / "sbs_AddSampleToSet.c").read_text(encoding="latin-1")
-    assert "#include <string.h>" in add and "strncpy(" in add
+    assert "#include <string.h>" in add
+    assert "strncpy(" in add
     for name in EXPECTED:
         text = (M_ALLOC / name).read_text(encoding="latin-1")
-        assert "0x5eaa" not in text and "0x64d" not in text, name
+        assert "0x5eaa" not in text, name
+        assert "0x64d" not in text, name

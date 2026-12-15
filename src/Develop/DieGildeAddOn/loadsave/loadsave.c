@@ -28,7 +28,7 @@ extern unsigned int gm_LookupEntityRecordById(unsigned int);
 extern void gm_EntitySetField(void);
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 
-extern int g_query_limit;
+extern int gm_ActiveObjectCount;
 extern int g_entity_id_counter;
 extern int g_sequence_counter;
 
@@ -1521,7 +1521,7 @@ int ls_LoadExistingEntities(void* stream_ctx)
 			return 0;
 		}
 	}
-	g_query_limit = count;
+	gm_ActiveObjectCount = count;
 	return 1;
 }
 /* Loads building entity state from a save file. Reads
@@ -2704,7 +2704,7 @@ unsigned int ls_ID2Ptr(void)
 			gm_ResolveEntityById((void**) (rec + 0x170), 0, 0, *(int*) (rec + 0x170));
 		}
 	}
-	for (i = 0; i < g_query_limit; i++) {
+	for (i = 0; i < gm_ActiveObjectCount; i++) {
 		record_cursor = (char*) g_query_base + i * 0x43;
 		idx = *(unsigned short*) record_cursor;
 		if (*(char*) (g_item_def_table + idx * 64 + idx) == 0x1d) {

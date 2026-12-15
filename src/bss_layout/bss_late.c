@@ -52,7 +52,7 @@ char g_town_records_layout_at_20[54460] = {0};
 #endif
 char* g_entity_type_table = 0;
 unsigned short* g_query_base = 0;
-int g_query_match_count = 0;
+int gm_ObjectQueryTraversalDepth = 0;
 char g_gap_100a8c3c[4] = {0};
 unsigned char g_city_records[84] = {0};
 unsigned int g_entity_slot_table[1] = {0};
