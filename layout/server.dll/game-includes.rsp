@@ -252,8 +252,8 @@
 /INCLUDE:_gm_CharacterStatScale
 /INCLUDE:_g_const_0_0
 /INCLUDE:_g_const_0_001
-/INCLUDE:_g_const_0_01
-/INCLUDE:_g_const_0_06875
+/INCLUDE:_gm_ItemPricePercentToRatio
+/INCLUDE:_gm_ItemPriceCacheWriteScale
 /INCLUDE:_g_const_0_2
 /INCLUDE:_g_const_0_25
 /INCLUDE:_g_const_0_6

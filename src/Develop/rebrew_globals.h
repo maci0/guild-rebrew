@@ -109,21 +109,21 @@ extern const float gm_CharacterStatScale; /* 0x100256A4 */
  * g_const_neg_1_0f spelling here had no row and no user. */
 extern double g_const_0_001; /* 0x100256D0 */
 /* ADDRESS: SERVER 0x10025718 */
-extern int cm_GameSpeedTickMs[5];  /* 0x10025718 */
-extern float g_const_42_0;         /* 0x100257BC */
-extern float g_const_21_0;         /* 0x100257C0 */
-extern double g_const_half;        /* 0x100257D0 */
-extern double g_const_0_2;         /* 0x10025810 */
-extern float g_const_0_6;          /* 0x10025F88 */
-extern double g_const_8;           /* 0x10025F90 */
-extern double g_const_900;         /* 0x10025F98 */
-extern double g_const_1_over_720;  /* 0x10025FA0 */
-extern float g_const_896_0;        /* 0x10025FA8 */
-extern float g_const_0_06875;      /* 0x10025FAC */
-extern float g_const_2_2;          /* 0x10025FB0 */
-extern float g_const_1_5;          /* 0x10025FB4 */
-extern float g_const_0_01;         /* 0x10025FB8 */
-extern float g_const_1_over_32767; /* 0x10025FBC */
+extern int cm_GameSpeedTickMs[5];         /* 0x10025718 */
+extern float g_const_42_0;                /* 0x100257BC */
+extern float g_const_21_0;                /* 0x100257C0 */
+extern double g_const_half;               /* 0x100257D0 */
+extern double g_const_0_2;                /* 0x10025810 */
+extern float g_const_0_6;                 /* 0x10025F88 */
+extern double g_const_8;                  /* 0x10025F90 */
+extern double g_const_900;                /* 0x10025F98 */
+extern double g_const_1_over_720;         /* 0x10025FA0 */
+extern float g_const_896_0;               /* 0x10025FA8 */
+extern float gm_ItemPriceCacheWriteScale; /* 0x10025FAC */
+extern float g_const_2_2;                 /* 0x10025FB0 */
+extern float g_const_1_5;                 /* 0x10025FB4 */
+extern float gm_ItemPricePercentToRatio;  /* 0x10025FB8 */
+extern float g_const_1_over_32767;        /* 0x10025FBC */
 
 /* .bss */
 extern void (*g_crt_exit_hook)(int);              /* 0x100317F0, _exit hook fnptr */

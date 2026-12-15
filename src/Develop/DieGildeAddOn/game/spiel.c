@@ -6175,7 +6175,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 		*p2_alias = param2 & 0xff;
 		kind = *(volatile char*) (entity + 0x21);
 		cached = cached * (int) *p2_alias;
-		cached = cached * g_const_0_01;
+		cached = cached * gm_ItemPricePercentToRatio;
 		if (kind == 3) {
 			cached = cached * g_const_1_5;
 		}
@@ -6263,12 +6263,12 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	   frame does not grow another slot. */
 	p2_home = &param2;
 	mod_value = value;
-	*(int*) (entity + 0x38) = (int) (mod_value * g_const_0_06875);
+	*(int*) (entity + 0x38) = (int) (mod_value * gm_ItemPriceCacheWriteScale);
 	*p2_home = param2 & 0xff;
 	p2_wide = *p2_home;
 	acc = p2_wide;
 	acc = acc * value;
-	acc = acc * g_const_0_01;
+	acc = acc * gm_ItemPricePercentToRatio;
 	return acc * g_const_2_2;
 }
 #pragma optimize("", on)
@@ -6786,7 +6786,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 /* `mov al,[eax+edx]`; the second query result must go to its own local */
 /* instead of overwriting `query_result`, because the original keeps the outer query in */
 /* esi across the branch; the epilogue multiply order is */
-/* `(param2 * g_const_0_01) * total`, which emits fild/fmul/fimul, where the */
+/* `(param2 * gm_ItemPricePercentToRatio) * total`, which emits fild/fmul/fimul, where the */
 /* `(double)` casts emitted fld/fimul/fimul; and the inner call's `query_result+0x14` */
 /* load stays inside the argument list, which is what emits the original's */
 /* `push eax` / `mov eax,[esi+0x14]` / ... / `push eax` schedule. Hoisting */
@@ -6874,7 +6874,7 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 		i++;
 		comp_ptr++;
 	}
-	return (int) ((param2 * g_const_0_01) * total);
+	return (int) ((param2 * gm_ItemPricePercentToRatio) * total);
 }
 
 #if defined(REBREW_SERVER)

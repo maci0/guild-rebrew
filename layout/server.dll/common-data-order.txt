@@ -69,8 +69,8 @@ g_const_8
 g_const_900
 g_const_1_over_720
 g_const_896_0
-g_const_0_06875
+gm_ItemPriceCacheWriteScale
 g_const_2_2
 g_const_1_5
-g_const_0_01
+gm_ItemPricePercentToRatio
 gm_RandUnitScale

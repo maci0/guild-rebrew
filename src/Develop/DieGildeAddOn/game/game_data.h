@@ -42,7 +42,7 @@ extern double g_const_1_over_720;
 /* ADDRESS: SERVER 0x10025fa8 */
 extern float g_const_896_0;
 /* ADDRESS: SERVER 0x10025fac */
-extern float g_const_0_06875;
+extern float gm_ItemPriceCacheWriteScale;
 /* ADDRESS: SERVER 0x10025fb0 */
 extern float g_const_2_2;
 /* ADDRESS: SERVER 0x10025fb4 */
