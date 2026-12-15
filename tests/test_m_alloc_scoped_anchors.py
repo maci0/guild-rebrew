@@ -95,18 +95,21 @@ EXPECTED = {
         ]
     },
     "hp_UpdateProdSetting.c": {
+        "ls_FreeListNodes": [
+            ("GOLD", "0x005a84e0"),
+            ("GOLDTL", "0x005b1960"),
+            ("GOLDDE", "0x00596360"),
+        ],
         "hp_UpdateProdSetting": [
             ("GOLD", "0x005a8500"),
             ("GOLDTL", "0x005b1980"),
             ("GOLDDE", "0x00596380"),
-        ]
-    },
-    "hp_LookupProdEntry.c": {
+        ],
         "hp_LookupProdEntry": [
             ("GOLD", "0x005a8620"),
             ("GOLDTL", "0x005b1aa0"),
             ("GOLDDE", "0x005964a0"),
-        ]
+        ],
     },
     "hp_prod_setting_lookup.c": {
         "hp_FindProdSettingNode": [
@@ -130,13 +133,6 @@ EXPECTED = {
             ("GOLD", "0x00531c00"),
             ("GOLDTL", "0x00538710"),
             ("GOLDDE", "0x0051ff10"),
-        ]
-    },
-    "ls_FreeListNodes.c": {
-        "ls_FreeListNodes": [
-            ("GOLD", "0x005a84e0"),
-            ("GOLDTL", "0x005b1960"),
-            ("GOLDDE", "0x00596360"),
         ]
     },
     "hmt_CreateBinaryFile.c": {

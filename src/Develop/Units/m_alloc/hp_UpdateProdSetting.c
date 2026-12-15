@@ -1,17 +1,44 @@
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/client_types.h"
+
+/* ADDRESS: GOLD 0x005a84e0 */
+/* ADDRESS: GOLDTL 0x005b1960 */
+/* ADDRESS: GOLDDE 0x00596360 */
+void ls_FreeListNodes(HP_PROD_ENTRY* node)
+{
+	HP_PROD_ENTRY* next;
+
+	next = node->next;
+	if (next != 0) {
+		ls_FreeListNodes(next);
+	}
+	m_FreeTracked(node);
+}
+
+/* SIZE 0x8 */
 typedef struct {
 	unsigned int id;
 	unsigned char pct;
 	char pad[3];
 } HP_PROD_SHARE;
-/* SIZE 0x8 */
 
+/* SIZE 0x44 */
 typedef struct {
 	char pad0[0xc];
 	HP_PROD_SHARE e[7];
 } HP_PROD_SETTING;
-/* SIZE 0x44 */
 
-unsigned char* hp_LookupProdEntry(char*);
+/* SIZE 0x15 */
+typedef struct {
+	char key;
+	char rest[0x14];
+} HP_PROD_LOOKUP_ENTRY;
+
+extern HP_PROD_LOOKUP_ENTRY hp_SpecialProdEntries[];
+extern GM_RECIPE_ENTRY gm_RecipeTable[37];
+
+HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char*);
 
 /* ADDRESS: GOLD 0x005a8500 */
 /* ADDRESS: GOLDTL 0x005b1980 */
@@ -30,7 +57,7 @@ void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 	int step;
 	int j;
 
-	prod_entry = hp_LookupProdEntry((char*) building);
+	prod_entry = (unsigned char*) hp_LookupProdEntry((char*) building);
 	if (prod_entry == 0) {
 		return;
 	}
@@ -82,4 +109,26 @@ void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 			}
 		}
 	}
+}
+
+/* ADDRESS: GOLD 0x005a8620 */
+/* ADDRESS: GOLDTL 0x005b1aa0 */
+/* ADDRESS: GOLDDE 0x005964a0 */
+HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char* c)
+{
+	int i;
+
+	if (*c == 0x20 || *c == 0x1e || *c == 0x1f) {
+		for (i = 0; i < 3; i++) {
+			if (hp_SpecialProdEntries[i].key == *c) {
+				return &hp_SpecialProdEntries[i];
+			}
+		}
+	}
+	for (i = 0; i < 37; i++) {
+		if (((HP_PROD_LOOKUP_ENTRY*) gm_RecipeTable)[i].key == *c) {
+			return &((HP_PROD_LOOKUP_ENTRY*) gm_RecipeTable)[i];
+		}
+	}
+	return 0;
 }
