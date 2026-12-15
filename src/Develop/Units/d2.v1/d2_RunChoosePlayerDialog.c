@@ -1,7 +1,8 @@
-#include <windows.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <stdlib.h>
 #include <string.h>
-#include "Develop/Units/d2.v1/d2_gui.h"
+#include <windows.h>
 extern int tp_d2_HoveredControl;
 extern int g_14abe74;
 extern int g_14abe78;
@@ -18,7 +19,9 @@ extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
-extern char d2_PlayerFaith; extern unsigned char g_7e23e1; extern unsigned char g_7e23e2;
+extern char d2_PlayerFaith;
+extern unsigned char g_7e23e1;
+extern unsigned char g_7e23e2;
 extern char d2_MenuPlayerSetup[];
 
 extern char s_6a1e4c[]; /* "Network" */
@@ -83,30 +86,30 @@ extern char str_Familienname[13];
 #define s_6a1e4c str_Network
 #define s_6a1e54 str_Name
 #define s_6a1e3c str_Familienname
-#define s_6a401c ((char*)0x625108)
-#define s_6a4010 ((char*)0x6250fc)
-#define s_6a4008 ((char*)0x6250f4)
-#define s_6a3ffc ((char*)0x6250e8)
-#define s_6a3ff4 ((char*)0x6250e0)
-#define s_6a3fe0 ((char*)0x6250cc)
-#define PLAYER_WINDOW_EXTENT (*(short*)(0xf8f128 + d2_CurrentWindowId * 0x3c4))
-#define PLAYER_CONTROL_ADDRESS(id) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[id])
-#define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_048)
-#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_028)
-#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_02c)
-#define PLAYER_CONTROL_DIRTY(id) (*(int*)(PLAYER_CONTROL_ADDRESS(id) + 0x50))
-#define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
-#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].resource_id)
-#define PLAYER_CONTROL_STRING(id) ((char*)d2_GetControlValue(id))
+#define s_6a401c ((char*) 0x625108)
+#define s_6a4010 ((char*) 0x6250fc)
+#define s_6a4008 ((char*) 0x6250f4)
+#define s_6a3ffc ((char*) 0x6250e8)
+#define s_6a3ff4 ((char*) 0x6250e0)
+#define s_6a3fe0 ((char*) 0x6250cc)
+#define PLAYER_WINDOW_EXTENT (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id])
+#define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_048)
+#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_028)
+#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_02c)
+#define PLAYER_CONTROL_DIRTY(id) (*(int*) (PLAYER_CONTROL_ADDRESS(id) + 0x50))
+#define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
+#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].resource_id)
+#define PLAYER_CONTROL_STRING(id) ((char*) d2_GetControlValue(id))
 #else
-#define PLAYER_WINDOW_EXTENT (*(int*)(d2_CurrentWindowId * 0x3cc + PLAYER_WINDOW_HEIGHT))
-#define PLAYER_CONTROL_ADDRESS(id) ((char*)&((D2_CONTROL_TL*)d2_Controls)[id])
-#define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_058)
-#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_038)
-#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_03c)
-#define PLAYER_CONTROL_DIRTY(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_060)
-#define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
-#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_008)
+#define PLAYER_WINDOW_EXTENT (*(int*) (d2_CurrentWindowId * 0x3cc + PLAYER_WINDOW_HEIGHT))
+#define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_TL*) d2_Controls)[id])
+#define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_058)
+#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_038)
+#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_03c)
+#define PLAYER_CONTROL_DIRTY(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_060)
+#define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
+#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_008)
 #define PLAYER_CONTROL_STRING(id) d2_GetControlValue(id)
 #endif
 
@@ -132,20 +135,20 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	int firstNameField;
 	int surnameField;
 	int result;
-	int list2;
-	int list1;
-	int s1[2];
-	int s2[2];
-	int v27;
+	int faith_group;
+	int gender_group;
+	int gender_button_ids[2];
+	int faith_button_ids[2];
+	int close_button_id;
 	int i;
 	int j;
 	int n;
 	int id;
 	int rows;
-	int v11b[2];
-	int v11[2];
-	int sel[8];
-	int v9;
+	int faith_row_ids[2];
+	int gender_row_ids[2];
+	int coat_element_ids[8];
+	int wizard_step;
 	unsigned char redraw;
 	char itoa_buf[0x30];
 	char buf[0x100];
@@ -154,7 +157,7 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	result = 0;
 	i = 0;
 	list = 0;
-	v9 = 0;
+	wizard_step = 0;
 	GetPrivateProfileStringA(s_6a1e4c, s_6a1e54, s_6a401c, d2_PlayerFirstName, 0x20, io_GameIniPath);
 	GetPrivateProfileStringA(s_6a1e4c, s_6a1e3c, s_6a4010, d2_PlayerFamilyName, 0x20, io_GameIniPath);
 	d2_PlayerCoatOfArms = GetPrivateProfileIntA(s_6a1e4c, s_6a4008, 0, io_GameIniPath) + 0x59a;
@@ -170,21 +173,21 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	surnameField = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1ad1), 0x1ad3));
 	d2_SetForm(dlg, 3);
 	io_AppendText((char*) (0x1ad4));
-	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, v11, 2, g_14abe74, g_14abe78);
-	s1[0] = v11[0];
-	s1[1] = v11[1];
+	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, gender_row_ids, 2, g_14abe74, g_14abe78);
+	gender_button_ids[0] = gender_row_ids[0];
+	gender_button_ids[1] = gender_row_ids[1];
 	d2_SetForm(dlg, 4);
 	io_AppendText((char*) (0x1ad7));
-	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, v11b, 2, g_14abe80, g_14abe84);
-	s2[0] = v11b[0];
-	s2[1] = v11b[1];
+	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, faith_row_ids, 2, g_14abe80, g_14abe84);
+	faith_button_ids[0] = faith_row_ids[0];
+	faith_button_ids[1] = faith_row_ids[1];
 	d2_SetForm(dlg, 5);
 	io_AppendText((char*) (0x1adb));
 	rows = (PLAYER_WINDOW_EXTENT - 0x20) / 0x30;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
 		id = d2_AddElementToWindow((i % rows) * 0x30 + 0x50, (i / rows) * 0x30 + 0x20, i + 0x59a, d2_CurrentWindowId);
-		sel[i] = id;
+		coat_element_ids[i] = id;
 		PLAYER_CONTROL_VISIBLE(id) = 1;
 		PLAYER_CONTROL_VALUE(id) = 0;
 		PLAYER_CONTROL_STATE(id) = 0;
@@ -193,117 +196,117 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 		d2_AddToRadioGroup(list, id);
 	}
 	d2_SetForm(dlg, 6);
-	v27 = d2_GetWindowListItem(dlg, 6, io_AppendText((char*) (0x7e)));
+	close_button_id = d2_GetWindowListItem(dlg, 6, io_AppendText((char*) (0x7e)));
 	d2_CreateGuiWindow(firstNameField, d2_PlayerFirstName);
 	d2_CreateGuiWindow(surnameField, d2_PlayerFamilyName);
 	for (j = 0; j < 8; j++) {
-		if (PLAYER_CONTROL_RESOURCE(sel[j]) == d2_PlayerCoatOfArms) {
+		if (PLAYER_CONTROL_RESOURCE(coat_element_ids[j]) == d2_PlayerCoatOfArms) {
 			d2_SelectRadioGroup(list, j);
 			break;
 		}
 	}
 	d2_SetBildArgument(firstNameField, 0xc);
 	d2_SetBildArgument(surnameField, 0xc);
-	list1 = d2_CreateRadioGroup(2, s1[0], s1[1]);
-	d2_SelectRadioGroup(list1, *(int*) &d2_PlayerGender & 0xff);
-	list2 = d2_CreateRadioGroup(2, s2[0], s2[1]);
-	d2_SelectRadioGroup(list2, (unsigned char) d2_PlayerFaith);
+	gender_group = d2_CreateRadioGroup(2, gender_button_ids[0], gender_button_ids[1]);
+	d2_SelectRadioGroup(gender_group, *(int*) &d2_PlayerGender & 0xff);
+	faith_group = d2_CreateRadioGroup(2, faith_button_ids[0], faith_button_ids[1]);
+	d2_SelectRadioGroup(faith_group, (unsigned char) d2_PlayerFaith);
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
 	for (;;) {
-		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == v27) ||
+		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == close_button_id) ||
 			io_LastKeyScancode == 1) {
-			if (v9 == 0 && a1 == 0) {
+			if (wizard_step == 0 && a1 == 0) {
 				d2_DialogCloseRequested = 1;
 			}
 			else {
-				v9--;
+				wizard_step--;
 				redraw = 1;
 			}
 		}
 		if (redraw != 0) {
 			for (i = 0; i < 5; i++) {
 				id = d2_GetWindowListItem(dlg, 0, i);
-				if (i <= v9) {
+				if (i <= wizard_step) {
 					d2_SetSlotVisibility(id, 1);
 				}
 				else {
 					d2_SetSlotVisibility(id, 0);
 				}
 			}
-			if (v9 == 0) {
+			if (wizard_step == 0) {
 				d2_SelectControl(firstNameField);
 			}
-			else if (v9 == 1) {
+			else if (wizard_step == 1) {
 				d2_SelectControl(surnameField);
 			}
 			redraw = 0;
 		}
-		if (v9 == 0) {
+		if (wizard_step == 0) {
 			if (io_LastKeyScancode == 0x1c) {
 				strcpy(d2_PlayerFirstName, PLAYER_CONTROL_STRING(firstNameField));
-				v9 = 1;
+				wizard_step = 1;
 				redraw = 1;
 				io_LastKeyScancode = 0;
 			}
 		}
-		else if (v9 == 1) {
+		else if (wizard_step == 1) {
 			if (io_LastKeyScancode == 0x1c) {
 				strcpy(d2_PlayerFamilyName, PLAYER_CONTROL_STRING(surnameField));
-				v9 = 2;
+				wizard_step = 2;
 				redraw = 1;
 				io_LastKeyScancode = 0;
 			}
 		}
-		else if (v9 == 2) {
-			d2_UpdateRadioGroup(list1);
+		else if (wizard_step == 2) {
+			d2_UpdateRadioGroup(gender_group);
 			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == s1[0]) {
+				if (d2_CurrentElementId == gender_button_ids[0]) {
 					d2_PlayerGender = 0;
-					v9 = 3;
+					wizard_step = 3;
 					redraw = 1;
 				}
-				else if (d2_CurrentElementId == s1[1]) {
+				else if (d2_CurrentElementId == gender_button_ids[1]) {
 					d2_PlayerGender = 1;
-					v9 = 3;
+					wizard_step = 3;
 					redraw = 1;
 				}
 			}
 		}
-		else if (v9 == 3) {
-			d2_UpdateRadioGroup(list2);
+		else if (wizard_step == 3) {
+			d2_UpdateRadioGroup(faith_group);
 			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == s2[1]) {
+				if (d2_CurrentElementId == faith_button_ids[1]) {
 					d2_PlayerFaith = 1;
-					v9 = 4;
+					wizard_step = 4;
 					redraw = 1;
 				}
-				else if (d2_CurrentElementId == s2[0]) {
+				else if (d2_CurrentElementId == faith_button_ids[0]) {
 					d2_PlayerFaith = 0;
-					v9 = 4;
+					wizard_step = 4;
 					redraw = 1;
 				}
 			}
 		}
-		else if (v9 == 4) {
+		else if (wizard_step == 4) {
 			d2_UpdateRadioGroup(list);
 			if (io_LastKeyScancode == 0x1c) {
-				v9 = 5;
+				wizard_step = 5;
 				redraw = 1;
 			}
 			if (0x59a <= d2_DialogButtonAction && d2_DialogButtonAction < 0x5a2) {
 				for (j = 0; j < 8; j++) {
-					n = sel[j];
+					n = coat_element_ids[j];
 					if (PLAYER_CONTROL_ADDRESS(n) != (char*) tp_d2_HoveredControl) {
 						PLAYER_CONTROL_VALUE(n) = 0;
 						PLAYER_CONTROL_STATE(n) = 0;
 						PLAYER_CONTROL_DIRTY(n) = 1;
 					}
 				}
-				v9++;
+				wizard_step++;
 			}
 		}
-		else if (v9 == 5) {
+		else if (wizard_step == 5) {
 			d2_MenuPlayerSetup[0] = 0;
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
@@ -326,8 +329,8 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {
 			continue;
 		}
-		d2_ClearRadioGroup(list1);
-		d2_ClearRadioGroup(list2);
+		d2_ClearRadioGroup(gender_group);
+		d2_ClearRadioGroup(faith_group);
 		d2_ClearRadioGroup(list);
 		d2_DestroyForm(dlg);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a1e54, d2_PlayerFirstName, io_GameIniPath);
