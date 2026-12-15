@@ -1,12 +1,12 @@
 /* SIZE 0x8 */
 typedef struct {
-	int a;
+	int entity_id;
 	int b;
 } Pair;
 
 /* SIZE 0x44 */
 typedef struct {
-	int count;
+	int enabled;
 	Pair pairs[8];
 } Group;
 
@@ -41,11 +41,16 @@ int ls_LoadHistoryState(void* file)
 		}
 	}
 	for (entryIndex = 0; entryIndex < 4; entryIndex++) {
-		if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].count, 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].enabled, 4, 1, file)) {
 			return 0;
 		}
 		for (pairIndex = 0; pairIndex < 8; pairIndex++) {
-			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].a, 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(
+					&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].entity_id,
+					4,
+					1,
+					file
+				)) {
 				return 0;
 			}
 			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].b, 4, 1, file)) {

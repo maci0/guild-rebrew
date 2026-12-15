@@ -1,10 +1,10 @@
 typedef struct Pair {
-	int a;
+	int entity_id;
 	int b;
 } Pair;
 
 typedef struct Slot {
-	int x0;
+	int enabled;
 	Pair p[4];
 	char pad24[0x20];
 } Slot;
@@ -37,24 +37,24 @@ void hst_LoadHistoryText(void)
 	int j;
 
 	for (i = 0; i < 4; i++) {
-		((Slot*)hst_HistoryGroups)[i].x0 = 0;
+		((Slot*) hst_HistoryGroups)[i].enabled = 0;
 		for (j = 0; j < 4; j++) {
-			((Slot*)hst_HistoryGroups)[i].p[j].a = -1;
-			((Slot*)hst_HistoryGroups)[i].p[j].b = 0xffff;
+			((Slot*) hst_HistoryGroups)[i].p[j].entity_id = -1;
+			((Slot*) hst_HistoryGroups)[i].p[j].b = 0xffff;
 		}
 	}
 	hst_HistoryTextBase = -1;
 	hst_HistoryTextSize = -1;
-	sprintf(buf, "historie\\text_H_%s", ((char(*)[0x2f4])gm_TownTable)[gm_ActiveTownIndex]);
-	if (((Text*)txt_TextBanks)[txt_FindTextBank(buf)].x68 == 0 && txt_ReloadTextFile(buf) == 0) {
+	sprintf(buf, "historie\\text_H_%s", ((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex]);
+	if (((Text*) txt_TextBanks)[txt_FindTextBank(buf)].x68 == 0 && txt_ReloadTextFile(buf) == 0) {
 		hst_HistoryTextActive = 0;
 		return;
 	}
 	i = txt_FindTextBank(buf);
 	n = 0x10;
-	hst_HistoryTextBase = ((Text*)txt_TextBanks)[i].x60;
-	hst_HistoryTextSize = ((Text*)txt_TextBanks)[i].x64;
-	hst_HistoryTextCursor = ((Text*)txt_TextBanks)[i].x60;
+	hst_HistoryTextBase = ((Text*) txt_TextBanks)[i].x60;
+	hst_HistoryTextSize = ((Text*) txt_TextBanks)[i].x64;
+	hst_HistoryTextCursor = ((Text*) txt_TextBanks)[i].x60;
 	/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 	__asm {
 		mov edi, offset hst_EventHistoryFlags

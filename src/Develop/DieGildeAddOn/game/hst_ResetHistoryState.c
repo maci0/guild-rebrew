@@ -1,11 +1,11 @@
 typedef struct {
-	int a;
+	int entity_id;
 	int b;
 } pair8;
 /* SIZE 0x8 */
 
 typedef struct {
-	int flag;
+	int enabled;
 	pair8 slot[8];
 } rec44;
 /* SIZE 0x44 */
@@ -25,10 +25,10 @@ void hst_ResetHistoryState(void)
 	int j;
 
 	for (i = 0; i < 4; i++) {
-		((rec44*)hst_HistoryGroups)[i].flag = 1;
+		((rec44*) hst_HistoryGroups)[i].enabled = 1;
 		for (j = 0; j < 4; j++) {
-			((rec44*)hst_HistoryGroups)[i].slot[j].a = -1;
-			((rec44*)hst_HistoryGroups)[i].slot[j].b = 0xffff;
+			((rec44*) hst_HistoryGroups)[i].slot[j].entity_id = -1;
+			((rec44*) hst_HistoryGroups)[i].slot[j].b = 0xffff;
 		}
 	}
 	sprintf(buf, str_historie_text_H_s, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
