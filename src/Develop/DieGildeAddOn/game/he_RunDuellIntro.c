@@ -67,25 +67,25 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00535aa0 */
 void he_RunDuellIntro(char* o)
 {
-	char* entity;
-	char* v4;
-	char* v6;
+	char* duel_action;
+	char* first_duelist;
+	char* second_duelist;
 	DUELL_PERSON_SLOT s;
 	int state;
 
-	v6 = 0;
-	v4 = 0;
-	entity = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
-	if (entity != 0) {
-		v6 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_b0);
-		v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_ac.s32);
+	second_duelist = 0;
+	first_duelist = 0;
+	duel_action = (char*) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
+	if (duel_action != 0) {
+		second_duelist = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_b0);
+		first_duelist = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) duel_action)->f_ac.s32);
 	}
 	state = ((HE_ACTION_RECORD*) o)->action_state;
-	if (state != -1 && state != -2 && entity != 0 && v6 != 0 && v4 != 0) {
+	if (state != -1 && state != -2 && duel_action != 0 && second_duelist != 0 && first_duelist != 0) {
 		switch (state) {
 		case 1:
 			if (gm_CompareGameTime(&gm_GameTime, o + 0x52) > 0) {
-				he_DeclineDuell(entity, v4, (unsigned char*) v6);
+				he_DeclineDuell(duel_action, first_duelist, (unsigned char*) second_duelist);
 				d2_CloseActionPopup(o);
 				he_FreeAction(o);
 				return;
@@ -97,10 +97,10 @@ void he_RunDuellIntro(char* o)
 				return;
 			}
 			if (d2_DialogButtonAction == DUELL_ACCEPT_BUTTON) {
-				he_AcceptDuell(entity, v4, v6);
+				he_AcceptDuell(duel_action, first_duelist, second_duelist);
 			}
 			else if (d2_DialogButtonAction == 1) {
-				he_DeclineDuell(entity, v4, (unsigned char*) v6);
+				he_DeclineDuell(duel_action, first_duelist, (unsigned char*) second_duelist);
 			}
 			d2_CloseActionPopup(o);
 			he_FreeAction(o);
@@ -114,7 +114,7 @@ void he_RunDuellIntro(char* o)
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
 				io_AppendText((char*) (0x1d6c));
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
-				s.e = v4;
+				s.e = first_duelist;
 				if (d2_BuildPersonStatusDesc(&s) != 0) {
 					d2_DrawPersonTile(DUELL_WINDOW_WIDTH / 2 - 0x28, 0, d2_CurrentWindowId, &s);
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].value_05c = 1;
@@ -124,10 +124,10 @@ void he_RunDuellIntro(char* o)
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 3);
 				io_AppendText(
 					(char*) (0x1d6b),
-					(int) ((HE_ACTION_RECORD*) entity)->f_b4.u16,
-					(int) ((ENTITY_SLOT*) v4)->entity_index.u16,
-					(int) *(unsigned short*) (entity + 0xb6),
-					(int) ((ENTITY_SLOT*) v4)->entity_index.u16
+					(int) ((HE_ACTION_RECORD*) duel_action)->f_b4.u16,
+					(int) ((ENTITY_SLOT*) first_duelist)->entity_index.u16,
+					(int) *(unsigned short*) (duel_action + 0xb6),
+					(int) ((ENTITY_SLOT*) first_duelist)->entity_index.u16
 				);
 				*(pos14_7f4c00*) (o + 0x44) = gm_GameTime;
 				*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
@@ -144,9 +144,9 @@ void he_RunDuellIntro(char* o)
 		if (*(int*) (o + 0x74) != 0) {
 			d2_CloseActionPopup(o);
 		}
-		if (entity != 0) {
-			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-			cm_SendSetHE(-1, entity);
+		if (duel_action != 0) {
+			*(pos14_7f4c00*) (duel_action + 0x52) = gm_GameTime;
+			cm_SendSetHE(-1, duel_action);
 		}
 	}
 	he_FreeAction(o);

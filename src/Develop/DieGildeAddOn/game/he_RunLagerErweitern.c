@@ -27,7 +27,7 @@ void he_RunLagerErweitern(char* action)
 {
 	char* q;
 	char buf[1024];
-	int v5[2];
+	int warehouse_object_and_quantity[2];
 	BUILDING_RECORD* ent;
 	char* info;
 	int cat;
@@ -53,11 +53,19 @@ void he_RunLagerErweitern(char* action)
 	if (gm_CompareGameTime(q, (char*) &gm_GameTime) >= 0) {
 		return;
 	}
-	v5[1] = 1;
-	gm_ResolveEntityById(0, (void**) v5, 0, *(unsigned int*) (action + 0xac));
-	if (v5[0]) {
-		cm_BeginPacketFieldDelta((char*) v5[0], *(int*) ((char*) v5[0] + 2));
-		cm_AppendPacketFieldValue(4, 1, (v5[0] - (int) cm_PacketDeltaBase) + 0xe, &v5[1]);
+	warehouse_object_and_quantity[1] = 1;
+	gm_ResolveEntityById(0, (void**) warehouse_object_and_quantity, 0, *(unsigned int*) (action + 0xac));
+	if (warehouse_object_and_quantity[0]) {
+		cm_BeginPacketFieldDelta(
+			(char*) warehouse_object_and_quantity[0],
+			*(int*) ((char*) warehouse_object_and_quantity[0] + 2)
+		);
+		cm_AppendPacketFieldValue(
+			4,
+			1,
+			(warehouse_object_and_quantity[0] - (int) cm_PacketDeltaBase) + 0xe,
+			&warehouse_object_and_quantity[1]
+		);
 		cm_RequestChangeAttribute();
 		if (--((HE_ACTION_RECORD*) action)->f_b0 <= 0) {
 			msg = 0x606;

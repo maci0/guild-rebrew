@@ -113,7 +113,7 @@ void he_RunHausbrand(char* action)
 				float pos[4] = {-243.0f, -90.0f, 190.0f, 0.0f};
 				char names[3][64] = {"dummy_FAHNE", "dummy_RAUCH_0", "dummy_BRAND"};
 				char text[0x400];
-				int v10 = d3_CurrentContextIndex;
+				int saved_scene_context = d3_CurrentContextIndex;
 
 				if (e->scene_object.s32 != 0) {
 					d3_SelectSceneContext(0, 1);
@@ -186,7 +186,7 @@ void he_RunHausbrand(char* action)
 				*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) &gm_GameTime;
 
 				gm_AddTime(action + 0x52, 0, 4, 0);
-				d3_SelectSceneContext(v10, 1);
+				d3_SelectSceneContext(saved_scene_context, 1);
 			}
 		}
 		else {

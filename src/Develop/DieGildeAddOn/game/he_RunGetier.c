@@ -39,7 +39,7 @@ void he_RunGetier(char* jobState)
 	int rec;
 	int ent;
 	int tmp;
-	int v19;
+	int jump_target_object;
 	int len;
 
 	switch (((HE_ACTION_RECORD*) jobState)->action_state) {
@@ -95,9 +95,9 @@ void he_RunGetier(char* jobState)
 		((HE_ACTION_RECORD*) jobState)->action_state = -1;
 		return;
 	}
-	v19 = gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 1, 0, 0xdd);
-	if (v19 == 0) {
-		v19 = gm_FindBuildingPrimarySlot(rec);
+	jump_target_object = gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 1, 0, 0xdd);
+	if (jump_target_object == 0) {
+		jump_target_object = gm_FindBuildingPrimarySlot(rec);
 	}
 	ent = gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (ent != 0) {
@@ -119,7 +119,7 @@ void he_RunGetier(char* jobState)
 		if ((*(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 6 ||
 			 *(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 7) &&
 			(tmp == 0 || (((ENTITY_SLOT*) tmp)->f_1b4.u8 & 1) == 0)) {
-			if (v19 != 0) {
+			if (jump_target_object != 0) {
 				he_MessageBoxQuickjump(
 					*(int*) (slot + ((int) &gm_GameTime + 0xa4)),
 					-1,
@@ -134,7 +134,7 @@ void he_RunGetier(char* jobState)
 				((HE_ACTION_RECORD*) jobState)->action_state = -1;
 				return;
 			}
-			/* native reads *(int*) (v19 + 2) with v19 == 0 here (0x560c80) */
+			/* native reads *(int*) (jump_target_object + 2) with jump_target_object == 0 here (0x560c80) */
 			he_MessageBoxQuickjump(
 				*(int*) (slot + ((int) &gm_GameTime + 0xa4)),
 				-1,
@@ -142,7 +142,7 @@ void he_RunGetier(char* jobState)
 				0,
 				0x5ec,
 				((BUILDING_RECORD*) rec)->entity_id.s32,
-				((OBJECT_INSTANCE*) v19)->entity_id.s32,
+				((OBJECT_INSTANCE*) jump_target_object)->entity_id.s32,
 				0,
 				0
 			);
