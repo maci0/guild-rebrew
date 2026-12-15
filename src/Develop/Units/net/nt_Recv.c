@@ -11,7 +11,7 @@ extern char str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn[100];
 
 void nt_CloseClientConnection(void);
 void nt_LogWinsockError(int err);
-void sprintf(char* buf, char* fmt, int a, int b);
+int sprintf(char* buf, char* fmt, ...);
 void nt_RecordPacketStats(char* buf, int len, int flag);
 
 #define NT_RECV_SYNC_COUNT cm_LastSyncCount
