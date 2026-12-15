@@ -8,14 +8,14 @@ typedef struct {
 	char padc[0x1c];
 	int format;
 	char pad2c[0x30];
-} SurfaceDesc;
+} D2_SURFACE_DESC_HUD;
 
 /* SIZE 0xc */
 typedef struct {
 	int handle;
 	int width;
 	int height;
-} Surface;
+} D2_SURFACE_HUD;
 
 /* SIZE 0x10 */
 typedef struct {
@@ -23,7 +23,7 @@ typedef struct {
 	int top;
 	int right;
 	int bottom;
-} Rect;
+} D2_RECT_HUD;
 
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -42,13 +42,13 @@ extern int tp_d2_GroundplanSurface;
 
 void d2_SetClipRect(int, int, int, int);
 int d2_CreateWindow(int, int, int, int, int);
-Surface* d2_CreateSurface(SurfaceDesc*, int);
-int d2_LockSurface(Surface*);
-void d2_DrawShapeToArgbSurface(int, int, char*, Surface*);
-void d2_UnlockSurface(Surface*);
-int d2_CreateTiledSurface(int, int, int, int, Surface*, int);
-void d2_ReleaseSurface(Surface*);
-void d2_ClearSurface(Surface*);
+D2_SURFACE_HUD* d2_CreateSurface(D2_SURFACE_DESC_HUD*, int);
+int d2_LockSurface(D2_SURFACE_HUD*);
+void d2_DrawShapeToArgbSurface(int, int, char*, D2_SURFACE_HUD*);
+void d2_UnlockSurface(D2_SURFACE_HUD*);
+int d2_CreateTiledSurface(int, int, int, int, D2_SURFACE_HUD*, int);
+void d2_ReleaseSurface(D2_SURFACE_HUD*);
+void d2_ClearSurface(D2_SURFACE_HUD*);
 int d2_CreateElement(int, int, int);
 void d2_SetSlotVisibility(int, int);
 
@@ -56,12 +56,12 @@ void d2_SetSlotVisibility(int, int);
 /* ADDRESS: GOLDDE 0x00510060 */
 void d2_InitHudPanels(char* name)
 {
-	SurfaceDesc desc2;
-	SurfaceDesc desc;
+	D2_SURFACE_DESC_HUD desc2;
+	D2_SURFACE_DESC_HUD desc;
 	int descriptorSize;
-	SurfaceDesc* surfaceDescriptor;
+	D2_SURFACE_DESC_HUD* surfaceDescriptor;
 	char* themeResourceData;
-	Surface* surface;
+	D2_SURFACE_HUD* surface;
 
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
@@ -111,16 +111,16 @@ void d2_InitHudPanels(char* name)
 	m_FreeTracked(themeResourceData);
 	memset(d2_GroundplanElements, 0xff, sizeof(d2_GroundplanElements));
 	(*(char**) &d2_HudThemeResourceId) = name;
-	((Rect*) &d2_DirtyMaxX)->right = ((Rect*) &d3_ViewportLeft_2)->right;
-	((Rect*) &d2_DirtyMaxX)->left = ((Rect*) &d3_ViewportLeft_2)->left;
-	((Rect*) &d2_DirtyMaxX)->top = ((Rect*) &d3_ViewportLeft_2)->top;
-	((Rect*) &d2_DirtyMaxX)->bottom = ((Rect*) &d3_ViewportLeft_2)->bottom;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->right = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->right;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->left = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->left;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->top = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->top;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->bottom = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->bottom;
 	memset(&desc2, 0, sizeof(desc2));
 	desc2.width = 0x68;
 	desc2.height = 0x6e;
 	desc2.format = 0x15;
-	(*(Surface**) &tp_d2_GroundplanSurface) = d2_CreateSurface(&desc2, 3);
-	d2_ClearSurface((*(Surface**) &tp_d2_GroundplanSurface));
+	(*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface) = d2_CreateSurface(&desc2, 3);
+	d2_ClearSurface((*(D2_SURFACE_HUD**) &tp_d2_GroundplanSurface));
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
 	((D2_CONTROL_TL*) d2_Controls)[d2_EventBarToggleButtonId].value_05c = 1;
 	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);

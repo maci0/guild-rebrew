@@ -13,7 +13,7 @@ typedef struct {
 	int f34;
 	float f38;
 	char pad3c[0x44];
-} slot80;
+} MARKT_SLOT;
 /* SIZE 0x80 */
 
 #include "Develop/DieGildeAddOn/command/command_internal.h"
@@ -21,9 +21,9 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x004b9a90 */
 int cm_ExMarktSlotDelta(char* x, char* out)
 {
-	slot80* s;
+	MARKT_SLOT* s;
 
-	s = (slot80*) gm_FindSlotById(*(unsigned char*) (x + 0x10), *(unsigned short*) (x + 0x11));
+	s = (MARKT_SLOT*) gm_FindSlotById(*(unsigned char*) (x + 0x10), *(unsigned short*) (x + 0x11));
 	if (s == 0)
 		return 1;
 	s->f10 += *(int*) (x + 0x13);
