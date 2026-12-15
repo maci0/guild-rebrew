@@ -884554,7 +884554,7 @@ source_hash = "98802e4ccec3474539fd0ce986a030fb21a312717544f055d6a0c91423ee227e"
 evidence = "Whole-function naked assembly: the reference extent is an ABI shape MSVC 6 C mode cannot express; bytes transcribed instruction for instruction."
 
 [source.definitions."src/Develop/Units/d3/d3_CloneTexture.c".d3_CloneTexture.GOLD]
-source_hash = "37707fbf82ff142a987eacf591e4982b0e6f3aa818d9a7a6940c26be980fd11a"
+source_hash = "28d485ae8fa880f8654b9846d506761abd79874755dde9bfa6c80d32ceb8071e"
 evidence = "Reviewed original fixed-EBX 0x80-byte rep movsd/movsb copy core at Gold native 0x00461516..0x00461538 matching GOLDTL/GOLDDE twin"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleBuergermeister.GOLD]

@@ -4,17 +4,17 @@
 /* SIZE 0x80 */
 typedef struct {
 	char pad0[0x40];
-	int x40;
+	int reference_count;
 	char pad44[8];
-	int x4c;
-	int x50;
+	int alias_texture_index;
+	int animation_group_id;
 	char pad54[8];
-	int x5c;
+	int source_texture_address;
 	char pad60[8];
 	unsigned char flags;
 	char p69[3];
-	int x6c;
-	unsigned char x70;
+	int style_key;
+	unsigned char animation_frame_count;
 	char pad71[0xf];
 } Tex;
 
@@ -26,20 +26,20 @@ extern unsigned int d3_TextureCount;
 /* SIZE 0x70 */
 typedef struct {
 	char name[0x40];
-	int x40;
-	int x44;
-	int x48;
-	int x4c;
-	int x50;
+	int reference_count;
+	int alias_texture_index;
+	int animation_group_id;
+	int source_texture_address;
+	int texture_handle;
 	unsigned char flags;
 	char p55[3];
-	int x58;
-	unsigned char x5c;
+	int style_key;
+	unsigned char animation_frame_count;
 	char p5d[3];
-	int x60;
-	int x64;
-	int x68;
-	int x6c;
+	int format;
+	int width;
+	int source_width;
+	int repeated_color_byte;
 } Tex;
 
 extern char* d3_TextureBank;
@@ -51,24 +51,24 @@ Tex* d3_AllocTextureSlot(int, int);
 
 /* ADDRESS: GOLDTL 0x0045d1e0 */
 /* ADDRESS: GOLDDE 0x00452190 */
-Tex* d3_CloneTexture(Tex* src, int color, char recurse)
+Tex* d3_CloneTexture(Tex* source, int style_key, char clone_animation_frames)
 {
-	Tex* p;
-	int n;
-	unsigned int i;
+	Tex* clone;
+	int record_bytes;
+	unsigned int texture_index;
 #if !defined(REBREW_GOLD)
-	int c;
+	int color_byte;
 #endif
 
-	if (src == 0) {
+	if (source == 0) {
 		return 0;
 	}
-	p = d3_AllocTextureSlot(color, 0);
-	if (p != 0) {
+	clone = d3_AllocTextureSlot(style_key, 0);
+	if (clone != 0) {
 #if defined(REBREW_GOLD)
-		n = 0x80;
+		record_bytes = 0x80;
 #else
-		n = 0x70;
+		record_bytes = 0x70;
 #endif
 		/*
 		 * TODO: replace this inline-asm copy with proper C once a spelling is
@@ -76,9 +76,9 @@ Tex* d3_CloneTexture(Tex* src, int color, char recurse)
 		 * (archived docs/codegen-walls.md section 6b).
 		 */
 		__asm {
-			mov edi, p
-			mov esi, src
-			mov ebx, n
+			mov edi, clone
+			mov esi, source
+			mov ebx, record_bytes
 			lea ecx, [edi+edi*2]
 			and ecx, 3
 			sub ebx, ecx
@@ -93,48 +93,52 @@ Tex* d3_CloneTexture(Tex* src, int color, char recurse)
 			rep movsb
 		}
 #if defined(REBREW_GOLD)
-		p->x6c = color;
-		p->x40 = 1;
-		p->flags |= 2;
-		p->x5c = (int) src;
-		if (src->flags & 2) {
-			p->x4c = src->x4c;
-		} else {
-			p->x4c = src - ((Tex*) d3_TextureBank);
+		clone->style_key = style_key;
+		clone->reference_count = 1;
+		clone->flags |= 2;
+		clone->source_texture_address = (int) source;
+		if (source->flags & 2) {
+			clone->alias_texture_index = source->alias_texture_index;
+		}
+		else {
+			clone->alias_texture_index = source - ((Tex*) d3_TextureBank);
 		}
 		d3_TextureCount++;
-		if (p->x50 != -1 && p->x70 > 0 && recurse) {
-			p->x50 = *(int*) 0xfb91a0;
-			for (i = 0; i < d3_TextureBankCount; i++) {
-				if (((Tex*) d3_TextureBank)[i].x40 > 0 && ((Tex*) d3_TextureBank)[i].x50 == src->x50) {
-					d3_CloneTexture(&((Tex*) d3_TextureBank)[i], color, 0);
+		if (clone->animation_group_id != -1 && clone->animation_frame_count > 0 && clone_animation_frames) {
+			clone->animation_group_id = *(int*) 0xfb91a0;
+			for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++) {
+				if (((Tex*) d3_TextureBank)[texture_index].reference_count > 0 &&
+					((Tex*) d3_TextureBank)[texture_index].animation_group_id == source->animation_group_id) {
+					d3_CloneTexture(&((Tex*) d3_TextureBank)[texture_index], style_key, 0);
 				}
 			}
 			++(*(int*) 0xfb91a0);
 		}
 #else
-		p->x58 = color;
-		c = ((unsigned char*) &color)[1];
-		p->x40 = 1;
-		p->x4c = (int) src;
-		p->x6c = (((c << 8) | c) << 8) | c;
-		p->flags |= 2;
-		if (src->flags & 2) {
-			p->x44 = src->x44;
-		} else {
-			p->x44 = src - ((Tex*)d3_TextureBank);
+		clone->style_key = style_key;
+		color_byte = ((unsigned char*) &style_key)[1];
+		clone->reference_count = 1;
+		clone->source_texture_address = (int) source;
+		clone->repeated_color_byte = (((color_byte << 8) | color_byte) << 8) | color_byte;
+		clone->flags |= 2;
+		if (source->flags & 2) {
+			clone->alias_texture_index = source->alias_texture_index;
+		}
+		else {
+			clone->alias_texture_index = source - ((Tex*) d3_TextureBank);
 		}
 		d3_TextureCount++;
-		if (p->x48 != -1 && p->x5c > 0 && recurse) {
-			p->x48 = d3_NextTextureId;
-			for (i = 0; i < d3_TextureBankCount; i++) {
-				if (((Tex*)d3_TextureBank)[i].x40 > 0 && ((Tex*)d3_TextureBank)[i].x48 == src->x48) {
-					d3_CloneTexture(&((Tex*)d3_TextureBank)[i], color, 0);
+		if (clone->animation_group_id != -1 && clone->animation_frame_count > 0 && clone_animation_frames) {
+			clone->animation_group_id = d3_NextTextureId;
+			for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++) {
+				if (((Tex*) d3_TextureBank)[texture_index].reference_count > 0 &&
+					((Tex*) d3_TextureBank)[texture_index].animation_group_id == source->animation_group_id) {
+					d3_CloneTexture(&((Tex*) d3_TextureBank)[texture_index], style_key, 0);
 				}
 			}
 			d3_NextTextureId++;
 		}
 #endif
 	}
-	return p;
+	return clone;
 }

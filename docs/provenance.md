@@ -40966,3 +40966,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name texture style values, control nibbles and the shared alias index and coordinate mask from reuse and initialization. Rebrew measurements match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name texture alias and mip-skip flags from alias lookup and the full-resolution load path. Both Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name texture clone source, copy size, alias indices and animation fields from both layouts. Refresh the Gold assembly evidence hash with the same native evidence. Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
