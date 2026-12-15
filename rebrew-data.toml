@@ -16441,23 +16441,23 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002d4f0"]
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "g_save_header_tail"
+name = "ls_LegacyTitle"
 kind = "GLOBAL"
 type = "char[9]"
 size = 9
 section = ".data"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:53:16+00:00"
+note = "Default Savegame title copied to header offset +0x9c for versions before 0x10039."
+status = "EXACT"
 
 ["SERVER.0x1002d4f0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "8c00faf0eab2027dbbcd6d5bfd31f39f79a29453f7f6adee1b063917bf451c63"
 definition_hash = "aefe9e5859ee3514a43ca31707ff8964c819d5a0f243bfc2c5a9843b16cf65a1"
+input_hash = "8c00faf0eab2027dbbcd6d5bfd31f39f79a29453f7f6adee1b063917bf451c63"
 built_va = "0x1002d4f0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1002d4f9"]
 file = "src/crt_region/section_spans.c"
@@ -124573,26 +124573,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-12T01:10:21+00:00"
 ["SERVERDE.0x1002a9b4"]
 storage_kind = "object"
-link_symbol = "_g_save_header_tail"
+link_symbol = "_ls_LegacyTitle"
 type = "char[9]"
-name = "g_save_header_tail"
+name = "ls_LegacyTitle"
 size = 9
 section = ".data"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/loadsave/loadsave.c (obj:loadsave.c.obj .data, _g_save_header_tail, 9 B). Referenced by 3 German reloc(s) (first 0x100114d1)."
+note = "Owned by src/Develop/DieGildeAddOn/loadsave/loadsave.c (obj:loadsave.c.obj .data, _ls_LegacyTitle, 9 B). Referenced by 3 German reloc(s) (first 0x100114d1). Default Savegame title copied to header offset +0x9c for versions before 0x10039."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T08:53:16+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002a9b4".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "d40f9613f900480d4807183577ab0e83369950d371560794caab9ef16be948a3"
-definition_hash = "030a629e809bbfb6c7aca35dbd641044794a35061326f0c3674fa8381a1f5702"
+definition_hash = "c09d0469868cd8254e4c9cdcd54194bde635951cfa5c50459c2e0d38d7d8d8b2"
+input_hash = "c36a7c2e99458dfce1a61b82bf446a782d5df97210a05214aea7c9adc9f44129"
 built_va = "0x1002a9b4"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+writer = "verify"
 ["SERVERDE.0x1002a9bd"]
 storage_kind = "span"
 type = "unsigned char[3]"
@@ -124600,9 +124599,9 @@ name = "pad_data_1002a9bd"
 size = 3
 section = ".data"
 kind = "DATA"
-note = "Evidenced 3-byte zero alignment pad between g_save_header_tail and str_ls_tmp (0x1002a9c0)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+note = "Evidenced 3-byte zero alignment pad between ls_LegacyTitle and str_ls_tmp (0x1002a9c0)."
+updated_by = "data"
+updated_at = "2026-12-15T08:52:23+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002a9bd".verification]

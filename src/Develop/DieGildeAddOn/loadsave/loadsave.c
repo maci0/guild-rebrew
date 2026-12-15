@@ -34,7 +34,7 @@ extern int g_sequence_counter;
 
 int ls_FileVersion = 0x1005a;
 
-char g_save_header_tail[] = "Savegame";
+char ls_LegacyTitle[] = "Savegame";
 
 extern int g_active_player_count; /* 0x1003543c */
 
@@ -1472,7 +1472,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 		}
 	}
 	else {
-		*(struct SAVE_HEADER_LEGACY_PREFIX*) (dest + 0x9c) = *(struct SAVE_HEADER_LEGACY_PREFIX*) g_save_header_tail;
+		*(struct SAVE_HEADER_LEGACY_PREFIX*) (dest + 0x9c) = *(struct SAVE_HEADER_LEGACY_PREFIX*) ls_LegacyTitle;
 	}
 	return 1;
 }

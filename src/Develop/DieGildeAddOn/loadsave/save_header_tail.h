@@ -9,9 +9,9 @@
 #pragma pack(1)
 /* SIZE 0x9 */
 struct SAVE_HEADER_LEGACY_PREFIX {
-	int a;
-	int b;
-	char c;
+	int title_first_word;
+	int title_second_word;
+	char title_terminator;
 };
 #pragma pack()
 
