@@ -30,7 +30,7 @@ amt_OfficeFavorAdjustmentsByTitle
 amt_OfficeFavorTitleRowCount
 amt_OfficePayLawMultipliers
 _real@447a0000
-g_const_2
+gm_InitialExtraTraitBias
 _real@408f400000000000
 _real@0000000000000000
 gm_CharacterStatScale
@@ -62,9 +62,9 @@ _real@40800000
 g_const_half
 _real@3ff0000000000000
 gm_TitleWealthThresholds
-g_dynasty_initial_trait_offset
+gm_DynastyInitialAttributeBase
 g_const_0_2
-g_player_trait_ranges
+gm_InitialTraitRanges
 g_const_0_6
 gm_InitialExtraTraitScale
 gm_InitialTraitThirdComponentBase

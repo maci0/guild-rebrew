@@ -9686,10 +9686,10 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_end
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_end
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialStatProfiles
-spiel.c.obj : error LNK2001: unresolved external symbol _g_player_trait_ranges
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitRanges
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_6
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitScale
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_2
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitBias
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitThirdComponentBase
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_2
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_25
@@ -9812,7 +9812,7 @@ tb_SetCallbackPaused.c.obj : error LNK2001: unresolved external symbol _tb_Timer
 tb_IsCallbackPaused.c.obj : error LNK2001: unresolved external symbol _tb_TimerCallbacks
 tb_OpenFunction.c.obj : error LNK2001: unresolved external symbol _tb_TimerCallbacks
 zufall.c.obj : error LNK2001: unresolved external symbol _gm_RandUnitScale
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_dynasty_initial_trait_offset
+loadsave.c.obj : error LNK2001: unresolved external symbol _gm_DynastyInitialAttributeBase
 loadsave.c.obj : error LNK2001: unresolved external symbol _amt_FindEntity27
 loadsave.c.obj : error LNK2001: unresolved external symbol _amt_FindEntity26
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_save_extra_field

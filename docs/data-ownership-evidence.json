@@ -7651,7 +7651,7 @@
       "va": "0x10025fa0"
     },
     {
-      "name": "g_const_2",
+      "name": "gm_InitialExtraTraitBias",
       "proof": "Declared x86 scalar or fixed C array extent",
       "size": 8,
       "va": "0x10025688"

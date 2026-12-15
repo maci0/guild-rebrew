@@ -2,7 +2,7 @@ extern char ls_SaveSessionState[];
 extern char g_saved_dynasty_field[];
 extern int gm_NextObjectId;
 extern char s_gzip_mode_rb[];
-extern char g_dynasty_initial_trait_offset[];
+extern char gm_DynastyInitialAttributeBase[];
 #include "loadsave.h"
 
 #include "../../Units/Error/error.h"
@@ -422,7 +422,7 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 	*(float*) ((char*) entity + 0x18) = 1000.0f;
 	for (j = 0; j < 5; j++) {
 		*(char*) ((char*) entity + 0x80 + j) =
-			(char) (long) ((float) (gm_RandomMod(0x2a) & 0xffff) + *(float*) &g_dynasty_initial_trait_offset);
+			(char) (long) ((float) (gm_RandomMod(0x2a) & 0xffff) + *(float*) &gm_DynastyInitialAttributeBase);
 	}
 	*(char*) ((char*) entity + 0xd) = 9;
 	gm_AddObjekt(

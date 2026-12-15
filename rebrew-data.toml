@@ -11201,15 +11201,15 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025688"]
-file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
-name = "g_const_2"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+name = "gm_InitialExtraTraitBias"
 kind = "GLOBAL"
 type = "const double"
 size = 8
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025688".verification]
 status = "EXACT"
@@ -11962,14 +11962,14 @@ writer = "verify"
 
 ["SERVER.0x10025808"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
-name = "g_dynasty_initial_trait_offset"
+name = "gm_DynastyInitialAttributeBase"
 kind = "GLOBAL"
 type = "const float"
 size = 4
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025808".verification]
 status = "EXACT"
@@ -11989,9 +11989,9 @@ size = 4
 section = ".rdata"
 status = "EXACT"
 storage_kind = "span"
-note = "Four native zero alignment bytes after game_float_constants.c g_dynasty_initial_trait_offset and before double constant pool; inventory view only, no allocation"
+note = "Four native zero alignment bytes after game_float_constants.c gm_DynastyInitialAttributeBase and before double constant pool; inventory view only, no allocation"
 updated_by = "verify"
-updated_at = "2026-10-24T19:00:13+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
 
 ["SERVER.0x1002580c".verification]
 status = "EXACT"
@@ -12023,15 +12023,15 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025818"]
-file = "src/crt_region/section_spans.c"
-name = "g_player_trait_ranges"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+name = "gm_InitialTraitRanges"
 kind = "GLOBAL"
 type = "const float[17][28]"
 size = 1904
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025818".verification]
 status = "EXACT"
@@ -116262,9 +116262,9 @@ name = "pad_rdata_100246ac"
 size = 4
 section = ".rdata"
 kind = "DATA"
-note = "Evidenced 4-byte zero alignment pad between flt_1000_0 and g_const_2 (0x100246b0)."
+note = "Evidenced 4-byte zero alignment pad between flt_1000_0 and gm_InitialExtraTraitBias (0x100246b0)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x100246ac".verification]
@@ -116277,26 +116277,26 @@ placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x100246b0"]
 storage_kind = "object"
-link_symbol = "_g_const_2"
+link_symbol = "_gm_InitialExtraTraitBias"
 type = "const double"
-name = "g_const_2"
+name = "gm_InitialExtraTraitBias"
 size = 8
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_const_2, 8 B). Referenced by 2 German reloc(s) (first 0x1001752f)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_InitialExtraTraitBias, 8 B). Referenced by 2 German reloc(s) (first 0x1001752f)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x100246b0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "f7f4f35228a942c2fc4ff420b3d33bd5a39e58361970c9d11e2195533d484a28"
-definition_hash = "9ea1458ab6bb67496b7c2a533be80ae7bed5d3ff9238c6ede8f4884c6088da8c"
+input_hash = "4dddb2d606f6d125eead2cba8b5560b31093aa124fb833caf559be013324e008"
+definition_hash = "65cd17fef64ca52de5038a008d410d7e7bc36dc9b56c07bd3dc03552c34559db"
 built_va = "0x100246b0"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
+measured_at = "2026-12-15T17:11:42+00:00"
 ["SERVERDE.0x100246b8"]
 storage_kind = "literal"
 link_symbol = "__real@408f400000000000"
@@ -116823,26 +116823,26 @@ placement_method = "link-symbol"
 writer = "verify"
 ["SERVERDE.0x10024828"]
 storage_kind = "object"
-link_symbol = "_g_dynasty_initial_trait_offset"
+link_symbol = "_gm_DynastyInitialAttributeBase"
 type = "const float"
-name = "g_dynasty_initial_trait_offset"
+name = "gm_DynastyInitialAttributeBase"
 size = 4
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_dynasty_initial_trait_offset, 4 B). Referenced by 1 German reloc(s) (first 0x10011119)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_DynastyInitialAttributeBase, 4 B). Referenced by 1 German reloc(s) (first 0x10011119)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024828".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "21afd96d0fd20fbac21cef42fcf9bd1691c0e474d34792f2cf9dd91ab042e0d3"
-definition_hash = "163727bbf88ecdb13b0e29eae415821dfb738057421c4c78e00702fc327edfe2"
+input_hash = "46453e15f790b5a0a5563f5d705e6e97f2c09d22cecdeb4fef9eeb8cd8d397cb"
+definition_hash = "a76a8c12f51d96de5eb6e220d219d88cc2976cddaba360499200aaba01930f09"
 built_va = "0x10024828"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
+measured_at = "2026-12-15T17:11:42+00:00"
 ["SERVERDE.0x1002482c"]
 storage_kind = "span"
 type = "unsigned char[4]"
@@ -116850,9 +116850,9 @@ name = "pad_rdata_1002482c"
 size = 4
 section = ".rdata"
 kind = "DATA"
-note = "Evidenced 4-byte zero alignment pad between g_dynasty_initial_trait_offset and g_const_0_2 (0x10024830)."
+note = "Evidenced 4-byte zero alignment pad between gm_DynastyInitialAttributeBase and g_const_0_2 (0x10024830)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002482c".verification]
@@ -116887,26 +116887,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x10024838"]
 storage_kind = "object"
-link_symbol = "_g_player_trait_ranges"
+link_symbol = "_gm_InitialTraitRanges"
 type = "const float[17][28]"
-name = "g_player_trait_ranges"
+name = "gm_InitialTraitRanges"
 size = 1904
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_player_trait_ranges, 1904 B). Referenced by 1 German reloc(s) (first 0x10017989)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_InitialTraitRanges, 1904 B). Referenced by 1 German reloc(s) (first 0x10017989)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T17:11:42+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024838".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "13c2da4c2b76f2b07845a87d90535cf41f6542da0c8c1aebb9b237ed2289c69b"
-definition_hash = "a1e17c21a1352e8d4c06c14ccf6830cdd22c07cc8092e15207ed19d85a6603e6"
+input_hash = "be737b2ae052d97f4b121868819308760ba56ac00bb95320ddf8482d5268dab3"
+definition_hash = "59f7b4c09e38a0f066d31541f2da8574e1aae98d6f4016e938943f58dd3db7e8"
 built_va = "0x10024838"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
+measured_at = "2026-12-15T17:11:42+00:00"
 ["SERVERDE.0x10024fa8"]
 storage_kind = "object"
 link_symbol = "_g_const_0_6"

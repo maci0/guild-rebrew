@@ -100,7 +100,7 @@ extern int g_log_file_handle;  /* 0x11766204 */
 /* ADDRESS: SERVER 0x100241a0 */
 extern const unsigned long crc_table[256]; /* 0x100241A0; zlib crc32.c owns storage */
 /* No g_rdata_restore: 0x100252E8 is unz_copyright (zlib), not a restore span. */
-extern double g_const_2; /* 0x10025688 */
+extern double gm_InitialExtraTraitBias; /* 0x10025688 */
 /* ADDRESS: SERVER 0x100256a4 */
 
 extern const float gm_CharacterStatScale; /* 0x100256A4 */

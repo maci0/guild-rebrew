@@ -12042,7 +12042,7 @@ spiel_client_004f.c.obj : error LNK2001: unresolved external symbol _gm_PowerOfT
 gv_UpdateGraveyardPlots.c.obj : error LNK2001: unresolved external symbol _gm_PowerOfTwoMasks
 gv_CalcDecayReduction.c.obj : error LNK2001: unresolved external symbol _flt_0_0125
 gm_AgeAndUpdateEntity.c.obj : error LNK2001: unresolved external symbol _flt_0_0125
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_dynasty_initial_trait_offset
+loadsave.c.obj : error LNK2001: unresolved external symbol _gm_DynastyInitialAttributeBase
 loadsave.c.obj : error LNK2001: unresolved external symbol _amt_FindEntity27
 loadsave.c.obj : error LNK2001: unresolved external symbol _amt_FindEntity26
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_query_base
@@ -12341,10 +12341,10 @@ gm_GetEntityCount.c.obj : error LNK2001: unresolved external symbol _gm_EntityCo
 gm_CanDeleteEntity.c.obj : error LNK2001: unresolved external symbol _gm_EntityCount
 gm_AllocClientSpieler.c.obj : error LNK2001: unresolved external symbol _gm_EntityCount
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialStatProfiles
-spiel.c.obj : error LNK2001: unresolved external symbol _g_player_trait_ranges
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitRanges
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_6
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitScale
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_2
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitBias
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitThirdComponentBase
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_2
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_25

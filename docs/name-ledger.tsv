@@ -6765,3 +6765,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	SERVER.0x10030eac	g_spiel_space_fill	gm_ItemAmountPerTradeUnit	inferred	high	SERVERDE.0x1002e010	Four conversion routines index by item ID minus 61. The spiel_data.c object owns both server arrays.
 2026-12-16	SERVER.0x10030ba0	g_stat_table	gm_InitialStatProfiles	inferred	high	SERVERDE.0x1002dcf8	gm_AllocSpieler loads six-byte occupation and worker-role profiles. German storage has two extra zero rows.
 2026-12-16	SERVER.0x1002dd48	g_spiel_const_table	gm_SeasonHoursAndAfflictionKinds	inferred	high	SERVERDE.0x1002aea0	The blob contains building opening and closing hours, then ten kind records used by affliction handlers.
+2026-12-16	SERVER.0x10025688	g_const_2	gm_InitialExtraTraitBias	inferred	high	SERVERDE.0x100246b0	gm_AllocSpieler adds this value to both extra-trait random draws before scaling.
+2026-12-16	SERVER.0x10025808	g_dynasty_initial_trait_offset	gm_DynastyInitialAttributeBase	inferred	high	SERVERDE.0x10024828	InitNewDynastyEntity adds this base when initializing five attribute bytes.
+2026-12-16	SERVER.0x10025818	g_player_trait_ranges	gm_InitialTraitRanges	inferred	high	SERVERDE.0x10024838	gm_AllocSpieler interpolates fourteen min/max pairs in the chosen profile row.

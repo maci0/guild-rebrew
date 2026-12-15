@@ -5427,7 +5427,7 @@ unsigned short gm_AllocSpieler(
 )
 {
 	char* slot;
-	extern const float g_player_trait_ranges[];
+	extern const float gm_InitialTraitRanges[];
 	char* mother;
 	char* father;
 	char work[0x400];
@@ -5725,7 +5725,7 @@ unsigned short gm_AllocSpieler(
 		}
 		/* 14-iteration trait interpolation from the trait table */
 		dst = (float*) (slot + 0x88);
-		src = (float*) ((int) g_player_trait_ranges + n * 0x70);
+		src = (float*) ((int) gm_InitialTraitRanges + n * 0x70);
 		for (i = 0xe; i != 0; i--) {
 			dst[0] = (float) (gm_RandomFloat01() * (double) (src[1] - src[0]) + src[0]);
 			dst[2] = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + gm_InitialTraitThirdComponentBase);
@@ -5733,7 +5733,8 @@ unsigned short gm_AllocSpieler(
 			src += 2;
 			dst += 3;
 		}
-		*(float*) (slot + 0x124) = (float) ((gm_RandomFloat01() + g_const_2) * gm_InitialExtraTraitScale);
+		*(float*) (slot + 0x124) =
+			(float) ((gm_RandomFloat01() + gm_InitialExtraTraitBias) * gm_InitialExtraTraitScale);
 		*(float*) (slot + 0x128) = (float) ((double) *(float*) (slot + 0x124) * g_const_0_001);
 		/* symmetric sympathy-matrix init: both [j][id] and [id][j] */
 		for (j = 0; j < 0x300; j++) {
@@ -5887,7 +5888,7 @@ unsigned short gm_AllocSpieler(
 	 * trait loop -- the no-parent twin at 0x1001931b already sits after
 	 * its own loop, and that asymmetry is what exposed the difference.
 	 * Defined above the loop, [0x124] pins its schedule across it. */
-	scale = (gm_RandomFloat01() + g_const_2) * gm_InitialExtraTraitScale;
+	scale = (gm_RandomFloat01() + gm_InitialExtraTraitBias) * gm_InitialExtraTraitScale;
 	*(float*) (slot + 0x124) = (float) scale;
 	*(float*) (slot + 0x128) = (float) (scale * g_const_0_001);
 	/* find the best trait index of each parent (quirky +1 indexing) */

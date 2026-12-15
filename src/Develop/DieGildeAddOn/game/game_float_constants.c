@@ -8,7 +8,7 @@
  * are literal COMDATs too,
  * shared by game and stock CRT readers. */
 
-__declspec(selectany) const double g_const_2 = 2.0;
+__declspec(selectany) const double gm_InitialExtraTraitBias = 2.0;
 
 __declspec(selectany) const float gm_CharacterStatScale = 252.0f;
 
@@ -58,12 +58,12 @@ __declspec(selectany) const double g_const_half = 0.5;
 __declspec(selectany) const int gm_TitleWealthThresholds[10] =
 	{0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000};
 
-__declspec(selectany) const float g_dynasty_initial_trait_offset = 210.0f;
+__declspec(selectany) const float gm_DynastyInitialAttributeBase = 210.0f;
 
 __declspec(selectany) const double g_const_0_2 = 0.2;
 /* 17 stat classes, each with 14 minimum/maximum trait pairs. */
 
-__declspec(selectany) const float g_player_trait_ranges[17][28] = {
+__declspec(selectany) const float gm_InitialTraitRanges[17][28] = {
 	{2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f,  3.0f,
 	 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 2.0f, 3.0f, 16.0f, 24.0f},
 	{2.200000047683716f,
