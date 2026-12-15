@@ -3,20 +3,19 @@
 /* segments. The second list prices its entries by the first list's id at the */
 /* same index. */
 
-#include "Develop/DieGildeAddOn/game/goods_plan.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Stats {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats;
 /* SIZE 0xb8 */
 
@@ -108,8 +107,8 @@ void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 			continue;
 		}
 		gm_CalcEntityInventoryStats(r, &st);
-		for (k = 0; k < st.x0; k++) {
-			id = st.x48[k];
+		for (k = 0; k < st.slot_limit; k++) {
+			id = st.goods_ids[k];
 			if (id == 0) {
 				continue;
 			}
@@ -122,7 +121,7 @@ void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 			if (found == 0) {
 				for (i = 0; i < ai_ResourceCount; i++) {
 					if (id == ai_ResourceRequests[i].goods_id) {
-						ai_ResourceRequests[i].allocated += st.x68[k];
+						ai_ResourceRequests[i].allocated += st.quantities[k];
 					}
 				}
 			}

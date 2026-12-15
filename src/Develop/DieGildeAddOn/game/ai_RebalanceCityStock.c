@@ -13,15 +13,15 @@ extern void* ai_TradeCartList[16];
 extern int ai_TradeCartCount;
 extern char gm_EntityIdField[];
 typedef struct {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats; /* 0xb8 */
 
 typedef struct {
@@ -153,8 +153,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			gm_CalcEntityInventoryStats(item, &st);
 			q = gm_QueryEntities(*(int*) (item + 0x14), 1, 0, 0x1dd);
 			j = 0;
-			if (st.x0 > 0) {
-				sp = st.x48;
+			if (st.slot_limit > 0) {
+				sp = st.goods_ids;
 				do {
 					if (*sp == 0) {
 						goto L_skip_sell;
@@ -164,7 +164,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 						line,
 						(char*) REBALANCE_ADDR(0x67e918, 0x5ffcb0, 0x628f68),
 						o->home_building.s32 + 5,
-						st.x68[j],
+						st.quantities[j],
 						(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*sp] + 1
 					);
 					for (e = 0, lim = REBALANCE_ADDR(0x100b0c0, 0xf86a40, 0xfb2c00);
@@ -174,14 +174,14 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 							e = (char*) lim;
 						}
 					}
-					if (st.x68[j] == 0) {
+					if (st.quantities[j] == 0) {
 						goto L_skip_sell;
 					}
 					sprintf(
 						line,
 						(char*) REBALANCE_ADDR(0x67e8c0, 0x5ffc58, 0x628f10),
 						o->home_building.s32 + 5,
-						st.x68[j],
+						st.quantities[j],
 						(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*sp] + 1
 					);
 					sprintf(
@@ -190,7 +190,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 						-1,
 						q->entity_id.s32,
 						(int) *sp,
-						st.x68[j],
+						st.quantities[j],
 						gm_ActiveTownIndex,
 						(double) (int) gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex)
 					);
@@ -198,18 +198,18 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 						-1,
 						q->entity_id.s32,
 						(int) *sp,
-						st.x68[j],
+						st.quantities[j],
 						gm_ActiveTownIndex,
 						gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex)
 					);
 					o->ai_spending_budget =
 						(gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex) + o->ai_spending_budget);
 					*sp = 0;
-					st.x68[j] = 0;
+					st.quantities[j] = 0;
 				L_skip_sell:;
 					j++;
 					sp++;
-				} while (j < st.x0);
+				} while (j < st.slot_limit);
 			}
 			amt = gm_GetStorageSlotCapacity((char*) q, *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00));
 			lim = *(int*) ADDR_100D10C;
@@ -237,7 +237,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			amt = *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00);
 			m.ids[n] = amt;
 			m.slots[n] = *(int*) (*(int*) REBALANCE_ADDR(0x100d0d4, 0xf88a54, 0xfb4c14) + 1);
-			st.x48[0] = amt;
+			st.goods_ids[0] = amt;
 			n++;
 			for (j = 1; n < 3; j++) {
 				if (j >= *(int*) REBALANCE_ADDR(0x100b0ac, 0xf86a2c, 0xfb2bec)) {
@@ -249,8 +249,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 				}
 				if (m.slots[3] == *(int*) (*(int*) (e + 0x14) + 1) && *(int*) (e + 0x4c) != 0) {
 					lim = gm_GetStorageSlotCapacity((char*) q, *(int*) e);
-					for (idx = 0; idx < st.x0; idx++) {
-						if (st.x48[idx] != 0) {
+					for (idx = 0; idx < st.slot_limit; idx++) {
+						if (st.goods_ids[idx] != 0) {
 							continue;
 						}
 						want = *(int*) (e + 0x4c);
@@ -274,7 +274,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 						sum = *(int*) e;
 						((int (*)(int, int, int, int, char, int))
 							 cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, want, gm_ActiveTownIndex, 0);
-						st.x48[idx] = *(unsigned short*) e;
+						st.goods_ids[idx] = *(unsigned short*) e;
 						m.ids[n] = *(unsigned short*) e;
 						m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
 						n++;

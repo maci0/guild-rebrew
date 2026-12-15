@@ -25,15 +25,15 @@ extern char str_Verkauf_von_s[15];
 extern char str_Einkauf_von_li_Einheiten_s[29];
 extern int ai_ResourceRequestCount;
 typedef struct {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats; /* 0xb8 */
 
 typedef struct {
@@ -421,12 +421,12 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 		gm_CalcEntityInventoryStats((char*) r, &v.st);
 		q = (OBJECT_INSTANCE*) gm_QueryEntities(r->children, 1, 0, 0x1dd);
 		i = 0;
-		if (v.st.x0 <= 0) {
+		if (v.st.slot_limit <= 0) {
 			goto after_auto;
 		}
 		/* 0x5f0-0x975: unload every cart position */
-		ip = v.st.x48;
-		p = v.st.x68;
+		ip = v.st.goods_ids;
+		p = v.st.quantities;
 		do {
 			if (*ip == 0) {
 				goto next_slot;
@@ -623,7 +623,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				o->ai_spending_budget = price;
 			}
 		next_slot:;
-		} while (++i, ip++, p++, i < v.st.x0);
+		} while (++i, ip++, p++, i < v.st.slot_limit);
 	after_auto:
 		i = 0;
 		p = v.a2;
@@ -665,8 +665,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 			if (*p == 0) {
 				goto clear_slot;
 			}
-			for (; j < v.st.x0; j++) {
-				if (v.st.x48[j] != 0 && v.st.x48[j] != id) {
+			for (; j < v.st.slot_limit; j++) {
+				if (v.st.goods_ids[j] != 0 && v.st.goods_ids[j] != id) {
 					continue;
 				}
 				tmp = *p < price ? *p : price;
@@ -685,7 +685,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 				cnt++;
 				*p -= tmp;
-				v.st.x48[j] = id;
+				v.st.goods_ids[j] = id;
 				if (*p == 0) {
 					break;
 				}
@@ -716,8 +716,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					if (*(int*) w == 0) {
 						continue;
 					}
-					for (; j < v.st.x0; j++) {
-						if (v.st.x48[j] != 0 && v.st.x48[j] != *(int*) ((char*) w - 0x44)) {
+					for (; j < v.st.slot_limit; j++) {
+						if (v.st.goods_ids[j] != 0 && v.st.goods_ids[j] != *(int*) ((char*) w - 0x44)) {
 							continue;
 						}
 						tmp = *(int*) w < price ? *(int*) w : price;
@@ -743,7 +743,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 						v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 						cnt++;
 						*(int*) w -= tmp;
-						v.st.x48[j] = *(int*) ((char*) w - 0x44);
+						v.st.goods_ids[j] = *(int*) ((char*) w - 0x44);
 						if (*(int*) w == 0) {
 							break;
 						}
@@ -792,8 +792,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					if (w->qty18 == 0) {
 						continue;
 					}
-					for (; j < v.st.x0; j++) {
-						if (v.st.x48[j] != 0 && v.st.x48[j] != w->id) {
+					for (; j < v.st.slot_limit; j++) {
+						if (v.st.goods_ids[j] != 0 && v.st.goods_ids[j] != w->id) {
 							continue;
 						}
 						tmp = w->qty18 < price ? w->qty18 : price;
@@ -812,7 +812,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 						v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 						cnt++;
 						w->qty18 -= tmp;
-						v.st.x48[j] = w->id;
+						v.st.goods_ids[j] = w->id;
 						if (w->qty18 == 0) {
 							break;
 						}

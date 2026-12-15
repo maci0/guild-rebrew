@@ -16,15 +16,15 @@
 
 /* Statistics block filled by gm_CalcEntityInventoryStats. */
 typedef struct Stats {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats;
 
 /* g_868050: 0x24d-byte level records. */
@@ -261,8 +261,8 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 			continue;
 		}
 		gm_CalcEntityInventoryStats(actor, &st);
-		for (i = 0; i < st.x0; i++) {
-			id = st.x48[i];
+		for (i = 0; i < st.slot_limit; i++) {
+			id = st.goods_ids[i];
 			if (id == 0) {
 				continue;
 			}
@@ -277,12 +277,12 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 			}
 			for (j = 0; j < ai_ProductionGoodsCount; j++) {
 				if (id == ai_ProductionGoodsPlans[j].goods_id) {
-					ai_ProductionGoodsPlans[j].amount += st.x68[i];
+					ai_ProductionGoodsPlans[j].amount += st.quantities[i];
 				}
 			}
 			for (j = 0; j < ai_ResourceCount; j++) {
 				if (id == ai_ResourceRequests[j].goods_id) {
-					ai_ResourceRequests[j].allocated += st.x68[i];
+					ai_ResourceRequests[j].allocated += st.quantities[i];
 				}
 			}
 		}

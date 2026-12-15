@@ -16,15 +16,15 @@ extern char str_Ueberfall[9];
 #include <string.h>
 
 typedef struct {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats;
 
 /* The decoded record and the wire packet share one stack buffer. */
@@ -232,7 +232,7 @@ label_56b858:
 						r = 1;
 					}
 					gm_CalcEntityInventoryStats(cur, &buf.stats);
-					code = buf.stats.xb0;
+					code = buf.stats.total_value;
 					if (code <= 0) {
 						goto next;
 					}

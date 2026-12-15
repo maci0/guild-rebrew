@@ -2,15 +2,15 @@
 
 #include <string.h>
 typedef struct {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats;
 /* SIZE 0xb8 */
 
@@ -31,17 +31,17 @@ int gm_CalcEntityInventoryStats(char* e, Stats* s)
 		return 0;
 	}
 	r = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5);
-	s->x0 = ((OBJECT_INSTANCE*) q)->f_1c.u8[0];
+	s->slot_limit = ((OBJECT_INSTANCE*) q)->f_1c.u8[0];
 	while (r != 0) {
-		s->x68[s->n] = r->quantity;
-		s->x8[s->n] = gm_GetStorageSlotCapacity(q, r->type.u16);
-		s->xa8 += s->x8[s->n];
-		s->xac += r->quantity;
-		s->x48[s->n] = r->type.u16;
-		s->n++;
-		s->xb0 = (eval_ObjektPreis2Credits(r->type.u16, 100) * r->quantity + s->xb0);
+		s->quantities[s->item_count] = r->quantity;
+		s->capacities[s->item_count] = gm_GetStorageSlotCapacity(q, r->type.u16);
+		s->total_capacity += s->capacities[s->item_count];
+		s->total_quantity += r->quantity;
+		s->goods_ids[s->item_count] = r->type.u16;
+		s->item_count++;
+		s->total_value = (eval_ObjektPreis2Credits(r->type.u16, 100) * r->quantity + s->total_value);
 		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
-	s->xb4 = q;
+	s->inventory = q;
 	return 1;
 }

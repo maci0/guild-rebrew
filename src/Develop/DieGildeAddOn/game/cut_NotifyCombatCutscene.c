@@ -1,17 +1,17 @@
-#include "Develop/DieGildeAddOn/game/event_callbacks.h"
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
+
+#include <string.h>
 typedef struct Stats {
-	int x0;
-	int n;
-	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
-	int xa8;
-	int xac;
-	int xb0;
-	char* xb4;
+	int slot_limit;
+	int item_count;
+	int capacities[16];
+	unsigned short goods_ids[16];
+	int quantities[16];
+	int total_capacity;
+	int total_quantity;
+	int total_value;
+	char* inventory;
 } Stats;
 /* SIZE 0xb8 */
 
@@ -67,7 +67,7 @@ int cut_NotifyCombatCutscene(char* event)
 					return 0;
 				}
 				gm_CalcEntityInventoryStats(entry, &st);
-				if (st.xb0 <= 0) {
+				if (st.total_value <= 0) {
 					return 0;
 				}
 			}
