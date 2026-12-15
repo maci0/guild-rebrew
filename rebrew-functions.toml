@@ -914671,12 +914671,12 @@ changed_at = "2026-10-25T11:21:03.770278+00:00"
 updated_by = "test"
 ["GOLDTL.0x005dcba0"]
 size = 6
-file = "src/Develop/DieGildeAddOn/game/gm_SpecialObjectOffer29Noop.c"
-symbol = "_gm_SpecialObjectOffer29Noop"
-name = "gm_SpecialObjectOffer29Noop"
+file = "src/Develop/DieGildeAddOn/game/gm_AlwaysAllowSpecialObjectUse.c"
+symbol = "_gm_AlwaysAllowSpecialObjectUse"
+name = "gm_AlwaysAllowSpecialObjectUse"
 kind = "FUNCTION"
 updated_by = "rename"
-updated_at = "2026-12-01T02:52:59+00:00"
+updated_at = "2026-12-15T19:18:29+00:00"
 status = "EXACT"
 similarity = 100.0
 

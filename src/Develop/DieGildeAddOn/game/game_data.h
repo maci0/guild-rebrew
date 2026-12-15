@@ -1008,7 +1008,7 @@ void gm_SimulatePoliticians(struct job* job);
 extern char gm_SmallEntityTable[];
 int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i);
 void gm_SortEntitiesByName(int n, int* arr, int flag);
-int gm_SpecialObjectOffer29Noop(void);
+int gm_AlwaysAllowSpecialObjectUse(void);
 void gm_StartGroundCollectAction(int* args);
 void gm_StartGroundPickupAnimation(int* a);
 void gm_StepCityPopulation(void);
