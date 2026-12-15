@@ -51,7 +51,7 @@ char cut_DispatchTacticalOrder(char* context, char* targetEntity)
 	order_dispatched = 0;
 	if (io_LeftButtonClicked) {
 		if (sv_ClickedObjekt) {
-			if (*(int*) ((char*) sv_ClickedObjekt + 0x220) == 2) {
+			if (((D3_OBJECT*) sv_ClickedObjekt)->scene_kind == 2) {
 				clicked_entity_or_map = *(int*) ((char*) sv_ClickedObjekt + CLICKED_OBJ_ENTITY_OFF);
 				if (gm_EntitiesDifferByOwnerPtr(targetEntity, clicked_entity_or_map) != 0 ||
 					io_RightShiftKeyDown != 0) {

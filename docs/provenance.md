@@ -41020,3 +41020,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Use D3_OBJECT.scene_kind in scene initialization, entity binding, build-stage meshes and combat flags. Rebrew reports for all five changed sources match baseline. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Use D3_OBJECT.scene_kind for scene rendering, light accumulation, resource reload and pennant setup. All five source measurements match baseline. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Use named scene kinds and pick masks in combat targeting, attachments, markers and sun rays. All six retained source measurements match baseline after compiler label normalization. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
