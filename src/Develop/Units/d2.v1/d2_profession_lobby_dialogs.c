@@ -1,7 +1,6 @@
-#include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+#include "Develop/Units/d3/d3_object_view_tl.h"
+typedef struct {
 	char pad0[0x5c];
 	int x5c;
 	char pad60[0x6c];
@@ -12,6 +11,7 @@ typedef struct
 } Ctl;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/text_log_record.h"
 extern char* g_14a5ad8[];
 extern char d2_PlayerProfession;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -30,7 +30,6 @@ char gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_win.h"
 
-
 extern int d2_NetLobbyForm;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
@@ -43,21 +42,21 @@ D3_OBJECT_VIEW_TL* d3_GetSceneEntry(int);
 int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLD)
-#define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].value_04c)
-#define D2_PROF_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].flags_1c0)
-#define D2_PROF_CTL_NAME(h) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(h)] + 0xbc)
-#define D2_PROF_CTL_V1CC(h) (*(int*)((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(h)] + 0x1bc))
-#define D2_CHAT_WIN_LIMIT(id) (*(int*)((char*)&((GuiWin*)d2_Windows)[(id)] + 0x244))
-#define D2_CHAT_WIN_SCROLL(id) (*(int*)((char*)&((GuiWin*)d2_Windows)[(id)] + 0x248))
-#define D2_CHAT_WIN_HEIGHT(id) (((GuiWin*)d2_Windows)[(id)].height)
+#define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].value_04c)
+#define D2_PROF_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].flags_1c0)
+#define D2_PROF_CTL_NAME(h) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(h)] + 0xbc)
+#define D2_PROF_CTL_V1CC(h) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(h)] + 0x1bc))
+#define D2_CHAT_WIN_LIMIT(id) (*(int*) ((char*) &((GuiWin*) d2_Windows)[(id)] + 0x244))
+#define D2_CHAT_WIN_SCROLL(id) (*(int*) ((char*) &((GuiWin*) d2_Windows)[(id)] + 0x248))
+#define D2_CHAT_WIN_HEIGHT(id) (((GuiWin*) d2_Windows)[(id)].height)
 #else
-#define D2_PROF_CTL_V05C(h) (*&((D2_CONTROL_TL*)d2_Controls)[(h)].value_05c)
-#define D2_PROF_CTL_FLAGS1D0(h) (*&((D2_CONTROL_TL*)d2_Controls)[(h)].flags_1d0)
-#define D2_PROF_CTL_NAME(h) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(h)] + 0xcc)
-#define D2_PROF_CTL_V1CC(h) (*&((D2_CONTROL_TL*)d2_Controls)[(h)].value_1cc)
-#define D2_CHAT_WIN_LIMIT(id) (*(int*) &((D2_WIN*)d2_Windows)[(id)].pad3c[0x218])
-#define D2_CHAT_WIN_SCROLL(id) (*(int*) &((D2_WIN*)d2_Windows)[(id)].pad3c[0x21c])
-#define D2_CHAT_WIN_HEIGHT(id) (((D2_WIN*)d2_Windows)[(id)].height)
+#define D2_PROF_CTL_V05C(h) (*&((D2_CONTROL_TL*) d2_Controls)[(h)].value_05c)
+#define D2_PROF_CTL_FLAGS1D0(h) (*&((D2_CONTROL_TL*) d2_Controls)[(h)].flags_1d0)
+#define D2_PROF_CTL_NAME(h) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(h)] + 0xcc)
+#define D2_PROF_CTL_V1CC(h) (*&((D2_CONTROL_TL*) d2_Controls)[(h)].value_1cc)
+#define D2_CHAT_WIN_LIMIT(id) (*(int*) &((D2_WIN*) d2_Windows)[(id)].pad3c[0x218])
+#define D2_CHAT_WIN_SCROLL(id) (*(int*) &((D2_WIN*) d2_Windows)[(id)].pad3c[0x21c])
+#define D2_CHAT_WIN_HEIGHT(id) (((D2_WIN*) d2_Windows)[(id)].height)
 #endif
 
 /* ADDRESS: GOLDTL 0x00593ff0 */
@@ -145,17 +144,20 @@ void d2_RefreshNetLobbyChatLog(void)
 	d2_LobbyChatLineCount = 0;
 	while (e != 0) {
 		d2_LobbyChatLineCount++;
-		p = d3_GetSceneEntry(*(int*) (e + 0x68));
-		if (p != 0 && p->f_0.s32 == *(int*) (e + 0x68)) {
+		p = d3_GetSceneEntry(((TEXT_LOG_RECORD*) e)->scene_entry_id);
+		if (p != 0 && p->f_0.s32 == ((TEXT_LOG_RECORD*) e)->scene_entry_id) {
 			n = p->f_c;
-		} else {
+		}
+		else {
 			n = 9;
 		}
 		if (*(int*) (e + 0x64) != 0) {
-			if ((((int*)d2_LobbyLocalPlayerEntry) != 0 && *(int*) (e + 0x64) == *((int*)d2_LobbyLocalPlayerEntry)) || *(int*) (e + 0x68) == *((int*)d2_LobbyLocalPlayerEntry)) {
+			if ((((int*) d2_LobbyLocalPlayerEntry) != 0 && *(int*) (e + 0x64) == *((int*) d2_LobbyLocalPlayerEntry)) ||
+				((TEXT_LOG_RECORD*) e)->scene_entry_id == *((int*) d2_LobbyLocalPlayerEntry)) {
 				sprintf(buf, "$%dFF%s (%s): %s$A", n, e + 0x40, g_14b5d58, e);
 			}
-		} else {
+		}
+		else {
 			sprintf(buf, "$%dFF%s: %s$A", n, e + 0x40, e);
 		}
 		last = io_AppendText((char*) ((int) buf));

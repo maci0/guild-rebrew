@@ -9,10 +9,10 @@ typedef struct D3_FLOOR_CELL {
 	unsigned char pad_0[0x1a0];  /* +0x000 */
 	void* indexBuffer;           /* +0x1a0 */
 	void* vertexBuffer;          /* +0x1a4 */
-	int f_1a8;                   /* +0x1a8 */
+	int waterDrawRecordCount;    /* +0x1a8 */
 	int f_1ac;                   /* +0x1ac */
 	int f_1b0;                   /* +0x1b0 */
-	char* f_1b4;                 /* +0x1b4 */
+	char* waterDrawRecords;      /* +0x1b4 */
 	char* waterSpanMap;          /* +0x1b8 */
 	char waterCellEnabled;       /* +0x1bc */
 	unsigned char pad_1bd[0x31]; /* +0x1bd */

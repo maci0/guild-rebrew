@@ -239,8 +239,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	((IDev*) *(void**) ADDR_6B5DE0)->v->SetVertexShader(*(void**) ADDR_6B5DE0, 0x142);
 	((IDev*) *(void**) ADDR_6B5DE0)->v->SetStreamSource(*(void**) ADDR_6B5DE0, 0, c->vertexBuffer, 0x18);
 	((IDev*) *(void**) ADDR_6B5DE0)->v->SetIndices(*(void**) ADDR_6B5DE0, c->indexBuffer, 0);
-	for (i = 0; i < c->f_1a8; i++) {
-		ent = *(char**) (c->f_1b4 + i * 0x14 + 0x10);
+	for (i = 0; i < c->waterDrawRecordCount; i++) {
+		ent = *(char**) (c->waterDrawRecords + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
 		d3_SetRenderMaterialState(
 			*((unsigned char*) ent + 8),
@@ -255,10 +255,10 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			->v->DrawIndexedPrimitive(
 				*(void**) ADDR_6B5DE0,
 				4,
-				*(int*) (c->f_1b4 + i * 0x14),
-				*(int*) (c->f_1b4 + i * 0x14 + 4),
-				*(int*) (c->f_1b4 + i * 0x14 + 8),
-				*(int*) (c->f_1b4 + i * 0x14 + 0xc)
+				*(int*) (c->waterDrawRecords + i * 0x14),
+				*(int*) (c->waterDrawRecords + i * 0x14 + 4),
+				*(int*) (c->waterDrawRecords + i * 0x14 + 8),
+				*(int*) (c->waterDrawRecords + i * 0x14 + 0xc)
 			);
 	}
 }

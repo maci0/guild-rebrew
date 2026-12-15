@@ -117,7 +117,8 @@ typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
 /* SIZE 0x144 */
 struct SB_SAMPLE_BANK {
 	char bank_name[0x32];
-	char pad32[0x102];
+	char file_path[0x100];
+	char pad132[2];
 	int sample_count;
 	SB_BANK_SAMPLE_SLOT* sample_slots;
 	SB_SAMPLE_BANK* next_bank;
@@ -185,7 +186,7 @@ found:
 	else {
 		sb_BankListHead = *(char**) (bank + 0x13c);
 	}
-	name = bankToRelease + 0x32;
+	name = ((SB_SAMPLE_BANK*) bankToRelease)->file_path;
 	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, name, MemUsed);
 	i = 0;
 	if (*(int*) (bank + 0x134) > 0) {

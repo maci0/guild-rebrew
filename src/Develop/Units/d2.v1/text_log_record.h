@@ -6,7 +6,7 @@ typedef struct {
 	char name[0x40];
 	char text[0x24];
 	int b;
-	int a;
+	int scene_entry_id;
 } TEXT_LOG_RECORD;
 /* SIZE 0x6c */
 

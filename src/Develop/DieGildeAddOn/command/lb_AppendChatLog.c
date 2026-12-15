@@ -22,7 +22,7 @@ void lb_AppendChatLog(int a, int b, char* s)
 	else {
 		strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "???????");
 	}
-	lb_ChatLogRecords[lb_ChatLogWriteIndex].a = a;
+	lb_ChatLogRecords[lb_ChatLogWriteIndex].scene_entry_id = a;
 	lb_ChatLogRecords[lb_ChatLogWriteIndex].b = b;
 	strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].name, s);
 	lb_ChatLogWriteIndex++;

@@ -5,7 +5,8 @@
 #pragma pack(push, 1)
 /* SIZE 0x2a */
 typedef struct CM_ALLOC_SPIELER_CMD {
-	unsigned char pad_0[0x10]; /* +0x000 */
+	char command_id;           /* +0x000 */
+	unsigned char pad_1[0xf];  /* +0x001 */
 	int entity_id;             /* +0x010 */
 	unsigned char player_type; /* +0x014 */
 	int mother_id;             /* +0x015 */

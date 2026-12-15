@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
 /* ADDRESS: GOLD 0x004c4650 */
@@ -16,15 +17,17 @@ int cm_RequestAllocSpieler(
 )
 {
 	char buf[0x9c];
+	CM_ALLOC_SPIELER_CMD* packet;
 
-	buf[0] = cmdt_ALLOC_SPIELER;
-	buf[0x14] = type;
-	*(int*) (buf + 0x15) = motherId;
-	*(int*) (buf + 0x19) = fatherId;
-	*(short*) (buf + 0x1d) = parentId;
-	*(int*) (buf + 0x1f) = locationId;
-	buf[0x23] = statA;
-	buf[0x24] = statB;
-	buf[0x25] = flags;
+	packet = (CM_ALLOC_SPIELER_CMD*) buf;
+	packet->command_id = cmdt_ALLOC_SPIELER;
+	packet->player_type = (unsigned char) type;
+	packet->mother_id = motherId;
+	packet->father_id = fatherId;
+	packet->parent_id = (unsigned short) parentId;
+	packet->location_id = locationId;
+	packet->stat_a = (unsigned char) statA;
+	packet->stat_b = (unsigned char) statB;
+	packet->flags = (unsigned char) flags;
 	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

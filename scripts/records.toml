@@ -1156,6 +1156,8 @@ seed_params = [
 [records.d3_floor_cell.field_names]
 "0x1a0" = "indexBuffer"
 "0x1a4" = "vertexBuffer"
+"0x1a8" = "waterDrawRecordCount"
+"0x1b4" = "waterDrawRecords"
 "0x1b8" = "waterSpanMap"
 "0x1bc" = "waterCellEnabled"
 "0x1ee" = "waterSurfaceEnabled"
@@ -1339,6 +1341,7 @@ seed_params = [
 
 
 [records.cm_alloc_spieler_cmd]
+seed_locals = ["cm_RequestAllocSpieler:buf"]
 struct_name = "CM_ALLOC_SPIELER_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
@@ -1354,6 +1357,7 @@ seed_params = [
 [records.cm_alloc_spieler_cmd.field_records]
 
 [records.cm_alloc_spieler_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "entity_id"
 "0x14" = "player_type"
 "0x15" = "mother_id"
