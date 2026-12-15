@@ -21,7 +21,7 @@ int gm_RandomMod(unsigned short a);
 int gm_GetCitySkillAverage(int a);
 int gm_CheckPrivilege(int a, char* obj, int* frame);
 extern float flt_0_0;
-extern float g_66413c;
+extern float flt_252_0;
 int gm_QueryEntities(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00495fe0 */

@@ -9,8 +9,8 @@ typedef struct {
 	char pad70[0x280];
 	int x2f0;
 } Ctl;
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
 /* SIZE 0x3cc */
 typedef struct {
@@ -26,10 +26,10 @@ extern int g_14b546c;
 extern int g_14b5470;
 extern int g_14b59e0;
 extern char* lpObjektePROT;
-extern float g_66413c;
+extern float flt_252_0;
 
-#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/client_types.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
 
 int d2_LoadForm(int, int, char*);
@@ -65,7 +65,7 @@ typedef struct D2_CONTROL_TL {
 	char pad50[0x5c - 0x50];
 	int value_06c;
 	char pad60[0x2e8 - 0x60];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 typedef struct D2_WIN {
 	char pad00[0x08];
@@ -154,7 +154,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		dlg = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
 		((D2_CONTROL_TL*) d2_Controls)[dlg].width = ((Screen*) d2_Windows)[wnd].xc / 2 - 10;
 		d2_SetElementFont(dlg, 0x54);
-		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (g_66413c * (*(float*) (src + 1))), 0x4df);
+		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (flt_252_0 * (*(float*) (src + 1))), 0x4df);
 		count++;
 		ids++;
 	}
@@ -215,7 +215,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				dlg = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
 				((D2_CONTROL_TL*) d2_Controls)[dlg].width = ((Screen*) d2_Windows)[wnd].xc / 2 - 10;
 				d2_SetElementFont(dlg, 0x54);
-				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (g_66413c * (*(float*) (src + 1))), 0x4df);
+				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (flt_252_0 * (*(float*) (src + 1))), 0x4df);
 				count++;
 				ids++;
 			}
