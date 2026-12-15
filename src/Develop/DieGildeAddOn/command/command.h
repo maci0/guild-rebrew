@@ -37,7 +37,7 @@ int cm_FlushCommandQueue(void);
 int cm_CheckCommandGroup(char* cmd_payload);
 int cm_ExKillSpieler(int cmd);
 extern unsigned char g_alchemy_entity_table[928];
-extern int g_game_speed_value;
+extern int cm_SimulationTickIntervalMs;
 
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
 extern char* cm_CommandQueueFreeHead;

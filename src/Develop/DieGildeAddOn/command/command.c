@@ -1815,7 +1815,7 @@ unsigned char g_alchemy_entity_table[928] =
 	/* Two words following the last lookup record. */
 	"\x00\x00\x80\x3f\xff\xff\xff\xff";
 
-int g_game_speed_value = 770;
+int cm_SimulationTickIntervalMs = 770;
 
 int cm_GameSpeedIndex = 2;
 
@@ -5592,7 +5592,7 @@ int cm_ExSysMessage(int cmd, char* result)
 		if (4 <= speed_index) {
 			speed_index = 4;
 		}
-		g_game_speed_value = g_game_speed_table[speed_index];
+		cm_SimulationTickIntervalMs = g_game_speed_table[speed_index];
 		cm_GameSpeedIndex = speed_index;
 	}
 	return 0;

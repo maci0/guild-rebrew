@@ -48,7 +48,7 @@ int g_server_flag = 1;
 /* Creates the TCP listen socket for accepting client
  * connections. Calls WSAStartup, socket(), bind(), listen(). */
 
-extern int g_game_speed_value; /* 0x1002c3f0 */
+extern int cm_SimulationTickIntervalMs; /* 0x1002c3f0 */
 
 extern char g_module_path[0x104]; /* 0x101de9a0 */
 
@@ -115,7 +115,7 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
  *
  * Byte-exact against the reference in the linked build.  The match depends on:
  *   - globals addressed through symbols (g_connections, g_download_*,
- *     g_players_synced, ...), not raw integer addresses.  Through raw
+ *     srv_AllPlayersSynced, ...), not raw integer addresses.  Through raw
  *     addresses msvc6 CSEs and allocates differently
  *     (archived docs/msvc6-c-shapes.md section 187): the transfer packet's
  *     store/push order, the payload `lea esi,[eax+ecx]`, the sync-block
@@ -123,7 +123,7 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
  *   - the transfer loop reads *transfer_progress for the -1 test, the
  *     packet offset and the payload address.  A local holding the value
  *     lets msvc6 substitute the compared constant into the offset store;
- *   - g_players_synced is cleared inside its scan loop, so msvc6 promotes
+ *   - srv_AllPlayersSynced is cleared inside its scan loop, so msvc6 promotes
  *     it to edx and keeps the initial store of 1;
  *   - the transfer loop is `phase_complete = 0; while (phase_complete == 0)`;
  *     as a do/while the back-edge and exit branches swap. */
@@ -140,7 +140,7 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
 #define SRV_TRANSFER_SLEEP(count) Sleep(SRV_LOOP_SLEEP_MS)
 #endif
 
-extern int g_players_synced; /* 0x11764090: every player sent 0x20 */
+extern int srv_AllPlayersSynced; /* 0x11764090: every player sent 0x20 */
 
 #include <process.h>
 
@@ -698,21 +698,21 @@ send_start_commands:
 		} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
 	check_transfer_state:
-		if (*(int*) &g_players_synced == 0) {
+		if (*(int*) &srv_AllPlayersSynced == 0) {
 			if (phase_complete) {
 				goto game_loop_network_io;
 			}
 
-			*(int*) &g_players_synced = 1;
+			*(int*) &srv_AllPlayersSynced = 1;
 			player_slot = (unsigned int*) g_connections;
 			do {
 				if ((*player_slot != 0) && ((*player_slot & 0x20) == 0)) {
-					*(int*) &g_players_synced = 0;
+					*(int*) &srv_AllPlayersSynced = 0;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
-			if (*(int*) &g_players_synced == 0) {
+			if (*(int*) &srv_AllPlayersSynced == 0) {
 				goto game_loop_network_io;
 			}
 
@@ -776,7 +776,7 @@ send_start_commands:
 					if (srv_PutConnSCommand(player_slot, cmd_buffer_secondary) == -1) {
 						goto cleanup_and_exit;
 					}
-					*(int*) &g_players_synced = 0;
+					*(int*) &srv_AllPlayersSynced = 0;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
@@ -786,7 +786,7 @@ send_start_commands:
 			sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0);
 		}
 
-		*(unsigned int*) &srv_NextSimulationTickTime += *(unsigned int*) &g_game_speed_value;
+		*(unsigned int*) &srv_NextSimulationTickTime += *(unsigned int*) &cm_SimulationTickIntervalMs;
 
 	game_loop_network_io:
 		if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
@@ -853,7 +853,7 @@ int srv_Init(void)
 		);
 		goto srv_done;
 	}
-	*(int*) &g_players_synced = 0;
+	*(int*) &srv_AllPlayersSynced = 0;
 srv_done:;
 }
 #endif
@@ -1006,13 +1006,13 @@ void srv_CleanupSockets(void)
 #if defined(REBREW_SERVER)
 int srv_AcceptConnections(void)
 {
-	int optval;
-	int addrlen;
-	struct sockaddr addr;
-	char msg[0x100];
-	int slot_walk;
+	int socket_buffer_bytes;
+	int peer_address_size;
+	struct sockaddr peer_address;
+	char connection_message[0x100];
+	int slot_cursor;
 	unsigned char* slot;
-	int sock;
+	int accepted_socket;
 	int i;
 
 	if (g_net_socket == -1) {
@@ -1020,14 +1020,14 @@ int srv_AcceptConnections(void)
 	}
 
 	i = 0;
-	slot_walk = (int) g_connections;
+	slot_cursor = (int) g_connections;
 	while (1) {
-		if (*(int*) slot_walk == 0) {
+		if (*(int*) slot_cursor == 0) {
 			break;
 		}
-		slot_walk += 0x264264;
+		slot_cursor += 0x264264;
 		i++;
-		if (slot_walk >= (int) g_connections + 0x1321320) {
+		if (slot_cursor >= (int) g_connections + 0x1321320) {
 			goto no_slots;
 		}
 	}
@@ -1044,18 +1044,18 @@ no_slots:
 	slot = (unsigned char*) &g_connections + 8 * 0x264264;
 
 do_accept:
-	addrlen = 16;
-	sock = accept(g_net_socket, &addr, &addrlen);
-	if (sock == -1) {
+	peer_address_size = 16;
+	accepted_socket = accept(g_net_socket, &peer_address, &peer_address_size);
+	if (accepted_socket == -1) {
 		goto ret_neg1;
 	}
 
 	{
-		int(__stdcall * setopt)(unsigned int, int, int, const char*, int) = setsockopt;
-		optval = 0x10000;
-		setopt(sock, 0xffff, 0x1002, (const char*) &optval, 4);
-		optval = 0x10000;
-		setopt(sock, 0xffff, 0x1001, (const char*) &optval, 4);
+		int(__stdcall * set_socket_option)(unsigned int, int, int, const char*, int) = setsockopt;
+		socket_buffer_bytes = 0x10000;
+		set_socket_option(accepted_socket, 0xffff, 0x1002, (const char*) &socket_buffer_bytes, 4);
+		socket_buffer_bytes = 0x10000;
+		set_socket_option(accepted_socket, 0xffff, 0x1001, (const char*) &socket_buffer_bytes, 4);
 	}
 
 	g_connection_counter = g_connection_counter + 1;
@@ -1069,31 +1069,31 @@ do_accept:
 	if (i == 0) {
 		*(int*) slot = *(int*) slot | 0x400;
 	}
-	*(int*) (slot + 0x14) = sock;
+	*(int*) (slot + 0x14) = accepted_socket;
 	*(unsigned short*) (slot + 0x14a) = 0;
 	*(unsigned short*) (slot + 0x14c) = 0;
 	*(unsigned short*) (slot + 0x14e) = 0x19;
 	*(unsigned int*) (slot + 0x150) = GetTickCount() + 0x493e0;
 
 	for (i = 0; i < 0x2000; i++) {
-		unsigned char* q = slot + i * 0x99;
-		q[0x154] = 0;
-		q[0x132154] = 0;
+		unsigned char* packet_entry = slot + i * 0x99;
+		packet_entry[0x154] = 0;
+		packet_entry[0x132154] = 0;
 		if (i == 0) {
 			*(unsigned int*) (slot + 0x1e5) = 0;
 			*(unsigned int*) (slot + 0x1321e5) = 0;
 		}
 		else {
-			*(unsigned int*) (q + 0x1e5) = (unsigned int) (q + 0xbb);
-			*(unsigned int*) (q + 0x1321e5) = (unsigned int) (q + 0x1320bb);
+			*(unsigned int*) (packet_entry + 0x1e5) = (unsigned int) (packet_entry + 0xbb);
+			*(unsigned int*) (packet_entry + 0x1321e5) = (unsigned int) (packet_entry + 0x1320bb);
 		}
 		if (i < 0x1fff) {
-			*(unsigned int*) (q + 0x1e9) = (unsigned int) (q + 0x1ed);
-			*(unsigned int*) (q + 0x1321e9) = (unsigned int) (q + 0x1321ed);
+			*(unsigned int*) (packet_entry + 0x1e9) = (unsigned int) (packet_entry + 0x1ed);
+			*(unsigned int*) (packet_entry + 0x1321e9) = (unsigned int) (packet_entry + 0x1321ed);
 		}
 		else {
-			*(unsigned int*) (q + 0x1e9) = 0;
-			*(unsigned int*) (q + 0x1321e9) = 0;
+			*(unsigned int*) (packet_entry + 0x1e9) = 0;
+			*(unsigned int*) (packet_entry + 0x1321e9) = 0;
 		}
 	}
 
@@ -1102,15 +1102,15 @@ do_accept:
 	*(unsigned int*) (slot + 0x2641f0) = 0;
 	*(unsigned int*) (slot + 0x2641f4) = 0;
 	sprintf(
-		msg,
+		connection_message,
 		"New Connection from %li.%li.%li.%li\n",
-		((unsigned char*) &addr)[4],
-		((unsigned char*) &addr)[5],
-		((unsigned char*) &addr)[6],
-		((unsigned char*) &addr)[7]
+		((unsigned char*) &peer_address)[4],
+		((unsigned char*) &peer_address)[5],
+		((unsigned char*) &peer_address)[6],
+		((unsigned char*) &peer_address)[7]
 	);
-	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x4e1, msg, 1);
-	return sock;
+	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x4e1, connection_message, 1);
+	return accepted_socket;
 
 ret_neg1:
 	return -1;
