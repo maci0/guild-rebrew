@@ -2097,6 +2097,10 @@ param_index = 3
 function = "vfs_fgets"
 param_index = 2
 
+[records.vfs_stream_record.field_names]
+"0x138" = "running_crc32"
+"0x13c" = "mode_flags"
+
 [records.d3sm_map_record]
 struct_name = "D3SM_MAP_RECORD"
 header = "src/Develop/Units/d3/d3sm_map_record.h"
