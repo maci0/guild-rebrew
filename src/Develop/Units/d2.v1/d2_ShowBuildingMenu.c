@@ -8,18 +8,18 @@ typedef struct {
 	char pad0[4];
 	unsigned char type;
 	char pad5[3];
-	int f08;
-	int f0c;
+	int player_entity_id;
+	int building_owner_entity_id;
 	char pad10[0x18];
-	int f28;
-	int f2c;
-	int f30;
-	unsigned short f34;
+	int game_time;
+	int game_time_hour;
+	int game_time_slice;
+	unsigned short game_time_tail_word;
 	unsigned char f36;
 	char pad37[0x21];
-	int f58;
-	int f5c;
-	int f60;
+	int context_entity_id;
+	int building_type;
+	int building_cost;
 	char pad64[0x1c];
 	float pos[3];
 	char pad8c[4];
@@ -359,23 +359,24 @@ void d2_ShowBuildingMenu(void)
 			d2_SetFormVisibility(hwnd, flag);
 			obj = (char*) lc_GebaeudeAusrichten(i, path);
 			if (obj != 0) {
-				msg.f28 = gm_GameTime;
+				msg.game_time = gm_GameTime;
 				id = *(int*) (&gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c] + 4);
 				msg.type = 0x0d;
-				msg.f2c = gm_GameTimeHour;
-				msg.f30 = gm_GameTimeSliceDword;
+				msg.game_time_hour = gm_GameTimeHour;
+				msg.game_time_slice = gm_GameTimeSliceDword;
 				msg.f36 = 2;
-				msg.f34 = gm_GameTimeTailWord;
-				msg.f08 = id;
-				msg.f0c = id;
+				msg.game_time_tail_word = gm_GameTimeTailWord;
+				msg.player_entity_id = id;
+				msg.building_owner_entity_id = id;
 				if (d2_BuildMenuSelectedCategory == 3) {
-					msg.f58 = *(int*) (gm_CityEntity + 4);
+					msg.context_entity_id = *(int*) (gm_CityEntity + 4);
 				}
 				else {
-					msg.f58 = id;
+					msg.context_entity_id = id;
 				}
-				msg.f5c = i;
-				msg.f60 = gm_CalcBuildingCost((unsigned char*) &gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c], i);
+				msg.building_type = i;
+				msg.building_cost =
+					gm_CalcBuildingCost((unsigned char*) &gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c], i);
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), msg.pos);
 				d3_ComputeObjectYawToTarget(msg.rot, (int) obj);
 				strncpy(msg.name, path, 0x3f);

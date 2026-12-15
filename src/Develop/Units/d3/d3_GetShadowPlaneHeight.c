@@ -11,20 +11,20 @@ typedef struct D3_SHADOW_VEC4 {
 } D3_SHADOW_VEC4;
 /* SIZE 0x10 */
 
-typedef struct D3_SHADOW_ENT {
+typedef struct D3_SHADOW_PLANE_ENTRY {
 	int active;
 	char pad4[0x18 - 4];
-	float x;
-	float y;
-	float z;
+	float vectorX;
+	float vectorY;
+	float vectorZ;
 	char pad24[0x58 - 0x24];
-	float value;
+	float planeValue;
 	char pad5c[0x80 - 0x5c];
-} D3_SHADOW_ENT;
+} D3_SHADOW_PLANE_ENTRY;
 
 typedef struct D3_SHADOW_OV {
 	char pad0[0x754];
-	D3_SHADOW_ENT ents[4];
+	D3_SHADOW_PLANE_ENTRY ents[4];
 	float height;
 } D3_SHADOW_OV;
 
@@ -57,20 +57,20 @@ typedef struct D3_SHADOW_CTX {
 	D3_SHADOW_API* api;
 } D3_SHADOW_CTX;
 
-typedef struct D3_SHADOW_H_ENT {
+typedef struct D3_SHADOW_H_PLANE_ENTRY {
 	int active;
 	char pad4[0x1c - 4];
-	float x;
-	float y;
-	float z;
+	float vectorX;
+	float vectorY;
+	float vectorZ;
 	char pad28[0x5c - 0x28];
-	float value;
+	float planeValue;
 	char pad60[0x9c - 0x60];
-} D3_SHADOW_H_ENT;
+} D3_SHADOW_H_PLANE_ENTRY;
 
 typedef struct D3_SHADOW_OVERLAY {
 	char pad0[0x1384];
-	D3_SHADOW_H_ENT ents[4];
+	D3_SHADOW_H_PLANE_ENTRY ents[4];
 	float height;
 } D3_SHADOW_OVERLAY;
 
@@ -131,10 +131,11 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 					if (found) {
 						break;
 					}
-					if (ov->ents[i].active != 0 &&
-						ov->ents[i].x * ov->ents[i].x + ov->ents[i].y * ov->ents[i].y + ov->ents[i].z * ov->ents[i].z >
-							0.0f) {
-						res = ov->ents[i].value;
+					if (ov->ents[i].active != 0 && ov->ents[i].vectorX * ov->ents[i].vectorX +
+														   ov->ents[i].vectorY * ov->ents[i].vectorY +
+														   ov->ents[i].vectorZ * ov->ents[i].vectorZ >
+													   0.0f) {
+						res = ov->ents[i].planeValue;
 						found = 1;
 					}
 				}
@@ -419,10 +420,11 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 					if (found) {
 						break;
 					}
-					if (ov->ents[i].active != 0 &&
-						ov->ents[i].x * ov->ents[i].x + ov->ents[i].y * ov->ents[i].y + ov->ents[i].z * ov->ents[i].z >
-							0.0f) {
-						res = ov->ents[i].value;
+					if (ov->ents[i].active != 0 && ov->ents[i].vectorX * ov->ents[i].vectorX +
+														   ov->ents[i].vectorY * ov->ents[i].vectorY +
+														   ov->ents[i].vectorZ * ov->ents[i].vectorZ >
+													   0.0f) {
+						res = ov->ents[i].planeValue;
 						found = 1;
 					}
 				}

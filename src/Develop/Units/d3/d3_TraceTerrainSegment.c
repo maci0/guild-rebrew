@@ -6,7 +6,7 @@ typedef struct {
 	float x;
 	float y;
 	float z;
-} V3;
+} D3_TERRAIN_VECTOR3;
 
 /* SIZE 0x10 */
 typedef struct {
@@ -14,19 +14,27 @@ typedef struct {
 	float y;
 	float z;
 	float w;
-} V4;
+} D3_TERRAIN_VECTOR4;
 
 extern float d3_TerrainTraceClearance;
 extern float flt_1_0;
 
-void d3sm_3D2SuperMap(void*, V3*, int*, int*, float*);
+void d3sm_3D2SuperMap(void*, D3_TERRAIN_VECTOR3*, int*, int*, float*);
 
 /* ADDRESS: GOLDDE 0x005cadf0 */
-int d3_TraceTerrainSegment(void* map, V3* from, V3* to, int gx, int gy, int* ox, int* oy)
+int d3_TraceTerrainSegment(
+	void* map,
+	D3_TERRAIN_VECTOR3* from,
+	D3_TERRAIN_VECTOR3* to,
+	int gx,
+	int gy,
+	int* ox,
+	int* oy
+)
 {
 	int cx;
-	V4 d;
-	V4 cur;
+	D3_TERRAIN_VECTOR4 d;
+	D3_TERRAIN_VECTOR4 cur;
 	int cy;
 	float h;
 	float t;
@@ -58,7 +66,7 @@ int d3_TraceTerrainSegment(void* map, V3* from, V3* to, int gx, int gy, int* ox,
 		cur.x = d.x + cur.x;
 		cur.y = d.y + cur.y;
 		cur.z = d.z + cur.z;
-		d3sm_3D2SuperMap(map, (V3*) &cur, &cx, &cy, &h);
+		d3sm_3D2SuperMap(map, (D3_TERRAIN_VECTOR3*) &cur, &cx, &cy, &h);
 		if (d3_TerrainTraceClearance + h > cur.y) {
 			to->x = cur.x;
 			to->y = cur.y;

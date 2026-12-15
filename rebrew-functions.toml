@@ -901254,9 +901254,13 @@ symbol = "?Decode@CD3DXCodecYUV@@UAEXIIPAUD3DXCOLOR@@@Z"
 name = "Decode_CD3DXCodecYUV_UAEXIIPAUD3DXCOLOR_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005ec416"]
-size = 156
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:13:29+00:00"
+size = 92
+updated_by = "rehome"
+updated_at = "2026-12-15T03:19:32+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "c_D3DXMatrixTranslation_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005ec416".binding_history]]
 action = "retire"
@@ -901272,6 +901276,37 @@ name = "fcn_005ec416"
 kind = "FUNCTION"
 
 ["GOLDTL.0x005ec416".binding_history.replacement]
+
+[["GOLDTL.0x005ec416".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj/i386/d3dxmath.obj exact D3DXMatrixTranslation body"
+changed_at = "2026-12-15T03:19:32.000001+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec416".binding_history.previous]
+size = 92
+
+["GOLDTL.0x005ec416".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "c_D3DXMatrixTranslation_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005ec416".native_identity]
+symbol = "?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+size = 92
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "e1be1ced1b28175c071fd8d6fda60f5b01f8d21158a45224a50d254d4c944358"
+reason = "d3dx8.lib obj/i386/d3dxmath.obj exact complete D3DXMatrixTranslation native body"
+reviewed_at = "2026-12-15T03:20:06.262855+00:00"
+
+["GOLDTL.0x005ec416".native_identity.bindings]
+
+["GOLDTL.0x005ec416".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "c_D3DXMatrixTranslation_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005ed7fe"]
 size = 168
 updated_by = "fix-sizes"
@@ -936458,20 +936493,122 @@ updated_by = "fix-sizes"
 updated_at = "2026-11-21T13:10:55+00:00"
 
 ["GOLDTL.0x005eb2cd"]
-size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:11:43+00:00"
+size = 23
+updated_by = "rehome"
+updated_at = "2026-12-15T03:19:02+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXVECTOR2@@QAEAAU0@M@Z"
+name = "_0D3DXVECTOR2_QAEAAU0_M_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb2cd".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj/i386/d3dxmath.obj exact D3DXVECTOR2 operator divide assign body"
+changed_at = "2026-12-15T03:19:02.268154+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb2cd".binding_history.previous]
+size = 23
+
+["GOLDTL.0x005eb2cd".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXVECTOR2@@QAEAAU0@M@Z"
+name = "_0D3DXVECTOR2_QAEAAU0_M_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb2cd".native_identity]
+symbol = "??_0D3DXVECTOR2@@QAEAAU0@M@Z"
+size = 23
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "e1be1ced1b28175c071fd8d6fda60f5b01f8d21158a45224a50d254d4c944358"
+reason = "d3dx8.lib obj/i386/d3dxmath.obj exact complete D3DXVECTOR2 operator divide assign native body"
+reviewed_at = "2026-12-15T03:19:38.872914+00:00"
+
+["GOLDTL.0x005eb2cd".native_identity.bindings]
+
+["GOLDTL.0x005eb2cd".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXVECTOR2@@QAEAAU0@M@Z"
+name = "_0D3DXVECTOR2_QAEAAU0_M_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005eb31e"]
-size = 37
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:11:56+00:00"
+size = 25
+updated_by = "rehome"
+updated_at = "2026-12-15T03:19:09+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXVECTOR3@@QAE@MMM@Z"
+name = "_0D3DXVECTOR3_QAE_MMM_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb31e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj/i386/btri.obj exact D3DXVECTOR3 constructor body"
+changed_at = "2026-12-15T03:19:09.903294+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb31e".binding_history.previous]
+size = 25
+
+["GOLDTL.0x005eb31e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXVECTOR3@@QAE@MMM@Z"
+name = "_0D3DXVECTOR3_QAE_MMM_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb31e".native_identity]
+symbol = "??0D3DXVECTOR3@@QAE@MMM@Z"
+size = 25
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "cbf0bb33663b307cf7c7906873d19f3175290f256fcd9785efb4743087cb047d"
+reason = "d3dx8.lib obj/i386/btri.obj exact complete D3DXVECTOR3 constructor native body"
+reviewed_at = "2026-12-15T03:19:45.851858+00:00"
+
+["GOLDTL.0x005eb31e".native_identity.bindings]
+
+["GOLDTL.0x005eb31e".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXVECTOR3@@QAE@MMM@Z"
+name = "_0D3DXVECTOR3_QAE_MMM_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005eb344"]
-size = 36
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:12:02+00:00"
+size = 31
+updated_by = "rehome"
+updated_at = "2026-12-15T03:19:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXVECTOR3@@QAEAAU0@M@Z"
+name = "_0D3DXVECTOR3_QAEAAU0_M_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb344".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj/i386/btri.obj exact D3DXVECTOR3 operator divide assign body"
+changed_at = "2026-12-15T03:19:17.283956+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb344".binding_history.previous]
+size = 31
+
+["GOLDTL.0x005eb344".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXVECTOR3@@QAEAAU0@M@Z"
+name = "_0D3DXVECTOR3_QAEAAU0_M_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb344".native_identity]
+symbol = "??_0D3DXVECTOR3@@QAEAAU0@M@Z"
+size = 31
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "cbf0bb33663b307cf7c7906873d19f3175290f256fcd9785efb4743087cb047d"
+reason = "d3dx8.lib obj/i386/btri.obj exact complete D3DXVECTOR3 operator divide assign native body"
+reviewed_at = "2026-12-15T03:19:52.688869+00:00"
+
+["GOLDTL.0x005eb344".native_identity.bindings]
+
+["GOLDTL.0x005eb344".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXVECTOR3@@QAEAAU0@M@Z"
+name = "_0D3DXVECTOR3_QAEAAU0_M_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005eb459"]
 size = 35
 updated_by = "rehome"
@@ -936501,10 +936638,44 @@ updated_by = "fix-sizes"
 updated_at = "2026-11-21T13:13:09+00:00"
 
 ["GOLDTL.0x005ec366"]
-size = 175
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:13:22+00:00"
+size = 92
+updated_by = "rehome"
+updated_at = "2026-12-15T03:19:24+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "c_D3DXMatrixScaling_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec366".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj/i386/d3dxmath.obj exact D3DXMatrixScaling body"
+changed_at = "2026-12-15T03:19:24.777230+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec366".binding_history.previous]
+size = 92
+
+["GOLDTL.0x005ec366".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "c_D3DXMatrixScaling_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005ec366".native_identity]
+symbol = "?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+size = 92
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "e1be1ced1b28175c071fd8d6fda60f5b01f8d21158a45224a50d254d4c944358"
+reason = "d3dx8.lib obj/i386/d3dxmath.obj exact complete D3DXMatrixScaling native body"
+reviewed_at = "2026-12-15T03:19:59.346856+00:00"
+
+["GOLDTL.0x005ec366".native_identity.bindings]
+
+["GOLDTL.0x005ec366".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "c_D3DXMatrixScaling_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005eca8d"]
 size = 37
 updated_by = "rehome"
@@ -1131187,3 +1131358,23 @@ measured_at = "2026-12-12T17:42:14+00:00"
 blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 60 generations at best score 10400.00; run `rebrew prove` for PROVEN"
 updated_by = "match"
 updated_at = "2026-12-13T11:06:59+00:00"
+
+["GOLDTL.0x005ec3c2"]
+size = 46
+updated_by = "fix-sizes"
+updated_at = "2026-12-15T03:18:55+00:00"
+
+["GOLDTL.0x005ec3f0"]
+size = 32
+updated_by = "fix-sizes"
+updated_at = "2026-12-15T03:18:55+00:00"
+
+["GOLDTL.0x005ec472"]
+size = 37
+updated_by = "fix-sizes"
+updated_at = "2026-12-15T03:18:55+00:00"
+
+["GOLDTL.0x005ec497"]
+size = 28
+updated_by = "fix-sizes"
+updated_at = "2026-12-15T03:18:55+00:00"

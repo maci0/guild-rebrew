@@ -1,59 +1,59 @@
 #include <math.h>
 
 /* SIZE 0x54 */
-struct key_417bf0 {
+struct D3_EXPLOSION_KEYFRAME {
 	char pad0[0x10];
-	float dir[3];
+	float direction[3];
 	char pad1c[0x14];
-	unsigned int start;
+	unsigned int startTime;
 	char pad34[4];
-	float out[3];
+	float position[3];
 	char pad44[4];
-	float gain;
+	float volumeScale;
 	char pad4c[3];
-	unsigned char level;
+	unsigned char intensityLevel;
 	char pad50[4];
 };
 
 /* SIZE 0xe8 */
-struct track_417bf0 {
+struct D3_EXPLOSION_TRACK {
 	char pad0[8];
-	float lift;
+	float verticalLift;
 	char padc[0x14];
-	unsigned int length;
+	unsigned int duration;
 	char pad24[4];
-	struct key_417bf0* keys;
+	struct D3_EXPLOSION_KEYFRAME* keyframes;
 #if defined(REBREW_GOLD)
 	char pad2c[0xa4];
-	int count;
+	int keyframeCount;
 	char padd4[0x10];
 #else
 	char pad2c[0xac];
-	int count;
+	int keyframeCount;
 	char paddc[8];
 #endif
-	float volume;
+	float baseVolume;
 };
 
 /* ADDRESS: GOLDTL 0x00417bf0 */
 /* ADDRESS: GOLDDE 0x004159f0 */
-int d3_UpdateExplosionParticles(struct track_417bf0* tr, unsigned int t)
+int d3_UpdateExplosionParticles(struct D3_EXPLOSION_TRACK* tr, unsigned int t)
 {
-	struct key_417bf0* k;
+	struct D3_EXPLOSION_KEYFRAME* k;
 	float f;
 	int i;
 
-	k = tr->keys;
-	f = (float) (t - k->start) / (float) tr->length;
+	k = tr->keyframes;
+	f = (float) (t - k->startTime) / (float) tr->duration;
 	if (f >= 0.0 && f <= 1.0) {
 		f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
-		for (i = 0; i < tr->count; i++) {
-			k[i].out[0] = f * k[i].dir[0];
-			k[i].out[1] = (k[i].dir[1] + tr->lift) * f;
-			k[i].out[2] = f * k[i].dir[2];
-			k[i].gain = (f * 0.4f + 1.0f) * tr->volume;
-			k[i].level = ((1.0f - f) * 255.0f);
+		for (i = 0; i < tr->keyframeCount; i++) {
+			k[i].position[0] = f * k[i].direction[0];
+			k[i].position[1] = (k[i].direction[1] + tr->verticalLift) * f;
+			k[i].position[2] = f * k[i].direction[2];
+			k[i].volumeScale = (f * 0.4f + 1.0f) * tr->baseVolume;
+			k[i].intensityLevel = ((1.0f - f) * 255.0f);
 		}
 	}
-	return t < tr->keys->start + tr->length;
+	return t < tr->keyframes->startTime + tr->duration;
 }

@@ -7,11 +7,11 @@ typedef struct D3_PICK_VIEWPORT {
 	float min_z;
 	float max_z;
 } D3_PICK_VIEWPORT;
-typedef struct D3_PICK_CELL {
+typedef struct D3_FLOOR_PICK_CELL {
 	char pad[0x1ee];
-	unsigned char on;
+	unsigned char active;
 	char pad2[5];
-} D3_PICK_CELL;
+} D3_FLOOR_PICK_CELL;
 
 extern char* d3_ActiveCamera;
 extern char d3_D3DViewport[];
@@ -77,7 +77,7 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 
 	for (b = 0; b < 8; b++) {
 		for (a = 0; a < 8; a++) {
-			if (((D3_PICK_CELL*) (((char*) floor) + 0xa0))[b * 8 + a].on > 0) {
+			if (((D3_FLOOR_PICK_CELL*) (((char*) floor) + 0xa0))[b * 8 + a].active > 0) {
 				pos[0] = (float) (floor->f_4 * b) * floor->f_70;
 				pos[1] = (float) (floor->f_4 * b) * floor->f_74;
 				pos[2] = (float) (floor->f_4 * b) * floor->f_78.f32;

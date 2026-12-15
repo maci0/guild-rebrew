@@ -13,7 +13,7 @@ typedef struct {
 	char id;
 	char pad1[3];
 	int h;
-	int f8;
+	int window_id;
 	int padc;
 	Rec rec;
 } Slot;
@@ -144,11 +144,11 @@ int d2_ShowNetworkLoadGame(void)
 		}
 		if (io_LeftButtonPressed != 0 && NETWORK_SAVE_WINDOW_STATE(sel) == 0) {
 			for (i = 2; i < 16; i++) {
-				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].f8) {
+				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].window_id) {
 					if (d2_HoveredWindow == -1) {
 						continue;
 					}
-					if (NETWORK_SAVE_HOVER_PARENT != NETWORK_SAVE_WINDOW(slots[i].f8)) {
+					if (NETWORK_SAVE_HOVER_PARENT != NETWORK_SAVE_WINDOW(slots[i].window_id)) {
 						continue;
 					}
 				}

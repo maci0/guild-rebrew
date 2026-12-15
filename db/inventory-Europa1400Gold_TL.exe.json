@@ -104100,7 +104100,7 @@
   },
   {
     "va": 6206157,
-    "size": 28,
+    "size": 23,
     "name": "fcn.005eb2cd",
     "extent_history": [
       {
@@ -104109,6 +104109,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 28,
+        "new_size": 23,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
       }
     ]
   },
@@ -104163,7 +104170,7 @@
   },
   {
     "va": 6206238,
-    "size": 37,
+    "size": 25,
     "name": "fcn.005eb31e",
     "extent_history": [
       {
@@ -104172,12 +104179,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 37,
+        "new_size": 25,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
       }
     ]
   },
   {
     "va": 6206276,
-    "size": 36,
+    "size": 31,
     "name": "fcn.005eb344",
     "extent_history": [
       {
@@ -104186,6 +104200,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 36,
+        "new_size": 31,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
       }
     ]
   },
@@ -104487,6 +104508,62 @@
     ]
   },
   {
+    "va": 6210498,
+    "size": 46,
+    "name": "fcn.005ec3c2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 46,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210544,
+    "size": 32,
+    "name": "fcn.005ec3f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 32,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210674,
+    "size": 37,
+    "name": "fcn.005ec472",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 37,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210711,
+    "size": 28,
+    "name": "fcn.005ec497",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
+      }
+    ]
+  },
+  {
     "va": 6210739,
     "size": 6,
     "name": "fcn.005ec4b3",
@@ -104502,7 +104579,7 @@
   },
   {
     "va": 6210406,
-    "size": 175,
+    "size": 92,
     "name": "fcn.005ec366",
     "extent_history": [
       {
@@ -104511,12 +104588,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 175,
+        "new_size": 92,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
       }
     ]
   },
   {
     "va": 6210582,
-    "size": 156,
+    "size": 92,
     "name": "fcn.005ec416",
     "extent_history": [
       {
@@ -104525,6 +104609,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 156,
+        "new_size": 92,
+        "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-15T03:18:54.269679+00:00"
       }
     ]
   },

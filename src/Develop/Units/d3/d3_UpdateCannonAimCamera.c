@@ -6,9 +6,9 @@
    rotated component pick one matrix column out of it. */
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d3/d3_object.h"
-struct node98 {
+struct D3_CANNON_CAMERA_NODE {
 	char pad0[0x18c];
-	float m[16];
+	float worldMatrix[16];
 };
 
 extern float d3_UnitAxisVectors[3];
@@ -36,7 +36,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	float u;
 	float v[8];
 	float a[3];
-	float m[16];
+	float worldMatrix[16];
 	void* c;
 	void** p;
 	int i;
@@ -62,7 +62,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	*(int*) &v[7] = i;
 
 	p = (void**) d3_GetDefaultParticleColor();
-	D3DXMatrixTranspose(v, ((struct node98*) o->f_98)->m);
+	D3DXMatrixTranspose(v, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
 	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - flt_half_pi;
 	*(int*) &v[2] = i;
 	*(int*) &v[4] = i;
@@ -73,15 +73,15 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		d3_UpdateCannonAimMatrices((char*) o);
 	}
 
-	v[0] = ((struct node98*) o->f_98)->m[8] * *(float*) 0x662d48 +
-		   ((struct node98*) o->f_98)->m[4] * *(float*) 0x662d44 +
-		   ((struct node98*) o->f_98)->m[0] * d3_UnitAxisVectors[0];
-	v[1] = ((struct node98*) o->f_98)->m[9] * *(float*) 0x662d48 +
-		   ((struct node98*) o->f_98)->m[5] * *(float*) 0x662d44 +
-		   ((struct node98*) o->f_98)->m[1] * d3_UnitAxisVectors[0];
-	v[2] = ((struct node98*) o->f_98)->m[10] * *(float*) 0x662d48 +
-		   ((struct node98*) o->f_98)->m[6] * *(float*) 0x662d44 +
-		   ((struct node98*) o->f_98)->m[2] * d3_UnitAxisVectors[0];
+	v[0] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[8] * *(float*) 0x662d48 +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[4] * *(float*) 0x662d44 +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[0] * d3_UnitAxisVectors[0];
+	v[1] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[9] * *(float*) 0x662d48 +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[5] * *(float*) 0x662d44 +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[1] * d3_UnitAxisVectors[0];
+	v[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[10] * *(float*) 0x662d48 +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[6] * *(float*) 0x662d44 +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0];
 	d3_NormalizeVector(v);
 
 	f = v[0] * 30.0f;

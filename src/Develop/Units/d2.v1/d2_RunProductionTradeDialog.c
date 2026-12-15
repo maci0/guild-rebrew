@@ -48,8 +48,8 @@ typedef struct {
 	int kind;
 	char flag4;
 	char pad5[3];
-	int f8;
-	int f12;
+	int owner_entity_id;
+	int building_entity_id;
 	int f16;
 	int f20;
 	char pad24[0x10];
@@ -61,7 +61,7 @@ typedef struct {
 	char pad37[0x21];
 	unsigned short id;
 	char pad5a[0xa];
-	int f68;
+	int building_entity_id_copy;
 	int f6c;
 	int f70;
 	char pad74[0x88];
@@ -186,15 +186,16 @@ int d2_RunProductionTradeDialog(char* building)
 							req.f16 = 0;
 							req.f20 = 0;
 							req.flag36 = 1;
-							req.f8 = *(unsigned int*) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)]
-										  .entity_id;
-							req.f12 = *(unsigned int*) (building + 1);
+							req.owner_entity_id =
+								*(unsigned int*) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)]
+									 .entity_id;
+							req.building_entity_id = *(unsigned int*) (building + 1);
 							req.c28 = gm_GameTime;
 							req.c2c = gm_GameTimeHour;
 							req.c30 = gm_GameTimeSliceDword;
 							req.c34 = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (d2_ProductionPanels + k * 0x58);
-							req.f68 = req.f12;
+							req.building_entity_id_copy = req.building_entity_id;
 							req.f70 = ((OBJECT_INSTANCE*) r)->entity_id.u32;
 							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);

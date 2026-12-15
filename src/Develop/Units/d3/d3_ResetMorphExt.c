@@ -1,4 +1,4 @@
-typedef struct Ent7c {
+typedef struct D3_MORPH_SLOT_STATE {
 	int f0;
 	int f4;
 	char pad8[0x5c];
@@ -8,7 +8,7 @@ typedef struct Ent7c {
 	unsigned char b0 : 1;
 	unsigned char b1 : 1;
 	char pad71[0xb];
-} Ent7c;
+} D3_MORPH_SLOT_STATE;
 /* SIZE 0x7c */
 
 /* ADDRESS: GOLDTL 0x00439e10 */
@@ -16,7 +16,7 @@ typedef struct Ent7c {
 void d3_ResetMorphExt(char* a, int v)
 {
 	int i;
-	Ent7c* e;
+	D3_MORPH_SLOT_STATE* e;
 
 	*(int*) (a + 0x49c) = 0;
 	a[0x49c] = 0xff;
@@ -25,7 +25,7 @@ void d3_ResetMorphExt(char* a, int v)
 	*(int*) (a + 0x314) = 0;
 	*(int*) (a + 0x318) = 0;
 	*(int*) (a + 0x320) = v;
-	e = (Ent7c*) (a + 0x32c);
+	e = (D3_MORPH_SLOT_STATE*) (a + 0x32c);
 	for (i = 3; i != 0; i--) {
 		e->b1 = 0;
 		e->f64 = 0;

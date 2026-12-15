@@ -7,11 +7,11 @@ typedef struct {
 	char pad0[4];
 	int handlung_id;
 	char pad8[0x68];
-	int f70;
+	int action_state;
 	char pad74[0x48];
 	int character_entity_id;
 	char padc0[1];
-	unsigned char fc1;
+	unsigned char message_text_variant;
 } D2_SCHWARZES_BRETT_ENTRY;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -34,6 +34,11 @@ int d3_EndCameraAndUiMode(void);
 int gm_ModifyHealth(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_misc_pamphlet_brett[20];
+
+#define BLACKBOARD_ACTION_KIND 0x35
+#define BLACKBOARD_ENTRY_DESCRIPTION_TEXT_ID 0x1913
+#define BLACKBOARD_ENTRY_ACTION_TEXT_ID 0x1914
+#define BLACKBOARD_TEXT_VARIANT_BASE 0x1916
 #ifdef REBREW_GOLD
 extern volatile int gm_GameTicks;
 extern unsigned char d2_WindowElementIdView[];
@@ -87,7 +92,7 @@ void d2_RunSchwarzesBrettDialog(void)
 			a[3] = -1;
 			b[3] = -1;
 			t = (unsigned int) gm_GameTicks + 0x1f4U;
-			ent = (D2_SCHWARZES_BRETT_ENTRY*) he_StartHandlungSearch(n = 1, 0, 0x35);
+			ent = (D2_SCHWARZES_BRETT_ENTRY*) he_StartHandlungSearch(n = 1, 0, BLACKBOARD_ACTION_KIND);
 			if (ent != 0) {
 				i = 2;
 				k = 0;
@@ -95,15 +100,20 @@ void d2_RunSchwarzesBrettDialog(void)
 					if (k >= 0x10) {
 						goto done;
 					}
-					if (ent->f70 > -1) {
+					if (ent->action_state > -1) {
 						p = gm_LookupEntityRecordById(ent->character_entity_id);
 						if (p != 0) {
 							d2_SetForm(h, i - 1);
 							io_AppendText((char*) (ADDR_6811B0));
-							io_AppendText((char*) (0x1913), 0x1916 + (int) ent->fc1, (int) *p);
+							io_AppendText(
+								(char*) (0x1913),
+								BLACKBOARD_TEXT_VARIANT_BASE + (int) ent->message_text_variant,
+								(int) *p
+							);
 							d2_SetForm(h, i);
 							io_AppendText((char*) (ADDR_6811B0));
-							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i, io_AppendText((char*) (0x1914), 2));
+							*(int*) ((char*) a + k) =
+								d2_GetWindowListItem(h, i, io_AppendText((char*) (BLACKBOARD_ENTRY_ACTION_TEXT_ID), 2));
 							*(int*) ((char*) b + k) = ent->handlung_id;
 							d2_SetSlotVisibility(
 								(int*) d2_WindowElementIdView[0xf3 * *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc)],

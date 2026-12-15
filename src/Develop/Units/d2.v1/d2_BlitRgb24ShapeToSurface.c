@@ -7,109 +7,113 @@ typedef unsigned int u32;
 /* ADDRESS: GOLDDE 0x00469980 */
 unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface)
 {
-	u32* v1 = 0;
-	u16 v10;
-	u16* v11;
-	int v12;
-	int* v13;
+	u32* outputWordCursor = 0;
+	u16 pixelValue;
+	u16* destinationPixel;
+	int rowPixelCount;
+	int* rowRunCounts;
 	u16 words[0x480];
-	u32* v15;
+	u32* runData;
 	int loopIndex;
 
-	u16* v18;
+	u16* destinationRow;
 
-	int v20;
-	int v21;
+	int rowsRemaining;
+	int runIndex;
 
-	u8 v5;
-	u8 v6;
-	u8 v7;
-	int v8;
-	u8* v9;
+	u8 colorByte0;
+	u8 colorByte1;
+	u8 colorByte2;
+	int rowIndex;
+	u8* sourceColorBytes;
 
 	if (*(int*) (shape + 0x26) != -1) {
-		v15 = (u32*) (shape + 0x36);
-		v13 = (int*) (shape + 0x32);
-		v8 = 0;
-		if (*(u16*) (shape + 10) > v8) {
+		runData = (u32*) (shape + 0x36);
+		rowRunCounts = (int*) (shape + 0x32);
+		rowIndex = 0;
+		if (*(u16*) (shape + 10) > rowIndex) {
 			do {
-				v21 = 0;
-				v11 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 +
-							  ((v8 + y) * ((D2_SURFACE_RECORD*) surface)->f_10 + x) * 2);
-				if (*v13 > 0) {
+				runIndex = 0;
+				destinationPixel = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 +
+										   ((rowIndex + y) * ((D2_SURFACE_RECORD*) surface)->f_10 + x) * 2);
+				if (*rowRunCounts > 0) {
 					do {
 						loopIndex = 0;
-						if ((int) (*v15 / 3) > 0) {
+						if ((int) (*runData / 3) > 0) {
 							do {
-								*v11 = 0;
+								*destinationPixel = 0;
 								loopIndex += 1;
-							} while (loopIndex < (int) (*v15 / 3));
+							} while (loopIndex < (int) (*runData / 3));
 						}
 						loopIndex = 0;
-						v1 = (u32*) ((int) v11 + ((*v15 / 3) * 2));
-						if ((int) v15[1] > 0) {
-							v9 = (u8*) ((int) v15 + 10);
+						outputWordCursor = (u32*) ((int) destinationPixel + ((*runData / 3) * 2));
+						if ((int) runData[1] > 0) {
+							sourceColorBytes = (u8*) ((int) runData + 10);
 							do {
-								v5 = v9[-2];
-								v6 = v9[-1];
-								v9[-2] = v5 >> 3;
-								v7 = *v9;
-								v9[-1] = v6 >> 3;
-								*v9 = v7 >> 3;
-								v10 = (((u16) (v9[-2]) << 5 | (u16) (v9[-1])) << 5 | (u16) (*v9));
-								words[loopIndex] = v10;
-								if (!v10) {
+								colorByte0 = sourceColorBytes[-2];
+								colorByte1 = sourceColorBytes[-1];
+								sourceColorBytes[-2] = colorByte0 >> 3;
+								colorByte2 = *sourceColorBytes;
+								sourceColorBytes[-1] = colorByte1 >> 3;
+								*sourceColorBytes = colorByte2 >> 3;
+								pixelValue =
+									(((u16) (sourceColorBytes[-2]) << 5 | (u16) (sourceColorBytes[-1])) << 5 |
+									 (u16) (*sourceColorBytes));
+								words[loopIndex] = pixelValue;
+								if (!pixelValue) {
 									words[loopIndex] = 0x421;
 								}
 								words[loopIndex] |= 0x8000;
 								loopIndex += 1;
-								v9 = v9 + 3;
-							} while (loopIndex < (int) v15[1]);
+								sourceColorBytes = sourceColorBytes + 3;
+							} while (loopIndex < (int) runData[1]);
 						}
-						memcpy(v1, words, v15[1] * 2);
-						v11 = (u16*) ((int) v1 + v15[1] * 2);
-						v15 = (u32*) ((int) v15 + v15[1] * 3 + 8);
-						v21 += 1;
-					} while (v21 < *v13);
+						memcpy(outputWordCursor, words, runData[1] * 2);
+						destinationPixel = (u16*) ((int) outputWordCursor + runData[1] * 2);
+						runData = (u32*) ((int) runData + runData[1] * 3 + 8);
+						runIndex += 1;
+					} while (runIndex < *rowRunCounts);
 				}
-				v13 = (int*) v15;
-				v15 = (u32*) (v13 + 1);
-				v8 += 1;
-			} while (v8 < (int) *(u16*) (shape + 10));
+				rowRunCounts = (int*) runData;
+				runData = (u32*) (rowRunCounts + 1);
+				rowIndex += 1;
+			} while (rowIndex < (int) *(u16*) (shape + 10));
 			return 1;
 		}
 		return 1;
 	}
-	v8 = 0;
-	v20 = *(u16*) (shape + 10);
-	v8 = *(u16*) (shape + 6);
-	v9 = (u8*) (((D2_SURFACE_RECORD*) surface)->f_10 * y + x);
-	v18 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + (int) v9 * 2);
-	v9 = (u8*) (shape + 0x32);
-	while (v20 > 0) {
-		if (v8 > 0) {
-			v12 = v8;
+	rowIndex = 0;
+	rowsRemaining = *(u16*) (shape + 10);
+	rowIndex = *(u16*) (shape + 6);
+	sourceColorBytes = (u8*) (((D2_SURFACE_RECORD*) surface)->f_10 * y + x);
+	destinationRow = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + (int) sourceColorBytes * 2);
+	sourceColorBytes = (u8*) (shape + 0x32);
+	while (rowsRemaining > 0) {
+		if (rowIndex > 0) {
+			rowPixelCount = rowIndex;
 			do {
-				if ((*v9) || (v9[1])) {
-					v5 = v9[1];
-					v6 = v9[2];
-					v7 = *v9;
-					*v9 = v7 >> 3;
-					v9[1] = v5 >> 3;
-					v9[2] = v6 >> 3;
-					v10 = (((u16) (*v9) << 5 | (u16) (v9[1])) << 5 | (u16) (v9[2]));
-					*v18 = v10;
-					if (!v10) {
-						*v18 = 0x421;
+				if ((*sourceColorBytes) || (sourceColorBytes[1])) {
+					colorByte0 = sourceColorBytes[1];
+					colorByte1 = sourceColorBytes[2];
+					colorByte2 = *sourceColorBytes;
+					*sourceColorBytes = colorByte2 >> 3;
+					sourceColorBytes[1] = colorByte0 >> 3;
+					sourceColorBytes[2] = colorByte1 >> 3;
+					pixelValue =
+						(((u16) (*sourceColorBytes) << 5 | (u16) (sourceColorBytes[1])) << 5 |
+						 (u16) (sourceColorBytes[2]));
+					*destinationRow = pixelValue;
+					if (!pixelValue) {
+						*destinationRow = 0x421;
 					}
-					*(u8*) ((int) v18 + 1) = *(u8*) ((int) v18 + 1) | 0x80;
+					*(u8*) ((int) destinationRow + 1) = *(u8*) ((int) destinationRow + 1) | 0x80;
 				}
-				v18 = v18 + 1;
-				v9 = v9 + 3;
-			} while (--v12);
+				destinationRow = destinationRow + 1;
+				sourceColorBytes = sourceColorBytes + 3;
+			} while (--rowPixelCount);
 		}
-		v18 = v18 + (((D2_SURFACE_RECORD*) surface)->f_10 - v8);
-		v20--;
+		destinationRow = destinationRow + (((D2_SURFACE_RECORD*) surface)->f_10 - rowIndex);
+		rowsRemaining--;
 	}
 	return 1;
 }

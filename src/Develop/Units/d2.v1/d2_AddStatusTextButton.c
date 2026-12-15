@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLD 0x00533860 */
-int d2_AddStatusTextButton(int a, int b, int c)
+int d2_AddStatusTextButton(int buttonIndex, int textId, int windowId)
 {
 	int r;
 	int off;
 
-	r = d2_AddWindowTextButton(0x20, a * 43 + 10, 0xbf, b, c);
+	r = d2_AddWindowTextButton(0x20, buttonIndex * 43 + 10, 0xbf, textId, windowId);
 	off = r * 187 * 4;
 	*(int*) ((char*) d2_Controls + off + 0x5c) = 1;
 	d2_SetElementWidth(r, 0x12c);

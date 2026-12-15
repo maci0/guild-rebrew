@@ -32,8 +32,8 @@ struct msg {
 	pos14_7f4c00 when;
 	unsigned char code;
 	char pad37[0x21];
-	int f58;
-	int f5c;
+	int favored_entity_count;
+	int target_entity_id_copy;
 	int f60;
 	int f64;
 	int f68;
@@ -179,7 +179,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 					*(short*) ((char*) &m.when + 12) = *(short*) ((char*) &gm_GameTime + 12);
 					*(int*) ((char*) &m.when + 8) = *(int*) ((char*) &gm_GameTime + 8);
 					m.target = target;
-					m.f5c = target;
+					m.target_entity_id_copy = target;
 					ai_FindEntityInFavorRange(
 						(unsigned short*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
@@ -191,7 +191,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 						100.0f,
 						&act.count
 					);
-					m.f58 = act.count;
+					m.favored_entity_count = act.count;
 					i = cm_SendCopyEntityData(&m);
 					while (i != -1 && !cm_GetCommandStatus(i)) {
 						main_RunFrameLoop(0, 0x20007);

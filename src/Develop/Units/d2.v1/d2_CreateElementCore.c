@@ -14,8 +14,8 @@ D2_SHAPE_ENTRY* d2_GetBankEntry(int, int);
 /* ADDRESS: GOLDDE 0x0045d2e0 */
 int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 {
-	int v4;
-	int n;
+	int resolvedResourceData;
+	int resourceKindIndex;
 	int idx;
 
 	D2_CONTROL_TL* slot;
@@ -23,7 +23,7 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	int kind;
 	D2_SHAPE_ENTRY* r;
 
-	v4 = 0;
+	resolvedResourceData = 0;
 	if (resourceId > d2_ResourceCount) {
 		return -1;
 	}
@@ -33,9 +33,9 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	if (idx >= ELEMENT_SLOT_LIMIT) {
 		return -1;
 	}
-	d2_ResolveResourceEntry(resourceId, &v4, &n);
-	*(int*) &slot->data = v4;
-	kind = n;
+	d2_ResolveResourceEntry(resourceId, &resolvedResourceData, &resourceKindIndex);
+	*(int*) &slot->data = resolvedResourceData;
+	kind = resourceKindIndex;
 	*&slot->value_008 = kind;
 	*&slot->kind = *(int*) (*(int*) &d2_FileObjTable + 0x3c + kind * 0x54);
 	*&slot->x = x;

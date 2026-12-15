@@ -6013,3 +6013,8 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	SERVER.0x1002c5a0	g_chain_handler_table	cm_CommandChainHandlerTable	inferred	high	SERVERDE.0x1002a6d8	command.c calls the entry indexed by the chain node command.
 2026-12-15	SERVER.0x1003540c	g_dynamic_count	plt_NextDynamicMapEntryId	inferred	high	SERVERDE.0x10031ffc	plt_SetPlantMap assigns this ID to the next entry and increments it.
 2026-12-15	SERVER.0x101de580	g_save_session_state	ls_SaveSessionState	inferred	high		srv_RecvGame loads 24 opaque bytes from the save stream into the session buffer.
+2026-12-15	GOLDTL.0x005eb2cd	fcn.005eb2cd	??_0D3DXVECTOR2@@QAEAAU0@M@Z	attested	high		d3dx8.lib d3dxmath.obj, strict complete native review (23 bytes).
+2026-12-15	GOLDTL.0x005eb31e	fcn.005eb31e	??0D3DXVECTOR3@@QAE@MMM@Z	attested	high		d3dx8.lib btri.obj, strict complete native review (25 bytes).
+2026-12-15	GOLDTL.0x005eb344	fcn.005eb344	??_0D3DXVECTOR3@@QAEAAU0@M@Z	attested	high		d3dx8.lib btri.obj, strict complete native review (31 bytes).
+2026-12-15	GOLDTL.0x005ec366	fcn.005ec366	?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z	attested	high		d3dx8.lib d3dxmath.obj, strict complete native review (92 bytes).
+2026-12-15	GOLDTL.0x005ec416	fcn.005ec416	?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z	attested	high		d3dx8.lib d3dxmath.obj, strict complete native review (92 bytes).
