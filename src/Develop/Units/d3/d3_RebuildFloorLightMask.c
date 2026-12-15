@@ -42,7 +42,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	volatile int step;
 	volatile int steps[3];
 
-	if ((self->f_1c70.c & 2) != 0 || self->lightMask.vp == 0) {
+	if ((self->renderFlags.c & 2) != 0 || self->lightMask.vp == 0) {
 		return;
 	}
 	d3_InvalidateFloorChunks((char*) self);

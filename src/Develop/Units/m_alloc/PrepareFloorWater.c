@@ -806,7 +806,7 @@ tiles:
 			((D3_FLOOR_TL*) floor)->waterHeightMap.s32 = 0;
 		}
 	}
-	((D3_FLOOR_TL*) floor)->f_8036 |= 1;
+	((D3_FLOOR_TL*) floor)->renderFlags |= 1;
 }
 #else
 #include "Develop/Units/d3/d3_floor_gold.h"
@@ -1433,7 +1433,7 @@ teardown:
 			((D3_FLOOR_GOLD*) floor)->waterHeightMap.vp = 0;
 		}
 	}
-	((D3_FLOOR_GOLD*) floor)->f_1c70.u8 |= 1;
+	((D3_FLOOR_GOLD*) floor)->renderFlags.u8 |= 1;
 }
 #undef MAX
 #endif

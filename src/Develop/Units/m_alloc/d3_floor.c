@@ -278,12 +278,12 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	*(float*) (raw + 0x78) = -floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0x80) = i;
 	floor_patch[1] = *floor_patch / 8;
-	value = *(unsigned char*) (raw + 0x8036) & 0xe1;
+	value = ((D3_FLOOR_TL*) raw)->renderFlags & 0xe1;
 	*(int*) (raw + 0x88) = i;
 	*(float*) (raw + 0x84) = floorSpec->height_unit_scale;
 	*(float*) (raw + 0x8024) = 20.0f;
 	*(float*) (raw + 0x8028) = 40.0f;
-	*(unsigned char*) (raw + 0x8036) = value;
+	((D3_FLOOR_TL*) raw)->renderFlags = value;
 	name = ((char*) floorSpec) + 0xa4;
 	do {
 		*slot = FLOOR_PATCH_VALUE(str_empty[0], *(char*) str_empty);

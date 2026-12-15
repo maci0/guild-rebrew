@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 
 /* SIZE 0x1 */
@@ -18,18 +19,18 @@ char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
 	char r;
 	char prev;
 
-	if (((State*) (a + 0x1c70))->st != 0) {
-		return ((State*) (a + 0x1c70))->st;
+	if (((State*) &((D3_FLOOR_GOLD*) a)->renderFlags)->st != 0) {
+		return ((State*) &((D3_FLOOR_GOLD*) a)->renderFlags)->st;
 	}
 	if (*(int*) (a + 0x24) == 0) {
 		return 0;
 	}
 	t = *(float*) (b + 0x4c) / *(float*) (a + 0xa0);
 	s = (40.0f - n) * 0.4f;
-	if (t > *(float*) (b + 0x48) + (*(float*) (a + 0x1c68) + s)) {
+	if (t > *(float*) (b + 0x48) + (((D3_FLOOR_GOLD*) a)->coarseLodDistance + s)) {
 		r = 4;
 	}
-	else if (t > *(float*) (b + 0x48) + (*(float*) (a + 0x1c64) + s)) {
+	else if (t > *(float*) (b + 0x48) + (((D3_FLOOR_GOLD*) a)->mediumLodDistance + s)) {
 		r = 2;
 	}
 	else {
@@ -54,18 +55,18 @@ char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n)
 	char r;
 	char prev;
 
-	if (((State*) (floor + 0x8036))->st != 0) {
-		return ((State*) (floor + 0x8036))->st;
+	if (((State*) &((D3_FLOOR_TL*) floor)->renderFlags)->st != 0) {
+		return ((State*) &((D3_FLOOR_TL*) floor)->renderFlags)->st;
 	}
 	if (*(int*) (floor + 0x24) == 0) {
 		return 0;
 	}
 	t = *(float*) (cell + 0x1dc) / ((D3_FLOOR_TL*) floor)->cellXAxisX.f32;
 	s = (40.0f - n) * 0.4f;
-	if (t > *(float*) (floor + 0x8028) + *(float*) (cell + 0x1d8) + s) {
+	if (t > ((D3_FLOOR_TL*) floor)->coarseLodDistance + *(float*) (cell + 0x1d8) + s) {
 		r = 4;
 	}
-	else if (t > *(float*) (floor + 0x8024) + *(float*) (cell + 0x1d8) + s) {
+	else if (t > ((D3_FLOOR_TL*) floor)->mediumLodDistance + *(float*) (cell + 0x1d8) + s) {
 		r = 2;
 	}
 	else {

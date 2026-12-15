@@ -884372,7 +884372,7 @@ source_hash = "c1f93e32646d95ebbc7a6375439ba6d605d802fc83ee1c1bdf6e31e9640141a6"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDE 0x00438580 anchor added 2026-12-01). German native body carries same reviewed fixed-EBX inline copy core at 0x438636, 0x4387e8, 0x438952 and 0x4389bd, corresponding to GOLDTL evidence sites 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. Only this block is assembly; rest of definition is C. Inline __asm block unchanged; surrounding C refreshed after clang-format."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_CreateFloor.c".d3_CreateFloor.GOLDTL]
-source_hash = "5df164323525d88465c12d5a28814505f431318f8b5d239c3e77d396a1d80848"
+source_hash = "6475ec1c693e2019b46951ce02d88ae9ef065a6fa5d7fcc2f8fd145d5d902850"
 evidence = "GoldTL native 0x440105–0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. The inline sequence remains unchanged. The C change reorders field initialization. The assembly is unchanged. The surrounding C changed. The reviewed assembly block is unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLDTL]

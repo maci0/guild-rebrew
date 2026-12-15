@@ -68,7 +68,7 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	obj[0x22] = 0;
 	obj[0x2009] = 0x41a00000;
 	obj[0x200a] = 0x42200000;
-	((unsigned char*) obj)[0x8036] &= 0xe1;
+	((D3_FLOOR_TL*) obj)->renderFlags &= 0xe1;
 	*(float*) (obj + 0x16) = (float) gridSize * a4 * flt_0_5;
 	*(float*) (obj + 0x1e) = -a4;
 	p = ((D3_FLOOR_TL*) obj)->textureNames;

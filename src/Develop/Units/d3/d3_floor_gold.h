@@ -65,7 +65,8 @@ typedef struct D3_FLOOR_GOLD {
 	char f_1a24;                  /* +0x1a24 */
 	unsigned char pad_1a25[0x3f]; /* +0x1a25 */
 	char textureNames[0x200];     /* +0x1a64 */
-	unsigned char pad_1c64[0x8];  /* +0x1c64 */
+	float mediumLodDistance;      /* +0x1c64 */
+	float coarseLodDistance;      /* +0x1c68 */
 	union {                       /* +0x1c6c */
 		char c;
 		unsigned char u8;
@@ -75,8 +76,8 @@ typedef struct D3_FLOOR_GOLD {
 	union {                         /* +0x1c70 */
 		char c;
 		unsigned char u8;
-	} f_1c70;
-	char f_1c71;                 /* +0x1c71 */
+	} renderFlags;
+	char chunkRenderModeFlags;   /* +0x1c71 */
 	unsigned char pad_1c72[0x6]; /* +0x1c72 */
 } D3_FLOOR_GOLD;
 #pragma pack(pop)

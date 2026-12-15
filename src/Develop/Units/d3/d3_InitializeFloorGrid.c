@@ -38,11 +38,11 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 		do {
 			p[0] = chunk[0];
 			memset(p[0], 0, count);
-			d3_InitFloorChunkGeometry(p[0], floor->floorCellSpan.u32, floor->f_1c71 & 15);
+			d3_InitFloorChunkGeometry(p[0], floor->floorCellSpan.u32, floor->chunkRenderModeFlags & 15);
 			chunk[0] += 0x64;
 		} while (--j != 0);
 	} while (--i != 0);
 	d3_BuildFloorGeometry((int*) floor);
 	d3_RebuildFloorLightMask((char*) floor);
-	floor->f_1c70.c |= 1;
+	floor->renderFlags.c |= 1;
 }

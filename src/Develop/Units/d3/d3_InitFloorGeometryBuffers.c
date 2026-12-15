@@ -26,9 +26,13 @@ void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
 	chunk = (D3_FLOOR_CHUNK_GOLD*) (((char*) floor) + 0xe0);
 	for (i = 0; i < 8; ++i) {
 		for (j = 0; j < 8; ++j) {
-			d3_InitFloorChunkGeometry((char*) &chunk[i * 8 + j], floor->floorCellSpan.u32, (floor->f_1c71 & 15));
+			d3_InitFloorChunkGeometry(
+				(char*) &chunk[i * 8 + j],
+				floor->floorCellSpan.u32,
+				(floor->chunkRenderModeFlags & 15)
+			);
 		}
 	}
 	d3_BuildFloorGeometry((int*) floor);
-	floor->f_1c70.c |= 1;
+	floor->renderFlags.c |= 1;
 }

@@ -1,3 +1,6 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
+
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00440140 */
 void d3_InvalidateFloorChunks(char* obj)
@@ -6,7 +9,7 @@ void d3_InvalidateFloorChunks(char* obj)
 	int col;
 	char* cursor;
 
-	obj[0x1c70] = obj[0x1c70] | 1;
+	((D3_FLOOR_GOLD*) obj)->renderFlags.c = ((D3_FLOOR_GOLD*) obj)->renderFlags.c | 1;
 	cursor = obj + 0x13f;
 	for (row = 8; row != 0; row--) {
 		for (col = 8; col != 0; col--) {
@@ -24,7 +27,7 @@ void d3_InvalidateFloorChunks(char* floor)
 	int j;
 	char* p;
 
-	floor[0x8036] |= 1;
+	((D3_FLOOR_TL*) floor)->renderFlags |= 1;
 	p = floor + 0x28f;
 	for (j = 0; j < 8; j++) {
 		for (i = 0; i < 8; i++) {

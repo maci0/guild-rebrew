@@ -68,10 +68,12 @@ typedef struct D3_FLOOR_TL {
 	char f_7de4;                    /* +0x7de4 */
 	unsigned char pad_7de5[0x3f];   /* +0x7de5 */
 	char textureNames[0x200];       /* +0x7e24 */
-	unsigned char pad_8024[0x10];   /* +0x8024 */
+	float mediumLodDistance;        /* +0x8024 */
+	float coarseLodDistance;        /* +0x8028 */
+	unsigned char pad_802c[0x8];    /* +0x802c */
 	unsigned char waterTextureSlot; /* +0x8034 */
 	unsigned char waterRegionCount; /* +0x8035 */
-	unsigned char f_8036;           /* +0x8036 */
+	unsigned char renderFlags;      /* +0x8036 */
 	unsigned char pad_8037[0x1];    /* +0x8037 */
 } D3_FLOOR_TL;
 #pragma pack(pop)

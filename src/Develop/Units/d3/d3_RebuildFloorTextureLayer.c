@@ -87,8 +87,9 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	strcpy(raw + 0x19e4, (char*) floorSpec->height_map_basename);
 	texture_basename_or_layer_cursor = (char*) floorSpec->texture_map_basename;
 	strcpy(raw + 0x1a24, texture_basename_or_layer_cursor);
-	*(unsigned char*) (raw + 0x1c71) =
-		(*(unsigned char*) (raw + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^ *(unsigned char*) (raw + 0x1c71);
+	*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags =
+		(*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags ^ *(unsigned char*) 0x63373d) & 0xf ^
+		*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags;
 	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
 		*floor_patch = floorSpec->grid_size;
 		dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbce0);
@@ -203,11 +204,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	*(int*) (raw + 0xb4) = width;
 	((D3_FLOOR_GOLD*) raw)->negativeCellStep = -floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0xc0) = width;
-	*(unsigned char*) (raw + 0x1c70) &= 0xe1;
+	((D3_FLOOR_GOLD*) raw)->renderFlags.u8 &= 0xe1;
 	*(int*) (raw + 0xc8) = width;
 	((D3_FLOOR_GOLD*) raw)->heightUnitScale.f32 = floorSpec->height_unit_scale;
-	*(float*) (raw + 0x1c64) = 20.0f;
-	*(float*) (raw + 0x1c68) = 40.0f;
+	((D3_FLOOR_GOLD*) raw)->mediumLodDistance = 20.0f;
+	((D3_FLOOR_GOLD*) raw)->coarseLodDistance = 40.0f;
 	texture_basename_or_layer_cursor = ((D3_FLOOR_GOLD*) raw)->textureNames;
 	name = ((char*) floorSpec) + 0xa4;
 	count = 8;
