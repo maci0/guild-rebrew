@@ -196,7 +196,7 @@ extern unsigned char g_before_locktable[0x34];
 
 extern unsigned char g_before_g_old_sbh_region_head[0x8];
 
-/* Complete CRT OLD_SBH_REGION (OldSbhRegion alias, 0x2020 B) at
+/* Complete CRT OldSbhRegion (0x2020 B) at
  * 0x10031b78; its tail from 0x10031b79 is the _dpad_10031b79 span in
  * crt_region/section_spans.c. */
 
@@ -213,11 +213,9 @@ extern unsigned char g_before_g_panic_callback[0x2c8];
 
 extern unsigned char g_before_g_array_count[0x3];
 
-
 /* .rdata */
 /* Import slots. Names with a stdcall decoration are not C
  * identifiers; the marker's metadata name is the symbol. */
-
 
 extern unsigned char g_iat_after_LCMapStringA[0x4];
 
@@ -226,7 +224,6 @@ extern unsigned char g_iat_after_GetWindowTextA[0x4];
 extern unsigned char g_iat_after_timeGetTime[0x4];
 
 extern unsigned char g_iat_after_closesocket[0x4];
-
 
 extern unsigned char g_before_g_rdata_restore[0xd48];
 
@@ -238,7 +235,6 @@ extern unsigned char g_before_g_const_2[0x4];
 
 extern unsigned char g_before_g_const_half[0x4];
 
-
 extern unsigned char g_before_g_const_8[0x4];
 
 extern unsigned char g_before_g_c_locale_time_format[0x508];
@@ -248,7 +244,6 @@ extern unsigned char g_rdata_before_imports[0x138];
 /* Linker-emitted import descriptors, name table and export directory.
  * This span is a view of the import/export bookkeeping bytes. */
 extern unsigned char g_import_bookkeeping[0x879];
-
 
 /* .bss */
 extern unsigned char g_before_osver[0x1c];
@@ -272,7 +267,6 @@ extern unsigned char g_before_g_crt_module_filename[0x30];
 extern unsigned char g_before_pfnMessageBoxA[0x154];
 
 extern unsigned char g_before_g_current_year[0x34];
-
 
 extern unsigned char g_before_sbh_sizeHeaderList[0x228];
 
