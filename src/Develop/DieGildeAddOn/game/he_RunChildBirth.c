@@ -1,13 +1,11 @@
-#include <string.h>
-
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
+
+#include <string.h>
 extern int gm_GameTime;
 #include "Develop/DieGildeAddOn/game/client_actions.h"
-
-
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_RandomMod(int);
@@ -63,7 +61,7 @@ void he_RunChildBirth(char* action)
 				{
 					register int _reg_0;
 					memset(msg, 0, sizeof(msg));
-					((CM_CUTSCENE_PACKET_07*) msg)->f_1c = gm_GameTimeHour;
+					((CM_CUTSCENE_PACKET_07*) msg)->game_time_hour = gm_GameTimeHour;
 				}
 				((CM_CUTSCENE_PACKET_07*) msg)->f_34 = entry->entity_id.s32;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_c = entry->entity_id.s32;
@@ -72,8 +70,8 @@ void he_RunChildBirth(char* action)
 				msg[8] = 7;
 				msg[0x26] = 0x20;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_14 = -1;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_24.s16 = gm_GameTimeTailWord;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_20 = gm_GameTimeSliceDword;
+				((CM_CUTSCENE_PACKET_07*) msg)->game_time_tail_word.s16 = gm_GameTimeTailWord;
+				((CM_CUTSCENE_PACKET_07*) msg)->game_time_slice_dword = gm_GameTimeSliceDword;
 				msg[0x30] = 2;
 				_t934 = msg + 0x18;
 				gm_AddTime(_t934, 0, 0x16, 0);

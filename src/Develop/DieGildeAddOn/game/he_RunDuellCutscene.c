@@ -73,19 +73,19 @@ void he_RunDuellCutscene(Order_54fd60* o)
 		if (a != 0) {
 			if (b != 0) {
 				memset(msg, 0, sizeof(msg));
-				((CM_CUTSCENE_PACKET_04*) msg)->f_34 = a->id;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_c =
+				((CM_CUTSCENE_PACKET_04*) msg)->actor_entity_id = a->id;
+				((CM_CUTSCENE_PACKET_04*) msg)->sender_entity_id =
 					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
-				((CM_CUTSCENE_PACKET_04*) msg)->f_1c = gm_GameTimeHour;
+				((CM_CUTSCENE_PACKET_04*) msg)->game_time_hour = gm_GameTimeHour;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
-				((CM_CUTSCENE_PACKET_04*) msg)->f_38 = b->id;
+				((CM_CUTSCENE_PACKET_04*) msg)->target_entity_id = b->id;
 				msg[8] = 4;
 				msg[0x26] = 0xa2;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
 				msg[0x30] = 2;
 				msg[0x7c] = 0;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_20 = gm_GameTimeSliceDword;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_24 = gm_GameTimeTailWord;
+				((CM_CUTSCENE_PACKET_04*) msg)->game_time_slice_dword = gm_GameTimeSliceDword;
+				((CM_CUTSCENE_PACKET_04*) msg)->game_time_tail_word = gm_GameTimeTailWord;
 				gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}

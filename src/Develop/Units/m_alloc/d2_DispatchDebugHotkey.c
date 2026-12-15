@@ -63,8 +63,8 @@ void d2_DispatchDebugHotkey(void)
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
 		slot_val = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
-		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_c = slot_val;
-		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_34 = slot_val;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->sender_entity_id = slot_val;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->actor_entity_id = slot_val;
 		l2 = (int*) (slot_buf + 0x34);
 		n = 1;
 		for (p = gm_EntitySlotTable; (int) p < (int) (gm_EntitySlotTable + 768 * 0x21c) && n < 2; p += 0x21c) {

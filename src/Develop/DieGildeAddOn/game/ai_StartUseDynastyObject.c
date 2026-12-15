@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+
+#include <string.h>
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -14,10 +14,10 @@ typedef struct Msg {
 /* SIZE 0x18 */
 
 typedef struct Slot {
-	int id;
-	int a;
-	int b;
-	int pad;
+	int special_object_id;
+	int availability_value;
+	int object_entity_id;
+	int object_instance_word;
 } Slot;
 /* SIZE 0x10 */
 
@@ -83,9 +83,9 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	}
 	memset(slots, 0, sizeof(slots));
 	if (s != 0) {
-		slots[0].id = 0x162;
-		slots[1].id = 0x163;
-		slots[2].id = 0x164;
+		slots[0].special_object_id = 0x162;
+		slots[1].special_object_id = 0x163;
+		slots[2].special_object_id = 0x164;
 		n = 3;
 	}
 	else if (*(int*) (e + 0x5c) == -1) {
@@ -96,17 +96,17 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 				if (rec == 0) {
 					return 0;
 				}
-				slots[0].id = 0x167;
-				slots[1].id = 0;
-				slots[2].id = 0;
+				slots[0].special_object_id = 0x167;
+				slots[1].special_object_id = 0;
+				slots[2].special_object_id = 0;
 				n = 1;
 				goto build;
 			}
 			o = he_fn_Handlung();
 		}
-		slots[0].id = 0x170;
-		slots[1].id = 0;
-		slots[2].id = 0;
+		slots[0].special_object_id = 0x170;
+		slots[1].special_object_id = 0;
+		slots[2].special_object_id = 0;
 		n = 1;
 	}
 	else {
@@ -126,11 +126,11 @@ build:
 	if (cnt.total < 6) {
 		if (cnt.free == 0) {
 			r = gm_RandomMod(n);
-			while (slots[r].a != 0) {
+			while (slots[r].availability_value != 0) {
 				r = (r + 1) % n;
 			}
 			a.type = 2;
-			a.a = slots[r].id;
+			a.a = slots[r].special_object_id;
 			a.b = 1;
 			a.f = 0.05f;
 			b.type = 7;
@@ -153,14 +153,14 @@ build:
 		}
 	}
 	r = gm_RandomMod(n);
-	while (slots[r].a < 1) {
+	while (slots[r].availability_value < 1) {
 		r = (r + 1) % n;
 	}
 	a.type = 1;
-	a.a = slots[r].b;
+	a.a = slots[r].object_entity_id;
 	a.b = 1;
 	a.f = 0.05f;
-	switch (slots[r].id) {
+	switch (slots[r].special_object_id) {
 	case 0x170:
 		b.a = -1;
 		b.type = 0;
@@ -183,7 +183,7 @@ build:
 		goto done;
 	}
 	b.d = 0x20;
-	if (slots[r].id == 0x170) {
+	if (slots[r].special_object_id == 0x170) {
 		r = ai_SelectBestMethod(type, *(unsigned short*) e, 3, &a, &b);
 		result = r;
 		if (r == 0) {

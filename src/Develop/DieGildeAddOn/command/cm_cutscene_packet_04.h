@@ -6,16 +6,16 @@
 /* SIZE 0x114 */
 typedef struct CM_CUTSCENE_PACKET_04 {
 	unsigned char pad_0[0xc];   /* +0x000 */
-	int f_c;                    /* +0x00c */
+	int sender_entity_id;       /* +0x00c */
 	unsigned char pad_10[0x4];  /* +0x010 */
 	int f_14;                   /* +0x014 */
 	int f_18;                   /* +0x018 */
-	int f_1c;                   /* +0x01c */
-	int f_20;                   /* +0x020 */
-	short f_24;                 /* +0x024 */
+	int game_time_hour;         /* +0x01c */
+	int game_time_slice_dword;  /* +0x020 */
+	short game_time_tail_word;  /* +0x024 */
 	unsigned char pad_26[0xe];  /* +0x026 */
-	int f_34;                   /* +0x034 */
-	int f_38;                   /* +0x038 */
+	int actor_entity_id;        /* +0x034 */
+	int target_entity_id;       /* +0x038 */
 	unsigned char pad_3c[0xd8]; /* +0x03c */
 } CM_CUTSCENE_PACKET_04;
 #pragma pack(pop)

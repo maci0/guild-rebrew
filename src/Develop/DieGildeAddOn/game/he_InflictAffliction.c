@@ -24,7 +24,7 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 	type = 0;
 	other = 0;
 	if (!(gm_RandomFloat01() >= chance)) {
-		flags = off->f_2c.s32;
+		flags = off->affliction_flags.s32;
 		if (kind == 2) {
 			if ((flags & 0xf0) == 0) {
 				type = 2;
@@ -32,14 +32,16 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 			if ((flags & 0xf00) == 0) {
 				other = 3;
 			}
-		} else if (kind == 1) {
+		}
+		else if (kind == 1) {
 			if ((flags & 0x3000) == 0) {
 				type = 4;
 			}
 			if ((flags & 0x1c000) == 0) {
 				other = 5;
 			}
-		} else {
+		}
+		else {
 			if ((flags & 0xe0000) == 0) {
 				type = 6;
 			}
@@ -55,7 +57,8 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 			if (other != 0 && gm_RandomMod(2) == 0) {
 				type = other;
 			}
-		} else {
+		}
+		else {
 			if (other == 0) {
 				return 0;
 			}
@@ -72,22 +75,29 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 		}
 		if (type == 2) {
 			flags ^= ((x << 4) ^ flags) & 0xf0;
-		} else if (type == 3) {
+		}
+		else if (type == 3) {
 			flags ^= ((x << 8) ^ flags) & 0xf00;
-		} else if (type == 4) {
+		}
+		else if (type == 4) {
 			flags ^= ((x << 12) ^ flags) & 0x3000;
-		} else if (type == 5) {
+		}
+		else if (type == 5) {
 			flags ^= ((x << 14) ^ flags) & 0x1c000;
-		} else if (type == 6) {
+		}
+		else if (type == 6) {
 			flags ^= ((x << 17) ^ flags) & 0xe0000;
-		} else if (type == 7) {
+		}
+		else if (type == 7) {
 			flags ^= ((x << 20) ^ flags) & 0x700000;
-		} else if (type == 8) {
+		}
+		else if (type == 8) {
 			flags ^= ((x << 23) ^ flags) & 0x1800000;
-		} else if (type == 9) {
+		}
+		else if (type == 9) {
 			flags ^= ((x << 25) ^ flags) & 0x1e000000;
 		}
-		cm_BeginPacketFieldDelta((char *) off, off->entity_id.s32);
+		cm_BeginPacketFieldDelta((char*) off, off->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
 		cm_RequestChangeAttribute();
 		f = gm_ApplyEntityHealthDelta(off->entity_index.u16, -d);

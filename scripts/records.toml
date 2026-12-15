@@ -412,6 +412,9 @@ struct = "ENTITY_RECORD"
 header = "src/Develop/DieGildeAddOn/game/entity_record.h"
 struct = "ENTITY_RECORD_VIEW"
 
+[records.entity_slot.field_names]
+"0x2c" = "affliction_flags"
+
 [records.building_record]
 access_views = true
 seed_locals = ["d2_HandleEntityChooser:e", "d2_OpenFriedhofFogDialog:rec", "gm_HandleHausbau:v15", "gm_ObjForceSellBuildingStock:recordAddr", "gm_ObjInflictTargetAffliction:esi", "gm_ObjSetBuildingFlag0x1000:entry", "gm_ObjSetBuildingFlag0x2000:r", "gm_UseSmokeOrUnkendunkEffect:pkt"]
@@ -1999,6 +2002,26 @@ access_views = true
 tables = ["d2_Controls", "g_00f8f080"]
 seed_locals = ["d2_RenderAllElements:ent", "d2_DrawValueGauge:elem"]
 table_struct_types = ["D2_CONTROL_TL"]
+
+[records.d2_control_gold.field_names]
+"0x0" = "id"
+"0x4" = "used"
+"0xc" = "data"
+"0x10" = "x"
+"0x12" = "y"
+"0x14" = "width"
+"0x16" = "height"
+"0x18" = "kind"
+"0x1c" = "mode"
+"0x1e" = "clip_left"
+"0x20" = "clip_right"
+"0x22" = "clip_top"
+"0x24" = "clip_bottom"
+"0x30" = "parent"
+"0x3c" = "hidden"
+"0x70" = "scale"
+"0x74" = "font"
+"0x1c0" = "flags"
 
 [records.d2_window_gold]
 struct_name = "D2_WINDOW_GOLD"

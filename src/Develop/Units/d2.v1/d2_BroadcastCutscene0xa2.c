@@ -1,15 +1,14 @@
-#include <string.h>
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_03.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_03.h"
+
+#include <string.h>
 #pragma intrinsic(memset)
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-
 #define HOUSES 768
-
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* gm_CityEntity;
@@ -50,8 +49,8 @@ void d2_BroadcastCutscene0xa2(char* p)
 	msg[0x26] = 0xa2;
 	((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
 	msg[0x30] = 2;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_c = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_34 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_c = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_34 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[e->slot_index.u16].entity_id;
 	((CM_CUTSCENE_PACKET_03*) msg)->f_38 = ((ENTITY_SLOT*) par)->entity_id.s32;
 	msg[0x7c] = 9;
 	for (i = 0; i < 16; i++) {
@@ -79,15 +78,16 @@ void d2_BroadcastCutscene0xa2(char* p)
 		if (n >= 4) {
 			break;
 		}
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == ((char *) e)) {
-			((int*) (msg + 0xc0))[n] = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+			(*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].ptr_16c) == ((char*) e)) {
+			((int*) (msg + 0xc0))[n] = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id;
 			n++;
 		}
 	}
-	((CM_CUTSCENE_PACKET_03*) msg)->f_18 = (*(int*)&gm_GameTime);
-	((CM_CUTSCENE_PACKET_03*) msg)->f_1c = (*(int*)&gm_GameTimeHour);
-	((CM_CUTSCENE_PACKET_03*) msg)->f_20 = gm_GameTimeSliceDword;
-	((CM_CUTSCENE_PACKET_03*) msg)->f_24 = gm_GameTimeTailWord;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_18 = (*(int*) &gm_GameTime);
+	((CM_CUTSCENE_PACKET_03*) msg)->game_time_hour = (*(int*) &gm_GameTimeHour);
+	((CM_CUTSCENE_PACKET_03*) msg)->game_time_slice_dword = gm_GameTimeSliceDword;
+	((CM_CUTSCENE_PACKET_03*) msg)->game_time_tail_word = gm_GameTimeTailWord;
 	gm_AddTime(msg + 0x18, 0, 0xf, 0);
 	cm_EnqueueStagedPacket(msg);
 }

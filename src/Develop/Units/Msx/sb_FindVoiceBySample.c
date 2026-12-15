@@ -116,7 +116,8 @@ typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
 
 /* SIZE 0x144 */
 struct SB_SAMPLE_BANK {
-	char pad0[0x134];
+	char bank_name[0x32];
+	char pad32[0x102];
 	int sample_count;
 	SB_BANK_SAMPLE_SLOT* sample_slots;
 	SB_SAMPLE_BANK* next_bank;

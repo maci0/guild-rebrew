@@ -5,23 +5,23 @@
 #pragma pack(push, 1)
 /* SIZE 0x114 */
 typedef struct CM_CUTSCENE_PACKET_03 {
-    unsigned char pad_0[0xc]; /* +0x000 */
-    int f_c; /* +0x00c */
-    unsigned char pad_10[0x4]; /* +0x010 */
-    int f_14; /* +0x014 */
-    int f_18; /* +0x018 */
-    int f_1c; /* +0x01c */
-    int f_20; /* +0x020 */
-    short f_24; /* +0x024 */
-    unsigned char pad_26[0xe]; /* +0x026 */
-    int f_34; /* +0x034 */
-    int f_38; /* +0x038 */
-    unsigned char pad_3c[0xc4]; /* +0x03c */
-    int f_100; /* +0x100 */
-    int f_104; /* +0x104 */
-    int f_108; /* +0x108 */
-    int f_10c; /* +0x10c */
-    unsigned char pad_110[0x4]; /* +0x110 */
+	unsigned char pad_0[0xc];   /* +0x000 */
+	int f_c;                    /* +0x00c */
+	unsigned char pad_10[0x4];  /* +0x010 */
+	int f_14;                   /* +0x014 */
+	int f_18;                   /* +0x018 */
+	int game_time_hour;         /* +0x01c */
+	int game_time_slice_dword;  /* +0x020 */
+	short game_time_tail_word;  /* +0x024 */
+	unsigned char pad_26[0xe];  /* +0x026 */
+	int f_34;                   /* +0x034 */
+	int f_38;                   /* +0x038 */
+	unsigned char pad_3c[0xc4]; /* +0x03c */
+	int f_100;                  /* +0x100 */
+	int f_104;                  /* +0x104 */
+	int f_108;                  /* +0x108 */
+	int f_10c;                  /* +0x10c */
+	unsigned char pad_110[0x4]; /* +0x110 */
 } CM_CUTSCENE_PACKET_03;
 #pragma pack(pop)
 

@@ -10,12 +10,12 @@ typedef struct CM_CUTSCENE_PACKET_07 {
 	unsigned char pad_10[0x4]; /* +0x010 */
 	int f_14;                  /* +0x014 */
 	int f_18;                  /* +0x018 */
-	int f_1c;                  /* +0x01c */
-	int f_20;                  /* +0x020 */
+	int game_time_hour;        /* +0x01c */
+	int game_time_slice_dword; /* +0x020 */
 	union {                    /* +0x024 */
 		short s16;
 		unsigned short u16;
-	} f_24;
+	} game_time_tail_word;
 	unsigned char pad_26[0xe];  /* +0x026 */
 	int f_34;                   /* +0x034 */
 	int f_38;                   /* +0x038 */

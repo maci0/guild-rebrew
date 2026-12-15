@@ -11,7 +11,6 @@ int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-
 /* ADDRESS: GOLD 0x004bb150 */
 /* ADDRESS: GOLDTL 0x004bb540 */
 /* ADDRESS: GOLDDE 0x004a95b0 */
@@ -28,7 +27,7 @@ int gm_HandleMsgGrantPercentWealth(void* record)
 	if (p == 0) {
 		return 1;
 	}
-	if (p->f_2c.s32 == 0) {
+	if (p->affliction_flags.s32 == 0) {
 		return 0x400;
 	}
 	n = gm_RandomMod(4) & 0xffff;
@@ -37,8 +36,7 @@ int gm_HandleMsgGrantPercentWealth(void* record)
 	r = (((double) n * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7, r);
 	len = strlen(buf);
-	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf,
-	    0x100 < len, 0x603, 0);
+	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0x100 < len, 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) record, gm_ActiveTownIndex, r);
 	return 0;
 }

@@ -128674,3 +128674,58 @@ kind = "STRING"
 note = "Original NUL-terminated string identified by its contents. No standalone source storage."
 updated_by = "data"
 updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x006623d4"]
+storage_kind = "import"
+type = "void (__stdcall *)(int, int)"
+name = "imp_AIL_set_sample_playback_rate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_playback_rate@8; PE IAT slot, linker/loader owns four bytes"
+updated_by = "data"
+updated_at = "2026-12-15T03:57:29+00:00"
+
+["GOLDTL.0x006623d8"]
+storage_kind = "import"
+type = "int (__stdcall *)(int)"
+name = "imp_AIL_sample_playback_rate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_sample_playback_rate@4; PE IAT slot, linker/loader owns four bytes"
+updated_by = "data"
+updated_at = "2026-12-15T03:57:29+00:00"
+
+["GOLDTL.0x006623e0"]
+storage_kind = "import"
+type = "int (__stdcall *)(int)"
+name = "imp_AIL_sample_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_sample_volume@4; PE IAT slot, linker/loader owns four bytes"
+updated_by = "data"
+updated_at = "2026-12-15T03:57:29+00:00"
+
+["GOLDTL.0x006623e8"]
+storage_kind = "import"
+type = "int (__stdcall *)(int)"
+name = "imp_AIL_sample_pan"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_sample_pan@4; PE IAT slot, linker/loader owns four bytes"
+updated_by = "data"
+updated_at = "2026-12-15T03:57:29+00:00"
+
+["GOLDTL.0x006623f0"]
+storage_kind = "import"
+type = "int (__stdcall *)(int)"
+name = "imp_AIL_sample_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_sample_loop_count@4; PE IAT slot, linker/loader owns four bytes"
+updated_by = "data"
+updated_at = "2026-12-15T03:57:29+00:00"

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+
 #include <string.h>
 
 typedef struct Msg {
@@ -13,10 +14,10 @@ typedef struct Msg {
 /* SIZE 0x18 */
 
 typedef struct Slot {
-	int id;
-	int a;
-	int b;
-	char* item;
+	int special_object_id;
+	int availability_value;
+	int object_entity_id;
+	char* object_instance;
 } Slot;
 
 typedef struct Counts {
@@ -46,17 +47,19 @@ int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, Msg* out1,
 	if (busy == 0) {
 		memset(&slot, 0, sizeof(slot));
 		if (*(int*) (entity + 0x2c) != 0) {
-			slot.id = 0x17e;
-		} else if (gm_RandomMod(3) == 0) {
-			slot.id = 0x175;
-		} else {
+			slot.special_object_id = 0x17e;
+		}
+		else if (gm_RandomMod(3) == 0) {
+			slot.special_object_id = 0x175;
+		}
+		else {
 			return 0;
 		}
 		gm_CheckEntityObjectSlots(entity, 1, &slot, &cnt);
 		if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 1) {
 			if (cnt.total < 6 && cnt.free == 0) {
 				a.type = 2;
-				a.a = slot.id;
+				a.a = slot.special_object_id;
 				a.b = 1;
 				a.f = 0.05f;
 				b.type = 7;
@@ -72,7 +75,7 @@ int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, Msg* out1,
 			if (cnt.free != 0) {
 				a.a = -1;
 				a.b = -1;
-				b.a = slot.b;
+				b.a = slot.object_entity_id;
 				b.type = 1;
 				b.b = 1;
 				a.type = 0;

@@ -1,10 +1,8 @@
-#include <string.h>
-
 #include "Develop/client_types.h"
 
+#include <string.h>
 
 /* SIZE 0xe */
-
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -22,7 +20,6 @@ struct PACKED_DATE_MSG {
 };
 /* SIZE 0xc */
 
-
 /* ADDRESS: GOLD 0x004bb250 */
 /* ADDRESS: GOLDTL 0x004bb640 */
 /* ADDRESS: GOLDDE 0x004a96b0 */
@@ -34,10 +31,12 @@ int gm_HandlePostSpouseSeasonMsg(int* a1)
 	ENTITY_SLOT* entity;
 
 	entity = gm_LookupEntityRecordById(a1[0]);
-	if (entity == 0)
+	if (entity == 0) {
 		return 1;
-	if (entity->f_2c.s32 == 0)
+	}
+	if (entity->affliction_flags.s32 == 0) {
 		return 0x400;
+	}
 	st = (*&gm_GameTime);
 	gm_PackGameTime(&st, &d);
 	io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_GetSeasonFromDate(&d) + 0x4c);

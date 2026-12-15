@@ -1,12 +1,13 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 typedef struct Slot {
-	int id;
-	int a;
-	int b;
-	char* item;
+	int special_object_id;
+	int availability_value;
+	int object_entity_id;
+	char* object_instance;
 } Slot;
 
 typedef struct Counts {
@@ -42,7 +43,6 @@ typedef struct Rec18 {
 	char pad9[0xf];
 } Rec18;
 
-
 int gm_RandomMod(unsigned short n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
@@ -72,18 +72,18 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 		return 0;
 	}
 	memset(slot, 0, sizeof(slot));
-	slot[0].id = 0x155;
-	slot[1].id = 0x15d;
-	slot[2].id = 0x157;
-	slot[3].id = 0x15f;
-	slot[4].id = 0x159;
-	slot[5].id = 0x165;
-	slot[6].id = 0x166;
-	slot[7].id = 0x16b;
-	slot[8].id = 0x170;
-	slot[9].id = 0x167;
-	slot[10].id = 0x229;
-	slot[11].id = 0x2b6;
+	slot[0].special_object_id = 0x155;
+	slot[1].special_object_id = 0x15d;
+	slot[2].special_object_id = 0x157;
+	slot[3].special_object_id = 0x15f;
+	slot[4].special_object_id = 0x159;
+	slot[5].special_object_id = 0x165;
+	slot[6].special_object_id = 0x166;
+	slot[7].special_object_id = 0x16b;
+	slot[8].special_object_id = 0x170;
+	slot[9].special_object_id = 0x167;
+	slot[10].special_object_id = 0x229;
+	slot[11].special_object_id = 0x2b6;
 	gm_CheckEntityObjectSlots(entity, 12, slot, &cnt);
 	total = cnt.total;
 	free = cnt.free;
@@ -97,7 +97,8 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 		if (free != 0) {
 			goto pick_used;
 		}
-	} else {
+	}
+	else {
 		if (free != 0) {
 			goto pick_used;
 		}
@@ -106,20 +107,23 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 	{
 		if (!amt_GetRoleTemplate(((Ent*) entity)->x166, &q)) {
 			i = 7;
-		} else {
+		}
+		else {
 			if (q.x8 < 4) {
 				i = 0;
-			} else if (q.x8 < 7) {
+			}
+			else if (q.x8 < 7) {
 				i = 2;
-			} else {
+			}
+			else {
 				i = 4;
 			}
 		}
-		while (slot[i].a != 0) {
+		while (slot[i].availability_value != 0) {
 			i = (i + 1) % 12;
 		}
 		b.type = 2;
-		b.a = slot[i].id;
+		b.a = slot[i].special_object_id;
 		b.b = 1;
 		b.f = 0.05f;
 		a.type = 7;
@@ -134,11 +138,11 @@ int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* o
 	}
 pick_used:
 	i = gm_RandomMod(12) & 0xffff;
-	while (slot[i].a < 1) {
+	while (slot[i].availability_value < 1) {
 		i = (i + 1) % 12;
 	}
 	a.type = 1;
-	a.a = slot[i].b;
+	a.a = slot[i].object_entity_id;
 	a.b = 1;
 	b.type = 0;
 	b.a = -1;
@@ -154,7 +158,8 @@ pick_used:
 		b.type = 7;
 		b.a = ((Ent*) gm_EntitySlotTable)[picked].x4;
 		b.b = -1;
-	} else if (i == 10) {
+	}
+	else if (i == 10) {
 		int mask;
 		unsigned short picked;
 		mask = (((Ent*) entity)->x9 == 1 ? 2 : 1) | 0xf00500;
@@ -164,7 +169,8 @@ pick_used:
 		b.type = 7;
 		b.a = ((Ent*) gm_EntitySlotTable)[picked].x4;
 		b.b = -1;
-	} else if (i == 8) {
+	}
+	else if (i == 8) {
 		r = ai_SelectBestMethod(k, ((Ent*) entity)->id, 3, &a, &b);
 		if (r != 0) {
 			*out1 = a;

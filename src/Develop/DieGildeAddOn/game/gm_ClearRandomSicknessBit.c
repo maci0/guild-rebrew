@@ -20,16 +20,16 @@ int gm_ClearRandomSicknessBit(ENTITY_SLOT* o)
 	has[1] = 0;
 	has[2] = 0;
 	has[3] = 0;
-	if ((o->f_2c.u32 & 0xe0000) > 0) {
+	if ((o->affliction_flags.u32 & 0xe0000) > 0) {
 		has[0] = 1;
 	}
-	if ((o->f_2c.u32 & 0x700000) > 0) {
+	if ((o->affliction_flags.u32 & 0x700000) > 0) {
 		has[1] = 1;
 	}
-	if ((o->f_2c.u32 & 0x1800000) > 0) {
+	if ((o->affliction_flags.u32 & 0x1800000) > 0) {
 		has[2] = 1;
 	}
-	if ((o->f_2c.u32 & 0xf00) > 0) {
+	if ((o->affliction_flags.u32 & 0xf00) > 0) {
 		has[3] = 1;
 	}
 	i = gm_RandomMod(4);
@@ -45,22 +45,25 @@ int gm_ClearRandomSicknessBit(ENTITY_SLOT* o)
 	if (idx == -1) {
 		return 0;
 	}
-	f = o->f_2c.u32;
+	f = o->affliction_flags.u32;
 	if (idx == 0) {
 		f &= ~0xe0000;
 		result = 6;
-	} else if (idx == 1) {
+	}
+	else if (idx == 1) {
 		f &= ~0x700000;
 		result = 7;
-	} else if (idx == 2) {
+	}
+	else if (idx == 2) {
 		f &= ~0x1800000;
 		result = 8;
-	} else if (idx == 3) {
+	}
+	else if (idx == 3) {
 		f &= ~0xf00;
 		result = 3;
 	}
 	flags = f;
-	cm_BeginPacketFieldDelta((char *) o, o->entity_id.s32);
+	cm_BeginPacketFieldDelta((char*) o, o->entity_id.s32);
 	cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
 	cm_RequestChangeAttribute();
 	return result;

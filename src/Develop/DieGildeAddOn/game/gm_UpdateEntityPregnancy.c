@@ -1,12 +1,10 @@
-#include <string.h>
-
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
+#include <string.h>
 extern int gm_QueuedCommandCount;
 extern float gm_PregnancyAgeWeights[];
 
@@ -59,7 +57,11 @@ void gm_UpdateEntityPregnancy(char* entity)
 
 	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (entity + 0x5c));
 	if (*(float*) (entity + 0x7c) > 1.0f) {
-		cm_RequestChangeFloat(*(unsigned int*) (entity + 4), 0x7c, gm_RandomFloat01() * -0.5f - *(float*) (entity + 0x7c));
+		cm_RequestChangeFloat(
+			*(unsigned int*) (entity + 4),
+			0x7c,
+			gm_RandomFloat01() * -0.5f - *(float*) (entity + 0x7c)
+		);
 		gm_QueuedCommandCount++;
 		if (ent == 0) {
 			return;
@@ -75,12 +77,13 @@ void gm_UpdateEntityPregnancy(char* entity)
 		handle = *(int*) (entity + 0x170);
 		if (handle != 0) {
 			id = *(int*) (handle + 1);
-		} else {
+		}
+		else {
 			id = -1;
 		}
 		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
 			count = 0;
-			p = ((char *) ent) + 0x68;
+			p = ((char*) ent) + 0x68;
 			for (i = 0; i < 4; i++) {
 				if (*(int*) p != -1) {
 					count++;
@@ -92,13 +95,16 @@ void gm_UpdateEntityPregnancy(char* entity)
 			}
 			if (ent->current_building.s32 != 0) {
 				id = *(int*) (ent->current_building.s32 + 1);
-			} else if (handle != 0) {
+			}
+			else if (handle != 0) {
 				id = *(int*) (handle + 1);
-			} else {
+			}
+			else {
 				id = -1;
 			}
 			other = ent;
-		} else if (entity[2] == 6 || entity[2] == 7) {
+		}
+		else if (entity[2] == 6 || entity[2] == 7) {
 			count = 0;
 			p = entity + 0x68;
 			for (i = 0; i < 4; i++) {
@@ -112,9 +118,11 @@ void gm_UpdateEntityPregnancy(char* entity)
 			}
 			if (handle != 0) {
 				id = *(int*) (handle + 1);
-			} else if (ent->current_building.s32 != 0) {
+			}
+			else if (ent->current_building.s32 != 0) {
 				id = *(int*) (ent->current_building.s32 + 1);
-			} else {
+			}
+			else {
 				id = -1;
 			}
 			other = entity;
@@ -135,17 +143,17 @@ void gm_UpdateEntityPregnancy(char* entity)
 			memset(pkt, 0, 0x114);
 			id = ((ENTITY_SLOT*) other)->entity_id.s32;
 			((CM_CUTSCENE_PACKET_07*) pkt)->f_18 = t.unit_0;
-			((CM_CUTSCENE_PACKET_07*) pkt)->f_1c = *(int*) ((char*) &t + 4);
+			((CM_CUTSCENE_PACKET_07*) pkt)->game_time_hour = *(int*) ((char*) &t + 4);
 			((CM_CUTSCENE_PACKET_07*) pkt)->f_c = id;
 			((CM_CUTSCENE_PACKET_07*) pkt)->f_34 = id;
 			id = *(int*) (handle + 4);
-			((CM_CUTSCENE_PACKET_07*) pkt)->f_20 = *(int*) ((char*) &t + 8);
+			((CM_CUTSCENE_PACKET_07*) pkt)->game_time_slice_dword = *(int*) ((char*) &t + 8);
 			pkt[8] = 7;
 			pkt[0x26] = 0xa0;
 			((CM_CUTSCENE_PACKET_07*) pkt)->f_14 = -1;
 			pkt[0x30] = 2;
 			((CM_CUTSCENE_PACKET_07*) pkt)->f_38 = id;
-			((CM_CUTSCENE_PACKET_07*) pkt)->f_24.u16 = *(unsigned short*) ((char*) &t + 12);
+			((CM_CUTSCENE_PACKET_07*) pkt)->game_time_tail_word.u16 = *(unsigned short*) ((char*) &t + 12);
 			cm_BeginPacketFieldDelta(handle, id);
 			cm_AppendPacketFieldDelta(1, 1, 2, &mode);
 			cm_RequestChangeAttribute();
@@ -173,7 +181,7 @@ void gm_UpdateEntityPregnancy(char* entity)
 		}
 		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
 			extra = 0;
-			for (i = 3, p = ((char *) ent) + 0x68; i < 8; i++, p += 4) {
+			for (i = 3, p = ((char*) ent) + 0x68; i < 8; i++, p += 4) {
 				if (*(int*) p != -1) {
 					e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) p);
 					if (e->entity_state.c == 6 || e->entity_state.c == 7 || e->entity_state.c == 5) {
