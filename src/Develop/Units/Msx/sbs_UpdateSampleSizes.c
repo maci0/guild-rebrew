@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <string.h>
 
@@ -18,7 +20,7 @@ int sbs_UpdateSampleSizes(char* lang)
 
 	if (sbs_BankManager != 0) {
 		s = sbs_GetFirstRootSample(name, 0x100);
-		*(int*) (sbs_BankManager + 0x34) = 0;
+		((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes = 0;
 		while (s != 0) {
 			p = strstr(name, "%lang");
 			if (p != 0) {
@@ -26,16 +28,16 @@ int sbs_UpdateSampleSizes(char* lang)
 				strcat(name, lang);
 				strcat(name, s + (p - name) + 5);
 			}
-			*(int*) (s + 0x100) = sbs_GetFileSize(name);
-			if (*(int*) (s + 0x100) == 0) {
+			((SBS_SAMPLE_ENTRY*) s)->file_size_bytes = sbs_GetFileSize(name);
+			if (((SBS_SAMPLE_ENTRY*) s)->file_size_bytes == 0) {
 				return -1;
 			}
-			*(int*) (sbs_BankManager + 0x34) += *(int*) (s + 0x100);
+			((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes += ((SBS_SAMPLE_ENTRY*) s)->file_size_bytes;
 			s = sbs_GetNextSample(s, name, 0x100);
 		}
 		for (v = sbs_GetFirstSet(vname, 0x100); v != 0; v = sbs_GetNextSet(v, vname, 0x100)) {
 			s = sbs_GetFirstSetSample(vname, name, 0x100);
-			*(int*) (v + 0x34) = 0;
+			((SBS_SET_RECORD*) v)->total_sample_file_bytes = 0;
 			while (s != 0) {
 				p = strstr(name, "%lang");
 				if (p != 0) {
@@ -43,12 +45,13 @@ int sbs_UpdateSampleSizes(char* lang)
 					strcat(name, lang);
 					strcat(name, s + (p - name) + 5);
 				}
-				*(int*) (s + 0x100) = sbs_GetFileSize(name);
-				if (*(int*) (s + 0x100) == 0) {
+				((SBS_SAMPLE_ENTRY*) s)->file_size_bytes = sbs_GetFileSize(name);
+				if (((SBS_SAMPLE_ENTRY*) s)->file_size_bytes == 0) {
 					return -1;
 				}
-				*(int*) (sbs_BankManager + 0x34) += *(int*) (s + 0x100);
-				*(int*) (v + 0x34) += *(int*) (s + 0x100);
+				((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes +=
+					((SBS_SAMPLE_ENTRY*) s)->file_size_bytes;
+				((SBS_SET_RECORD*) v)->total_sample_file_bytes += ((SBS_SAMPLE_ENTRY*) s)->file_size_bytes;
 				s = sbs_GetNextSample(s, name, 0x100);
 			}
 		}

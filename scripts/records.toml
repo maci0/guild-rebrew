@@ -2292,3 +2292,25 @@ seed_params = ["cm_ExRemoveCutsceneParticipant:0"]
 "0x0" = "command_id"
 "0x10" = "cutscene_id"
 "0x14" = "participant_id"
+
+
+# Inferred packet view: command ID 0x13 dispatches to cm_ExMoveObjekt.
+[records.cm_move_object_cmd]
+struct_name = "CM_MOVE_OBJECT_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_locals = ["cm_RequestMoveObjekt:buf"]
+seed_params = ["cm_ExMoveObjekt:0"]
+
+[records.cm_move_object_cmd.field_records]
+
+[records.cm_move_object_cmd.field_names]
+"0x0" = "command_id"
+"0x10" = "destination_owner_id"
+"0x14" = "source_owner_id"
+"0x18" = "object_id"

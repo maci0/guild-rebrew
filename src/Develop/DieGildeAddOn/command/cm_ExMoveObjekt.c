@@ -1,11 +1,11 @@
+#include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
 /* ADDRESS: GOLD 0x004c7c30 */
 /* ADDRESS: GOLDTL 0x004c87d0 */
 /* ADDRESS: GOLDDE 0x004b5fb0 */
-int cm_ExMoveObjekt(char* command, char* result)
+int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 {
 	char* dyn;
 	char* stat;
@@ -15,8 +15,8 @@ int cm_ExMoveObjekt(char* command, char* result)
 	OBJECT_INSTANCE* prev;
 	int key;
 
-	*(int*) (command + 0x14) = cm_ResolveSpecialEntityId((int) command, *(int*) (command + 0x14));
-	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), *(int*) (command + 0x14)) == 0) {
+	command->source_owner_id = cm_ResolveSpecialEntityId((int) command, command->source_owner_id);
+	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->source_owner_id) == 0) {
 		return 1;
 	}
 	if (dyn != 0) {
@@ -28,8 +28,9 @@ int cm_ExMoveObjekt(char* command, char* result)
 	else {
 		src = (char**) (stat + 0x178);
 	}
-	*(int*) (command + 0x10) = cm_ResolveSpecialEntityId((int) command, *(int*) (command + 0x10));
-	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), *(int*) (command + 0x10)) == 0) {
+	command->destination_owner_id = cm_ResolveSpecialEntityId((int) command, command->destination_owner_id);
+	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->destination_owner_id) ==
+		0) {
 		return 1;
 	}
 	if (dyn != 0) {
@@ -41,8 +42,8 @@ int cm_ExMoveObjekt(char* command, char* result)
 	else {
 		dst = (char**) (stat + 0x178);
 	}
-	key = cm_ResolveSpecialEntityId((int) command, *(int*) (command + 0x18));
-	*(int*) (command + 0x18) = key;
+	key = cm_ResolveSpecialEntityId((int) command, command->object_id);
+	command->object_id = key;
 	prev = 0;
 	for (exist = (OBJECT_INSTANCE*) *src; exist != 0; exist = (OBJECT_INSTANCE*) exist->next) {
 		if (exist->entity_id.s32 == key) {
@@ -59,7 +60,7 @@ int cm_ExMoveObjekt(char* command, char* result)
 	if (exist == 0) {
 		return 1;
 	}
-	exist->f_6.s32 = *(int*) (command + 0x10);
+	exist->f_6.s32 = command->destination_owner_id;
 	exist->next = *dst;
 	*dst = (char*) exist;
 	if (result != 0) {
