@@ -632608,30 +632608,30 @@ name = "d2_CreateTutorialChapter3"
 symbol = "_d2_CreateTutorialChapter3"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 96.53751
+similarity = 96.949711
 blocker = "inline-asm block-fill prelude inherited from GOLDTL twin (codegen-walls 6b): no msvc6 C spelling emits it"
 
 ["GOLD.0x00579830".verification]
-source_hash = "76902d681577b45c7b5e9bf33f2e7e211e2829343a8108bd17560eb8dd3d9ac6"
+source_hash = "3ad1f4bceeb950bae17ad6bfe7bdd3190e07360f0c7fc8365b5042e0ae68ed37"
 reference_hash = "33d613b730b120cc7f7b21bda6b0dded670c4aca8764dd9bdbb454850319c68c"
 reference_size = "5377"
-headers_hash = "5024472c3f6682c9ac2d64cdf9d068fcd0423bf5c5289790c44cec854f830281"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "08295805f7055a016273fd01388797d1aa56a0cd58152ecd62832079fedc8440"
+compiler_hash = "2da926e259ffd0a6d82a95622eec31741d4300a6fc053504b65f0ebb222e03d4"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x579830"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "ef74590177c85e9c6cab6f864f519bb3ea3bfd252f243bfbd95efe87749e9a10"
-aligned_pairs = 1171
+input_hash = "9d4eee0c73863cbdd366215f59b514234d50fb0fd573abaa9f2954ecbb07b445"
+aligned_pairs = 1176
 target_instructions = 1213
 candidate_instructions = 1213
-hunks = 24
-similarity = 96.53751
-writer = "verify"
+hunks = 21
+similarity = 96.949711
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-15T13:11:43+00:00"
 
 [["GOLD.0x00579830".binding_history]]
 action = "retire"
