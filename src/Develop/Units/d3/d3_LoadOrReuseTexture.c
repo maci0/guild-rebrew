@@ -22,9 +22,9 @@ typedef struct D3_TEXTURE_REUSE_RECORD {
 	unsigned char b4 : 1;
 	unsigned char disable_mip_skip : 1;
 	unsigned char b67 : 2;
-	unsigned char field55 : 5; /* 0x55 */
+	unsigned char high_control_bits : 5; /* 0x55 */
 	unsigned char x55 : 3;
-	unsigned char field56 : 5; /* 0x56 */
+	unsigned char frame_delay_control : 5; /* 0x56 */
 	unsigned char x56 : 3;
 	char pad57;                          /* 0x57 */
 	unsigned int style_key;              /* 0x58 */
@@ -100,8 +100,9 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		while (texture_index < d3_TextureBankCount) {
 			if (candidate->reference_count > 0) {
 				if (strcmp(name, candidate->name) == 0 && *&candidate->style_key == *(unsigned int*) &style &&
-					candidate->b0 == flag_bit_0 && candidate->b4 == c26 && candidate->field56 == control_low_nibble &&
-					candidate->field55 == control_high_nibble && candidate->b3 == flag_bit_1 &&
+					candidate->b0 == flag_bit_0 && candidate->b4 == c26 &&
+					candidate->frame_delay_control == control_low_nibble &&
+					candidate->high_control_bits == control_high_nibble && candidate->b3 == flag_bit_1 &&
 					candidate->field5e == flag_bits_2_to_5) {
 					existing_texture = candidate;
 					break;
@@ -147,8 +148,8 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		t->repeated_color_byte = ((unsigned int) (style.color_byte) << 8 | style.color_byte) << 8 | style.color_byte;
 		t->b0 = flag_bit_0;
 		t->b4 = c26;
-		t->field56 = control_low_nibble;
-		t->field55 = control_high_nibble;
+		t->frame_delay_control = control_low_nibble;
+		t->high_control_bits = control_high_nibble;
 		t->b3 = flag_bit_1;
 		t->is_alias = 1;
 		t->dxt = existing_texture->dxt;
@@ -203,8 +204,8 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		t->repeated_color_byte = ((unsigned int) (style.color_byte) << 8 | style.color_byte) << 8 | style.color_byte;
 		t->b4 = c26;
 		t->b0 = flag_bit_0;
-		t->field55 = control_high_nibble;
-		t->field56 = control_low_nibble;
+		t->high_control_bits = control_high_nibble;
+		t->frame_delay_control = control_low_nibble;
 		t->b3 = flag_bit_1;
 		t->is_alias = 0;
 		t->dxt = (strstr(upper_name, "_NM") != 0);

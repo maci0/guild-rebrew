@@ -104,9 +104,9 @@ typedef struct D3_ANIMATED_TEXTURE_RECORD {
 	unsigned char b4 : 1;
 	unsigned char b5 : 1;
 	unsigned char b67 : 2;
-	unsigned char field55 : 5; /* 0x55 */
+	unsigned char high_control_bits : 5; /* 0x55 */
 	unsigned char x55 : 3;
-	unsigned char field56 : 5; /* 0x56 */
+	unsigned char frame_delay_control : 5; /* 0x56 */
 	unsigned char x56 : 3;
 	char pad57;                          /* 0x57 */
 	unsigned int id;                     /* 0x58 */

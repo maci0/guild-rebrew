@@ -18,7 +18,9 @@ typedef struct D3_TEXTURE_TL {
 		void** vpp;
 	} texture_handle;
 	char texture_flags;                  /* +0x054 */
-	unsigned char pad_55[0x3];           /* +0x055 */
+	unsigned char high_control_bits;     /* +0x055 */
+	unsigned char frame_delay_control;   /* +0x056 */
+	unsigned char pad_57;                /* +0x057 */
 	unsigned int style_key;              /* +0x058 */
 	unsigned char animation_frame_count; /* +0x05c */
 	unsigned char animation_frame_index; /* +0x05d */

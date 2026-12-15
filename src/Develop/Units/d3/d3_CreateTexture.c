@@ -60,7 +60,7 @@ int* d3_CreateTexture(
 	p[0x11] = (texSize * texSize - 1) | (texSize - 1);
 	p[0x13] = 0;
 	((D3_TEXTURE_TL*) p)->style_key = colorKey;
-	p[0x14] = 0;
+	((D3_TEXTURE_TL*) p)->texture_handle.s32 = 0;
 	g = ((unsigned char*) &colorKey)[1];
 	((D3_TEXTURE_TL*) p)->repeated_color_byte = (g << 8 | g) << 8 | g;
 	p[0x17] = 0;
@@ -68,7 +68,8 @@ int* d3_CreateTexture(
 	((D3_TEXTURE_TL*) p)->animation_group_id = -1;
 	((D3_TEXTURE_TL*) p)->reference_count = 1;
 	b = ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
-	((unsigned char*) p)[0x56] = (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
+	((D3_TEXTURE_TL*) p)->frame_delay_control =
+		(((((D3_TEXTURE_TL*) p)->frame_delay_control ^ frameDelay) & 0x1f) ^ ((D3_TEXTURE_TL*) p)->frame_delay_control);
 	((unsigned char*) p)[0x54] = (((((noMipmaps == 0) * 4) ^ b) & 4) ^ b);
 	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
