@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 
 void d3snd_Shutdown(void);
@@ -9,7 +9,6 @@ void d3sndw_Shutdown(void);
 void txt_ReleaseTextBanks(void);
 void ahm_FreeAlchemyPrototypes(void);
 void cm_InitCommandQueuePool(void);
-
 
 /* The inventory entry also holds two more functions:
  * 0x538220 (47 bytes) and the window procedure at 0x538250. */
