@@ -6768,3 +6768,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	SERVER.0x10025688	g_const_2	gm_InitialExtraTraitBias	inferred	high	SERVERDE.0x100246b0	gm_AllocSpieler adds this value to both extra-trait random draws before scaling.
 2026-12-16	SERVER.0x10025808	g_dynasty_initial_trait_offset	gm_DynastyInitialAttributeBase	inferred	high	SERVERDE.0x10024828	InitNewDynastyEntity adds this base when initializing five attribute bytes.
 2026-12-16	SERVER.0x10025818	g_player_trait_ranges	gm_InitialTraitRanges	inferred	high	SERVERDE.0x10024838	gm_AllocSpieler interpolates fourteen min/max pairs in the chosen profile row.
+2026-12-16	SERVER.0x10030b94	g_query_filter_max_id	gm_ObjectQueryIdFilter	inferred	high	SERVERDE.0x1002dcec	Query tag 0 sets an exact ID to match, with 0x7fff disabling the filter.
+2026-12-16	SERVER.0x10030b98	g_query_filter_owner	gm_ObjectQueryOwnerFilter	inferred	high	SERVERDE.0x1002dcf0	Query tag 1 selects the owner field at object offset +2.
+2026-12-16	SERVER.0x10030b9c	g_query_filter_type	gm_ObjectQueryTypeFilter	inferred	high	SERVERDE.0x1002dcf4	Query tag 3 filters on the type returned by gm_GetEntityType.

@@ -12305,10 +12305,10 @@ spiel.c.obj : error LNK2001: unresolved external symbol _g_query_flag1
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_QueryFilterState
 gm_FindNextQueryItem.c.obj : error LNK2001: unresolved external symbol _gm_QueryFilterState
 gm_QueryEntities.c.obj : error LNK2001: unresolved external symbol _gm_QueryFilterState
-spiel.c.obj : error LNK2001: unresolved external symbol _g_query_filter_owner
-spiel.c.obj : error LNK2001: unresolved external symbol _g_query_filter_max_id
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ObjectQueryOwnerFilter
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ObjectQueryIdFilter
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_flag3
-spiel.c.obj : error LNK2001: unresolved external symbol _g_query_filter_type
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ObjectQueryTypeFilter
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_count
 spiel.c.obj : error LNK2001: unresolved external symbol _g_dispatch_table_b
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_match_count

@@ -9659,10 +9659,10 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _g_active_player_coun
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_half
 spiel.c.obj : error LNK2001: unresolved external symbol _g_dispatch_table_a
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_flag1
-spiel.c.obj : error LNK2001: unresolved external symbol _g_query_filter_owner
-spiel.c.obj : error LNK2001: unresolved external symbol _g_query_filter_max_id
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ObjectQueryOwnerFilter
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ObjectQueryIdFilter
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_flag3
-spiel.c.obj : error LNK2001: unresolved external symbol _g_query_filter_type
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_ObjectQueryTypeFilter
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_count
 spiel.c.obj : error LNK2001: unresolved external symbol _g_dispatch_table_b
 spiel.c.obj : error LNK2001: unresolved external symbol _g_query_match_count

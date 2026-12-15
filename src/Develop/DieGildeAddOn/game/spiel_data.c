@@ -284,11 +284,11 @@ short gm_FilterBuildingSlot = 0x7fff;
 
 unsigned char gm_FilterBuildingCategory = 0xff;
 
-int g_query_filter_max_id = 0x7fff;
+int gm_ObjectQueryIdFilter = 0x7fff;
 
-int g_query_filter_owner = -1;
+int gm_ObjectQueryOwnerFilter = -1;
 
-unsigned short g_query_filter_type = 0xffff;
+unsigned short gm_ObjectQueryTypeFilter = 0xffff;
 
 unsigned char gm_QueryFilterState = 0xff;
 

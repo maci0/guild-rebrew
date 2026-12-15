@@ -1615,7 +1615,7 @@ void* gm_NextEntityQueryMatch(void)
 	}
 have_depth:
 	while (gm_ObjectQueryVisitedCount < gm_ActiveObjectCount) {
-		filter_type_cache = g_query_filter_type;
+		filter_type_cache = gm_ObjectQueryTypeFilter;
 		if (current == (unsigned short*) 0) {
 			break;
 		}
@@ -1629,15 +1629,15 @@ have_depth:
 		if (gm_ObjectQueryAllowUnfilteredMatch != 0) {
 			is_match = 1;
 		}
-		if (g_query_filter_max_id != 0x7fff) {
+		if (gm_ObjectQueryIdFilter != 0x7fff) {
 			cur_id = *current;
-			if (cur_id != g_query_filter_max_id) {
+			if (cur_id != gm_ObjectQueryIdFilter) {
 				goto lab_nomatch;
 			}
 			is_match = 1;
 		}
-		if (g_query_filter_owner != -1) {
-			if (*(int*) ((char*) current + 2) == g_query_filter_owner) {
+		if (gm_ObjectQueryOwnerFilter != -1) {
+			if (*(int*) ((char*) current + 2) == gm_ObjectQueryOwnerFilter) {
 				is_match = 1;
 			}
 			else {
@@ -1647,7 +1647,7 @@ have_depth:
 		if (filter_type_cache != 0xffff) {
 			unsigned short res;
 			res = gm_GetEntityType((short*) current);
-			filter_type_cache = g_query_filter_type;
+			filter_type_cache = gm_ObjectQueryTypeFilter;
 			if (res == filter_type_cache) {
 				is_match = 1;
 				current = gm_QueryCursor;
@@ -1787,20 +1787,20 @@ void* gm_NextQueryItemMatch(void)
 	}
 	for (;;) {
 		match = gm_ObjectQueryAllowUnfilteredMatch != 0;
-		if (g_query_filter_max_id != 0x7fff) {
-			if (*cur != g_query_filter_max_id) {
+		if (gm_ObjectQueryIdFilter != 0x7fff) {
+			if (*cur != gm_ObjectQueryIdFilter) {
 				goto next;
 			}
 			match = 1;
 		}
-		if (g_query_filter_owner != -1) {
-			if (*(int*) ((char*) cur + 2) != g_query_filter_owner) {
+		if (gm_ObjectQueryOwnerFilter != -1) {
+			if (*(int*) ((char*) cur + 2) != gm_ObjectQueryOwnerFilter) {
 				goto next;
 			}
 			match = 1;
 		}
-		if (g_query_filter_type != 0xffff) {
-			if (gm_GetEntityType((short*) cur) != g_query_filter_type) {
+		if (gm_ObjectQueryTypeFilter != 0xffff) {
+			if (gm_GetEntityType((short*) cur) != gm_ObjectQueryTypeFilter) {
 				goto next;
 			}
 			match = 1;
@@ -1873,9 +1873,9 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 		return (unsigned short*) 0;
 	}
 
-	g_query_filter_max_id = 0x7fff;
-	g_query_filter_owner = 0xffffffff;
-	g_query_filter_type = 0xffff;
+	gm_ObjectQueryIdFilter = 0x7fff;
+	gm_ObjectQueryOwnerFilter = 0xffffffff;
+	gm_ObjectQueryTypeFilter = 0xffff;
 	gm_QueryFilterState = 0xff;
 	gm_ObjectQueryAllowUnfilteredMatch = 0;
 
@@ -1896,16 +1896,16 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 			switch (*(unsigned char*) arg_ptr) {
 			case 0:
 				arg_ptr++;
-				g_query_filter_max_id = *(unsigned short*) arg_ptr;
+				gm_ObjectQueryIdFilter = *(unsigned short*) arg_ptr;
 				break;
 			case 1:
-				g_query_filter_owner = *(arg_ptr + 1);
+				gm_ObjectQueryOwnerFilter = *(arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 2:
 				break;
 			case 3:
-				g_query_filter_type = *(short*) (arg_ptr + 1);
+				gm_ObjectQueryTypeFilter = *(short*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 4:
