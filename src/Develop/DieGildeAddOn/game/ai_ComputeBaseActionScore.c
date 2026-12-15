@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
-
 typedef struct Rate {
 	float f;
 	int x4;
@@ -21,8 +20,15 @@ extern AM_METHOD am_Methods[];
 /* ADDRESS: GOLDTL 0x004a4410 */
 /* ADDRESS: GOLDDE 0x00492e10 */
 /* ADDRESS: GOLD 0x004a49a0 */
-int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, void* actor,
-	int unused, void* firstResult, void* secondResult)
+int ai_ComputeBaseActionScore(
+	float* s1,
+	float* s2,
+	int idx,
+	void* actor,
+	int unused,
+	void* firstResult,
+	void* secondResult
+)
 {
 	Actor* e = actor;
 	AM_METHOD* t;
@@ -38,7 +44,8 @@ int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, void* actor,
 		k1 = 40.0f;
 		k2 = 50.0f;
 		found = 1;
-	} else {
+	}
+	else {
 		k1 = 50.0f;
 		k2 = 100.0f;
 		found = 0;
@@ -54,8 +61,11 @@ int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, void* actor,
 		}
 	}
 	for (i = 0; i < 4; i++) {
-		*s1 += t->effects[i].type == e->kind ? t->effects[i].value / k1 * e->rate[t->effects[i].type].f : t->effects[i].value / k2 * e->rate[t->effects[i].type].f;
-		*s2 += t->other_effects[i].type == e->kind ? t->other_effects[i].value / k1 * e->rate[t->other_effects[i].type].f : t->other_effects[i].value / k2 * e->rate[t->other_effects[i].type].f;
+		*s1 += t->effects[i].type == e->kind ? t->effects[i].value / k1 * e->rate[t->effects[i].type].f
+											 : t->effects[i].value / k2 * e->rate[t->effects[i].type].f;
+		*s2 += t->other_effects[i].type == e->kind
+				   ? t->other_effects[i].value / k1 * e->rate[t->other_effects[i].type].f
+				   : t->other_effects[i].value / k2 * e->rate[t->other_effects[i].type].f;
 	}
 	return found;
 }
