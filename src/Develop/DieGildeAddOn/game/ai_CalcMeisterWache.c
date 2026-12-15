@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/crime_grid_fields.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -187,8 +188,8 @@ city:
 		i = 8;
 		it = p;
 		do {
-			if ((*(unsigned char*) (cand + 4) == 0) ||
-				((*(unsigned char*) (it + 4) != 0) &&
+			if ((*(unsigned char*) (cand + CRIME_GRID_PATROL_CANDIDATE_OFFSET) == 0) ||
+				((*(unsigned char*) (it + CRIME_GRID_PATROL_CANDIDATE_OFFSET) != 0) &&
 				 (((int) (*(unsigned short*) it >> 3) + *(unsigned short*) (it + 2)) >
 				  ((int) (*(unsigned short*) cand >> 3) + *(unsigned short*) (cand + 2))))) {
 				cand = it;
@@ -283,8 +284,8 @@ check:
 			i = 8;
 			it = p;
 			do {
-				if ((*(unsigned char*) (cand + 4) == 0) ||
-					((*(unsigned char*) (it + 4) != 0) &&
+				if ((*(unsigned char*) (cand + CRIME_GRID_PATROL_CANDIDATE_OFFSET) == 0) ||
+					((*(unsigned char*) (it + CRIME_GRID_PATROL_CANDIDATE_OFFSET) != 0) &&
 					 (((int) (*(unsigned short*) it >> 3) + *(unsigned short*) (it + 2)) >
 					  ((int) (*(unsigned short*) cand >> 3) + *(unsigned short*) (cand + 2))))) {
 					cand = it;

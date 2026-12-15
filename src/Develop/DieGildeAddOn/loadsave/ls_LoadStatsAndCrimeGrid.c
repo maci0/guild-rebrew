@@ -5,6 +5,7 @@ extern int gm_MissingResidenceRate;
 extern int g_99f604;
 extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
+#include "Develop/DieGildeAddOn/game/crime_grid_fields.h"
 #include "Develop/client_types.h"
 extern Rec24_99f5a0 gm_DisasterState;
 extern char gm_RoundTaxStatHistory[];
@@ -142,10 +143,20 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 			if (!ls_ReadVfsDataChecked(&gm_CrimeGrid[entryIndex][gridColumn].supply, 2, 1, (void*) stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&gm_CrimeGrid[entryIndex][gridColumn].pad4[0], 1, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked(
+					(char*) &gm_CrimeGrid[entryIndex][gridColumn] + CRIME_GRID_PATROL_CANDIDATE_OFFSET,
+					1,
+					1,
+					(void*) stream
+				)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&gm_CrimeGrid[entryIndex][gridColumn].pad4[4], 4, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked(
+					(char*) &gm_CrimeGrid[entryIndex][gridColumn] + CRIME_GRID_SAVED_STATE_OFFSET,
+					4,
+					1,
+					(void*) stream
+				)) {
 				return 0;
 			}
 		}
