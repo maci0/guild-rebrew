@@ -142,8 +142,8 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		((AI_CREDIT_ACTION*) out1)->loan_target_building_id = e->entity_id.s32;
 		((AI_CREDIT_TERMS*) out2)->kind = 0x14;
 		((AI_CREDIT_TERMS*) out2)->principal_amount = rec[best * 3];
-		((AI_CREDIT_TERMS*) out2)->unknown_08 = rec[best * 3 + 1];
-		((AI_CREDIT_TERMS*) out2)->unknown_10 = rec[best * 3 + 2];
+		((AI_CREDIT_TERMS*) out2)->term_days = rec[best * 3 + 1];
+		((AI_CREDIT_TERMS*) out2)->interest_rate_percent = rec[best * 3 + 2];
 		return 0x33;
 	}
 	if (((AI_CREDIT_SHORTFALL_REQUEST*) out1)->kind != 0x12) {
@@ -193,8 +193,8 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 	((AI_CREDIT_ACTION*) out1)->loan_target_building_id = -1;
 	((AI_CREDIT_TERMS*) out2)->kind = 0x14;
 	((AI_CREDIT_TERMS*) out2)->principal_amount = rec[best * 3];
-	((AI_CREDIT_TERMS*) out2)->unknown_08 = rec[best * 3 + 1];
-	((AI_CREDIT_TERMS*) out2)->unknown_10 = rec[best * 3 + 2];
+	((AI_CREDIT_TERMS*) out2)->term_days = rec[best * 3 + 1];
+	((AI_CREDIT_TERMS*) out2)->interest_rate_percent = rec[best * 3 + 2];
 	return 0x33;
 #undef AI_CREDIT_THRESHOLD_1
 #undef AI_CREDIT_THRESHOLD_2

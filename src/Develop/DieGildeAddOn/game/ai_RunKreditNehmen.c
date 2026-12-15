@@ -52,8 +52,8 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 			((HE_MESSAGE_23*) msg)->f_58 = p1->entity_id.s32;
 			((HE_MESSAGE_23*) msg)->f_5c = *(int*) (actor + 4);
 			((HE_MESSAGE_23*) msg)->f_60 = credit_terms->principal_amount;
-			((HE_MESSAGE_23*) msg)->f_64 = credit_terms->unknown_08;
-			((HE_MESSAGE_23*) msg)->f_6c = credit_terms->unknown_10;
+			((HE_MESSAGE_23*) msg)->f_64 = credit_terms->term_days;
+			((HE_MESSAGE_23*) msg)->f_6c = credit_terms->interest_rate_percent;
 			v = credit_terms->principal_amount;
 			cm_SendLogAction(str_AI_Kredit);
 			cm_RequestMoveCredits(

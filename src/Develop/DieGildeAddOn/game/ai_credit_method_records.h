@@ -21,9 +21,9 @@ typedef struct AI_CREDIT_TERMS {
 	unsigned char kind;
 	char pad1[3];
 	int principal_amount;
-	int unknown_08;
+	int term_days;
 	char unknown_0c[4];
-	int unknown_10;
+	int interest_rate_percent;
 	char unknown_14[4];
 } AI_CREDIT_TERMS;
 

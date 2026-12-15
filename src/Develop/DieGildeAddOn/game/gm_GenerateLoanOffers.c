@@ -1,10 +1,14 @@
-/* Select three random free building sites around the entity and report
- * their computed offsets. */
+/* Generate loan offers from the lender and borrower terms. */
+
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
-typedef struct { int values[3]; } LOAN_OFFER;
+typedef struct {
+	int principal_amount;
+	int term_days;
+	int interest_rate_percent;
+} LOAN_OFFER;
 
 extern unsigned char gm_ActiveTownIndex;
 extern double dbl_0_01, dbl_1_0_alt, dbl_0_25, dbl_0_5, dbl_0_7, dbl_1_5;
@@ -131,9 +135,9 @@ unsigned int gm_GenerateLoanOffers(
 										 dbl_0_01) *
 										flt_5_0));
 				}
-				outOffers[loopIndex * 3 + 2] = v18;
-				outOffers[loopIndex * 3] = price;
-				outOffers[loopIndex * 3 + 1] = v6;
+				((LOAN_OFFER*) outOffers)[loopIndex].interest_rate_percent = v18;
+				((LOAN_OFFER*) outOffers)[loopIndex].principal_amount = price;
+				((LOAN_OFFER*) outOffers)[loopIndex].term_days = v6;
 			}
 			if ((char) borrower[1] == 6) {
 				LOAN_OFFER* src;
