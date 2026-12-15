@@ -68535,12 +68535,12 @@ kind = "FUNCTION"
 ["GOLD.0x004b4d90"]
 size = 44
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HasZeroLaw0x11To1cSum.c"
-symbol = "_gm_HasZeroLaw0x11To1cSum"
+updated_by = "rename"
+updated_at = "2026-12-15T19:09:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_HasZeroWeightedLawFactor.c"
+symbol = "_gm_HasZeroWeightedLawFactor"
 kind = "FUNCTION"
-name = "gm_HasZeroLaw0x11To1cSum"
+name = "gm_HasZeroWeightedLawFactor"
 similarity = 100.0
 
 ["GOLD.0x004b4d90".verification]
@@ -221356,12 +221356,12 @@ measured_at = "2026-12-12T00:55:25+00:00"
 ["GOLDTL.0x004b4f00"]
 size = 44
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HasZeroLaw0x11To1cSum.c"
-symbol = "_gm_HasZeroLaw0x11To1cSum"
+updated_by = "rename"
+updated_at = "2026-12-15T19:09:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_HasZeroWeightedLawFactor.c"
+symbol = "_gm_HasZeroWeightedLawFactor"
 kind = "FUNCTION"
-name = "gm_HasZeroLaw0x11To1cSum"
+name = "gm_HasZeroWeightedLawFactor"
 similarity = 100.0
 
 ["GOLDTL.0x004b4f00".verification]
@@ -999660,15 +999660,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDE.0x004a31f0"]
-file = "src/Develop/DieGildeAddOn/game/gm_HasZeroLaw0x11To1cSum.c"
-name = "gm_HasZeroLaw0x11To1cSum"
+file = "src/Develop/DieGildeAddOn/game/gm_HasZeroWeightedLawFactor.c"
+name = "gm_HasZeroWeightedLawFactor"
 kind = "FUNCTION"
-symbol = "_gm_HasZeroLaw0x11To1cSum"
+symbol = "_gm_HasZeroWeightedLawFactor"
 size = 44
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T19:09:16+00:00"
 
 ["GOLDDE.0x004a31f0".verification]
 source_hash = "cf59b0716a6bbd2f5850967fea454e7f739696f09fa0f9c23c68d3416b194e68"

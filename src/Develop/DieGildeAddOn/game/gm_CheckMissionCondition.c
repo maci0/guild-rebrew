@@ -1,6 +1,6 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/DieGildeAddOn/game/mission_ids.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Cmd {
 	int op;
 	int id;
@@ -128,7 +128,7 @@ int gm_CheckMissionCondition(Cmd* c)
 	case gm_MISSION_HAS_MIN_BUILDING_OWNERSHIP_SHARE:
 		return gm_HasMinBuildingOwnershipShare(t, s);
 	case gm_MISSION_HAS_ZERO_LAW0X11_TO1C_SUM:
-		return gm_HasZeroLaw0x11To1cSum(t, s);
+		return gm_HasZeroWeightedLawFactor(t, s);
 	case gm_MISSION_HAS_NO_TYPE5_OWNER:
 		return gm_HasNoType5Owner(t, s);
 	}

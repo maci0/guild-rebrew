@@ -33,7 +33,7 @@ int ai_ExecuteAmtAction(char* entity, char* cmd, char* params);
 int ai_PlanDeathPact(int unused, char* actor, char* req, char* out);
 void ai_RollNpcActionFlags(void);
 int ai_RunBerufsausbildung(char* actor, char* x, char* y);
-int ai_RunBildungBeruf(int *a, unsigned char *b);
+int ai_RunBildungBeruf(int* a, unsigned char* b);
 int ai_RunBuergerrecht(char* entity);
 int ai_RunEducationObject(char* entity, int* action);
 int ai_RunSabotieren(char* actor, char* cmd);
@@ -67,12 +67,33 @@ int ai_RunUseAmt(int a1, int a2, int a3);
 int ai_RunUseObjectGemeinheit(char* e, int* p, int* q);
 int ai_RunUsePrivs(int a, int b, int c);
 int ai_RunWohnsitzKaufen(int a1, char* a2);
-int ai_ScoreAmtsbewerbung(float* o1, float* o2, int actionIdx, unsigned char* entity,
-    int skip, int* firstResult, int* secondResult);
-int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2,
-    unsigned char* candidateRecord, int a4, int* firstResult, int* secondResult);
-int ai_ScoreErpressen(float* firstOut, float* secondOut, int a3, unsigned char* entity,
-    int flag, int* firstResult, int* secondResult);
+int ai_ScoreAmtsbewerbung(
+	float* o1,
+	float* o2,
+	int actionIdx,
+	unsigned char* entity,
+	int skip,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreBuergermeister(
+	float* scoreFirst,
+	float* scoreSecond,
+	int a2,
+	unsigned char* candidateRecord,
+	int a4,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreErpressen(
+	float* firstOut,
+	float* secondOut,
+	int a3,
+	unsigned char* entity,
+	int flag,
+	int* firstResult,
+	int* secondResult
+);
 int ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
 unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
@@ -109,7 +130,7 @@ int ai_RunGraveyardOwner(char* e, struct Msg* m, struct Msg* out);
 #endif
 
 #ifndef REBREW_SERVER
-int ai_RunBlutrache(int actor, char *a2, char *a3);
+int ai_RunBlutrache(int actor, char* a2, char* a3);
 #endif
 
 #ifndef REBREW_SERVER
@@ -170,16 +191,51 @@ int ai_RunEhrerbietung(char* entity, char* action);
 int ai_RunDeathPact(char* actor, char* home, int req, char* out);
 int ai_RunHandleGrave(int a1, char* p, char* q);
 int ai_RunPamphlete(char* a, int b, int c);
-int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, unsigned char* actor,
-    int flag, int* firstResult, int* secondResult);
-int ai_ScoreDrohen(float* firstScore, float* secondScore, int methodIndex,
-    unsigned char* entity, int extra, int* firstResult, int* secondResult);
-int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx,
-    unsigned char* entity, int extra, int* firstResult, int* secondResult);
-int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, unsigned char* entity,
-    int extra, int* firstResult, int* secondResult);
-int ai_ScoreVerpruegeln(float* outFirst, float* outSecond, int methodIndex,
-    unsigned char* entity, int extra, int* firstResult, int* secondResult);
+int ai_ScoreBerufsausbildung(
+	float* s1,
+	float* s2,
+	int idx,
+	unsigned char* actor,
+	int flag,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreDrohen(
+	float* firstScore,
+	float* secondScore,
+	int methodIndex,
+	unsigned char* entity,
+	int extra,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreSabotieren(
+	float* firstScore,
+	float* secondScore,
+	int idx,
+	unsigned char* entity,
+	int extra,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreUpgradeZunft(
+	float* o1,
+	float* o2,
+	int a3,
+	unsigned char* entity,
+	int extra,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreVerpruegeln(
+	float* outFirst,
+	float* outSecond,
+	int methodIndex,
+	unsigned char* entity,
+	int extra,
+	int* firstResult,
+	int* secondResult
+);
 void ai_SendAction0x8f(char* e);
 int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
 void ai_StartGrabpflege(char* obj);
@@ -228,7 +284,7 @@ void d2_SelectWealthOverviewTarget(void);
 
 #ifndef REBREW_SERVER
 void d2_SetBookmarkSlotEntity(int idx, char* e);
-void d3snd_PlayShopFavorGreeting(void *arg);
+void d3snd_PlayShopFavorGreeting(void* arg);
 #endif
 
 #ifndef REBREW_SERVER
@@ -241,11 +297,19 @@ double gm_AgeAndUpdateEntity(char* entity);
 int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags);
 void gm_CollectAllTaxes(void);
 int gm_DispatchDebugActionKeys(void);
-int gm_FindEntityCandidate(unsigned short* actor, int queryFlags, unsigned int excludedCount, char* excludedIds, float minScore, float maxScore, unsigned short* outId);
+int gm_FindEntityCandidate(
+	unsigned short* actor,
+	int queryFlags,
+	unsigned int excludedCount,
+	char* excludedIds,
+	float minScore,
+	float maxScore,
+	unsigned short* outId
+);
 void gm_HandleLoesegeld(char* action);
 int gm_HasEntityTypes13AndOptionalOwnership(int key);
 int gm_HasNoType5Owner(void);
-int gm_HasZeroLaw0x11To1cSum(void);
+int gm_HasZeroWeightedLawFactor(const void*, const void*);
 unsigned int gm_NextRandMod(unsigned int n);
 void gm_PushCityHistorySample(void);
 int gm_SendRandomTurnEvents(int maxExtra, int entityId);
@@ -266,9 +330,24 @@ void d3_TriggerFriedhofChatScript(void);
 void d3_UpdateSeasonTextures(void);
 int gm_HasMinBuildingOwnershipShare(int unused, char* spec);
 int gm_CalcTrialTortureRounds(char* trial);
-unsigned int gm_FindFilteredEntity(unsigned short *entity, int filterFlags, int excludeCount, char *excludeIds, float minFavor, float maxFavor, unsigned short *out);
+unsigned int gm_FindFilteredEntity(
+	unsigned short* entity,
+	int filterFlags,
+	int excludeCount,
+	char* excludeIds,
+	float minFavor,
+	float maxFavor,
+	unsigned short* out
+);
 int gm_HasThreeEntityHoldings(int ownerRef);
-unsigned int gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2, float lo, float hi, unsigned short* out);
+unsigned int gm_FindSimilarEntities(
+	unsigned short* e,
+	unsigned int max,
+	int a2,
+	float lo,
+	float hi,
+	unsigned short* out
+);
 void gm_UpdateDaylightSchedule(int date);
 int gs_RemoveStraftat(int key, int force);
 int gv_MatchEntityGraveyardSlot(char* a1, char* a2);

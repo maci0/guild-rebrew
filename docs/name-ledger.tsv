@@ -6796,3 +6796,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x006ed92c	g_6ed92c	d2_GoldUiDrawingSurface	inferred	high		Screen setup draws into it, dirty rectangle flushes copy from it, and resource shutdown destroys it. The placeholder retains its Gold linked address.
 2026-12-16	GOLDTL.0x0054b800	he_StartFreeActionStub	he_StartFreeAction	inferred	high	-	Event 48 start callback forwards to he_FreeAction.
 2026-12-16	GOLDTL.0x0054b810	he_RunFreeActionStub	he_RunFreeAction	inferred	high	-	Event 48 run callback forwards to he_FreeAction.
+2026-12-16	GOLD.0x004b4d90	gm_HasZeroLaw0x11To1cSum	gm_HasZeroWeightedLawFactor	inferred	high	-	Mission predicate tests the weighted law factor against zero.
+2026-12-16	GOLDTL.0x004b4f00	gm_HasZeroLaw0x11To1cSum	gm_HasZeroWeightedLawFactor	inferred	high	-	Mission predicate tests the weighted law factor against zero.
+2026-12-16	GOLDDE.0x004a31f0	gm_HasZeroLaw0x11To1cSum	gm_HasZeroWeightedLawFactor	inferred	high	-	Mission predicate tests the weighted law factor against zero.
