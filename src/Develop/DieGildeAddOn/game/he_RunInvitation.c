@@ -29,19 +29,18 @@ extern char str_NACHRICHTEN_HS_28[19];
 void he_RunInvitation(char* action)
 {
 	char text[512];
-	char* v15;
-	char* v10;
-	char* v13;
-	int v11;
-	int v16;
+	char* invitation_host_action;
+	char* host_building;
+	char* guest_list_object;
+	int guest_slot_or_removed_id;
 	int idx;
-	int v6;
-	ENTITY_SLOT* v7;
-	ENTITY_SLOT* v3;
+	int guest_kind_or_host_slot;
+	ENTITY_SLOT* host_entity;
+	ENTITY_SLOT* guest_entity;
 
-	v10 = 0;
-	v13 = 0;
-	v15 = 0;
+	host_building = 0;
+	guest_list_object = 0;
+	invitation_host_action = 0;
 	if (((HE_ACTION_RECORD*) action)->action_state == -1 || ((HE_ACTION_RECORD*) action)->action_state == -2) {
 		if (*(int*) (action + 0x74)) {
 			d2_CloseActionPopup(action);
@@ -50,32 +49,32 @@ void he_RunInvitation(char* action)
 		return;
 	}
 	if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
-		gm_ResolveEntityById(&v10, 0, 0, *(unsigned int*) (action + 0x10));
-		if (v10 == 0) {
+		gm_ResolveEntityById(&host_building, 0, 0, *(unsigned int*) (action + 0x10));
+		if (host_building == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
 			}
 			he_FreeAction(action);
 			return;
 		}
-		v13 = gm_QueryEntities(((BUILDING_RECORD*) v10)->object_list_head.u32, 1, 0, 0x17);
-		if (v13 == 0) {
+		guest_list_object = gm_QueryEntities(((BUILDING_RECORD*) host_building)->object_list_head.u32, 1, 0, 0x17);
+		if (guest_list_object == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
 			}
 			he_FreeAction(action);
 			return;
 		}
-		if (((BUILDING_RECORD*) v10)->slot_index.u16 == 0xffff) {
+		if (((BUILDING_RECORD*) host_building)->slot_index.u16 == 0xffff) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
 			}
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
-							 (unsigned int) ((BUILDING_RECORD*) v10)->slot_index.u16 * 0x21c);
-		if (v7 == 0) {
+		host_entity = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
+									  (unsigned int) ((BUILDING_RECORD*) host_building)->slot_index.u16 * 0x21c);
+		if (host_entity == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
 			}
@@ -84,16 +83,17 @@ void he_RunInvitation(char* action)
 		}
 	}
 	else if (((HE_ACTION_RECORD*) action)->f_bc == 1) {
-		v15 = he_StartHandlungSearch(2, 1, *(unsigned int*) (action + 0xc0), 0, 0x37);
-		if (v15 == 0) {
+		invitation_host_action = he_StartHandlungSearch(2, 1, *(unsigned int*) (action + 0xc0), 0, 0x37);
+		if (invitation_host_action == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
 			}
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) ((HE_ACTION_RECORD*) v15)->house * 0x21c);
-		if (v7 == 0) {
+		host_entity = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
+									  (unsigned int) ((HE_ACTION_RECORD*) invitation_host_action)->house * 0x21c);
+		if (host_entity == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
 			}
@@ -106,64 +106,64 @@ void he_RunInvitation(char* action)
 		return;
 	}
 	idx = ((HE_ACTION_RECORD*) action)->house;
-	v3 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) idx * 0x21c);
-	v6 = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) idx * 0x21c);
-	if (v6 != 6 && v6 != 7) {
+	guest_entity = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) idx * 0x21c);
+	guest_kind_or_host_slot = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) idx * 0x21c);
+	if (guest_kind_or_host_slot != 6 && guest_kind_or_host_slot != 7) {
 		((HE_ACTION_RECORD*) action)->action_state = 2;
 	}
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 2:
-		if (ai_CheckFavorRankAcceptance((unsigned short*) v7, (unsigned short*) v3) == 1) {
+		if (ai_CheckFavorRankAcceptance((unsigned short*) host_entity, (unsigned short*) guest_entity) == 1) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				idx = 0;
-				while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+				while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
 					idx++;
 				}
 			}
 			else {
 				idx = 0;
-				while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+				while (idx < 4 && *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32) {
 					idx++;
 				}
 			}
 			if (idx < 4) {
-				v11 = v3->entity_index.u16;
-				io_FormatTextBuffer(text, 0x1785, v11);
-				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
+				guest_slot_or_removed_id = guest_entity->entity_index.u16;
+				io_FormatTextBuffer(text, 0x1785, guest_slot_or_removed_id);
+				he_PostEntityMessage(host_entity->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 			he_FreeAction(action);
 			return;
 		}
-		v11 = -1;
+		guest_slot_or_removed_id = -1;
 		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 			idx = 0;
-			while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+			while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
 				idx++;
 			}
 			if (idx >= 4) {
 				he_FreeAction(action);
 				return;
 			}
-			cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
-			cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
+			cm_BeginPacketFieldDelta(guest_list_object, ((OBJECT_INSTANCE*) guest_list_object)->entity_id.u32);
+			cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &guest_slot_or_removed_id);
 			cm_RequestChangeAttribute();
 		}
 		else {
 			idx = 0;
-			while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+			while (idx < 4 && *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32) {
 				idx++;
 			}
 			if (idx >= 4) {
 				he_FreeAction(action);
 				return;
 			}
-			*(int*) (v15 + 0xac + idx * 4) = -1;
+			*(int*) (invitation_host_action + 0xac + idx * 4) = -1;
 			cm_SendSetHE(0, action);
 		}
 		if (idx < 4) {
-			v11 = v3->entity_index.u16;
-			io_FormatTextBuffer(text, 0x1786, v11);
-			he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
+			guest_slot_or_removed_id = guest_entity->entity_index.u16;
+			io_FormatTextBuffer(text, 0x1786, guest_slot_or_removed_id);
+			he_PostEntityMessage(host_entity->entity_id.s32, -1, text, 0, 0x5ec, 0);
 		}
 		he_FreeAction(action);
 		return;
@@ -176,55 +176,55 @@ void he_RunInvitation(char* action)
 		if (*(int*) (*(int*) (action + 0x74) + 8) != he_ActivePromptActorId) {
 			return;
 		}
-		v11 = -1;
+		guest_slot_or_removed_id = -1;
 		if (*&d2_DialogButtonAction == -1) {
 			return;
 		}
 		if (*&d2_DialogButtonAction == 2) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				idx = 0;
-				while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+				while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
 					idx++;
 				}
 			}
 			else {
 				idx = 0;
-				while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+				while (idx < 4 && *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32) {
 					idx++;
 				}
 			}
 			if (idx < 4) {
-				v11 = v3->entity_index.u16;
-				io_FormatTextBuffer(text, 0x1785, v11);
-				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
+				guest_slot_or_removed_id = guest_entity->entity_index.u16;
+				io_FormatTextBuffer(text, 0x1785, guest_slot_or_removed_id);
+				he_PostEntityMessage(host_entity->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 		}
 		else if (*&d2_DialogButtonAction == 1) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				idx = 0;
-				while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+				while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
 					idx++;
 				}
 				if (idx < 4) {
-					cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
-					cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
+					cm_BeginPacketFieldDelta(guest_list_object, ((OBJECT_INSTANCE*) guest_list_object)->entity_id.u32);
+					cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &guest_slot_or_removed_id);
 					cm_RequestChangeAttribute();
 				}
 			}
 			else {
 				idx = 0;
-				while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+				while (idx < 4 && *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32) {
 					idx++;
 				}
 				if (idx < 4) {
-					*(int*) (v15 + 0xac + idx * 4) = -1;
+					*(int*) (invitation_host_action + 0xac + idx * 4) = -1;
 					cm_SendSetHE(0, action);
 				}
 			}
 			if (idx < 4) {
-				v11 = v3->entity_index.u16;
-				io_FormatTextBuffer(text, 0x1786, v11);
-				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
+				guest_slot_or_removed_id = guest_entity->entity_index.u16;
+				io_FormatTextBuffer(text, 0x1786, guest_slot_or_removed_id);
+				he_PostEntityMessage(host_entity->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 		}
 		d2_CloseActionPopup(action);
@@ -237,26 +237,26 @@ void he_RunInvitation(char* action)
 			return;
 		}
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
-		v6 = v7->entity_index.u16;
+		guest_kind_or_host_slot = host_entity->entity_index.u16;
 		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 			io_AppendText(
 				(char*) (0x1770),
-				((BUILDING_RECORD*) v10)->slot_index.u16,
-				v3->entity_index.u16,
+				((BUILDING_RECORD*) host_building)->slot_index.u16,
+				guest_entity->entity_index.u16,
 				action + 0xac,
-				v10,
-				v6,
-				v3->entity_index.u16
+				host_building,
+				guest_kind_or_host_slot,
+				guest_entity->entity_index.u16
 			);
 		}
 		else {
 			io_AppendText(
 				(char*) (0x1771),
-				((BUILDING_RECORD*) v10)->slot_index.u16,
-				v3->entity_index.u16,
+				((BUILDING_RECORD*) host_building)->slot_index.u16,
+				guest_entity->entity_index.u16,
 				action + 0xac,
-				v6,
-				v3->entity_index.u16
+				guest_kind_or_host_slot,
+				guest_entity->entity_index.u16
 			);
 		}
 		*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
