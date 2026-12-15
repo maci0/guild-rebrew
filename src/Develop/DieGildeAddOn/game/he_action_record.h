@@ -9,25 +9,25 @@ typedef struct HE_ACTION_RECORD {
 		char c;
 		unsigned char u8;
 	} kind;
-	unsigned char pad_1[0x3];   /* +0x001 */
-	int serial;                 /* +0x004 */
-	unsigned short house;       /* +0x008 */
-	unsigned char pad_a[0x2];   /* +0x00a */
-	int owner;                  /* +0x00c */
-	int f_10;                   /* +0x010 */
-	int f_14;                   /* +0x014 */
-	int f_18;                   /* +0x018 */
-	unsigned char pad_1c[0x28]; /* +0x01c */
-	int f_44;                   /* +0x044 */
-	unsigned char pad_48[0xa];  /* +0x048 */
-	int f_52;                   /* +0x052 */
-	union {                     /* +0x056 */
+	unsigned char pad_1[0x3];                /* +0x001 */
+	int serial;                              /* +0x004 */
+	unsigned short house;                    /* +0x008 */
+	unsigned char pad_a[0x2];                /* +0x00a */
+	int owner;                               /* +0x00c */
+	int f_10;                                /* +0x010 */
+	int f_14;                                /* +0x014 */
+	int f_18;                                /* +0x018 */
+	unsigned char request_params_tail[0x28]; /* +0x01c */
+	int f_44;                                /* +0x044 */
+	unsigned char pad_48[0xa];               /* +0x048 */
+	int f_52;                                /* +0x052 */
+	union {                                  /* +0x056 */
 		short s16;
 		unsigned short u16;
 	} f_56;
-	int f_58;                  /* +0x058 */
-	unsigned char pad_5c[0x2]; /* +0x05c */
-	union {                    /* +0x05e */
+	int f_58;                                 /* +0x058 */
+	unsigned char due_time_seconds_high[0x2]; /* +0x05c */
+	union {                                   /* +0x05e */
 		short s16;
 		unsigned short u16;
 	} f_5e;
@@ -43,11 +43,11 @@ typedef struct HE_ACTION_RECORD {
 		char c;
 		unsigned char u8;
 	} flags;
-	unsigned char pad_79[0x3]; /* +0x079 */
-	void* data;                /* +0x07c */
-	unsigned char pad_80[0x4]; /* +0x080 */
-	int pending_command_id;    /* +0x084 */
-	union {                    /* +0x088 */
+	unsigned char pad_79[0x3];          /* +0x079 */
+	void* data;                         /* +0x07c */
+	unsigned char data_size_bytes[0x4]; /* +0x080 */
+	int pending_command_id;             /* +0x084 */
+	union {                             /* +0x088 */
 		int* ip;
 		int s32;
 		unsigned char* up;

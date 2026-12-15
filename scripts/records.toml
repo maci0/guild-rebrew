@@ -660,6 +660,11 @@ skip_files = [
 "0x88" = "event_gfx_slot"
 "0x8c" = "first_actor_entity_id"
 
+[records.he_action.byte_span_names]
+"0x1c" = "request_params_tail"
+"0x5c" = "due_time_seconds_high"
+"0x80" = "data_size_bytes"
+
 [[records.he_action.name_sources]]
 header = "src/Develop/DieGildeAddOn/game/he_action.h"
 struct = "HE_ACTION"
