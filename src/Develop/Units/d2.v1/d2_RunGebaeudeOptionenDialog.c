@@ -1,6 +1,7 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+
+#include <string.h>
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Entity action dialog for one entity record. Opens the panel, rebuilds its
@@ -9,9 +10,9 @@
  * ent is the entity record: kind byte at +0, action id at +1, short at
  * +0x25 and +0x27, flags at +0x5a/+0x5b, side byte at +0x5c, byte at
  * +0x65, int at +0x69. */
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 typedef struct {
 	int len;
 	int other;
@@ -150,11 +151,11 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 	if ((ent->f_5a.u16 & 0x400) != 0) {
 		return;
 	}
-	if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
+	if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
 		if (d2_TutorialAllowsFlag(0x100) == 0) {
 			return;
 		}
-		if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
+		if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
 			d2_DispatchTutorialInput(0x10, (int) ent, 0, 0);
 		}
 	}
@@ -169,7 +170,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 	d2_SetOverlayAnimation(0, 0);
 	v.ptr = gm_CalculateGebaeudeValue((char*) ent, ent->f_5c.c);
 	gm_CanBuildBuildingType((unsigned char) ent->type.c, gm_LocalPlayerSlot);
-	if ((ent->f_5a.u8[0] & 2) != 0 && ent->filter_25.u16 != gm_LocalPlayerSlot) {
+	if ((ent->f_5a.u8[0] & 2) != 0 && ent->owner_slot_index.u16 != gm_LocalPlayerSlot) {
 		v.other = he_StartHandlungSearch(1, 0, 0x1b);
 		while (v.other != 0) {
 			if (ent->entity_id.s32 == *(int*) (v.other + 0xac)) {
@@ -214,15 +215,15 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			d2_SetForm(dlg, 1);
 			v.len = gm_GetEntityMood((char*) ent);
 			if (ent->slot_index.u16 != gm_LocalPlayerSlot) {
-				if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
+				if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
 					goto build_other_s;
 				}
 				v.len = flt_9_0 - v.len * flt_0_1 + 0.5;
 				if (v.rec[0] == 0x21) {
-					io_AppendText(0x17fb, ent->filter_25.u16, (int) ent, v.len + 0x17b1, v.len + 0x17bb, v.ptr);
+					io_AppendText(0x17fb, ent->owner_slot_index.u16, (int) ent, v.len + 0x17b1, v.len + 0x17bb, v.ptr);
 				}
 				else {
-					io_AppendText(0x17a0, ent->filter_25.u16, (int) ent, v.len + 0x17b1, v.len + 0x17bb, v.ptr);
+					io_AppendText(0x17a0, ent->owner_slot_index.u16, (int) ent, v.len + 0x17b1, v.len + 0x17bb, v.ptr);
 				}
 				s = v.rec;
 				if (s[0] == 1) {
@@ -244,7 +245,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 		build_test_s:
 			s = v.rec;
 		build_test:
-			if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
+			if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
 				goto build_other;
 			}
 			if (ent->slot_index.u16 != gm_LocalPlayerSlot) {
@@ -260,7 +261,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			else {
 				io_AppendText(0x179e, (int) ent, v.len + 0x17b1, v.len + 0x17bb, v.ptr);
 			}
-			if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
+			if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
 				if (s[0] == 0x21) {
 					v.h38 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x17fc, ((char*) ent) + 5));
 				}
@@ -409,7 +410,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			d2_SetFormVisibility(dlg, 0);
 			if (gm_AccumulateTyped2((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]) >
 				*(int*) (v.other + 0xb0)) {
-				io_FormatTextBuffer(text2, 0x17db, ent->filter_25.u16, (int) ent, *(int*) (v.other + 0xb0));
+				io_FormatTextBuffer(text2, 0x17db, ent->owner_slot_index.u16, (int) ent, *(int*) (v.other + 0xb0));
 				if (d2_ShowModalMessageBox(text2, 1) != 0) {
 					gm_BuyBuilding(
 						ent->entity_id.s32,
@@ -486,7 +487,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 		cm_SendSetAttribute();
 	}
 	d2_DestroyForm(dlg);
-	if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
+	if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
 		d2_DispatchTutorialInput(0x10, (int) ent, 1, 0);
 	}
 }

@@ -1,9 +1,7 @@
 /* SIZE 0x21c */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_NACHRICHTEN_HS_30[];
@@ -39,20 +37,40 @@ void he_RunInitBetrieb(char* u)
 		if (p == 0 || t == 0) {
 			goto kill;
 		}
-		if (t->filter_25.u16 != 0xffff) {
-			cm_SendSetGebBesitzer(t->entity_id.s32, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[t->filter_25.u16].entity_id, *(int*) (p + 4));
-		} else {
+		if (t->owner_slot_index.u16 != 0xffff) {
+			cm_SendSetGebBesitzer(
+				t->entity_id.s32,
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[t->owner_slot_index.u16].entity_id,
+				*(int*) (p + 4)
+			);
+		}
+		else {
 			cm_SendSetGebBesitzer(t->entity_id.s32, *(int*) (p + 4), *(int*) (p + 4));
 		}
-		cm_RequestMoveCredits(*(int*) (p + 4), -1, gm_ActiveTownIndex, gm_ConvertUnitsToAmount(0xbb8, gm_ActiveTownIndex));
+		cm_RequestMoveCredits(
+			*(int*) (p + 4),
+			-1,
+			gm_ActiveTownIndex,
+			gm_ConvertUnitsToAmount(0xbb8, gm_ActiveTownIndex)
+		);
 		if (((HE_ACTION_RECORD*) u)->f_bc == 0) {
 			goto kill;
 		}
-		h = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[t->filter_25.u16]);
+		h = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[t->owner_slot_index.u16]);
 		if (h != 0) {
 			if (h->entity_state == 6 || h->entity_state == 7) {
 				io_FormatTextBuffer(text, 0x17e6, t, *(unsigned short*) p, ((HE_ACTION_RECORD*) u)->f_bc);
-				he_MessageBoxQuickjump(h->entity_id, -1, text, 0, 0x5ec, t->entity_id.s32, -1, 0, str_NACHRICHTEN_HS_30);
+				he_MessageBoxQuickjump(
+					h->entity_id,
+					-1,
+					text,
+					0,
+					0x5ec,
+					t->entity_id.s32,
+					-1,
+					0,
+					str_NACHRICHTEN_HS_30
+				);
 			}
 			cm_RequestMoveCredits(h->entity_id, -1, gm_ActiveTownIndex, ((HE_ACTION_RECORD*) u)->f_bc);
 		}
@@ -62,7 +80,7 @@ void he_RunInitBetrieb(char* u)
 		}
 	case -2:
 	case -1:
-kill:
+	kill:
 		he_FreeAction(u);
 		break;
 	}

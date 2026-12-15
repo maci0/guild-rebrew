@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 /* Dialog message loop for 0x6ac5d8: validates the click id through
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
    cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
@@ -52,20 +52,20 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 	int ctl;
 	int x;
 	int y;
-	void* dlg; int id;
+	void* dlg;
+	int id;
 
-	id = e->entity_id.s32; if (gm_CanBuildBuildingType(e->type.u8, gm_LocalPlayerSlot) != 1) {
+	id = e->entity_id.s32;
+	if (gm_CanBuildBuildingType(e->type.u8, gm_LocalPlayerSlot) != 1) {
 		d2_ShowModalMessageBox(*(int*) SELL_REJECT_SLOT, 0);
 		return;
 	}
 	dlg = d2_LoadForm(0, 0, (char*) SELL_FORM);
 	d2_CenterDialogWindows(dlg);
-	x = gm_CalculateGebaeudeValue((char *) e, e->f_5c.s8);
+	x = gm_CalculateGebaeudeValue((char*) e, e->f_5c.s8);
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);
 	d2_SetForm(dlg, 2);
-	ctl = d2_GetWindowListItem(dlg, 2,
-	                   io_AppendText((char*) (0x17de), e->filter_25.u16, e,
-	                                gm_ActiveTownIndex));
+	ctl = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x17de), e->owner_slot_index.u16, e, gm_ActiveTownIndex));
 	x = ((double) w * 10.0);
 	y = ((double) w * 0.5);
 	SELL_SET_VALUES(ctl, y, x, w);
@@ -81,26 +81,24 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 		}
 		if (d2_DialogButtonAction == 2) {
 
-
-			if (gm_CheckEntityStock((gm_EntitySlotTable +
-			                          gm_LocalPlayerSlot * 0x21c),
-			                 gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex), gm_ActiveTownIndex)) {
+			if (gm_CheckEntityStock(
+					(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+					gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex),
+					gm_ActiveTownIndex
+				)) {
 				pkt[4] = 0x21;
-				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_EntityIdField +
-				                             e->filter_25.u16 * 0x21c);
+				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_EntityIdField + e->owner_slot_index.u16 * 0x21c);
 				pkt[0x36] = 9;
 				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 				*(int*) (pkt + 0x58) = e->entity_id.s32;
-				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(
-				    d2_GetControlValue(ctl),
-				    gm_ActiveTownIndex);
-				*(int*) (pkt + 0x60) = *(int*) (gm_EntityIdField +
-				                                gm_LocalPlayerSlot * 0x21c);
+				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex);
+				*(int*) (pkt + 0x60) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				cm_SendCopyEntityData(pkt);
 				cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 0x200, 0);
 			}
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction == 1) {
+		}
+		else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_RunSellGebaeudeDialog, 0x677c7) != 0);

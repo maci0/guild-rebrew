@@ -74,7 +74,8 @@ typedef struct EntityQueryRecord {
 	char type;     /* +0x00  0 = free; category via gm_GetBuildingTypeCategory */
 	int entity_id; /* +0x01  matched against an id by spiel6 / spiel_dumpD */
 	char pad_05[0x20];
-	unsigned short filter_25;  /* +0x25  gm_FilterOwnerSlot compare */
+	unsigned short owner_slot_index; /* +0x25  gm_FilterOwnerSlot compare */
+
 	unsigned short slot_index; /* +0x27  index into g_slot_table, scaled by 0x21c */
 	char pad_29[0x80];
 } EntityQueryRecord;

@@ -1,13 +1,13 @@
-#include <stdio.h>
-#include <string.h>
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/rebrew_types.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/client_types.h"
 #include "Develop/rebrew_globals.h"
+#include "Develop/rebrew_types.h"
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include <stdio.h>
+#include <string.h>
 extern unsigned char g_slot_table[];
 extern char str_empty[];
 
@@ -24,7 +24,6 @@ char* gm_QueryEntities(int, int, int, int);
 void hp_AddProdSetting(char*);
 char* m_alloc(int, char*);
 int gm_RandomMod(unsigned short);
-
 
 #pragma pack(push, 1)
 typedef struct {
@@ -52,7 +51,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* View of the native Gold building-name table, not new storage. */
-#define BUILDING_NAMES ((BUILDING_NAME_ROW*)0x143b3f8)
+#define BUILDING_NAMES ((BUILDING_NAME_ROW*) 0x143b3f8)
 
 /* Inferred name; native Gold building allocation and initialization. */
 /* ADDRESS: GOLD 0x00501580 */
@@ -91,7 +90,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 		sprintf(buf, "----->GebID= %i GebProt= %i", gm_NextEntityId, (int) type);
 		geb->entity_id.s32 = gm_NextEntityId;
 		gm_NextEntityId = gm_NextEntityId + 1;
-		geb->filter_25.u16 = owner;
+		geb->owner_slot_index.u16 = owner;
 		geb->slot_index.u16 = owner;
 		geb->f_29 = 0;
 		geb->f_2b = 0;

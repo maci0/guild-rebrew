@@ -36,10 +36,10 @@ void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int n);
 void cm_SendSetGebBesitzer(int a, int b, int c);
 
 #ifdef REBREW_GOLD
-#define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*)0x770b80)[(i)].current_building.up)
+#define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*) 0x770b80)[(i)].current_building.up)
 #define OFFER_ACCEPT_ACTION 0
 #else
-#define OFFER_OWNER_BUILDING(i) (*(unsigned char**)((i)*0x21c+0x7f4e10))
+#define OFFER_OWNER_BUILDING(i) (*(unsigned char**) ((i) * 0x21c + 0x7f4e10))
 #define OFFER_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLDTL 0x00564460 */
@@ -63,7 +63,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 		if (q == 0 || p == 0) {
 			goto offer_cleanup;
 		}
-		type = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
+		type = *(unsigned char*) (p->owner_slot_index.u16 * 0x21c + (char*) gm_SlotTableKindView);
 		if (type == 6 || type == 7) {
 			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
@@ -80,12 +80,14 @@ void he_RunGebaeudeKaufangebot(char* e)
 		rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8];
 		n = gm_CalculateGebaeudeValue((unsigned char*) p, (char) p->f_5c.u8);
 		if ((((BUILDING_PROTOTYPE*) rec)->category) == 2) {
-			if (OFFER_OWNER_BUILDING(p->filter_25.u16) != 0 &&
-				OFFER_OWNER_BUILDING(p->filter_25.u16) == (unsigned char*) p) {
+			if (OFFER_OWNER_BUILDING(p->owner_slot_index.u16) != 0 &&
+				OFFER_OWNER_BUILDING(p->owner_slot_index.u16) == (unsigned char*) p) {
 				f = 5.0f;
 			}
-			else if (OFFER_OWNER_BUILDING(p->filter_25.u16) != 0 &&
-					 *OFFER_OWNER_BUILDING(p->filter_25.u16) < p->type.u8) {
+			else if (
+				OFFER_OWNER_BUILDING(p->owner_slot_index.u16) != 0 &&
+				*OFFER_OWNER_BUILDING(p->owner_slot_index.u16) < p->type.u8
+			) {
 				f = 1.2f;
 			}
 		}
@@ -96,7 +98,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 			if (gm_StartFilteredEntitySearch(
 					2,
 					4,
-					*(unsigned short*) (p->filter_25.u16 * 0x21c + gm_EntitySlotTable),
+					*(unsigned short*) (p->owner_slot_index.u16 * 0x21c + gm_EntitySlotTable),
 					5,
 					ptype
 				) != 0) {
@@ -105,7 +107,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 				} while (gm_FindNextFilteredEntity());
 			}
 			if (k <= 1) {
-				type = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
+				type = *(unsigned char*) (p->owner_slot_index.u16 * 0x21c + (char*) gm_SlotTableKindView);
 				if (type == 6 || type == 7 || type == 5) {
 					f = 8.0f;
 				}
@@ -117,19 +119,20 @@ void he_RunGebaeudeKaufangebot(char* e)
 				f = 1.6f;
 			}
 		}
-		if ((double) f * (dbl_1_5 - (double) gm_CalcEntityFavor(q->entity_index.u16, p->filter_25.u16, 1) * flt_0_01) *
+		if ((double) f *
+				(dbl_1_5 - (double) gm_CalcEntityFavor(q->entity_index.u16, p->owner_slot_index.u16, 1) * flt_0_01) *
 				(double) n <
 			(double) ((HE_ACTION_RECORD*) e)->f_b0) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
 			cm_RequestTransferCurrencyNoKill(
-				*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
+				*(int*) (p->owner_slot_index.u16 * 0x21c + gm_EntityIdField),
 				q->entity_id.s32,
 				gm_ActiveTownIndex,
 				((HE_ACTION_RECORD*) e)->f_b0
 			);
-			if (p->slot_index.s16 == p->filter_25.s16) {
+			if (p->slot_index.s16 == p->owner_slot_index.s16) {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
 			}
 			else {
@@ -161,12 +164,12 @@ void he_RunGebaeudeKaufangebot(char* e)
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
 			cm_RequestTransferCurrencyNoKill(
-				*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
+				*(int*) (p->owner_slot_index.u16 * 0x21c + gm_EntityIdField),
 				q->entity_id.s32,
 				gm_ActiveTownIndex,
 				((HE_ACTION_RECORD*) e)->f_b0
 			);
-			if (p->slot_index.s16 == p->filter_25.s16) {
+			if (p->slot_index.s16 == p->owner_slot_index.s16) {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
 			}
 			else {

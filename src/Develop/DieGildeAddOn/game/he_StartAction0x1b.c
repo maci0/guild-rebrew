@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
@@ -13,10 +11,8 @@ struct good {
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 extern char str_empty[];
@@ -34,7 +30,7 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x005495b0 */
 void he_StartGebVerkaufen(char* u)
 {
-	struct BUILDING_PROTOTYPE * gd;
+	struct BUILDING_PROTOTYPE* gd;
 	char text[0x800];
 	ENTITY_RECORD* h;
 	BUILDING_RECORD* e;
@@ -46,18 +42,29 @@ void he_StartGebVerkaufen(char* u)
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), gm_RandomMod(3) + 4, 0, 0);
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (e != 0) {
-		gd = &((struct BUILDING_PROTOTYPE *)lpGebaeudePROT)[e->type.u8];
+		gd = &((struct BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8];
 		if (gd->category != 0xd && gd->category != 0xc && gd->category != 0xb) {
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 2, 0);
 			((HE_ACTION_RECORD*) u)->f_b8 = 0;
-			if (e->filter_25.u16 != 0xffff) {
-				h = &((ENTITY_RECORD*)gm_EntitySlotTable)[e->filter_25.u16];
+			if (e->owner_slot_index.u16 != 0xffff) {
+				h = &((ENTITY_RECORD*) gm_EntitySlotTable)[e->owner_slot_index.u16];
 				if (h != 0 && (u[0x78] & 2) != 0 && e->type.u8 != 0x27) {
 					for (i = 0; i < 768; i++) {
-						if ((((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7) &&
-							((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id != h->entity_id) {
+						if ((((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6 ||
+							 ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 7) &&
+							((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_id != h->entity_id) {
 							io_FormatTextBuffer(text, 0x17f4, h->entity_index, e, ((HE_ACTION_RECORD*) u)->f_b0);
-							he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id, -1, text, 0, 0x5ec, e->entity_id.s32, -1, str_empty, str_NACHRICHTEN_HS_43);
+							he_MessageBoxQuickjump(
+								((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_id,
+								-1,
+								text,
+								0,
+								0x5ec,
+								e->entity_id.s32,
+								-1,
+								str_empty,
+								str_NACHRICHTEN_HS_43
+							);
 						}
 					}
 				}

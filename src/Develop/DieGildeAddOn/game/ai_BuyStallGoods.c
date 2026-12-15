@@ -186,7 +186,7 @@ have:
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
 			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 =
-				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id;
+				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->owner_slot_index.u16].entity_id;
 			((HE_MESSAGE_HEADER*) pkt2)->f_c.s32 = building->entity_id.s32;
 			((HE_MESSAGE_HEADER*) pkt2)->game_time = gm_GameTime;
 			((HE_MESSAGE_HEADER*) pkt2)->game_time_hour.s32 = gm_GameTimeHour;
@@ -196,7 +196,7 @@ have:
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);
 			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x64) = 1;
-			slot = building->filter_25.u16;
+			slot = building->owner_slot_index.u16;
 			other = gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + 0x21c * slot));
 			if (other != 0) {
 				other->f_40 = other->f_40 + amount;
@@ -205,7 +205,7 @@ have:
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			cm_RequestMoveCredits(
 				-1,
-				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id,
+				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->owner_slot_index.u16].entity_id,
 				gm_ActiveTownIndex,
 				amount
 			);
