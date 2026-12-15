@@ -3,8 +3,7 @@ extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
 extern char str_FONT[6];
 extern char str_0_ii[7];
 
-typedef struct
-{
+typedef struct {
 	int idx;
 	int x;
 	int y;
@@ -31,8 +30,7 @@ typedef struct
 } D2_INPUT_FIELD;
 /* SIZE 0x160 */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_FILE_ENT;
 /* SIZE 0x2f4 */
@@ -57,142 +55,142 @@ int d2_CalcTextWidth(char* s, int font);
 int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 {
 #if defined(REBREW_GOLD)
-	int i;
-	int n;
-	int v;
-	int id;
-	D2_INPUT_FIELD* f;
+	int input_field_slot;
+	int decimal_digit_count;
+	int remaining_max_value;
+	int control_id;
+	D2_INPUT_FIELD* input_field;
 	char buf[24];
 
-	i = 1;
-	while (((D2_INPUT_FIELD*) 0xfa6020)[i].used != 0) {
-		i++;
+	input_field_slot = 1;
+	while (((D2_INPUT_FIELD*) 0xfa6020)[input_field_slot].used != 0) {
+		input_field_slot++;
 	}
-	if (i > 0x7f) {
+	if (input_field_slot > 0x7f) {
 		ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 		return -1;
 	}
-	f = &((D2_INPUT_FIELD*) 0xfa6020)[i];
-	f->idx = i;
-	f->x = x;
-	f->y = y;
-	f->w = w;
-	f->h = h;
-	f->max = 999;
-	f->f1c = 0;
-	f->f12c = 0;
-	f->f140 = 1;
-	f->f144 = 1;
-	f->digits = 3;
-	f->flags = flags;
-	f->used = 1;
-	f->font = d2_FindResourceByName(str_FONT);
-	f->def = -1;
-	f->f154 = 0;
-	id = d2_AllocGuiElement();
+	input_field = &((D2_INPUT_FIELD*) 0xfa6020)[input_field_slot];
+	input_field->idx = input_field_slot;
+	input_field->x = x;
+	input_field->y = y;
+	input_field->w = w;
+	input_field->h = h;
+	input_field->max = 999;
+	input_field->f1c = 0;
+	input_field->f12c = 0;
+	input_field->f140 = 1;
+	input_field->f144 = 1;
+	input_field->digits = 3;
+	input_field->flags = flags;
+	input_field->used = 1;
+	input_field->font = d2_FindResourceByName(str_FONT);
+	input_field->def = -1;
+	input_field->f154 = 0;
+	control_id = d2_AllocGuiElement();
 	if (flags & 2) {
-		v = f->max;
-		for (n = 0; n < 10; n++) {
-			if (v <= 0) {
+		remaining_max_value = input_field->max;
+		for (decimal_digit_count = 0; decimal_digit_count < 10; decimal_digit_count++) {
+			if (remaining_max_value <= 0) {
 				break;
 			}
-			v /= 10;
+			remaining_max_value /= 10;
 		}
-		f->digits = n;
-		sprintf(buf, str_0_ii, f->digits);
-		sprintf(buf + 8, buf, f->f12c * f->f140);
-		f->w = d2_CalcTextWidth(buf + 8, f->font);
+		input_field->digits = decimal_digit_count;
+		sprintf(buf, str_0_ii, input_field->digits);
+		sprintf(buf + 8, buf, input_field->f12c * input_field->f140);
+		input_field->w = d2_CalcTextWidth(buf + 8, input_field->font);
 	}
 	if (flags & 1) {
-		f->max = 0x20;
+		input_field->max = 0x20;
 	}
 	if (flags & 0x30) {
-		*(int*) ((char*) &d2_Controls[id] + 0x68) = 1;
+		*(int*) ((char*) &d2_Controls[control_id] + 0x68) = 1;
 	}
-	*(int*) ((char*) &d2_Controls[id] + 0x18) = 0x41;
-	*(short*) ((char*) &d2_Controls[id] + 0x10) = f->x;
-	*(short*) ((char*) &d2_Controls[id] + 0x12) = f->y;
-	*(short*) ((char*) &d2_Controls[id] + 0x14) = f->w;
-	*(short*) ((char*) &d2_Controls[id] + 0x16) = f->h;
-	*(int*) ((char*) &d2_Controls[id] + 0x08) = 0;
-	*(int*) ((char*) &d2_Controls[id] + 0x78) = f->idx;
-	*(short*) ((char*) &d2_Controls[id] + 0x1c) = 2;
-	*(short*) ((char*) &d2_Controls[id] + 0x22) = f->y;
-	*(short*) ((char*) &d2_Controls[id] + 0x1e) = f->x;
-	*(short*) ((char*) &d2_Controls[id] + 0x20) = (f->x + f->w);
-	*(short*) ((char*) &d2_Controls[id] + 0x24) = (f->y + f->h);
-	*(int*) ((char*) &d2_Controls[id] + 0x0c) = (int) f;
-	f->ent = id;
-	return id;
+	*(int*) ((char*) &d2_Controls[control_id] + 0x18) = 0x41;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x10) = input_field->x;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x12) = input_field->y;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x14) = input_field->w;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x16) = input_field->h;
+	*(int*) ((char*) &d2_Controls[control_id] + 0x08) = 0;
+	*(int*) ((char*) &d2_Controls[control_id] + 0x78) = input_field->idx;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x1c) = 2;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x22) = input_field->y;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x1e) = input_field->x;
+	*(short*) ((char*) &d2_Controls[control_id] + 0x20) = (input_field->x + input_field->w);
+	*(short*) ((char*) &d2_Controls[control_id] + 0x24) = (input_field->y + input_field->h);
+	*(int*) ((char*) &d2_Controls[control_id] + 0x0c) = (int) input_field;
+	input_field->ent = control_id;
+	return control_id;
 #else
-	int i;
-	int n;
-	int v;
-	int id;
-	D2_INPUT_FIELD* f;
+	int input_field_slot;
+	int decimal_digit_count;
+	int remaining_max_value;
+	int control_id;
+	D2_INPUT_FIELD* input_field;
 	char buf[24];
 
-	i = 1;
-	if (((D2_INPUT_FIELD*)d2_UiFields)[1].used != 0) {
-		while (((D2_INPUT_FIELD*)d2_UiFields)[i].used != 0) {
-			i++;
+	input_field_slot = 1;
+	if (((D2_INPUT_FIELD*) d2_UiFields)[1].used != 0) {
+		while (((D2_INPUT_FIELD*) d2_UiFields)[input_field_slot].used != 0) {
+			input_field_slot++;
 		}
-		if (i > 0x7f) {
+		if (input_field_slot > 0x7f) {
 			ReportClientMessage(s_67d47c);
 			return -1;
 		}
 	}
-	f = &((D2_INPUT_FIELD*)d2_UiFields)[i];
-	f->idx = i;
-	f->x = x;
-	f->y = y;
-	f->w = w;
-	f->h = h;
-	f->max = 999;
-	f->f1c = 0;
-	f->f12c = 0;
-	f->f140 = 1;
-	f->f144 = 1;
-	f->digits = 3;
-	f->flags = flags;
-	f->used = 1;
-	f->font = d2_FindResourceByName(s_67d474);
-	f->def = -1;
-	f->f154 = 0;
-	id = d2_AllocateElement();
+	input_field = &((D2_INPUT_FIELD*) d2_UiFields)[input_field_slot];
+	input_field->idx = input_field_slot;
+	input_field->x = x;
+	input_field->y = y;
+	input_field->w = w;
+	input_field->h = h;
+	input_field->max = 999;
+	input_field->f1c = 0;
+	input_field->f12c = 0;
+	input_field->f140 = 1;
+	input_field->f144 = 1;
+	input_field->digits = 3;
+	input_field->flags = flags;
+	input_field->used = 1;
+	input_field->font = d2_FindResourceByName(s_67d474);
+	input_field->def = -1;
+	input_field->f154 = 0;
+	control_id = d2_AllocateElement();
 	if (flags & 2) {
-		v = f->max;
-		for (n = 0; n < 10; n++) {
-			if (v <= 0) {
+		remaining_max_value = input_field->max;
+		for (decimal_digit_count = 0; decimal_digit_count < 10; decimal_digit_count++) {
+			if (remaining_max_value <= 0) {
 				break;
 			}
-			v /= 10;
+			remaining_max_value /= 10;
 		}
-		f->digits = n;
-		sprintf(buf, s_67d46c, f->digits);
-		sprintf(buf + 8, buf, f->f12c * f->f140);
-		f->w = d2_MeasureTextWidth(buf + 8, f->font);
+		input_field->digits = decimal_digit_count;
+		sprintf(buf, s_67d46c, input_field->digits);
+		sprintf(buf + 8, buf, input_field->f12c * input_field->f140);
+		input_field->w = d2_MeasureTextWidth(buf + 8, input_field->font);
 	}
 	if (flags & 1) {
-		f->max = 0x20;
+		input_field->max = 0x20;
 	}
 	if (flags & 0x30) {
-		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_078) = 1;
+		(*&((D2_CONTROL_TL*) d2_Controls)[control_id].value_078) = 1;
 	}
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].kind) = 0x41;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].x) = f->x;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].y) = f->y;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = f->w;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = f->h;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_008) = 0;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_088) = f->idx;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].mode) = 2;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = f->y;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = f->x;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = f->x + f->w;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = f->y + f->h;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].data) = (int) f;
-	f->ent = id;
-	return id;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].kind) = 0x41;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].x) = input_field->x;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].y) = input_field->y;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].width) = input_field->w;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].height) = input_field->h;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].value_008) = 0;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].value_088) = input_field->idx;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].mode) = 2;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].clip_top) = input_field->y;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].clip_left) = input_field->x;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].clip_right) = input_field->x + input_field->w;
+	(*&((D2_CONTROL_TL*) d2_Controls)[control_id].clip_bottom) = input_field->y + input_field->h;
+	(*(int*) &((D2_CONTROL_TL*) d2_Controls)[control_id].data) = (int) input_field;
+	input_field->ent = control_id;
+	return control_id;
 #endif
 }

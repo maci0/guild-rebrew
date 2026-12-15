@@ -139,7 +139,7 @@ void d2_ProcessMouseInput(void)
 	int v6;
 	int v8;
 	int v2;
-	int found;
+	int radio_group_matched;
 	unsigned int* v1;
 	int* v5;
 	MouseRect* rect;
@@ -204,10 +204,10 @@ void d2_ProcessMouseInput(void)
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
 				}
 				v7 = MOUSE_CONTROL_ID;
-				found = 0;
+				radio_group_matched = 0;
 				v4 = 0;
 				do {
-					if (found != 0) {
+					if (radio_group_matched != 0) {
 						break;
 					}
 					for (v6 = 0; v6 < MOUSE_RADIO[v4].count; v6++) {
@@ -223,7 +223,7 @@ void d2_ProcessMouseInput(void)
 								}
 								v7 = MOUSE_CONTROL_ID;
 							}
-							found = 1;
+							radio_group_matched = 1;
 						}
 					}
 					v4 += 1;
