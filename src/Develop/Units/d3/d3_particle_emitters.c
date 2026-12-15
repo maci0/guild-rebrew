@@ -62,18 +62,18 @@ typedef struct PARTICLE_EMITTER {
 	float f74;
 	float f78;
 	float f7c;
-	float f80;
-	float f84;
-	float f88;
-	float f8c;
-	float f90;
-	float f94;
-	float f98;
-	float f9c;
-	float fa0;
-	float fa4;
-	float fa8;
-	float fac;
+	float baseVelocityX;
+	float baseVelocityY;
+	float baseVelocityZ;
+	float initialVelocityRangeX;
+	float initialVelocityRangeY;
+	float initialVelocityRangeZ;
+	float accelerationX;
+	float accelerationY;
+	float accelerationZ;
+	float limitVelocityScaleX;
+	float limitVelocityScaleY;
+	float limitVelocityScaleZ;
 	float positionLimitZ;
 	float particleCapacityFraction;
 	float opacityAmplitude;
@@ -104,16 +104,16 @@ typedef struct EMITTER_TEXTURE_INFO {
 #include <stdlib.h>
 extern char d3_TwoPi[];
 
-#define STRIDE_453470 0x54
+#define PARTICLE_STRIDE 0x54
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510 / 0x448d20: addresses read from its body */
-#define ADDR_662A18 0x615938
-#define ADDR_6628C8 0x6157e8
+#define RANDOM_UNIT_SCALE_VA 0x615938
+#define TWO_PI_FLOAT_VA 0x6157e8
 #else
-#define ADDR_662A18 0x662a18
-#define ADDR_6628C8 0x6628c8
+#define RANDOM_UNIT_SCALE_VA 0x662a18
+#define TWO_PI_FLOAT_VA 0x6628c8
 #endif
-#define RAND_UNIT_453470 (*(float*) ADDR_662A18)
-#define TWO_PI_F_453470 (*(float*) ADDR_6628C8)
+#define RAND_TO_UNIT_FLOAT (*(float*) RANDOM_UNIT_SCALE_VA)
+#define TWO_PI_FLOAT (*(float*) TWO_PI_FLOAT_VA)
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -122,177 +122,181 @@ extern char d3_TwoPi[];
 
 /* ADDRESS: GOLDTL 0x00452c60 */
 /* ADDRESS: GOLDDE 0x00448510 */
-unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)
+unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int tick)
 {
-	EMITTER_PARTICLE* p;
-	int cnt;
-	int den;
-	int i;
-	int lim;
+	EMITTER_PARTICLE* particle;
+	int spawned_count;
+	int frame_count;
+	int slot_index;
+	int spawn_limit;
 	int age;
-	float len;
-	float dt;
+	float radial_speed;
+	float elapsed_ticks;
 	float r;
-	float lo;
-	float hi;
-	float v[4];
-	float w;
+	float min_spawn_radius;
+	float max_spawn_radius;
+	float scratch_vector[4];
+	float direction_length;
 
-	den = 1;
-	if (e->lastUpdateTick == t) {
+	frame_count = 1;
+	if (emitter->lastUpdateTick == tick) {
 		return 1;
 	}
-	w = sqrt(e->f74 * e->f74 + e->f78 * e->f78 + e->f7c * e->f7c);
-	len = w;
-	if (e->f68 > e->f6c) {
-		len = -len;
+	direction_length = sqrt(emitter->f74 * emitter->f74 + emitter->f78 * emitter->f78 + emitter->f7c * emitter->f7c);
+	radial_speed = direction_length;
+	if (emitter->f68 > emitter->f6c) {
+		radial_speed = -radial_speed;
 	}
-	lim = (e->d4 & 0x80) ? (int) (e->count * e->particleCapacityFraction) : e->count;
-	if (e->sub != 0 && ((EMITTER_TEXTURE_INFO*) e->sub)->n > 0) {
-		den = ((EMITTER_TEXTURE_INFO*) e->sub)->n;
+	spawn_limit = (emitter->d4 & 0x80) ? (int) (emitter->count * emitter->particleCapacityFraction) : emitter->count;
+	if (emitter->sub != 0 && ((EMITTER_TEXTURE_INFO*) emitter->sub)->n > 0) {
+		frame_count = ((EMITTER_TEXTURE_INFO*) emitter->sub)->n;
 	}
-	e->fadeInReciprocal = 1.0f / e->fadeInEndAge;
-	e->fadeOutReciprocal = 1.0f / (e->lifetimeEndAge - e->fadeOutStartAge);
-	e->f40 = 1.0f / (float) fabs(e->f6c - e->f68);
-	p = e->particles;
-	cnt = 0;
-	for (i = 0; i < e->count; i++, p++) {
-		if (!(p->flags & 1)) {
-			if (cnt >= lim) {
+	emitter->fadeInReciprocal = 1.0f / emitter->fadeInEndAge;
+	emitter->fadeOutReciprocal = 1.0f / (emitter->lifetimeEndAge - emitter->fadeOutStartAge);
+	emitter->f40 = 1.0f / (float) fabs(emitter->f6c - emitter->f68);
+	particle = emitter->particles;
+	spawned_count = 0;
+	for (slot_index = 0; slot_index < emitter->count; slot_index++, particle++) {
+		if (!(particle->flags & 1)) {
+			if (spawned_count >= spawn_limit) {
 				continue;
 			}
-			if ((e->d4 & 0x80) && !(e->d5 & 2)) {
+			if ((emitter->d4 & 0x80) && !(emitter->d5 & 2)) {
 				continue;
 			}
-			cnt++;
-			p->positionPhaseX = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->positionPhaseY = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->positionPhaseZ = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->sizePhase = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->opacityPhase = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->animationFrame = (i % den);
-			p->f4e = ((rand() & e->d3) + e->d2);
-			p->f4d = ((rand() & e->d3) + e->d1);
-			p->f4c = ((rand() & e->d3) + e->d0);
-			p->f4f = 0;
-			p->lastUpdateTick = t;
-			v[0] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
-			v[1] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
-			v[2] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
-			d3_NormalizeVector(v);
-			if (!(e->d4 & 0x60)) {
-				p->birthTick = t;
-				p->positionX = v[0] * (e->f68 * 1.0f);
-				p->positionY = v[1] * (e->f68 * 1.0f);
-				p->positionZ = v[2] * (e->f68 * 1.0f);
+			spawned_count++;
+			particle->positionPhaseX = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA * *(float*) d3_TwoPi;
+			particle->positionPhaseY = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA * *(float*) d3_TwoPi;
+			particle->positionPhaseZ = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA * *(float*) d3_TwoPi;
+			particle->sizePhase = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA * *(float*) d3_TwoPi;
+			particle->opacityPhase = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA * *(float*) d3_TwoPi;
+			particle->animationFrame = (slot_index % frame_count);
+			particle->f4e = ((rand() & emitter->d3) + emitter->d2);
+			particle->f4d = ((rand() & emitter->d3) + emitter->d1);
+			particle->f4c = ((rand() & emitter->d3) + emitter->d0);
+			particle->f4f = 0;
+			particle->lastUpdateTick = tick;
+			scratch_vector[0] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA - 0.5f;
+			scratch_vector[1] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA - 0.5f;
+			scratch_vector[2] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA - 0.5f;
+			d3_NormalizeVector(scratch_vector);
+			if (!(emitter->d4 & 0x60)) {
+				particle->birthTick = tick;
+				particle->positionX = scratch_vector[0] * (emitter->f68 * 1.0f);
+				particle->positionY = scratch_vector[1] * (emitter->f68 * 1.0f);
+				particle->positionZ = scratch_vector[2] * (emitter->f68 * 1.0f);
 			}
 			else {
-				r = (float) rand() * *(float*) ADDR_662A18;
-				p->birthTick = (int) ((double) t - e->lifetimeEndAge * r);
-				lo = GOLDTL_MIN(e->f68, e->f6c);
-				hi = GOLDTL_MAX(e->f68, e->f6c);
-				r = lo + (hi - lo) * r;
-				p->positionX = v[0] * r;
-				p->positionY = v[1] * r;
-				p->positionZ = v[2] * r;
+				r = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA;
+				particle->birthTick = (int) ((double) tick - emitter->lifetimeEndAge * r);
+				min_spawn_radius = GOLDTL_MIN(emitter->f68, emitter->f6c);
+				max_spawn_radius = GOLDTL_MAX(emitter->f68, emitter->f6c);
+				r = min_spawn_radius + (max_spawn_radius - min_spawn_radius) * r;
+				particle->positionX = scratch_vector[0] * r;
+				particle->positionY = scratch_vector[1] * r;
+				particle->positionZ = scratch_vector[2] * r;
 			}
-			p->velocityX = v[0] * len;
-			p->velocityY = v[1] * len;
-			p->velocityZ = v[2] * len;
-			v[0] = (float) rand() * *(float*) ADDR_662A18;
-			v[1] = (float) rand() * *(float*) ADDR_662A18;
-			v[2] = (float) rand() * *(float*) ADDR_662A18;
-			v[0] *= e->f8c;
-			v[1] *= e->f90;
-			v[2] *= e->f94;
-			p->velocityX += v[0];
-			p->velocityY += v[1];
-			p->velocityZ += v[2];
-			v[0] = sin(p->positionPhaseX);
-			v[1] = sin(p->positionPhaseY);
-			v[2] = sin(p->positionPhaseZ);
-			v[3] = sin(p->sizePhase);
-			p->renderPositionX = v[0] * e->positionAmplitudeX + p->positionX;
-			p->renderPositionY = v[1] * e->positionAmplitudeY + p->positionY;
-			p->renderPositionZ = v[2] * e->positionAmplitudeZ + p->positionZ;
-			p->f48 = v[3] * e->sizeAmplitude + e->fe4;
-			p->flags = p->flags | 1;
+			particle->velocityX = scratch_vector[0] * radial_speed;
+			particle->velocityY = scratch_vector[1] * radial_speed;
+			particle->velocityZ = scratch_vector[2] * radial_speed;
+			scratch_vector[0] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA;
+			scratch_vector[1] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA;
+			scratch_vector[2] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA;
+			scratch_vector[0] *= emitter->initialVelocityRangeX;
+			scratch_vector[1] *= emitter->initialVelocityRangeY;
+			scratch_vector[2] *= emitter->initialVelocityRangeZ;
+			particle->velocityX += scratch_vector[0];
+			particle->velocityY += scratch_vector[1];
+			particle->velocityZ += scratch_vector[2];
+			scratch_vector[0] = sin(particle->positionPhaseX);
+			scratch_vector[1] = sin(particle->positionPhaseY);
+			scratch_vector[2] = sin(particle->positionPhaseZ);
+			scratch_vector[3] = sin(particle->sizePhase);
+			particle->renderPositionX = scratch_vector[0] * emitter->positionAmplitudeX + particle->positionX;
+			particle->renderPositionY = scratch_vector[1] * emitter->positionAmplitudeY + particle->positionY;
+			particle->renderPositionZ = scratch_vector[2] * emitter->positionAmplitudeZ + particle->positionZ;
+			particle->f48 = scratch_vector[3] * emitter->sizeAmplitude + emitter->fe4;
+			particle->flags = particle->flags | 1;
 		}
 		else {
-			unsigned int d;
+			unsigned int tick_delta;
 
-			d = t - p->lastUpdateTick;
-			dt = d;
-			if (dt > 150.0f) {
-				p->birthTick += t - p->lastUpdateTick;
-				dt = 0.0f;
+			tick_delta = tick - particle->lastUpdateTick;
+			elapsed_ticks = tick_delta;
+			if (elapsed_ticks > 150.0f) {
+				particle->birthTick += tick - particle->lastUpdateTick;
+				elapsed_ticks = 0.0f;
 			}
-			age = (t - p->birthTick);
-			p->lastUpdateTick = t;
-			if (e->d4 & 0x1f) {
-				p->animationFrame = ((age / (e->d4 & 0x1f)) % den);
+			age = (tick - particle->birthTick);
+			particle->lastUpdateTick = tick;
+			if (emitter->d4 & 0x1f) {
+				particle->animationFrame = ((age / (emitter->d4 & 0x1f)) % frame_count);
 			}
-			p->positionPhaseX += dt * e->positionPhaseRateX;
-			p->positionPhaseY += dt * e->positionPhaseRateY;
-			p->positionPhaseZ += dt * e->positionPhaseRateZ;
-			p->sizePhase += dt * e->sizePhaseRate;
-			p->positionPhaseX = fmod(p->positionPhaseX, 6.283185307179586);
-			p->positionPhaseY = fmod(p->positionPhaseY, 6.283185307179586);
-			p->positionPhaseZ = fmod(p->positionPhaseZ, 6.283185307179586);
-			p->sizePhase = fmod(p->sizePhase, 6.283185307179586);
-			p->opacityPhase = fmod(p->opacityPhase + dt * e->opacityPhaseRate, 6.283185307179586);
-			p->velocityX += dt * e->f98;
-			p->velocityY += dt * e->f9c;
-			p->velocityZ += dt * e->fa0;
-			v[0] = e->f80 + p->velocityX;
-			v[1] = e->f84 + p->velocityY;
-			v[2] = e->f88 + p->velocityZ;
-			p->positionX += dt * v[0];
-			p->positionY += dt * v[1];
-			p->positionZ += dt * v[2];
-			v[0] = sin(p->positionPhaseX);
-			v[1] = sin(p->positionPhaseY);
-			v[2] = sin(p->positionPhaseZ);
-			v[3] = sin(p->sizePhase);
-			p->renderPositionX = v[0] * e->positionAmplitudeX + p->positionX;
-			p->renderPositionY = v[1] * e->positionAmplitudeY + p->positionY;
-			p->renderPositionZ = v[2] * e->positionAmplitudeZ + p->positionZ;
-			p->f48 = v[3] * e->sizeAmplitude + e->fe4;
-			p->opacity = (float) sin(p->opacityPhase) * e->opacityAmplitude + e->baseOpacity;
-			if ((e->positionLimitZ < flt_0_0 && p->renderPositionZ < e->positionLimitZ) ||
-				(e->positionLimitZ > flt_0_0 && p->renderPositionZ > e->positionLimitZ)) {
-				p->renderPositionZ = e->positionLimitZ;
-				p->velocityX *= e->fa4;
-				p->velocityY *= e->fa8;
-				p->velocityZ *= e->fac;
+			particle->positionPhaseX += elapsed_ticks * emitter->positionPhaseRateX;
+			particle->positionPhaseY += elapsed_ticks * emitter->positionPhaseRateY;
+			particle->positionPhaseZ += elapsed_ticks * emitter->positionPhaseRateZ;
+			particle->sizePhase += elapsed_ticks * emitter->sizePhaseRate;
+			particle->positionPhaseX = fmod(particle->positionPhaseX, 6.283185307179586);
+			particle->positionPhaseY = fmod(particle->positionPhaseY, 6.283185307179586);
+			particle->positionPhaseZ = fmod(particle->positionPhaseZ, 6.283185307179586);
+			particle->sizePhase = fmod(particle->sizePhase, 6.283185307179586);
+			particle->opacityPhase =
+				fmod(particle->opacityPhase + elapsed_ticks * emitter->opacityPhaseRate, 6.283185307179586);
+			particle->velocityX += elapsed_ticks * emitter->accelerationX;
+			particle->velocityY += elapsed_ticks * emitter->accelerationY;
+			particle->velocityZ += elapsed_ticks * emitter->accelerationZ;
+			scratch_vector[0] = emitter->baseVelocityX + particle->velocityX;
+			scratch_vector[1] = emitter->baseVelocityY + particle->velocityY;
+			scratch_vector[2] = emitter->baseVelocityZ + particle->velocityZ;
+			particle->positionX += elapsed_ticks * scratch_vector[0];
+			particle->positionY += elapsed_ticks * scratch_vector[1];
+			particle->positionZ += elapsed_ticks * scratch_vector[2];
+			scratch_vector[0] = sin(particle->positionPhaseX);
+			scratch_vector[1] = sin(particle->positionPhaseY);
+			scratch_vector[2] = sin(particle->positionPhaseZ);
+			scratch_vector[3] = sin(particle->sizePhase);
+			particle->renderPositionX = scratch_vector[0] * emitter->positionAmplitudeX + particle->positionX;
+			particle->renderPositionY = scratch_vector[1] * emitter->positionAmplitudeY + particle->positionY;
+			particle->renderPositionZ = scratch_vector[2] * emitter->positionAmplitudeZ + particle->positionZ;
+			particle->f48 = scratch_vector[3] * emitter->sizeAmplitude + emitter->fe4;
+			particle->opacity = (float) sin(particle->opacityPhase) * emitter->opacityAmplitude + emitter->baseOpacity;
+			if ((emitter->positionLimitZ < flt_0_0 && particle->renderPositionZ < emitter->positionLimitZ) ||
+				(emitter->positionLimitZ > flt_0_0 && particle->renderPositionZ > emitter->positionLimitZ)) {
+				particle->renderPositionZ = emitter->positionLimitZ;
+				particle->velocityX *= emitter->limitVelocityScaleX;
+				particle->velocityY *= emitter->limitVelocityScaleY;
+				particle->velocityZ *= emitter->limitVelocityScaleZ;
 			}
-			if (age < e->fadeInEndAge) {
-				p->f4f = (char) GOLDTL_MAX(
+			if (age < emitter->fadeInEndAge) {
+				particle->f4f = (char) GOLDTL_MAX(
 					0.0f,
-					GOLDTL_MIN(255.0f, (1.0f - (float) (e->fadeInEndAge - age) * e->fadeInReciprocal) * p->opacity)
+					GOLDTL_MIN(
+						255.0f,
+						(1.0f - (float) (emitter->fadeInEndAge - age) * emitter->fadeInReciprocal) * particle->opacity
+					)
 				);
 			}
-			else if (age < e->fadeOutStartAge) {
-				p->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, p->opacity));
+			else if (age < emitter->fadeOutStartAge) {
+				particle->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, particle->opacity));
 			}
-			else if (age < e->lifetimeEndAge) {
-				r = (float) (e->lifetimeEndAge - age) * p->opacity;
-				p->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, r * e->fadeOutReciprocal));
+			else if (age < emitter->lifetimeEndAge) {
+				r = (float) (emitter->lifetimeEndAge - age) * particle->opacity;
+				particle->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, r * emitter->fadeOutReciprocal));
 			}
 			else {
-				p->flags = p->flags & 0xfe;
-				e->f20++;
+				particle->flags = particle->flags & 0xfe;
+				emitter->f20++;
 			}
 		}
 	}
-	if (e->d4 & 0x20) {
-		e->d4 = e->d4 & 0xdf;
+	if (emitter->d4 & 0x20) {
+		emitter->d4 = emitter->d4 & 0xdf;
 	}
-	if (e->d5 & 2) {
-		e->d5 = e->d5 & 0xfd;
+	if (emitter->d5 & 2) {
+		emitter->d5 = emitter->d5 & 0xfd;
 	}
-	e->lastUpdateTick = t;
-	return ((e->d5 & 1) && e->f20 >= lim) ? 0 : 1;
+	emitter->lastUpdateTick = tick;
+	return ((emitter->d5 & 1) && emitter->f20 >= spawn_limit) ? 0 : 1;
 }
 
 /* Emitter update, drift variant: spawn random-angle particles aimed along a
@@ -348,7 +352,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 	particle = ((D3_PARTICLE_EMITTER*) emitter)->particles;
 	spawned_count = 0;
 	for (slot_index = 0; slot_index < ((D3_PARTICLE_EMITTER*) emitter)->particleCapacity;
-		 slot_index++, particle += STRIDE_453470) {
+		 slot_index++, particle += PARTICLE_STRIDE) {
 		if (!(((D3_EMITTER_PARTICLE*) particle)->flags & 1)) {
 			if (spawned_count >= spawn_limit) {
 				continue;
@@ -357,11 +361,11 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				continue;
 			}
 			spawned_count++;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) particle)->sizePhase = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) particle)->opacityPhase = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX = (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY = (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ = (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT;
+			((D3_EMITTER_PARTICLE*) particle)->sizePhase = (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT;
+			((D3_EMITTER_PARTICLE*) particle)->opacityPhase = (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT;
 			((D3_EMITTER_PARTICLE*) particle)->animationFrame = (slot_index % frame_count);
 			((D3_EMITTER_PARTICLE*) particle)->f4e =
 				(unsigned char) (rand() & ((D3_PARTICLE_EMITTER*) emitter)->f_d0.u8[3]) +
@@ -374,13 +378,13 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				((D3_PARTICLE_EMITTER*) emitter)->f_d0.u8[0];
 			((D3_EMITTER_PARTICLE*) particle)->f4f.u8 = 0;
 			((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
-			scratch_vector[0] = (float) rand() * RAND_UNIT_453470 - 0.5f;
-			scratch_vector[1] = (float) rand() * RAND_UNIT_453470 - 0.5f;
+			scratch_vector[0] = (float) rand() * RAND_TO_UNIT_FLOAT - 0.5f;
+			scratch_vector[1] = (float) rand() * RAND_TO_UNIT_FLOAT - 0.5f;
 			scratch_vector[2] = 0.0f;
 			d3_NormalizeVector(scratch_vector);
 			if (!(((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x60)) {
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.u32 = tick;
-				spawn_scale = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) emitter)->f_68;
+				spawn_scale = (float) rand() * RAND_TO_UNIT_FLOAT * ((D3_PARTICLE_EMITTER*) emitter)->f_68;
 				((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * spawn_scale;
 				((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * spawn_scale;
@@ -391,7 +395,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 					((D3_EMITTER_PARTICLE*) particle)->positionX = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionZ = 0.0f;
-					spawn_scale = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) emitter)->f_6c;
+					spawn_scale = (float) rand() * RAND_TO_UNIT_FLOAT * ((D3_PARTICLE_EMITTER*) emitter)->f_6c;
 				}
 				scratch_vector[0] = scratch_vector[0] * spawn_scale;
 				scratch_vector[1] = scratch_vector[1] * spawn_scale;
@@ -406,7 +410,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 			}
 			else {
 				if (((D3_PARTICLE_EMITTER*) emitter)->f_68 != flt_0_0) {
-					spawn_scale = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) emitter)->f_68;
+					spawn_scale = (float) rand() * RAND_TO_UNIT_FLOAT * ((D3_PARTICLE_EMITTER*) emitter)->f_68;
 					((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * spawn_scale;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * spawn_scale;
 					((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * spawn_scale;
@@ -416,7 +420,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 					((D3_EMITTER_PARTICLE*) particle)->positionX = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionY = 0.0f;
 					((D3_EMITTER_PARTICLE*) particle)->positionZ = 0.0f;
-					spawn_scale = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) emitter)->f_6c;
+					spawn_scale = (float) rand() * RAND_TO_UNIT_FLOAT * ((D3_PARTICLE_EMITTER*) emitter)->f_6c;
 				}
 				scratch_vector[0] = scratch_vector[0] * spawn_scale;
 				scratch_vector[1] = scratch_vector[1] * spawn_scale;
@@ -425,7 +429,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				scratch_vector[1] -= ((D3_EMITTER_PARTICLE*) particle)->positionY;
 				scratch_vector[2] -= ((D3_EMITTER_PARTICLE*) particle)->positionZ;
 				d3_NormalizeVector(scratch_vector);
-				spawn_scale = (float) rand() * RAND_UNIT_453470;
+				spawn_scale = (float) rand() * RAND_TO_UNIT_FLOAT;
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.s32 =
 					((double) tick - (float) ((D3_PARTICLE_EMITTER*) emitter)->lifetimeEndAge * spawn_scale);
 				spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->f_70;
@@ -436,9 +440,9 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->velocityY = scratch_vector[1] * drift_speed;
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ = scratch_vector[2] * drift_speed;
 			}
-			scratch_vector[0] = (float) rand() * RAND_UNIT_453470;
-			scratch_vector[1] = (float) rand() * RAND_UNIT_453470;
-			scratch_vector[2] = (float) rand() * RAND_UNIT_453470;
+			scratch_vector[0] = (float) rand() * RAND_TO_UNIT_FLOAT;
+			scratch_vector[1] = (float) rand() * RAND_TO_UNIT_FLOAT;
+			scratch_vector[2] = (float) rand() * RAND_TO_UNIT_FLOAT;
 			scratch_vector[0] *= ((D3_PARTICLE_EMITTER*) emitter)->initialVelocityRangeX;
 			scratch_vector[1] *= ((D3_PARTICLE_EMITTER*) emitter)->initialVelocityRangeY;
 			scratch_vector[2] *= ((D3_PARTICLE_EMITTER*) emitter)->initialVelocityRangeZ;
