@@ -40862,3 +40862,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name voice lookup arguments and replace sample bank unload offsets with the shared bank, slot and payload fields. All 11 client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Split the all-bank release cursor into a voice and the next bank. Use the voice's named sample field to clear its association. All 11 client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Use named sound slot and block fields to select a playback sample, check its type and resume a loaded voice. All seven client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.

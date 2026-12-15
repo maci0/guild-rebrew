@@ -1,6 +1,7 @@
 extern volatile int gm_GameTicks;
 
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_bank_sample_slot.h"
 int sb_LoadEntry(int bankHandle, int* sampleRecord);
 int rand(void);
 void msx_SetSampleVolume(int sampleHandle, int volume);
@@ -24,9 +25,9 @@ int sb_InitializeVoicePlayback(int* voice, int fadeIn, int loopLimit)
 {
 	SOUND_VOICE* voiceState;
 	int result;
-	char* sampleRecord;
-	int* sampleGroup;
-	char* sampleEntry;
+	SB_BANK_SAMPLE_SLOT* sample_slot;
+	SB_SAMPLE_BLOCK_HEADER* variation_group;
+	SB_SAMPLE_BLOCK_HEADER* sample_entry;
 	unsigned char sampleType;
 	int bankHandle;
 	int fileExtension;
@@ -38,38 +39,38 @@ int sb_InitializeVoicePlayback(int* voice, int fadeIn, int loopLimit)
 		return 0;
 	}
 	voiceState = (SOUND_VOICE*) voice;
-	sampleRecord = (char*) voiceState->sample;
-	if (*(int*) (sampleRecord + 0x38) == 0) {
-		bankHandle = (int) sb_FindSampleBank(sampleRecord);
+	sample_slot = (SB_BANK_SAMPLE_SLOT*) voiceState->sample;
+	if (sample_slot->loaded_payload == 0) {
+		bankHandle = (int) sb_FindSampleBank((char*) sample_slot);
 		if (bankHandle == 0) {
 			result = -1;
 			goto done;
 		}
-		result = sb_LoadEntry(bankHandle, (int*) sampleRecord);
+		result = sb_LoadEntry(bankHandle, (int*) sample_slot);
 		if (result != 0) {
 			goto done;
 		}
 	}
-	sampleRecord = (char*) voiceState->sample;
-	sampleType = *(unsigned char*) (sampleRecord + 0x36);
+	sample_slot = (SB_BANK_SAMPLE_SLOT*) voiceState->sample;
+	sampleType = sample_slot->sample_type;
 	if (sampleType == 1) {
-		sampleEntry = (char*) *(int*) (sampleRecord + 0x38);
+		sample_entry = sample_slot->loaded_payload;
 	}
 	else if (sampleType == 2) {
-		sampleGroup = (int*) *(int*) (sampleRecord + 0x38);
+		variation_group = sample_slot->loaded_payload;
 		if ((voiceState->playback_flags & 4) != 0) {
 			sampleIndex = voiceState->priority;
 		}
 		else {
-			sampleIndex = rand() % sampleGroup[0];
+			sampleIndex = rand() % variation_group->type_or_variation_count.s32;
 		}
-		sampleEntry = (char*) (sampleIndex * 0xc + sampleGroup[1]);
+		sample_entry = (SB_SAMPLE_BLOCK_HEADER*) variation_group->sample_size_or_entries.p + sampleIndex;
 	}
 	else {
 		result = -1;
 		goto done;
 	}
-	sampleType = *(unsigned char*) sampleEntry;
+	sampleType = sample_entry->type_or_variation_count.u8;
 	if (sampleType == 1) {
 #if defined(REBREW_GOLD)
 		fileExtension = 0x5f8310;
@@ -91,8 +92,8 @@ int sb_InitializeVoicePlayback(int* voice, int fadeIn, int loopLimit)
 	if (msx_SetSampleData(
 			voiceState->sample_handle,
 			fileExtension,
-			*(int*) (sampleEntry + 8),
-			*(int*) (sampleEntry + 4)
+			sample_entry->sample_data_or_group_size.s32,
+			sample_entry->sample_size_or_entries.s32
 		) == -1) {
 		result = -1;
 	}
