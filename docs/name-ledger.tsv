@@ -6771,3 +6771,15 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	SERVER.0x10030b94	g_query_filter_max_id	gm_ObjectQueryIdFilter	inferred	high	SERVERDE.0x1002dcec	Query tag 0 sets an exact ID to match, with 0x7fff disabling the filter.
 2026-12-16	SERVER.0x10030b98	g_query_filter_owner	gm_ObjectQueryOwnerFilter	inferred	high	SERVERDE.0x1002dcf0	Query tag 1 selects the owner field at object offset +2.
 2026-12-16	SERVER.0x10030b9c	g_query_filter_type	gm_ObjectQueryTypeFilter	inferred	high	SERVERDE.0x1002dcf4	Query tag 3 filters on the type returned by gm_GetEntityType.
+2026-12-16	GOLD.0x0063108c	g_63108c	ch_GoldPathGridMap	inferred	high		Character occupied-cell lookup passes this path grid to its grid readers. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00fb9060	g_fb9060	d2_GoldDirtyMaxX	inferred	high		The loading screen maps the dirty rectangle edge to this slot. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00fb9064	g_fb9064	d2_GoldDirtyMaxY	inferred	high		The loading screen maps the dirty rectangle edge to this slot. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00fb9068	g_fb9068	d2_GoldDirtyMinX	inferred	high		The loading screen maps the dirty rectangle edge to this slot. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00fb906c	g_fb906c	d2_GoldDirtyMinY	inferred	high		The loading screen maps the dirty rectangle edge to this slot. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00fb9070	g_fb9070	d2_GoldScreenHeight	inferred	high		Screen control clipping and camera input use this short as the screen height. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00fb9072	g_fb9072	d2_GoldViewportWidth	inferred	high		Screen control clipping and camera input use this short as the viewport width. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x006248ac	g_6248ac	d3_GoldViewportLeft	inferred	high		Screen control setup reads this viewport coordinate for its shape crop. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x006248b0	g_6248b0	d3_GoldViewportTop	inferred	high		Screen control setup reads this viewport coordinate for its shape crop. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x006248b4	g_6248b4	d3_GoldViewportRight	inferred	high		Screen control setup reads this viewport coordinate for its shape crop. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x006248b8	g_6248b8	d3_GoldViewportBottom	inferred	high		Screen control setup reads this viewport coordinate for its shape crop. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x0075df00	g_75df00	d2_GoldLoadingScreenFormId	inferred	high		Loading-screen code uses this form ID to select the loading window. The Gold placeholder keeps its linked address.

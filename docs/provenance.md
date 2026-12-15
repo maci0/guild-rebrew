@@ -40648,3 +40648,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name object query filters for exact ID, owner and type matching. Align both server stores with the source spelling and preserve the separate client placeholder symbols. Both server DLLs match their references with all 1,446 data rows exact. Type layouts are unchanged. Strict lint and 280 tests pass. Naming scope approved by the repository owner.
 
 - 2026-12-16. Format the Gold screen control initializer before naming its local inputs and linked data references. Its 464-byte RELOC measurement is unchanged. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name Gold placeholders for viewport and dirty rectangle bounds, screen dimensions, loading form state and the character path grid. Preserve all twelve linked addresses and keep the canonical symbols separate. Name the screen initializer's resource input and surface description. Both English clients link, all 14,083 client measurements agree, and both server DLLs and all 1,446 server data checks match. Strict lint and 280 tests pass. Naming scope approved by the repository owner.

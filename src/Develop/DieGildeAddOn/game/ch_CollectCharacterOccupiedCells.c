@@ -3,8 +3,8 @@ extern void* ch_PathGridMap;
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #if defined(REBREW_GOLD)
-extern void* g_63108c;
-#define ch_PathGridMap g_63108c
+extern void* ch_GoldPathGridMap;
+#define ch_PathGridMap ch_GoldPathGridMap
 #endif
 
 /* ADDRESS: GOLDTL 0x00408320 */

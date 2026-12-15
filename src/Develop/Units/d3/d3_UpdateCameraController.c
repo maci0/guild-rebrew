@@ -31,8 +31,8 @@ extern float d3_CameraPitchFraction;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void io_SetMouseCursorPos(int a, int b);
 
-extern short g_fb9072;
-extern short g_fb9070;
+extern short d2_GoldViewportWidth;
+extern short d2_GoldScreenHeight;
 
 /* ADDRESS: GOLDDE 0x005156d0 */
 /* ADDRESS: GOLD 0x00527680 */
@@ -81,8 +81,8 @@ int d3_UpdateCameraController(void)
 		int r;
 		int cx;
 		int b;
-		r = g_fb9072;
-		b = g_fb9070;
+		r = d2_GoldViewportWidth;
+		b = d2_GoldScreenHeight;
 		io_MouseLeftBound = 0;
 		d2_MouseTopBoundary = 0;
 		d2_MouseRightBoundary = r - 8;

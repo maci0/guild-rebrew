@@ -61,17 +61,17 @@ void d2_UpdateUiAndPresent(void);
 #define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
 void d2_NoOp(int, int, int, char*); /* GOLD 0x00541cb0 */
 #define d2_LoadingScreenTimerCallback d2_NoOp
-extern int g_fb9060;
-extern int g_fb9068;
-extern int g_fb9064;
-extern int g_fb906c;
-#define d2_DirtyMaxX g_fb9060
-#define d2_DirtyMinX g_fb9068
-#define d2_DirtyMaxY g_fb9064
-#define d2_DirtyMinY g_fb906c
+extern int d2_GoldDirtyMaxX;
+extern int d2_GoldDirtyMinX;
+extern int d2_GoldDirtyMaxY;
+extern int d2_GoldDirtyMinY;
+#define d2_DirtyMaxX d2_GoldDirtyMaxX
+#define d2_DirtyMinX d2_GoldDirtyMinX
+#define d2_DirtyMaxY d2_GoldDirtyMaxY
+#define d2_DirtyMinY d2_GoldDirtyMinY
 extern char g_625288[];
 extern char g_625274[];
-extern int g_75df00;
+extern int d2_GoldLoadingScreenFormId;
 typedef struct {
 	int image;
 	int window;
@@ -82,7 +82,7 @@ extern char g_f8f12a[];
 extern char g_f8f38c[];
 #define str_Misc_Loading_net g_625288
 #define str_Misc_Loading_game g_625274
-#define d2_LoadingScreenFormId g_75df00
+#define d2_LoadingScreenFormId d2_GoldLoadingScreenFormId
 #define LOADING_WINDOW_INDEX (g_fb1024[d2_LoadingScreenFormId].image)
 #endif
 

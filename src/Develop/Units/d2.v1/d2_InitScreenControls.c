@@ -1,17 +1,17 @@
-extern short g_fb9070;
-extern short g_fb9072;
+extern short d2_GoldScreenHeight;
+extern short d2_GoldViewportWidth;
 extern int g_623858;
 extern int g_623848;
 extern void* g_6f22c0;
 extern char* g_6ed92c;
-extern int g_6248ac;
-extern int g_6248b0;
-extern int g_6248b4;
-extern int g_6248b8;
-extern int g_fb9060;
-extern int g_fb9064;
-extern int g_fb9068;
-extern int g_fb906c;
+extern int d3_GoldViewportLeft;
+extern int d3_GoldViewportTop;
+extern int d3_GoldViewportRight;
+extern int d3_GoldViewportBottom;
+extern int d2_GoldDirtyMaxX;
+extern int d2_GoldDirtyMaxY;
+extern int d2_GoldDirtyMinX;
+extern int d2_GoldDirtyMinY;
 extern unsigned char g_6f0454;
 extern unsigned char g_6f0455;
 extern unsigned char g_6f0456;
@@ -36,14 +36,14 @@ char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElementAt(int a, int b, int c);
 void d2_ApplyElementEnabled(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
-void d2_InitScreenControls(int param_1)
+void d2_InitScreenControls(int resource_id)
 {
 	int i;
-	int local_40[16];
+	int surface_description[16];
 	char* shape;
 
-	d2_SetClipRect(0, 0, g_fb9072, g_fb9070);
-	g_623858 = d2_AllocHudRectSlot(g_fb9072 - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_SetClipRect(0, 0, d2_GoldViewportWidth, d2_GoldScreenHeight);
+	g_623858 = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	g_623848 = d2_CreateGuiWindow(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(g_623848, 1);
 
@@ -52,7 +52,7 @@ void d2_InitScreenControls(int param_1)
 		g_6f22c0 = 0;
 	}
 
-	shape = d2_GetResourceData(param_1);
+	shape = d2_GetResourceData(resource_id);
 	if (d2_LockSurface(g_6ed92c)) {
 		d2_ClearSurface(g_6ed92c);
 		d2_DrawShapeFrame(0, 0, g_6ed92c, shape, 0);
@@ -60,10 +60,10 @@ void d2_InitScreenControls(int param_1)
 		g_6f0455 = 0;
 		g_6f0456 = 0;
 		g_6f22c0 = shp_CreateShapeFromSurface(
-			g_6248ac,
-			g_6248b0,
-			g_6248b4 - g_6248ac + 1,
-			g_6248b8 - g_6248b0,
+			d3_GoldViewportLeft,
+			d3_GoldViewportTop,
+			d3_GoldViewportRight - d3_GoldViewportLeft + 1,
+			d3_GoldViewportBottom - d3_GoldViewportTop,
 			g_6ed92c,
 			0,
 			1
@@ -76,20 +76,20 @@ void d2_InitScreenControls(int param_1)
 		g_7662e0[i] = -1;
 	}
 
-	g_fb9060 = g_6248ac;
-	g_fb9064 = g_6248b0;
-	g_fb9068 = g_6248b4;
+	d2_GoldDirtyMaxX = d3_GoldViewportLeft;
+	d2_GoldDirtyMaxY = d3_GoldViewportTop;
+	d2_GoldDirtyMinX = d3_GoldViewportRight;
 
 	for (i = 0; i < 16; i++) {
-		local_40[i] = 0;
+		surface_description[i] = 0;
 	}
 
-	g_62385c = param_1;
-	g_fb906c = g_6248b8;
-	local_40[1] = 0x68;
-	local_40[2] = 0x6e;
+	g_62385c = resource_id;
+	d2_GoldDirtyMinY = d3_GoldViewportBottom;
+	surface_description[1] = 0x68;
+	surface_description[2] = 0x6e;
 
-	g_6f22c8 = gfx_CreateSurface(local_40, 3);
+	g_6f22c8 = gfx_CreateSurface(surface_description, 3);
 	d2_ClearSurface(g_6f22c8);
 
 	g_6238ac = d2_CreateElementAt(0x286, 0x23c, 0x544);
