@@ -1,8 +1,10 @@
-#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include <stdio.h>
+
 /* SIZE 0x64 */
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_4291c0 {
@@ -37,7 +39,6 @@ void evt_RequestScriptExit(char* g);
 void evt_ExecuteCommand(int);
 void evt_EnterFunction(char*, int);
 
-
 /* Runs script statements until a block end (keyword 10), token type 12, or
  * the running flag at g+0x124 clears. */
 /* ADDRESS: GOLDTL 0x004291c0 */
@@ -52,16 +53,16 @@ int evt_ExecuteStatements(char* g)
 
 	evt_BraceDepth = 0;
 	do {
-		evt_ReadToken(*(char**) (g + 0x118), &t);
+		evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 		if (t.type == evt_TOKEN_DELIMITER) {
-			(*(int*)&evt_MemberScopeScript) = 0;
+			(*(int*) &evt_MemberScopeScript) = 0;
 			if (t.u.num == 9) {
 				s = *(struct stack_4291c0**) (g + 0xc28);
 				if (s->count > 0) {
 					s->count--;
 					s = *(struct stack_4291c0**) (g + 0xc28);
 					if (s->f[s->count].pos != 0 && s->f[s->count].kind == 1) {
-						*(int*) (g + 0x118) = s->f[s->count].pos;
+						(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32) = s->f[s->count].pos;
 					}
 					return 0;
 				}
@@ -70,8 +71,9 @@ int evt_ExecuteStatements(char* g)
 				}
 				return 0;
 			}
-		} else if (t.type == evt_TOKEN_KEYWORD) {
-			(*(int*)&evt_MemberScopeScript) = 0;
+		}
+		else if (t.type == evt_TOKEN_KEYWORD) {
+			(*(int*) &evt_MemberScopeScript) = 0;
 			switch (t.u.num) {
 			case 1:
 				evt_ParseWhile();
@@ -99,27 +101,34 @@ int evt_ExecuteStatements(char* g)
 				break;
 			default:
 				sprintf(msg2, "Keyword is not surported!");
-				evt_LogScriptError(g, *(int*) (g + 0x118), msg2);
+				evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), msg2);
 				evt_RequestScriptExit(g);
 				return 0;
 			}
-		} else if (t.type == evt_TOKEN_COMMAND) {
+		}
+		else if (t.type == evt_TOKEN_COMMAND) {
 			evt_ExecuteCommand(t.u.num);
-		} else if (t.type == evt_TOKEN_SYMBOL) {
+		}
+		else if (t.type == evt_TOKEN_SYMBOL) {
 			evt_ParseVariableAssignment(t.u.num);
-		} else if (t.type == evt_TOKEN_DEFINITION) {
+		}
+		else if (t.type == evt_TOKEN_DEFINITION) {
 			evt_EnterFunction(g, t.u.num);
-		} else if (t.type == evt_TOKEN_SCRIPT_TYPE) {
+		}
+		else if (t.type == evt_TOKEN_SCRIPT_TYPE) {
 			evt_ParseSymbolDeclaration(g, t.u.num);
-		} else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
-			(*(int*)&evt_MemberScopeScript) = t.u.num;
-			(*(int*) (g + 0x118))++;
-		} else if (t.type != evt_TOKEN_END) {
+		}
+		else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
+			(*(int*) &evt_MemberScopeScript) = t.u.num;
+			((((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32))++;
+		}
+		else if (t.type != evt_TOKEN_END) {
 			sprintf(msg, "Unknown symbol : '%s'", t.u.text);
-			evt_LogScriptError(g, *(int*) (g + 0x118), msg);
+			evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), msg);
 			evt_RequestScriptExit(g);
 		}
-	} while ((*(unsigned char*) (g + 0x124) & evt_SCRIPT_RUNNING) && t.type != evt_TOKEN_END && !(t.type == evt_TOKEN_DELIMITER && t.u.num == 10));
+	} while ((*(unsigned char*) (g + 0x124) & evt_SCRIPT_RUNNING) && t.type != evt_TOKEN_END &&
+			 !(t.type == evt_TOKEN_DELIMITER && t.u.num == 10));
 	if (t.type == evt_TOKEN_DELIMITER && t.u.num == 10) {
 		s = *(struct stack_4291c0**) (g + 0xc28);
 		n = s->count;
@@ -127,7 +136,7 @@ int evt_ExecuteStatements(char* g)
 			s->count = n - 1;
 			s = *(struct stack_4291c0**) (g + 0xc28);
 			if (s->f[s->count].kind == 1) {
-				*(int*) (g + 0x118) = s->f[s->count].pos;
+				(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32) = s->f[s->count].pos;
 			}
 		}
 	}

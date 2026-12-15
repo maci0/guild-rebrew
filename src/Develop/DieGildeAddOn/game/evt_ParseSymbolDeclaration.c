@@ -1,6 +1,7 @@
 #include <string.h>
 
 /* SIZE 0x64 */
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_425fe0 {
 	int type;
@@ -28,23 +29,30 @@ int evt_ParseSymbolDeclaration(char* g, int arg)
 
 	kind = 1;
 	r = 0;
-	evt_ReadToken(*(int*) (g + 0x118), &t);
+	evt_ReadToken((((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), &t);
 	if (t.type != evt_TOKEN_TEXT && (t.type != evt_TOKEN_SYMBOL || *(int*) (t.u.sym + 0x28) != 0)) {
 		if (t.type == evt_TOKEN_SYMBOL) {
-			evt_LogScriptError(g, *(int*) (g + 0x118), "Syntax error: Propably duplicate symbol...");
-		} else {
-			evt_LogScriptError(g, *(int*) (g + 0x118), "Syntax error: unknown");
+			evt_LogScriptError(
+				g,
+				(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32),
+				"Syntax error: Propably duplicate symbol..."
+			);
+		}
+		else {
+			evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), "Syntax error: unknown");
 		}
 		evt_RequestScriptExit(g);
-	} else {
+	}
+	else {
 		if (t.type == evt_TOKEN_TEXT) {
 			strcpy(name, t.u.text);
-		} else {
+		}
+		else {
 			strcpy(name, t.u.sym + 4);
 		}
-		evt_ReadToken(*(int*) (g + 0x118), &t);
+		evt_ReadToken((((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), &t);
 		if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
-			evt_ReadToken(*(int*) (g + 0x118), &t);
+			evt_ReadToken((((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), &t);
 			if (t.type == evt_TOKEN_INTEGER) {
 				kind = t.u.num;
 			}

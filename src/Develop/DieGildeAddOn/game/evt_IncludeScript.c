@@ -1,4 +1,5 @@
 /* SIZE 0x64 */
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 typedef struct {
@@ -18,7 +19,7 @@ void evt_IncludeScript(void)
 	char* s;
 	int i;
 
-	evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &tok);
+	evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &tok);
 	if (tok.type == evt_TOKEN_STRING) {
 		s = evt_LoadGfxScript(tok.text);
 		if (s != 0) {
@@ -31,10 +32,18 @@ void evt_IncludeScript(void)
 			}
 			return;
 		}
-		evt_LogScriptError(evt_CurrentScript, *(char**) (evt_CurrentScript + 0x118), "Error including the script!");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p,
+			"Error including the script!"
+		);
 		evt_RequestScriptExit(evt_CurrentScript);
 		return;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(char**) (evt_CurrentScript + 0x118), "Wrong include parameter!");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p,
+		"Wrong include parameter!"
+	);
 	evt_RequestScriptExit(evt_CurrentScript);
 }

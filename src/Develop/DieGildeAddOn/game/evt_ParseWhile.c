@@ -1,7 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
+
+#include <string.h>
 struct tok_427070 {
 	int type;
 	union {
@@ -36,8 +37,7 @@ int evt_SeekSemicolon(void);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 #define FRAME_427070 (*(struct frame_427070**) (evt_CurrentScript + 0xc28))
-#define LEX_427070 (*(int*) (evt_CurrentScript + 0x118))
-
+#define LEX_427070 ((((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32))
 
 /* Parses a while head: evaluates the condition and pushes a loop level. */
 /* ADDRESS: GOLD 0x004287e0 */
@@ -64,7 +64,8 @@ int evt_ParseWhile(void)
 				LEX_427070 = pos;
 				evt_SkipBlock(1);
 			}
-		} else if (evt_SeekSemicolon() == 0) {
+		}
+		else if (evt_SeekSemicolon() == 0) {
 			evt_LogScriptError(evt_CurrentScript, LEX_427070, "Syntax error: ';' missing!");
 		}
 		return 0;
@@ -76,7 +77,8 @@ int evt_ParseWhile(void)
 	evt_ReadToken(pos, &t);
 	if (t.type == evt_TOKEN_DELIMITER && t.u.num == 8) {
 		FRAME_427070->loop[FRAME_427070->level].skip = 0;
-	} else {
+	}
+	else {
 		FRAME_427070->loop[FRAME_427070->level].skip = 1;
 		LEX_427070 = pos;
 	}

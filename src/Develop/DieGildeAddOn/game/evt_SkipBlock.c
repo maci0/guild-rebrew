@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* evt_CurrentScript;
 
-#define POS (*(char**) (evt_CurrentScript + 0x118))
-#define BASE (*(char**) (evt_CurrentScript + 0x11c))
-#define LEN (*(int*) (evt_CurrentScript + 0x120))
+#define POS (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)
+#define BASE (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_basis.p)
+#define LEN (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_laenge)
 
 /* ADDRESS: GOLDDE 0x00420e80 */
 int evt_SkipBlock(char dir)
@@ -14,7 +15,8 @@ int evt_SkipBlock(char dir)
 		while (POS < BASE + LEN) {
 			if (*POS == '{') {
 				depth++;
-			} else if (*POS == '}') {
+			}
+			else if (*POS == '}') {
 				depth--;
 				if (depth <= 0) {
 					POS++;
@@ -23,7 +25,8 @@ int evt_SkipBlock(char dir)
 			}
 			POS++;
 		}
-	} else if (dir == 2) {
+	}
+	else if (dir == 2) {
 		while (POS >= BASE) {
 			if (*POS == '{') {
 				depth--;
@@ -31,7 +34,8 @@ int evt_SkipBlock(char dir)
 					return 1;
 				}
 				depth--;
-			} else if (*POS == '}') {
+			}
+			else if (*POS == '}') {
 				depth++;
 			}
 			POS--;

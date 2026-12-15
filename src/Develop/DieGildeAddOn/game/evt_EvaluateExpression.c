@@ -1,7 +1,9 @@
-#include <stdio.h>
-#include <string.h>
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
+
+#include <stdio.h>
+#include <string.h>
 extern char str_and[3];
 
 /* SIZE 0x64 */
@@ -39,7 +41,8 @@ struct sym_428800 {
 	char pad1[0x1b];
 	char tag;
 	char pad2[3];
-	int count; char pad28[4];
+	int count;
+	char pad28[4];
 	char* data;
 };
 
@@ -53,7 +56,6 @@ void evt_ReadToken(char* s, struct tok_428800* t);
 int evt_ExecuteCommand(void* cmd);
 void evt_LogScriptError(char* g, int pos, const char* msg);
 void evt_RequestScriptExit(char* g);
-
 
 /* Evaluates one script expression from the lexer position, stopping at the
  * expression end ("," , ";" or the pEnd bound) or at a ")" / "]" token. */
@@ -79,14 +81,14 @@ int evt_EvaluateExpression(char* pEnd)
 	while ((*(unsigned char*) (g + 0x124) & evt_SCRIPT_RUNNING) != 0) {
 		end = pEnd;
 		{
-			if (*(char**) (g + 0x118) >= end - 1 && end != 0) {
+			if (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p >= end - 1 && end != 0) {
 				break;
 			}
 			if (level == 0xb || level == 0xa) {
 				break;
 			}
 			if (end != 0) {
-				p = evt_FindLogicalOp(*(char**) (g + 0x118), (int) str_and, end);
+				p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, (int) str_and, end);
 				if (p != 0 && p < end) {
 					value = n = evt_EvaluateExpression(p);
 					g = evt_CurrentScript;
@@ -94,16 +96,16 @@ int evt_EvaluateExpression(char* pEnd)
 			}
 			else {
 				p = evt_FindLogicalOp(
-					*(char**) (g + 0x118),
+					((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p,
 					(int) str_and,
-					*(char**) (g + 0x11c) + *(int*) (g + 0x120)
+					((EVT_SCRIPT_RECORD*) (g))->skript_text_basis.p + ((EVT_SCRIPT_RECORD*) (g))->skript_text_laenge
 				);
 				if (p != 0) {
 					value = n = evt_EvaluateExpression(p);
 					g = evt_CurrentScript;
 				}
 			}
-			evt_ReadToken(*(char**) (g + 0x118), &t);
+			evt_ReadToken(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, &t);
 			level = 0;
 			if (t.type == evt_TOKEN_DELIMITER) {
 				*&evt_MemberScopeScript = 0;
@@ -114,20 +116,24 @@ int evt_EvaluateExpression(char* pEnd)
 			}
 			if (t.type == evt_TOKEN_SYMBOL) {
 				struct sym_428800* sym = t.u.sym;
-				int pos = (int) *(char**) (evt_CurrentScript + 0x118);
+				int pos = (int) ((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p;
 				int index;
 
-				evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
+				evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 				if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
 					index = evt_EvaluateExpression(0);
 				}
 				else {
-					*(int*) (evt_CurrentScript + 0x118) = pos;
+					(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32) = pos;
 					index = 0;
 				}
 				if (index > sym->count - 1 || index < 0) {
 					sprintf(msg, "Array index out of bounce: '%s'", (char*) sym + 4);
-					evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), msg);
+					evt_LogScriptError(
+						evt_CurrentScript,
+						(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32),
+						msg
+					);
 					evt_RequestScriptExit(evt_CurrentScript);
 					return 0;
 				}
@@ -183,13 +189,18 @@ int evt_EvaluateExpression(char* pEnd)
 			}
 			else if (t.type == evt_TOKEN_TEXT) {
 				sprintf(msg, "Unknown symbol: '%s'", t.u.text);
-				evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), msg);
+				evt_LogScriptError(
+					evt_CurrentScript,
+					(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32),
+					msg
+				);
 				evt_RequestScriptExit(evt_CurrentScript);
 				return 0;
 			}
 			else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
 				*&evt_MemberScopeScript = (char*) t.u.num;
-				*(int*) (evt_CurrentScript + 0x118) = *(int*) (evt_CurrentScript + 0x118) + 1;
+				(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32) =
+					(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32) + 1;
 				level = 2;
 				op = 2;
 			}
@@ -255,7 +266,7 @@ int evt_EvaluateExpression(char* pEnd)
 			fr->count = n - 1;
 			fr = *(struct frame_428800**) (evt_CurrentScript + 0xc28);
 			if (fr->loop[fr->count].active == 1) {
-				*(int*) (evt_CurrentScript + 0x118) = fr->loop[fr->count].pos;
+				(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32) = fr->loop[fr->count].pos;
 			}
 		}
 	}

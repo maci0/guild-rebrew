@@ -1,14 +1,17 @@
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDDE 0x00420e10 */
 int evt_SeekSemicolon(void)
 {
-	while (*(char**) (evt_CurrentScript + 0x118) < (char*) (*(int*) (evt_CurrentScript + 0x120) + *(int*) (evt_CurrentScript + 0x11c))) {
-		if (**(char**) (evt_CurrentScript + 0x118) == ';') {
-			(*(char**) (evt_CurrentScript + 0x118))++;
+	while (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p <
+		   (char*) (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_laenge +
+					(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_basis.s32))) {
+		if (*((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p == ';') {
+			(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)++;
 			return 1;
 		}
-		(*(char**) (evt_CurrentScript + 0x118))++;
+		(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)++;
 	}
 	return 0;
 }

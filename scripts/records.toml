@@ -722,7 +722,16 @@ seed_params = [
     "fcn_00442830:0",
 ]
 
+seed_locals = [
+    "evt_EvaluateExpression:g",
+]
+
 [records.evt_script.field_records]
+
+[records.evt_script.field_names]
+"0x118" = "skript_text_zeiger"
+"0x11c" = "skript_text_basis"
+"0x120" = "skript_text_laenge"
 
 [records.entity_table_entry]
 struct_name = "ENTITY_TABLE_ENTRY"

@@ -1,15 +1,15 @@
-typedef struct G175_REC {
+typedef struct SCORED_RECORD {
 	int id;
 	char pad[0x20];
-	unsigned char v[5];
+	unsigned char score_components[5];
 	char tail[0x1b];
-} G175_REC;
+} SCORED_RECORD;
 
 /* ADDRESS: GOLDTL 0x004f14c0 */
-int gm_CompareRecordArraysMaxSum(G175_REC* a, int na, G175_REC* b, int nb)
+int gm_CompareRecordArraysMaxSum(SCORED_RECORD* a, int na, SCORED_RECORD* b, int nb)
 {
-	G175_REC* best_a;
-	G175_REC* best_b;
+	SCORED_RECORD* best_a;
+	SCORED_RECORD* best_b;
 	int sum_a;
 	int sum_b;
 	int sum;
@@ -27,13 +27,13 @@ int gm_CompareRecordArraysMaxSum(G175_REC* a, int na, G175_REC* b, int nb)
 		if (best_a == 0) {
 			best_a = a + i;
 			for (j = 0; j < 5; j++) {
-				sum_a += a[i].v[j];
+				sum_a += a[i].score_components[j];
 			}
 		}
 		else {
 			sum = 0;
 			for (j = 0; j < 5; j++) {
-				sum += a[i].v[j];
+				sum += a[i].score_components[j];
 			}
 			if (sum > sum_a) {
 				best_a = a + i;
@@ -48,13 +48,13 @@ int gm_CompareRecordArraysMaxSum(G175_REC* a, int na, G175_REC* b, int nb)
 		if (best_b == 0) {
 			best_b = b + i;
 			for (j = 0; j < 5; j++) {
-				sum_b += b[i].v[j];
+				sum_b += b[i].score_components[j];
 			}
 		}
 		else {
 			sum = 0;
 			for (j = 0; j < 5; j++) {
-				sum += b[i].v[j];
+				sum += b[i].score_components[j];
 			}
 			if (sum > sum_b) {
 				best_b = b + i;

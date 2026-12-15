@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 
@@ -8,7 +9,7 @@ extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
 extern int evt_LastTokenKind;
 extern int evt_BraceDepth;
-#define LEX_426680 (*(char**) (evt_CurrentScript + 0x118))
+#define LEX_426680 (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)
 
 /* SIZE 0x64 */
 struct tok_426680 {
@@ -210,7 +211,7 @@ int evt_EvaluateExpression(int a);
 int evt_SeekSemicolon(void);
 
 #define FRAME_427280 (*(struct frame_427280**) (evt_CurrentScript + 0xc28))
-#define LEX_427280 (*(int*) (evt_CurrentScript + 0x118))
+#define LEX_427280 ((((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32))
 
 #if defined(REBREW_GOLD)
 int evt_EvaluateScriptExpression(int a);
@@ -306,17 +307,21 @@ int evt_ParseFunctionArgs(char* g, int arg)
 	e[0x24] = 0;
 	memset(&t, 0, sizeof(t));
 	for (;;) {
-		evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
+		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 		if (t.type == evt_TOKEN_SCRIPT_TYPE && ((t.u.num >= 1 && t.u.num <= 2) || t.u.num == 6)) {
 			*(int*) (e + 0x28 + e[0x24] * 4) = t.u.num;
-			evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
+			evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 			if (t.type != evt_TOKEN_TEXT) {
 				if (t.type == evt_TOKEN_SYMBOL) {
-					evt_LogScriptError(g, *(int*) (g + 0x118), str_Dublicate_symbolname);
+					evt_LogScriptError(
+						g,
+						(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32),
+						str_Dublicate_symbolname
+					);
 					evt_RequestScriptExit(g);
 					return 0;
 				}
-				evt_LogScriptError(g, *(int*) (g + 0x118), str_Missing_operand);
+				evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), str_Missing_operand);
 				evt_RequestScriptExit(g);
 				return 0;
 			}
@@ -324,7 +329,7 @@ int evt_ParseFunctionArgs(char* g, int arg)
 			strcpy(d, t.u.text);
 			e[0x24]++;
 		}
-		evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
+		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
 		if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0xd) {
 			break;
 		}

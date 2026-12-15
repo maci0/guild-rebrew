@@ -5,20 +5,29 @@
 #pragma pack(push, 1)
 /* SIZE 0xc98 */
 typedef struct EVT_SCRIPT_RECORD {
-    int f_0; /* +0x000 */
-    int f_4; /* +0x004 */
-    unsigned char pad_8[0xf8]; /* +0x008 */
-    int f_100; /* +0x100 */
-    int f_104; /* +0x104 */
-    unsigned char pad_108[0x8]; /* +0x108 */
-    int f_110; /* +0x110 */
-    int f_114; /* +0x114 */
-    unsigned char pad_118[0xc]; /* +0x118 */
-    char f_124; /* +0x124 */
-    unsigned char pad_125[0xb67]; /* +0x125 */
-    int f_c8c; /* +0xc8c */
-    int f_c90; /* +0xc90 */
-    int f_c94; /* +0xc94 */
+	int f_0;                   /* +0x000 */
+	int f_4;                   /* +0x004 */
+	unsigned char pad_8[0xf8]; /* +0x008 */
+	int f_100;                 /* +0x100 */
+	int f_104;                 /* +0x104 */
+	void* f_108;               /* +0x108 */
+	void* f_10c;               /* +0x10c */
+	int f_110;                 /* +0x110 */
+	int f_114;                 /* +0x114 */
+	union {                    /* +0x118 */
+		char* p;
+		int s32;
+	} skript_text_zeiger;
+	union { /* +0x11c */
+		char* p;
+		int s32;
+	} skript_text_basis;
+	int skript_text_laenge;       /* +0x120 */
+	char f_124;                   /* +0x124 */
+	unsigned char pad_125[0xb67]; /* +0x125 */
+	int f_c8c;                    /* +0xc8c */
+	int f_c90;                    /* +0xc90 */
+	int f_c94;                    /* +0xc94 */
 } EVT_SCRIPT_RECORD;
 #pragma pack(pop)
 
