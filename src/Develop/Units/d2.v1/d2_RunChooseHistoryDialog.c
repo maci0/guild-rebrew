@@ -152,7 +152,7 @@ int d2_RunChooseHistoryDialog(void)
 		}
 		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || retry) {
 			if (v2) {
-				goto label_53de5c;
+				goto apply_mission_selection;
 			}
 			if (!v2) {
 				if (d2_CurrentElementId == firstOption) {
@@ -179,7 +179,7 @@ int d2_RunChooseHistoryDialog(void)
 				v13 = d2_RunChooseMissionDialog();
 				d2_SetFormVisibility(obj, 1);
 			}
-		label_53de5c:
+		apply_mission_selection:
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
 			if (v13 != 0xff || v2) {
@@ -202,7 +202,7 @@ int d2_RunChooseHistoryDialog(void)
 						*(int*) HISTORY_PARENT_DIALOG_ADDRESS =
 							d2_OpenMessageBox(*(int*) HISTORY_PARENT_TEXT_ADDRESS, 0);
 						if (d2_RunParentProfessionSelection(0)) {
-						label_53df85:
+						close_after_parent_selection:
 							again = 1;
 							d2_DialogCloseRequested = 1;
 						}
@@ -224,7 +224,7 @@ int d2_RunChooseHistoryDialog(void)
 							*(char*) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short*) &p[1];
 #endif
 							d2_PlayerHeadIcon = gm_FindHeadIconIndex((const char*) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
-							goto label_53df85;
+							goto close_after_parent_selection;
 						}
 						d3_SelectSceneContext(0, 0);
 						again = 0;

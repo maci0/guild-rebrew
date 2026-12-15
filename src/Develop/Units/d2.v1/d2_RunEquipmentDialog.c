@@ -114,7 +114,7 @@ void d2_RunEquipmentDialog(int building_record)
 	);
 	((D2_CONTROL_TL*) (d2_Controls))[scroll_count_label].font = 0x54;
 	item_definition = g_item_def_table + (unsigned int) equipment_container->type.u16 * 0x41;
-label_5c7466:
+refresh_equipment_grid:
 	record_index_or_result = building_record;
 	if (equipment_container->type.u16 != 0x116 && *item_definition != 0x11) {
 		if (*item_definition == 0x05) {
@@ -307,7 +307,7 @@ label_5c7466:
 	}
 	record_index_or_result = main_RunFrameLoop((int) d2_RunEquipmentDialog, frame_loop_flags);
 	if (record_index_or_result != 0) {
-		goto label_5c7466;
+		goto refresh_equipment_grid;
 	}
 	d2_DestroyForm(dialog_id);
 	d3_EndCameraAndUiMode();

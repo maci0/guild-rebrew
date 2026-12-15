@@ -73,11 +73,11 @@ int d2_DrawOfficeCandidateGrid(
 	}
 	else {
 		valid_layout = 0;
-		goto label_5ca044;
+		goto start_candidate_cards;
 	}
 	*(int*) (candidate_grid_address + 0xbc) = 0x100;
 	valid_layout = 1;
-label_5ca044:
+start_candidate_cards:
 	card_index = 0;
 	if (candidate_count <= 0) {
 		return 0;

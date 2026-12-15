@@ -182,10 +182,10 @@ haveSelection:
 			candidateControl = *(unsigned int**) (v8 + 0xc);
 			if (ACTIVE_ID == (int) candidateControl[0x4d]) {
 				if (!ACTIVE_BUTTON) {
-					goto label_474b14;
+					goto update_repeating_selection;
 				}
 				if (ACTIVE_SELECTION == candidateControl || ACTIVE_BUTTON_LATCH) {
-					goto label_474afe;
+					goto check_button_latch;
 				}
 				if (ACTIVE_SELECTION != zero) {
 					ACTIVE_CONTROL_MARK(ACTIVE_SELECTION[0x4d]) = zero;
@@ -233,15 +233,15 @@ haveSelection:
 			}
 		}
 	}
-label_474afe:
+check_button_latch:
 	if (!ACTIVE_BUTTON) {
-		goto label_474b14;
+		goto update_repeating_selection;
 	}
 	if (ACTIVE_SELECTION == zero) {
-		goto label_474b96;
+		goto handle_selection_release;
 	}
 	ACTIVE_BUTTON_LATCH = one;
-label_474b14:
+update_repeating_selection:
 	if (ACTIVE_SELECTION != zero && ACTIVE_ID == (int) ACTIVE_SELECTION[0x4d] &&
 		(*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 2) && ACTIVE_REPEAT) {
 		if ((int) ACTIVE_SELECTION[6] > (int) ACTIVE_SELECTION[0x4b] && ACTIVE_SELECTION[0x4b] != minusOne &&
@@ -253,10 +253,10 @@ label_474b14:
 			ACTIVE_SELECTION[0x4b] = minusOne;
 		}
 	}
-label_474b96:
+handle_selection_release:
 	if (ACTIVE_RELEASE) {
 		if (ACTIVE_SELECTION == zero) {
-			goto label_474ca4;
+			goto handle_slider_and_tooltip;
 		}
 		if (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & one) {
 			ACTIVE_CLEAR_BUTTON(0x10);
@@ -265,7 +265,7 @@ label_474b96:
 		ACTIVE_SELECTION = zero;
 		ACTIVE_BUTTON_LATCH = zero;
 		if (ACTIVE_CURSOR_ID == minusOne) {
-			goto label_474ca4;
+			goto handle_slider_and_tooltip;
 		}
 		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
 		ACTIVE_CURSOR_ID = minusOne;
@@ -293,7 +293,7 @@ label_474b96:
 			ACTIVE_SET_FIELD(ACTIVE_SELECTION[0], ACTIVE_SELECTION[0x53]);
 		}
 	}
-label_474ca4:
+handle_slider_and_tooltip:
 	d2_HandleSliderInput();
 	if (ACTIVE_ID != minusOne) {
 		v7 = (int) &ACTIVE_CONTROL(ACTIVE_ID);
