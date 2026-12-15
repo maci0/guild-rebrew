@@ -103,7 +103,7 @@ extern int gm_ResolveEntityById(void** dynamic, void** existing, void** static_p
 
 /* State Reset */
 extern void gm_ResetAllEntities(void);
-extern char g_entity_end[];
+extern char gm_SeasonalMarketTables[];
 extern unsigned int g_entity_records[768];
 extern unsigned int g_entity_slot_table[];
 extern char g_entity_state_base[2];

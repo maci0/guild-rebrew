@@ -1468,7 +1468,7 @@ int gm_GetSlotProduction(int player, int slot)
  * the slot's +0x24/+0x20 ratio, scaled by +0x20 over the stock in the item's tavern (or the season's
  * kind-47 building's 0x1db store) when that exceeds +0x20, clamped to 0.25..5, moved 0.4 of the way
  * from the slot's last price (+0x38); with no last price, at least 512. */
-/* The five season tables, 0x10 bytes before gm_MarketSlots (server catalog gm_SeasonMarketTables at 0x1009b760). */
+/* The five season tables, 0x10 bytes before gm_MarketSlots (server catalog gm_SeasonalMarketTables at 0x1009b760). */
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90])((char*) &gm_MarketSlots - 0x10))
 
 float gm_GetSlotPrice(int season, int slot)
@@ -1557,8 +1557,8 @@ char* gm_FindSlotById(int arg1, int arg2)
 
 	for (i = 0; i < 0x55; i++) {
 #if defined(REBREW_SERVER)
-		if (*(unsigned short*) ((int) g_entity_end + 0x10 + arg1 * 0x2a90 + i * 0x80) == arg2) {
-			return (char*) ((int) g_entity_end + 0x10 + arg1 * 0x2a90 + i * 0x80);
+		if (*(unsigned short*) ((int) gm_SeasonalMarketTables + 0x10 + arg1 * 0x2a90 + i * 0x80) == arg2) {
+			return (char*) ((int) gm_SeasonalMarketTables + 0x10 + arg1 * 0x2a90 + i * 0x80);
 		}
 #else
 		if (((MARKET_STOCK_SLOT*) (gm_MarketStockTable + arg1 * 0x2a90))[i].objekt_id == arg2) {
@@ -4149,7 +4149,7 @@ void gm_KillAllSpieler(void)
 		memset(ptr, 0, 0xAC);
 		*(short*) ptr = (short) 0xFFFF;
 		ptr = ptr + 0xAC;
-	} while ((int) ptr < (int) g_entity_end);
+	} while ((int) ptr < (int) gm_SeasonalMarketTables);
 
 	g_citizen_count = 0;
 	g_next_family_index = 0;

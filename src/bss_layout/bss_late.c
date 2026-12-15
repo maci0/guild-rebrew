@@ -41,14 +41,15 @@ char g_gap_100978e8[2648] = {0};
 #else
 char g_entity_base_layout_at_96[2656] = {0};
 #endif
-char g_entity_end[4] = {0};
+char gm_SeasonalMarketTables[4] = {0};
 unsigned int gm_MarketSeedDst = 0;
-char g_town_records_layout_at_8[8] = {0};
+char gm_SeasonalMarketTables_layout_at_8[8] = {0};
 char* gm_MarketSlots = 0;
 #if defined(REBREW_SERVERDE)
-char g_gap_10098358[54456] = {0};
+char gm_SeasonalMarketTables_alignment_at_20[4] = {0};
+char gm_SeasonalMarketTables_layout_at_24[54456] = {0};
 #else
-char g_town_records_layout_at_20[54460] = {0};
+char gm_SeasonalMarketTables_layout_at_20[54460] = {0};
 #endif
 char* g_entity_type_table = 0;
 unsigned short* g_query_base = 0;

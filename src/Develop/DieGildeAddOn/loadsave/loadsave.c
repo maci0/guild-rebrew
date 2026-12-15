@@ -1150,7 +1150,7 @@ int ls_SaveTownData(void* file)
 		return 0;
 	}
 	for (count = 0; count < 5; count++) {
-		town = &((TOWN*) g_entity_end)[count];
+		town = &((TOWN*) gm_SeasonalMarketTables)[count];
 		if (vfs_fwrite(&town->h[0], 4, 1, file) <= 0) {
 			return 0;
 		}
@@ -2377,7 +2377,8 @@ int ls_LoadTownData(void* file)
 		}
 	}
 
-	for (building_slot_cursor = (int) g_entity_end + 8; building_slot_cursor < (int) g_entity_end + 0xd4d8;
+	for (building_slot_cursor = (int) gm_SeasonalMarketTables + 8;
+		 building_slot_cursor < (int) gm_SeasonalMarketTables + 0xd4d8;
 		 building_slot_cursor += 0x2a90) {
 #if !defined(REBREW_SERVERDE)
 		char* record_cursor;
