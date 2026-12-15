@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object_view_gold.h"
+typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
+#else
+#include "Develop/Units/d3/d3_object_view_tl.h"
+typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
+#endif
+
 #include <string.h>
 
 void d3_CleanupObjectResources(char* o);
@@ -20,7 +28,7 @@ char d3_RefreshObjectMesh(char* object, int* state)
 		return 1;
 	}
 
-	if (*(int*) (object + 0x220) != state[1]) {
+	if (((SCENE_OBJECT_VIEW*) object)->scene_kind != state[1]) {
 		return 1;
 	}
 

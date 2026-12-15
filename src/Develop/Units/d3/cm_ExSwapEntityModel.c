@@ -49,7 +49,7 @@ int cm_ExSwapEntityModel(char* cmd, char* result)
 		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x48) = 0x3000000;
 		*(unsigned char*) (*(char**) (o->character_instance.p + 0x34) + 0x216) =
 			*(unsigned char*) (*(char**) (o->character_instance.p + 0x34) + 0x216) & 0xfd | 1;
-		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x220) = 2;
+		((D3_OBJECT*) *(char**) (o->character_instance.p + 0x34))->scene_kind = 2;
 		{
 			char buf[0x100];
 

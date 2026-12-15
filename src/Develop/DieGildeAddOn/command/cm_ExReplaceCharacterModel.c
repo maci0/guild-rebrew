@@ -52,7 +52,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		d3_UpdateObjectLighting(*(char**) (o->character_instance.p + 0x34));
 		*(unsigned char*) (*(char**) (o->character_instance.p + 0x34) + 0x212) =
 			*(unsigned char*) (*(char**) (o->character_instance.p + 0x34) + 0x212) & 0xf7 | 4;
-		*(int*) (*(char**) (o->character_instance.p + 0x34) + 0x220) = 2;
+		((D3_OBJECT*) *(char**) (o->character_instance.p + 0x34))->scene_kind = 2;
 		{
 			char buf[0x100];
 
