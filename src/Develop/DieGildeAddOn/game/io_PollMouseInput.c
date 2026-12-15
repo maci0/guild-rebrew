@@ -27,8 +27,8 @@ extern short g_14673e6, g_14673e8, g_14673ea;
 extern int g_14673ec, g_14673f0, g_14673f8, g_14673fc;
 extern int g_1467400, g_1467404, g_146740c;
 extern int g_1467410, g_1467414, g_146741c, g_1467420, g_1467424;
-extern int g_5f3234, g_5f3238, g_5f323c, g_5f3240;
-extern int g_6310b0, g_6310b4, io_GoldMouseAcquireFlags;
+extern int g_5f3234, io_GoldMouseRightBound, io_GoldMouseBottomBound, g_5f3240;
+extern int io_GoldMouseLeftBound, io_GoldMouseTopBound, io_GoldMouseAcquireFlags;
 extern float g_5eb910;
 
 extern __declspec(dllimport) int __stdcall GetCursorPos(Point*);
@@ -189,17 +189,17 @@ void io_PollMouseInput(void)
 		}
 	}
 
-	if (g_14673e0 < g_6310b0) {
-		g_14673e0 = (short) g_6310b0;
+	if (g_14673e0 < io_GoldMouseLeftBound) {
+		g_14673e0 = (short) io_GoldMouseLeftBound;
 	}
-	if (g_14673e0 > g_5f3238) {
-		g_14673e0 = (short) g_5f3238;
+	if (g_14673e0 > io_GoldMouseRightBound) {
+		g_14673e0 = (short) io_GoldMouseRightBound;
 	}
-	if (g_14673e2 < g_6310b4) {
-		g_14673e2 = (short) g_6310b4;
+	if (g_14673e2 < io_GoldMouseTopBound) {
+		g_14673e2 = (short) io_GoldMouseTopBound;
 	}
-	if (g_14673e2 > g_5f323c) {
-		g_14673e2 = (short) g_5f323c;
+	if (g_14673e2 > io_GoldMouseBottomBound) {
+		g_14673e2 = (short) io_GoldMouseBottomBound;
 	}
 
 	if (io_GoldMouseAcquireFlags & 4) {
@@ -215,25 +215,25 @@ void io_PollMouseInput(void)
 			io_UpdateMouseClickState();
 			return;
 		}
-		v = pt.x < g_5f3238 ? pt.x : g_5f3238;
-		if (g_6310b0 > v) {
-			g_14673e0 = (short) g_6310b0;
+		v = pt.x < io_GoldMouseRightBound ? pt.x : io_GoldMouseRightBound;
+		if (io_GoldMouseLeftBound > v) {
+			g_14673e0 = (short) io_GoldMouseLeftBound;
 		}
 		else {
 			g_14673e0 = (short) pt.x;
-			if (pt.x >= g_5f3238) {
-				g_14673e0 = (short) g_5f3238;
+			if (pt.x >= io_GoldMouseRightBound) {
+				g_14673e0 = (short) io_GoldMouseRightBound;
 			}
 		}
-		v = pt.y < g_5f323c ? pt.y : g_5f323c;
-		if (g_6310b4 > v) {
-			g_14673e2 = (short) g_6310b4;
+		v = pt.y < io_GoldMouseBottomBound ? pt.y : io_GoldMouseBottomBound;
+		if (io_GoldMouseTopBound > v) {
+			g_14673e2 = (short) io_GoldMouseTopBound;
 			io_UpdateMouseClickState();
 			return;
 		}
 		g_14673e2 = (short) pt.y;
-		if (pt.y >= g_5f323c) {
-			g_14673e2 = (short) g_5f323c;
+		if (pt.y >= io_GoldMouseBottomBound) {
+			g_14673e2 = (short) io_GoldMouseBottomBound;
 		}
 	}
 	io_UpdateMouseClickState();

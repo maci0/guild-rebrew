@@ -3,8 +3,8 @@ extern char* d2_GoldControlTable;
 extern int d2_GoldSelectionHoverAnchorY;
 extern int d2_GoldSavedMouseBottomBound;
 extern int d2_GoldSavedMouseTopBound;
-extern int g_5f323c;
-extern int g_6310b4;
+extern int io_GoldMouseBottomBound;
+extern int io_GoldMouseTopBound;
 /* ADDRESS: GOLD 0x00477520 */
 void d2_ResetSelectedControl(void)
 {
@@ -16,8 +16,8 @@ void d2_ResetSelectedControl(void)
 		tp_d2_GoldSelectedControl = 0;
 		if (d2_GoldSelectionHoverAnchorY != -1) {
 			d2_GoldSelectionHoverAnchorY = -1;
-			g_5f323c = d2_GoldSavedMouseBottomBound;
-			g_6310b4 = d2_GoldSavedMouseTopBound;
+			io_GoldMouseBottomBound = d2_GoldSavedMouseBottomBound;
+			io_GoldMouseTopBound = d2_GoldSavedMouseTopBound;
 		}
 	}
 }
