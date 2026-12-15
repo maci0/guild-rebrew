@@ -415,7 +415,7 @@ if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
     for d3dx_spec in "Europa1400Gold_TL.exe:GOLDTL" "GildeGold_TL.exe:GOLDDE"; do
         d3dx_target="${d3dx_spec%%:*}"
         d3dx_module="${d3dx_spec##*:}"
-        lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target "$d3dx_target" --json 2>&1)
+        lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target "$d3dx_target" --allow scripts/library-match-allow.txt --json 2>&1)
         lmrc=$?
         cnt=$(echo "$lm" | "${PYTHON3:-python3}" -c 'import json,sys
 try:
