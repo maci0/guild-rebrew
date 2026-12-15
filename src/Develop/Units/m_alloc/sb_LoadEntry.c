@@ -6,18 +6,18 @@
 #include <stdio.h>
 
 typedef struct {
-	unsigned int offset;
-	char name[0x32];
-	unsigned char type;
-	unsigned char pad37;
-	void* block;
-	int load_tick;
+	unsigned int bank_file_offset;
+	char sample_name[0x32];
+	unsigned char sample_type;
+	unsigned char pad_37;
+	void* loaded_payload;
+	int last_play_tick;
 } SB_LOAD_STATE;
 
 #if defined(REBREW_GOLD)
 /* DATA TODO: 0x633190 (sample mem limit), 0x633194 (MemUsed), 0x1460920 (log buffer) */
 /* ADDRESS: GOLD 0x00426660 */
-int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
+int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 {
 	FILE* bank_file;
 	unsigned char single_sample_header[12];
@@ -33,11 +33,11 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 	if (sb_WaveDriver == 0) {
 		return 0;
 	}
-	if (loadState->block == 0 && sample_bank != 0) {
+	if (sample_slot->loaded_payload == 0 && sample_bank != 0) {
 		bank_file = fopen(((SB_SAMPLE_BANK_PATH_VIEW*) sample_bank)->file_path, "rb");
 		if (bank_file != 0) {
-			if (fseek(bank_file, loadState->offset, 0) == 0) {
-				if (loadState->type == 1) {
+			if (fseek(bank_file, sample_slot->bank_file_offset, 0) == 0) {
+				if (sample_slot->sample_type == 1) {
 					if (fread(single_sample_header, 0xc, 1, bank_file) == 1) {
 						if (sb_MaxSampleMemory - MemUsed < *(int*) (single_sample_header + 4) + 0xc) {
 							sb_EnsureSampleMemory(*(int*) (single_sample_header + 4) + 0xc);
@@ -53,7 +53,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 									1,
 									bank_file
 								) == 1) {
-								loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+								sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 								MemUsed += *(int*) (single_sample_header + 4) + 0xc;
 							}
 							else {
@@ -63,15 +63,19 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 							}
 						}
 						else {
-							sprintf(sb_LogBuffer, "sb_LoadEntry: m_alloc schlug fehl f\xfcr %s", loadState->name);
+							sprintf(
+								sb_LogBuffer,
+								"sb_LoadEntry: m_alloc schlug fehl f\xfcr %s",
+								sample_slot->sample_name
+							);
 						}
 					}
 					else {
 						result = -1;
 					}
-					loadState->block = loaded_block;
+					sample_slot->loaded_payload = loaded_block;
 				}
-				else if (loadState->type == 2 && fread(variation_group_header, 0xc, 1, bank_file) == 1) {
+				else if (sample_slot->sample_type == 2 && fread(variation_group_header, 0xc, 1, bank_file) == 1) {
 					if (sb_MaxSampleMemory - MemUsed < *(int*) (variation_group_header + 8) + 0xc) {
 						result = sb_EnsureSampleMemory(*(int*) (variation_group_header + 8) + 0xc);
 					}
@@ -93,11 +97,11 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 									*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 4);
 							}
 							MemUsed += *(int*) (variation_group_header + 8) + 0xc;
-							loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+							sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 							sprintf(
 								sb_LogBuffer,
 								"Variation %s loaded ! MemUsed is now %d bytes.",
-								loadState->name,
+								sample_slot->sample_name,
 								MemUsed
 							);
 						}
@@ -110,7 +114,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 					else {
 						result = -1;
 					}
-					loadState->block = loaded_block;
+					sample_slot->loaded_payload = loaded_block;
 				}
 				else {
 					result = -1;
@@ -133,7 +137,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 #else
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
-int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
+int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 {
 	FILE* bank_file;
 	unsigned char single_sample_header[12];
@@ -149,11 +153,11 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 	if (sb_WaveDriver == 0) {
 		return 0;
 	}
-	if (loadState->block == 0 && sample_bank != 0) {
+	if (sample_slot->loaded_payload == 0 && sample_bank != 0) {
 		bank_file = fopen(((SB_SAMPLE_BANK_PATH_VIEW*) sample_bank)->file_path, "rb");
 		if (bank_file != 0) {
-			if (fseek(bank_file, loadState->offset, 0) == 0) {
-				if (loadState->type == 1) {
+			if (fseek(bank_file, sample_slot->bank_file_offset, 0) == 0) {
+				if (sample_slot->sample_type == 1) {
 					if (fread(single_sample_header, 0xc, 1, bank_file) == 1) {
 						if (sb_MaxSampleMemory - MemUsed < *(int*) (single_sample_header + 4) + 0xc) {
 							sb_EnsureSampleMemory(*(int*) (single_sample_header + 4) + 0xc);
@@ -169,7 +173,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 									1,
 									bank_file
 								) == 1) {
-								loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+								sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 								MemUsed += *(int*) (single_sample_header + 4) + 0xc;
 							}
 							else {
@@ -179,15 +183,19 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 							}
 						}
 						else {
-							sprintf(sb_LogBuffer, "sb_LoadEntry: m_alloc schlug fehl f\xfcr %s", loadState->name);
+							sprintf(
+								sb_LogBuffer,
+								"sb_LoadEntry: m_alloc schlug fehl f\xfcr %s",
+								sample_slot->sample_name
+							);
 						}
 					}
 					else {
 						result = -1;
 					}
-					loadState->block = loaded_block;
+					sample_slot->loaded_payload = loaded_block;
 				}
-				else if (loadState->type == 2 && fread(variation_group_header, 0xc, 1, bank_file) == 1) {
+				else if (sample_slot->sample_type == 2 && fread(variation_group_header, 0xc, 1, bank_file) == 1) {
 					if (sb_MaxSampleMemory - MemUsed < *(int*) (variation_group_header + 8) + 0xc) {
 						result = sb_EnsureSampleMemory(*(int*) (variation_group_header + 8) + 0xc);
 					}
@@ -209,11 +217,11 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 									*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 4);
 							}
 							MemUsed += *(int*) (variation_group_header + 8) + 0xc;
-							loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+							sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 							sprintf(
 								sb_LogBuffer,
 								"Variation %s loaded ! MemUsed is now %d bytes.",
-								loadState->name,
+								sample_slot->sample_name,
 								MemUsed
 							);
 						}
@@ -226,7 +234,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 					else {
 						result = -1;
 					}
-					loadState->block = loaded_block;
+					sample_slot->loaded_payload = loaded_block;
 				}
 				else {
 					result = -1;
