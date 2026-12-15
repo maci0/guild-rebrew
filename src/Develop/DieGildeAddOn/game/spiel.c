@@ -5586,7 +5586,7 @@ unsigned short gm_AllocSpieler(
 			strcpy(slot + 0x1f4, ent + 0xd7);
 			*(struct traits5*) (slot + 0x80) = *(struct traits5*) (ent + 0x24);
 			memcpy(slot + 0x88, ent + 0x2c, 0xa8);
-			*(float*) (slot + 0x1d0) = (float) ((float) gm_RandomFloat01() * 0.5f) + g_const_0_25;
+			*(float*) (slot + 0x1d0) = (float) ((float) gm_RandomFloat01() * 0.5f) + gm_InitialPietyMinimum;
 			n = g_next_family_index;
 			*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
 			*(unsigned short*) (slot + 0x50) = (unsigned short) n;
@@ -5746,7 +5746,7 @@ unsigned short gm_AllocSpieler(
 			*(char*) (g_relationship_matrix_secondary + ((*(unsigned short*) slot * 3) << 8) + j) = 0;
 		}
 		slot[0xc] = (char) gm_RandomMod(2);
-		*(float*) (slot + 0x1d0) = (float) ((float) gm_RandomFloat01() * 0.5f) + g_const_0_25;
+		*(float*) (slot + 0x1d0) = (float) ((float) gm_RandomFloat01() * 0.5f) + gm_InitialPietyMinimum;
 		/* Stat modifiers through the second draw belong to this path only:
 		 * the two-parent path's mutual block jumps past them to the shared
 		 * draw (reference jmp 0x10019572 at 0x100191e9), having set its own

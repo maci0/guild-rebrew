@@ -26,7 +26,7 @@ __declspec(selectany) const float gm_CannonShotParameters[5][3] = {
 	{4800.0f, 8600.0f, 0.085f},
 };
 
-__declspec(selectany) const float g_const_0_25 = 0.25f;
+__declspec(selectany) const float gm_InitialPietyMinimum = 0.25f;
 
 __declspec(selectany) const int cm_GameSpeedTickMs[5] = {1155, 937, 770, 577, 385};
 

@@ -44,7 +44,7 @@ _real@41f00000
 _real@40e00000
 g_const_0_001
 gm_CannonShotParameters
-g_const_0_25
+gm_InitialPietyMinimum
 cm_GameSpeedTickMs
 gv_GraveOwnerShare
 gv_GravePlotProgressDecayByType

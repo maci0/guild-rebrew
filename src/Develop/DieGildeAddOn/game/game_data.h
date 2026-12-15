@@ -430,7 +430,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version);
 int amt_fio_SaveAemter(void* file);
 extern double g_const_0_001;
 extern double g_const_0_2;
-extern const float g_const_0_25;
+extern const float gm_InitialPietyMinimum;
 extern const float g_const_0_2f;
 extern float gm_ChildBaselineDecayWeight;
 extern const float g_const_1_over_252;

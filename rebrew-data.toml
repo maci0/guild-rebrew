@@ -11568,14 +11568,14 @@ writer = "verify"
 
 ["SERVER.0x10025714"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
-name = "g_const_0_25"
+name = "gm_InitialPietyMinimum"
 kind = "DATA"
 type = "const float"
 size = 4
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T20:43:04+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025714".verification]
 status = "EXACT"
@@ -116516,26 +116516,26 @@ placement_method = "link-symbol"
 writer = "verify"
 ["SERVERDE.0x10024734"]
 storage_kind = "object"
-link_symbol = "_g_const_0_25"
+link_symbol = "_gm_InitialPietyMinimum"
 type = "const float"
-name = "g_const_0_25"
+name = "gm_InitialPietyMinimum"
 size = 4
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_const_0_25, 4 B). Referenced by 2 German reloc(s) (first 0x100171e6)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_InitialPietyMinimum, 4 B). Referenced by 2 German reloc(s) (first 0x100171e6)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T20:43:04+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024734".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "bdd87b923fe78250152085e1e389b49c566ba51dfd2043efe6731d48d8af32d0"
-definition_hash = "c455cbeab2a7f0c3748bcc1afb0ee4337319b678a67f4969258d5acee1a60b04"
+definition_hash = "fcbcde552494c4d8ab4dd9e519ec227bcc18bc0e36e828715bed51dbfa886ea9"
+input_hash = "31415253921fc23527872ad8be957439ea7a665f6d6d42768e9a519fb070d977"
 built_va = "0x10024734"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
+measured_at = "2026-12-15T20:43:04+00:00"
 ["SERVERDE.0x10024738"]
 storage_kind = "object"
 link_symbol = "_cm_GameSpeedTickMs"

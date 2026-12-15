@@ -9692,7 +9692,7 @@ spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitSca
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitBias
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitThirdComponentBase
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_2
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_25
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialPietyMinimum
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemAmountPerTradeUnit
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemAmountPerTradeUnit
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_ItemAmountPerTradeUnit
