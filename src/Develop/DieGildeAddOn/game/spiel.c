@@ -3943,7 +3943,7 @@ void gm_InitEntityIfValid(short* entity)
 /* 0x1001a299 */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x100166c0 */
-void gm_KillSpieler(unsigned int index, int arg2)
+void gm_KillSpieler(unsigned int index, int removeMode)
 {
 	char buffer[0x200];
 	char* entity;
@@ -3961,7 +3961,7 @@ void gm_KillSpieler(unsigned int index, int arg2)
 		entity[2] = 0xf;
 	}
 	gm_FreeObjectListRecursive((LinkedNode**) (entity + 0x178));
-	if (arg2 != 0) {
+	if (removeMode != 0) {
 		if (*(unsigned short*) entity != 0xffff) {
 			gm_ActiveCharacterCount--;
 		}
@@ -3994,7 +3994,7 @@ void gm_KillSpieler(unsigned int index, int arg2)
 			base_cursor[j] = -1;
 		}
 #endif
-		if (arg2 == 1) {
+		if (removeMode == 1) {
 			sprintf(buffer, "gm_KillSpieler: Killing Player <id = %i> permanently", entity_id);
 		}
 	}
@@ -6143,7 +6143,7 @@ float gm_GetManufacturerRating(int item)
 #if defined(REBREW_SERVER) /* Gold 0x508820 is the GoldTL body (GOLD.eval_ObjektPreis2Credits.c), not this one */
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10017d80 */
-double eval_ObjektPreis2Credits(int entity_index, int param2)
+double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 {
 	char* entity;
 	extern char gm_ObjektNr2MinimalHersteller[];
@@ -6163,26 +6163,26 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	int slot;
 	int* slot_p;
 	volatile int* slot_v;
-	int* p2_home;
-	double p2_wide;
+	int* percentage_home;
+	double percentage_as_double;
 	double acc;
 
 	entity = (char*) g_item_def_table + entity_index * 0x41;
 	if (*(int*) (entity + 0x38) != 0) {
 		double cached;
-		volatile int* p2_alias;
+		volatile int* percentage_alias;
 		char kind;
 
-		/* The volatile alias keeps param2 memory-resident past the multiply,
+		/* The volatile alias keeps price_percentage memory-resident past the multiply,
 		   which makes msvc6 fuse it into `fimul <mem>` rather than emitting a
 		   separate fild + fmulp, and schedules the mask after the fild.
 		   See docs/msvc6-c-shapes.md. */
 		entity_index = *(int*) (entity + 0x38) << 5;
 		cached = entity_index;
-		p2_alias = (volatile int*) &param2;
-		*p2_alias = param2 & 0xff;
+		percentage_alias = (volatile int*) &price_percentage;
+		*percentage_alias = price_percentage & 0xff;
 		kind = *(volatile char*) (entity + 0x21);
-		cached = cached * (int) *p2_alias;
+		cached = cached * (int) *percentage_alias;
 		cached = cached * gm_ItemPricePercentToRatio;
 		if (kind == 3) {
 			cached = cached * gm_ItemPriceKind3CachedMultiplier;
@@ -6250,7 +6250,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 			slot_p = &slot;
 			slot_v = (volatile int*) &slot;
 			sub = &quot;
-			*sub = eval_ObjektPreis2Credits(comp, param2);
+			*sub = eval_ObjektPreis2Credits(comp, price_percentage);
 			*slot_p = (int) ingredient_cursor[-4];
 			*sub = *sub * *slot_p;
 			*slot_v = (int) *(unsigned short*) (entity + 0x36);
@@ -6261,20 +6261,20 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 		i++;
 		ingredient_cursor++;
 	}
-	/* Homing the masked param2 through a PLAIN int alias and widening it in a
+	/* Homing the masked price_percentage through a PLAIN int alias and widening it in a
 	   separate statement makes it the FPU stack top, so the epilogue is
 	   `fild <slot>` / `fmul <value>` as in the target rather than
-	   `fld value` / `fimul param2`. A volatile alias here is ordered against
+	   `fld value` / `fimul price_percentage`. A volatile alias here is ordered against
 	   the +0x38 store and schedules the `and` before the ftol call, which the
 	   target does not do. The store must precede the mask for the same reason.
 	   `mod_value` is dead by this point and is reused as the float temp so the
 	   frame does not grow another slot. */
-	p2_home = &param2;
+	percentage_home = &price_percentage;
 	mod_value = value;
 	*(int*) (entity + 0x38) = (int) (mod_value * gm_ItemPriceCacheWriteScale);
-	*p2_home = param2 & 0xff;
-	p2_wide = *p2_home;
-	acc = p2_wide;
+	*percentage_home = price_percentage & 0xff;
+	percentage_as_double = *percentage_home;
+	acc = percentage_as_double;
 	acc = acc * value;
 	acc = acc * gm_ItemPricePercentToRatio;
 	return acc * gm_ItemPriceResultMultiplier;
@@ -7015,14 +7015,14 @@ int gm_SumSlotTreasury(int slot)
 
 /* ADDRESS: GOLDDE 0x004f8150 */
 /* ADDRESS: SERVERDE 0x100180d0 */
-int gm_EntityQuerySum(int arg1)
+int gm_EntityQuerySum(int entity)
 {
 	int sum;
 	void* head;
 	unsigned short* query_result;
 
 	sum = 0;
-	head = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 2, 6, sum, 0x2a);
+	head = gm_ff_Objekt(*(int*) (entity + 0x5d), 2, 6, sum, 0x2a);
 	if (head != NULL) {
 		query_result = gm_ff_Objekt(*(int*) ((char*) head + 0x14), 1, 5);
 		if (query_result != NULL) {
