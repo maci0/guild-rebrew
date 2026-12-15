@@ -1,8 +1,9 @@
+#include "Develop/Units/vfs/vfs.h"
+
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "Develop/Units/vfs/vfs.h"
 
 #if defined(REBREW_GOLD)
 
@@ -11,68 +12,69 @@
 int d3_ResolveTexturePath(char*);
 
 /* ADDRESS: GOLD 0x00460370 */
-void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigned int flags, unsigned int flags2)
+void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* texture, unsigned int style, unsigned int flags, unsigned int flags2)
 {
 	typedef struct {
 		unsigned short a;
 		unsigned char fl;
 		unsigned char b;
 	} D3StyleVal;
-	char name[0x100];
-	char buf2[0x40];
-	char buf1[0x40];
-	char buf0[0x40];
+	char next_frame_path[0x100];
+	char upper_texture_name[0x40];
+	char frame_name_prefix[0x40];
+	char texture_name[0x40];
 	D3StyleVal out;
-	char found;
-	char* p;
-	char* q;
-	unsigned int len;
-	unsigned int i;
-	int n;
-	SCENE_RESOURCE* e;
-	unsigned int k;
+	char has_frame_suffix;
+	char* resolved_path;
+	char* directory_separator;
+	unsigned int name_length;
+	unsigned int suffix_boundary;
+	int frame_index;
+	SCENE_RESOURCE* candidate;
+	unsigned int texture_index;
 	extern int d3_NextTextureId;
 
-	found = 0;
-	strcpy(buf0, t->name);
-	strcpy(buf1, buf0);
-	strcpy(buf2, buf0);
-	strupr(buf2);
-	i = strlen(buf0);
-	while (isdigit(buf0[--i]) && i > 0) {
-		found = 1;
+	has_frame_suffix = 0;
+	strcpy(texture_name, texture->name);
+	strcpy(frame_name_prefix, texture_name);
+	strcpy(upper_texture_name, texture_name);
+	strupr(upper_texture_name);
+	suffix_boundary = strlen(texture_name);
+	while (isdigit(texture_name[--suffix_boundary]) && suffix_boundary > 0) {
+		has_frame_suffix = 1;
 	}
-	len = strlen(buf0);
-	if (i < len - 1 && i > 1 && buf2[i - 1] == 'A' && buf2[i - 2] == '_'
-	    && found != 0) {
-		n = atoi(&buf0[i + 1]);
-		if (n == 0 || (((D3StyleVal*)&style)->fl & 4) != 0) {
-			out = *(D3StyleVal*)&style;
+	name_length = strlen(texture_name);
+	if (suffix_boundary < name_length - 1 && suffix_boundary > 1 && upper_texture_name[suffix_boundary - 1] == 'A' &&
+		upper_texture_name[suffix_boundary - 2] == '_' && has_frame_suffix != 0) {
+		frame_index = atoi(&texture_name[suffix_boundary + 1]);
+		if (frame_index == 0 || (((D3StyleVal*) &style)->fl & 4) != 0) {
+			out = *(D3StyleVal*) &style;
 			out.fl |= 4;
-			t->id = d3_NextTextureId;
-			t->byte71 = n;
-			buf1[i + 1] = 0;
-			p = (char*) d3_ResolveTexturePath(buf0);
-			if (p != 0) {
-				q = strrchr(p, '/');
-				if (q != 0) {
-					*q = 0;
+			texture->id = d3_NextTextureId;
+			texture->byte71 = frame_index;
+			frame_name_prefix[suffix_boundary + 1] = 0;
+			resolved_path = (char*) d3_ResolveTexturePath(texture_name);
+			if (resolved_path != 0) {
+				directory_separator = strrchr(resolved_path, '/');
+				if (directory_separator != 0) {
+					*directory_separator = 0;
 				}
-				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
-				if ((char) vfs_FileExists(name) != 0) {
-					sprintf(name, "%s%i", buf1, n + 1);
-					d3_LoadTexture(name, *(unsigned int*)&out, flags, flags2);
-				} else {
-					e = d3_TextureBank;
-					k = 0;
-					while (k < d3_TextureBankCount) {
-						if (e->level > 0 && e->id == d3_NextTextureId) {
-							if (strstr(e->name, buf1) != 0) {
-								e->byte70 = n + 1;
+				sprintf(next_frame_path, "%s/%s%i.bmp", resolved_path, frame_name_prefix, frame_index + 1);
+				if ((char) vfs_FileExists(next_frame_path) != 0) {
+					sprintf(next_frame_path, "%s%i", frame_name_prefix, frame_index + 1);
+					d3_LoadTexture(next_frame_path, *(unsigned int*) &out, flags, flags2);
+				}
+				else {
+					candidate = d3_TextureBank;
+					texture_index = 0;
+					while (texture_index < d3_TextureBankCount) {
+						if (candidate->level > 0 && candidate->id == d3_NextTextureId) {
+							if (strstr(candidate->name, frame_name_prefix) != 0) {
+								candidate->byte70 = frame_index + 1;
 							}
 						}
-						k++;
-						e++;
+						texture_index++;
+						candidate++;
 					}
 					d3_NextTextureId++;
 				}
@@ -88,14 +90,14 @@ extern unsigned int d3_TextureBankCount;
 extern int d3_NextTextureId;
 
 /* SIZE 0x70 */
-typedef struct Tex {
-	char name[0x40];          /* 0x00 */
-	int refs;                 /* 0x40 */
-	int idx44;                /* 0x44 */
-	int color48;              /* 0x48 */
-	int pad4c;                /* 0x4c */
-	int field50;              /* 0x50 */
-	unsigned char b0 : 1;     /* 0x54 */
+typedef struct D3_ANIMATED_TEXTURE_RECORD {
+	char name[0x40];        /* 0x00 */
+	int reference_count;    /* 0x40 */
+	int idx44;              /* 0x44 */
+	int animation_group_id; /* 0x48 */
+	int pad4c;              /* 0x4c */
+	int field50;            /* 0x50 */
+	unsigned char b0 : 1;   /* 0x54 */
 	unsigned char b1 : 1;
 	unsigned char dxt : 1;
 	unsigned char b3 : 1;
@@ -106,18 +108,18 @@ typedef struct Tex {
 	unsigned char x55 : 3;
 	unsigned char field56 : 5; /* 0x56 */
 	unsigned char x56 : 3;
-	char pad57;               /* 0x57 */
-	unsigned int id;          /* 0x58 */
-	unsigned char field5c;    /* 0x5c */
-	unsigned char field5d;    /* 0x5d */
-	unsigned char field5e : 4; /* 0x5e */
+	char pad57;                          /* 0x57 */
+	unsigned int id;                     /* 0x58 */
+	unsigned char animation_frame_count; /* 0x5c */
+	unsigned char animation_frame_index; /* 0x5d */
+	unsigned char field5e : 4;           /* 0x5e */
 	unsigned char x5e : 4;
-	char pad5f;               /* 0x5f */
-	unsigned int format60;    /* 0x60 */
-	int field64;              /* 0x64 */
-	int field68;              /* 0x68 */
-	unsigned int pattern6c;   /* 0x6c */
-} Tex;
+	char pad5f;             /* 0x5f */
+	unsigned int format60;  /* 0x60 */
+	int field64;            /* 0x64 */
+	int field68;            /* 0x68 */
+	unsigned int pattern6c; /* 0x6c */
+} D3_ANIMATED_TEXTURE_RECORD;
 
 typedef struct Col {
 	unsigned char a;
@@ -128,68 +130,68 @@ typedef struct Col {
 
 char* d3_FindTextureByName(const char*);
 int d3_ResolveTexturePath(char*);
-Tex* d3_LoadOrReuseTexture(char*, Col, unsigned int, unsigned int);
+D3_ANIMATED_TEXTURE_RECORD* d3_LoadOrReuseTexture(char*, Col, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0045c380 */
 /* ADDRESS: GOLDDE 0x00451330 */
-void d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, unsigned int flags2)
+void d3_LoadAnimatedTextureFrames(D3_ANIMATED_TEXTURE_RECORD* texture, Col c, unsigned int flags, unsigned int flags2)
 {
-	char name[0x100];
-	char buf2[0x40];
-	char buf1[0x40];
-	char buf0[0x40];
+	char next_frame_path[0x100];
+	char upper_texture_name[0x40];
+	char frame_name_prefix[0x40];
+	char texture_name[0x40];
 	Col out;
-	char found;
-	char* p;
-	char* q;
-	unsigned int len;
-	unsigned int i;
-	int n;
-	Tex* e;
-	unsigned int k;
+	char has_frame_suffix;
+	char* resolved_path;
+	char* directory_separator;
+	unsigned int name_length;
+	unsigned int suffix_boundary;
+	int frame_index;
+	D3_ANIMATED_TEXTURE_RECORD* candidate;
+	unsigned int texture_index;
 
-	found = 0;
-	strcpy(buf0, t->name);
-	strcpy(buf1, buf0);
-	strcpy(buf2, buf0);
-	strupr(buf2);
-	i = strlen(buf0);
-	while (isdigit(buf0[--i]) && i > 0) {
-		found = 1;
+	has_frame_suffix = 0;
+	strcpy(texture_name, texture->name);
+	strcpy(frame_name_prefix, texture_name);
+	strcpy(upper_texture_name, texture_name);
+	strupr(upper_texture_name);
+	suffix_boundary = strlen(texture_name);
+	while (isdigit(texture_name[--suffix_boundary]) && suffix_boundary > 0) {
+		has_frame_suffix = 1;
 	}
-	len = strlen(buf0);
-	if (i < len - 1 && i > 1 && buf2[i - 1] == 'A' && buf2[i - 2] == '_'
-	    && found != 0) {
-		n = atoi(&buf0[i + 1]);
-		if (n == 0 || (c.fl & 4) != 0) {
+	name_length = strlen(texture_name);
+	if (suffix_boundary < name_length - 1 && suffix_boundary > 1 && upper_texture_name[suffix_boundary - 1] == 'A' &&
+		upper_texture_name[suffix_boundary - 2] == '_' && has_frame_suffix != 0) {
+		frame_index = atoi(&texture_name[suffix_boundary + 1]);
+		if (frame_index == 0 || (c.fl & 4) != 0) {
 			out = c;
 			out.fl |= 4;
-			t->color48 = d3_NextTextureId;
-			t->field5d = n;
-			buf1[i + 1] = 0;
-			p = (char*) d3_ResolveTexturePath(buf0);
-			if (p != 0) {
-				q = strrchr(p, '/');
-				if (q != 0) {
-					*q = 0;
+			texture->animation_group_id = d3_NextTextureId;
+			texture->animation_frame_index = frame_index;
+			frame_name_prefix[suffix_boundary + 1] = 0;
+			resolved_path = (char*) d3_ResolveTexturePath(texture_name);
+			if (resolved_path != 0) {
+				directory_separator = strrchr(resolved_path, '/');
+				if (directory_separator != 0) {
+					*directory_separator = 0;
 				}
-				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
+				sprintf(next_frame_path, "%s/%s%i.bmp", resolved_path, frame_name_prefix, frame_index + 1);
 				/* The native caller tests the low byte of the boolean result. */
-				if ((char) vfs_FileExists(name) != 0) {
-					sprintf(name, "%s%i", buf1, n + 1);
-					d3_LoadOrReuseTexture(name, out, flags, flags2);
-				} else {
-					e = (Tex*) d3_TextureBank;
-					k = 0;
-					while (k < d3_TextureBankCount) {
-						if (e->refs > 0
-						    && e->color48 == d3_NextTextureId) {
-							if (strstr((char*) e, buf1) != 0) {
-								e->field5c = (n + 1);
+				if ((char) vfs_FileExists(next_frame_path) != 0) {
+					sprintf(next_frame_path, "%s%i", frame_name_prefix, frame_index + 1);
+					d3_LoadOrReuseTexture(next_frame_path, out, flags, flags2);
+				}
+				else {
+					candidate = (D3_ANIMATED_TEXTURE_RECORD*) d3_TextureBank;
+					texture_index = 0;
+					while (texture_index < d3_TextureBankCount) {
+						if (candidate->reference_count > 0 && candidate->animation_group_id == d3_NextTextureId) {
+							if (strstr((char*) candidate, frame_name_prefix) != 0) {
+								candidate->animation_frame_count = (frame_index + 1);
 							}
 						}
-						k++;
-						e = (Tex*) ((char*) e + 0x70);
+						texture_index++;
+						candidate = (D3_ANIMATED_TEXTURE_RECORD*) ((char*) candidate + 0x70);
 					}
 					d3_NextTextureId++;
 				}

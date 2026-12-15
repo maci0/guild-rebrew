@@ -5,13 +5,13 @@ typedef struct D3_TEXTURE_LOAD_RECORD {
 	char name[0x40];
 	int reference_count;
 	int alias_texture_index;
-	int texture_id;
+	int animation_group_id;
 	int pad4c;
 	int texture_handle;
 	unsigned char texture_flags;
 	char pad55[0x5c - 0x55];
-	unsigned char x5c;
-	unsigned char x5d;
+	unsigned char animation_frame_count;
+	unsigned char animation_frame_index;
 	char pad5e[2];
 	int format;
 	int width;
@@ -58,11 +58,11 @@ void d3_LoadTextureSurfaceTl(D3_TEXTURE_LOAD_RECORD* texture)
 		}
 		d3_SyncClonedTextureHandles(texture);
 		d3_TextureMipSkip = saved_mip_skip;
-		if (texture->x5c > 1 && texture->x5d == 0) {
+		if (texture->animation_frame_count > 1 && texture->animation_frame_index == 0) {
 			candidate = (D3_TEXTURE_LOAD_RECORD*) d3_TextureBank;
 			for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++, candidate++) {
-				if (candidate->reference_count > 0 && candidate->texture_id == texture->texture_id &&
-					candidate->x5d > 0) {
+				if (candidate->reference_count > 0 && candidate->animation_group_id == texture->animation_group_id &&
+					candidate->animation_frame_index > 0) {
 					d3_LoadTextureSurfaceTl(candidate);
 				}
 			}
