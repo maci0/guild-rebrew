@@ -237,7 +237,7 @@ void he_RunProduktion(char* e)
 			leistung = leistung + ((haus[2] == 6 || haus[2] == 7)
 									   ? (float) (((ENTITY_SLOT*) haus)->slot_name.u8[1] * (1.0 / 1008.0))
 									   : 0.0f);
-			if ((gebaeude->f_5a.c[0] & 0x20) && gm_HasActiveSpecialObjectOnEntity((char*) gebaeude, 0x178)) {
+			if ((gebaeude->state_flags.c[0] & 0x20) && gm_HasActiveSpecialObjectOnEntity((char*) gebaeude, 0x178)) {
 				leistung *= 0.5;
 			}
 			if (((HE_ACTION_RECORD*) e)->f_d0.u8[0] >= 60) {
@@ -300,7 +300,7 @@ void he_RunProduktion(char* e)
 			if (differenz > 0) {
 				e[0xd0] += differenz;
 			}
-			if (gebaeude->f_5a.c[1] & 0x10) {
+			if (gebaeude->state_flags.c[1] & 0x10) {
 				leistung += 0.1f;
 			}
 			leistung = (leistung + ((HE_ACTION_RECORD*) e)->f_cc.f32 + (gebaeude->work_intensity_level - 2) * 0.1) *

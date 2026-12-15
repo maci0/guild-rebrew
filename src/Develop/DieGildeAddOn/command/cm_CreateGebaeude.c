@@ -47,7 +47,7 @@ int cm_CreateGebaeude(int cmd, char* result)
 		return 1;
 	}
 	*(int*) cm_LastBuildingId = ((BUILDING_RECORD*) building)->entity_id.s32;
-	((BUILDING_RECORD*) building)->f_5a.u16 = *(unsigned short*) (cmd + 0x1a);
+	((BUILDING_RECORD*) building)->state_flags.u16 = *(unsigned short*) (cmd + 0x1a);
 	if (*(int*) (cmd + 0x1c) != 0) {
 		*(CM_GEB_BUILDING_INIT*) (building + 0x65) = *(CM_GEB_BUILDING_INIT*) (cmd + 0x20);
 	}

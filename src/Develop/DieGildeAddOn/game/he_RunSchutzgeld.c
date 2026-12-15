@@ -112,7 +112,7 @@ void he_RunSchutzgeld(char* self)
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, (gm_RandomMod(0x10) & 0xffff) + 2, 0);
 			((HE_ACTION_RECORD*) self)->action_state = 3;
-			if (p->f_5a.u16 & 0x100) {
+			if (p->state_flags.u16 & 0x100) {
 				((HE_ACTION_RECORD*) self)->f_b8 = 2;
 			}
 			else {

@@ -49,7 +49,7 @@ typedef struct BUILDING_RECORD {
 		unsigned short u16;
 		char c[2];
 		unsigned char u8[2];
-	} f_5a;
+	} state_flags;
 	union { /* +0x05c */
 		char c;
 		signed char s8;

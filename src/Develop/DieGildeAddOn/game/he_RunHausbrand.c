@@ -102,7 +102,7 @@ void he_RunHausbrand(char* action)
 	case 0:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (e != 0) {
-			if (e->f_5a.u8[0] & 1) {
+			if (e->state_flags.u8[0] & 1) {
 				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}

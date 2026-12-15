@@ -1,7 +1,6 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -20,7 +19,8 @@ void he_StartSellGebaeudeObjekt(char* action)
 	*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
 	if (gm_AllEntitiesControllable != 0) {
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0, 1);
-	} else {
+	}
+	else {
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 5, 0, 0);
 	}
 	rec = (void*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
@@ -29,7 +29,7 @@ void he_StartSellGebaeudeObjekt(char* action)
 		return;
 	}
 	((HE_ACTION_RECORD*) action)->f_10 = rec->entity_id.s32;
-	if (rec->f_5a.u8[0] & 0x80) {
+	if (rec->state_flags.u8[0] & 0x80) {
 		return;
 	}
 	cm_RequestChangeBits(rec->entity_id.s32, 0x5a, 2, 0x80, 0);

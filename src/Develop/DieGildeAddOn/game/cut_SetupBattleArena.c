@@ -58,34 +58,34 @@ extern float cut_CombatDamageScale;
 void cut_ClearBuildingPickMask(void);
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0
-#define ADDR_1043378 0xfd7c58
-#define ADDR_9B4904 0x9304c4
-#define ADDR_9B4A44 0x930604
-#define ADDR_9B8E40 0x934980
-#define ADDR_9B4A40 0x930600
-#define ADDR_9B8DC0 0x934980
-#define ADDR_9B4848 0x930408
-#define ADDR_9B4908 0x9304c8
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfd7c58
+#define CUT_ACTION_TIMER_TICKS_START 0x9304c4
+#define CUT_ACTION_TIMER_TICKS_END 0x930604
+#define CUT_ARENA_RESET_BUFFER_BASE 0x934980
+#define CUT_SMALL_ENTITY_TABLE_BASE 0x930600
+#define CUT_SMALL_ENTITY_TABLE_END 0x934980
+#define CUT_COMBAT_CARD_WINDOW_START 0x930408
+#define CUT_COMBAT_CARD_WINDOW_END 0x9304c8
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bf2e0: addresses read from its body (D18) */
 #define SCENE_CTX_STRIDE 0x3dc
-#define ADDR_1043378 0xfe8278
-#define ADDR_9B4904 0x95c684
-#define ADDR_9B4A44 0x95c7c4
-#define ADDR_9B8E40 0x960b40
-#define ADDR_9B4A40 0x95c7c0
-#define ADDR_9B8DC0 0x960b40
-#define ADDR_9B4848 0x95c5c8
-#define ADDR_9B4908 0x95c688
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfe8278
+#define CUT_ACTION_TIMER_TICKS_START 0x95c684
+#define CUT_ACTION_TIMER_TICKS_END 0x95c7c4
+#define CUT_ARENA_RESET_BUFFER_BASE 0x960b40
+#define CUT_SMALL_ENTITY_TABLE_BASE 0x95c7c0
+#define CUT_SMALL_ENTITY_TABLE_END 0x960b40
+#define CUT_COMBAT_CARD_WINDOW_START 0x95c5c8
+#define CUT_COMBAT_CARD_WINDOW_END 0x95c688
 #else
 #define SCENE_CTX_STRIDE 0x3dc
-#define ADDR_1043378 0x1043378
-#define ADDR_9B4904 0x9b4904
-#define ADDR_9B4A44 0x9b4a44
-#define ADDR_9B8E40 0x9b8e40
-#define ADDR_9B4A40 0x9b4a40
-#define ADDR_9B8DC0 0x9b8dc0
-#define ADDR_9B4848 0x9b4848
-#define ADDR_9B4908 0x9b4908
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0x1043378
+#define CUT_ACTION_TIMER_TICKS_START 0x9b4904
+#define CUT_ACTION_TIMER_TICKS_END 0x9b4a44
+#define CUT_ARENA_RESET_BUFFER_BASE 0x9b8e40
+#define CUT_SMALL_ENTITY_TABLE_BASE 0x9b4a40
+#define CUT_SMALL_ENTITY_TABLE_END 0x9b8dc0
+#define CUT_COMBAT_CARD_WINDOW_START 0x9b4848
+#define CUT_COMBAT_CARD_WINDOW_END 0x9b4908
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */
@@ -180,20 +180,21 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	d3_UpdateSeasonTextures();
 	if (*&d3_CurrentFloor != 0) {
-		*(int*) (*&d3_CurrentContextIndex * SCENE_CTX_STRIDE + ADDR_1043378) = *(int*) ADDR_1043378;
-		d3_ActiveSky = *(int*) ADDR_1043378;
+		*(int*) (*&d3_CurrentContextIndex * SCENE_CTX_STRIDE + CUT_SCENE_CONTEXT_SKY_FIELD_BASE) =
+			*(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
+		d3_ActiveSky = *(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_UpdateWeatherAndSkyBlend();
 		d3_ResetSkyDomeNormals(d3_ActiveSky, 1);
 	}
 	for (p = (int*) ((int) d2_EntityStatusPopupWinIds), i = 0x20; i != 0; i--) {
 		*p++ = -1;
 	}
-	for (p = (int*) ADDR_9B4904; (int) p < (int) ADDR_9B4A44; p += 5) {
+	for (p = (int*) CUT_ACTION_TIMER_TICKS_START; (int) p < (int) CUT_ACTION_TIMER_TICKS_END; p += 5) {
 		p[1] = -1;
 		p[0] = 0;
 		p[2] = 0;
 	}
-	for (p = (int*) ADDR_9B8E40, i = 0x400; i != 0; i--) {
+	for (p = (int*) CUT_ARENA_RESET_BUFFER_BASE, i = 0x400; i != 0; i--) {
 		*p++ = 0;
 	}
 	for (p = (int*) &d3_ActiveBombs, i = 0x40; i != 0; i--) {
@@ -202,13 +203,13 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	for (p = (int*) ((int) cut_BombThrowSlots), i = 0x80; i != 0; i--) {
 		*p++ = 0;
 	}
-	for (p = (int*) ADDR_9B4A40, i = 0x10e0; i != 0; i--) {
+	for (p = (int*) CUT_SMALL_ENTITY_TABLE_BASE, i = 0x10e0; i != 0; i--) {
 		*p++ = 0;
 	}
-	for (sp = (unsigned short*) ADDR_9B4A40; (int) sp < (int) ADDR_9B8DC0; sp += 0x10e) {
+	for (sp = (unsigned short*) CUT_SMALL_ENTITY_TABLE_BASE; (int) sp < (int) CUT_SMALL_ENTITY_TABLE_END; sp += 0x10e) {
 		*sp = 0xffff;
 	}
-	for (p = (int*) ADDR_9B4848; (int) p < (int) ADDR_9B4908; p += 8) {
+	for (p = (int*) CUT_COMBAT_CARD_WINDOW_START; (int) p < (int) CUT_COMBAT_CARD_WINDOW_END; p += 8) {
 		*p = -1;
 	}
 	*(int*) ((int) &cut_CombatSampleBank) = sb_LoadSampleBank("kampf.sbf", 1);
@@ -347,7 +348,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		*pp++ = 0;
 	}
 	pp = (int**) &ch_ContextCharacters;
-	for (sp = (unsigned short*) ADDR_9B4A40; (int) sp < (int) ADDR_9B8DC0; sp += 0x10e) {
+	for (sp = (unsigned short*) CUT_SMALL_ENTITY_TABLE_BASE; (int) sp < (int) CUT_SMALL_ENTITY_TABLE_END; sp += 0x10e) {
 		if (*sp != 0xffff && *(int*) (sp + 0xc2) != 0 && *(int*) (*(int*) (sp + 0xc2) + 0x88) == (int) base) {
 			*pp++ = (int*) sp;
 		}

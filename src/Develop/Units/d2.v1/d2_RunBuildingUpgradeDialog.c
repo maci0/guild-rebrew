@@ -131,7 +131,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 			return;
 		}
 		m = gm_SearchTable67(id);
-		if (buildingEntry->f_5a.u16 & 0x400) {
+		if (buildingEntry->state_flags.u16 & 0x400) {
 			return;
 		}
 		if (!m) {

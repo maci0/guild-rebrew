@@ -67,7 +67,7 @@ int nt_ConnectToHost(char* host, int port)
 		goto fail;
 	}
 	l.value = 1;
-	if (ioctlsocket(sock, 0x8004667e, &l.value) == -1) {
+	if (ioctlsocket(sock, FIONBIO, &l.value) == -1) {
 		goto fail;
 	}
 

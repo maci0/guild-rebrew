@@ -74,7 +74,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		ret = gm_SearchTable67(id);
-		if ((e->f_5a.u16 & 0x400) || ret == 0) {
+		if ((e->state_flags.u16 & 0x400) || ret == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0) {

@@ -65,7 +65,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		cur = gm_SearchTable67(id);
-		if ((b->f_5a.u8[1] & 4) || cur == 0) {
+		if ((b->state_flags.u8[1] & 4) || cur == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		n = 1;

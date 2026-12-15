@@ -1,8 +1,7 @@
-#include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
@@ -46,7 +45,7 @@ void d2_ShowGebaeudeSaleDialog(char* e)
 	main_RunFrameLoop((void*) 0, 0x677c7);
 	do {
 		r = (int) gm_SearchTable67(id);
-		if ((((BUILDING_RECORD*) e)->f_5a.u16 & 0x0400) || r == 0) {
+		if ((((BUILDING_RECORD*) e)->state_flags.u16 & 0x0400) || r == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0) {
@@ -58,7 +57,8 @@ void d2_ShowGebaeudeSaleDialog(char* e)
 				he_FreeAction(u);
 				d2_DialogCloseRequested = 1;
 			}
-		} else if (d2_DialogButtonAction == 1) {
+		}
+		else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowGebaeudeSaleDialog, 0x677c7) != 0);

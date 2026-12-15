@@ -148,7 +148,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 	v.other = 0;
 	v.hover = 0;
 	v.id = ent->entity_id.s32;
-	if ((ent->f_5a.u16 & 0x400) != 0) {
+	if ((ent->state_flags.u16 & 0x400) != 0) {
 		return;
 	}
 	if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot) {
@@ -170,7 +170,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 	d2_SetOverlayAnimation(0, 0);
 	v.ptr = gm_CalculateGebaeudeValue((char*) ent, ent->condition_percent.c);
 	gm_CanBuildBuildingType((unsigned char) ent->type.c, gm_LocalPlayerSlot);
-	if ((ent->f_5a.u8[0] & 2) != 0 && ent->owner_slot_index.u16 != gm_LocalPlayerSlot) {
+	if ((ent->state_flags.u8[0] & 2) != 0 && ent->owner_slot_index.u16 != gm_LocalPlayerSlot) {
 		v.other = he_StartHandlungSearch(1, 0, 0x1b);
 		while (v.other != 0) {
 			if (ent->entity_id.s32 == *(int*) (v.other + 0xac)) {
@@ -181,10 +181,10 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 	}
 	do {
 		s = (char*) gm_SearchTable67(v.id);
-		if ((ent->f_5a.u16 & 0x400) != 0 || s == 0) {
+		if ((ent->state_flags.u16 & 0x400) != 0 || s == 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (v.prev != (unsigned short) ent->f_5a.u16) {
+		if (v.prev != (unsigned short) ent->state_flags.u16) {
 			changed = 1;
 		}
 		if (ent->slot_index.u16 == gm_LocalPlayerSlot) {
@@ -197,7 +197,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 				v.hover = (int) s;
 			}
 		}
-		v.prev = (unsigned short) ent->f_5a.u16;
+		v.prev = (unsigned short) ent->state_flags.u16;
 		if (changed) {
 			v.h34 = -1;
 			v.h3c = -1;
@@ -236,7 +236,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 					else if (v.mode != 2 || s[0] == 0x10) {
 						v.h20 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x17ad));
 					}
-					if ((ent->f_5a.u8[1] & 2) != 0) {
+					if ((ent->state_flags.u8[1] & 2) != 0) {
 						d2_SetElementEnabled(v.h20, 0);
 					}
 				}
@@ -274,7 +274,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 				io_AppendText(0x17a2, (unsigned char) ent->f_65.c);
 			}
 			if (v.mode != 2) {
-				if ((ent->f_5a.u8[0] & 2) == 0) {
+				if ((ent->state_flags.u8[0] & 2) == 0) {
 					v.h1c = d2_GetWindowListItem(dlg, 1, io_AppendText(0x17a4));
 				}
 				else {
@@ -285,7 +285,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 				v.h48 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x17af));
 			}
 			v.h3c = d2_GetWindowListItem(dlg, 1, io_AppendText(0x17a5));
-			if ((ent->f_5a.u8[0] & 0x18) == 0 && v.mode != 2 && s[0] != 0x10) {
+			if ((ent->state_flags.u8[0] & 0x18) == 0 && v.mode != 2 && s[0] != 0x10) {
 				v.h30 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x17a6));
 			}
 			if (s[0] != 3 && s[0] != 0x21) {
@@ -318,13 +318,13 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			}
 			changed = 0;
 		}
-		if ((ent->f_5a.u8[0] & 4) != 0) {
+		if ((ent->state_flags.u8[0] & 4) != 0) {
 			d2_SetElementEnabled(v.h34, 0);
 			d2_SetElementEnabled(v.h3c, 0);
 			d2_SetElementEnabled(v.h30, 0);
 			d2_SetElementEnabled(v.h1c, 0);
 		}
-		if (v.h18 != -1 && (ent->f_5a.u8[0] & 0x40) != 0) {
+		if (v.h18 != -1 && (ent->state_flags.u8[0] & 0x40) != 0) {
 			d2_SetElementEnabled(v.h18, 0);
 		}
 		else if (v.h18 != -1) {

@@ -72,7 +72,7 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 			return 0;
 		}
 		v7 = gm_SumQueryEntryValues(((OBJECT_INSTANCE*) v6p)->children, gm_ActiveTownIndex);
-		if ((targetEntity->f_5a.c[0] & 4) == 0) {
+		if ((targetEntity->state_flags.c[0] & 4) == 0) {
 			if ((int) targetEntity->condition_percent.c < (gm_RandomMod(0x40) + 0x25)) {
 				v12.b = 1;
 				v12.a = targetEntity->entity_id.s32;
@@ -117,7 +117,7 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 			memcpy(a4, &v11, sizeof(v11));
 			return v6;
 		}
-		if ((targetEntity->f_5a.c[0] & 0x41) == 0) {
+		if ((targetEntity->state_flags.c[0] & 0x41) == 0) {
 			gm_GetCityStatsSummary(v15);
 			if (targetEntity->type.c != 0x11) {
 				if (targetEntity->type.c != 0x12) {

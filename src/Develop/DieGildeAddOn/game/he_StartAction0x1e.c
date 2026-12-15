@@ -8,8 +8,8 @@ struct good {
 };
 #pragma pack()
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
@@ -35,20 +35,21 @@ void he_StartAction0x1e(char* e)
 		return;
 	}
 	if (gm_AllEntitiesControllable == 0) {
-		g = (char*) &((struct good*)lpGebaeudePROT)[t->type.u8];
+		g = (char*) &((struct good*) lpGebaeudePROT)[t->type.u8];
 		d = (*(int*) (g + 0x490) - *(int*) (g + 0x243)) * 24;
 		if (d <= 0) {
 			d = 24;
 		}
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), d, 0, 0);
-	} else {
+	}
+	else {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0x1e, 0);
 	}
 	((HE_ACTION_RECORD*) e)->f_10 = t->entity_id.s32;
-	if ((t->f_5a.u16 & 0x40) != 0) {
+	if ((t->state_flags.u16 & 0x40) != 0) {
 		he_FreeAction(e);
 		return;
 	}
-	t->f_5a.u16 |= 0x40;
+	t->state_flags.u16 |= 0x40;
 	cm_RequestChangeBits(t->entity_id.s32, 0x5a, 2, 0x40, 0);
 }

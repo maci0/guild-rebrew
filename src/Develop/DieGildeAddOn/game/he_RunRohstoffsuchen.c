@@ -127,7 +127,7 @@ void he_RunRohstoffsuchen(char* event)
 			}
 			else {
 				fvalue = (float) gm_GetBuildingTechEffect(search, 0x1e, 1) * 0.01f;
-				if (handle == 3 && (0x20 & search->f_5a.u8[1]) == 0) {
+				if (handle == 3 && (0x20 & search->state_flags.u8[1]) == 0) {
 					fvalue = fvalue - 0.5f;
 				}
 			}

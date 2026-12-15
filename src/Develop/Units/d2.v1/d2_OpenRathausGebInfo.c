@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-typedef struct
-{
+typedef struct {
 	int btn;
 	char* rel;
 	char* obj;
@@ -9,24 +8,22 @@ typedef struct
 } Row;
 /* SIZE 0x10 */
 
-typedef struct
-{
+typedef struct {
 	char pad[0x21c];
 } Player;
 /* SIZE 0x21c */
 
 #include "Develop/Units/d2.v1/d2_win.h"
 
-
 /* SIZE 0x3cc */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aade4[];
 extern char s_6811b0[];
@@ -72,7 +69,7 @@ void d2_OpenRathausGebInfo(void)
 #if defined(REBREW_GOLD)
 	*(unsigned int*) (w * 0x3c4 + 0xf8f384) = 0x5a;
 #else
-	*(int*) &((D2_WIN*)d2_Windows)[w].pad3c[0x238] = 0x5a;
+	*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x5a;
 #endif
 	do {
 		if (flag != 0) {
@@ -83,13 +80,23 @@ void d2_OpenRathausGebInfo(void)
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			n = 0;
 			for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = (BUILDING_RECORD*) gm_FindNextFilteredEntity()) {
-				if (e->f_5a.c[0] & 2) {
+				if (e->state_flags.c[0] & 2) {
 					for (r = he_StartHandlungSearch(1, 0, 0x1b); r != 0; r = he_fn_Handlung()) {
 						if (r->f_ac.s32 == e->entity_id.s32) {
-							rows[n].rel = (char *) r;
-							rows[n].btn = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x17f5), (unsigned char) e->type.c + 0x427, e->slot_index.u16, e, r->f_b0));
-							rows[n].obj = (char *) e;
-							rows[n].flags = e->f_5a.u16;
+							rows[n].rel = (char*) r;
+							rows[n].btn = d2_GetWindowListItem(
+								dlg,
+								2,
+								io_AppendText(
+									(char*) (0x17f5),
+									(unsigned char) e->type.c + 0x427,
+									e->slot_index.u16,
+									e,
+									r->f_b0
+								)
+							);
+							rows[n].obj = (char*) e;
+							rows[n].flags = e->state_flags.u16;
 							n++;
 							break;
 						}
@@ -110,8 +117,13 @@ void d2_OpenRathausGebInfo(void)
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < n; i++) {
-				if (d2_CurrentElementId == rows[i].btn && *(unsigned short*) (rows[i].obj + 0x27) != gm_LocalPlayerSlot &&
-				    gm_CheckEntityStock(((Player*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), *(int*) (rows[i].rel + 0xb0), (*(char*)&gm_ActiveTownIndex)) != 0) {
+				if (d2_CurrentElementId == rows[i].btn &&
+					*(unsigned short*) (rows[i].obj + 0x27) != gm_LocalPlayerSlot &&
+					gm_CheckEntityStock(
+						((Player*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						*(int*) (rows[i].rel + 0xb0),
+						(*(char*) &gm_ActiveTownIndex)
+					) != 0) {
 					d2_EnterBuildingObjekt(rows[i].obj, -1, s_6b5c60);
 				}
 			}
