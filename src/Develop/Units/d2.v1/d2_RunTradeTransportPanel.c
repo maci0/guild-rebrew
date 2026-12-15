@@ -15,7 +15,8 @@ extern GuiObj d2_Forms[];
 extern int d2_SelectedEntityUiFlags;
 extern char* lpObjektePROT;
 extern char* d2_SelectedBuilding;
-extern int d2_InventoryItemButtons[];
+#include "Develop/client_types.h"
+extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_PendingTradeCartCostDelta;
 extern int d2_ObjektNameTable[];
 extern char * gm_MarketEntity;
@@ -1006,7 +1007,7 @@ l_da9:
 					d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
 				}
 			}
-			for (idx = (int) d2_InventoryItemButtons; idx < (int) (d2_InventoryItemButtons + 12); idx += 8) {
+			for (idx = (int) d2_InventoryItemButtons; idx < (int) ((char *)d2_InventoryItemButtons + 48); idx += 8) {
 				if (*(int*) (idx + 4) != 0) {
 					d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
 				}
@@ -1218,7 +1219,7 @@ l_5bc453:
 	}
 	if (f.v4c != 0) {
 		/* 0x5bc494: every trade entry of the current row */
-		for (i = (int) d2_InventoryItemButtons; i < (int) (d2_InventoryItemButtons + 12); i += 8) {
+		for (i = (int) d2_InventoryItemButtons; i < (int) ((char *)d2_InventoryItemButtons + 48); i += 8) {
 			int slot;
 
 			if (*(int*) (i + 4) == 0) {
@@ -1283,7 +1284,7 @@ l_5bc632:
 		                             + (int) (gm_LocalPlayerSlot) * 0x21c),
 		                      1.0f, f.v34, flags);
 	}
-	for (idx = (int) d2_InventoryItemButtons; idx < (int) (d2_InventoryItemButtons + 12); idx += 8) {
+	for (idx = (int) d2_InventoryItemButtons; idx < (int) ((char *)d2_InventoryItemButtons + 48); idx += 8) {
 		if (*(int*) (idx + 4) == 0) {
 			continue;
 		}
@@ -1312,7 +1313,7 @@ l_5bc700:
 	if (f.v20 == 0) {
 		goto l_5bc1d3;
 	}
-	for (idx = (int) d2_InventoryItemButtons; idx < (int) (d2_InventoryItemButtons + 12); idx += 8) {
+	for (idx = (int) d2_InventoryItemButtons; idx < (int) ((char *)d2_InventoryItemButtons + 48); idx += 8) {
 		int slot;
 
 		f.vA4 = (int) gm_QueryEntities(*(int*) (f.v20 + 0x14), 1, 0, 0x1dd);

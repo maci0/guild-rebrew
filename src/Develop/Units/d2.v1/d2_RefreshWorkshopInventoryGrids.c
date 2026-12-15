@@ -9,26 +9,34 @@ int d2_GetControlValue(int element);
 void d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
                           unsigned int a5);
 
-extern char d2_WareInputLanes[];
-extern char d2_StockUiSlots[];
-extern char d2_WareOutputLanes[];
+#include "Develop/client_types.h"
+typedef struct {
+	int x0;
+	int x4;
+	int x8;
+	int xc;
+	int x10;
+} Pair;
+extern Pair d2_WareInputLanes[4];
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Pair d2_WareOutputLanes[2];
 #define ADDR_778D40 ((int) d2_WareInputLanes)
-#define ADDR_778D44 ((int) (d2_WareInputLanes + 0x04))
+#define ADDR_778D44 ((int) ((char *)d2_WareInputLanes + 0x04))
 /* d2_WareInputLanes + 8: raw 0x7210c8 lets MSVC fold k*0x14 into a scaled lea; native keeps [eax*4 + 0x7210c8]. */
-#define ADDR_778D48 ((int) (d2_WareInputLanes + 0x08))
-#define ADDR_778D4C ((int) (d2_WareInputLanes + 0x0c))
-#define ADDR_778D50 ((int) (d2_WareInputLanes + 0x10))
-#define ADDR_778D9C ((int) (d2_WareInputLanes + 0x5c))
+#define ADDR_778D48 ((int) ((char *)d2_WareInputLanes + 0x08))
+#define ADDR_778D4C ((int) ((char *)d2_WareInputLanes + 0x0c))
+#define ADDR_778D50 ((int) ((char *)d2_WareInputLanes + 0x10))
+#define ADDR_778D9C ((int) ((char *)d2_WareInputLanes + 0x5c))
 #define ADDR_778DA0 ((int) d2_StockUiSlots)
-#define ADDR_778DAC ((int) (d2_StockUiSlots + 0x0c))
-#define ADDR_778DB0 ((int) (d2_StockUiSlots + 0x10))
-#define ADDR_779120 ((int) (d2_WareOutputLanes - 0x08))
-#define ADDR_779124 ((int) (d2_WareOutputLanes - 0x04))
+#define ADDR_778DAC ((int) ((char *)d2_StockUiSlots + 0x0c))
+#define ADDR_778DB0 ((int) ((char *)d2_StockUiSlots + 0x10))
+#define ADDR_779120 ((int) ((char *)d2_WareOutputLanes - 0x08))
+#define ADDR_779124 ((int) ((char *)d2_WareOutputLanes - 0x04))
 #define ADDR_779128 ((int) d2_WareOutputLanes)
-#define ADDR_77912C ((int) (d2_WareOutputLanes + 0x04))
-#define ADDR_779130 ((int) (d2_WareOutputLanes + 0x08))
-#define ADDR_779154 ((int) (d2_WareOutputLanes + 0x2c))
-#define ADDR_779158 ((int) (d2_WareOutputLanes + 0x30))
+#define ADDR_77912C ((int) ((char *)d2_WareOutputLanes + 0x04))
+#define ADDR_779130 ((int) ((char *)d2_WareOutputLanes + 0x08))
+#define ADDR_779154 ((int) ((char *)d2_WareOutputLanes + 0x2c))
+#define ADDR_779158 ((int) ((char *)d2_WareOutputLanes + 0x30))
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x57beb0: paired operands, all English - 0x57c80 (D18) */
 #define ADDR_7796EC 0x721a6c
 #define ADDR_7796F0 0x721a70

@@ -186,7 +186,8 @@ typedef struct {
 extern char str_empty[];
 extern int d2_SelectedEntityUiFlags;
 extern unsigned char cm_LastCartEscortCount;
-extern char d2_InventoryItemButtons[];
+#include "Develop/client_types.h"
+extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_ScrollbarDownButtonId;
 extern char* d2_SelectedBuilding;
 extern int gm_GameTime;

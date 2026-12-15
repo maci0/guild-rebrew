@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include <windows.h>
 extern int main_NextVideoId;
 #include <stdio.h>
 #include <string.h>
@@ -39,14 +40,14 @@ extern char IID_IDirectDrawSurface[];
 extern char IID_IDirectDraw7[];
 extern char IID_IDirectDraw[];
 extern char IID_IDDrawExclModeVideo[];
-extern char IID_IGraphBuilder[];
-extern char IID_IBasicVideo[];
-extern char IID_IVideoWindow[];
-extern char IID_IBasicAudio[];
-extern char IID_IMediaEventEx[];
-extern char IID_IMediaControl[];
+extern const GUID IID_IGraphBuilder;
+extern const GUID IID_IBasicVideo;
+extern const GUID IID_IVideoWindow;
+extern const GUID IID_IBasicAudio;
+extern const GUID IID_IMediaEventEx;
+extern const GUID IID_IMediaControl;
 extern char CLSID_OverlayMixer[];
-extern char CLSID_FilterGraph[];
+extern const GUID CLSID_FilterGraph;
 
 char* AllocVideoListNode(void);
 void FreeVideoListNode(char*);

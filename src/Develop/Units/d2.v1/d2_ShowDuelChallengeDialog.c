@@ -29,8 +29,8 @@ extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;
 extern unsigned short g_770aec;
-extern int g_770b80[];
-extern int g_770b84[];
+extern unsigned char g_770b80[];
+#define DUEL_ENTITY_RECORD(idx) (g_770b80 + (idx) * 0x21c)
 
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 void d2_ShowModalMessageBox(char* output, int unused);
@@ -87,13 +87,13 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 	do {
 		if (g_f8a668 != -1) {
 			if (g_f8a668 == 0) {
-				if (d2_CheckActionBlocker(&g_770b80[g_6f25b8 * 0x87], 2)) {
+				if (d2_CheckActionBlocker(DUEL_ENTITY_RECORD(g_6f25b8), 2)) {
 					Msg m;
 
 					a = gm_RandomMod(9) + 0x1d76;
 					b = gm_RandomMod(9) + 0x1d6d;
 					memset(&m, 0, sizeof(m));
-					m.f8 = g_770b84[g_6f25b8 * 0x87];
+					m.f8 = *(int *) (DUEL_ENTITY_RECORD(g_6f25b8) + 4);
 					m.p28 = g_770ae0;
 					m.p2c = g_770ae4;
 					m.p30 = g_770ae8;
@@ -103,13 +103,13 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 					m.w60 = b;
 					m.w62 = a;
 					m.f5c = *(int*) (e + 4);
-					m.fc = g_770b84[g_6f25b8 * 0x87];
-					m.f58 = g_770b84[g_6f25b8 * 0x87];
+					m.fc = *(int *) (DUEL_ENTITY_RECORD(g_6f25b8) + 4);
+					m.f58 = *(int *) (DUEL_ENTITY_RECORD(g_6f25b8) + 4);
 					h = cm_SendCopyEntityData((char*) &m);
 					while (cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
 					}
-					cm_RequestModifyHealth(g_770b84[g_6f25b8 * 0x87], -2);
+					cm_RequestModifyHealth(*(int *) (DUEL_ENTITY_RECORD(g_6f25b8) + 4), -2);
 					io_FormatTextBuffer(text, 0x1d6a, b, *(unsigned short*) e, a);
 					d2_ShowModalMessageBox(text, 0);
 					g_6f22a0 = 3;

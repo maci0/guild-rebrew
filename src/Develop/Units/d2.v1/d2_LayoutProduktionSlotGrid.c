@@ -1,6 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d2_FormPageWindows[];
-extern char d2_WareInputLanes[];
+typedef struct {
+	int x0;
+	int x4;
+	int x8;
+	int xc;
+	int x10;
+} Pair;
+extern Pair d2_WareInputLanes[4];
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"

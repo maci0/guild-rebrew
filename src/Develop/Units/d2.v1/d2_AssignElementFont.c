@@ -1,7 +1,8 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-extern int g_fa6158[];
+#include "Develop/client_types.h"
+extern Tex_102d278 g_fa6158[];
 
 /* ADDRESS: GOLD 0x004760a0 */
 void d2_AssignElementFont(int id, int value)
@@ -15,7 +16,7 @@ void d2_AssignElementFont(int id, int value)
 		d2_Windows[s->bild_offset].font = value;
 		break;
 	case 0x41:
-		g_fa6158[s->bild_offset * 0x58] = value;
+		g_fa6158[s->bild_offset].i[0] = value;
 		break;
 	}
 }

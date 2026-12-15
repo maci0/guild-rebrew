@@ -47,7 +47,18 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 #define WORKER_SELECTION_ADDRESS 0x7662c0
 #define WORKER_PERCENT_SCALE 0x5eba38
 #else
-extern char d2_PlayerBarWorkerSlots[];
+typedef struct {
+	int a;
+	int pad4;
+	int b;
+	int c;
+	int d;
+	int e;
+	int f;
+	int g;
+	char pad20[8];
+} WorkerRow;
+extern WorkerRow d2_PlayerBarWorkerSlots[32];
 #define WORKER_SLOTS_BASE ((int) d2_PlayerBarWorkerSlots)
 #define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define WORKER_ENTITY_END (WORKER_ENTITY_BASE + 0x65565)

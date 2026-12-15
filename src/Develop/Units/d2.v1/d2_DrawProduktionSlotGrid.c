@@ -1,5 +1,12 @@
 extern char d2_FormPageWindows[];
-extern char d2_WareInputLanes[];
+typedef struct {
+	int x0;
+	int x4;
+	int x8;
+	int xc;
+	int x10;
+} Pair;
+extern Pair d2_WareInputLanes[4];
 extern char d2_FileObjTable[];
 extern char d2_Controls[];
 #include "Develop/client_types.h"

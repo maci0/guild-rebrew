@@ -11,9 +11,12 @@ typedef struct {
 	signed char frame;
 	unsigned char tick;
 	unsigned short cur;
-	char pad8[4];
+	int looping;
 	char dir;
-	char padd[7];
+	char padd;
+	short x;
+	short y;
+	short pad12;
 } D2_ANIM_SLOT_TL;
 extern D2_ANIM_SLOT_TL d2_AnimationSlots[48];
 #endif

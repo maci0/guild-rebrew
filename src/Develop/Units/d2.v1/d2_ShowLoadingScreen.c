@@ -72,13 +72,18 @@ extern int g_fb906c;
 extern char g_625288[];
 extern char g_625274[];
 extern int g_75df00;
-extern char g_fb1024[];
+typedef struct {
+	int image;
+	int window;
+	char pad8[0x2ac - 8];
+} LoadingScreen;
+extern LoadingScreen g_fb1024[];
 extern char g_f8f12a[];
 extern char g_f8f38c[];
 #define str_Misc_Loading_net g_625288
 #define str_Misc_Loading_game g_625274
 #define d2_LoadingScreenFormId g_75df00
-#define LOADING_WINDOW_INDEX (*(int *)(g_fb1024 + d2_LoadingScreenFormId * 0x2ac))
+#define LOADING_WINDOW_INDEX (g_fb1024[d2_LoadingScreenFormId].image)
 #endif
 
 /* ADDRESS: GOLDDE 0x00525fd0 */

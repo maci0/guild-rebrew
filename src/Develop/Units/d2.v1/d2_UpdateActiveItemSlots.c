@@ -15,10 +15,11 @@ int d2_GetControlValue(int handle);
 void d2_SetElementEnabled(int handle, int value);
 int d2_AddWindowField(int x, int y, int id, int group, char* name);
 int sprintf(char* buf, char* fmt, ...);
-extern char d2_InventoryItemButtons[];
+#include "Develop/client_types.h"
+extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 #define ADDR_776C60 ((int) d2_InventoryItemButtons)
-#define ADDR_776C64 ((int) (d2_InventoryItemButtons + 0x04))
-#define ADDR_776C94 ((int) (d2_InventoryItemButtons + 0x34))
+#define ADDR_776C64 ((int) ((char *)d2_InventoryItemButtons + 0x04))
+#define ADDR_776C94 ((int) ((char *)d2_InventoryItemButtons + 0x34))
 /* ADDRESS: GOLDTL 0x005c5e70 */
 /* ADDRESS: GOLDDE 0x005a80f0 */
 unsigned int d2_UpdateActiveItemSlots(void)
