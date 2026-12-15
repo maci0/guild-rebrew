@@ -1,16 +1,16 @@
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 
 #pragma pack(push, 1)
-typedef struct node99_save {
-	char used;
-	char pad[0x90];
-	unsigned int prev;
-	unsigned int next;
-} node99_save;
+typedef struct QUEUED_NODE_SAVE_VIEW {
+	unsigned char type;
+	char packet_fields[0x90];
+	unsigned int previous_node_index;
+	unsigned int next_node_index;
+} QUEUED_NODE_SAVE_VIEW;
 #pragma pack(pop)
 /* SIZE 0x99 */
 
@@ -23,18 +23,18 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 int ls_SaveNodePools(void* fp)
 {
 	int index;
-	node99_save buf;
+	QUEUED_NODE_SAVE_VIEW saved_node;
 	char* r;
 	char* cell;
 
 	for (r = (char*) cm_CommandQueuePool + 0x91; (int) r < (int) ((char*) cm_CommandQueuePool + 0x132091); r += 0x99) {
-		buf = *(node99_save*) (r - 0x91);
+		saved_node = *(QUEUED_NODE_SAVE_VIEW*) (r - 0x91);
 		index = *(unsigned int*) r ? (*(unsigned int*) r - (unsigned int) cm_CommandQueuePool) / 0x99 : 0xffffffff;
-		buf.prev = index;
+		saved_node.previous_node_index = index;
 		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - (unsigned int) cm_CommandQueuePool) / 0x99
 										 : 0xffffffff;
-		buf.next = index;
-		if (vfs_fwrite(&buf, 0x99, 1, fp) <= 0) {
+		saved_node.next_node_index = index;
+		if (vfs_fwrite(&saved_node, 0x99, 1, fp) <= 0) {
 			return 0;
 		}
 	}
@@ -57,13 +57,13 @@ int ls_SaveNodePools(void* fp)
 		return 0;
 	}
 	for (r = (char*) cm_ClientPacketPool + 0x91; (int) r < (int) ((char*) cm_ClientPacketPool + 0x4c8091); r += 0x99) {
-		buf = *(node99_save*) (r - 0x91);
+		saved_node = *(QUEUED_NODE_SAVE_VIEW*) (r - 0x91);
 		index = *(unsigned int*) r ? (*(unsigned int*) r - (unsigned int) cm_ClientPacketPool) / 0x99 : 0xffffffff;
-		buf.prev = index;
+		saved_node.previous_node_index = index;
 		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - (unsigned int) cm_ClientPacketPool) / 0x99
 										 : 0xffffffff;
-		buf.next = index;
-		if (vfs_fwrite(&buf, 0x99, 1, fp) <= 0) {
+		saved_node.next_node_index = index;
+		if (vfs_fwrite(&saved_node, 0x99, 1, fp) <= 0) {
 			return 0;
 		}
 	}

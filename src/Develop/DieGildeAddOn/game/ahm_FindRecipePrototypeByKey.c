@@ -4,13 +4,13 @@ extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 /* ADDRESS: GOLDDE 0x004d9030 */
-ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int key)
+ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int recipe_object_id)
 {
-	int i;
+	int prototype_index;
 
-	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
-		if (ahm_RecipePrototypes[i].recipe_object_id == key) {
-			return &ahm_RecipePrototypes[i];
+	for (prototype_index = 0; prototype_index < ahm_RecipePrototypeCount; prototype_index++) {
+		if (ahm_RecipePrototypes[prototype_index].recipe_object_id == recipe_object_id) {
+			return &ahm_RecipePrototypes[prototype_index];
 		}
 	}
 	return 0;
@@ -21,38 +21,40 @@ char* ahm_GetWorkshopOwner(char*);
 
 /* ADDRESS: GOLDTL 0x004ee160 */
 /* ADDRESS: GOLDDE 0x004da5a0 */
-int ahm_CalcWorkshopOutputScore(char* a0)
+int ahm_CalcWorkshopOutputScore(char* building)
 {
-	char* p;
-	char* e;
-	char* p2;
-	float total;
-	float sum;
-	float r;
-	int n;
+	char* workshop_owner;
+	char* workshop_state;
+	char* recipe_prototype;
+	char* recipe_slot_entry;
+	float essence_square_sum;
+	float recipe_bonus_sum;
+	float normalized_essence_value;
+	int remaining_recipe_slots;
 
-	total = 0;
-	sum = 0;
-	p = ahm_GetWorkshopOwner(a0);
-	if (p == 0) {
+	essence_square_sum = 0;
+	recipe_bonus_sum = 0;
+	workshop_owner = ahm_GetWorkshopOwner(building);
+	if (workshop_owner == 0) {
 		return -1;
 	}
-	e = *(char**) (a0 + 0x65);
-	r = ahm_GetEssenceValue(p, 0);
-	total = r * r;
-	r = ahm_GetEssenceValue(p, 1);
-	total = r * r + total;
-	r = ahm_GetEssenceValue(p, 2);
-	total = r * r + total;
-	r = ahm_GetEssenceValue(p, 3);
-	total = r * r + total;
-	for (p2 = e + 0x10, n = 6; n != 0; n--, p2 += 8) {
-		e = (char*) ahm_FindRecipePrototypeByKey(*(int*) (p2 - 4));
-		if (e != 0) {
-			sum += *(float*) (e + 4) + *(float*) p2;
+	workshop_state = *(char**) (building + 0x65);
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 0);
+	essence_square_sum = normalized_essence_value * normalized_essence_value;
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 1);
+	essence_square_sum = normalized_essence_value * normalized_essence_value + essence_square_sum;
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 2);
+	essence_square_sum = normalized_essence_value * normalized_essence_value + essence_square_sum;
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 3);
+	essence_square_sum = normalized_essence_value * normalized_essence_value + essence_square_sum;
+	for (recipe_slot_entry = workshop_state + 0x10, remaining_recipe_slots = 6; remaining_recipe_slots != 0;
+		 remaining_recipe_slots--, recipe_slot_entry += 8) {
+		recipe_prototype = (char*) ahm_FindRecipePrototypeByKey(*(int*) (recipe_slot_entry - 4));
+		if (recipe_prototype != 0) {
+			recipe_bonus_sum += *(float*) (recipe_prototype + 4) + *(float*) recipe_slot_entry;
 		}
 	}
-	sum *= 500.0f;
-	total *= 500.0f;
-	return (int) (sum + total) << 5;
+	recipe_bonus_sum *= 500.0f;
+	essence_square_sum *= 500.0f;
+	return (int) (recipe_bonus_sum + essence_square_sum) << 5;
 }
