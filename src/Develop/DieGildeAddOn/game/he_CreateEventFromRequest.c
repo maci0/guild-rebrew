@@ -112,7 +112,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	u->data = 0;
 	u->pending_command_id = -1;
 	for (k = 0; k < 8; k++) {
-		u->unk_8c[k] = t->extra[k];
+		u->actor_entity_ids[k] = t->extra[k];
 	}
 	memcpy(u->unk_ac, &t->blob, sizeof(t->blob));
 	he_EventCreateHandlers[t->kind](u);

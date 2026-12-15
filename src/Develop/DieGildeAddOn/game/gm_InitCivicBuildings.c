@@ -30,7 +30,7 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 	if (bld != 0) {
 		*(CIVIC_BLK16*) (((char*) bld) + 5) = *(CIVIC_BLK16*) str_Home_Sweet_Home;
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->f_5d.s32, 1, 0, 0x13);
+		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 1, 0, 0x13);
 		if (slot != 0) {
 			d3_UpdateEntityStageMeshes((char*) bld, (char*) slot, ownerSlot);
 		}
@@ -48,7 +48,7 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 			cm_RequestAssignWorker((char*) bld, 0, 10, 0);
 			n--;
 		} while (n);
-		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (slot != 0) {
 			cm_BeginCommandSync();
 			cm_SendSellObjekt(slot->entity_id.s32, -1, 0x1d0, 0x19, gm_ActiveTownIndex, 0);
@@ -61,7 +61,7 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 	bld = gm_StartFilteredEntitySearch(1, 0, 0x2a);
 	if (bld != 0) {
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (slot != 0) {
 			cm_BeginCommandSync();
 			cm_SendSellObjekt(slot->entity_id.s32, -1, 0x1d0, 0x14, gm_ActiveTownIndex, 0);
@@ -94,7 +94,7 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 	bld = gm_StartFilteredEntitySearch(1, 0, 0x32);
 	if (bld != 0) {
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (slot != 0) {
 			cm_BeginCommandSync();
 			cm_SendSellObjekt(slot->entity_id.s32, -1, 0x1cb, 10, gm_ActiveTownIndex, 0);
@@ -109,17 +109,17 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 	bld = gm_StartFilteredEntitySearch(1, 0, 0x21);
 	if (bld != 0) {
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-		gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+		gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 	}
 	bld = gm_StartFilteredEntitySearch(1, 0, 0x19);
 	if (bld != 0) {
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-		gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+		gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 	}
 	bld = gm_StartFilteredEntitySearch(1, 0, 0x34);
 	if (bld != 0) {
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (slot != 0) {
 			cm_BeginCommandSync();
 			cm_SendSellObjekt(slot->entity_id.s32, -1, 0x1cb, 10, gm_ActiveTownIndex, 0);
@@ -136,5 +136,5 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 		return;
 	}
 	gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
-	gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0x2a);
+	gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0x2a);
 }

@@ -133,7 +133,7 @@ void he_RunRazzia(char* e)
 			if (own == 0) {
 				goto label_54e513;
 			}
-			slot = gm_QueryEntities(((BUILDING_RECORD*) own)->f_5d.s32, 1, 0, 0x146);
+			slot = gm_QueryEntities(((BUILDING_RECORD*) own)->object_list_head.s32, 1, 0, 0x146);
 			p = e + 0x8c;
 			i = 8;
 			do {
@@ -224,7 +224,7 @@ void he_RunRazzia(char* e)
 			p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house];
 			limit = (gm_GetBuildingTechEffect((char*) own, 5, 1) * 0.01 + dbl_1_0_alt);
 			other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
-			rec = gm_QueryEntities(((BUILDING_RECORD*) other)->f_5d.s32, 1, 0, 0xca);
+			rec = gm_QueryEntities(((BUILDING_RECORD*) other)->object_list_head.s32, 1, 0, 0xca);
 			while (rec != 0) {
 				if (*(int*) (rec + 0x2a) == own->entity_id.s32) {
 					f = ((((OBJECT_INSTANCE*) rec)->f_37 + 100.0) * 0.01);

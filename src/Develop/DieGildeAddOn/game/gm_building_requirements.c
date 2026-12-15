@@ -1,7 +1,7 @@
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
@@ -20,8 +20,9 @@ int gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 	e = gm_StartFilteredEntitySearch(2, 4, key->entity_index.u16, 5, 2);
 	while (e != 0) {
 		if (*e >= 5 && ((BUILDING_RECORD*) e)->f_65.s32 == key->entity_id.s32 &&
-		    gm_GetElapsedMinutes(e + 0x69, ((char*)&gm_GameTime)) > *(int*) (x + 0x18))
+			gm_GetElapsedMinutes(e + 0x69, ((char*) &gm_GameTime)) > *(int*) (x + 0x18)) {
 			return 1;
+		}
 		e = gm_FindNextFilteredEntity();
 	}
 	return 0;
@@ -41,18 +42,20 @@ int gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
 	unsigned short v;
 
 	x = gm_JobToBuildingCategory(*((unsigned char*) a1 + 0x164));
-	if (x == 0)
+	if (x == 0) {
 		return 0;
+	}
 	cnt = 0;
 	e = gm_StartFilteredEntitySearch(2, 4, a1[0], 5, x);
 	while (cnt < 3 && e != 0) {
 		ok = 1;
-		row = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e];
+		row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
 		for (j = 0; j < 0x40; j++) {
-			v = ((BUILDING_PROTOTYPE*)row)->components[j];
-			if (v == 0)
+			v = ((BUILDING_PROTOTYPE*) row)->components[j];
+			if (v == 0) {
 				break;
-			if (gm_QueryEntities(((BUILDING_RECORD*) e)->f_5d.s32, 2, 6, 0, v & 0x7fff) == 0) {
+			}
+			if (gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, v & 0x7fff) == 0) {
 				ok = 0;
 				break;
 			}
@@ -60,7 +63,8 @@ int gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
 		cnt += ok;
 		e = gm_FindNextFilteredEntity();
 	}
-	if (cnt >= 3)
+	if (cnt >= 3) {
 		return 1;
+	}
 	return 0;
 }

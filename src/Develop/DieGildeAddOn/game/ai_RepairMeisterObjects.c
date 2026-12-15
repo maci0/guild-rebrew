@@ -1,9 +1,10 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <string.h>
 #pragma pack(push, 1)
 typedef struct {
 	int x00;
@@ -28,14 +29,14 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 	BUILDING_RECORD* o;
 	OBJECT_INSTANCE* q;
 
-	if (gm_CanEvaluateMaster((char *) e) == 0) {
+	if (gm_CanEvaluateMaster((char*) e) == 0) {
 		return;
 	}
 	if ((e->f_1b4.u8 & 1) == 0) {
 		return;
 	}
 	o = (BUILDING_RECORD*) e->home_building.p;
-	q = gm_QueryEntities(o->f_5d.s32, 3, 6, 4, 0x1d, 3, o->slot_index.u16);
+	q = gm_QueryEntities(o->object_list_head.s32, 3, 6, 4, 0x1d, 3, o->slot_index.u16);
 	if (q == 0) {
 		return;
 	}
@@ -47,8 +48,6 @@ void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 			s[4] = 0x10;
 			((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (o->slot_index.u16 * 0x21c + ((int) &gm_GameTime + 0xa4));
 			((HE_MESSAGE_HEADER*) s)->f_c.s32 = o->entity_id.s32;
-
-
 
 			s[0x36] = 1;
 			*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;

@@ -42,11 +42,11 @@ int gm_SelectRandomEntityCandidate(ENTITY_SLOT* o)
 	n = 0;
 	tries = 32;
 	e = (BUILDING_RECORD*) o->home_building.p;
-	if (e != 0 && e->f_61.s32 != 0) {
+	if (e != 0 && e->scene_object.s32 != 0) {
 		cand[n++] = e->entity_id.s32;
 	}
 	e = (BUILDING_RECORD*) o->current_building.p;
-	if (e != 0 && e->f_61.s32 != 0) {
+	if (e != 0 && e->scene_object.s32 != 0) {
 		cand[n++] = e->entity_id.s32;
 	}
 	while (n < 16 && tries != 0) {

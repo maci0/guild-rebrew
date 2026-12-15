@@ -24,8 +24,8 @@ extern char str_kredit[];
 extern int d2_ExchSameCurrencyText;
 extern int d2_ExchSuccessText;
 extern int d2_ExchTooltipText;
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -71,26 +71,26 @@ void d2_ApplyElementEnabled(int, int);
 #define EXCH_FRAME d2_DrawWindowFrame
 #define EXCH_VISIBLE d2_ApplyElementEnabled
 #define EXCH_CLEAR d2_ResetSelectedControl
-#define EXCH_FORM ((char*)0x62bb44)
-#define EXCH_EMPTY ((char*)0x631090)
-#define EXCH_TOOLTIP (*(char**)0x144059c)
-#define EXCH_SAME_CURRENCY (*(char**)0x14405b0)
-#define EXCH_SUCCESS (*(char**)0x14405b8)
-#define EXCH_LOG ((char*)0x62bb3c)
+#define EXCH_FORM ((char*) 0x62bb44)
+#define EXCH_EMPTY ((char*) 0x631090)
+#define EXCH_TOOLTIP (*(char**) 0x144059c)
+#define EXCH_SAME_CURRENCY (*(char**) 0x14405b0)
+#define EXCH_SUCCESS (*(char**) 0x14405b8)
+#define EXCH_LOG ((char*) 0x62bb3c)
 #define EXCH_REGIONS 0x7e3f94
-#define EXCH_PLAYER_ID (((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot].entity_id.s32)
-#define EXCH_PLAYER_LIST (((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot].linked_list_head)
-#define EXCH_HOVER (*(char*)0xf8aae0)
+#define EXCH_PLAYER_ID (((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot].entity_id.s32)
+#define EXCH_PLAYER_LIST (((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot].linked_list_head)
+#define EXCH_HOVER (*(char*) 0xf8aae0)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define EXCH_CONTROLS (*(D2_CONTROL_GOLD**)0xf8f080)
+#define EXCH_CONTROLS (*(D2_CONTROL_GOLD**) 0xf8f080)
 #define EXCH_X(id) (EXCH_CONTROLS[id].x)
 #define EXCH_Y(id) (EXCH_CONTROLS[id].y)
 #define EXCH_HEIGHT(id) (EXCH_CONTROLS[id].height)
 #define EXCH_FONT(id) (EXCH_CONTROLS[id].font)
-#define EXCH_VALUE54(id) (*(int*)&EXCH_CONTROLS[id].unk_044[0])
-#define EXCH_WINDOW_X (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->x)
-#define EXCH_WINDOW_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
-#define EXCH_MARGIN(offset) (((GOLD_GUI_WINDOW*)((char*)0xf8f120 + v7))->margin[(offset) / 4])
+#define EXCH_VALUE54(id) (*(int*) &EXCH_CONTROLS[id].unk_044[0])
+#define EXCH_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
+#define EXCH_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
+#define EXCH_MARGIN(offset) (((GOLD_GUI_WINDOW*) ((char*) 0xf8f120 + v7))->margin[(offset) / 4])
 #else
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
@@ -102,17 +102,17 @@ void d2_ApplyElementEnabled(int, int);
 #define EXCH_SUCCESS d2_ExchSuccessText
 #define EXCH_LOG str_kredit
 #define EXCH_REGIONS ADDR_8680B4
-#define EXCH_PLAYER_ID (*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
-#define EXCH_PLAYER_LIST (*(int*)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
+#define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
+#define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
 #define EXCH_HOVER (d2_HoverTextBuffer[0])
-#define EXCH_X(id) (((D2_CONTROL_TL*)d2_Controls)[id].x)
-#define EXCH_Y(id) (((D2_CONTROL_TL*)d2_Controls)[id].y)
-#define EXCH_HEIGHT(id) (((D2_CONTROL_TL*)d2_Controls)[id].height)
-#define EXCH_FONT(id) (((D2_CONTROL_TL*)d2_Controls)[id].font)
-#define EXCH_VALUE54(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_054)
-#define EXCH_WINDOW_X (*(int*)(d2_CurrentWindow + 4))
-#define EXCH_WINDOW_Y (*(int*)(d2_CurrentWindow + 8))
-#define EXCH_MARGIN(offset) (*(int*)&((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
+#define EXCH_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
+#define EXCH_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
+#define EXCH_HEIGHT(id) (((D2_CONTROL_TL*) d2_Controls)[id].height)
+#define EXCH_FONT(id) (((D2_CONTROL_TL*) d2_Controls)[id].font)
+#define EXCH_VALUE54(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_054)
+#define EXCH_WINDOW_X (*(int*) (d2_CurrentWindow + 4))
+#define EXCH_WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
+#define EXCH_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
 #endif
 /* ADDRESS: GOLD 0x0059c850 */
 /* ADDRESS: GOLDTL 0x005a59d0 */
@@ -205,7 +205,7 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 		}
 		ResetDisplayCounters();
 		if (v31 != 2) {
-			v29 = d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
+			v29 = d2_PopulateInventoryGrid(a0->object_list_head.s32, ownRows, dialogId, 5, 1);
 			if (v29 != -1) {
 				if (!EXCH_HOVER || !v31) {
 					io_FormatTextBuffer(buf, 0x18fa, ownRows[v29].x14, ownRows[v29].val * 2 + 0x9a8);
@@ -319,7 +319,7 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 							main_RunFrameLoop(0, 0x677c7);
 						}
 						d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, globRows, dialogId, 4, 1);
-						d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
+						d2_PopulateInventoryGrid(a0->object_list_head.s32, ownRows, dialogId, 5, 1);
 						d2_ShowStatusBanner(EXCH_SUCCESS);
 						EXCH_CLEAR();
 						for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {
@@ -375,7 +375,7 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 							main_RunFrameLoop(0, 0x677c7);
 						}
 						d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, globRows, dialogId, 4, 1);
-						d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
+						d2_PopulateInventoryGrid(a0->object_list_head.s32, ownRows, dialogId, 5, 1);
 						d2_ShowStatusBanner(EXCH_SUCCESS);
 						EXCH_CLEAR();
 						for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {

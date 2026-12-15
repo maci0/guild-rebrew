@@ -1,11 +1,7 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/DieGildeAddOn/game/game_player.h"
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 char* gm_GetGuildHall(int k);
 void* gm_QueryEntities(int list, int a, int b, int c, int d);
 
@@ -20,24 +16,29 @@ void* gm_FindBuildingTreasury(unsigned char* e)
 	r = 0;
 	t = gm_GetBuildingTypeCategory(e[0]);
 	if (t == 5) {
-		c = ((unsigned char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])[0x169];
+		c = ((unsigned char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])[0x169];
 		if (c == 0x1e) {
 			o = gm_GetGuildHall(2);
-		} else if (c == 0x1f) {
+		}
+		else if (c == 0x1f) {
 			o = gm_GetGuildHall(3);
-		} else if (c == 0x20) {
+		}
+		else if (c == 0x20) {
 			o = gm_GetGuildHall(4);
-		} else if (c == 0x21) {
+		}
+		else if (c == 0x21) {
 			o = gm_GetGuildHall(5);
-		} else {
+		}
+		else {
 			o = 0;
 		}
 		if (o != 0) {
-			r = gm_QueryEntities(((BUILDING_RECORD*) o)->f_5d.s32, 2, 6, 0, 0x142);
+			r = gm_QueryEntities(((BUILDING_RECORD*) o)->object_list_head.s32, 2, 6, 0, 0x142);
 		}
-	} else if (t == 3) {
+	}
+	else if (t == 3) {
 		o = gm_GetGuildHall(1);
-		r = gm_QueryEntities(((BUILDING_RECORD*) o)->f_5d.s32, 2, 6, 0, 0x115);
+		r = gm_QueryEntities(((BUILDING_RECORD*) o)->object_list_head.s32, 2, 6, 0, 0x115);
 	}
 	return r;
 }

@@ -1,8 +1,8 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 typedef D2_RADIO_GROUP Group;
 /* SIZE 0x8c */
 
@@ -16,9 +16,9 @@ typedef struct {
 } Slot5ada;
 
 extern D2_RADIO_GROUP g_102cbc4[8];
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_locations_diebesgilde_diebesgilde_informationen[];
 
 int d2_LoadForm(int, int, char*);
@@ -55,9 +55,9 @@ void d2_DestroyForm(int);
 #define GUILD_CLEAR str_dollar_C
 #define GUILD_WINDOW d2_CurrentWindowId
 #define GUILD_CHILD d2_GetFormWindow
-#define GUILD_OBJECT(i) (*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[i].associated_object)
-#define GUILD_SHOWN(i) (((D2_CONTROL_TL*)d2_Controls)[i].value_038)
-#define GUILD_ACTIVE(i) (((D2_CONTROL_TL*)d2_Controls)[i].value_03c)
+#define GUILD_OBJECT(i) (*(unsigned char**) &((D2_CONTROL_TL*) d2_Controls)[i].associated_object)
+#define GUILD_SHOWN(i) (((D2_CONTROL_TL*) d2_Controls)[i].value_038)
+#define GUILD_ACTIVE(i) (((D2_CONTROL_TL*) d2_Controls)[i].value_03c)
 #define GUILD_SELECTION(i) (g_102cbc4[i].sel)
 #endif
 
@@ -105,7 +105,8 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 			d2_SetForm(d, 2);
 			io_AppendText(GUILD_CLEAR);
 			j = 0;
-			for (e = gm_QueryEntities(((BUILDING_RECORD*) p)->f_5d.s32, 1, 0, 0xca); e != 0 && j < 8; e = gm_NextEntityQueryMatch()) {
+			for (e = gm_QueryEntities(((BUILDING_RECORD*) p)->object_list_head.s32, 1, 0, 0xca); e != 0 && j < 8;
+				 e = gm_NextEntityQueryMatch()) {
 				q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x2a));
 				if (q != 0 && ((BUILDING_RECORD*) q)->slot_index.u16 != 0xffff) {
 					carts[j] = e;
@@ -121,7 +122,21 @@ void d2_RunDiebesgildeInfoDialog(char* p)
 							continue;
 						}
 						gm_EvalEntityInventoryValue(q, val);
-						b = d2_GetWindowListItem(d, 2, io_AppendText((char*) (0x19fc), *q + 0x427, ((BUILDING_RECORD*) q)->slot_index.u16, q, e + 0x1c, val[0], val[1], e[0x37], e[0x36]));
+						b = d2_GetWindowListItem(
+							d,
+							2,
+							io_AppendText(
+								(char*) (0x19fc),
+								*q + 0x427,
+								((BUILDING_RECORD*) q)->slot_index.u16,
+								q,
+								e + 0x1c,
+								val[0],
+								val[1],
+								e[0x37],
+								e[0x36]
+							)
+						);
 						btns[n] = b;
 						GUILD_OBJECT(b) = q;
 						if (grp == -1) {

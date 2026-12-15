@@ -18,11 +18,11 @@ void he_StartGrabpflege(char* o)
 	char* r;
 	char* q;
 
-	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_8c);
+	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->first_actor_entity_id);
 	if (x != 0) {
 		r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_10);
 		if (r != 0) {
-			q = gm_QueryEntities(((BUILDING_RECORD*) r)->f_5d.s32, 1, 0, 0xfd);
+			q = gm_QueryEntities(((BUILDING_RECORD*) r)->object_list_head.s32, 1, 0, 0xfd);
 			((void (*)(char*, char*, int, char*)) he_AssignActionSlot)(r, q, *x, o);
 			((HE_ACTION_RECORD*) o)->f_ac.s32 = 0;
 			((HE_ACTION_RECORD*) o)->f_b8 = 0x1fe;

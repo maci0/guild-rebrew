@@ -115,18 +115,19 @@ void he_RunHausbrand(char* action)
 				char text[0x400];
 				int v10 = d3_CurrentContextIndex;
 
-				if (e->f_61.s32 != 0) {
+				if (e->scene_object.s32 != 0) {
 					d3_SelectSceneContext(0, 1);
 					if (action[0xb4] == 1) {
 						r = sb_PrepareVoice(0, str_Brand_l);
-						if (r != 0 && (r = (char*) d3snd_AttachSoundSource((int) r, e->f_61.s32, 0x6b, 2200.0f)) != 0) {
+						if (r != 0 &&
+							(r = (char*) d3snd_AttachSoundSource((int) r, e->scene_object.s32, 0x6b, 2200.0f)) != 0) {
 							d3snd_PlaySource((int) r, 0, 0, 0);
 						}
 					}
 					else if (action[0xb4] == 0) {
 						r = sb_PrepareVoice(0, str_Stichflamme_s);
 						if (r != 0) {
-							d3snd_PlayObjectSound((int) r, e->f_61.s32, 0x6b, 2200.0f);
+							d3snd_PlayObjectSound((int) r, e->scene_object.s32, 0x6b, 2200.0f);
 						}
 						if (e->slot_index.u16 == gm_LocalPlayerSlot) {
 							d3snd_QueueSound(-8, 0, str_Brand_Betroffen, 0, 100);
@@ -147,7 +148,7 @@ void he_RunHausbrand(char* action)
 						}
 					}
 					r = d3_FindSceneObject(
-						(char*) e->f_61.s32,
+						(char*) e->scene_object.s32,
 						0x100,
 						0,
 						&names[((HE_ACTION_RECORD*) action)->f_b4.u8][0]
@@ -156,7 +157,7 @@ void he_RunHausbrand(char* action)
 						d3_TransformPoint(r, r + 0x4c, pos);
 					}
 					else {
-						r = d3_FindSceneObject((char*) e->f_61.s32, 0x100, 0, str_dummy_FAHNE);
+						r = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, str_dummy_FAHNE);
 					}
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
@@ -280,7 +281,7 @@ void he_RunHausbrand(char* action)
 						r = gm_LookupEntityRecordById(*p);
 						if (r != 0 && (m = *(char**) (r + 0x184)) != 0 && *(int*) (m + 0x2c) == -1 &&
 							*(int*) (m + 0x128) == 0 &&
-							(m = d3_FindSceneObject((char*) e->f_61.s32, 0x100, 0, str_dummy_TUER)) != 0) {
+							(m = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, str_dummy_TUER)) != 0) {
 							d3_TransformPoint(m, m + 0x4c, pos);
 							if (CompareVector3WithinTolerance(
 									(float*) (*(int*) (*(int*) (r + 0x184) + 0x34) + 0x4c),
@@ -328,7 +329,7 @@ void he_RunHausbrand(char* action)
 				evt_RequestScriptExit((char*) n);
 			}
 		}
-		if (e != 0 && e->f_61.s32 != 0 && (n = *(int*) (e->f_61.s32 + HAUSBRAND_VOICE_FIELD)) != 0) {
+		if (e != 0 && e->scene_object.s32 != 0 && (n = *(int*) (e->scene_object.s32 + HAUSBRAND_VOICE_FIELD)) != 0) {
 			d3snd_StopSourceVoiceSafe(n);
 		}
 		he_FreeAction(action);

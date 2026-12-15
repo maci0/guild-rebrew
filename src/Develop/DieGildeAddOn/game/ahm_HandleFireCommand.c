@@ -1,7 +1,7 @@
-#include <string.h>
-
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+
+#include <string.h>
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 char* gm_QueryEntities(int a, int b, int c, int d, int e);
 void gm_RemoveObjectByType(void* list, unsigned int id);
@@ -17,7 +17,7 @@ int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 
 	entity = gm_LookupEntityRecordById(*ids);
 	if (entity != 0) {
-		query = gm_QueryEntities(((BUILDING_RECORD*) parent)->f_5d.s32, 2, 6, 0, 0xff);
+		query = gm_QueryEntities(((BUILDING_RECORD*) parent)->object_list_head.s32, 2, 6, 0, 0xff);
 		entity->current_building.s32 = 0;
 		entity->home_building.s32 = 0;
 		slot = (unsigned int*) (ids + 3);

@@ -95,13 +95,13 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 		geb->interior_object_id = 0;
 		geb->f_2b = 0;
 		geb->f_2f = 0;
-		geb->f_5d.s32 = 0;
-		geb->f_61.s32 = 0;
+		geb->object_list_head.s32 = 0;
+		geb->scene_object.s32 = 0;
 		geb->f_30 = 0;
 		geb->ai_budget_allowance = 0x7d00;
 		geb->wage_percent = 0x64;
 		geb->work_intensity_level = 2;
-		geb->f_45 = 0x64;
+		geb->goods_price_percent = 0x64;
 		geb->f_49.s32 = 0x3f800000;
 		geb->condition_percent.c = 0x64;
 		geb->smoke_script_id = -1;
@@ -173,7 +173,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 			}
 		}
 	}
-	q = gm_QueryEntities(geb->f_5d.s32, 1, 4, 2);
+	q = gm_QueryEntities(geb->object_list_head.s32, 1, 4, 2);
 	if (q != 0) {
 		while (1) {
 			if (*(unsigned short*) q != 0xfd) {
@@ -221,7 +221,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 		geb->f_30 = 0x13880;
 		break;
 	case 0x1e:
-		geb->f_71.s32 = (int) m_alloc(0x600, "f3_gm:PlantMap");
+		geb->plant_map.s32 = (int) m_alloc(0x600, "f3_gm:PlantMap");
 		for (i = 0; i < 0x40; i++) {
 			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].owner = 0xff;
 			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].value = 0;

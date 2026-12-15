@@ -1,6 +1,7 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 
 typedef struct {
 	int sel;
@@ -66,21 +67,21 @@ void d2_SetElementEnabledVisibility(int, int);
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
-#define WECHSEL_BUTTON1 (*(int*)0x14405d8)
-#define WECHSEL_BUTTON2 (*(int*)0x144a118)
+#define WECHSEL_BUTTON1 (*(int*) 0x14405d8)
+#define WECHSEL_BUTTON2 (*(int*) 0x144a118)
 #define WECHSEL_ACCEPT 0
 #define WECHSEL_FRAME d2_DrawWindowFrame
 #define WECHSEL_TEXT d2_ShowTxt
 #define WECHSEL_VISIBLE d2_ApplyElementEnabled
 #define WECHSEL_CLEAR d2_ResetSelectedControl
 #define WECHSEL_VALUE d2_SetElementValue
-#define WECHSEL_X(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].x)
-#define WECHSEL_Y(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].y)
-#define WECHSEL_HEIGHT(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].height)
-#define WECHSEL_FONT(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].font)
-#define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->x)
-#define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
-#define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*)0xf8f120)[i].margin[n])
+#define WECHSEL_X(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].x)
+#define WECHSEL_Y(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].y)
+#define WECHSEL_HEIGHT(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].height)
+#define WECHSEL_FONT(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].font)
+#define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
+#define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
+#define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*) 0xf8f120)[i].margin[n])
 #else
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
@@ -92,16 +93,16 @@ void d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_VISIBLE d2_SetSlotVisibility
 #define WECHSEL_CLEAR d2_ClearSelectedControl
 #define WECHSEL_VALUE d2_CreateGuiWindow
-#define WECHSEL_X(id) (((D2_CONTROL_TL*)d2_Controls)[id].x)
-#define WECHSEL_Y(id) (((D2_CONTROL_TL*)d2_Controls)[id].y)
-#define WECHSEL_HEIGHT(id) (((D2_CONTROL_TL*)d2_Controls)[id].height)
-#define WECHSEL_FONT(id) (((D2_CONTROL_TL*)d2_Controls)[id].font)
-#define WECHSEL_WINDOW_X (*(int*)(d2_CurrentWindow + 4))
-#define WECHSEL_WINDOW_Y (*(int*)(d2_CurrentWindow + 8))
+#define WECHSEL_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
+#define WECHSEL_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
+#define WECHSEL_HEIGHT(id) (((D2_CONTROL_TL*) d2_Controls)[id].height)
+#define WECHSEL_FONT(id) (((D2_CONTROL_TL*) d2_Controls)[id].font)
+#define WECHSEL_WINDOW_X (*(int*) (d2_CurrentWindow + 4))
+#define WECHSEL_WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58b590: margins at 0xfbb748, pushes itself (D18) */
-#define WECHSEL_MARGIN(n) (*(int*)(0xfbb748 + i * 0x3cc + (n) * 4))
+#define WECHSEL_MARGIN(n) (*(int*) (0xfbb748 + i * 0x3cc + (n) * 4))
 #else
-#define WECHSEL_MARGIN(n) (*(int*)(0x10162e8 + i * 0x3cc + (n) * 4))
+#define WECHSEL_MARGIN(n) (*(int*) (0x10162e8 + i * 0x3cc + (n) * 4))
 #endif
 #endif
 void d2_RunGeldleiheWechselDialog(char* obj);
@@ -185,7 +186,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, WECHSEL_BUTTON1, WECHSEL_BUTTON2);
 	btn0 = buttons[0];
 	btn1 = buttons[1];
-	saved_sel = gm_SumContainerCredits(((BUILDING_RECORD*) obj)->f_5d.s32);
+	saved_sel = gm_SumContainerCredits(((BUILDING_RECORD*) obj)->object_list_head.s32);
 	if (saved_sel <= 0) {
 		d2_SetForm(h, 5);
 		io_AppendText((char*) (0x190a), obj);
@@ -220,7 +221,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 		}
 		ResetDisplayCounters();
 		if (cur == 0) {
-			selected = d2_PopulateInventoryGrid(((BUILDING_RECORD*) obj)->f_5d.s32, list2, h, 5, 1);
+			selected = d2_PopulateInventoryGrid(((BUILDING_RECORD*) obj)->object_list_head.s32, list2, h, 5, 1);
 		}
 		sel2 = d2_FindSelectedListRow(list1);
 		if (cur == 0 && sel2 != -1 && selected != -1) {

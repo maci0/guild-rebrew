@@ -1,7 +1,7 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <string.h>
 extern unsigned char gm_ActiveTownIndex;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
@@ -32,8 +32,8 @@ void gm_InitChurchAndGuildStocks(void)
 	p = kinds;
 	do {
 		for (s = gm_StartFilteredEntitySearch(1, 0, kind); s != 0; s = (BUILDING_RECORD*) gm_FindNextFilteredEntity()) {
-			a = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xff);
-			b = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xfe);
+			a = gm_QueryEntities(s->object_list_head.s32, 1, 0, 0xff);
+			b = gm_QueryEntities(s->object_list_head.s32, 1, 0, 0xfe);
 			if (a == 0) {
 				a = gm_AllocObjekt(s->entity_id.s32, 0xff, 1);
 			}
@@ -64,11 +64,19 @@ void gm_InitChurchAndGuildStocks(void)
 					continue;
 				}
 				if (s->type.u8 == 0x1e) {
-					cm_SendSellObjekt(a->entity_id.s32, -1, ids[i], 2, (*(char*)&gm_ActiveTownIndex), 0);
-				} else {
-					cm_SendSellObjekt(a->entity_id.s32, -1, ids[i], 2 - (i != 0), (*(char*)&gm_ActiveTownIndex), 0);
+					cm_SendSellObjekt(a->entity_id.s32, -1, ids[i], 2, (*(char*) &gm_ActiveTownIndex), 0);
+				}
+				else {
+					cm_SendSellObjekt(a->entity_id.s32, -1, ids[i], 2 - (i != 0), (*(char*) &gm_ActiveTownIndex), 0);
 					if (i == 0) {
-						cm_SendSellObjekt(b->entity_id.s32, -1, ids[0], gm_RandomMod(0x14) + 0x14, (*(char*)&gm_ActiveTownIndex), 0);
+						cm_SendSellObjekt(
+							b->entity_id.s32,
+							-1,
+							ids[0],
+							gm_RandomMod(0x14) + 0x14,
+							(*(char*) &gm_ActiveTownIndex),
+							0
+						);
 					}
 				}
 				switch (ids[i]) {
@@ -102,7 +110,7 @@ void gm_InitChurchAndGuildStocks(void)
 				default:
 					continue;
 				}
-				cm_SendSellObjekt(a->entity_id.s32, -1, v, 2 - (i != 0), (*(char*)&gm_ActiveTownIndex), 0);
+				cm_SendSellObjekt(a->entity_id.s32, -1, v, 2 - (i != 0), (*(char*) &gm_ActiveTownIndex), 0);
 			}
 		}
 	} while ((kind = *++p) != 0);

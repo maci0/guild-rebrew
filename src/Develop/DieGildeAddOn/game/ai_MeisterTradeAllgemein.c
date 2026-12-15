@@ -357,7 +357,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 	{
 		gm_CollectBuildingStock(o->home_building.p, v.nslot, 0);
 		r = (OBJECT_INSTANCE*) gm_QueryEntities(
-			((BUILDING_RECORD*) o->home_building.p)->f_5d.s32,
+			((BUILDING_RECORD*) o->home_building.p)->object_list_head.s32,
 			3,
 			6,
 			4,
@@ -901,7 +901,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 		}
 	Tail:
 		if ((OBJECT_INSTANCE*) gm_QueryEntities(
-				((BUILDING_RECORD*) o->home_building.p)->f_5d.s32,
+				((BUILDING_RECORD*) o->home_building.p)->object_list_head.s32,
 				3,
 				6,
 				4,

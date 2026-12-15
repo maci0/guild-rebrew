@@ -50,7 +50,7 @@ void he_InitDunkleEcke(char* u)
 	if (e == 0) {
 		gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
-			q = gm_QueryEntities(o->f_5d.s32, 2, 6, 0, 0x12c);
+			q = gm_QueryEntities(o->object_list_head.s32, 2, 6, 0, 0x12c);
 			if (q != 0) {
 				int t = gm_GameTime.a;
 

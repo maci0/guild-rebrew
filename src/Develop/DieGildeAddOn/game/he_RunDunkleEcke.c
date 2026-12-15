@@ -252,7 +252,7 @@ void he_RunDunkleEcke(char* dlg)
 				cm_RequestLinkEvidence(found[j], *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4));
 				j++;
 			}
-			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
+			rec = gm_QueryEntities(hit->object_list_head.s32, 2, 6, 0, 0x12c);
 			if (rec != 0) {
 				int* fp;
 
@@ -355,7 +355,7 @@ void he_RunDunkleEcke(char* dlg)
 				cm_RequestLinkEvidence(found[j], *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4));
 				j++;
 			}
-			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
+			rec = gm_QueryEntities(hit->object_list_head.s32, 2, 6, 0, 0x12c);
 			if (rec != 0) {
 				int* fp;
 

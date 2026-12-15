@@ -55,7 +55,7 @@ unsigned int gm_GenerateLoanOffers(
 
 	flag = 0;
 	if (borrower && bank && bank->slot_index.u16 != 0xffff && maxOffers) {
-		v21 = gm_QueryEntitySum(bank->f_5d.s32, gm_ActiveTownIndex);
+		v21 = gm_QueryEntitySum(bank->object_list_head.s32, gm_ActiveTownIndex);
 		if ((char) borrower[1] == 6) {
 			if (gm_GameTime.a < 6) {
 				v6 = bank->slot_index.u16;

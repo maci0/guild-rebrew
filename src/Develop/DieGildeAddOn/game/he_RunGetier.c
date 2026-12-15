@@ -95,11 +95,11 @@ void he_RunGetier(char* jobState)
 		((HE_ACTION_RECORD*) jobState)->action_state = -1;
 		return;
 	}
-	v19 = gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 1, 0, 0xdd);
+	v19 = gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 1, 0, 0xdd);
 	if (v19 == 0) {
 		v19 = gm_FindBuildingPrimarySlot(rec);
 	}
-	ent = gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 2, 6, 0, 0x2a);
+	ent = gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (ent != 0) {
 		tmp = gm_FindBuildingOwner(rec);
 		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + dbl_1_0_alt;

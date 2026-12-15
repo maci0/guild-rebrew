@@ -108,10 +108,10 @@ void he_RunTrainierenSkill(char* e)
 		row = (BUILDING_PROTOTYPE*) lpGebaeudePROT + (unsigned char) *q;
 		s = 0;
 		if (row->category == 4) {
-			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 0, 0x60);
+			s = gm_QueryEntities(((BUILDING_RECORD*) q)->object_list_head.s32, 1, 0, 0x60);
 		}
 		else if (row->category == 0x13) {
-			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 0, 0x145);
+			s = gm_QueryEntities(((BUILDING_RECORD*) q)->object_list_head.s32, 1, 0, 0x145);
 		}
 		if (s == 0) {
 			s = gm_SetupEntityQuery(q);

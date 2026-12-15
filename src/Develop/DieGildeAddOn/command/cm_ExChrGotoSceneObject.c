@@ -49,7 +49,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 		}
 	}
 	if (*(int*) (x + 0x18) != -1) {
-		d = gm_QueryEntities(s->f_5d.s32, 1, 1, *(int*) (x + 0x18));
+		d = gm_QueryEntities(s->object_list_head.s32, 1, 1, *(int*) (x + 0x18));
 		if (d == 0) {
 			return 3;
 		}
@@ -59,7 +59,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 	}
 	else if (s != 0 && gm_CheckEntityType((char*) s) != 0) {
 		k = init_AllocateGebaeudeSceneSlot((char*) s);
-		d = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xfd);
+		d = gm_QueryEntities(s->object_list_head.s32, 1, 0, 0xfd);
 	}
 	else {
 		k = 0;
@@ -85,12 +85,12 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 				strcpy(r + 0xf0, x + 0x1c);
 			}
 		}
-		else if (s->f_61.s32 != 0) {
+		else if (s->scene_object.s32 != 0) {
 			r = ch_CreateAction(o, 0x33, 0, -1, -1);
 			if (r != 0) {
 				saved = d3_CurrentContextIndex;
 				d3_SelectSceneContext(0, 1);
-				m = d3_FindSceneObject(s->f_61.s32, 0x100, 0, x + 0x1c);
+				m = d3_FindSceneObject(s->scene_object.s32, 0x100, 0, x + 0x1c);
 				if (m != 0) {
 					d3_TransformPoint(m, m + 0x4c, r + 0x180);
 					r[0x17c] = 1;

@@ -49,7 +49,7 @@ void he_UpdateEvent0a0(char* p)
 		wnd = 0;
 		s = gm_SearchTable67(((HE_ACTION_RECORD*) p)->f_10);
 		if (s != 0) {
-			wnd = gm_QueryEntities(s->f_5d.s32, 1, 0, 0x27f);
+			wnd = gm_QueryEntities(s->object_list_head.s32, 1, 0, 0x27f);
 		}
 		gm_AddTime(p + 0x52, 2, 0, 0);
 		if (wnd != 0) {

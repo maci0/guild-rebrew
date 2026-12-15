@@ -207,7 +207,7 @@ void he_RunEntfuehren(char* action)
 					((HE_ACTION_RECORD*) action)->action_state = -1;
 					return;
 				}
-				r = (char*) gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x65);
+				r = (char*) gm_QueryEntities(ent->object_list_head.s32, 1, 0, 0x65);
 				if (*(int*) (obj + 0x184) != 0) {
 					cm_SendCancelCharacterActions(*(int*) (obj + 4));
 					cm_RequestChrMoveToUniverse(

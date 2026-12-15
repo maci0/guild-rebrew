@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+
+#include <string.h>
 extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
 
@@ -23,7 +23,8 @@ char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 		if (_strnicmp(e, "bk_", 3) != 0 && _strnicmp(e + 1, "bk_", 3) != 0) {
 			return 1;
 		}
-	} else {
+	}
+	else {
 		if (_strnicmp(e, pfx, strlen(pfx)) != 0 && _strnicmp(e + 1, pfx, strlen(pfx)) != 0) {
 			return 1;
 		}
@@ -31,7 +32,7 @@ char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 	d3_TransformPoint(e, e + 0x4c, pa);
 	p = gm_StartFilteredEntitySearch(1, 6);
 	while (p != 0) {
-		q = p->f_61.p;
+		q = p->scene_object.p;
 		if (q != 0) {
 			d3_TransformPoint(q, q + 0x4c, pb);
 			if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {

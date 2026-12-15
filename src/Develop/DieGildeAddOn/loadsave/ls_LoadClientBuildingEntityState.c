@@ -121,10 +121,10 @@ int ls_LoadClientBuildingEntityState(void* stream)
 			}
 
 			if (entityRecord[0] == 0x1e) {
-				((BUILDING_RECORD*) entityRecord)->f_71.s32 = (int) m_alloc(0x600, "f3g:PlantMap");
+				((BUILDING_RECORD*) entityRecord)->plant_map.s32 = (int) m_alloc(0x600, "f3g:PlantMap");
 				for (load_result = 0; load_result < 0x40; load_result++) {
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18),
 							4,
 							1,
 							stream
@@ -132,7 +132,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 4),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 4),
 							4,
 							1,
 							stream
@@ -140,7 +140,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 8),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 8),
 							1,
 							1,
 							stream
@@ -148,7 +148,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 9),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 9),
 							1,
 							1,
 							stream
@@ -156,7 +156,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 0xa),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0xa),
 							2,
 							1,
 							stream
@@ -164,7 +164,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 0x10),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0x10),
 							4,
 							1,
 							stream
@@ -172,7 +172,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 0xc),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0xc),
 							1,
 							1,
 							stream
@@ -180,14 +180,14 @@ int ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					if (!ls_ReadVfsDataChecked(
-							(void*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 0xd),
+							(void*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0xd),
 							1,
 							1,
 							stream
 						)) {
 						return 0;
 					}
-					*(int*) (((BUILDING_RECORD*) entityRecord)->f_71.s32 + load_result * 0x18 + 0x14) = 0;
+					*(int*) (((BUILDING_RECORD*) entityRecord)->plant_map.s32 + load_result * 0x18 + 0x14) = 0;
 				}
 			}
 			else if (entityRecord[0] == 0x48 || entityRecord[0] == 0x49 || entityRecord[0] == 0x4a) {

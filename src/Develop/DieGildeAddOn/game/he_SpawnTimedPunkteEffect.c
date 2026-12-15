@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 struct EFFECT_RGBA;
 
-
 /* SIZE 0x4 */
 struct EFFECT_RGBA {
 	unsigned char r;
@@ -10,9 +9,20 @@ struct EFFECT_RGBA {
 	unsigned char a;
 };
 
-void d3_CreateObjectParticleEffect(int, char*, int, struct EFFECT_RGBA, float*, int, int, float, float,
-                          float, float, float);
-
+void d3_CreateObjectParticleEffect(
+	int,
+	char*,
+	int,
+	struct EFFECT_RGBA,
+	float*,
+	int,
+	int,
+	float,
+	float,
+	float,
+	float,
+	float
+);
 
 /* ADDRESS: GOLDTL 0x00557f70 */
 /* ADDRESS: GOLDDE 0x0053e2d0 */
@@ -27,5 +37,5 @@ void he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
 	v[0] = 0.0f;
 	v[1] = 50.0f;
 	v[2] = 0.0f;
-	d3_CreateObjectParticleEffect(o->f_61.s32, "punkte_nm_2", 1, c, v, 0x12c, 1, 50.0f, 1.0f, 2.0f, 0.5f, 0.5f);
+	d3_CreateObjectParticleEffect(o->scene_object.s32, "punkte_nm_2", 1, c, v, 0x12c, 1, 50.0f, 1.0f, 2.0f, 0.5f, 0.5f);
 }

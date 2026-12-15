@@ -40,7 +40,7 @@ void he_AllocPredigt(char* u)
 		cm_SendSetHE(-1, u);
 		return;
 	}
-	if (gm_QueryEntities(found->f_5d.s32, 1, 0, 0x1b5) == 0) {
+	if (gm_QueryEntities(found->object_list_head.s32, 1, 0, 0x1b5) == 0) {
 		t.a = -1;
 		t.b = -1;
 		t.id = -1;

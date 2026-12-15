@@ -52,7 +52,7 @@ typedef struct HE_ACTION_RECORD {
 		int s32;
 		unsigned char* up;
 	} event_gfx_slot;
-	int f_8c;                  /* +0x08c */
+	int first_actor_entity_id; /* +0x08c */
 	unsigned char pad_90[0x2]; /* +0x090 */
 	int f_92;                  /* +0x092 */
 	unsigned char pad_96[0xc]; /* +0x096 */

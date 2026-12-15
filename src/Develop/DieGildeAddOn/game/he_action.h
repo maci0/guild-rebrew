@@ -26,7 +26,7 @@ typedef struct HE_ACTION {
 	int data_size;
 	int pending_command_id;
 	int event_gfx_slot;
-	int unk_8c[8];
+	int actor_entity_ids[8];
 	char unk_ac[0xa0];
 } HE_ACTION;
 

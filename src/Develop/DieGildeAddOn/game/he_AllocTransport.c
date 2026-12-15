@@ -105,11 +105,15 @@ void he_AllocTransport(char* action)
 	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx].category == 10 && query != 0 && (query->f_20.u8 & 1) != 0) {
 		best = second;
 		fbest = 1e8f;
-		d3_TransformPoint((char*) search.first->f_61.s32, (float*) (search.first->f_61.s32 + 0x4c), points.pold);
+		d3_TransformPoint(
+			(char*) search.first->scene_object.s32,
+			(float*) (search.first->scene_object.s32 + 0x4c),
+			points.pold
+		);
 		p = gm_StartFilteredEntitySearch(1, 5, 10);
 		if (p != 0) {
 			do {
-				d3_TransformPoint((char*) p->f_61.s32, (float*) (p->f_61.s32 + 0x4c), points.pnew);
+				d3_TransformPoint((char*) p->scene_object.s32, (float*) (p->scene_object.s32 + 0x4c), points.pnew);
 				dx = (double) points.pnew[0] - points.pold[0];
 				dy = (double) points.pnew[1] - points.pold[1];
 				dz = (double) points.pnew[2] - points.pold[2];

@@ -22,7 +22,7 @@ void he_RunTimedEffectAction(char* action)
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		gm_ResolveEntityById((void**) (&target), 0, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
-		if (target == 0 || ((BUILDING_RECORD*) target)->f_61.p == 0) {
+		if (target == 0 || ((BUILDING_RECORD*) target)->scene_object.p == 0) {
 			goto kill;
 		}
 		saved_ctx = d3_CurrentContextIndex;

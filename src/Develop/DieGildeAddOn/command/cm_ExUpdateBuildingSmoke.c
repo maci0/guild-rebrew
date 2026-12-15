@@ -11,7 +11,7 @@ int cm_ExUpdateBuildingSmoke(char* packet, char* reply)
 	char* building;
 
 	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (packet + 0x10));
-	if (building != 0 && ((BUILDING_RECORD*) building)->f_61.s32 != 0 && gm_CheckEntityType(building) == 0) {
+	if (building != 0 && ((BUILDING_RECORD*) building)->scene_object.s32 != 0 && gm_CheckEntityType(building) == 0) {
 		gm_UpdateBuildingSmokeEffect(building);
 	}
 	if (reply != 0) {

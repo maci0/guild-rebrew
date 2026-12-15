@@ -102,7 +102,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		else {
 			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, name);
 		}
-		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, tmp) != 0) {
+		if (vfs_ResolvePath(path, (int) vfs_RootDir, (int) vfs_RootDir, tmp) != 0) {
 			break;
 		}
 		i++;
@@ -112,7 +112,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	h = upgradeBuilding->f_61.s32;
+	h = upgradeBuilding->scene_object.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (int*) vec);
 	obj = ((int (*)(char*, int, int)) d3_LoadObjectFile)(path, 0, 0);
 	if (obj == 0) {
@@ -123,18 +123,18 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	else {
 		float radius;
 
-		d3_TransformDirection((char*) upgradeBuilding->f_61.s32, d3_UnitAxisVectors, direction);
+		d3_TransformDirection((char*) upgradeBuilding->scene_object.s32, d3_UnitAxisVectors, direction);
 		angles[0] = 0;
 		angles[1] = 0;
 		angles[2] = 0;
 		angles[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
 		d3_SetNodePosition((char*) obj, (int*) vec);
 		d3_SetObjectRotation((char*) obj, (int*) angles);
-		d3_SetObjectGroundPosition(obj, vec);
+		d3_SetObjectGroundPosition((char*) obj, vec);
 		if (d3_SceneCellTree != 0) {
-			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, d3_SceneCellTree);
+			d3_RemoveSubTreeFromCellTree(upgradeBuilding->scene_object.s32, d3_SceneCellTree);
 		}
-		d3_DestroyObject(upgradeBuilding->f_61.s32);
+		d3_DestroyObject((D3_OBJECT*) upgradeBuilding->scene_object.p);
 		if (*(int*) (obj + 0x1ec) != 0 &&
 			d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
@@ -144,9 +144,9 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				*(int*) (h + 0x104) = 0;
 			}
 		}
-		d3_BindEntitySceneObject(obj, upgradeBuilding, 2);
+		d3_BindEntitySceneObject((char*) obj, (unsigned char*) upgradeBuilding, 2);
 		d3_CreateEntityFlagPennant(upgradeBuilding);
-		h = upgradeBuilding->f_61.s32;
+		h = upgradeBuilding->scene_object.s32;
 		if (h != 0) {
 			float f;
 
@@ -163,19 +163,19 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			else if (res == 3) {
 				d3_CurrentSeason = res;
 			}
-			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
+			d3_ApplySeasonTextureSet(upgradeBuilding->scene_object.s32);
 			d3_TraverseSceneObjects(
 				(char*) d3_ActiveScene,
-				(char*) upgradeBuilding->f_61.s32,
+				(char*) upgradeBuilding->scene_object.s32,
 				0x2c0,
 				(void (*)(char*)) d3_ReparentFackelLights
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_VisitSceneObjects(
 				d3_ActiveScene,
-				upgradeBuilding->f_61.s32,
+				upgradeBuilding->scene_object.s32,
 				0x21e,
-				(void*) d3_InterpolateObjectSlotCallback,
+				(int) d3_InterpolateObjectSlotCallback,
 				&f
 			);
 			if (upgradeBuilding->smoke_script_id != -1) {

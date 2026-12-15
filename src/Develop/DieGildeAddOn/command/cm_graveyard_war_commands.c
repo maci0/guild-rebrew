@@ -46,7 +46,7 @@ int cm_ExUpdateWarEvent(char* input, char* response)
 	if (e2 == 0) {
 		return 1;
 	}
-	for (q = gm_QueryEntities(e2->f_5d.s32, 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
+	for (q = gm_QueryEntities(e2->object_list_head.s32, 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
 		if (*(int*) (((char*) q) + 0x2a) == e1->entity_id.s32) {
 			goto found;
 		}

@@ -18,7 +18,7 @@ int cm_ChkClientElectionOrTrade(char* x)
 		if (e == 0) {
 			return 1;
 		}
-		r = gm_QueryEntities(e->f_5d.s32, 2, 6, 0, 0x12c);
+		r = gm_QueryEntities(e->object_list_head.s32, 2, 6, 0, 0x12c);
 		if (r == 0) {
 			return 1;
 		}
@@ -29,7 +29,7 @@ int cm_ChkClientElectionOrTrade(char* x)
 		if (e == 0) {
 			return 1;
 		}
-		r = gm_QueryEntities(e->f_5d.s32, 2, 6, 0, 0x12c);
+		r = gm_QueryEntities(e->object_list_head.s32, 2, 6, 0, 0x12c);
 		if (r == 0) {
 			return 1;
 		}

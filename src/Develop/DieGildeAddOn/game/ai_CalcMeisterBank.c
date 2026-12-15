@@ -123,7 +123,7 @@ stock_done:
 	sum = 0;
 	for (i = 1; i < 4; i++) {
 		o = (BUILDING_RECORD*) e->home_building.p;
-		r = gm_QueryEntitySum(o->f_5d.s32, i);
+		r = gm_QueryEntitySum(o->object_list_head.s32, i);
 		total = e->ai_spending_budget;
 		if (r <= (total * 3 / 0x14) - 1) {
 			d = total * 5 / 0x14 - r;
@@ -151,7 +151,7 @@ stock_done:
 			cm_SendTraceEnd("Bankmeister");
 		}
 	}
-	t = gm_QueryEntitySum(((BUILDING_RECORD*) e->home_building.p)->f_5d.s32, gm_ActiveTownIndex);
+	t = gm_QueryEntitySum(((BUILDING_RECORD*) e->home_building.p)->object_list_head.s32, gm_ActiveTownIndex);
 	total = e->ai_spending_budget;
 	if ((double) t < 1.5 * (double) total && total - sum > 0) {
 		o = (BUILDING_RECORD*) e->home_building.p;

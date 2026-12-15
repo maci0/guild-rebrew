@@ -102,17 +102,17 @@ finalize:
 	*(int*) (out + 0x48) = bld->f_4d;
 	sum += total;
 	if (*row == 5) {
-		*(int*) (out + 0x28) = bld->f_55;
-		var = bld->f_55;
+		*(int*) (out + 0x28) = bld->loan_interest_income;
+		var = bld->loan_interest_income;
 	}
 	if (*row == 7) {
-		entry = gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0xe8);
+		entry = gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0xe8);
 		if (entry != 0) {
 			val = gm_SumQueryEntryValues(entry->children, gm_ActiveTownIndex);
 			*(int*) (out + 0x30) += val;
 			var += *(int*) (out + 0x30);
 		}
-		entry = gm_QueryEntities(bld->f_5d.s32, 2, 6, 0, 0xf0);
+		entry = gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0xf0);
 		if (entry != 0) {
 			val = gm_SumQueryEntryValues(entry->children, gm_ActiveTownIndex);
 			*(int*) (out + 0x3c) += val;

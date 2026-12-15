@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
 /* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -40,10 +39,12 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 	c = u->f_c8.p;
 	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
 		gm_ResolveEntityById((void**) (&x), 0, 0, u->f_b4.s32);
-		if (x != 0 && x->f_61.p != 0 && *(char**) (x->f_61.p + 0x1cc) != 0
-		    && *(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
-			d3_TransformPoint(x->f_61.p, x->f_61.p + 0x4c, &a);
-			a.y = (a.y + *(float*) (*(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) + flt_80_0;
+		if (x != 0 && x->scene_object.p != 0 && *(char**) (x->scene_object.p + 0x1cc) != 0 &&
+			*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
+			d3_TransformPoint(x->scene_object.p, x->scene_object.p + 0x4c, &a);
+			a.y =
+				(a.y + *(float*) (*(char**) (*(char**) (x->scene_object.p + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) +
+				flt_80_0;
 			d3_TransformPoint(u->f_c8.p, u->f_c8.p + 0x4c, &b);
 			d.x = a.x - b.x;
 			d.y = a.y - b.y;
@@ -53,8 +54,8 @@ int he_AimSensenmann(HE_ACTION_RECORD* u)
 			u->f_e4 = *(int*) (u->f_c8.p + 0x88);
 			u->f_e8 = *(int*) (u->f_c8.p + 0x8c);
 			u->f_d0.f32 = b.x;
-			*(float*) (((char *) u) + 0xd4) = b.y;
-			*(float*) (((char *) u) + 0xd8) = b.z;
+			*(float*) (((char*) u) + 0xd4) = b.y;
+			*(float*) (((char*) u) + 0xd8) = b.z;
 			u->f_c4.s32 = 1;
 			d3_SelectSceneContext(t, 1);
 			return 1;

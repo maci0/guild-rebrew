@@ -1,8 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-
-
-#include "Develop/DieGildeAddOn/game/building_record.h"
 char* gm_StartFilteredEntitySearch(int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
@@ -27,14 +25,14 @@ void d3_RebuildWorldScene(void)
 	char* o;
 
 	for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
-		o = ((BUILDING_RECORD*) e)->f_61.p;
+		o = ((BUILDING_RECORD*) e)->scene_object.p;
 		if (o != 0) {
 			o[WORLD_OBJ_FLAGS_OFF] = (o[WORLD_OBJ_FLAGS_OFF] & WORLD_OBJ_FLAGS_MASK) | WORLD_OBJ_FLAGS_OR;
 			gm_UpdateBuildingSmokeEffect(e);
 		}
 	}
-	d3_VisitSceneObjects(((char*)d3_ActiveScene), 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
+	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x40, (void*) d3_ClassifyBuildingSceneObject, 0);
 	d3_RebuildSceneQuadtreeAndLighting();
 	d3_ReleaseUnusedSceneObjects();
-	d3sm_Rebuild(*(int*) (((char*)d3_ActiveScene) + 0xb0), d3_CurrentFloor);
+	d3sm_Rebuild(*(int*) (((char*) d3_ActiveScene) + 0xb0), d3_CurrentFloor);
 }

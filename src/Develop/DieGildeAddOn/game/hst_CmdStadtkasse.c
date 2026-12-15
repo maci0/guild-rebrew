@@ -53,7 +53,7 @@ int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 		if (e == 0) {
 			return 0;
 		}
-		q = gm_QueryEntities(((BUILDING_RECORD*) e)->f_5d.s32, 2, 6, 0, 0x115);
+		q = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, 0x115);
 		if (q == 0) {
 			return 0;
 		}

@@ -81,7 +81,7 @@ int ai_StartUpgradeZunft(int container_id, char* entity, int item_id, Blk24* ord
 	if (guild_building == 0) {
 		return 0;
 	}
-	item = gm_QueryEntities(guild_building->f_5d.s32, 2, 6, 0, 0x142);
+	item = gm_QueryEntities(guild_building->object_list_head.s32, 2, 6, 0, 0x142);
 	price = gm_SumQueryEntryValues(item->children, gm_ActiveTownIndex);
 	condition_pct = guild_building->condition_percent.c;
 	if (condition_pct < gm_RandomMod(0x10) + 0x32 && !(guild_building->f_5a.c[0] & 4)) {

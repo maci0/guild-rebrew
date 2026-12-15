@@ -95,7 +95,7 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 			if (guild_hall == 0) {
 				return 0;
 			}
-			if (gm_QueryEntities(((BUILDING_RECORD*) guild_hall)->f_5d.s32, 2, 6, 0, 0x115) == 0) {
+			if (gm_QueryEntities(((BUILDING_RECORD*) guild_hall)->object_list_head.s32, 2, 6, 0, 0x115) == 0) {
 				return 0;
 			}
 			if (out->va != 0) {

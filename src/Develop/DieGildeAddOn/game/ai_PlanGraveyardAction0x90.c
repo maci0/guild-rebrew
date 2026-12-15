@@ -37,7 +37,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	if ((unsigned int) ((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->f_194.u32) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->f_5d.s32, 2, 0, 0x211, 6)) {
+	if (!gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x211, 6)) {
 		return 0;
 	}
 	if (he_StartHandlungSearch(2, 0, 0x90, 3, building->entity_id.s32)) {

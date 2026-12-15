@@ -183,7 +183,7 @@ void he_RunGebSpionage(char* action)
 			return;
 		}
 		r = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[h2->slot_index.u16];
-		q = (char*) gm_QueryEntities(h2->f_5d.s32, 2, 6, 0, 0x2a);
+		q = (char*) gm_QueryEntities(h2->object_list_head.s32, 2, 6, 0, 0x2a);
 		i = gm_CalcPersonWealth(r->entity_index.u16);
 		if (i >= 1600000) {
 			i = 1600000;

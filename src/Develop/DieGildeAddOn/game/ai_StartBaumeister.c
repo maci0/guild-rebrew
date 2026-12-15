@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -13,8 +12,8 @@ typedef struct Blk24 {
 } Blk24;
 /* SIZE 0x18 */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -50,14 +49,14 @@ int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o
 	if (q == 0) {
 		return 0;
 	}
-	a1 = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 2, 6, 0, 0x115);
+	a1 = gm_QueryEntities(((BUILDING_RECORD*) q)->object_list_head.s32, 2, 6, 0, 0x115);
 	val = gm_SumQueryEntryValues(a1->children, gm_ActiveTownIndex);
 	if (val < (gm_RandomMod(3000) + 1000) * 32) {
 		return 0;
 	}
 	rec = lpGebaeudeINST;
 	for (a3 = 0; a3 < 0x100; a3++) {
-		if (rec[0] != 0 && ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[rec[0]].category == 3 && !(rec[0x5a] & 4)) {
+		if (rec[0] != 0 && ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]].category == 3 && !(rec[0x5a] & 4)) {
 			lvl = rec[0x5c];
 			if (lvl < gm_RandomMod(0x40) + 0x25) {
 				Blk24 b1;
@@ -68,7 +67,8 @@ int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o
 				b1.b = 1;
 				if (lvl < 0x21) {
 					b1.d = 50;
-				} else {
+				}
+				else {
 					b1.d = lvl < 0x42 ? 30 : 10;
 				}
 				b2.a = a1->entity_id.s32;
@@ -88,7 +88,8 @@ int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o
 					if (!(rec[0x5a] & 0x41)) {
 						fr[1] = rec;
 					}
-				} else {
+				}
+				else {
 					n[0]++;
 					if (!(rec[0x5a] & 0x41)) {
 						fr[0] = rec;

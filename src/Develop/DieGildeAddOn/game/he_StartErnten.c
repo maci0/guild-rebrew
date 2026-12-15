@@ -28,13 +28,13 @@ void he_StartErnten(char* obj)
 	((HE_ACTION_RECORD*) obj)->action_state = 0;
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 	if (e != 0) {
-		recordKey = e->f_71.s32;
+		recordKey = e->plant_map.s32;
 		t = plt_FindRecordById(recordKey, ((HE_ACTION_RECORD*) obj)->f_b8);
 		pal = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
 		if (t != 0 && t->f_10 == -1) {
 			if (pal != 0) {
 				if (pal->task_state != 0x28) {
-					v = gm_QueryEntities(e->f_5d.s32, 1, 0, 0xfd);
+					v = gm_QueryEntities(e->object_list_head.s32, 1, 0, 0xfd);
 					((void (*)(char* obj, int a, int id, int b))
 						 he_AssignActionSlot)((char*) e, v, pal->entity_index.u16, (int) obj);
 					((HE_ACTION_RECORD*) obj)->f_c0 = cm_SendChainRecordLookup(

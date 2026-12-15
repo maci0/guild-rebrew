@@ -66,7 +66,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 	case 1:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
-			p = gm_QueryEntities(e->f_5d.s32, 1, 0, *(unsigned short*) (o + 0xb0));
+			p = gm_QueryEntities(e->object_list_head.s32, 1, 0, *(unsigned short*) (o + 0xb0));
 			if (p != 0) {
 				race = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8];
 				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xb0) * 2 + 0x9a8);
@@ -91,7 +91,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 			if (gm_CheckEntityType((unsigned char*) e)) {
 				Req m;
 
-				p = gm_QueryEntities(e->f_5d.s32, 1, 4, 2);
+				p = gm_QueryEntities(e->object_list_head.s32, 1, 4, 2);
 				*(pos14_7f4c00*) &m = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) &m, 0, 0, 1);
 				m.id = e->entity_id.s32;

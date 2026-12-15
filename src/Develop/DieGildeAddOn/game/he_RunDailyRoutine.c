@@ -110,14 +110,14 @@ void he_RunDailyRoutine(char* action)
 							*(unsigned char*) (DAILY_7F4CA2 + *(unsigned short*) (*(int*) (p + 0x18) + 0x27) * 0x21c);
 						if (kind != 6 && kind != 7 && ch_CountCharacters(0, 0) < 0x20) {
 							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x30) + 0x2c));
-							if (other != 0 && other->f_61.s32 != 0) {
+							if (other != 0 && other->scene_object.s32 != 0) {
 								char* src;
 								char* dst;
 
 								src = *(char**) (*(int*) (p + 0x18) + 0x61);
 
 								d3_TransformPoint(src, src + 0x4c, v10);
-								d3_TransformPoint(other->f_61.p, other->f_61.p + 0x4c, v11);
+								d3_TransformPoint(other->scene_object.p, other->scene_object.p + 0x4c, v11);
 								dist = sqrt(
 									(v10[2] - v11[2]) * (v10[2] - v11[2]) + (v10[1] - v11[1]) * (v10[1] - v11[1]) +
 									(v10[0] - v11[0]) * (v10[0] - v11[0])
@@ -186,7 +186,7 @@ void he_RunDailyRoutine(char* action)
 				if (count >= 0x20) {
 					break;
 				}
-				if (q->slot_index.u16 != 0xffff && q->f_61.s32 != 0) {
+				if (q->slot_index.u16 != 0xffff && q->scene_object.s32 != 0) {
 					list[count] = (char*) q;
 					count += 1;
 				}

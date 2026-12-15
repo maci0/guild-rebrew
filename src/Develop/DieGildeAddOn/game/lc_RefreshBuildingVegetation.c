@@ -1,8 +1,8 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
+
+#include <string.h>
 void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
@@ -24,7 +24,7 @@ void lc_RefreshBuildingVegetation(char* sceneNode)
 		d3_TransformPoint(o, o + 0x4c, pa);
 		p = gm_StartFilteredEntitySearch(1, 6);
 		while (p != 0) {
-			q = p->f_61.p;
+			q = p->scene_object.p;
 			if (q != 0) {
 				d3_TransformPoint(q, q + 0x4c, pb);
 				if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
@@ -40,7 +40,7 @@ void lc_RefreshBuildingVegetation(char* sceneNode)
 			d3_TransformPoint(s, s + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
-				q = p->f_61.p;
+				q = p->scene_object.p;
 				if (q != 0) {
 					d3_TransformPoint(q, q + 0x4c, pb);
 					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {

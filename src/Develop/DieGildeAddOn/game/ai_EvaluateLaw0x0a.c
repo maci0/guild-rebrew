@@ -34,7 +34,9 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 	mode = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	cnt = 0;
 	if (gm_GameTime >= 10) {
-		if (gm_StartFilteredEntitySearch(1, 5, 0x17)) { cnt = 1; }
+		if (gm_StartFilteredEntitySearch(1, 5, 0x17)) {
+			cnt = 1;
+		}
 		if (gm_StartFilteredEntitySearch(1, 5, 0x18)) {
 			cnt++;
 		}
@@ -50,16 +52,18 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			d = lawInfo.maximum - lawInfo.minimum;
 			if (f < g_664188) {
 				r = ((float) d * flt_0_22 + lawInfo.minimum);
-			} else if (f < dbl_0_66) {
+			}
+			else if (f < dbl_0_66) {
 				r = ((float) d * flt_0_44 + lawInfo.minimum);
-			} else {
+			}
+			else {
 				r = ((float) d * flt_0_66 + lawInfo.minimum);
 			}
 			if (mode == 1 || mode == 2 || mode == 3 || mode == 5) {
 				r--;
 			}
 			owner = gm_GetGuildHall(1);
-			p = gm_QueryEntities(((BUILDING_RECORD*) owner)->f_5d.s32, 2, 6, 0, 0x115);
+			p = gm_QueryEntities(((BUILDING_RECORD*) owner)->object_list_head.s32, 2, 6, 0, 0x115);
 			cur = gm_SumQueryEntryValues(p->children, gm_ActiveTownIndex);
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);

@@ -35,7 +35,7 @@ typedef struct BUILDING_RECORD {
 	int ai_budget_allowance;           /* +0x039 */
 	int wage_percent;                  /* +0x03d */
 	int work_intensity_level;          /* +0x041 */
-	int f_45;                          /* +0x045 */
+	int goods_price_percent;           /* +0x045 */
 	union {                            /* +0x049 */
 		float f32;
 		int s32;
@@ -43,7 +43,7 @@ typedef struct BUILDING_RECORD {
 	int f_4d;                  /* +0x04d */
 	unsigned char pad_51[0x3]; /* +0x051 */
 	unsigned char f_54;        /* +0x054 */
-	int f_55;                  /* +0x055 */
+	int loan_interest_income;  /* +0x055 */
 	unsigned char pad_59[0x1]; /* +0x059 */
 	union {                    /* +0x05a..+0x05b */
 		unsigned short u16;
@@ -58,13 +58,13 @@ typedef struct BUILDING_RECORD {
 	union { /* +0x05d */
 		int s32;
 		unsigned int u32;
-	} f_5d;
+	} object_list_head;
 	union { /* +0x061 */
 		float* fp;
 		char* p;
 		int s32;
 		void* vp;
-	} f_61;
+	} scene_object;
 	union { /* +0x065 */
 		int* ip;
 		char* p;
@@ -84,7 +84,7 @@ typedef struct BUILDING_RECORD {
 		int s32;
 		unsigned int u32;
 		void* vp;
-	} f_71;
+	} plant_map;
 	unsigned char pad_75[0x20]; /* +0x075 */
 	int smoke_script_id;        /* +0x095 */
 	int f_99;                   /* +0x099 */

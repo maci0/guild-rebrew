@@ -42,7 +42,7 @@ void gm_UpdateBuildingGridStats(void)
 	} while ((int) row < (int) g_99ef84 + 0x600);
 	e = gm_StartFilteredEntitySearch(1, 6);
 	while (e != 0) {
-		if (e->f_61.p != 0 && gm_PosToStatsGrid(e->f_61.p + 0x4c, &x, &y) != 0) {
+		if (e->scene_object.p != 0 && gm_PosToStatsGrid(e->scene_object.p + 0x4c, &x, &y) != 0) {
 			index = x * 8 + y;
 			t = gm_CalculateGebaeudeValue(e, e->condition_percent.s8);
 			((CellStat*) g_99ef84)[index].count++;

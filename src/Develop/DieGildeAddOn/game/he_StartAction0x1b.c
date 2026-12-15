@@ -70,7 +70,7 @@ void he_StartGebVerkaufen(char* u)
 				}
 			}
 			if (gd->category == 5 && h != 0 && h->entity_state != 6 && h->entity_state != 7) {
-				v = gm_SumContainerCredits(e->f_5d.s32);
+				v = gm_SumContainerCredits(e->object_list_head.s32);
 				if (v != 0) {
 					cm_RequestMoveCredits(h->entity_id, e->entity_id.s32, gm_ActiveTownIndex, v);
 				}

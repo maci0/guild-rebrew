@@ -35,8 +35,8 @@ void cm_SubtractCrimeGrid(int key, unsigned char kind)
 	gm_ResolveEntityById((void**) (&entity), 0, 0, key);
 	x = gm_RandomMod(8);
 	y = gm_RandomMod(8);
-	if (entity != 0 && entity->f_61.p != 0) {
-		gm_PosToStatsGrid(entity->f_61.p + 0x4c, &x, &y);
+	if (entity != 0 && entity->scene_object.p != 0) {
+		gm_PosToStatsGrid(entity->scene_object.p + 0x4c, &x, &y);
 		gm_CrimeGrid[x][y].supply -= offer.amount;
 		if (x + 1 > 8) {
 			xmax = 8;

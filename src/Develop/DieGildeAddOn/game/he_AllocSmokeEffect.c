@@ -17,7 +17,7 @@ void he_AllocSmokeEffect(char* o)
 	char* t;
 
 	gm_ResolveEntityById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_ac.s32);
-	if (e != 0 && e->f_61.s32 != 0) {
+	if (e != 0 && e->scene_object.s32 != 0) {
 		t = gm_LookupSpecialObject(*(unsigned short*) (o + 0xc2));
 		if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
 			*(pos14_7f4c00*) (o + 0xb4) = gm_GameTime;

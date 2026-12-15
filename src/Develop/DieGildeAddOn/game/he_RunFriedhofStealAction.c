@@ -48,9 +48,9 @@ void he_RunFriedhofStealAction(char* e)
 		he_FreeAction(e);
 		return;
 	}
-	r = gm_QueryEntities(p->f_5d.s32, 2, 6, 0, 0x2a);
+	r = gm_QueryEntities(p->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (r == 0) {
-		r = gm_QueryEntities(p->f_5d.s32, 2, 6, r, 0x116);
+		r = gm_QueryEntities(p->object_list_head.s32, 2, 6, r, 0x116);
 	}
 	q = gm_FindBuildingPrimarySlot((char*) p);
 	if (r != 0) {

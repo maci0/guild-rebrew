@@ -31,8 +31,8 @@ void ls_RebindSavedSceneRefs(void)
 	d3_SelectSceneContext(0, 1);
 	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
 		buildingRecord = ((char*) lpGebaeudeINST) + buildingIndex * 0xa9;
-		if (*buildingRecord != 0 && ((BUILDING_RECORD*) buildingRecord)->f_61.p != 0) {
-			*(char**) (((BUILDING_RECORD*) buildingRecord)->f_61.p + 0x204) = buildingRecord;
+		if (*buildingRecord != 0 && ((BUILDING_RECORD*) buildingRecord)->scene_object.p != 0) {
+			*(char**) (((BUILDING_RECORD*) buildingRecord)->scene_object.p + 0x204) = buildingRecord;
 		}
 	}
 	d3_SelectSceneContext(savedContextIndex, 1);

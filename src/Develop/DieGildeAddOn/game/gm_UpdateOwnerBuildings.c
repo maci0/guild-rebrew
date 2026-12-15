@@ -443,7 +443,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 	while (p != 0) {
 		if (gm_CalcBuildingRoundBalance((unsigned char*) p, idx, out) != 0) {
 			if (out[12]) {
-				r = (unsigned char*) gm_QueryEntities(p->f_5d.s32, 2, 6, 0, 0xe8);
+				r = (unsigned char*) gm_QueryEntities(p->object_list_head.s32, 2, 6, 0, 0xe8);
 				if (r != 0) {
 					v = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 					if (v > 0) {
@@ -458,7 +458,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 				}
 			}
 			if (out[15]) {
-				r = (unsigned char*) gm_QueryEntities(p->f_5d.s32, 1, 0, 0xf0);
+				r = (unsigned char*) gm_QueryEntities(p->object_list_head.s32, 1, 0, 0xf0);
 				if (r != 0) {
 					v = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 					if (v > 0) {

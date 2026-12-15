@@ -40,10 +40,10 @@ void he_InitStreife(char* e)
 		if (n >= 8) {
 			break;
 		}
-		a = o->f_61.p;
+		a = o->scene_object.p;
 		if (a != 0 && o->entity_id.s32 != me->entity_id.s32 && o->entity_id.s32 != ((HE_ACTION_RECORD*) e)->f_b0 &&
 			o->type.c != 0x47) {
-			b = me->f_61.p;
+			b = me->scene_object.p;
 			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
 			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
 			dz = *(float*) (a + 0x54) - *(float*) (b + 0x54);

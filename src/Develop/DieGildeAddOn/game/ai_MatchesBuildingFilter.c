@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x005cfb00 */
@@ -53,7 +53,7 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 		if (gebaeude[0x5a] & 1) {
 			return 0;
 		}
-		if (!((BUILDING_RECORD*) gebaeude)->f_61.s32) {
+		if (!((BUILDING_RECORD*) gebaeude)->scene_object.s32) {
 			return 0;
 		}
 	}

@@ -81,7 +81,7 @@ void he_RunUpgradeDummy(char* o)
 				he_FreeAction(o);
 				return;
 			}
-			h = gm_QueryEntities(e->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
+			h = gm_QueryEntities(e->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
 			((HE_ACTION_RECORD*) o)->f_b4.s32 = cm_SendSellObjekt(
 				((HE_ACTION_RECORD*) o)->f_b0,
 				-1,
@@ -144,7 +144,7 @@ void he_RunUpgradeDummy(char* o)
 			char tmp[0x80];
 			char name[0x80];
 
-			h = gm_QueryEntities(e->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
+			h = gm_QueryEntities(e->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
 			src = (unsigned char*) (g_item_def_table + ((HE_ACTION_RECORD*) o)->f_ac.u16 * 0x41);
 			if (h != 0 && ((OBJECT_INSTANCE*) h)->type.u16 != 0xfd) {
 				kind = 0x606;
@@ -196,7 +196,7 @@ void he_RunUpgradeDummy(char* o)
 		{
 			Req55c270 m;
 
-			h = gm_QueryEntities(e->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
+			h = gm_QueryEntities(e->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
 			*(pos14_7f4c00*) &m = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) &m, 0, 0, 1);
 			m.id = e->entity_id.s32;

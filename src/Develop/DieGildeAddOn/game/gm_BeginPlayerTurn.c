@@ -19,60 +19,61 @@
  *   0x1a8 char[0x220]    render list filled by gm_BuildDealSummary (0x210 in use,
  *                        0x10 of tail keeps the native 0x3b8 frame)
  */
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/client_types.h"
-#include "he_tables.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/client_types.h"
+#include "he_tables.h"
+
+#include <string.h>
 
 #pragma pack(2)
 typedef struct {
 	pos14_7f4c00 clock;
 	short e;
 	short f;
-	short out;			/* +0x12, written by gm_FindRichestEntity */
-} Pos;					/* 0x14 */
+	short out; /* +0x12, written by gm_FindRichestEntity */
+} Pos;         /* 0x14 */
 #pragma pack()
 
 typedef struct {
-	int stamp;			/* +0x00 */
+	int stamp; /* +0x00 */
 	union {
-		unsigned char id;	/* +0x04 */
-		int now;		/* +0x04 */
+		unsigned char id; /* +0x04 */
+		int now;          /* +0x04 */
 	};
-	int ent;			/* +0x08 */
-	int kind;			/* +0x0c */
-	int f10;			/* +0x10 */
-	int f14;			/* +0x14 */
-	char pad18[0x10];		/* +0x18..0x27 */
-	int year;			/* +0x28 */
-	int mon;			/* +0x2c */
-	int day;			/* +0x30 */
-	short wd;			/* +0x34 */
-	unsigned char visible;		/* +0x36 */
-	char pad37[0x21];		/* +0x37..0x57 */
-	int f58;			/* +0x58 */
-	int f5c;			/* +0x5c */
+	int ent;               /* +0x08 */
+	int kind;              /* +0x0c */
+	int f10;               /* +0x10 */
+	int f14;               /* +0x14 */
+	char pad18[0x10];      /* +0x18..0x27 */
+	int year;              /* +0x28 */
+	int mon;               /* +0x2c */
+	int day;               /* +0x30 */
+	short wd;              /* +0x34 */
+	unsigned char visible; /* +0x36 */
+	char pad37[0x21];      /* +0x37..0x57 */
+	int f58;               /* +0x58 */
+	int f5c;               /* +0x5c */
 	char pad60[0x1c];
-} Ev;					/* 0x7c */
+} Ev; /* 0x7c */
 
-extern unsigned short gm_LocalPlayerSlot;			/* 0x00774970 */
-extern unsigned char gm_ClientModeFlags;		/* 0x007747b0 */
-extern int gm_TurnTickCounter;			/* 0x00774950 */
-extern int gm_RoundSummaryShown;			/* 0x00774978 */
-extern int he_Event0x85Enabled;			/* 0x007747f0 */
-extern unsigned char io_OptHints;		/* 0x0077670b */
-extern signed char gm_SelectedMissionIndex;		/* 0x006a3440 */
-extern int cut_PendingCutscenesReady;			/* 0x006a3420 */
-extern int d2_InfoPanelFormId;			/* 0x006a25b8 */
-extern int d2_CurrentWindowId;			/* 0x00772514 */
-extern unsigned char gm_ActiveTownIndex;		/* 0x00773d75 */
-extern int gm_CachedSeasonIndex;			/* 0x007e4314 */
-extern int hst_DueHistoryScrollActive;			/* 0x01007cd0 */
-extern pos14_7f4c00 gm_GameTime;		/* 0x007f4c00 */
-extern unsigned char* lpGebaeudePROT;		/* entity type table */
+extern unsigned short gm_LocalPlayerSlot;   /* 0x00774970 */
+extern unsigned char gm_ClientModeFlags;    /* 0x007747b0 */
+extern int gm_TurnTickCounter;              /* 0x00774950 */
+extern int gm_RoundSummaryShown;            /* 0x00774978 */
+extern int he_Event0x85Enabled;             /* 0x007747f0 */
+extern unsigned char io_OptHints;           /* 0x0077670b */
+extern signed char gm_SelectedMissionIndex; /* 0x006a3440 */
+extern int cut_PendingCutscenesReady;       /* 0x006a3420 */
+extern int d2_InfoPanelFormId;              /* 0x006a25b8 */
+extern int d2_CurrentWindowId;              /* 0x00772514 */
+extern unsigned char gm_ActiveTownIndex;    /* 0x00773d75 */
+extern int gm_CachedSeasonIndex;            /* 0x007e4314 */
+extern int hst_DueHistoryScrollActive;      /* 0x01007cd0 */
+extern pos14_7f4c00 gm_GameTime;            /* 0x007f4c00 */
+extern unsigned char* lpGebaeudePROT;       /* entity type table */
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 extern float flt_0_005;
@@ -96,11 +97,11 @@ extern unsigned char io_LastKeyScancode[];
 int gm_GetSeason(int*);
 int gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
-extern unsigned int (__stdcall *imp_timeGetTime)(void);
+extern unsigned int(__stdcall* imp_timeGetTime)(void);
 extern int main_LoopFlags;
 void* d2_StartScreenFade(int, int, int, int, int, int, int);
 int main_RunFrameLoop(int, int);
@@ -152,11 +153,11 @@ char* ch_CreateAction(void*, int, ...);
 void amt_NotifyLowRankEligibility(void*);
 void msx_FadeMasterVolumeIfTrackActive(float, int);
 
-#define SLOTPTR(k) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(k)])
-#define SLOT4(k) (*(int *) (SLOTPTR(k) + 4))
-#define ENTTYPE(t) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(t)].category)
-#define ENTCLASS(t) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(t)].level)
-#define OBJBYTE (*(unsigned char *) obj)
+#define SLOTPTR(k) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(k)])
+#define SLOT4(k) (*(int*) (SLOTPTR(k) + 4))
+#define ENTTYPE(t) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(t)].category)
+#define ENTCLASS(t) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(t)].level)
+#define OBJBYTE (*(unsigned char*) obj)
 
 #if defined(REBREW_GOLD)
 void* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
@@ -467,7 +468,7 @@ void gm_BeginPlayerTurn(void)
 		char* p;
 
 		p = gm_StartFilteredEntitySearch(1, 0, 0x44);
-		obj = gm_QueryEntities(((BUILDING_RECORD*) p)->f_5d.s32, 1, 4, 0x1d);
+		obj = gm_QueryEntities(((BUILDING_RECORD*) p)->object_list_head.s32, 1, 4, 0x1d);
 		if (obj != 0) {
 			char* s;
 			int ent;

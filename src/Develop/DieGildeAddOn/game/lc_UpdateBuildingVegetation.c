@@ -1,13 +1,13 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+
+#include <string.h>
 void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-#include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+#include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x0057db80 */
 void lc_UpdateBuildingVegetation(char* e)
@@ -26,7 +26,7 @@ void lc_UpdateBuildingVegetation(char* e)
 		d3_TransformPoint(o, o + 0x4c, pa);
 		p = gm_StartFilteredEntitySearch(1, 6);
 		while (p != 0) {
-			q = p->f_61.p;
+			q = p->scene_object.p;
 			if (q != 0) {
 				d3_TransformPoint(q, q + 0x4c, pb);
 				if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
@@ -42,7 +42,7 @@ void lc_UpdateBuildingVegetation(char* e)
 			d3_TransformPoint(s, s + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
-				q = p->f_61.p;
+				q = p->scene_object.p;
 				if (q != 0) {
 					d3_TransformPoint(q, q + 0x4c, pb);
 					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {

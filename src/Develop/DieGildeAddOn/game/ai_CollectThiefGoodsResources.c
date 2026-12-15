@@ -117,7 +117,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	if (!skipSell) {
 		ent = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x47);
 		while (ent) {
-			cont = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
+			cont = gm_QueryEntities(ent->object_list_head.s32, 2, 0, 0x1db, 6);
 			if (cont) {
 				slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 				while (slot) {
@@ -172,7 +172,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				label_485b77:
 					slot = gm_NextEntityQueryMatch();
 				}
-				cont2 = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
+				cont2 = gm_QueryEntities(ent->object_list_head.s32, 2, 0, 0x1db, 6);
 				if (cont2) {
 					slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont2)->children, 1, 5);
 					while (slot) {

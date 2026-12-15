@@ -1,7 +1,7 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
 #pragma pack(push, 1)
 typedef GM_RECIPE_ENTRY Rec15;
 /* SIZE 0x15 */
@@ -20,7 +20,7 @@ void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 
 	for (i = 0; i < 37; i++) {
 		if (e->type.u8 == gm_RecipeTable[i].k) {
-			o = gm_QueryEntities(e->f_5d.s32, 2, 6, 0, 0xff);
+			o = gm_QueryEntities(e->object_list_head.s32, 2, 6, 0, 0xff);
 			if (o == 0) {
 				o = (OBJECT_INSTANCE*) gm_AllocObjekt(e->entity_id.s32, 0xff, 1);
 				if (o == 0) {

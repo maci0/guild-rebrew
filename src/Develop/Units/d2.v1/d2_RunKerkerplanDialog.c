@@ -1,8 +1,8 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned char g_slot_table[];
 
 int gm_QueryEntities(int container_id, int arg_count, ...);
@@ -16,7 +16,7 @@ void d2_DestroyForm(int);
 extern unsigned char g_entity_base[];
 #define KERKERPLAN_END ((int) g_entity_base)
 #if defined(REBREW_GOLD)
-#define KERKERPLAN_FORM ((char*)0x62bffc)
+#define KERKERPLAN_FORM ((char*) 0x62bffc)
 #define KERKERPLAN_TABLE ((char*) g_slot_table)
 #else
 #define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
@@ -33,7 +33,7 @@ void d2_RunKerkerplanDialog(int obj)
 	int next;
 
 	count = 0;
-	if (gm_QueryEntities(((BUILDING_RECORD*)obj)->f_5d.s32, 1, 0, 0xba) == 0) {
+	if (gm_QueryEntities(((BUILDING_RECORD*) obj)->object_list_head.s32, 1, 0, 0xba) == 0) {
 		return;
 	}
 	h = d2_LoadForm(0, 0, KERKERPLAN_FORM);
@@ -44,7 +44,7 @@ void d2_RunKerkerplanDialog(int obj)
 	entry = KERKERPLAN_TABLE;
 	do {
 		if (gm_IsActiveWithoutThievesGuild(entry) != 0) {
-			io_AppendText((char*) (0x19ae), count + 1, ((ENTITY_SLOT*)entry)->entity_index.u16);
+			io_AppendText((char*) (0x19ae), count + 1, ((ENTITY_SLOT*) entry)->entity_index.u16);
 			count++;
 		}
 		entry += 0x21c;

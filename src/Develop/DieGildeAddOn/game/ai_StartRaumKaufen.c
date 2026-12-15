@@ -1,10 +1,14 @@
-#include "Develop/DieGildeAddOn/game/client_method_registry.h"
-#include "game_data.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "game_data.h"
 extern unsigned char g_slot_table[];
-typedef struct { char x00[0x21]; unsigned char x21; char x22[0x22b]; } BUILDING_LIMIT_VIEW;
+typedef struct {
+	char x00[0x21];
+	unsigned char x21;
+	char x22[0x22b];
+} BUILDING_LIMIT_VIEW;
 BUILDING_RECORD* gm_SearchTable67(int);
 unsigned short* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
@@ -57,7 +61,7 @@ int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 	}
 	i = 0;
 	limit = &((BUILDING_LIMIT_VIEW*) lpGebaeudePROT)[building->type.u8];
-	ent = gm_QueryEntities(building->f_5d.s32, 1, 4, 2);
+	ent = gm_QueryEntities(building->object_list_head.s32, 1, 4, 2);
 	while (ent != 0) {
 		if (*ent != 0xfd) {
 			i++;

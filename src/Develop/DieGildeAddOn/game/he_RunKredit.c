@@ -64,7 +64,7 @@ void he_RunKredit(int loanEvent)
 					time = f;
 					io_FormatTextBuffer(msg, 0x18e8, time);
 					n = gm_CollectPaymentOrLiquidate(obj->entity_id.s32, (char*) n, time, msg);
-					obj->f_55 += n;
+					obj->loan_interest_income += n;
 					if (slot->entity_state.u8 == 6 || slot->entity_state.u8 == 7) {
 						he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, msg, 0, 0x5ff, 0);
 					}
@@ -76,7 +76,7 @@ void he_RunKredit(int loanEvent)
 						gm_ActiveTownIndex,
 						f
 					);
-					obj->f_55 = (obj->f_55 + f);
+					obj->loan_interest_income = (obj->loan_interest_income + f);
 				}
 			}
 			else {

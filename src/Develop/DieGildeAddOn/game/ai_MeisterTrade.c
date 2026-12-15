@@ -448,7 +448,7 @@ int ai_MeisterTrade(char* o, char* bld)
 
 	/* 0x04b7: request loop head */
 	tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
-	r = gm_QueryEntities(tp->f_5d.s32, 3, 6, 4, 0x1d, 3, tp->slot_index.u16);
+	r = gm_QueryEntities(tp->object_list_head.s32, 3, 6, 4, 0x1d, 3, tp->slot_index.u16);
 next_request:
 	if (r == 0) {
 		return 1;
@@ -1005,7 +1005,7 @@ next_request:
 tail:
 	{
 		BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
-		char* nx = (char*) gm_QueryEntities(tpx->f_5d.s32, 3, 6, 4, 0x1d, 3, tpx->slot_index.u16);
+		char* nx = (char*) gm_QueryEntities(tpx->object_list_head.s32, 3, 6, 4, 0x1d, 3, tpx->slot_index.u16);
 
 		if (nx != ((char*) r)) {
 			while (gm_NextEntityQueryMatch() != ((char*) r)) {

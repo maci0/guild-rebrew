@@ -1,7 +1,8 @@
-#include <string.h>
-#include "game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "game_data.h"
+
+#include <string.h>
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 int gm_GetLawEntry(int idx, void* dst);
@@ -9,13 +10,13 @@ int gm_GetLawEntry(int idx, void* dst);
 extern char cm_CrimeRecords[];
 #if defined(REBREW_GOLD)
 #define CRIME_GRID_START 0x91ae6c
-#define CRIME_REC_END    0x925100
+#define CRIME_REC_END 0x925100
 #elif defined(REBREW_GOLDDE)
 #define CRIME_GRID_START 0x94702c
-#define CRIME_REC_END    0x9512c0
+#define CRIME_REC_END 0x9512c0
 #else
 #define CRIME_GRID_START 0x99ef8c
-#define CRIME_REC_END    0x9a9200
+#define CRIME_REC_END 0x9a9200
 #endif
 typedef struct {
 	float half;
@@ -61,8 +62,8 @@ void gm_RebuildCrimeGrid(void)
 			building = gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
 			if (building != 0 && building->type.u8 != 0) {
 				proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building->type.u8];
-				if (building->f_61.p != 0 && (proto->category < 0xb || proto->category > 0xd) &&
-					proto->category != 0x10 && gm_PosToStatsGrid(building->f_61.p + 0x4c, &x, &y) != 0) {
+				if (building->scene_object.p != 0 && (proto->category < 0xb || proto->category > 0xd) &&
+					proto->category != 0x10 && gm_PosToStatsGrid(building->scene_object.p + 0x4c, &x, &y) != 0) {
 					gm_GetLawEntry(record[0x1c], &stats);
 					full = (float) *(short*) (record + 0x1a) / stats.initial_count * stats.severity;
 					g_0091ae6c[x][y].half += full * 0.5f;

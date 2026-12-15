@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
-
 /* SIZE 0x24 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
@@ -37,12 +35,13 @@ void gm_AddNeighborhoodLawEffect(int key, unsigned char kind, int* ox, int* oy)
 	gm_ResolveEntityById((void**) (&p), 0, 0, key);
 	x = gm_RandomMod(8);
 	y = gm_RandomMod(8);
-	if (p != 0 && p->f_61.p != 0) {
-		gm_PosToStatsGrid(p->f_61.p + 0x4c, &x, &y);
+	if (p != 0 && p->scene_object.p != 0) {
+		gm_PosToStatsGrid(p->scene_object.p + 0x4c, &x, &y);
 		gm_CrimeGrid[x][y].supply += offer.amount;
 		if (x + 1 > 8) {
 			xmax = 8;
-		} else {
+		}
+		else {
 			xmax = x + 1;
 		}
 		ymax = y + 1;

@@ -27,7 +27,7 @@ void he_UpdateNecromancerFog(char* u)
 
 	q = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
-	if (e == 0 || e->f_61.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
+	if (e == 0 || e->scene_object.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
 		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0 && o->f_0 == FX_MAGIC && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 			saved = d3_CurrentContextIndex;
@@ -63,7 +63,7 @@ void he_UpdateNecromancerFog(char* u)
 	o->f_4 = ((HE_ACTION_RECORD*) u)->f_10;
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	d3_TransformPoint(e->f_61.p, e->f_61.p + 0x4c, pos);
+	d3_TransformPoint(e->scene_object.p, e->scene_object.p + 0x4c, pos);
 	pos[1] += 500.0f;
 	evt_CallScriptFunction((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 	o->f_104 = 0;

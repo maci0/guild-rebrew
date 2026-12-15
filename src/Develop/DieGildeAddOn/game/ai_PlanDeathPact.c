@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 int he_StartHandlungSearch(int a, int b, int c, int d, int e);
 unsigned short gm_RandomMod(int n);
@@ -13,7 +13,7 @@ int ai_PlanDeathPact(int unused, char* actor, char* req, char* out)
 
 	*(int*) (req + 0x10) = 3;
 	*(int*) (req + 0xc) = ((BUILDING_RECORD*) actor)->entity_id.s32;
-	if (!gm_QueryEntities(((BUILDING_RECORD*) actor)->f_5d.s32, 2, 0, 0x1fb, 6)) {
+	if (!gm_QueryEntities(((BUILDING_RECORD*) actor)->object_list_head.s32, 2, 0, 0x1fb, 6)) {
 		return 0;
 	}
 	worker = ai_PickIdleGraveyardWorker(actor);

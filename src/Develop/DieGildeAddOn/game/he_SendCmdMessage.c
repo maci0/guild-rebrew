@@ -1,12 +1,11 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+
+#include <string.h>
 char* gm_SearchTable67(int);
 int gm_CheckEntityType(char*);
 char* gm_QueryEntities(int, int, int, int);
 char* gm_SetupEntityQuery(char*);
 void cm_SendRawEntityPacket(char*, int, char*);
-
 
 /* ADDRESS: GOLD 0x004e48b0 */
 /* ADDRESS: GOLDTL 0x004e6240 */
@@ -27,10 +26,12 @@ void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
 	*(int*) (message + 0x58) = 0x5ec;
 	*(int*) (message + 8) = a1[1];
 	k = *(int*) (a2 + 0x14);
-	if (k != -1 && (a2[0x26] & 0x10) != 0)
+	if (k != -1 && (a2[0x26] & 0x10) != 0) {
 		message[0x9c] = 0xe;
-	else
+	}
+	else {
 		message[0x9c] = 0xc;
+	}
 	*(int*) (message + 0x5c) = k;
 	*(int*) (message + 0x64) = *(int*) a2;
 	*(int*) (message + 0x60) = -1;
@@ -39,12 +40,15 @@ void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
 		if (entity != 0) {
 			if (gm_CheckEntityType(entity) == 0) {
 				query = gm_SetupEntityQuery(entity);
-				if (query != 0)
+				if (query != 0) {
 					*(int*) (message + 0x60) = *(int*) (query + 2);
-			} else {
-				query = gm_QueryEntities(((BUILDING_RECORD*) entity)->f_5d.s32, 1, 0, 0xfd);
-				if (query != 0)
+				}
+			}
+			else {
+				query = gm_QueryEntities(((BUILDING_RECORD*) entity)->object_list_head.s32, 1, 0, 0xfd);
+				if (query != 0) {
 					*(int*) (message + 0x60) = *(int*) (query + 2);
+				}
 			}
 		}
 	}
@@ -54,7 +58,8 @@ void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
 		memcpy(buf + n, extra, strlen(extra) + 1);
 		message[0x9c] |= 0x10;
 		cm_SendRawEntityPacket(message, strlen(extra) + n + 1, buf);
-	} else {
+	}
+	else {
 		cm_SendRawEntityPacket(message, strlen(text) + 1, text);
 	}
 }

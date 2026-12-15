@@ -27,7 +27,7 @@ void he_PruneStammtischSeats(void)
 	int i;
 
 	for (e = gm_StartFilteredEntitySearch(1, 5, 0x16); e != 0; e = gm_FindNextFilteredEntity()) {
-		w = gm_QueryEntities(((BUILDING_RECORD*) e)->f_5d.s32, 1, 0, 0x120);
+		w = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0x120);
 		if (w == 0) {
 			continue;
 		}

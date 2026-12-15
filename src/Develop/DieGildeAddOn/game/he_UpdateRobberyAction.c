@@ -90,7 +90,7 @@ void he_UpdateRobberyAction(char* action)
 		if (ent == 0) {
 			goto ent0;
 		}
-		targetSlot = gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x146);
+		targetSlot = gm_QueryEntities(ent->object_list_head.s32, 1, 0, 0x146);
 		hits = 0;
 		damage = 0;
 		memberPtr = action + 0xc4;

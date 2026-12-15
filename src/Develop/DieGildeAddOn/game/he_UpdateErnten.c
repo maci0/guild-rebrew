@@ -58,7 +58,7 @@ void he_UpdateErnten(char* ev)
 
 	v4 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ev)->f_ac.s32);
 	if (v4 != 0) {
-		v24 = v4->f_71.p;
+		v24 = v4->plant_map.p;
 		v5 = plt_FindRecordById(v24, ((HE_ACTION_RECORD*) ev)->f_b8);
 		v15 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ev)->f_b0);
 		if (v5 != 0) {
@@ -172,7 +172,7 @@ void he_UpdateErnten(char* ev)
 						int c;
 
 						cm_SendChainRecordLookup(((HE_ACTION_RECORD*) ev)->f_ac.s32, v5->f_8.c, v5->f_9.c, 0, 0, -1);
-						rec = gm_QueryEntities(v4->f_5d.s32, 2, 0, 0x2a, 6);
+						rec = gm_QueryEntities(v4->object_list_head.s32, 2, 0, 0x2a, 6);
 						if (rec != 0) {
 							cm_SendSellObjekt(
 								rec->entity_id.s32,

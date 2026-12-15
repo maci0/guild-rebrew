@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Msg {
 	unsigned char type;
@@ -39,7 +39,7 @@ int ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	if (t == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(t->f_5d.s32, 2, 6, 0, 0x266) == 0) {
+	if (gm_QueryEntities(t->object_list_head.s32, 2, 6, 0, 0x266) == 0) {
 		a.type = 2;
 		a.a = 0x266;
 		a.b = 1;

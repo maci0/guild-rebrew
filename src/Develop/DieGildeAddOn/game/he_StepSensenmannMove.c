@@ -1,8 +1,8 @@
-#include <math.h>
-
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
+
+#include <math.h>
 extern int tp_ch_PathGrid;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
@@ -45,7 +45,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 		if (rec != 0 && *(int*) (rec + SENSEN_MODEL_READY_OFF) != 0) {
 			gm_ResolveEntityById(&handle, 0, 0, action->f_b4.s32);
 			if (handle != 0) {
-				rec = ((BUILDING_RECORD*) handle)->f_61.s32;
+				rec = ((BUILDING_RECORD*) handle)->scene_object.s32;
 				if (rec != 0) {
 					level = *(int*) (rec + 0x1cc);
 					if (level != 0 && *(int*) (level + SENSEN_MODEL_READY_OFF) != 0) {
@@ -97,10 +97,10 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						action->f_e4 = *(int*) (rec + 0x88);
 						action->f_e8 = *(int*) (rec + 0x8c);
 						action->f_d0.f32 = pos1[0];
-						*(float*) (((char *) action) + 0xd4) = pos1[1];
-						*(float*) (((char *) action) + 0xd8) = pos1[2];
+						*(float*) (((char*) action) + 0xd4) = pos1[1];
+						*(float*) (((char*) action) + 0xd8) = pos1[2];
 						d3_SetNodePosition((char*) rec, pos1);
-done:
+					done:
 						d3_SelectSceneContext(saved, 1);
 						return ret;
 					}

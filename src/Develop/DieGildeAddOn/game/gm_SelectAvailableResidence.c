@@ -1,9 +1,11 @@
-#include <math.h>
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct { int word[2]; } QUERY_LIMIT;
+
+#include <math.h>
+#include <string.h>
+typedef struct {
+	int word[2];
+} QUERY_LIMIT;
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
 void d3_TransformPoint(int, int, float*);
@@ -39,8 +41,8 @@ char* gm_SelectAvailableResidence(int unused, int nearEntity)
 				currentExtra = current.word[1];
 			}
 			if ((unsigned short) e->f_65.u8 < (unsigned short) n && (e->f_5a.u8[0] & 1) == 0) {
-				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && e->f_61.s32 != 0) {
-					d3_TransformPoint(e->f_61.s32, e->f_61.s32 + 0x4c, p1);
+				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && e->scene_object.s32 != 0) {
+					d3_TransformPoint(e->scene_object.s32, e->scene_object.s32 + 0x4c, p1);
 					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, p2);
 					p1[2] = p1[2] - p2[2];
 					p1[0] = p1[0] - p2[0];

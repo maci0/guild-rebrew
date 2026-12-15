@@ -84,7 +84,7 @@ void he_RunUpgraden(char* e)
 		}
 		r = gm_FindBuildingOwner(q);
 		if (r == 0 || !(r[0x1b4] & 1)) {
-			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
+			s = gm_QueryEntities(((BUILDING_RECORD*) q)->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
 			if (s == 0) {
 				s = gm_SetupEntityQuery(q);
 			}

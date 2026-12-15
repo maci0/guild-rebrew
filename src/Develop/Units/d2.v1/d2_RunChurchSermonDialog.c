@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int io_RightButtonReleased;
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 
 #pragma pack(push, 1)
 typedef struct tag7 {
@@ -50,8 +50,8 @@ typedef struct SERMON_TARGET_SEL {
 extern char* gm_CityEntity;
 extern char* d2_CurrentWindow;
 extern pos14_7f4c00 gm_GameTime;
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_EntityIdField[];
 char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
@@ -93,18 +93,18 @@ int gm_RandomMod(unsigned short range);
 #include "Develop/Units/d2.v1/gold_window.h"
 void d2_UpdateWindowSpriteBounds(int);
 void d2_SetElementEnabledVisibility(int, int);
-#define SERMON_FORM ((char*)0x62bf4c)
+#define SERMON_FORM ((char*) 0x62bf4c)
 #define SERMON_BOUNDS d2_UpdateWindowSpriteBounds
 #define SERMON_ENABLED d2_SetElementEnabledVisibility
 #define SERMON_TIME gm_GameTime
-#define SERMON_CITY_ID (*(int*)(gm_CityEntity + 4))
+#define SERMON_CITY_ID (*(int*) (gm_CityEntity + 4))
 #define SERMON_CLEAR str_dollar_C
 /* Preserve the existing volatile clock contract at Gold's native address. */
 #define SERMON_TICKS gm_GameTicks
-#define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**)0x6ed980)->width)
+#define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**) 0x6ed980)->width)
 #define SERMON_FILES d2_FileObjTable
-#define SERMON_PLAYER ((char*)&((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot])
-#define SERMON_PLAYER_ID (((ENTITY_RECORD*)(gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
+#define SERMON_PLAYER ((char*) &((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot])
+#define SERMON_PLAYER_ID (((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
 #define SERMON_MASK gm_TargetPersonTypeMask
 #define SERMON_FILTER gm_TargetPersonFilter
 #else
@@ -112,20 +112,20 @@ void d2_SetElementEnabledVisibility(int, int);
 #define SERMON_BOUNDS d2_InitWindowBounds
 #define SERMON_ENABLED d2_SetElementEnabled
 #define SERMON_TIME gm_GameTime
-#define SERMON_CITY_ID (*(int*)(gm_CityEntity + 4))
+#define SERMON_CITY_ID (*(int*) (gm_CityEntity + 4))
 #define SERMON_CLEAR str_dollar_C
 #define SERMON_TICKS gm_GameTicks
-#define SERMON_WIDTH (*(int*)(d2_CurrentWindow + 0xc))
+#define SERMON_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
 #define SERMON_FILES d2_FileObjTable
-#define SERMON_PLAYER ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot])
-#define SERMON_PLAYER_ID (((ENTITY_RECORD*)(gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
+#define SERMON_PLAYER ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
+#define SERMON_PLAYER_ID (((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
 #define SERMON_MASK gm_TargetPersonTypeMask
 #define SERMON_FILTER gm_TargetPersonFilter
 #endif
-#define SERMON_BUILDING_ID (((BUILDING_RECORD*)building)->entity_id.s32)
-#define SERMON_OWNER (((BUILDING_RECORD*)building)->slot_index.u16)
-#define SERMON_INVENTORY (((BUILDING_RECORD*)building)->f_5d.s32)
-#define SERMON_OBJECT_ID (((OBJECT_INSTANCE*)obj)->entity_id.s32)
+#define SERMON_BUILDING_ID (((BUILDING_RECORD*) building)->entity_id.s32)
+#define SERMON_OWNER (((BUILDING_RECORD*) building)->slot_index.u16)
+#define SERMON_INVENTORY (((BUILDING_RECORD*) building)->object_list_head.s32)
+#define SERMON_OBJECT_ID (((OBJECT_INSTANCE*) obj)->entity_id.s32)
 
 /* ADDRESS: GOLD 0x005a2fb0 */
 /* ADDRESS: GOLDTL 0x005ac2d0 */
@@ -194,10 +194,11 @@ void d2_RunChurchSermonDialog(char* building)
 	info = 0;
 	if (obj[0x22] == 0) {
 		state = 0;
-	} else if (obj[0x1c] != -1 && obj[0x1d] != -1
-	    && (info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e))) != 0) {
+	}
+	else if (obj[0x1c] != -1 && obj[0x1d] != -1 && (info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e))) != 0) {
 		state = 2;
-	} else {
+	}
+	else {
 		state = 1;
 	}
 	dlg = d2_LoadForm(0, 0, SERMON_FORM);
@@ -220,16 +221,18 @@ void d2_RunChurchSermonDialog(char* building)
 			}
 			if (obj[0x22] == 0) {
 				state = 0;
-			} else if (obj[0x1c] != -1 && obj[0x1d] != -1
-			    && *(int*) (obj + 0x1e) != -1) {
+			}
+			else if (obj[0x1c] != -1 && obj[0x1d] != -1 && *(int*) (obj + 0x1e) != -1) {
 				info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e));
 				if (info != 0) {
 					state = 2;
-				} else {
+				}
+				else {
 					state = 1;
 				}
 			}
-		} else if (flag == 0) {
+		}
+		else if (flag == 0) {
 			goto post;
 		}
 		if (state == 3) {
@@ -248,7 +251,8 @@ void d2_RunChurchSermonDialog(char* building)
 			i = io_AppendText((char*) (0x19a6));
 			btnState0 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
-		} else if (state == 1) {
+		}
+		else if (state == 1) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) ((int) SERMON_CLEAR));
@@ -261,15 +265,22 @@ void d2_RunChurchSermonDialog(char* building)
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
 				SERMON_ENABLED(btnState1, 0);
-			} else {
+			}
+			else {
 				SERMON_ENABLED(btnState1, 1);
 			}
-		} else if (state == 2) {
+		}
+		else if (state == 2) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) ((int) SERMON_CLEAR));
-			io_AppendText((char*) (0x198e), unit + 0x52, obj[0x1c] + 0x1990,
-			    obj[0x1d] + 0x1998, *(unsigned short*) info);
+			io_AppendText(
+				(char*) (0x198e),
+				unit + 0x52,
+				obj[0x1c] + 0x1990,
+				obj[0x1d] + 0x1998,
+				*(unsigned short*) info
+			);
 			sel.x = SERMON_WIDTH / 2 - *(short*) (SERMON_FILES + 0x1ebd8) / 2;
 			sel.y = 0xc3;
 			sel.f30 = 1;
@@ -284,7 +295,8 @@ void d2_RunChurchSermonDialog(char* building)
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
 				SERMON_ENABLED(btnState2, 0);
-			} else {
+			}
+			else {
 				SERMON_ENABLED(btnState2, 1);
 			}
 		}
@@ -292,7 +304,8 @@ void d2_RunChurchSermonDialog(char* building)
 	post:
 		if (io_RightButtonReleased != 0 || state == 3) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btnState0) {
 				if (d2_CheckActionBlocker(SERMON_PLAYER, 1) != 0) {
 					char v12;
@@ -308,7 +321,8 @@ void d2_RunChurchSermonDialog(char* building)
 						main_RunFrameLoop((void*) 0, 0x677c7);
 					}
 				}
-			} else if (d2_CurrentElementId == btnState1) {
+			}
+			else if (d2_CurrentElementId == btnState1) {
 				memset(pkt2, 0, 0x50);
 				*(int*) (pkt2 + 4) = 0x400;
 				*(int*) (pkt2 + 0x10) = 6;
@@ -338,7 +352,8 @@ void d2_RunChurchSermonDialog(char* building)
 						main_RunFrameLoop((void*) 0, 0x677c7);
 					}
 				}
-			} else if (d2_CurrentElementId == btnState2) {
+			}
+			else if (d2_CurrentElementId == btnState2) {
 				char c1;
 				char c2;
 				int id;
@@ -360,7 +375,8 @@ void d2_RunChurchSermonDialog(char* building)
 				while (rc != -1 && cm_GetCommandStatus(rc) == 0) {
 					main_RunFrameLoop((void*) 0, 0x677c7);
 				}
-			} else if (d2_CurrentElementId == btnCancel) {
+			}
+			else if (d2_CurrentElementId == btnCancel) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
@@ -368,30 +384,17 @@ void d2_RunChurchSermonDialog(char* building)
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }
-unsigned char _dpad_681114[24] = {
-    0x54, 0x52, 0x41, 0x45, 0x47, 0x45, 0x5f, 0x56, 0x45, 0x52, 0x47, 0x41, 0x42, 0x45, 0x5f, 0x48,
-    0x53, 0x5f, 0x25, 0x2e, 0x32, 0x64, 0x00, 0x00
-};
-unsigned char _dpad_68112d[3] = {
-    0x4e, 0x00, 0x00
-};
-unsigned char _dpad_681131[15] = {
-    0x70, 0x65, 0x63, 0x69, 0x61, 0x6c, 0x5c, 0x6d, 0x69, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x00
-};
-unsigned char _dpad_681141[11] = {
-    0x69, 0x61, 0x5b, 0x25, 0x73, 0x5d, 0x24, 0x4e, 0x00, 0x00, 0x00
-};
-unsigned char _dpad_68114d[23] = {
-    0x70, 0x65, 0x63, 0x69, 0x61, 0x6c, 0x5c, 0x43, 0x48, 0x4f, 0x4f, 0x53, 0x45, 0x5f, 0x4d, 0x49,
-    0x53, 0x53, 0x49, 0x4f, 0x4e, 0x00, 0x00
-};
-unsigned char _dpad_681165[7] = {
-    0x69, 0x74, 0x5b, 0x25, 0x73, 0x5d, 0x00
-};
-unsigned char _dpad_68116e[66] = {
-    0x6e, 0x75, 0x5c, 0x43, 0x48, 0x4f, 0x4f, 0x53, 0x45, 0x48, 0x49, 0x53, 0x54, 0x4f, 0x52, 0x59,
-    0x00, 0x00, 0x5f, 0x41, 0x55, 0x46, 0x54, 0x52, 0x41, 0x45, 0x47, 0x45, 0x5f, 0x45, 0x52, 0x46,
-    0x4f, 0x4c, 0x47, 0x5f, 0x48, 0x53, 0x5f, 0x25, 0x2e, 0x32, 0x64, 0x00, 0x00, 0x00, 0x41, 0x55,
-    0x46, 0x54, 0x52, 0x41, 0x45, 0x47, 0x45, 0x5f, 0x41, 0x4c, 0x4c, 0x47, 0x45, 0x4d, 0x45, 0x49,
-    0x4e, 0x00
-};
+unsigned char _dpad_681114[24] = {0x54, 0x52, 0x41, 0x45, 0x47, 0x45, 0x5f, 0x56, 0x45, 0x52, 0x47, 0x41,
+								  0x42, 0x45, 0x5f, 0x48, 0x53, 0x5f, 0x25, 0x2e, 0x32, 0x64, 0x00, 0x00};
+unsigned char _dpad_68112d[3] = {0x4e, 0x00, 0x00};
+unsigned char _dpad_681131[15] =
+	{0x70, 0x65, 0x63, 0x69, 0x61, 0x6c, 0x5c, 0x6d, 0x69, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x00};
+unsigned char _dpad_681141[11] = {0x69, 0x61, 0x5b, 0x25, 0x73, 0x5d, 0x24, 0x4e, 0x00, 0x00, 0x00};
+unsigned char _dpad_68114d[23] = {0x70, 0x65, 0x63, 0x69, 0x61, 0x6c, 0x5c, 0x43, 0x48, 0x4f, 0x4f, 0x53,
+								  0x45, 0x5f, 0x4d, 0x49, 0x53, 0x53, 0x49, 0x4f, 0x4e, 0x00, 0x00};
+unsigned char _dpad_681165[7] = {0x69, 0x74, 0x5b, 0x25, 0x73, 0x5d, 0x00};
+unsigned char _dpad_68116e[66] = {0x6e, 0x75, 0x5c, 0x43, 0x48, 0x4f, 0x4f, 0x53, 0x45, 0x48, 0x49, 0x53, 0x54, 0x4f,
+								  0x52, 0x59, 0x00, 0x00, 0x5f, 0x41, 0x55, 0x46, 0x54, 0x52, 0x41, 0x45, 0x47, 0x45,
+								  0x5f, 0x45, 0x52, 0x46, 0x4f, 0x4c, 0x47, 0x5f, 0x48, 0x53, 0x5f, 0x25, 0x2e, 0x32,
+								  0x64, 0x00, 0x00, 0x00, 0x41, 0x55, 0x46, 0x54, 0x52, 0x41, 0x45, 0x47, 0x45, 0x5f,
+								  0x41, 0x4c, 0x4c, 0x47, 0x45, 0x4d, 0x45, 0x49, 0x4e, 0x00};

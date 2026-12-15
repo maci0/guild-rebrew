@@ -64,7 +64,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 	d2_SetForm(a2, 2);
 	win = a2;
 	if ((((BUILDING_PROTOTYPE*) src)->category) == 0x1c) {
-		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0x1dc, 6);
+		q = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x1dc, 6);
 		n = 0;
 		one = 1;
 		if (!q) {
@@ -88,7 +88,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 		} while (e);
 	}
 	else if ((((BUILDING_PROTOTYPE*) src)->category) == 9) {
-		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0x116, 6);
+		q = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x116, 6);
 		n = 0;
 		one = 1;
 		if (!q) {
@@ -113,7 +113,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 	}
 	else {
 		gm_CollectTradeItemsByKind((int) building);
-		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0xff, 6);
+		q = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0xff, 6);
 		n = 0;
 		one = 1;
 		for (i = 0; i < gm_CollectedTradeItemCount; i++) {

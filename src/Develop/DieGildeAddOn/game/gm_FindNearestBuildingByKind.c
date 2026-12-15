@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-
 #include <math.h>
 
 /* SIZE 0x10 */
@@ -12,7 +11,6 @@ typedef struct {
 	float z;
 	float w;
 } Vec4;
-
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int mode, int kind);
 unsigned char* gm_AddObjekt(void);
@@ -37,14 +35,15 @@ unsigned char* gm_FindNearestBuildingByKind(BUILDING_RECORD* me, int kind)
 
 	best = 0;
 	best_d = 1.0e8f;
-	if (me == 0 || me->f_61.p == 0) {
+	if (me == 0 || me->scene_object.p == 0) {
 		return 0;
 	}
 	for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
-		rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[e->type.u8];
-		if (!gm_CheckEntityType((unsigned char *) e) && !gm_IsWarehouse((unsigned char *) e) && e->f_61.p != 0 && e != me && (((BUILDING_PROTOTYPE*)rec)->category) == kind) {
-			d3_TransformPoint(e->f_61.p, e->f_61.p + 0x4c, &a);
-			d3_TransformPoint(me->f_61.p, me->f_61.p + 0x4c, &b);
+		rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8];
+		if (!gm_CheckEntityType((unsigned char*) e) && !gm_IsWarehouse((unsigned char*) e) && e->scene_object.p != 0 &&
+			e != me && (((BUILDING_PROTOTYPE*) rec)->category) == kind) {
+			d3_TransformPoint(e->scene_object.p, e->scene_object.p + 0x4c, &a);
+			d3_TransformPoint(me->scene_object.p, me->scene_object.p + 0x4c, &b);
 			dx = a.x - b.x;
 			dy = a.y - b.y;
 			dz = a.z - b.z;

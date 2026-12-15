@@ -7,7 +7,6 @@
 extern unsigned char* g_entity_ptr;
 extern int g_aux_entity_count;
 
-
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 void* realloc(void* p, unsigned int size);
 int ahm_fio_SaveAhmInfo(char* stream, char* rec);
@@ -98,28 +97,28 @@ int ls_WriteBuildingEntityState(char* file)
 		}
 		if (esi[0] == 0x1e) {
 			for (j = 0; j < 0x40; j++) {
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18), 4, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18), 4, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 4), 4, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 4), 4, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 8), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 8), 1, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 9), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 9), 1, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0xa), 2, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 0xa), 2, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0x10), 4, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 0x10), 4, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0xc), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 0xc), 1, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0xd), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->plant_map.s32 + j * 0x18 + 0xd), 1, 1, file) <= 0) {
 					return 0;
 				}
 			}

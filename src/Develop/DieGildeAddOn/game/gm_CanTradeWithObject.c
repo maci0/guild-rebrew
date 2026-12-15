@@ -1,12 +1,8 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void d3_TransformPoint(int, int, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
-
 
 /* ADDRESS: GOLDDE 0x0059c820 */
 int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
@@ -22,9 +18,10 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 	if (s == 0) {
 		return 0;
 	}
-	if (building->f_61.s32 != 0) {
-		d3_TransformPoint(building->f_61.s32, building->f_61.s32 + 0x4c, pos);
-		if (CompareVector3WithinTolerance((float*) (*(char**) (s + 0x34) + 0x4c), pos, 1350.0f) != 0 && *(int*) (s + 0x128) == 0) {
+	if (building->scene_object.s32 != 0) {
+		d3_TransformPoint(building->scene_object.s32, building->scene_object.s32 + 0x4c, pos);
+		if (CompareVector3WithinTolerance((float*) (*(char**) (s + 0x34) + 0x4c), pos, 1350.0f) != 0 &&
+			*(int*) (s + 0x128) == 0) {
 			return 1;
 		}
 	}

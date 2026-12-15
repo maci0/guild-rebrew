@@ -42,7 +42,7 @@ char* he_FindNearestAction0x18(ENTITY_SLOT* who, ENTITY_SLOT* self, int skip)
 		if (e->action_state != -1 && e->action_state != -2 && skip != e->serial && e->f_c4.s32 == who->entity_id.s32) {
 			gm_ResolveEntityById((void**) (&r), 0, 0, e->f_b4.s32);
 			if (r != 0) {
-				m = r->f_61.p;
+				m = r->scene_object.p;
 				t = *(float*) (m + 0x4c);
 				dv[0] = t;
 				t = *(float*) (m + 0x50);

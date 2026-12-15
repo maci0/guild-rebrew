@@ -84,13 +84,13 @@ void he_RunKraeuter(char* action)
 				goto nearest_failed;
 			}
 			best = 1.0e8f;
-			d3_TransformPoint(cur->f_61.s32, cur->f_61.s32 + 0x4c, here);
+			d3_TransformPoint(cur->scene_object.s32, cur->scene_object.s32 + 0x4c, here);
 			cur = gm_StartFilteredEntitySearch(1, 5, 0xb);
 			if (!cur) {
 				goto nearest_failed;
 			}
 			do {
-				d3_TransformPoint(cur->f_61.s32, cur->f_61.s32 + 0x4c, nextp);
+				d3_TransformPoint(cur->scene_object.s32, cur->scene_object.s32 + 0x4c, nextp);
 				dx = nextp[0] - here[0];
 				dy = nextp[1] - here[1];
 				dz = nextp[2] - here[2];
@@ -196,7 +196,7 @@ void he_RunKraeuter(char* action)
 					he_AssignActionSlot(0, 0, *id, 0);
 				}
 			}
-			q = (char*) gm_QueryEntities(((BUILDING_RECORD*) v9)->f_5d.s32, 2, 6, 0, 0x2a);
+			q = (char*) gm_QueryEntities(((BUILDING_RECORD*) v9)->object_list_head.s32, 2, 6, 0, 0x2a);
 			if (!q) {
 				break;
 			}

@@ -49,11 +49,10 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	}
 	gm_ResolveEntityById((int*) &ent, 0, 0, eventRecord->f_b4.s32);
 
-
 	if (ent == 0) {
 		goto fail;
 	}
-	view = ent->f_61.p;
+	view = ent->scene_object.p;
 	if (view == 0) {
 		goto fail;
 	}
@@ -64,10 +63,10 @@ unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
 		goto fail;
 	}
-	view = ent->f_61.p;
+	view = ent->scene_object.p;
 	d3_TransformPoint(view, view + 0x4c, from);
 
-	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->f_61.p + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
+	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->scene_object.p + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
 	from[1] = from[1] + flt_80_0;
 
 	d3_TransformPoint(eventRecord->f_c8.p, eventRecord->f_c8.p + 0x4c, to);

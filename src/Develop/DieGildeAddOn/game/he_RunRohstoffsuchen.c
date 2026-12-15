@@ -110,7 +110,7 @@ void he_RunRohstoffsuchen(char* event)
 		search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
 		if (search != 0) {
 			row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[search->type.u8];
-			param = gm_QueryEntities(search->f_5d.u32, 2, 6, 0, 0x2a);
+			param = gm_QueryEntities(search->object_list_head.u32, 2, 6, 0, 0x2a);
 			_cond_568 = (param == 0);
 			if (_cond_568) {
 				*(unsigned int*) (event + 0x70) = 0xffffffff;

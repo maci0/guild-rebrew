@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(strcpy, strcmpi)
 
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_f3_init_Gebaeude_des_Typs_s_allokiert[38];
 int gm_AllocGebaeude(int a0, int a1);
 char* strrchr(int a0, int a1);
@@ -44,7 +44,9 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 					i = 1;
 					p = (char*) ADDR_868354;
 					do {
-						if (*p == 0) break;
+						if (*p == 0) {
+							break;
+						}
 						if (strcmpi(name, p) == 0) {
 							((BUILDING_RECORD*) v)->f_65.s32 = i;
 							strcpy((char*) (v + 5), (gm_TownTable + i * 0x2f4));
@@ -53,12 +55,17 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 						p += 0x2f4;
 						i++;
 					} while ((int) p < ADDR_868C30);
-				} else {
+				}
+				else {
 					v = gm_AllocGebaeude(id, 0xffff);
 				}
 				if (v != 0) {
-					sprintf(buf, str_f3_init_Gebaeude_des_Typs_s_allokiert, *(int*) (BUILDING_SCENE_NAME_TABLE + id * 56));
-					((BUILDING_RECORD*) v)->f_61.s32 = sceneObject;
+					sprintf(
+						buf,
+						str_f3_init_Gebaeude_des_Typs_s_allokiert,
+						*(int*) (BUILDING_SCENE_NAME_TABLE + id * 56)
+					);
+					((BUILDING_RECORD*) v)->scene_object.s32 = sceneObject;
 					*(int*) (sceneObject + 0x204) = v;
 				}
 			}

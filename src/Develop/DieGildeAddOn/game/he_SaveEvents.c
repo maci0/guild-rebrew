@@ -64,7 +64,7 @@ int he_SaveEvents(void* stream)
 				return 0;
 			}
 			for (k = 0; k < 8; k++) {
-				if (vfs_fwrite(&u->unk_8c[k], 4, 1, stream) <= 0) {
+				if (vfs_fwrite(&u->actor_entity_ids[k], 4, 1, stream) <= 0) {
 					return 0;
 				}
 			}

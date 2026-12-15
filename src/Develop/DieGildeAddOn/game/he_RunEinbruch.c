@@ -390,7 +390,7 @@ void he_RunEinbruch(char* action_record)
 			if (searched_building == 0) {
 				goto loot;
 			}
-			num = gm_QueryEntities(searched_building->f_5d.s32, 2, 6, 0, 0x2a);
+			num = gm_QueryEntities(searched_building->object_list_head.s32, 2, 6, 0, 0x2a);
 			gm_EvalEntityInventoryValue((char*) searched_building, &c0);
 			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) c0);
 			num = (((float) gm_GetBuildingTechEffect((char*) searched_building, 7, 1) * 0.0025f + 1.0f) * (float) hits);

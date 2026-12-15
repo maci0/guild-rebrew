@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Slots {
 	int v[0x2d];
 	char* obj;
@@ -36,7 +36,7 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 	BUILDING_RECORD* q;
 	char* par;
 	int k;
-	BUILDING_PROTOTYPE *t;
+	BUILDING_PROTOTYPE* t;
 	Slots a = {0};
 	Slots b = {0};
 	char name[0x80];
@@ -52,18 +52,18 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 		return;
 	}
 	d = gm_GetChainNodeAtIndex(e->f_29.s32, e->f_2d.s32);
-	par = gm_ResolveParentEntity((char *) e);
+	par = gm_ResolveParentEntity((char*) e);
 	q = (BUILDING_RECORD*) gm_SearchTable67(d[1]);
 	if (q == 0) {
 		return;
 	}
-	t = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[q->type.u8];
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[q->type.u8];
 	if (t->category != 10 && t->category != 0x1c) {
-		if (gm_CollectBuildingStock((char *) q, &a, 0) == 0) {
+		if (gm_CollectBuildingStock((char*) q, &a, 0) == 0) {
 			return;
 		}
 	}
-	if (gm_CalcEntityInventoryStats((char *) e, &b) == 0) {
+	if (gm_CalcEntityInventoryStats((char*) e, &b) == 0) {
 		return;
 	}
 	for (k = 3, p = d + 2; k != 0; k--, p += 2) {
@@ -73,9 +73,11 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 		val = 0;
 		if (t->category == 10) {
 			src = gm_FindCityItemHolder(p[0]);
-		} else if (t->category == 0x1c) {
-			src = gm_QueryEntities(q->f_5d.s32, 2, 0, 0x1dc, 6);
-		} else {
+		}
+		else if (t->category == 0x1c) {
+			src = gm_QueryEntities(q->object_list_head.s32, 2, 0, 0x1dc, 6);
+		}
+		else {
 			src = a.obj;
 		}
 		o = gm_QueryEntities(*(int*) (src + 0x14), 1, 0, p[0]);
@@ -90,9 +92,11 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 		if (q->slot_index.s16 != ((ENTITY_SLOT*) par)->entity_index.s16) {
 			if (t->category == 10) {
 				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) * 1.1f);
-			} else if (t->category == 0x1c) {
+			}
+			else if (t->category == 0x1c) {
 				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, q->f_65.c) * 1.1f);
-			} else {
+			}
+			else {
 				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) * q->f_49.f32);
 			}
 		}

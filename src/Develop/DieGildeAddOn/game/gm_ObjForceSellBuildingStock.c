@@ -55,7 +55,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 
 	rec = (int*) recordAddr;
 	base = (char*) ((int*) &gm_EntitySlotTable + (int) ((BUILDING_RECORD*) recordAddr)->slot_index.u16 * 135);
-	e = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 2, 6, 0, 0x2a);
+	e = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (e != 0) {
 		gm_QueryEntities(e->children, one, 5); /* result unused */
 		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);

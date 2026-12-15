@@ -24,7 +24,7 @@ void he_StartRohstoffsuchen(char* event)
 
 	found = 0;
 	obj = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
-	h = gm_QueryEntities(((BUILDING_RECORD*) obj)->f_5d.s32, 2, found, 0xfd, 6);
+	h = gm_QueryEntities(((BUILDING_RECORD*) obj)->object_list_head.s32, 2, found, 0xfd, 6);
 	p = (int*) (event + 0x8c);
 	for (i = 4; i != 0; i--) {
 		q = gm_LookupEntityRecordById(*p);

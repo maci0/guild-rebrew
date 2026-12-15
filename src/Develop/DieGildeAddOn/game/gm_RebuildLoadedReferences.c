@@ -108,9 +108,9 @@ unsigned int gm_RebuildLoadedReferences(void)
 		if (v5 != -1) {
 			if (gm_ResolveEntityById(&dynamic_entity, &existing_instance, &v6, v5)) {
 				if (dynamic_entity) {
-					v5 = ((BUILDING_RECORD*) dynamic_entity)->f_5d.s32;
+					v5 = ((BUILDING_RECORD*) dynamic_entity)->object_list_head.s32;
 					if (!v5) {
-						((BUILDING_RECORD*) dynamic_entity)->f_5d.s32 = (int) object_instance;
+						((BUILDING_RECORD*) dynamic_entity)->object_list_head.s32 = (int) object_instance;
 					}
 					else {
 						rec = (char*) v5;

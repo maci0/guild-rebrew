@@ -95,7 +95,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		}
 	}
 	else {
-		if (gm_QueryEntities(((BUILDING_RECORD*) entity)->f_5d.s32, 1, 0, sceneId)) {
+		if (gm_QueryEntities(((BUILDING_RECORD*) entity)->object_list_head.s32, 1, 0, sceneId)) {
 			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||

@@ -16,18 +16,18 @@ unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char li
 	unsigned char* entry;
 
 	best = 0;
-	if (building->slot_index.u16 == 0xffff || building->slot_index.u16 == *((unsigned short*)gm_CityEntity)) {
+	if (building->slot_index.u16 == 0xffff || building->slot_index.u16 == *((unsigned short*) gm_CityEntity)) {
 		return 0;
 	}
-	if (!gm_QueryEntities(building->f_5d.s32, 2, 4, 0x1f8, 6)) {
+	if (!gm_QueryEntities(building->object_list_head.s32, 2, 4, 0x1f8, 6)) {
 		return 0;
 	}
-	entry = FindSlotEntryFiltered(0, (char *) building, best, (void*) gm_IsSlotEntryValid, 0xff);
+	entry = FindSlotEntryFiltered(0, (char*) building, best, (void*) gm_IsSlotEntryValid, 0xff);
 	while (entry != 0) {
 		if (entry[0xc] < lim && (best == 0 || entry[0xc] < best[0xc])) {
 			best = entry;
 		}
-		entry = FindSlotEntryFiltered(0, (char *) building, entry, (void*) gm_IsSlotEntryValid, 0xff);
+		entry = FindSlotEntryFiltered(0, (char*) building, entry, (void*) gm_IsSlotEntryValid, 0xff);
 	}
 	return best;
 }

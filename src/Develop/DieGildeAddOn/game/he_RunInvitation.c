@@ -58,7 +58,7 @@ void he_RunInvitation(char* action)
 			he_FreeAction(action);
 			return;
 		}
-		v13 = gm_QueryEntities(((BUILDING_RECORD*) v10)->f_5d.u32, 1, 0, 0x17);
+		v13 = gm_QueryEntities(((BUILDING_RECORD*) v10)->object_list_head.u32, 1, 0, 0x17);
 		if (v13 == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);

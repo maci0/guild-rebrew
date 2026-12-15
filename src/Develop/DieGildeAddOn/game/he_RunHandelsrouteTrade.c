@@ -152,7 +152,7 @@ scan1done:
 		goto scan2init;
 	}
 	if (!found) {
-		e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x2a);
+		e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (e2 != 0) {
 			r = gm_QueryEntities(q->children, 1, 5);
 			while (r != 0) {
@@ -168,7 +168,7 @@ scan1done:
 			}
 		}
 		else {
-			e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x116);
+			e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x116);
 			if (e2 != 0) {
 				r = gm_QueryEntities(q->children, 1, 5);
 				while (r != 0) {
@@ -225,9 +225,9 @@ scan2:
 				e2 = gm_FindCityItemHolder(ps[0]);
 			}
 			else {
-				e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x2a);
+				e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (e2 == 0) {
-					e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x116);
+					e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x116);
 				}
 			}
 			if (e2 == 0) {
@@ -289,9 +289,9 @@ scan2:
 				e2 = gm_FindCityItemHolder(ps[0]);
 			}
 			else {
-				e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x2a);
+				e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (e2 == 0) {
-					e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x116);
+					e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x116);
 				}
 			}
 			if (e2 == 0) {

@@ -79,7 +79,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 		if (site == 0) {
 			return 1;
 		}
-		entity = gm_ff_Objekt(site->f_5d.s32, 2, 6, 0, 0x12c);
+		entity = gm_ff_Objekt(site->object_list_head.s32, 2, 6, 0, 0x12c);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
@@ -130,7 +130,7 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		if (h == 0) {
 			return 1;
 		}
-		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->f_5d.s32, 2, 6, 0, 0x12d);
+		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->object_list_head.s32, 2, 6, 0, 0x12d);
 		if (p == 0) {
 			return 1;
 		}
@@ -159,7 +159,7 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		if (h == 0) {
 			return 1;
 		}
-		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->f_5d.s32, 2, 6, 0, 0x12d);
+		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->object_list_head.s32, 2, 6, 0, 0x12d);
 		if (p == 0) {
 			return 1;
 		}
@@ -191,7 +191,7 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 				return 1;
 			}
 		}
-		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->f_5d.s32, 2, 6, 0, 0x12d);
+		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->object_list_head.s32, 2, 6, 0, 0x12d);
 		if (p == 0) {
 			return 1;
 		}

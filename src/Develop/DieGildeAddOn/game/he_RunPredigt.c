@@ -77,7 +77,7 @@ void he_RunPredigt(int action)
 		cm_SendSetHE(0, action_id);
 		return;
 	}
-	preaching_object = gm_QueryEntities(((BUILDING_RECORD*) building_record)->f_5d.s32, 1, 0, 0x1b5);
+	preaching_object = gm_QueryEntities(((BUILDING_RECORD*) building_record)->object_list_head.s32, 1, 0, 0x1b5);
 	switch (((HE_ACTION_RECORD*) action_id)->action_state) {
 	case 2: {
 		char v8;

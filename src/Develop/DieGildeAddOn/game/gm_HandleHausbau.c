@@ -247,7 +247,7 @@ void gm_HandleHausbau(char* a0)
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
-		d3_BindEntitySceneObject(((BUILDING_RECORD*) v15)->f_61.s32, v15, 2);
+		d3_BindEntitySceneObject(((BUILDING_RECORD*) v15)->scene_object.s32, v15, 2);
 		v8 = *v15;
 		v27 = (int) &((Building5744c0*) lpGebaeudePROT)[v8];
 		if (gm_AllEntitiesControllable) {
@@ -427,11 +427,11 @@ void gm_HandleHausbau(char* a0)
 				((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 			}
 			if (savedContext) {
-				d3_ObjectNoopStub(((BUILDING_RECORD*) v15)->f_61.s32);
-				*(unsigned char*) (((BUILDING_RECORD*) v15)->f_61.s32 + 0x217) |= 1;
+				d3_ObjectNoopStub(((BUILDING_RECORD*) v15)->scene_object.s32);
+				*(unsigned char*) (((BUILDING_RECORD*) v15)->scene_object.s32 + 0x217) |= 1;
 			}
 			d3_UpdateBuildStageMeshes(buildAction);
-			if (((BUILDING_RECORD*) v15)->f_61.s32) {
+			if (((BUILDING_RECORD*) v15)->scene_object.s32) {
 				v8 = gm_GetSeason((int) &gm_GameTime);
 				if (v8 == 1) {
 					d3_CurrentSeason = (char) v8;
@@ -445,12 +445,12 @@ void gm_HandleHausbau(char* a0)
 				else if (v8 == 3) {
 					d3_CurrentSeason = (char) v8;
 				}
-				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) v15)->f_61.s32);
+				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) v15)->scene_object.s32);
 			}
 			if (d3_SceneCellTree) {
-				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) v15)->f_61.s32, d3_SceneCellTree);
+				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) v15)->scene_object.s32, d3_SceneCellTree);
 			}
-			v8 = ((BUILDING_RECORD*) v15)->f_61.s32;
+			v8 = ((BUILDING_RECORD*) v15)->scene_object.s32;
 			if (v8 && *(int*) (v8 + 0x218) == 1) {
 				d3_SetSubtreeVisible(v8, 1);
 			}
@@ -459,9 +459,9 @@ void gm_HandleHausbau(char* a0)
 				d3_CreateEntityFlagPennant(v15);
 			}
 			d3_ReleaseUnusedSceneObjects();
-			if (*(int*) (((BUILDING_RECORD*) v15)->f_61.s32 + 0x1ec)) {
+			if (*(int*) (((BUILDING_RECORD*) v15)->scene_object.s32 + 0x1ec)) {
 				if (d3_ComputeObjectBoundingSphere(
-						((BUILDING_RECORD*) v15)->f_61.s32,
+						((BUILDING_RECORD*) v15)->scene_object.s32,
 						(int) d3_ActiveCamera,
 						v17,
 						&v21
@@ -477,13 +477,13 @@ void gm_HandleHausbau(char* a0)
 							(int) v17[2],
 							(int) v21,
 							v31,
-							((BUILDING_RECORD*) v15)->f_61.s32
+							((BUILDING_RECORD*) v15)->scene_object.s32
 						);
 						*(int*) (v8 + 0x104) = 0;
 					}
 				}
 			}
-			rd_ConnectBuildingToSupermap(((BUILDING_RECORD*) v15)->f_61.s32, *v15);
+			rd_ConnectBuildingToSupermap(((BUILDING_RECORD*) v15)->scene_object.s32, *v15);
 			if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) {
 				cm_RequestChangeBits(((BUILDING_RECORD*) v15)->entity_id.s32, 0x5a, 2, 0, 1);
 				if (*v15 >= 4 && *v15 <= 7) {

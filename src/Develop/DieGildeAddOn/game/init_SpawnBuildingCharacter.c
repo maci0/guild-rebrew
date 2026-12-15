@@ -1,7 +1,7 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dummy_EINGANG[];
 extern char str_bewegung_gehen[];
 
@@ -37,16 +37,18 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 		return 0;
 	}
 	if (sub != -1) {
-		q = gm_QueryEntities(((BUILDING_RECORD*) b)->f_5d.s32, 1, 1, sub);
+		q = gm_QueryEntities(((BUILDING_RECORD*) b)->object_list_head.s32, 1, 1, sub);
 		if (q == 0) {
 			return 0;
 		}
 	}
 	if (gm_CheckEntityType(b)) {
 		h = init_AllocateGebaeudeSceneSlot(b);
-	} else if (q != 0) {
+	}
+	else if (q != 0) {
 		h = init_EnsureObjektSceneContext(q);
-	} else {
+	}
+	else {
 		h = 0;
 	}
 	if (h < 0) {
@@ -56,12 +58,14 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	if (q != 0) {
 		m = ch_SelectRandomDummy();
 		if (m != 0) {
-			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, m);
-		} else {
-			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, str_dummy_EINGANG);
+			ch_SpawnEntityCharacter((char*) o, h, x, y, 0, m);
 		}
-	} else {
-		ch_SpawnEntityCharacter((char *) o, h, 0, 0, ((BUILDING_RECORD*) b)->f_61.s32, str_dummy_TUER);
+		else {
+			ch_SpawnEntityCharacter((char*) o, h, x, y, 0, str_dummy_EINGANG);
+		}
+	}
+	else {
+		ch_SpawnEntityCharacter((char*) o, h, 0, 0, ((BUILDING_RECORD*) b)->scene_object.s32, str_dummy_TUER);
 	}
 	if (o->f_184.p != 0) {
 		ch_PreloadCharacterMotions(o->f_184.p, 1, str_bewegung_gehen);
@@ -72,7 +76,8 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	}
 	*(int*) (o->f_184.p + 0x2c) = type;
 	*(int*) (o->f_184.p + 0x30) = sub;
-	if ((d2_VisitedBuilding != 0 && d2_VisitedBuilding != b) || ((*(char**)&d2_InteriorBuilding) != 0 && (*(char**)&d2_InteriorBuilding) != b)) {
+	if ((d2_VisitedBuilding != 0 && d2_VisitedBuilding != b) ||
+		((*(char**) &d2_InteriorBuilding) != 0 && (*(char**) &d2_InteriorBuilding) != b)) {
 		ch_SetVisible(o->f_184.p, 0);
 	}
 	return o->f_184.p;

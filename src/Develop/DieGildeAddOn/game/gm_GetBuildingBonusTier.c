@@ -8,10 +8,10 @@ int gm_GetBuildingBonusTier(BUILDING_RECORD* building)
 	int n;
 
 	n = 1;
-	if (gm_QueryEntities(building->f_5d.s32, 2, 6, 0, 0x285)) {
+	if (gm_QueryEntities(building->object_list_head.s32, 2, 6, 0, 0x285)) {
 		n = 2;
 	}
-	if (gm_QueryEntities(building->f_5d.s32, 2, 6, 0, 0x288)) {
+	if (gm_QueryEntities(building->object_list_head.s32, 2, 6, 0, 0x288)) {
 		n++;
 	}
 	return n;

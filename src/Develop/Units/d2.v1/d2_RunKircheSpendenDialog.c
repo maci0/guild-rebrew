@@ -1,7 +1,6 @@
-#include "Develop/DieGildeAddOn/game/game_player.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLD)
@@ -56,7 +55,7 @@ void d2_SetElementValue(int, ...);
 #define SPEND_BOUNDS d2_UpdateWindowSpriteBounds
 #define SPEND_VALUE d2_SetElementValue
 #define SPEND_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#define SPEND_ENTITY(n) ((char*)&SPEND_ENTITIES[n])
+#define SPEND_ENTITY(n) ((char*) &SPEND_ENTITIES[n])
 #define SPEND_ID(n) (SPEND_ENTITIES[n].entity_id.s32)
 #define SPEND_SIDE(n) (SPEND_ENTITIES[n].side.u8)
 #define SPEND_ID_BASE gm_EntityIdField
@@ -66,9 +65,9 @@ void d2_SetElementValue(int, ...);
 #define SPEND_FORMAT str_s_s_2
 #define SPEND_BOUNDS d2_InitWindowBounds
 #define SPEND_VALUE d2_CreateGuiWindow
-#define SPEND_ENTITY(n) ((char*)((n) * 0x21c + (int)gm_EntitySlotTable))
-#define SPEND_ID(n) (*(int*)((n) * 0x21c + (int)gm_EntityIdField))
-#define SPEND_SIDE(n) (*(unsigned char*)(gm_EntityIdField + (n) * 0x21c + 8))
+#define SPEND_ENTITY(n) ((char*) ((n) * 0x21c + (int) gm_EntitySlotTable))
+#define SPEND_ID(n) (*(int*) ((n) * 0x21c + (int) gm_EntityIdField))
+#define SPEND_SIDE(n) (*(unsigned char*) (gm_EntityIdField + (n) * 0x21c + 8))
 #define SPEND_ID_BASE gm_EntityIdField
 #define SPEND_REGIONS gm_TownRegionTable
 #endif
@@ -119,21 +118,22 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 	if (gebaeude == 0) {
 		return;
 	}
-	if (((BUILDING_RECORD*)gebaeude)->slot_index.u16 == 0xffff) {
+	if (((BUILDING_RECORD*) gebaeude)->slot_index.u16 == 0xffff) {
 		return;
 	}
-	if (((BUILDING_RECORD*)gebaeude)->slot_index.u16 == gm_LocalPlayerSlot) {
+	if (((BUILDING_RECORD*) gebaeude)->slot_index.u16 == gm_LocalPlayerSlot) {
 		return;
 	}
-	h = gm_QueryEntities(((BUILDING_RECORD*)gebaeude)->f_5d.s32, 2, 6, 0, 0xe8);
+	h = gm_QueryEntities(((BUILDING_RECORD*) gebaeude)->object_list_head.s32, 2, 6, 0, 0xe8);
 	if (h == 0) {
 		return;
 	}
 	m = gm_CalcPersonWealth(gm_LocalPlayerSlot) > 1 ? gm_CalcPersonWealth(gm_LocalPlayerSlot) : 1;
-	n = gm_CalcPersonWealth(((BUILDING_RECORD*)gebaeude)->slot_index.u16) > 1
-		? gm_CalcPersonWealth(((BUILDING_RECORD*)gebaeude)->slot_index.u16) : 1;
+	n = gm_CalcPersonWealth(((BUILDING_RECORD*) gebaeude)->slot_index.u16) > 1
+			? gm_CalcPersonWealth(((BUILDING_RECORD*) gebaeude)->slot_index.u16)
+			: 1;
 	donation.total.sum[0] = m + n;
-	cnt = (donation.total.amount = (float)donation.total.sum[c + 1]) * 0.01f;
+	cnt = (donation.total.amount = (float) donation.total.sum[c + 1]) * 0.01f;
 	v = gm_AccumulateTyped2(SPEND_ENTITY(gm_LocalPlayerSlot));
 	if (v >= cnt) {
 		ok = 1;
@@ -146,15 +146,28 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1986));
 	if (!ok) {
-		io_AppendText((char*) (0x1987), gm_LocalPlayerSlot,
-			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
-	} else {
-		c = io_AppendText((char*) (0x1988), gm_LocalPlayerSlot, ((BUILDING_RECORD*)gebaeude)->slot_index.u16, 0x48c,
-			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+		io_AppendText(
+			(char*) (0x1987),
+			gm_LocalPlayerSlot,
+			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+		);
+	}
+	else {
+		c = io_AppendText(
+			(char*) (0x1988),
+			gm_LocalPlayerSlot,
+			((BUILDING_RECORD*) gebaeude)->slot_index.u16,
+			0x48c,
+			*(unsigned short*) (SPEND_REGIONS + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+		);
 		d2_ClampAmountToRange(cnt, v, 0x20, &b);
 		c = d2_GetWindowListItem(dlg, 1, c);
-		SPEND_VALUE(c, gm_AmountToUnits(cnt, gm_ActiveTownIndex), gm_AmountToUnits(b, gm_ActiveTownIndex),
-			gm_AmountToUnits(cnt, gm_ActiveTownIndex));
+		SPEND_VALUE(
+			c,
+			gm_AmountToUnits(cnt, gm_ActiveTownIndex),
+			gm_AmountToUnits(b, gm_ActiveTownIndex),
+			gm_AmountToUnits(cnt, gm_ActiveTownIndex)
+		);
 		d2_SetForm(dlg, 2);
 		n = io_AppendText((char*) (0x1989));
 		a = d2_GetWindowListItem(dlg, 2, n);
@@ -169,14 +182,16 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 			if (d2_CurrentElementId == a) {
 				d = d2_GetControlValue(c);
 				d = gm_ConvertUnitsToAmount(d, gm_ActiveTownIndex);
-				if (gm_CheckEntityStock(SPEND_ENTITY(gm_LocalPlayerSlot), d,
-					gm_ActiveTownIndex) != 0) {
-					cm_RequestMoveCredits(h->entity_id.s32, SPEND_ID(gm_LocalPlayerSlot),
-						gm_ActiveTownIndex, d);
+				if (gm_CheckEntityStock(SPEND_ENTITY(gm_LocalPlayerSlot), d, gm_ActiveTownIndex) != 0) {
+					cm_RequestMoveCredits(h->entity_id.s32, SPEND_ID(gm_LocalPlayerSlot), gm_ActiveTownIndex, d);
 					donation.work.product = d * 255;
-					frac = (float)donation.work.product / donation.total.amount;
-					cm_RequestCopyEntityData(SPEND_ID(gm_LocalPlayerSlot),
-						SPEND_ID(((BUILDING_RECORD*)gebaeude)->slot_index.u16), frac, 1);
+					frac = (float) donation.work.product / donation.total.amount;
+					cm_RequestCopyEntityData(
+						SPEND_ID(gm_LocalPlayerSlot),
+						SPEND_ID(((BUILDING_RECORD*) gebaeude)->slot_index.u16),
+						frac,
+						1
+					);
 					scale = frac * 0.2f;
 					for (i = 0; i < 0x300; i++) {
 						Entry5aa* ent;
@@ -188,10 +203,10 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 						if (d == -1) {
 							continue;
 						}
-						if (d == SPEND_ID(((BUILDING_RECORD*)gebaeude)->slot_index.u16)) {
+						if (d == SPEND_ID(((BUILDING_RECORD*) gebaeude)->slot_index.u16)) {
 							continue;
 						}
-						if (SPEND_SIDE(((BUILDING_RECORD*)gebaeude)->slot_index.u16) != ent[i].f8) {
+						if (SPEND_SIDE(((BUILDING_RECORD*) gebaeude)->slot_index.u16) != ent[i].f8) {
 							continue;
 						}
 						cm_RequestCopyEntityData(SPEND_ID(gm_LocalPlayerSlot), d, scale, 1);
@@ -200,7 +215,8 @@ void d2_RunKircheSpendenDialog(char* gebaeude)
 					d2_ShowModalMessageBox(buf, 0);
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == b) {
+			}
+			else if (d2_CurrentElementId == b) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

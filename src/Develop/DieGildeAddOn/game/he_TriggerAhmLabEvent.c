@@ -53,15 +53,15 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 			}
 		}
 	}
-	found[0] = gm_QueryEntities(((BUILDING_RECORD*) object)->f_5d.s32, 2, 6, 0, 0x24b);
+	found[0] = gm_QueryEntities(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x24b);
 	if (found[0] != 0 && *(int*) ((char*) found[0] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
-	found[1] = gm_QueryEntities(((BUILDING_RECORD*) object)->f_5d.s32, 2, 6, 0, 0x256);
+	found[1] = gm_QueryEntities(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x256);
 	if (found[1] != 0 && *(int*) ((char*) found[1] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
-	found[2] = gm_QueryEntities(((BUILDING_RECORD*) object)->f_5d.s32, 2, 6, 0, 0x266);
+	found[2] = gm_QueryEntities(((BUILDING_RECORD*) object)->object_list_head.s32, 2, 6, 0, 0x266);
 	if (found[2] != 0 && *(int*) ((char*) found[2] + 0x1c) == 0) {
 		flags[1] = 1;
 	}

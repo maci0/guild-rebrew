@@ -29,7 +29,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			return 1;
 		}
 		if (v13 != 0) {
-			field = ((BUILDING_RECORD*) v13)->f_5d.s32;
+			field = ((BUILDING_RECORD*) v13)->object_list_head.s32;
 		}
 		else if (record != 0) {
 			field = (int) ((OBJECT_INSTANCE*) record)->children;

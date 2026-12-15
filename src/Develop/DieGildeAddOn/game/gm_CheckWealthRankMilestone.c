@@ -59,7 +59,7 @@ void gm_CheckWealthRankMilestone(unsigned int packedId)
 		if (found == 0) {
 			return;
 		}
-		alloc = (OBJECT_INSTANCE*) gm_QueryEntities(found->f_5d.u32, 2, 6, 0, 0x110);
+		alloc = (OBJECT_INSTANCE*) gm_QueryEntities(found->object_list_head.u32, 2, 6, 0, 0x110);
 		if (alloc == 0) {
 			return;
 		}

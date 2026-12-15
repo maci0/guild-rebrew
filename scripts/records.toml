@@ -515,7 +515,12 @@ param_index = 0
 "0x39" = "ai_budget_allowance"
 "0x3d" = "wage_percent"
 "0x41" = "work_intensity_level"
+"0x45" = "goods_price_percent"
+"0x55" = "loan_interest_income"
 "0x5c" = "condition_percent"
+"0x5d" = "object_list_head"
+"0x61" = "scene_object"
+"0x71" = "plant_map"
 "0x95" = "smoke_script_id"
 
 [[records.building_record.name_sources]]
@@ -641,6 +646,7 @@ skip_files = [
 "0x70" = "action_state"
 "0x84" = "pending_command_id"
 "0x88" = "event_gfx_slot"
+"0x8c" = "first_actor_entity_id"
 
 [[records.he_action.name_sources]]
 header = "src/Develop/DieGildeAddOn/game/he_action.h"

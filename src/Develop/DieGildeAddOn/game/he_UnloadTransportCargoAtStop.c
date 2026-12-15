@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Slots {
 	int v[0x2d];
 	char* obj;
@@ -47,22 +47,26 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficulty)
 	if (pkt == 0) {
 		return;
 	}
-	t = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[pkt->type.u8];
-	if ((((char)(((BUILDING_PROTOTYPE*)t)->category)) != 0xa && ((char)(((BUILDING_PROTOTYPE*)t)->category)) != 0x1c) && gm_CollectBuildingStock((char *) pkt, &buf, 0) == 0) {
+	t = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[pkt->type.u8];
+	if ((((char) (((BUILDING_PROTOTYPE*) t)->category)) != 0xa &&
+		 ((char) (((BUILDING_PROTOTYPE*) t)->category)) != 0x1c) &&
+		gm_CollectBuildingStock((char*) pkt, &buf, 0) == 0) {
 		return;
 	}
 	v4 = (char*) gm_ResolveParentEntity((short*) route);
-	if (gm_CalcEntityInventoryStats((char *) route, &stats) == 0) {
+	if (gm_CalcEntityInventoryStats((char*) route, &stats) == 0) {
 		return;
 	}
 	rec += 0x20;
 	for (cnt = 3; cnt != 0; cnt--) {
 		if (*(int*) rec != 0) {
-			if (((char)(((BUILDING_PROTOTYPE*)t)->category)) == 0xa) {
+			if (((char) (((BUILDING_PROTOTYPE*) t)->category)) == 0xa) {
 				src = gm_FindCityItemHolder(*(int*) rec);
-			} else if (((char)(((BUILDING_PROTOTYPE*)t)->category)) == 0x1c) {
-				src = gm_QueryEntities(pkt->f_5d.s32, 2, 0, 0x1db, 6);
-			} else {
+			}
+			else if (((char) (((BUILDING_PROTOTYPE*) t)->category)) == 0x1c) {
+				src = gm_QueryEntities(pkt->object_list_head.s32, 2, 0, 0x1db, 6);
+			}
+			else {
 				src = buf.obj;
 			}
 			item = gm_QueryEntities(*(int*) (stats.obj + 0x14), 1, 0, *(int*) rec);
@@ -75,17 +79,18 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficulty)
 				if (c > 0) {
 					val = 0;
 					if (pkt->slot_index.u16 != ((ENTITY_SLOT*) v4)->entity_index.u16) {
-						if (((char)(((BUILDING_PROTOTYPE*)t)->category)) == 0xa) {
-							val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
-								     flt_1_1);
-						} else {
-							val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
-								     pkt->f_49.f32);
+						if (((char) (((BUILDING_PROTOTYPE*) t)->category)) == 0xa) {
+							val =
+								(gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) * flt_1_1);
+						}
+						else {
+							val =
+								(gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
+								 pkt->f_49.f32);
 						}
 					}
 					if (gm_GetSeasonTreasury(v4, difficulty) >= val * c) {
-						cm_SendSellObjekt(*(int*) (src + 2), *(int*) (stats.obj + 2),
-							     *(int*) rec, c, difficulty, val);
+						cm_SendSellObjekt(*(int*) (src + 2), *(int*) (stats.obj + 2), *(int*) rec, c, difficulty, val);
 					}
 				}
 			}

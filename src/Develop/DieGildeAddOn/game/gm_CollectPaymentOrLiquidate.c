@@ -1,7 +1,8 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <string.h>
 typedef struct Rec {
 	char type;
 	char rest[0x40];
@@ -66,9 +67,9 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 			}
 			cat = gm_GetBuildingTypeCategory(ent->type.u8);
 			if (cat == 1 || cat == 2 || cat == 8) {
-				obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x2a);
+				obj = gm_QueryEntities(ent->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (obj == 0) {
-					obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x116);
+					obj = gm_QueryEntities(ent->object_list_head.s32, 2, 6, 0, 0x116);
 				}
 				if (obj != 0) {
 					sub = gm_QueryEntities(obj->children, 1, 5);
@@ -116,7 +117,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 			}
 			cat = gm_GetBuildingTypeCategory(ent->type.u8);
 			if (cat == 1 || cat == 2 || cat == 8) {
-				obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x2a);
+				obj = gm_QueryEntities(ent->object_list_head.s32, 2, 6, 0, 0x2a);
 				if (obj != 0) {
 					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {

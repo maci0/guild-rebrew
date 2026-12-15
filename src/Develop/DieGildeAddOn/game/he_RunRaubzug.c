@@ -319,7 +319,7 @@ void he_RunRaubzug(char* actionRecord)
 		msg[0] = str_empty[0];
 		memset(msg + 1, 0, 0x3ff);
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		h = (int) gm_QueryEntities(rec1->f_5d.s32, 2, 6, 0, 0x2a);
+		h = (int) gm_QueryEntities(rec1->object_list_head.s32, 2, 6, 0, 0x2a);
 		gm_EvalEntityInventoryValue((char*) rec1, req);
 		val = (*req * 0.35);
 		io_FormatTextBuffer(str, (int) str_Z_T_A, val);

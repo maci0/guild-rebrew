@@ -65,13 +65,21 @@ int io_FormatTextBuffer();
 int d2_CreateScrollPerga();
 int cm_StepCommandQueue();
 int gm_RandomMod(int);
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-typedef struct ResetProto { unsigned char kind; unsigned char rest[0x24c]; } ResetProto;
-extern int cut_PendingCutscenesReady; extern int main_ExitGameLoopFlag; extern char gm_RoundSkipPromptFlag; extern int nt_ClientSocket; extern int d2_SuppressOverlay; extern double dbl_2_5;
+typedef struct ResetProto {
+	unsigned char kind;
+	unsigned char rest[0x24c];
+} ResetProto;
+extern int cut_PendingCutscenesReady;
+extern int main_ExitGameLoopFlag;
+extern char gm_RoundSkipPromptFlag;
+extern int nt_ClientSocket;
+extern int d2_SuppressOverlay;
+extern double dbl_2_5;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #else
@@ -163,16 +171,21 @@ void gm_RunRoundUpdate(void)
 	while (bldPtr) {
 		proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[bldPtr->type.u8];
 		if (bldPtr->type.u8 == 0x1e) {
-			tmpIdx = init_AllocateGebaeudeSceneSlot((unsigned char *) bldPtr);
+			tmpIdx = init_AllocateGebaeudeSceneSlot((unsigned char*) bldPtr);
 			if (tmpIdx != -1) {
 				tmpVal = d3_CurrentContextIndex;
-				d3_SelectSceneContext((int) *(char*) (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[bldPtr->type.u8].category + (unsigned long)&d3_BuildingCategorySceneIndices), 1);
+				d3_SelectSceneContext(
+					(int) *(char*) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[bldPtr->type.u8].category +
+									(unsigned long) &d3_BuildingCategorySceneIndices),
+					1
+				);
 				d3_InitUniverse(3);
-				plt_UpdatePlantStages(bldPtr->f_71.u32);
+				plt_UpdatePlantStages(bldPtr->plant_map.u32);
 				d3_DeinitUniverse(3);
 				d3_SelectSceneContext(tmpVal, 1);
 			}
-		} else if (proto->category == 7) {
+		}
+		else if (proto->category == 7) {
 			bldPtr->f_69.s32 = 0;
 		}
 		bldPtr = gm_FindNextFilteredEntity();
@@ -221,8 +234,9 @@ void gm_RunRoundUpdate(void)
 		gm_UpdateEconomyStats();
 		gm_GetDisasterState(&st);
 		if (st.head == -1) {
-			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double)(4 - gm_DifficultyLevel) * dbl_2_5));
-		} else {
+			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double) (4 - gm_DifficultyLevel) * dbl_2_5));
+		}
+		else {
 			gm_UpdateDisasterState();
 		}
 		ai_SpawnRoundImmigrants();
@@ -235,7 +249,8 @@ void gm_RunRoundUpdate(void)
 		} while ((int) ptr < (int) &gm_EntitySlotTableEnd);
 		cm_RequestCopyEntityData(0xffffffff, 0xffffffff, 0, 4);
 		gm_ReplenishOfficeCandidates();
-	} else {
+	}
+	else {
 		gm_AdvanceRoundCounters(2);
 	}
 	ptr = (unsigned int*) ((int) &gm_EntityIdField + 0x1e8);
@@ -271,7 +286,8 @@ void gm_RunRoundUpdate(void)
 		if (cut_PendingCutscenesReady && !main_ExitGameLoopFlag) {
 			if (!(*&nt_NetSyncFlags & 8) && nt_ClientSocket != -1) {
 				hst_ShowDueHistoryScroll(0);
-			} else {
+			}
+			else {
 				hst_ShowDueHistoryScroll(1);
 			}
 		}

@@ -1,7 +1,7 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -39,7 +39,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 			d3_TransformPoint(o, o + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
-				q = p->f_61.p;
+				q = p->scene_object.p;
 				if (q != 0) {
 					d3_TransformPoint(q, q + 0x4c, pb);
 					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
@@ -55,7 +55,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 				d3_TransformPoint(e, e + 0x4c, pa);
 				p = gm_StartFilteredEntitySearch(1, 6);
 				while (p != 0) {
-					q = p->f_61.p;
+					q = p->scene_object.p;
 					if (q != 0) {
 						d3_TransformPoint(q, q + 0x4c, pb);
 						if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
@@ -96,7 +96,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 			d3_TransformPoint(o, o + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
-				q = p->f_61.p;
+				q = p->scene_object.p;
 				if (q != 0) {
 					d3_TransformPoint(q, q + 0x4c, pb);
 					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
@@ -112,7 +112,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 				d3_TransformPoint(e, e + 0x4c, pa);
 				p = gm_StartFilteredEntitySearch(1, 6);
 				while (p != 0) {
-					q = p->f_61.p;
+					q = p->scene_object.p;
 					if (q != 0) {
 						d3_TransformPoint(q, q + 0x4c, pb);
 						if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {

@@ -2,10 +2,10 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* Command handler for the entity selection dialog: reacts to the show (0x12)
  * and hide (0x0f) command of the dialog record and drives the GUI helpers. */
-#include <math.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include <math.h>
 #pragma intrinsic(log10)
 
 extern char gm_ActiveTownIndex;
@@ -46,7 +46,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 	if (rec->slot_index.u16 == 0xffff) {
 		return 0;
 	}
-	itemMatch = gm_QueryEntities(rec->f_5d.s32, 2, 6, 0, 0xf2);
+	itemMatch = gm_QueryEntities(rec->object_list_head.s32, 2, 6, 0, 0xf2);
 	cmd = *(unsigned char*) commandArg;
 	if (cmd == 0x12) {
 		n = *(int*) (purchaseReq + 0x10);
@@ -54,15 +54,21 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 		cm_BeginPacketFieldDelta(entityArg, *(int*) (entityArg + 4));
 		cm_AppendPacketFieldValue(4, 1, 0x1ac, purchaseReq + 0x10);
 		cm_RequestChangeAttribute();
-		cm_RequestTransferCurrencyNoKill(-1, *(int*) (entityArg + 4), gm_ActiveTownIndex,
-		    *(int*) (purchaseReq + 0x10));
-		cm_RequestTransferCurrencyNoKill(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16]
-			+ 4),
-		    -1, gm_ActiveTownIndex, computedAmount);
+		cm_RequestTransferCurrencyNoKill(-1, *(int*) (entityArg + 4), gm_ActiveTownIndex, *(int*) (purchaseReq + 0x10));
+		cm_RequestTransferCurrencyNoKill(
+			*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16] + 4),
+			-1,
+			gm_ActiveTownIndex,
+			computedAmount
+		);
 		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), *(float*) (purchaseReq + 0x14));
-		he_NotifyAblassPurchase(entityArg,
-		    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16],
-		    (int) rec, computedAmount, *(int*) (purchaseReq + 0x10));
+		he_NotifyAblassPurchase(
+			entityArg,
+			(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16],
+			(int) rec,
+			computedAmount,
+			*(int*) (purchaseReq + 0x10)
+		);
 		g_1009b8c = g_1009b6c * *(float*) (purchaseReq + 0x14);
 		g_1009b94 = g_1009b74 * *(float*) (purchaseReq + 0x14);
 		g_1009b9c = g_1009b7c * *(float*) (purchaseReq + 0x14);
@@ -71,10 +77,8 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 	if (cmd == 0x0f && itemMatch != 0) {
 		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), *(float*) (purchaseReq + 0x14));
 		gm_ModifyHealth(*(int*) (entityArg + 4), -*(int*) (purchaseReq + 0x10));
-		gm_ModifyHealth(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16]
-			+ 4), 1);
-		he_NotifyConfession(entityArg,
-		    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16], (int) rec);
+		gm_ModifyHealth(*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16] + 4), 1);
+		he_NotifyConfession((void*) entityArg, &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16], (int) rec);
 		return 0x26;
 	}
 	return 0;

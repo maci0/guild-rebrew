@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_DialogCloseRequested;
 
@@ -68,7 +68,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 	do {
 		v6 = d2_CreateWindowTextButton(0, n, *(int*) (ADDR_14A56E8 + off));
 		handles[off / 4] = v6;
-		v7 = gm_QueryEntities(a0->f_5d.s32, 2, 6, 0, ids[off / 4]);
+		v7 = (unsigned int) gm_QueryEntities(a0->object_list_head.s32, 2, 6, 0, ids[off / 4]);
 		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[v6].associated_object) = v7;
 		d2_AddToRadioGroup(k, v6);
 		off += 4;
@@ -94,7 +94,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 				p = gm_QueryEntities(*(unsigned int*) (v6 + 0x14), 1, 0, 0xff);
 			}
 			else {
-				p = gm_QueryEntities(a0->f_5d.u32, 1, 0, 0xff);
+				p = gm_QueryEntities(a0->object_list_head.u32, 1, 0, 0xff);
 			}
 			if (p) {
 				p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (p + 0x14), 1, 5);

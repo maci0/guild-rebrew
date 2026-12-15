@@ -73,7 +73,7 @@ void he_RunFireEvent(char* a0)
 				continue;
 			}
 			d3_TransformPoint((char*) *(int*) (rec + 0x61), (char*) (*(int*) (rec + 0x61) + 0x4c), p1);
-			d3_TransformPoint((char*) cand->f_61.s32, (char*) (cand->f_61.s32 + 0x4c), p2);
+			d3_TransformPoint((char*) cand->scene_object.s32, (char*) (cand->scene_object.s32 + 0x4c), p2);
 			d = sqrt(
 				(p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1]) +
 				(p1[0] - p2[0]) * (p1[0] - p2[0])

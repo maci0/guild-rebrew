@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 /* SIZE 0xe */
 
-
 /* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -63,7 +62,7 @@ int ai_RunBuergerrecht(char* entity)
 	if (s == 0) {
 		return 0;
 	}
-	r = gm_QueryEntities(s->f_5d.s32, 2, 6, 0, 0x115);
+	r = gm_QueryEntities(s->object_list_head.s32, 2, 6, 0, 0x115);
 	if (r == 0) {
 		return 0;
 	}
@@ -72,7 +71,7 @@ int ai_RunBuergerrecht(char* entity)
 	cm_AppendPacketFieldDelta(1, 1, 0xd, &ret);
 	cm_RequestChangeAttribute();
 	cm_RequestChangeBits(*(int*) (entity + 4), 0x1c8, 4, 0, 0x4000);
-	st = (*(GAME_TIMESTAMP*)&gm_GameTime);
+	st = (*(GAME_TIMESTAMP*) &gm_GameTime);
 	gm_AddTime(&st, gm_RandomMod(4) + 1, gm_RandomMod(8) * 7, 0);
 	if (entity[2] == 5) {
 		i = 0;
@@ -80,7 +79,8 @@ int ai_RunBuergerrecht(char* entity)
 			if (i >= gm_PlayerCount) {
 				break;
 			}
-			if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 6 || (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 7) {
+			if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_type) == 6 ||
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_type) == 7) {
 				{
 					int dst;
 					int n;
@@ -105,7 +105,7 @@ int ai_RunBuergerrecht(char* entity)
 					rep stosb
 					}
 				}
-				m.owner = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_id);
+				m.owner = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_id);
 				m.kind = 0x69;
 				m.target = -1;
 				m.code = 9;

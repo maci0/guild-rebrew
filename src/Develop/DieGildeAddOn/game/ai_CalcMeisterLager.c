@@ -95,7 +95,7 @@ void ai_CalcMeisterLager(char* meister)
 		ai_TradeCartCount = 0;
 		bld = *(char**) (meister + 0x16c);
 		for (cart = gm_QueryEntities(
-				 ((BUILDING_RECORD*) bld)->f_5d.s32,
+				 ((BUILDING_RECORD*) bld)->object_list_head.s32,
 				 3,
 				 6,
 				 4,

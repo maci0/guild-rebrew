@@ -137,17 +137,19 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 	kind = kind + kind * 2;
 	v18 = (int) v1 + kind * 4;
 	if (!v3) {
-		v3 = gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->f_5d.u32, 1, 4, 2);
+		v3 = gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.u32, 1, 4, 2);
 		if (v3) { /* branch-flip */
 			v3 = *(int*) (v3 + 0x14);
 		}
 		else {
-			v3 = ((BUILDING_RECORD*) buildingRecord)->f_5d.s32;
+			v3 = ((BUILDING_RECORD*) buildingRecord)->object_list_head.s32;
 		}
 	}
 	v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3, 2, 0, 0x2a, 6);
 	if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3, 2, 0, 0x116, 6), !v4)) &&
-		(v4 = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->f_5d.u32, 2, 0, 0x2a, 6), !v4)) {
+		(v4 = (OBJECT_INSTANCE*)
+			 gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.u32, 2, 0, 0x2a, 6),
+		 !v4)) {
 		return;
 	}
 	d2_DispatchTutorialInput(0x1d, v2, 0, 0);

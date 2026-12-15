@@ -26,7 +26,15 @@ unsigned short gm_RandomMod(int n);
 int gm_QueryEntities(int, int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int ai_SelectRankedCandidates(char* e, int a, int* p, int b, float r, unsigned short* out);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 
 /* ADDRESS: GOLD 0x00490340 */
 /* ADDRESS: GOLDTL 0x0048f8f0 */
@@ -42,17 +50,21 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 	t = 0;
 	b1->d = 2;
 	b1->c = q->entity_id.s32;
-	if (gm_QueryEntities(q->f_5d.s32, 2, 0, 0x204, 6) == 0)
+	if (gm_QueryEntities(q->object_list_head.s32, 2, 0, 0x204, 6) == 0) {
 		return 0;
-	h = ai_PickIdleGraveyardWorker((char *) q);
-	if (h == 0)
+	}
+	h = (int*) ai_PickIdleGraveyardWorker((int) q);
+	if (h == 0) {
 		return 0;
-	if (he_StartHandlungSearch(2, 0, 0x89, 3, q->entity_id.s32) != 0)
+	}
+	if (he_StartHandlungSearch(2, 0, 0x89, 3, q->entity_id.s32) != 0) {
 		return 0;
+	}
 	t = 0xf00500;
-	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0)
+	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0) {
 		return 0;
-	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
+	}
+	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]);
 	b2->c = p->entity_id.s32;
 	b2->a = h[1];
 	b2->d = 4;
@@ -73,9 +85,17 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		out = -1;
-		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0, 100.0f, &out);
-		if (out == -1)
+		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(
+			((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+			0,
+			f,
+			0,
+			100.0f,
+			&out
+		);
+		if (out == -1) {
 			return 0;
+		}
 		b2->b = out;
 	}
 	return 1;
