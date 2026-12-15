@@ -387,10 +387,10 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 		if (object != 0) {
 			if (((D3_OBJECT_VIEW_TL*) object)->flags2.s32 != 0 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 4 &&
 				((D3_OBJECT_VIEW_TL*) object)->art_kopie != 3 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 2) {
-				((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = 0;
+				((D3_OBJECT_VIEW_TL*) object)->pick_mask.s32 = 0;
 			}
 			else {
-				((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = -1;
+				((D3_OBJECT_VIEW_TL*) object)->pick_mask.s32 = -1;
 			}
 			if (resources != 0 && RD_DRAW(object) != 0) {
 				for (off = 0; off < 3; off++) {

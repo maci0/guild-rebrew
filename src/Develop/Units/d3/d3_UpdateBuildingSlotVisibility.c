@@ -73,7 +73,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				if (other != 0) {
 					d3_SetSubtreeVisible(record, 1);
 					((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
-					((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
+					((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
 					slot->f_18.p = record;
 					if (gm_IsRawItem(slot->type.u16) != 0) {
 						item = gm_QueryEntities((int) list, 1, 4, *entry);
@@ -129,7 +129,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			else {
 				d3_SetSubtreeVisible(record, 1);
 				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
-				((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
+				((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
 				slot->f_18.p = record;
 				if (gm_IsRawItem(slot->type.u16) != 0) {
 					item = gm_QueryEntities((int) list, 1, 4, *entry);
@@ -147,7 +147,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			d3_SetSubtreeVisible(record, 1);
 			((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
 			if (*proto != 0x1d) {
-				((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
+				((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
 			}
 			slot->f_18.p = record;
 			if (gm_IsRawItem(slot->type.u16) != 0) {
@@ -171,13 +171,13 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 					if (((int (*)(int a, void* table, void* record, int mode))
 							 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) &
 						0x4000) {
-						((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 1;
+						((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 1;
 						slot->f_18.p = record;
 						goto play_slot_upgrade_effect;
 					}
 				}
 				else {
-					((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
+					((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
 				}
 				slot->f_18.p = record;
 				goto play_slot_upgrade_effect;

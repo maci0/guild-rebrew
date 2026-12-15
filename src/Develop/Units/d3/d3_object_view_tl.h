@@ -206,7 +206,7 @@ typedef struct D3_OBJECT_VIEW_TL {
 	union {        /* +0x224 */
 		int s32;
 		unsigned int u32;
-	} unbekannt_220;
+	} pick_mask;
 } D3_OBJECT_VIEW_TL;
 #pragma pack(pop)
 

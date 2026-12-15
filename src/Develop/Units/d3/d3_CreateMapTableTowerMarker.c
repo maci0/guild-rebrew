@@ -48,7 +48,7 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 	r[0x215] |= 1;
 	((D3_OBJECT_VIEW_TL*) r)->art_kopie = 4;
 	r[0x216] = (r[0x216] & 0xfd) | 1;
-	((D3_OBJECT_VIEW_TL*) r)->unbekannt_220.s32 = 1;
+	((D3_OBJECT_VIEW_TL*) r)->pick_mask.s32 = 1;
 	d3_ApplyObjectAnimation(r, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	return r;
 }

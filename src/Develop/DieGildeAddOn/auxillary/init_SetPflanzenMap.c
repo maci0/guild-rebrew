@@ -48,7 +48,7 @@ void init_SetPflanzenMap(char* a0, int a1)
 		}
 		sprintf(b1, s_681608, s_7e1ae0, info + 2, n);
 	}
-	obj = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(b1, 0, 0);
+	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(b1, 0, 0);
 	if (obj == NULL) {
 		sprintf(b2, s_6815c8, b1);
 		ReportClientMessage(b2);
@@ -57,7 +57,7 @@ void init_SetPflanzenMap(char* a0, int a1)
 	*(char**) (a0 + 0x14) = obj;
 	sprintf(b2, s_6815c0, *(int*) a0);
 	strcat(obj, b2);
-	((D3_OBJECT_VIEW_TL*) obj)->unbekannt_220.s32 = 1;
+	((D3_OBJECT_VIEW_TL*) obj)->pick_mask.s32 = 1;
 	mat = (char*) *(int*) ADDR_6B8300;
 	if (mat == NULL) {
 		return;
