@@ -18,7 +18,13 @@ extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x0044f250 */
 /* ADDRESS: GOLDDE 0x00444e70 */
-int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int a3, int a4)
+int d3_LoadFastChunk(
+	unsigned int chunkPath,
+	unsigned int chunkName,
+	int texture_name_table,
+	int texture_name_stride,
+	int texture_name_count
+)
 {
 	D3_MESH* chunk;
 	void* inputStream;
@@ -26,7 +32,7 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 	int v11;
 	int v25;
 	int v28;
-	int v34;
+	int triangle_byte_offset;
 	unsigned int v15;
 	char v16[64];
 	char v18[64];
@@ -41,13 +47,13 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 	unsigned char v31;
 	unsigned char v32;
 	unsigned char v33;
-	unsigned char v3;
+	unsigned char uses_shared_texture_names;
 	char* v6;
-	char* s;
-	char* d;
+	char* copy_source_or_triangle_record;
+	char* name_write_cursor;
 
 	chunk = 0;
-	v3 = 0;
+	uses_shared_texture_names = 0;
 	inputStream = vfs_OpenFastChunk(chunkPath);
 	if (inputStream != 0) {
 		chunk = m_alloc(0x2a4, "d3_io_fl:LoadFastChunk(obj)");
@@ -107,10 +113,10 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 		}
 		v28 = 0;
 		v10 = v28;
-		if ((a2 != v28) && (a3 > v28) && (a4 == chunk->f_1e4)) {
-			chunk->f_1e8.s32 = a3;
-			chunk->f_200 = (void*) a2;
-			v3 = 1;
+		if ((texture_name_table != v28) && (texture_name_stride > v28) && (texture_name_count == chunk->f_1e4)) {
+			chunk->f_1e8.s32 = texture_name_stride;
+			chunk->f_200 = (void*) texture_name_table;
+			uses_shared_texture_names = 1;
 		}
 		else {
 			chunk->f_1e8.u32 = 1;
@@ -145,10 +151,10 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 				v31 = (unsigned char) (v31 << 1);
 				v32 = (v23 << 4) | v24[0];
 				if (v17[0] != 0) {
-					if (!v3) {
-						s = v17;
-						d = (char*) ((int) chunk->f_200 + v10);
-						while (*d++ = *s++)
+					if (!uses_shared_texture_names) {
+						copy_source_or_triangle_record = v17;
+						name_write_cursor = (char*) ((int) chunk->f_200 + v10);
+						while (*name_write_cursor++ = *copy_source_or_triangle_record++)
 							;
 					}
 					v6 = d3_LoadOrReuseTexture(
@@ -159,10 +165,10 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 					);
 				}
 				else if (v16[0] != 0) {
-					if (!v3) {
-						s = v16;
-						d = (char*) ((int) chunk->f_200 + v10);
-						while (*d++ = *s++)
+					if (!uses_shared_texture_names) {
+						copy_source_or_triangle_record = v16;
+						name_write_cursor = (char*) ((int) chunk->f_200 + v10);
+						while (*name_write_cursor++ = *copy_source_or_triangle_record++)
 							;
 					}
 					v6 = d3_LoadOrReuseTexture(
@@ -172,10 +178,10 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 						(unsigned char) v32
 					);
 				}
-				else if ((v18[0] != 0) && (!v3)) {
-					s = v18;
-					d = (char*) ((int) chunk->f_200 + v10);
-					while (*d++ = *s++)
+				else if ((v18[0] != 0) && (!uses_shared_texture_names)) {
+					copy_source_or_triangle_record = v18;
+					name_write_cursor = (char*) ((int) chunk->f_200 + v10);
+					while (*name_write_cursor++ = *copy_source_or_triangle_record++)
 						;
 				}
 				if (v6 != 0) {
@@ -186,14 +192,14 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 				}
 				v11 = 0;
 				if (chunk->triangleCount > 0) {
-					v34 = 0;
+					triangle_byte_offset = 0;
 					do {
-						s = (char*) (chunk->f_48 + v34);
-						if (v28 == *(int*) (s + 0x28)) {
-							*(int*) (s + 0x24) = v25;
+						copy_source_or_triangle_record = (char*) (chunk->f_48 + triangle_byte_offset);
+						if (v28 == *(int*) (copy_source_or_triangle_record + 0x28)) {
+							*(int*) (copy_source_or_triangle_record + 0x24) = v25;
 						}
 						v11 += 1;
-						v34 += 0x38;
+						triangle_byte_offset += 0x38;
 					} while (v11 < chunk->triangleCount);
 				}
 				v28 += 1;

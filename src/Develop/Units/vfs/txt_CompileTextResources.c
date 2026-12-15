@@ -14,8 +14,8 @@ extern char txt_ResourceOutputDir[];
 extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
 extern char txt_TextRecords[][0x50];
-#include "Develop/Units/vfs/txt_text_entries.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern char str_empty[];
 extern int txt_LabelCount;
 #include "Develop/Units/vfs/vfs.h"
@@ -79,16 +79,16 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	int startEntry;
 	int defineCount;
 	int v44;
-	int v50;
+	int label_table_byte_offset;
 	int starts[10];
 	char line[0xc8];
 	char msg[0x100];
 	char path[0x104];
-	char buf250[0x80];
+	char label_path_scratch[0x80];
 	char rec[10][0xc4];
-	char u140[0x14];
-	char def[0x60][0x100];
-	char inc[0x80][0x100];
+	char decimal_index_text[0x14];
+	char header_directive_lines[0x60][0x100];
+	char included_source_paths[0x80][0x100];
 
 	starts[0] = 0;
 	starts[1] = 0x14;
@@ -225,7 +225,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*q = 0;
-			strcpy(inc[fileCount++], p);
+			strcpy(included_source_paths[fileCount++], p);
 			if (fileCount > 0x80) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -239,7 +239,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (fileIndex = 0; fileIndex < fileCount; fileIndex++) {
 		strcpy(line, txt_TextSourceDir);
-		fileName = inc[fileIndex];
+		fileName = included_source_paths[fileIndex];
 		strcat(line, fileName);
 		fp = (FILE*) fopen(line, "rt");
 		if (fp == 0) {
@@ -260,7 +260,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			v10 = 0;
 			if (strstr(line, "#define") != 0) {
 				line[strlen(line) - 1] = 0;
-				sprintf(def[defineCount++], "%s\n", line);
+				sprintf(header_directive_lines[defineCount++], "%s\n", line);
 				if (defineCount > 0x60) {
 					MessageBoxA((HWND) 0, "To many defines!", "Error", 0x30);
 				}
@@ -275,7 +275,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			while (line[v10++] == ' ') {
 			}
 			v10--;
-			v50 = v18 * 0x50;
+			label_table_byte_offset = v18 * 0x50;
 			for (v14 = v10; (unsigned int) v10 < strlen(line); v10++, v14++) {
 				p = line + v10;
 				switch (line[v10]) {
@@ -312,7 +312,12 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					break;
 				case '_':
 					if (v44 != 0) {
-						sprintf(msg, "Syntax error in file %s in line %i: missing ';'", inc[fileIndex], lineNo);
+						sprintf(
+							msg,
+							"Syntax error in file %s in line %i: missing ';'",
+							included_source_paths[fileIndex],
+							lineNo
+						);
 						MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
 						m_FreeTracked(txt_TextBuffer);
 						txt_TextBuffer = 0;
@@ -325,18 +330,18 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						   line[v44] != 9) {
 						v44++;
 					}
-					memset((char*) txt_LabelNames + v50, 0, 0x50);
-					strncpy((char*) txt_LabelNames + v50, line + v10, v44 - v10);
+					memset((char*) txt_LabelNames + label_table_byte_offset, 0, 0x50);
+					strncpy((char*) txt_LabelNames + label_table_byte_offset, line + v10, v44 - v10);
 					for (k = 0; k < 8; k++) {
 						if (v14 <= starts[k]) {
 							txt_LabelDepths[v18] = k;
 							memset(rec[k], 0, 0x80);
 							starts[k] = v14;
 							starts[k + 1] = v14 + 0xa;
-							memset((char*) txt_FullLabelNames + v50, 0, 0x50);
+							memset((char*) txt_FullLabelNames + label_table_byte_offset, 0, 0x50);
 							if (k == 0) {
 								strncpy(rec[0], line + v10, v44 - v10);
-								strcpy(buf250, rec[0]);
+								strcpy(label_path_scratch, rec[0]);
 								for (q = (char*) 1; (int) q < 8; q++) {
 									starts[(int) q] = v14 + (int) q * 0xa;
 								}
@@ -345,12 +350,12 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							else {
 								strcpy(rec[k], rec[k - 1]);
 								strncat(rec[k], line + v10, v44 - v10);
-								strcpy(buf250, rec[k - 1]);
-								strcat(buf250, rec[k]);
+								strcpy(label_path_scratch, rec[k - 1]);
+								strcat(label_path_scratch, rec[k]);
 							}
-							strcpy((char*) txt_FullLabelNames + v50, rec[k]);
+							strcpy((char*) txt_FullLabelNames + label_table_byte_offset, rec[k]);
 							v18++;
-							v50 += 0x50;
+							label_table_byte_offset += 0x50;
 							if (v18 > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
 								MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
@@ -405,7 +410,12 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 						}
 						k = strlen(msg);
 						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
-							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
+							sprintf(
+								msg,
+								"String too long in file %s in line %i",
+								included_source_paths[fileIndex],
+								lineNo
+							);
 							m_FreeTracked(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
@@ -414,7 +424,12 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					}
 					else {
 						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
-							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
+							sprintf(
+								msg,
+								"String too long in file %s in line %i",
+								included_source_paths[fileIndex],
+								lineNo
+							);
 							m_FreeTracked(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
@@ -439,7 +454,12 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							msg[0] = '|';
 							strcpy(msg + 1, line + v10);
 							if (strlen(&txt_TextBuffer[txt_EntryCount * 0x4800000]) + strlen(msg) > 0xfff) {
-								sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
+								sprintf(
+									msg,
+									"String too long in file %s in line %i",
+									included_source_paths[fileIndex],
+									lineNo
+								);
 								m_FreeTracked(txt_TextBuffer);
 								txt_TextBuffer = 0;
 								return 0;
@@ -454,10 +474,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					v14--;
 					break;
 				case ';':
-					strcpy(txt_TextRecords[txt_EntryCount], (char*) txt_FullLabelNames + v50 - 0x50);
+					strcpy(
+						txt_TextRecords[txt_EntryCount],
+						(char*) txt_FullLabelNames + label_table_byte_offset - 0x50
+					);
 					strcat(txt_TextRecords[txt_EntryCount], "+");
-					itoa(txt_EntryCount - txt_LabelEntryIndices[v18 - 1], u140, 10);
-					strcat(txt_TextRecords[txt_EntryCount], u140);
+					itoa(txt_EntryCount - txt_LabelEntryIndices[v18 - 1], decimal_index_text, 10);
+					strcat(txt_TextRecords[txt_EntryCount], decimal_index_text);
 					txt_TextBufferSize++;
 					if (++txt_EntryCount > 0x4800) {
 						MessageBoxA((HWND) 0, "Zuviele Textenums!", "txt_OpenText", 0x30);
@@ -569,14 +592,14 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			strcpy(line, "#define ");
 			strcat(line, txt_FullLabelNames[v10]);
 			strcat(line, "  ");
-			itoa(txt_LabelEntryIndices[v10], u140, 10);
-			strcat(line, u140);
+			itoa(txt_LabelEntryIndices[v10], decimal_index_text, 10);
+			strcat(line, decimal_index_text);
 			strcat(line, "\n");
 			fputs(line, fp);
 		}
 	}
 	for (v10 = 0; v10 < defineCount; v10++) {
-		fputs(def[v10], fp);
+		fputs(header_directive_lines[v10], fp);
 	}
 	fclose(fp);
 
