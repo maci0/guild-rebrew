@@ -2,12 +2,19 @@ char d3_GridPointToWorld(int, int, int, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 /* ADDRESS: GOLDDE 0x00407470 */
-int ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6)
+int ch_ConvertGridPointToCharacterGrid(
+	int grid_x,
+	int grid_y,
+	int grid_z,
+	int grid_context,
+	int out_grid_x,
+	int out_grid_y
+)
 {
 	float vector[4];
 
-	if (d3_GridPointToWorld(a1, a2, a3, vector)) {
-		ch_WorldToGridCoordinates(a4, vector, a5, a6);
+	if (d3_GridPointToWorld(grid_x, grid_y, grid_z, vector)) {
+		ch_WorldToGridCoordinates((float*) grid_context, vector, (int*) out_grid_x, (int*) out_grid_y);
 		return 1;
 	}
 	return 0;

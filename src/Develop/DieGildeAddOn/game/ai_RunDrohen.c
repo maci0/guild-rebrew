@@ -1,9 +1,9 @@
-int aip_ExecDrohen(int a1, int a2, int a3);
+int aip_ExecDrohen(int a1, int unused_request, int target_request);
 
 /* ADDRESS: GOLD 0x0049d020 */
 /* ADDRESS: GOLDTL 0x0049ca60 */
 /* ADDRESS: GOLDDE 0x0048b4a0 */
-int ai_RunDrohen(int actor, int a2, int a3)
+int ai_RunDrohen(int actor, int unused_request, int target_request)
 {
-	return aip_ExecDrohen(actor, a2, a3) ? 0x28 : 0;
+	return aip_ExecDrohen(actor, unused_request, target_request) ? 0x28 : 0;
 }

@@ -1,10 +1,10 @@
 extern int d2_LoadFormDirectFlag;
 
-int d2_LoadForm(int a0, int a1, char* a2);
+int d2_LoadForm(int posX, int posY, char* formName);
 
 /* ADDRESS: GOLDTL 0x00471160 */
-int d2_LoadFormDirect(int a0, int a1, char* resource)
+int d2_LoadFormDirect(int posX, int posY, char* formName)
 {
 	d2_LoadFormDirectFlag = 1;
-	return d2_LoadForm(a0, a1, resource);
+	return d2_LoadForm(posX, posY, formName);
 }

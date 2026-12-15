@@ -39,82 +39,82 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 /* ADDRESS: GOLD 0x004f2b30 */
 /* ADDRESS: GOLDTL 0x004f4c40 */
 /* ADDRESS: GOLDDE 0x004e0d00 */
-int ls_LoadCrimeRecords(void* f)
+int ls_LoadCrimeRecords(void* stream)
 {
-	int ver;
-	unsigned int n1;
-	unsigned int n2;
-	int i;
+	int saveFormatVersion;
+	unsigned int activeCrimeCount;
+	unsigned int evidenceLinkCount;
+	int entryIndex;
 
-	n1 = 0x80;
-	n2 = 0x200;
-	if (f == 0) {
+	activeCrimeCount = 0x80;
+	evidenceLinkCount = 0x200;
+	if (stream == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&ver, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&saveFormatVersion, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ver != 0x1d) {
+	if (saveFormatVersion != 0x1d) {
 		return 0;
 	}
-	for (i = 0; i < 0x1d; i++) {
-		if (ls_ReadVfsDataChecked(&((CRIME_SLOT_STUB*) g_68ff80)[i].id, 4, 1, f) == 0) {
+	for (entryIndex = 0; entryIndex < 0x1d; entryIndex++) {
+		if (ls_ReadVfsDataChecked(&((CRIME_SLOT_STUB*) g_68ff80)[entryIndex].id, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}
-	if (ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, stream) == 0) {
 		return 0;
 	}
 	if (ls_SaveVersion >= 0x10041) {
-		if (ls_ReadVfsDataChecked(&n1, 4, 1, f) == 0) {
+		if (ls_ReadVfsDataChecked(&activeCrimeCount, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&n2, 4, 1, f) == 0) {
-			return 0;
-		}
-	}
-	for (i = 0; (unsigned int) i < n1; i++) {
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].id, 4, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(((CRIME_RECORD*) cm_CrimeRecords)[i].name, 0xe, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].a, 4, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].b, 4, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].c, 2, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].d, 1, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].e, 4, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].f, 4, 1, f) == 0) {
-			return 0;
-		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[i].g, 4, 1, f) == 0) {
+		if (ls_ReadVfsDataChecked(&evidenceLinkCount, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}
-	for (; i < 0x200; i++) {
-		((CRIME_RECORD*) cm_CrimeRecords)[i].id = -1;
-		((CRIME_RECORD*) cm_CrimeRecords)[i].a = -1;
-		((CRIME_RECORD*) cm_CrimeRecords)[i].b = -1;
-		((CRIME_RECORD*) cm_CrimeRecords)[i].c = 0;
-		((CRIME_RECORD*) cm_CrimeRecords)[i].g = 0;
+	for (entryIndex = 0; (unsigned int) entryIndex < activeCrimeCount; entryIndex++) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].id, 4, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].name, 0xe, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].a, 4, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].b, 4, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].c, 2, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].d, 1, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].e, 4, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].f, 4, 1, stream) == 0) {
+			return 0;
+		}
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].g, 4, 1, stream) == 0) {
+			return 0;
+		}
+	}
+	for (; entryIndex < 0x200; entryIndex++) {
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].id = -1;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].a = -1;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].b = -1;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].c = 0;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].g = 0;
 	}
 	memset(((CRIME_PAIR*) cm_CrimeEvidenceLinks), 0xff, 0x800 * sizeof(CRIME_PAIR));
-	for (i = 0; (unsigned int) i < n2; i++) {
-		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[i].a, 4, 1, f) == 0) {
+	for (entryIndex = 0; (unsigned int) entryIndex < evidenceLinkCount; entryIndex++) {
+		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[entryIndex].a, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[i].b, 4, 1, f) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[entryIndex].b, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}

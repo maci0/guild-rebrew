@@ -1,25 +1,25 @@
-/* Walks the stride-0x44 record array a2[4] while the count the g_6652f8
- * table holds for *a2 has entries left, and reports whether a live (non -1)
+/* Walks the stride-0x44 record array candidate_query[4] while the candidate_count the g_6652f8
+ * table holds for *candidate_query has entries left, and reports whether a live (non -1)
  * slot was reached. */
 /* ADDRESS: GOLDTL 0x004f1860 */
-int gm_HasActiveCandidateSlot(int* a1, int* a2)
+int gm_HasActiveCandidateSlot(int* a1, int* candidate_query)
 {
-	int count;
-	int i;
-	int* cursor;
+	int candidate_count;
+	int candidate_index;
+	int* candidate_record;
 
-	i = 0;
-	count = *(int*) (0x6652f8 + *a2 * 4);
-	if (count <= 0) {
+	candidate_index = 0;
+	candidate_count = *(int*) (0x6652f8 + *candidate_query * 4);
+	if (candidate_count <= 0) {
 		return 0;
 	}
-	cursor = (int*) a2[4];
+	candidate_record = (int*) candidate_query[4];
 	do {
-		if (*cursor != -1) {
+		if (*candidate_record != -1) {
 			return 1;
 		}
-		i++;
-		cursor = (int*) ((char*) cursor + 0x44);
-	} while (i < count);
+		candidate_index++;
+		candidate_record = (int*) ((char*) candidate_record + 0x44);
+	} while (candidate_index < candidate_count);
 	return 0;
 }

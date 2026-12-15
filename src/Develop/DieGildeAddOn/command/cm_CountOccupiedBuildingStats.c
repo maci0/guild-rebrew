@@ -3,23 +3,23 @@ int cm_GetBuildingStatCount(char*);
 /* ADDRESS: GOLDDE 0x004dd610 */
 int cm_CountOccupiedBuildingStats(char* building)
 {
-	int n;
-	int c;
-	char* p;
+	int stat_count;
+	int occupied_count;
+	char* stat_entry;
 
-	n = cm_GetBuildingStatCount(building);
-	c = 0;
-	if (n == 0) {
+	stat_count = cm_GetBuildingStatCount(building);
+	occupied_count = 0;
+	if (stat_count == 0) {
 		return 0;
 	}
-	if (n > 0) {
-		p = *(char**) (*(char**) (building + 0x65) + 0x20);
+	if (stat_count > 0) {
+		stat_entry = *(char**) (*(char**) (building + 0x65) + 0x20);
 		do {
-			if (*(int*) p != -1) {
-				c++;
+			if (*(int*) stat_entry != -1) {
+				occupied_count++;
 			}
-			p += 0x44;
-		} while (--n != 0);
+			stat_entry += 0x44;
+		} while (--stat_count != 0);
 	}
-	return c;
+	return occupied_count;
 }

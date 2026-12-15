@@ -33,7 +33,7 @@ short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char
    header and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047a450 */
 /* ADDRESS: GOLDTL 0x00477ae0 */
-unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixels, char a5, int stride)
+unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixels, char spriteMode, int stride)
 {
 	unsigned int* v6;
 	unsigned int* v8;
@@ -115,7 +115,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 		*v6 += ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3;
 	}
 	((SHP_SHAPE_HEADER*) v6)->f_2a.u32 = 0;
-	*((char*) v6 + 0xd) = a5;
+	*((char*) v6 + 0xd) = spriteMode;
 	((SHP_SHAPE_HEADER*) v6)->f_26.u32 = 0xffffffff;
 	v8 = m_alloc(*v6, str_shp_t_ShapeHeader);
 	memcpy(v8, v6, *v6);

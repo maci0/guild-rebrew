@@ -5,7 +5,7 @@
 /* ADDRESS: GOLD 0x0049d4a0 */
 /* ADDRESS: GOLDTL 0x0049cee0 */
 /* ADDRESS: GOLDDE 0x0048b920 */
-int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7)
+int ai_ScoreBeleidigen(float* o1, float* o2, int method_index, char* entity, int skip, int a6, int a7)
 {
 	GM_LAW_ENTRY st;
 
@@ -18,7 +18,7 @@ int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, 
 	*o2 = 0;
 	gm_GetLawEntry(4, &st);
 	if (st.value) {
-		return ai_ComputeActionScore(o1, o2, a3, e, &st);
+		return ai_ComputeActionScore(o1, o2, method_index, entity, &st);
 	}
-	return ai_ComputeBaseActionScore(o1, o2, a3, e, 0, (void*) a6, (void*) a7);
+	return ai_ComputeBaseActionScore(o1, o2, method_index, entity, 0, (void*) a6, (void*) a7);
 }

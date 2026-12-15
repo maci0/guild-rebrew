@@ -12,7 +12,7 @@ extern int srv_Init(void);
 #define SERVER_THREAD_RET int
 #define SERVER_THREAD_CC WINAPI
 #endif
-extern SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* param);
+extern SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter);
 
 /* Global Initialization */
 /* The prototype changes MSVC 6 register allocation in spiel.c. */

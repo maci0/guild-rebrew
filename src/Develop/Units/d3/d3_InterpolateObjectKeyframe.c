@@ -17,8 +17,8 @@ char d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float 
 	unsigned int i;
 	char* dst;
 	int flag;
-	int v4;
-	int v5;
+	int firstFrameValuePresent;
+	int nextFrameValuePresent;
 
 	if (interpObj == 0 || keyIndex >= 7 || !(keyFraction >= 0.0f) || !(keyFraction <= 1.0f) ||
 		*(int*) (interpObj + 0x218) < 5 || (keyframes = *(char**) (interpObj + 0x1e8)) == 0) {
@@ -40,28 +40,28 @@ char d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float 
 	flag = (*(float*) (keyframes + 0x24 + ((idx - 1) % 7) * 0x38) != 0.0f) || (*(int*) (interpObj + 0x218) == 8);
 	firstFrame = keyframes + idx * 0x38;
 	if (*(float*) (firstFrame + 0x24) != 0.0f || *(int*) (interpObj + 0x218) == 8) {
-		v4 = 1;
+		firstFrameValuePresent = 1;
 	}
 	else {
-		v4 = 0;
+		firstFrameValuePresent = 0;
 	}
 	nextFrame = keyframes + idx2 * 0x38;
 	if (*(float*) (nextFrame + 0x24) != 0.0f || *(int*) (interpObj + 0x218) == 8) {
-		v5 = 1;
+		nextFrameValuePresent = 1;
 	}
 	else {
-		v5 = 0;
+		nextFrameValuePresent = 0;
 	}
-	if (flag && v4 && v5) {
+	if (flag && firstFrameValuePresent && nextFrameValuePresent) {
 		*(float*) (interpObj + 0x94) =
 			(*(float*) (nextFrame + 0x24) - *(float*) (firstFrame + 0x24)) * t + *(float*) (firstFrame + 0x24);
 		goto L;
 	}
-	if (v4 && t < 0.5f) {
+	if (firstFrameValuePresent && t < 0.5f) {
 		*(int*) (interpObj + 0x94) = *(int*) (firstFrame + 0x24);
 		goto L;
 	}
-	if (v5 && t >= 0.5f) {
+	if (nextFrameValuePresent && t >= 0.5f) {
 		*(int*) (interpObj + 0x94) = *(int*) (nextFrame + 0x24);
 	}
 	else {

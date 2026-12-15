@@ -5,21 +5,21 @@ int ai_FireCannonVolley(char* actor, char* cannon);
 /* ADDRESS: GOLD 0x0048f1d0 */
 /* ADDRESS: GOLDTL 0x0048e780 */
 /* ADDRESS: GOLDDE 0x0047d650 */
-int ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry)
+int ai_RunCannonTower(int actor, char* cannon_entry, char* secondary_entry)
 {
-	int firstEntity;
-	int secondEntity;
+	int cannon;
+	int secondary_entity;
 
-	if (firstEntry[0] != 4 || secondEntry[0] != 4) {
+	if (cannon_entry[0] != 4 || secondary_entry[0] != 4) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&firstEntity), 0, 0, *(int*) (firstEntry + 4));
-	if (!firstEntity) {
+	gm_ResolveEntityById((void**) (&cannon), 0, 0, *(int*) (cannon_entry + 4));
+	if (!cannon) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) (&secondEntity), 0, 0, *(int*) (secondEntry + 4));
-	if (!secondEntity) {
+	gm_ResolveEntityById((void**) (&secondary_entity), 0, 0, *(int*) (secondary_entry + 4));
+	if (!secondary_entity) {
 		return 0;
 	}
-	return ai_FireCannonVolley((char*) a1, (char*) firstEntity) ? 0x42 : 0;
+	return ai_FireCannonVolley((char*) actor, (char*) cannon) ? 0x42 : 0;
 }

@@ -48,18 +48,18 @@ extern int lb_NetSessionStartYear;
 /* ADDRESS: GOLD 0x00532ae0 */
 int ls_LoadNetworkSaveHeader(void)
 {
-	char hdr[0xfc];
-	char path[0x104];
-	void* f;
-	unsigned int i;
-	char c;
+	char saveHeader[0xfc];
+	char networkSavePath[0x104];
+	void* saveStream;
+	unsigned int nameOffset;
+	char currentCharacter;
 
 	if (d2_RunLoadNetworkGameDialog()) {
-		sprintf(path, str_gamedata_network_s_SAV, ls_NetworkSavePath);
-		f = vfs_Tfopen(path, str_rb, vfs_RootDir);
-		if (f != 0) {
-			ls_LoadSavegameHeader(f, hdr);
-			gm_PlayerCount = hdr[0x31];
+		sprintf(networkSavePath, str_gamedata_network_s_SAV, ls_NetworkSavePath);
+		saveStream = vfs_Tfopen(networkSavePath, str_rb, vfs_RootDir);
+		if (saveStream != 0) {
+			ls_LoadSavegameHeader(saveStream, saveHeader);
+			gm_PlayerCount = saveHeader[0x31];
 			memcpy(nt_IniHostName, str_127_0_0_1, 10);
 			gm_ClientModeFlags |= 0x50;
 			nt_LocalSessionInfo.mode = gm_PlayerCount;
@@ -67,41 +67,41 @@ int ls_LoadNetworkSaveHeader(void)
 			nt_LocalSessionInfo.a = 1;
 			nt_LocalSessionInfo.b = 4;
 			nt_LocalSessionInfo.port = nt_ServerPort;
-			i = 0;
+			nameOffset = 0;
 			do {
-				c = hdr[5 + i];
-				nt_LocalSessionInfo.name[i] = c;
-				i++;
-			} while (c != 0);
-			i = 0;
+				currentCharacter = saveHeader[5 + nameOffset];
+				nt_LocalSessionInfo.name[nameOffset] = currentCharacter;
+				nameOffset++;
+			} while (currentCharacter != 0);
+			nameOffset = 0;
 			do {
-				c = ls_NetworkSavePath[i];
-				nt_LocalSessionInfo.rest[i] = c;
-				i++;
-			} while (c != 0);
-			memcpy(nt_LocalSessionInfo.rest + 0x20, hdr + 0x78, 0x20);
+				currentCharacter = ls_NetworkSavePath[nameOffset];
+				nt_LocalSessionInfo.rest[nameOffset] = currentCharacter;
+				nameOffset++;
+			} while (currentCharacter != 0);
+			memcpy(nt_LocalSessionInfo.rest + 0x20, saveHeader + 0x78, 0x20);
 			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
 			memset(lb_SavedPlayerFirstName, 0, 0x30);
 			nt_PublishedSessionSlot.x = 0x7f;
-			lb_NetSessionFlags = *(int*) (hdr + 0x60) & 0xff;
-			lb_NetSessionDifficulty = *(int*) (hdr + 0x6c) & 0xff;
-			i = 0;
+			lb_NetSessionFlags = *(int*) (saveHeader + 0x60) & 0xff;
+			lb_NetSessionDifficulty = *(int*) (saveHeader + 0x6c) & 0xff;
+			nameOffset = 0;
 			do {
-				c = hdr[0x40 + i];
-				lb_SavedPlayerFirstName[i] = c;
-				i++;
-			} while (c != 0);
-			if (*(int*) hdr >= 0x10054) {
-				i = 0;
+				currentCharacter = saveHeader[0x40 + nameOffset];
+				lb_SavedPlayerFirstName[nameOffset] = currentCharacter;
+				nameOffset++;
+			} while (currentCharacter != 0);
+			if (*(int*) saveHeader >= 0x10054) {
+				nameOffset = 0;
 				do {
-					c = hdr[0x50 + i];
-					lb_SavedPlayerLastName[i] = c;
-					i++;
-				} while (c != 0);
-				lb_NetSessionMapOrSpeed = *(int*) (hdr + 0x63) & 0xff;
-				lb_NetSessionStartYear = *(int*) (hdr + 0x64);
+					currentCharacter = saveHeader[0x50 + nameOffset];
+					lb_SavedPlayerLastName[nameOffset] = currentCharacter;
+					nameOffset++;
+				} while (currentCharacter != 0);
+				lb_NetSessionMapOrSpeed = *(int*) (saveHeader + 0x63) & 0xff;
+				lb_NetSessionStartYear = *(int*) (saveHeader + 0x64);
 			}
-			CloseVfsStream(f);
+			CloseVfsStream(saveStream);
 			return 1;
 		}
 	}

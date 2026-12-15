@@ -7,17 +7,17 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 /* ADDRESS: GOLDDE 0x004bac80 */
 int cm_ExDestroyEntityCharacter(char* packet, char* reply)
 {
-	ENTITY_SLOT* e;
+	ENTITY_SLOT* entity_slot;
 
 	if (reply != 0) {
 		reply[0] = 2;
 		reply[1] = 0;
 		*(int*) (reply + 6) = 0;
 	}
-	e = gm_LookupEntityRecordById(*(int*) (packet + 0x10));
-	if (e != 0 && e->f_184.p != 0) {
-		ch_DestroyCharacter(e->f_184.p);
-		e->f_184.p = 0;
+	entity_slot = gm_LookupEntityRecordById(*(int*) (packet + 0x10));
+	if (entity_slot != 0 && entity_slot->f_184.p != 0) {
+		ch_DestroyCharacter(entity_slot->f_184.p);
+		entity_slot->f_184.p = 0;
 		if (reply != 0) {
 			reply[0] = 1;
 		}

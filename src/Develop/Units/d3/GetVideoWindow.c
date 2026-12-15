@@ -3,11 +3,11 @@ VIDEO_LIST_NODE* FindVideoById(int);
 
 int GetVideoWindow(int id)
 {
-	VIDEO_LIST_NODE* p;
+	VIDEO_LIST_NODE* videoNode;
 
-	p = FindVideoById(id);
-	if (p != 0) {
-		return (int) p->f_114;
+	videoNode = FindVideoById(id);
+	if (videoNode != 0) {
+		return (int) videoNode->f_114;
 	}
 	return 0;
 }

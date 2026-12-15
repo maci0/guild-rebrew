@@ -9,16 +9,23 @@ extern int(__stdcall* imp_sendto)(int, int, int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00401cb0 */
-void nt_SendBroadcast(int buf, int len)
+void nt_SendBroadcast(int packetBuffer, int packetLength)
 {
-	int h;
+	int socketHandle;
 
-	h = nt_BroadcastSocket;
-	if (h != -1) {
+	socketHandle = nt_BroadcastSocket;
+	if (socketHandle != -1) {
 #if defined(REBREW_SERVERDE)
-		sendto(h, (const char*) buf, len, 0, (struct sockaddr*) &nt_BroadcastAddr, sizeof(nt_BroadcastAddr));
+		sendto(
+			socketHandle,
+			(const char*) packetBuffer,
+			packetLength,
+			0,
+			(struct sockaddr*) &nt_BroadcastAddr,
+			sizeof(nt_BroadcastAddr)
+		);
 #else
-		imp_sendto(h, buf, len, 0, (int) &nt_BroadcastAddr, 0x10);
+		imp_sendto(socketHandle, packetBuffer, packetLength, 0, (int) &nt_BroadcastAddr, 0x10);
 #endif
 	}
 }

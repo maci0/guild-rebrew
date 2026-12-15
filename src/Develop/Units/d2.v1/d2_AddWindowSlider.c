@@ -13,7 +13,7 @@ typedef struct D2_SLIDER_WIN {
 } D2_SLIDER_WIN;
 
 void ReportClientMessage(const char* msg);
-int d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
+int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 void d2_AddWindowChild(int child, int win_id);
 
 #if defined(REBREW_GOLD)
@@ -22,15 +22,15 @@ void d2_AddWindowChild(int child, int win_id);
 extern char d2_Windows[];
 #endif
 /* ADDRESS: GOLD 0x0046a950 */
-int d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id)
+int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId)
 {
 	D2_SLIDER_WIN* win;
 	int id;
 
-	if (win_id < 0 || win_id > 0x60) {
+	if (windowId < 0 || windowId > 0x60) {
 		return -1;
 	}
-	win = &((D2_SLIDER_WIN*) d2_Windows)[win_id];
+	win = &((D2_SLIDER_WIN*) d2_Windows)[windowId];
 	if (win->active == 0) {
 		return -1;
 	}
@@ -38,7 +38,7 @@ int d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int
 		ReportClientMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
-	id = d2_CreateValueGauge(win->x + x, win->y - win->base + y, a3, a4, a5, a6, a7);
-	d2_AddWindowChild(id, win_id);
+	id = d2_CreateValueGauge(win->x + x, win->y - win->base + y, barLength, value, maxValue, resourceId, flags);
+	d2_AddWindowChild(id, windowId);
 	return id;
 }

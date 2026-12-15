@@ -6,18 +6,18 @@ CUTSCENE_RECORD* cut_FindCutsceneById(int);
 /* ADDRESS: GOLDDE 0x004bb490 */
 int cm_ExSetCutsceneState(char* request, char* result)
 {
-	CUTSCENE_RECORD* p;
+	CUTSCENE_RECORD* cutscene_record;
 
 	if (result != 0) {
 		result[0] = 2;
 		result[1] = 0;
 		*(int*) (result + 6) = 0;
 	}
-	p = cut_FindCutsceneById(*(int*) (request + 0x10));
-	if (p == 0) {
+	cutscene_record = cut_FindCutsceneById(*(int*) (request + 0x10));
+	if (cutscene_record == 0) {
 		return 1;
 	}
-	p->f_c = *(int*) (request + 0x14);
+	cutscene_record->f_c = *(int*) (request + 0x14);
 	if (result != 0) {
 		*result = 1;
 	}

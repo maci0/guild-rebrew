@@ -38,20 +38,20 @@ __declspec(dllimport) int __stdcall closesocket(int);
 int nt_ListenForServerAnnouncements(unsigned short port, unsigned long timeout, Host* hosts, int max)
 {
 	char wsa[0x190];
-	char buf[0x100];
+	char announcementPacket[0x100];
 	SockAddr from;
 	SockAddr local;
-	unsigned long start;
-	int fromlen;
-	unsigned long nb;
-	int s;
-	int count;
-	int i;
-	Host* h;
+	unsigned long startTick;
+	int peerAddressLength;
+	unsigned long nonBlockingMode;
+	int socketHandle;
+	int hostCount;
+	int hostIndex;
+	Host* nextHostSlot;
 
-	nb = 1;
-	start = timeGetTime();
-	count = 0;
+	nonBlockingMode = 1;
+	startTick = timeGetTime();
+	hostCount = 0;
 	if (max <= 0) {
 		return -2;
 	}
@@ -86,53 +86,53 @@ int nt_ListenForServerAnnouncements(unsigned short port, unsigned long timeout, 
 	local.family = 2;
 	local.addr = 0;
 	local.port = htons(port);
-	s = socket(2, 2, 0);
-	if (s == -1) {
+	socketHandle = socket(2, 2, 0);
+	if (socketHandle == -1) {
 		WSACleanup();
 		return -1;
 	}
-	if (bind(s, &local, 0x10) == -1) {
+	if (bind(socketHandle, &local, 0x10) == -1) {
 		WSACleanup();
 		return -1;
 	}
-	if (ioctlsocket(s, 0x8004667e, &nb) == -1) {
+	if (ioctlsocket(socketHandle, 0x8004667e, &nonBlockingMode) == -1) {
 		WSACleanup();
 		return -1;
 	}
-	h = hosts;
-	while (timeGetTime() - start < timeout && count < max) {
-		fromlen = 0x10;
-		if ((unsigned int) recvfrom(s, buf, 0x100, 0, &from, &fromlen) < 6) {
+	nextHostSlot = hosts;
+	while (timeGetTime() - startTick < timeout && hostCount < max) {
+		peerAddressLength = 0x10;
+		if ((unsigned int) recvfrom(socketHandle, announcementPacket, 0x100, 0, &from, &peerAddressLength) < 6) {
 			continue;
 		}
-		if (*(short*) (buf + 4) != 0x6a) {
+		if (*(short*) (announcementPacket + 4) != 0x6a) {
 			continue;
 		}
-		if (*(short*) (buf + 2) != 1 && *(short*) (buf + 2) != 4) {
+		if (*(short*) (announcementPacket + 2) != 1 && *(short*) (announcementPacket + 2) != 4) {
 			continue;
 		}
-		if (*(short*) buf != 1) {
+		if (*(short*) announcementPacket != 1) {
 			continue;
 		}
-		for (i = 0; i < count; i++) {
-			if (strcmp(hosts[i].name, inet_ntoa(from.addr)) == 0) {
+		for (hostIndex = 0; hostIndex < hostCount; hostIndex++) {
+			if (strcmp(hosts[hostIndex].name, inet_ntoa(from.addr)) == 0) {
 				goto next;
 			}
 		}
-		strcpy(h->name, inet_ntoa(from.addr));
-		if (*(short*) (buf + 2) == 1) {
-			memcpy(h->info, buf, 0x2a);
-			h->size = 0x3f;
+		strcpy(nextHostSlot->name, inet_ntoa(from.addr));
+		if (*(short*) (announcementPacket + 2) == 1) {
+			memcpy(nextHostSlot->info, announcementPacket, 0x2a);
+			nextHostSlot->size = 0x3f;
 		}
 		else {
-			memcpy(h->info, buf, 0x6a);
-			h->size = 0x7f;
+			memcpy(nextHostSlot->info, announcementPacket, 0x6a);
+			nextHostSlot->size = 0x7f;
 		}
-		count++;
-		h++;
+		hostCount++;
+		nextHostSlot++;
 	next:;
 	}
-	closesocket(s);
+	closesocket(socketHandle);
 	WSACleanup();
-	return count;
+	return hostCount;
 }

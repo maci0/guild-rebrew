@@ -23,8 +23,8 @@ int nt_ConnectToHost(char* host, int port)
 	struct NtConnectLocals l;
 	SOCKET sock;
 	struct hostent* resolved;
-	int i;
-	int ready;
+	int pollAttempt;
+	int writableCount;
 	int(WINAPI * setopt)(SOCKET, int, int, const char*, int);
 	int(WINAPI * getopt)(SOCKET, int, int, char*, int*);
 	int(WINAPI * waitwrite)(int, fd_set*, fd_set*, fd_set*, const struct timeval*);
@@ -90,19 +90,19 @@ int nt_ConnectToHost(char* host, int port)
 	}
 
 	waitwrite = select;
-	i = 0;
+	pollAttempt = 0;
 	l.timeout.tv_sec = 0;
 	l.timeout.tv_usec = 500000;
 poll:
 	l.writable.fd_array[0] = sock;
 	l.writable.fd_count = 1;
-	ready = waitwrite(1, 0, &l.writable, 0, &l.timeout);
-	if (ready == -1) {
+	writableCount = waitwrite(1, 0, &l.writable, 0, &l.timeout);
+	if (writableCount == -1) {
 		goto report;
 	}
-	if (ready == 0) {
-		i++;
-		if (i < 16) {
+	if (writableCount == 0) {
+		pollAttempt++;
+		if (pollAttempt < 16) {
 			goto poll;
 		}
 		goto report;

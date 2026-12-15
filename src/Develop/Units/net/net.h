@@ -10,7 +10,7 @@ extern unsigned int nt_ReceivedPacketCount;
 extern unsigned int nt_ReceivedBytes;
 extern unsigned int nt_SentPacketCount;
 extern unsigned int nt_SentBytes;
-void nt_SendBroadcast(int buf, int len);
+void nt_SendBroadcast(int packetBuffer, int packetLength);
 #ifndef REBREW_SERVER
 int nt_FlushSend(void);
 #endif
@@ -46,7 +46,7 @@ void nt_CloseClientConnection(void);
 void nt_FormatPacketStats(void);
 extern char nt_IniHostName[128];
 extern unsigned int nt_LocalShardIndex;
-void nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag);
+void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived);
 void nt_ReportWinsockError(int err_code);
 void nt_ResetPacketStats(void);
 extern int nt_WsaInitialized;

@@ -2,26 +2,26 @@
 
 /* ADDRESS: GOLDTL 0x00405180 */
 /* ADDRESS: GOLDDE 0x00404590 */
-void ch_ValidateActionLinks(void* a1, void* a2)
+void ch_ValidateActionLinks(void* owner, void* action)
 {
-	void* p;
-	void* q;
+	void* action_cursor;
+	void* neighbor_action;
 
-	if (a2 != *(void**) ((char*) a1 + 0x128)) {
-		if (*(int*) ((char*) a2 + 0x24) == 0) {
+	if (action != *(void**) ((char*) owner + 0x128)) {
+		if (*(int*) ((char*) action + 0x24) == 0) {
 			__asm { int 3 }
 		}
-		q = *(void**) ((char*) a2 + 0x28);
-		if (q != 0 && *(void**) ((char*) q + 0x24) != a2) {
+		neighbor_action = *(void**) ((char*) action + 0x28);
+		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x24) != action) {
 			__asm { int 3 }
 		}
 	}
-	p = *(void**) ((char*) a1 + 0x128);
-	while (p != 0) {
-		q = *(void**) ((char*) p + 0x28);
-		if (q != 0 && *(void**) ((char*) q + 0x14) != a1) {
+	action_cursor = *(void**) ((char*) owner + 0x128);
+	while (action_cursor != 0) {
+		neighbor_action = *(void**) ((char*) action_cursor + 0x28);
+		if (neighbor_action != 0 && *(void**) ((char*) neighbor_action + 0x14) != owner) {
 			__asm { int 3 }
 		}
-		p = *(void**) ((char*) p + 0x28);
+		action_cursor = *(void**) ((char*) action_cursor + 0x28);
 	}
 }

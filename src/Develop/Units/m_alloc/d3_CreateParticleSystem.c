@@ -8,7 +8,14 @@ void d3_LoadTextureSurfaceTl(int h);
 
 /* ADDRESS: GOLDTL 0x004524e0 */
 /* ADDRESS: GOLDDE 0x00447d90 */
-char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, float a3, int a4, int a5)
+char* d3_CreateParticleSystem(
+	unsigned int entryCount,
+	char* assetName,
+	int textureFlags,
+	float particleParameter,
+	int a4,
+	int a5
+)
 {
 	D3_PARTICLE_SYSTEM* s;
 	int stamp;
@@ -16,15 +23,15 @@ char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, 
 	int i;
 
 	s = 0;
-	if (a3 > 0.0 && entryCount > 0) {
-		assetHandle = d3_LoadOrReuseTexture(assetName, a2, 0, 0);
+	if (particleParameter > 0.0 && entryCount > 0) {
+		assetHandle = d3_LoadOrReuseTexture(assetName, textureFlags, 0, 0);
 		if (assetHandle != 0) {
 			d3_LoadTextureSurfaceTl(assetHandle);
 			s = m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_dc = assetHandle;
 			i = (assetHandle - (int) d3_TextureBank) / 0x70;
 			s->f_d8.s32 = entryCount;
-			s->f_e4.f32 = a3;
+			s->f_e4.f32 = particleParameter;
 			s->f_e0 = i;
 			s->f_310 = a5;
 			s->f_28.p = m_alloc(s->f_d8.u32 * 0x54, "d3_par:Particles");

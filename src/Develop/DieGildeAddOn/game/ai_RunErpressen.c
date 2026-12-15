@@ -3,7 +3,7 @@
 /* ADDRESS: GOLD 0x0049d720 */
 /* ADDRESS: GOLDTL 0x0049d160 */
 /* ADDRESS: GOLDDE 0x0048bba0 */
-int ai_RunErpressen(int a1, int a2, int a3)
+int ai_RunErpressen(int actor, int request, int context)
 {
-	return ai_DispatchPrivilege(a1, a2, a3) ? 0x2c : 0;
+	return ai_DispatchPrivilege((unsigned short*) actor, (char*) request, (char*) context) ? 0x2c : 0;
 }

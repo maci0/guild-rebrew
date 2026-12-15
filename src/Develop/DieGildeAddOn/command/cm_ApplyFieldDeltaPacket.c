@@ -6,63 +6,68 @@
 /* ADDRESS: GOLDTL 0x004c8a30 */
 int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
 {
-	char* a;
-	char* b;
-	int v;
+	char* object_record;
+	char* entity_slot;
+	int resolved_entity_id;
 	unsigned int i;
-	unsigned char* p;
+	unsigned char* field_descriptor;
 	char* base;
-	char* dst;
+	char* destination;
 	int type;
-	int n;
-	unsigned int k;
-	unsigned int off;
+	int value_count;
+	unsigned int value_index;
+	unsigned int field_offset;
 
-	v = cm_ResolveSpecialEntityId(msg, *(int*) (msg + 0x10));
+	resolved_entity_id = cm_ResolveSpecialEntityId((int) msg, *(int*) (msg + 0x10));
 	{
-		char* x;
+		char* building_record;
 
-		if (gm_ResolveEntityById((void**) (&x), (void**) (&a), (void**) (&b), v) == 0) {
+		if (gm_ResolveEntityById(
+				(void**) (&building_record),
+				(void**) (&object_record),
+				(void**) (&entity_slot),
+				resolved_entity_id
+			) == 0) {
 			return 1;
 		}
-		*(int*) (msg + 0x10) = v;
-		if (x != 0) {
-			base = x;
+		*(int*) (msg + 0x10) = resolved_entity_id;
+		if (building_record != 0) {
+			base = building_record;
 		}
-		else if (a != 0) {
-			base = a;
+		else if (object_record != 0) {
+			base = object_record;
 		}
 		else {
-			base = b;
+			base = entity_slot;
 		}
 	}
-	p = msg + 0x15;
+	field_descriptor = msg + 0x15;
 	for (i = 0; i < msg[0x14]; i++) {
-		type = (signed char) *p++;
-		n = (signed char) *p++;
-		off = *(unsigned short*) p;
-		p += 2;
-		dst = base + off;
+		type = (signed char) *field_descriptor++;
+		value_count = (signed char) *field_descriptor++;
+		field_offset = *(unsigned short*) field_descriptor;
+		field_descriptor += 2;
+		destination = base + field_offset;
 		switch (type) {
 		case 1:
-			for (k = 0; k < (unsigned int) n; k++) {
-				*dst += *p;
-				p++;
-				dst++;
+			for (value_index = 0; value_index < (unsigned int) value_count; value_index++) {
+				*destination += *field_descriptor;
+				field_descriptor++;
+				destination++;
 			}
 			break;
 		case 2:
-			for (k = 0; k < (unsigned int) n; k++) {
-				*(short*) dst += *(short*) p;
-				p += 2;
-				dst += 2;
+			for (value_index = 0; value_index < (unsigned int) value_count; value_index++) {
+				*(short*) destination += *(short*) field_descriptor;
+				field_descriptor += 2;
+				destination += 2;
 			}
 			break;
 		case 4:
-			for (k = 0; k < (unsigned int) n; k++) {
-				*(int*) dst += *(int*) p;
-				p += 4;
-				dst += 4;
+			for (value_index = 0; value_index < (unsigned int) value_count; value_index++) {
+				*(int*) destination += *(int*) field_descriptor;
+				field_descriptor += 4;
+				destination += 4;
 			}
 			break;
 		}

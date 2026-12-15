@@ -18,7 +18,7 @@ extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x0044f250 */
 /* ADDRESS: GOLDDE 0x00444e70 */
-int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
+int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int a3, int a4)
 {
 	D3_MESH* chunk;
 	void* inputStream;
@@ -48,10 +48,10 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 
 	chunk = 0;
 	v3 = 0;
-	inputStream = vfs_OpenFastChunk(a0);
+	inputStream = vfs_OpenFastChunk(chunkPath);
 	if (inputStream != 0) {
 		chunk = m_alloc(0x2a4, "d3_io_fl:LoadFastChunk(obj)");
-		strncpy((char*) chunk, (char*) a1, 0x3f);
+		strncpy((char*) chunk, (char*) chunkName, 0x3f);
 		vfs_ReadDwordTL(inputStream, ((unsigned char*) chunk) + 0x1e4);
 		vfs_ReadDwordTL(inputStream, ((unsigned char*) chunk) + 0x44);
 		vfs_ReadDwordTL(inputStream, ((unsigned char*) chunk) + 0x4c);

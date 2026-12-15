@@ -1,12 +1,12 @@
 extern volatile int gm_GameTicks;
 
 #include "Develop/Units/Msx/msx.h"
-int sb_LoadEntry(int a0, int* a1);
+int sb_LoadEntry(int bankHandle, int* sampleRecord);
 int rand(void);
-void msx_SetSampleVolume(int a0, int a1);
-void msx_SetSamplePan(int a0, int a1);
-void msx_SetSampleLoopCount(int a0, int a1);
-void msx_StartSample(int a0);
+void msx_SetSampleVolume(int sampleHandle, int volume);
+void msx_SetSamplePan(int sampleHandle, int pan);
+void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
+void msx_StartSample(int sampleHandle);
 
 #if defined(REBREW_GOLD)
 #include "msx_handle_ops.h"
@@ -20,76 +20,77 @@ void msx_StartSample(int a0);
 
 /* Inferred name: configures and starts an allocated voice. */
 /* ADDRESS: GOLD 0x00427110 */
-int sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
+int sb_InitializeVoicePlayback(int* voice, int fadeIn, int loopLimit)
 {
 	int result;
-	char* ent;
-	int* p2;
-	char* entry;
-	unsigned char type;
-	int v;
-	int index;
-	int stamp;
+	char* sampleRecord;
+	int* sampleGroup;
+	char* sampleEntry;
+	unsigned char sampleType;
+	int bankHandle;
+	int fileExtension;
+	int sampleIndex;
+	int startTick;
 
 	result = 0;
 	if (sb_WaveDriver == 0) {
 		return 0;
 	}
-	ent = (char*) voice[1];
-	if (*(int*) (ent + 0x38) == 0) {
-		v = sb_FindSampleBank((int*) ent);
-		if (v == 0) {
+	sampleRecord = (char*) voice[1];
+	if (*(int*) (sampleRecord + 0x38) == 0) {
+		bankHandle = (int) sb_FindSampleBank(sampleRecord);
+		if (bankHandle == 0) {
 			result = -1;
 			goto done;
 		}
-		result = sb_LoadEntry(v, (int*) ent);
+		result = sb_LoadEntry(bankHandle, (int*) sampleRecord);
 		if (result != 0) {
 			goto done;
 		}
 	}
-	ent = (char*) voice[1];
-	type = *(unsigned char*) (ent + 0x36);
-	if (type == 1) {
-		entry = (char*) *(int*) (ent + 0x38);
+	sampleRecord = (char*) voice[1];
+	sampleType = *(unsigned char*) (sampleRecord + 0x36);
+	if (sampleType == 1) {
+		sampleEntry = (char*) *(int*) (sampleRecord + 0x38);
 	}
-	else if (type == 2) {
-		p2 = (int*) *(int*) (ent + 0x38);
+	else if (sampleType == 2) {
+		sampleGroup = (int*) *(int*) (sampleRecord + 0x38);
 		if ((*(unsigned char*) ((char*) voice + 0x14) & 4) != 0) {
-			index = voice[8];
+			sampleIndex = voice[8];
 		}
 		else {
-			index = rand() % p2[0];
+			sampleIndex = rand() % sampleGroup[0];
 		}
-		entry = (char*) (index * 0xc + p2[1]);
+		sampleEntry = (char*) (sampleIndex * 0xc + sampleGroup[1]);
 	}
 	else {
 		result = -1;
 		goto done;
 	}
-	type = *(unsigned char*) entry;
-	if (type == 1) {
+	sampleType = *(unsigned char*) sampleEntry;
+	if (sampleType == 1) {
 #if defined(REBREW_GOLD)
-		v = 0x5f8310;
+		fileExtension = 0x5f8310;
 #else
-		v = 0x678fb8;
+		fileExtension = 0x678fb8;
 #endif
 	}
-	else if (type == 2) {
+	else if (sampleType == 2) {
 #if defined(REBREW_GOLD)
-		v = 0x5f8308;
+		fileExtension = 0x5f8308;
 #else
-		v = 0x678fb0;
+		fileExtension = 0x678fb0;
 #endif
 	}
 	else {
 		result = -1;
 		goto done;
 	}
-	if (msx_SetSampleData(*voice, v, *(int*) (entry + 8), *(int*) (entry + 4)) == -1) {
+	if (msx_SetSampleData(*voice, fileExtension, *(int*) (sampleEntry + 8), *(int*) (sampleEntry + 4)) == -1) {
 		result = -1;
 	}
 	else {
-		if (fade_in != 0) {
+		if (fadeIn != 0) {
 			voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 			voice[5] |= 1;
 			msx_SetSampleVolume(*voice, 0);
@@ -98,17 +99,17 @@ int sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
 			msx_SetSampleVolume(*voice, voice[9]);
 		}
 		msx_SetSamplePan(*voice, voice[10]);
-		if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && limit != 0) {
+		if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && loopLimit != 0) {
 			msx_SetSampleLoopCount(*voice, 1);
 			voice[7] = 0;
-			voice[6] = limit;
+			voice[6] = loopLimit;
 		}
 		else {
 			msx_SetSampleLoopCount(*voice, voice[3]);
 			voice[6] = 0;
 		}
-		stamp = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
-		((int*) voice[1])[0xf] = voice[2] = stamp;
+		startTick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+		((int*) voice[1])[0xf] = voice[2] = startTick;
 		voice[5] &= ~8;
 		msx_StartSample(*voice);
 	}

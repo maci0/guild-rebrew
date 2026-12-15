@@ -40,30 +40,30 @@ typedef struct {
 /* ADDRESS: GOLD 0x004c5710 */
 /* ADDRESS: GOLDTL 0x004c61d0 */
 /* ADDRESS: GOLDDE 0x004b3a90 */
-int cm_SendMarktSlotDelta(MARKT_SLOT* e, unsigned char kind)
+int cm_SendMarktSlotDelta(MARKT_SLOT* source_slot, unsigned char kind)
 {
-	MARKT_SLOT l;
-	MARKT_SLOT_DELTA_MSG m;
-	MARKT_SLOT* s;
+	MARKT_SLOT slot_delta;
+	MARKT_SLOT_DELTA_MSG packet;
+	MARKT_SLOT* current_slot;
 
-	s = (MARKT_SLOT*) gm_FindSlotById(kind, e->id);
-	l = *e;
-	m.kind = 0x40;
-	l.f10 -= s->f10;
-	l.f14 -= s->f14;
-	l.f18 -= s->f18;
-	l.f20 -= s->f20;
-	l.f24 -= s->f24;
-	l.f2c -= s->f2c;
-	l.f38 -= s->f38;
-	m.f10 = kind;
-	m.f11 = e->id;
-	m.f13 = l.f10;
-	m.f17 = l.f14;
-	m.f1b = l.f18;
-	m.f1f = l.f20;
-	m.f23 = l.f24;
-	m.f27 = l.f2c;
-	m.f2b = l.f38;
-	return cm_EnqueueClientPacket((struct pkt99*) &m);
+	current_slot = (MARKT_SLOT*) gm_FindSlotById(kind, source_slot->id);
+	slot_delta = *source_slot;
+	packet.kind = 0x40;
+	slot_delta.f10 -= current_slot->f10;
+	slot_delta.f14 -= current_slot->f14;
+	slot_delta.f18 -= current_slot->f18;
+	slot_delta.f20 -= current_slot->f20;
+	slot_delta.f24 -= current_slot->f24;
+	slot_delta.f2c -= current_slot->f2c;
+	slot_delta.f38 -= current_slot->f38;
+	packet.f10 = kind;
+	packet.f11 = source_slot->id;
+	packet.f13 = slot_delta.f10;
+	packet.f17 = slot_delta.f14;
+	packet.f1b = slot_delta.f18;
+	packet.f1f = slot_delta.f20;
+	packet.f23 = slot_delta.f24;
+	packet.f27 = slot_delta.f2c;
+	packet.f2b = slot_delta.f38;
+	return cm_EnqueueClientPacket((struct pkt99*) &packet);
 }

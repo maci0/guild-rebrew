@@ -1,10 +1,10 @@
 /* ADDRESS: GOLD 0x004ef710 */
-int gv_IsSameField(void* a0, void* a1)
+int gv_IsSameField(void* entity_record, void* grave_slot)
 {
-	unsigned short id;
+	unsigned short entity_slot_index;
 
-	id = *(unsigned short*) ((char*) a0 + 0x50);
-	if (*(unsigned short*) ((char*) a1 + 8) == id && id != 0x7fff) {
+	entity_slot_index = *(unsigned short*) ((char*) entity_record + 0x50);
+	if (*(unsigned short*) ((char*) grave_slot + 8) == entity_slot_index && entity_slot_index != 0x7fff) {
 		return 1;
 	}
 	return 0;

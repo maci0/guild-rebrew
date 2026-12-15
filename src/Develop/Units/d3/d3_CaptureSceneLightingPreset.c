@@ -7,17 +7,17 @@ int d3_VisitSceneObjects(int, int, int, int, int);
 extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 /* ADDRESS: GOLDTL 0x00445ec0 */
-void d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
+void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char savePreset)
 {
 	int base;
 	int t1;
 	int t2;
 
-	if (idx >= 7) {
+	if (presetIndex >= 7) {
 		return;
 	}
-	d3_VisitSceneObjects(d3_ActiveScene, 0, arg, (int) d3_SaveObjectKeyframe, idx);
-	base = idx * 96;
+	d3_VisitSceneObjects(d3_ActiveScene, 0, visitFilter, (int) d3_SaveObjectKeyframe, presetIndex);
+	base = presetIndex * 96;
 	t1 = *(int*) &d3_SceneAmbientColor.x;
 	t2 = *(int*) &d3_SceneAmbientColorG;
 	*(int*) (base + 0x1041d80) = t1;
@@ -30,7 +30,7 @@ void d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
 	t2 = *(int*) 0x6b86cc;
 	*(int*) (base + 0x1041d90) = t1;
 	*(int*) (base + 0x1041d94) = t2;
-	if (flag) {
-		d3_SaveSceneLightingPreset(idx);
+	if (savePreset) {
+		d3_SaveSceneLightingPreset(presetIndex);
 	}
 }

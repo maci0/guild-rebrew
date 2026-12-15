@@ -1,12 +1,12 @@
 /* ADDRESS: GOLDTL 0x004eeb10 */
 /* ADDRESS: GOLDDE 0x004daee0 */
-int ahm_SetMatchingSlotValue(int* a1, char* a2)
+int ahm_SetMatchingSlotValue(int* incoming_value, char* matching_slots)
 {
-	int i;
+	int slot_index;
 
-	for (i = 0; i < 6; i++) {
-		if (*(int*) (a2 + 0xc + i * 8) == a1[2]) {
-			*(int*) (a2 + 0x10 + i * 8) = a1[4];
+	for (slot_index = 0; slot_index < 6; slot_index++) {
+		if (*(int*) (matching_slots + 0xc + slot_index * 8) == incoming_value[2]) {
+			*(int*) (matching_slots + 0x10 + slot_index * 8) = incoming_value[4];
 			return 1;
 		}
 	}

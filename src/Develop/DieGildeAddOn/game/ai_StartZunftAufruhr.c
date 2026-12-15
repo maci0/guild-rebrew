@@ -1,22 +1,28 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #define max(a, b) ((a) > (b) ? (a) : (b))
 
-typedef struct F8 {
-	int mask;
-	int b;
-} F8;
+typedef struct ENTITY_FAVOR_FILTER {
+	int filterLo;
+	int filterHi;
+} ENTITY_FAVOR_FILTER;
 /* SIZE 0x8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 unsigned short gm_RandomMod(int n);
 int amt_CanUpgradeBuildingTier2(char* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int gm_GetSeasonTreasury(char* e, char k);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
-
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
@@ -45,7 +51,7 @@ int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 	char* target;
 	int count;
 	int i;
-	F8 f;
+	ENTITY_FAVOR_FILTER f;
 
 	if (a3 != 0) {
 		return 0;
@@ -57,12 +63,13 @@ int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 		return 0;
 	}
 	v = (int) max(gm_CalcPersonWealth(*(unsigned short*) e) * 0.01f, 160.0f);
-	if (v > (int) (gm_GetSeasonTreasury(e, (*(char*)&gm_ActiveTownIndex)) * 0.22f)) {
+	if (v > (int) (gm_GetSeasonTreasury(e, (*(char*) &gm_ActiveTownIndex)) * 0.22f)) {
 		return 0;
 	}
-	f.mask = 0x807d4190;
-	f.b = 1;
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
+	f.filterLo = 0x807d4190;
+	f.filterHi = 1;
+	if (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+			 ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);
@@ -71,7 +78,7 @@ int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 	}
 	count = 0;
 	for (i = 0; i < 768; i++) {
-		if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == target) {
+		if ((*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].ptr_16c) == target) {
 			count++;
 		}
 	}

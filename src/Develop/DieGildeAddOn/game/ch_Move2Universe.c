@@ -28,11 +28,11 @@ void ch_Move2Universe(char* a0)
 {
 	char* action;
 	char* character;
-	char* p;
+	char* entrance_object;
 	int contextIndex;
-	int v5;
-	char v8[16];
-	char name[0x80];
+	int move_result;
+	char entrance_position[16];
+	char entrance_name[0x80];
 
 	action = a0;
 	character = *(char**) (a0 + 0x14);
@@ -52,8 +52,8 @@ void ch_Move2Universe(char* a0)
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	v5 = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * 0x3dc]);
-	if (v5 == 0) {
+	move_result = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * 0x3dc]);
+	if (move_result == 0) {
 		ReportClientMessage(str_ch_Move2Universe_Could_not_change_universe);
 		ch_RemoveQueueEntry(action);
 		return;
@@ -93,19 +93,19 @@ void ch_Move2Universe(char* a0)
 		}
 		else {
 			if (action[0xf0]) {
-				strcpy(name, action + 0xf0);
+				strcpy(entrance_name, action + 0xf0);
 			}
 			else {
-				*(int*) name = *(int*) str_dummy_EINGANG;
-				*(int*) (name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
-				*(int*) (name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
-				*(short*) (name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
+				*(int*) entrance_name = *(int*) str_dummy_EINGANG;
+				*(int*) (entrance_name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
+				*(int*) (entrance_name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
+				*(short*) (entrance_name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
 			}
-			p = d3_FindSceneObject(0, 0x100, 0, name);
-			if (p != 0 || (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0 ||
-				(p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0) {
-				d3_TransformPoint(p, p + 0x4c, (float*) v8);
-				ch_SetPosition(character, (float*) v8, 0);
+			entrance_object = d3_FindSceneObject(0, 0x100, 0, entrance_name);
+			if (entrance_object != 0 || (entrance_object = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0 ||
+				(entrance_object = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0) {
+				d3_TransformPoint(entrance_object, entrance_object + 0x4c, (float*) entrance_position);
+				ch_SetPosition(character, (float*) entrance_position, 0);
 			}
 		}
 		*(int*) (character + 0x2c) = *(int*) (action + 0x34);

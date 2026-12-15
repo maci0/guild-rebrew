@@ -1,7 +1,7 @@
 /* ADDRESS: GOLD 0x004ef770 */
 /* ADDRESS: GOLDTL 0x004f1850 */
 /* ADDRESS: GOLDDE 0x004dd940 */
-int gm_IsSlotEntryValid(int a1, char* a2)
+int gm_IsSlotEntryValid(int a1, char* slot_entry)
 {
-	return *(int*) (a2 + 4) != -1;
+	return *(int*) (slot_entry + 4) != -1;
 }

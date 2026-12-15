@@ -11,7 +11,7 @@ extern char str_STADTWAPPEN_s[16];
  * Town view refresh: element teardown/rebuild plus the label texts.
  *
  * The slot record at 0x007f4ca0 holds a kind byte at +0xa2; the body only
- * runs for kind 6. a0 bit 0 tears the element cache down and rebuilds it,
+ * runs for kind 6. refreshFlags bit 0 tears the element cache down and rebuilds it,
  * otherwise the cached labels are refreshed with their current texts.
  *
  * Element records live in the 0x2f4-byte instance array behind
@@ -169,7 +169,7 @@ extern int d2_HudTopBarXOffsets[];
 #endif
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDE 0x00511170 */
-void d2_RefreshTownView(unsigned char a0, int a1)
+void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 {
 	struct town_frame fr;
 	int three = 3;
@@ -191,7 +191,7 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 		d2_DrawSprite(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, d2_ScreenSurface, d2_HudTopBarSurface);
 	}
 
-	if (a0 & 1) {
+	if (refreshFlags & 1) {
 		if (d2_HudFamilyTreeButtonId != -1) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
 			d2_HudFamilyTreeButtonId = -1;
@@ -323,7 +323,7 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 		}
 	}
 
-	d2_UpdateBuildingGroundplan(a1);
+	d2_UpdateBuildingGroundplan(groundplanId);
 	d2_SelectFont(0x55);
 	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {

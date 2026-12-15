@@ -9,14 +9,14 @@ SBS_SET_RECORD* sbs_FindSet(char* s);
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00423e10 */
-int sbs_CreateSet(char* s)
+int sbs_CreateSet(char* setName)
 {
 	SBS_SET_RECORD* list;
 	char* buf;
 	char* fp;
 	int fn;
 
-	if (sbs_BankManager == 0 || sbs_FindSet(s) != 0) {
+	if (sbs_BankManager == 0 || sbs_FindSet(setName) != 0) {
 		return -1;
 	}
 	list = sbs_GetLastSet();
@@ -45,7 +45,7 @@ int sbs_CreateSet(char* s)
 			add ecx, ebx
 			rep stosb
 		}
-		strncpy(list->f_3c.p, s, 0x32);
+		strncpy(list->f_3c.p, setName, 0x32);
 		sbs_BankCount++;
 		return 0;
 	}
@@ -71,7 +71,7 @@ int sbs_CreateSet(char* s)
 		add ecx, ebx
 		rep stosb
 	}
-	strncpy(buf, s, 0x32);
+	strncpy(buf, setName, 0x32);
 	*(char**) (sbs_BankManager + 0x3c) = buf;
 	sbs_BankCount++;
 	return 0;

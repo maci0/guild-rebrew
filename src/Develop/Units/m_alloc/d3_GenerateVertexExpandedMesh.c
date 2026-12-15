@@ -35,81 +35,87 @@ extern char str_d3io_StockObjectVertexRepeat[29];
 extern char str_d3io_StockObjectUV[19];
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */
-void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* m)
+void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* mesh)
 {
 	int* counts;
 	int* repeat;
 	int* list;
 	int* p;
-	int max;
-	int v;
-	int f;
-	int k;
+	int maxRefsPerVertex;
+	int vertexIndex;
+	int faceIndex;
+	int cornerIndex;
 	int i;
 	int j;
-	int cnt;
+	int referenceCount;
 	int total;
-	int entry;
-	int other;
-	int face;
-	int corner;
-	int uv_index;
+	int packedReference;
+	int otherReference;
+	int faceIndexFromReference;
+	int cornerReference;
+	int uvIndex;
 	int stride;
-	int oface;
-	int ocorner;
+	int otherFaceIndex;
+	int otherCornerIndex;
 	unsigned short* ip;
 
-	counts = m_alloc(m->nverts * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
-	m->indices = m_alloc(m->nfaces * 6, str_d3io_StockObjectIndices);
-	for (f = 0; f < m->nfaces; f++) {
-		for (k = 0; k < 3; k++) {
-			m->indices[f * 3 + k] = m->faces[f].idx[k];
+	counts = m_alloc(mesh->nverts * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
+	mesh->indices = m_alloc(mesh->nfaces * 6, str_d3io_StockObjectIndices);
+	for (faceIndex = 0; faceIndex < mesh->nfaces; faceIndex++) {
+		for (cornerIndex = 0; cornerIndex < 3; cornerIndex++) {
+			mesh->indices[faceIndex * 3 + cornerIndex] = mesh->faces[faceIndex].idx[cornerIndex];
 		}
 	}
-	for (f = 0; f < m->nfaces; f++) {
-		for (k = 0; k < 3; k++) {
-			counts[m->faces[f].idx[k]]++;
+	for (faceIndex = 0; faceIndex < mesh->nfaces; faceIndex++) {
+		for (cornerIndex = 0; cornerIndex < 3; cornerIndex++) {
+			counts[mesh->faces[faceIndex].idx[cornerIndex]]++;
 		}
 	}
-	max = 0;
-	for (v = 0; v < m->nverts; v++) {
-		max = max <= counts[v] ? counts[v] : max;
+	maxRefsPerVertex = 0;
+	for (vertexIndex = 0; vertexIndex < mesh->nverts; vertexIndex++) {
+		maxRefsPerVertex = maxRefsPerVertex <= counts[vertexIndex] ? counts[vertexIndex] : maxRefsPerVertex;
 	}
-	max++;
+	maxRefsPerVertex++;
 	m_FreeTracked(counts);
-	repeat = m_alloc(m->nverts * max * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
-	corner = 0;
-	for (f = 0; f < m->nfaces; f++) {
-		for (k = 0; k < 3; k++) {
-			repeat[m->faces[f].idx[k] * max + 1 + repeat[m->faces[f].idx[k] * max]] = corner | 0x40000000;
-			repeat[m->faces[f].idx[k] * max]++;
-			corner++;
+	repeat = m_alloc(mesh->nverts * maxRefsPerVertex * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
+	cornerReference = 0;
+	for (faceIndex = 0; faceIndex < mesh->nfaces; faceIndex++) {
+		for (cornerIndex = 0; cornerIndex < 3; cornerIndex++) {
+			repeat
+				[mesh->faces[faceIndex].idx[cornerIndex] * maxRefsPerVertex + 1 +
+				 repeat[mesh->faces[faceIndex].idx[cornerIndex] * maxRefsPerVertex]] = cornerReference | 0x40000000;
+			repeat[mesh->faces[faceIndex].idx[cornerIndex] * maxRefsPerVertex]++;
+			cornerReference++;
 		}
 	}
 	total = 0;
 	list = repeat;
-	for (v = 0; v < m->nverts; v++) {
-		cnt = list[0];
-		total += cnt;
-		if (cnt > 0) {
+	for (vertexIndex = 0; vertexIndex < mesh->nverts; vertexIndex++) {
+		referenceCount = list[0];
+		total += referenceCount;
+		if (referenceCount > 0) {
 			p = list + 1;
 			i = 1;
 			do {
-				entry = *p;
-				face = (entry & 0x3ffffff) / 3;
-				corner = (entry & 0x3ffffff) % 3;
-				if (entry & 0x40000000) {
+				packedReference = *p;
+				faceIndexFromReference = (packedReference & 0x3ffffff) / 3;
+				cornerReference = (packedReference & 0x3ffffff) % 3;
+				if (packedReference & 0x40000000) {
 					counts = p + 1;
 					for (j = i + 1; j < list[0]; j++, counts++) {
-						other = *counts;
-						if (other & 0x40000000) {
-							oface = (other & 0x3ffffff) / 3;
-							ocorner = (other & 0x3ffffff) % 3;
-							if ((float) fabs(m->faces[face].uv[corner].u - m->faces[oface].uv[ocorner].u) <=
-									9.99999975e-05f &&
-								(float) fabs(m->faces[face].uv[corner].v - m->faces[oface].uv[ocorner].v) <=
-									9.99999975e-05f) {
-								*counts = other & 0x3fffffff;
+						otherReference = *counts;
+						if (otherReference & 0x40000000) {
+							otherFaceIndex = (otherReference & 0x3ffffff) / 3;
+							otherCornerIndex = (otherReference & 0x3ffffff) % 3;
+							if ((float) fabs(
+									mesh->faces[faceIndexFromReference].uv[cornerReference].u -
+									mesh->faces[otherFaceIndex].uv[otherCornerIndex].u
+								) <= 9.99999975e-05f &&
+								(float) fabs(
+									mesh->faces[faceIndexFromReference].uv[cornerReference].v -
+									mesh->faces[otherFaceIndex].uv[otherCornerIndex].v
+								) <= 9.99999975e-05f) {
+								*counts = otherReference & 0x3fffffff;
 								total--;
 							}
 						}
@@ -119,44 +125,48 @@ void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* m)
 				p++;
 			} while (i < list[0]);
 		}
-		list += max;
+		list += maxRefsPerVertex;
 	}
-	if (total <= m->nverts) {
-		total = m->nverts;
+	if (total <= mesh->nverts) {
+		total = mesh->nverts;
 	}
-	m->uvs = m_alloc(total * 8, str_d3io_StockObjectUV);
-	m->vrepeat = m_alloc(m->nverts * 4, str_d3io_StockObjectVertexRepeat);
-	uv_index = 0;
+	mesh->uvs = m_alloc(total * 8, str_d3io_StockObjectUV);
+	mesh->vrepeat = m_alloc(mesh->nverts * 4, str_d3io_StockObjectVertexRepeat);
+	uvIndex = 0;
 	list = repeat;
-	stride = max * 4;
-	for (v = 0; v < m->nverts; v++) {
+	stride = maxRefsPerVertex * 4;
+	for (vertexIndex = 0; vertexIndex < mesh->nverts; vertexIndex++) {
 		i = 0;
 		if (list[0] > 0) {
 			p = list + 1;
 			do {
-				entry = *p;
-				face = (entry & 0x3ffffff) / 3;
-				corner = (entry & 0x3ffffff) % 3;
-				if (entry & 0x40000000) {
-					m->uvs[uv_index].u = m->faces[face].uv[corner].u;
-					m->uvs[uv_index].v = m->faces[face].uv[corner].v;
-					if (m->vrepeat[v] > 0) {
-						for (k = 0; k < m->nfaces * 3; k++) {
-							ip = &m->indices[k];
-							other = *ip & 0xffff;
-							if (other >= uv_index) {
+				packedReference = *p;
+				faceIndexFromReference = (packedReference & 0x3ffffff) / 3;
+				cornerReference = (packedReference & 0x3ffffff) % 3;
+				if (packedReference & 0x40000000) {
+					mesh->uvs[uvIndex].u = mesh->faces[faceIndexFromReference].uv[cornerReference].u;
+					mesh->uvs[uvIndex].v = mesh->faces[faceIndexFromReference].uv[cornerReference].v;
+					if (mesh->vrepeat[vertexIndex] > 0) {
+						for (cornerIndex = 0; cornerIndex < mesh->nfaces * 3; cornerIndex++) {
+							ip = &mesh->indices[cornerIndex];
+							otherReference = *ip & 0xffff;
+							if (otherReference >= uvIndex) {
 								(*ip)++;
 							}
-							else if (other == uv_index - m->vrepeat[v]) {
-								if ((float) fabs(m->faces[k / 3].uv[k % 3].u - m->uvs[uv_index].u) <= 9.99999975e-05f &&
-									(float) fabs(m->faces[k / 3].uv[k % 3].v - m->uvs[uv_index].v) <= 9.99999975e-05f) {
-									*ip = uv_index;
+							else if (otherReference == uvIndex - mesh->vrepeat[vertexIndex]) {
+								if ((float) fabs(
+										mesh->faces[cornerIndex / 3].uv[cornerIndex % 3].u - mesh->uvs[uvIndex].u
+									) <= 9.99999975e-05f &&
+									(float) fabs(
+										mesh->faces[cornerIndex / 3].uv[cornerIndex % 3].v - mesh->uvs[uvIndex].v
+									) <= 9.99999975e-05f) {
+									*ip = uvIndex;
 								}
 							}
 						}
 					}
-					m->vrepeat[v]++;
-					uv_index++;
+					mesh->vrepeat[vertexIndex]++;
+					uvIndex++;
 				}
 				i++;
 				p++;
@@ -164,7 +174,7 @@ void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* m)
 		}
 		list = (int*) ((char*) list + stride);
 	}
-	m->total = total;
+	mesh->total = total;
 	m_FreeTracked(repeat);
 }
 /* Layout scaffolding: shifts the next source object to its reference

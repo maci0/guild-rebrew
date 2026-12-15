@@ -15,13 +15,13 @@ void nt_ResetPacketStats(void)
 }
 
 /* ADDRESS: GOLDDE 0x0041db00 */
-void nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag)
+void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived)
 {
 	int k;
 
-	if (p != 0 && n > *p && *p < 0x6a) {
-		k = flag ? 0 : 2;
-		nt_PacketStats[*p][k]++;
-		nt_PacketStats[*p][k + 1] += n;
+	if (packetData != 0 && packetLength > *packetData && *packetData < 0x6a) {
+		k = wasReceived ? 0 : 2;
+		nt_PacketStats[*packetData][k]++;
+		nt_PacketStats[*packetData][k + 1] += packetLength;
 	}
 }

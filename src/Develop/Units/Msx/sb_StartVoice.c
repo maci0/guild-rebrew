@@ -1,75 +1,77 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-int sb_LoadEntry(int a0, int* a1);
+int sb_LoadEntry(int bankHandle, int* sampleRecord);
 int rand(void);
-void msx_SetSampleVolume(int a0, int a1);
-void msx_SetSamplePan(int a0, int a1);
-void msx_SetSampleLoopCount(int a0, int a1);
-void msx_StartSample(int a0);
+void msx_SetSampleVolume(int sampleHandle, int volume);
+void msx_SetSamplePan(int sampleHandle, int pan);
+void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
+void msx_StartSample(int sampleHandle);
 
 /* ADDRESS: GOLDTL 0x00423670 */
 /* ADDRESS: GOLDDE 0x00420400 */
-int sb_StartVoice(int* voice, int fade_in, int limit)
+int sb_StartVoice(int* voice, int fadeIn, int loopLimit)
 {
 	int result;
-	char* ent;
-	int* p2;
-	char* entry;
-	unsigned char type;
-	int v;
-	int index;
-	int stamp;
+	char* sampleRecord;
+	int* sampleGroup;
+	char* sampleEntry;
+	unsigned char sampleType;
+	int bankHandle;
+	int fileExtension;
+	int sampleIndex;
+	int startTick;
 
 	result = 0;
 	if (sb_WaveDriver == 0) {
 		return 0;
 	}
-	ent = (char*) voice[1];
-	if (*(int*) (ent + 0x38) == 0) {
-		v = sb_FindSampleBank((int*) ent);
-		if (v != 0) {
-			result = sb_LoadEntry(v, (int*) ent);
+	sampleRecord = (char*) voice[1];
+	if (*(int*) (sampleRecord + 0x38) == 0) {
+		bankHandle = (int) sb_FindSampleBank(sampleRecord);
+		if (bankHandle != 0) {
+			result = sb_LoadEntry(bankHandle, (int*) sampleRecord);
 		}
 		else {
 			result = -1;
 		}
 	}
 	if (result == 0) {
-		ent = (char*) voice[1];
-		type = *(unsigned char*) (ent + 0x36);
-		if (type == 1) {
-			entry = (char*) *(int*) (ent + 0x38);
+		sampleRecord = (char*) voice[1];
+		sampleType = *(unsigned char*) (sampleRecord + 0x36);
+		if (sampleType == 1) {
+			sampleEntry = (char*) *(int*) (sampleRecord + 0x38);
 		}
-		else if (type == 2) {
-			p2 = (int*) *(int*) (ent + 0x38);
+		else if (sampleType == 2) {
+			sampleGroup = (int*) *(int*) (sampleRecord + 0x38);
 			if ((*(unsigned char*) ((char*) voice + 0x14) & 4) != 0) {
-				index = voice[8];
+				sampleIndex = voice[8];
 			}
 			else {
-				index = rand() % p2[0];
+				sampleIndex = rand() % sampleGroup[0];
 			}
-			entry = (char*) p2[1] + index * 0xc;
+			sampleEntry = (char*) sampleGroup[1] + sampleIndex * 0xc;
 		}
 		else {
 			result = -1;
 		}
 		if (result == 0) {
-			type = *(unsigned char*) entry;
-			if (type == 1) {
-				v = (int) ".wav";
+			sampleType = *(unsigned char*) sampleEntry;
+			if (sampleType == 1) {
+				fileExtension = (int) ".wav";
 			}
-			else if (type == 2) {
-				v = (int) ".mp3";
+			else if (sampleType == 2) {
+				fileExtension = (int) ".mp3";
 			}
 			else {
 				result = -1;
 			}
 			if (result == 0) {
-				if (msx_SetSampleData(*voice, v, *(int*) (entry + 8), *(int*) (entry + 4)) == -1) {
+				if (msx_SetSampleData(*voice, fileExtension, *(int*) (sampleEntry + 8), *(int*) (sampleEntry + 4)) ==
+					-1) {
 					result = -1;
 				}
 				else {
-					if (fade_in != 0) {
+					if (fadeIn != 0) {
 						voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 						voice[5] |= 1;
 						msx_SetSampleVolume(*voice, 0);
@@ -78,17 +80,17 @@ int sb_StartVoice(int* voice, int fade_in, int limit)
 						msx_SetSampleVolume(*voice, voice[9]);
 					}
 					msx_SetSamplePan(*voice, voice[10]);
-					if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && limit != 0) {
+					if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && loopLimit != 0) {
 						msx_SetSampleLoopCount(*voice, 1);
 						voice[7] = 0;
-						voice[6] = limit;
+						voice[6] = loopLimit;
 					}
 					else {
 						msx_SetSampleLoopCount(*voice, voice[3]);
 						voice[6] = 0;
 					}
-					stamp = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
-					((int*) voice[1])[0xf] = voice[2] = stamp;
+					startTick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+					((int*) voice[1])[0xf] = voice[2] = startTick;
 					voice[5] &= ~8;
 					msx_StartSample(*voice);
 				}

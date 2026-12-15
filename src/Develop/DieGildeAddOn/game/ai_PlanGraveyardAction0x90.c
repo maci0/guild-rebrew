@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct F8 {
-	int mask;
-	int b;
-} F8;
+typedef struct ENTITY_FAVOR_FILTER {
+	int filterLo;
+	int filterHi;
+} ENTITY_FAVOR_FILTER;
 /* SIZE 0x8 */
 
 extern char* ai_FeudTargetEntity;
@@ -11,7 +11,15 @@ extern char* ai_FeudTargetEntity;
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 int he_StartHandlungSearch(int a, int b, int c, int d, int e);
 unsigned short gm_RandomMod(int n);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 
 /* ADDRESS: GOLDTL 0x0048f710 */
 /* ADDRESS: GOLDDE 0x0047e5e0 */
@@ -20,7 +28,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	int w;
 	int h;
 	int found;
-	F8 f;
+	ENTITY_FAVOR_FILTER f;
 
 	w = gm_RandomMod(3);
 	h = gm_RandomMod(3);
@@ -36,10 +44,13 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 		return 0;
 	}
 	found = -1;
-	f.mask = 0xa07c43b4;
-	f.b = 1;
-	if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found), found == -1)) {
-		if (!((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(actor, 6, f, 0, (float) gm_RandomMod(0x20) + 19.0f, &found)) {
+	f.filterLo = 0xa07c43b4;
+	f.filterHi = 1;
+	if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+										  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
+									 found == -1)) {
+		if (!((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+				  ai_FindEntityInFavorRange)(actor, 6, f, 0, (float) gm_RandomMod(0x20) + 19.0f, &found)) {
 			return 0;
 		}
 	}

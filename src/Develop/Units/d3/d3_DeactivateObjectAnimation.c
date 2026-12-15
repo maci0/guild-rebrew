@@ -1,5 +1,7 @@
 #include <string.h>
 
+#define D3_ANIMATION_SLOT_COUNT 3
+
 typedef struct Ent7c {
 	int f0;
 	int f4;
@@ -15,38 +17,38 @@ typedef struct Ent7c {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435810 */
-void d3_DeactivateObjectAnimation(char* base, char* name)
+void d3_DeactivateObjectAnimation(char* sceneObject, char* animationName)
 {
-	char* p;
-	char* s;
-	int k;
+	char* animationSlot;
+	char* slotName;
+	int slotIndex;
 
-	if (base == 0) {
+	if (sceneObject == 0) {
 		return;
 	}
-	p = base + 0x90;
-	for (k = 3; k != 0; k--, p += 0x7c) {
-		s = *(char**) (p - 0xc);
-		if (s != 0 && strcmp(name, s) == 0) {
-			*p &= 0xfd;
+	animationSlot = sceneObject + 0x90;
+	for (slotIndex = D3_ANIMATION_SLOT_COUNT; slotIndex != 0; slotIndex--, animationSlot += 0x7c) {
+		slotName = *(char**) (animationSlot - 0xc);
+		if (slotName != 0 && strcmp(animationName, slotName) == 0) {
+			*animationSlot &= 0xfd;
 		}
 	}
 }
 #else
 /* ADDRESS: GOLDTL 0x004355d0 */
 /* ADDRESS: GOLDDE 0x0042eb90 */
-void d3_DeactivateObjectAnimation(char* a, const char* name)
+void d3_DeactivateObjectAnimation(char* sceneObject, const char* animationName)
 {
-	int i;
-	Ent7c* e;
+	int slotIndex;
+	Ent7c* animationSlot;
 
-	if (a != 0) {
-		e = (Ent7c*) (a + 0x32c);
-		for (i = 3; i != 0; i--) {
-			if (e->name != 0 && strcmp(name, e->name) == 0) {
-				e->b1 = 0;
+	if (sceneObject != 0) {
+		animationSlot = (Ent7c*) (sceneObject + 0x32c);
+		for (slotIndex = D3_ANIMATION_SLOT_COUNT; slotIndex != 0; slotIndex--) {
+			if (animationSlot->name != 0 && strcmp(animationName, animationSlot->name) == 0) {
+				animationSlot->b1 = 0;
 			}
-			e++;
+			animationSlot++;
 		}
 	}
 }

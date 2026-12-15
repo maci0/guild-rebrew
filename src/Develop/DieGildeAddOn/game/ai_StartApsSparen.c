@@ -17,7 +17,7 @@ typedef struct B18_499cc0 {
 /* ADDRESS: GOLD 0x0049a280 */
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDE 0x00488700 */
-int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_499cc0* out2)
+int ai_StartApsSparen(int unused, unsigned short* entity_id, int busy, B18_499cc0* out1, B18_499cc0* out2)
 {
 	B18_499cc0 b1;
 	B18_499cc0 b2;
@@ -25,7 +25,7 @@ int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_
 	int id;
 	int i;
 
-	if (a3 != 0) {
+	if (busy != 0) {
 		return 0;
 	}
 	b1.f8 = 1;
@@ -34,7 +34,7 @@ int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_
 	b1.f4 = 0;
 	b2.c0 = 0;
 	b2.f4 = 0;
-	id = ai_SelectBestMethod(0x1a, *a2, 0, &b1, &b2);
+	id = ai_SelectBestMethod(0x1a, *entity_id, 0, &b1, &b2);
 	if (id != 0) {
 		method = &am_Methods[id];
 		for (i = 0; i < 4; i++) {

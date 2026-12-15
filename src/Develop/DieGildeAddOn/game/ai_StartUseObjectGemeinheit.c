@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 typedef struct Msg {
@@ -26,10 +27,10 @@ typedef struct Counts {
 	int free;
 } Counts;
 
-typedef struct F8 {
-	unsigned int mask;
-	int b;
-} F8;
+typedef struct ENTITY_FAVOR_FILTER {
+	unsigned int filterLo;
+	int filterHi;
+} ENTITY_FAVOR_FILTER;
 /* SIZE 0x8 */
 
 extern char* ai_FeudTargetEntity;
@@ -37,7 +38,15 @@ extern char* ai_FeudTargetEntity;
 int gm_RandomMod(int n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int ai_SelectRankedCandidates(char* e, int a, unsigned int* colors, int c, float r, unsigned short* ids);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049b1f0 */
@@ -51,7 +60,7 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out
 	Msg a;
 	unsigned int colors[2];
 	Msg b;
-	F8 f;
+	ENTITY_FAVOR_FILTER f;
 	unsigned short ids[2];
 	int found;
 	int k;
@@ -143,14 +152,14 @@ occdone:
 		colors[0] |= 0x10000;
 	}
 	if (sv->id == 0x178) {
-		f.mask = 0xa07c4390;
-		f.b = 1;
+		f.filterLo = 0xa07c4390;
+		f.filterHi = 1;
 		found = -1;
-		if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)
-										 ) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
+		if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+											  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
 										 found == -1)) {
-			if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)
-				) ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
+			if (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+					 ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
 				return 0;
 			}
 		}

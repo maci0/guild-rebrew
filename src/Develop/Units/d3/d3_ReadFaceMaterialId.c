@@ -22,7 +22,7 @@ char* vfs_ReadByte(void* stream, void* dst);
 /* ADDRESS: GOLDDE 0x00443bb0 */
 void d3_ReadFaceMaterialId(void* stream, D3_MESH_STREAM_CTX* c)
 {
-	unsigned char b;
+	unsigned char materialIdByte;
 
 	((D3_FACE_MAT_REC*) c->recs)[c->n].f24 = -1;
 	if (c->f0c > 0xfe) {
@@ -30,12 +30,12 @@ void d3_ReadFaceMaterialId(void* stream, D3_MESH_STREAM_CTX* c)
 		c->n++;
 		return;
 	}
-	vfs_ReadByte(stream, &b);
-	if (b == 0xff) {
+	vfs_ReadByte(stream, &materialIdByte);
+	if (materialIdByte == 0xff) {
 		((D3_FACE_MAT_REC*) c->recs)[c->n].f28 = -1;
 		c->n++;
 		return;
 	}
-	((D3_FACE_MAT_REC*) c->recs)[c->n].f28 = b;
+	((D3_FACE_MAT_REC*) c->recs)[c->n].f28 = materialIdByte;
 	c->n++;
 }

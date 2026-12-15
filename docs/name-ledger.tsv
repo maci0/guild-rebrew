@@ -6007,3 +6007,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLDTL.0x004a4680	t	effect_cursor	inferred	high	GOLD.0x004a4c10; GOLDDE.0x00493080	ai_ComputeActionScore advances this cursor through eight-byte effect records and reads the effect type and magnitude.
 2026-12-15	GOLDTL.0x005107f0	a1	sceneSlotId	inferred	high	GOLDDE.0x004fb4c0	d3_DetachEntitySceneSubtree passes the ID to both scene-slot release and subtree removal.
 2026-12-15	GOLDDE.0x004254d0	16	MSX_WAVE_DRIVER_COUNT	inferred	high	-	The search walks the 16 wave-driver slots declared by the shared audio headers.
+2026-12-15	GOLDTL.0x0046dff0	a1	drawMode	inferred	high	GOLD.0x00471a80; GOLDDE.0x00461670	d2_DrawWindow passes its second argument to sprite draws and reuses it while drawing the border. All three edition measurements held.

@@ -11,31 +11,31 @@ extern float g_77658c;
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x005c9fb0 */
-int ls_LoadWeatherState(void* fh)
+int ls_LoadWeatherState(void* stream)
 {
-	if (ls_ReadVfsDataChecked(&gm_WeatherWave, 4, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_WeatherWave, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&g_7763a4, 4, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(&g_7763a4, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&g_7763a8, 4, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(&g_7763a8, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(g_7763ac, 0x60, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(g_7763ac, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(g_77640c, 0x60, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(g_77640c, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(g_77646c, 0x60, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(g_77646c, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(g_7764cc, 0x60, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(g_7764cc, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(g_77652c, 0x60, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(g_77652c, 0x60, 1, stream) == 0) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked(&g_77658c, 4, 1, fh) != 0;
+	return ls_ReadVfsDataChecked(&g_77658c, 4, 1, stream) != 0;
 }

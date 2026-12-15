@@ -1,7 +1,8 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 extern char str_8A[4];
 extern char str_s_i[6];
 extern char str_pay_worker[11];
@@ -34,9 +35,8 @@ extern int gm_GameTimeSliceDword;
  * native body (no spill slots), and the epilogue matches: d3_CloseBookPagerDialog runs,
  * then "add esp,0x1a60" / tail call to d3_EndCameraAndUiMode. */
 
-
 typedef struct {
-	int type;      /* +0x00 */
+	int type; /* +0x00 */
 	int a04;
 	int a08;
 	int a0c;
@@ -56,10 +56,10 @@ typedef struct {
 } SEL;
 
 typedef struct {
-	int id;        /* +0x00 */
-	char type;     /* +0x04 */
+	int id;    /* +0x00 */
+	char type; /* +0x04 */
 	char pad05[3];
-	int f08;       /* +0x08 */
+	int f08; /* +0x08 */
 	int f0c;
 	int f10;
 	char pad14[0x28 - 0x14];
@@ -79,11 +79,11 @@ typedef struct {
 
 typedef struct {
 	int v10;
-	char* book;     /* 0x04 */
+	char* book; /* 0x04 */
 	int v18;
 	int v1c;
 	int v20;
-	char* row;      /* 0x14 */
+	char* row; /* 0x14 */
 	int v28;
 	int v2c;
 	int v30;
@@ -97,11 +97,11 @@ typedef struct {
 	int v50;
 	int v54;
 	int v58;
-	MSG msg;        /* 0x4c */
-	SEL sel;        /* 0x144 */
-	char rec2[0x54];/* 0x1a0 */
+	MSG msg;         /* 0x4c */
+	SEL sel;         /* 0x144 */
+	char rec2[0x54]; /* 0x1a0 */
 	char txt204[0x60];
-	SEL rows[12];   /* 0x254 */
+	SEL rows[12]; /* 0x254 */
 	int f6a4;
 	int arr6a8[12];
 	char pad6d8[0x64];
@@ -109,7 +109,7 @@ typedef struct {
 	char txt7a0[0x60];
 	char txt800[0x200];
 	char txt9fc[0x400];
-	SEL rows2[12];  /* 0xdfc */
+	SEL rows2[12]; /* 0xdfc */
 	char txt124c[0x400];
 	char txt164c[0x400];
 } FRAME;
@@ -124,7 +124,6 @@ void d2_CreateGuiWindow(int, int, int, int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_CreateGauge(void*, int, int);
-int d2_ShowTxt(int, int, int, int);
 void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 void d2_DestroyElement(int);
 
@@ -148,7 +147,7 @@ int gm_CalcBuildingRoundBalance(int, int, void*);
 int d2_CreateRadioGroup(void);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(int, int);
-int ch_StartMovement(int who, int key, int target, char *name, int mode, char *text);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 int gm_CollectBuildingObjectSlots(int, void*);
 int gm_ConvertUnitsToAmount(int, char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -162,13 +161,12 @@ int gm_CheckEntityStock(int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
 int gm_CheckEntityType(void*);
-int __ftol(void);
+int _ftol(void);
 int d3_CloseBookPagerDialog(int);
-void he_RunInvitation(char *action);
+void he_RunInvitation(char* action);
 int d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))
-
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598b00: addresses read from its body (D18) */
 #define ADDR_773D75 0x71d095
@@ -453,7 +451,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			goto L69b6;
 		}
 		f.sel.a08 = 0;
-		d2_ClearGauge((int) &f.sel);
+		d2_ClearGauge((int*) &f.sel);
 		f.v1c = -1;
 	L69b6:
 		if (d2_DialogButtonAction == -1) {
@@ -479,7 +477,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 					0,
 					(char*) -1
 				);
-				e = __ftol();
+				e = (char*) _ftol();
 				d2_SetForm(f.sel.a58, 2);
 				f.v48 =
 					d2_GetWindowListItem(f.sel.a58, 2, io_AppendText((char*) (0x1a22), (int) e, f.row[0x223] + 0x130));
@@ -575,7 +573,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			f.msg.f2c = G((int) &gm_GameTimeHour);
 			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 			f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
-			if (gm_CheckEntityType((int) a1) != 0) {
+			if (gm_CheckEntityType(a1) != 0) {
 				f.msg.f5c[1] = -1;
 			}
 			else {
@@ -680,7 +678,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			i = f.v30;
 			do {
 				if (G(e) != G(e + 0x450) || G(e + 0x1c) != G(e + 0x46c)) {
-					d2_ClearGauge((int) (e - 8));
+					d2_ClearGauge((int*) (e - 8));
 				}
 				e += 0x5c;
 			} while (--i);
@@ -736,7 +734,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			f.v18 = k;
 			if (f.rows[k].a08 == 0) {
 				gm_GetHireWage((char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0), *a1, -1, 1);
-				e = __ftol();
+				e = (char*) _ftol();
 				d2_SetForm(f.rows[k].a58, 2);
 				f.v28 = d2_GetWindowListItem(
 					f.rows[k].a58,
@@ -779,7 +777,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 				f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
 				f.msg.f5c[f.v18] = 1;
-				if (gm_CheckEntityType((int) a1) != 0) {
+				if (gm_CheckEntityType(a1) != 0) {
 					f.msg.f8c = -1;
 				}
 				else {

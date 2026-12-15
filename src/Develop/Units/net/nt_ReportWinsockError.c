@@ -6,11 +6,11 @@
 
 /* Gold twin of nt_LogWinsockError (GOLDTL 0x4208a0, net.c). */
 /* ADDRESS: GOLD 0x00424510 */
-void nt_ReportWinsockError(int err_code)
+void nt_ReportWinsockError(int errorCode)
 {
-	char buf[256];
+	char errorMessage[256];
 
-	switch (err_code) {
+	switch (errorCode) {
 	case WSANOTINITIALISED:
 		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x31, "WSANOTINITIALISED", 1);
 		return;
@@ -133,8 +133,8 @@ void nt_ReportWinsockError(int err_code)
 		);
 		return;
 	default:
-		sprintf(buf, "Unknown winsock error %u!!!", err_code);
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x51, buf, 1);
+		sprintf(errorMessage, "Unknown winsock error %u!!!", errorCode);
+		LogMessageInternal("D:\\develop\\units\\net\\net.c", 0x51, errorMessage, 1);
 		return;
 	}
 }

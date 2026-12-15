@@ -16,6 +16,8 @@ typedef struct Sprite {
 
 void* d3_LoadTextureWithDefaultTint(int name, int a2);
 
+#define OVERLAY_SPRITE_SLOT_COUNT 0x20
+
 /* ADDRESS: GOLDTL 0x004730c0 */
 /* ADDRESS: GOLDDE 0x004660d0 */
 Sprite* d2_StartScreenFade(int a1, int a2, int a3, int a4, int textureName, int a6, int a7)
@@ -23,12 +25,12 @@ Sprite* d2_StartScreenFade(int a1, int a2, int a3, int a4, int textureName, int 
 	int i;
 	Sprite* sprite;
 
-	for (i = 0; i < 0x20; i++) {
+	for (i = 0; i < OVERLAY_SPRITE_SLOT_COUNT; i++) {
 		if (((Sprite**) d2_OverlaySprites)[i] == 0) {
 			break;
 		}
 	}
-	if (i >= 0x20) {
+	if (i >= OVERLAY_SPRITE_SLOT_COUNT) {
 		return 0;
 	}
 	sprite = m_alloc(100, str_d2_fadeinfo);

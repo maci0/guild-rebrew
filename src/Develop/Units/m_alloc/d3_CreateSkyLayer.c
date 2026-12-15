@@ -7,10 +7,10 @@ extern char str_d3_sky_CreateLayer[19];
 /* ADDRESS: GOLDTL 0x00459870 */
 /* ADDRESS: GOLDDE 0x0044f030 */
 unsigned int* d3_CreateSkyLayer(
-	char* a0,
-	unsigned int a1,
-	int a2,
-	unsigned int a3,
+	char* sceneObject,
+	unsigned int insertAtHead,
+	int textureName,
+	unsigned int textureFlags,
 	unsigned int a4,
 	unsigned int a5,
 	unsigned int a6,
@@ -23,7 +23,7 @@ unsigned int* d3_CreateSkyLayer(
 	int* nx;
 
 	node = 0;
-	if (a0 != 0 && a2 != 0) {
+	if (sceneObject != 0 && textureName != 0) {
 		node = m_alloc(0x2c, (const char*) str_d3_sky_CreateLayer);
 		if (node != 0) {
 			*node = a4;
@@ -31,32 +31,32 @@ unsigned int* d3_CreateSkyLayer(
 			node[2] = 0;
 			node[6] = a6;
 			node[5] = a7;
-			*((char*) node + 0x28) = a3;
-			*((char*) node + 0x29) = a3;
+			*((char*) node + 0x28) = textureFlags;
+			*((char*) node + 0x29) = textureFlags;
 			node[3] = 0x3f800000;
 			node[4] = 0;
-			node[9] = a3;
-			v3 = (int) d3_LoadOrReuseTexture(a2, a3, 0, 0);
+			node[9] = textureFlags;
+			v3 = (int) d3_LoadOrReuseTexture(textureName, textureFlags, 0, 0);
 			node[7] = v3;
 			if (v3 != 0) {
 				d3_LoadTextureSurfaceTl((void*) v3);
 			}
-			if (a1 == 0) {
+			if (insertAtHead == 0) {
 				node[8] = 0;
-				if (*(int*) (a0 + 0x24) != 0) {
-					tail = (int*) *(int*) (a0 + 0x24);
+				if (*(int*) (sceneObject + 0x24) != 0) {
+					tail = (int*) *(int*) (sceneObject + 0x24);
 					while (*(int**) ((char*) tail + 0x20) != 0) {
 						tail = (int*) *(int*) ((char*) tail + 0x20);
 					}
 					*(int**) ((char*) tail + 0x20) = (int*) node;
 				}
 				else {
-					*(int**) (a0 + 0x24) = (int*) node;
+					*(int**) (sceneObject + 0x24) = (int*) node;
 				}
 			}
 			else {
-				node[8] = *(unsigned int*) (a0 + 0x24);
-				*(int**) (a0 + 0x24) = (int*) node;
+				node[8] = *(unsigned int*) (sceneObject + 0x24);
+				*(int**) (sceneObject + 0x24) = (int*) node;
 			}
 		}
 	}

@@ -27,7 +27,7 @@ unsigned int* shp_GrabBit24(
 	unsigned int width,
 	unsigned int height,
 	int pixels,
-	char a5,
+	char spriteMode,
 	int rowStride
 )
 {
@@ -149,7 +149,7 @@ unsigned int* shp_GrabBit24(
 	((SHP_SHAPE_HEADER*) buf)->f_2a.u32 = buf[0];
 	buf[0] += ((SHP_SHAPE_HEADER*) buf)->f_a.u16 * 4;
 	shp_WriteFrameOffsets(tbl, (char*) buf);
-	*((char*) buf + 0xd) = a5;
+	*((char*) buf + 0xd) = spriteMode;
 	((SHP_SHAPE_HEADER*) buf)->f_26.s32 = total;
 	out = m_alloc(buf[0], str_shp_t_ShapeHeader);
 	memcpy(out, buf, buf[0]);

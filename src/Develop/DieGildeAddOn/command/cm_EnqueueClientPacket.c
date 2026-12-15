@@ -84,22 +84,22 @@ void* gm_FindAvailableResidence(int a, int b);
 
 /* ADDRESS: GOLDTL 0x004c6090 */
 /* ADDRESS: GOLDDE 0x004b3950 */
-int cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind)
 {
 	char buf[0x9c];
-	char* residence;
-	int worker;
+	char* available_residence;
+	int worker_record;
 
 	buf[0] = cmdt_EMPLOY_WORKER;
-	if (a0 == 0) {
+	if (player == 0) {
 		return -1;
 	}
-	worker = gm_FindAndReserveEntity(a0, a2, a3);
-	*(int*) (buf + 0x10) = *(int*) (a0 + 1);
-	if (worker != 0) {
-		*(int*) (buf + 0x19) = *(int*) (worker + 4);
-		if (*(int*) (worker + 0x170) == 0) {
-			residence = gm_FindAvailableResidence(*(unsigned short*) worker, a0);
+	worker_record = gm_FindAndReserveEntity(player, role_id, worker_kind);
+	*(int*) (buf + 0x10) = *(int*) (player + 1);
+	if (worker_record != 0) {
+		*(int*) (buf + 0x19) = *(int*) (worker_record + 4);
+		if (*(int*) (worker_record + 0x170) == 0) {
+			available_residence = gm_FindAvailableResidence(*(unsigned short*) worker_record, player);
 		}
 		else {
 			goto skip;
@@ -107,18 +107,18 @@ int cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
 	}
 	else {
 		*(int*) (buf + 0x19) = -1;
-		residence = gm_FindAvailableResidence(0xffff, a0);
+		available_residence = gm_FindAvailableResidence(0xffff, player);
 	}
-	if (residence != 0) {
-		*(int*) (buf + 0x14) = *(int*) (residence + 1);
+	if (available_residence != 0) {
+		*(int*) (buf + 0x14) = *(int*) (available_residence + 1);
 	}
 	else {
 	skip:
 		*(int*) (buf + 0x14) = -1;
 	}
-	buf[0x18] = a1;
-	buf[0x1d] = a2;
-	buf[0x1e] = a3;
+	buf[0x18] = assignment_flag;
+	buf[0x1d] = role_id;
+	buf[0x1e] = worker_kind;
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 

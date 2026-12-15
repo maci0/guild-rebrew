@@ -44,16 +44,16 @@ int ai_SelectThemaPredigt(PredigtEntityRecord*, int);
 /* ADDRESS: GOLDDE 0x00530b80 */
 void he_RunPredigt(int action)
 {
-	int v2;
-	int v3;
+	int action_id;
+	int preaching_object;
 	int v4;
-	int entity;
+	int building_record;
 	PredigtCollectionResult pair;
-	char message[256];
-	char v1;
+	char announcement_text[256];
+	char building_kind;
 
-	v2 = action;
-	entity = 0;
+	action_id = action;
+	building_record = 0;
 	if (((HE_ACTION_RECORD*) action)->f_70 == -1 || ((HE_ACTION_RECORD*) action)->f_70 == -2) {
 		he_FreeAction(action);
 		return;
@@ -65,101 +65,110 @@ void he_RunPredigt(int action)
 	if (v4 != -1 && !cm_GetCommandStatus(v4)) {
 		return;
 	}
-	((HE_ACTION_RECORD*) v2)->f_84 = 0xffffffff;
-	gm_ResolveEntityById(&entity, 0, 0, ((HE_ACTION_RECORD*) v2)->f_10);
-	if (!entity) {
-		cm_SendSetHE(0xffffffff, v2);
+	((HE_ACTION_RECORD*) action_id)->f_84 = 0xffffffff;
+	gm_ResolveEntityById(&building_record, 0, 0, ((HE_ACTION_RECORD*) action_id)->f_10);
+	if (!building_record) {
+		cm_SendSetHE(0xffffffff, action_id);
 		return;
 	}
-	if (((BUILDING_RECORD*) entity)->slot_index.u16 == 0xffff) {
-		gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
-		cm_SendSetHE(0, v2);
+	if (((BUILDING_RECORD*) building_record)->slot_index.u16 == 0xffff) {
+		gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+		((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+		cm_SendSetHE(0, action_id);
 		return;
 	}
-	v3 = gm_QueryEntities(((BUILDING_RECORD*) entity)->f_5d.s32, 1, 0, 0x1b5);
-	switch (((HE_ACTION_RECORD*) v2)->f_70) {
+	preaching_object = gm_QueryEntities(((BUILDING_RECORD*) building_record)->f_5d.s32, 1, 0, 0x1b5);
+	switch (((HE_ACTION_RECORD*) action_id)->f_70) {
 	case 2: {
 		char v8;
 		char v9;
 		unsigned int v10;
-		if (v3 && ((OBJECT_INSTANCE*) v3)->f_21.c[1]) {
+		if (preaching_object && ((OBJECT_INSTANCE*) preaching_object)->f_21.c[1]) {
 			v8 = 0;
 			v9 = 0xff;
 			v10 = 0xffffffff;
-			v4 = gm_LookupEntityRecordById(*(int*) (v3 + 0x1e));
+			v4 = gm_LookupEntityRecordById(*(int*) (preaching_object + 0x1e));
 			pair.who = 0;
 			if (v4) {
 				pair.who = (char*) v4;
-				he_NotifyThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v4, entity);
+				he_NotifyThemaPredigt(
+					(char*) &gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
+					(char*) v4,
+					building_record
+				);
 			}
-			cm_BeginPacketFieldDelta(v3, ((OBJECT_INSTANCE*) v3)->entity_id.s32);
+			cm_BeginPacketFieldDelta(preaching_object, ((OBJECT_INSTANCE*) preaching_object)->entity_id.s32);
 			cm_AppendPacketFieldDelta(1, 1, 0x22, (int*) &v8);
 			cm_AppendPacketFieldDelta(1, 1, 0x1c, (int*) &v9);
 			cm_AppendPacketFieldDelta(1, 1, 0x1d, (int*) &v9);
 			cm_AppendPacketFieldDelta(4, 1, 0x1e, (int*) &v10);
 			cm_RequestChangeAttribute();
-			v4 = gm_ApplyPredigtCollection(entity, &pair);
+			v4 = gm_ApplyPredigtCollection(building_record, &pair);
 			if (v4) {
-				v1 = gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].kind;
-				if (v1 == 6 || v1 == 7) {
-					io_FormatTextBuffer(message, 0x19a7, pair.a, pair.b);
+				building_kind = gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].kind;
+				if (building_kind == 6 || building_kind == 7) {
+					io_FormatTextBuffer(announcement_text, 0x19a7, pair.a, pair.b);
 					he_PostEntityMessage(
-						gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].h,
+						gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].h,
 						0xffffffff,
-						message,
+						announcement_text,
 						0,
 						0x5ff,
 						str_empty
 					);
 				}
 				cm_RequestMoveCredits(
-					gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].h,
+					gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].h,
 					0xffffffff,
 					gm_ActiveTownIndex,
 					pair.b
 				);
-				cm_BeginPacketFieldDelta(entity, ((BUILDING_RECORD*) entity)->entity_id.s32);
+				cm_BeginPacketFieldDelta(building_record, ((BUILDING_RECORD*) building_record)->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, 0x69, &pair.b);
 				cm_RequestChangeAttribute();
 			}
 		}
-		gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-		((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
-		((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
+		gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+		((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+		((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
 		break;
 	}
 	case 1:
-		gm_AddTime(v2 + 0x52, ((gm_RandomMod(2) & 0xffff) + 1), 0, 0);
-		((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(2, v2);
+		gm_AddTime(action_id + 0x52, ((gm_RandomMod(2) & 0xffff) + 1), 0, 0);
+		((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(2, action_id);
 		break;
 	case 0:
-		v1 = gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].kind;
-		if (v1 == 6 || v1 == 7) {
-			if (v3 && ((OBJECT_INSTANCE*) v3)->f_21.c[1]) {
-				gm_AddTime(v2 + 0x52, 1, 0, 0);
-				((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(1, v2);
+		building_kind = gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].kind;
+		if (building_kind == 6 || building_kind == 7) {
+			if (preaching_object && ((OBJECT_INSTANCE*) preaching_object)->f_21.c[1]) {
+				gm_AddTime(action_id + 0x52, 1, 0, 0);
+				((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(1, action_id);
 			}
 			else {
-				gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-				((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
-				((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
+				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
 			}
 		}
-		else if (!v3) {
-			gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-			((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
-			((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
+		else if (!preaching_object) {
+			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+			((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
 			return;
 		}
-		else if (ai_SelectThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v3)) {
-			gm_AddTime(v2 + 0x52, 1, 0, 0);
-			((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(1, v2);
+		else if (
+			ai_SelectThemaPredigt(
+				&gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
+				preaching_object
+			)
+		) {
+			gm_AddTime(action_id + 0x52, 1, 0, 0);
+			((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(1, action_id);
 		}
 		else {
-			gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-			((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
-			((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
+			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+			((HE_ACTION_RECORD*) action_id)->f_84 = cm_SendSetHE(0, action_id);
 		}
 		break;
 	}

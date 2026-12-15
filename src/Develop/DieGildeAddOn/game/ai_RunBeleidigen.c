@@ -1,9 +1,9 @@
-int ai_DispatchPrivilege(int a1, int a2, int a3);
+int ai_DispatchPrivilege(int actor, int request, int context);
 
 /* ADDRESS: GOLD 0x0049d5d0 */
 /* ADDRESS: GOLDTL 0x0049d010 */
 /* ADDRESS: GOLDDE 0x0048ba50 */
-int ai_RunBeleidigen(int a1, int a2, int a3)
+int ai_RunBeleidigen(int actor, int request, int context)
 {
-	return ai_DispatchPrivilege(a1, a2, a3) ? 0x2b : 0;
+	return ai_DispatchPrivilege(actor, request, context) ? 0x2b : 0;
 }

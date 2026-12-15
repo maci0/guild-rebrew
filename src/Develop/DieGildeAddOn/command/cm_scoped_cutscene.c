@@ -11,12 +11,12 @@ void cm_RequestCreateCutscene(void* source)
 }
 
 /* ADDRESS: GOLDTL 0x004c59e0 */
-int cm_RequestAddCutsceneParticipant(int a1, int a2)
+int cm_RequestAddCutsceneParticipant(int cutscene_id, int participant_id)
 {
 	char buf[0x9c];
 
 	buf[0] = 0x29;
-	*(int*) (buf + 0x10) = a1;
-	*(int*) (buf + 0x14) = a2;
+	*(int*) (buf + 0x10) = cutscene_id;
+	*(int*) (buf + 0x14) = participant_id;
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
