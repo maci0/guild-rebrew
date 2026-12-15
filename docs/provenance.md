@@ -40952,3 +40952,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Use named route links in packet reception and the route target ID in cart processing. Both Rebrew reports match baseline, both English clients link, and both server targets pass byte comparisons. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name animation frame indices, delta and copy cursors from their uses. Read frame storage through the existing animation record. Both Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name mesh height-range views, transform, triangle indices and hit heights from bounds checks and vertex traversal. Rebrew measurements match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.

@@ -10,77 +10,77 @@ extern int d3_UpdateObjectCameraTransform(void*, char*, char);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-typedef struct V3 {
+typedef struct D3_MESH_POINT {
 	float x;
 	float y;
 	float z;
-} V3;
-typedef struct VB {
+} D3_MESH_POINT;
+typedef struct D3_MESH_BOUND_CORNER {
 	float x;
 	float y;
 	float z;
 	char pad[4];
-} VB;
+} D3_MESH_BOUND_CORNER;
 
-typedef struct V {
+typedef struct D3_MESH_VERTEX {
 	float x;
 	float y;
 	float z;
 	char pad[0x44];
-} V;
+} D3_MESH_VERTEX;
 
-typedef struct M {
+typedef struct D3_MESH_TRANSFORM {
 	char pad[8];
-	float m[16];
-} M;
+	float matrix[16];
+} D3_MESH_TRANSFORM;
 
-typedef struct OBJ {
+typedef struct D3_MESH_CONTEXT {
 	char pad0[0x318];
-	struct I* itf;
-} OBJ;
+	struct D3_MESH_INTERFACE* mesh_interface;
+} D3_MESH_CONTEXT;
 
-typedef struct I {
+typedef struct D3_MESH_INTERFACE {
 	char pad0[0x44];
-	int count;
+	int element_count;
 	char pad1[0x1f0 - 0x48];
-	void* (*getv)(void*, void*, float*);
+	void* (*get_bounds_vertices)(void*, void*, float*);
 	char pad2[0x27c - 0x1f4];
-	V3* points;
-	unsigned short* idx;
-} I;
+	D3_MESH_POINT* points;
+	unsigned short* triangle_indices;
+} D3_MESH_INTERFACE;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object.h"
-typedef D3_OBJECT B;
+typedef D3_OBJECT D3_MESH_HIERARCHY_NODE;
 #else
-typedef struct B {
+typedef struct D3_MESH_HIERARCHY_NODE {
 	char pad0[0x1cc];
-	OBJ* obj;
+	D3_MESH_CONTEXT* mesh_context;
 	char pad1[0x1c];
-	M* mat;
+	D3_MESH_TRANSFORM* transform;
 	char pad2[4];
-	struct B* next;
+	struct D3_MESH_HIERARCHY_NODE* next;
 	char pad3[8];
-	struct B* child;
+	struct D3_MESH_HIERARCHY_NODE* child;
 	char pad4[0x12];
 	unsigned char flags;
 	char pad5[1];
 	int type;
-} B;
+} D3_MESH_HIERARCHY_NODE;
 #endif
 
 typedef struct D3_MESH_HEIGHT_BOUNDS {
 	char pad0[0x10];
-	float loAligned;
-	float hiAligned;
+	float min_hit_y;
+	float max_hit_y;
 	char pad1[0x40];
-	float minX;
+	float min_x;
 	char pad2[4];
-	float minZ;
+	float min_z;
 	char pad3[4];
-	float maxX;
-	float maxY;
-	float maxZ;
+	float max_x;
+	float max_y;
+	float max_z;
 } D3_MESH_HEIGHT_BOUNDS;
 
 #if defined(REBREW_GOLD)
@@ -88,27 +88,27 @@ void d3_UpdateObjectLodMesh(void*);
 void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00412800 */
-int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
+int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node)
 {
 	int no_eligible_mesh;
 	int i;
-	VB mesh_max;
-	VB mesh_min;
-	V* vertex;
+	D3_MESH_BOUND_CORNER mesh_max;
+	D3_MESH_BOUND_CORNER mesh_min;
+	D3_MESH_VERTEX* vertex;
 	char* mesh;
 	char* triangle;
 	float** points;
-	B* child;
+	D3_MESH_HIERARCHY_NODE* child;
 
 	no_eligible_mesh = 1;
-	if (b->art == 4) {
-		if (b->kontext == 0) {
+	if (node->art == 4) {
+		if (node->kontext == 0) {
 			return no_eligible_mesh;
 		}
-		d3_UpdateObjectLodMesh(b);
-		d3_InvalidateSubTreeFlags((int) b, 1);
-		mesh = b->kontext;
-		vertex = *(V**) mesh + *(int*) (mesh + 8);
+		d3_UpdateObjectLodMesh(node);
+		d3_InvalidateSubTreeFlags((int) node, 1);
+		mesh = node->kontext;
+		vertex = *(D3_MESH_VERTEX**) mesh + *(int*) (mesh + 8);
 		mesh_min.x = vertex->x;
 		mesh_min.y = vertex->y;
 		mesh_min.z = vertex->z;
@@ -124,24 +124,24 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
 			mesh_max.y = MAX(mesh_max.y, vertex->y);
 			mesh_max.z = MAX(mesh_max.z, vertex->z);
 		}
-		if (mesh_min.x < bounds->maxX && bounds->minX < mesh_max.x && bounds->maxY > mesh_min.y &&
-			bounds->maxZ > mesh_min.z && bounds->minZ < mesh_max.z) {
+		if (mesh_min.x < bounds->max_x && bounds->min_x < mesh_max.x && bounds->max_y > mesh_min.y &&
+			bounds->max_z > mesh_min.z && bounds->min_z < mesh_max.z) {
 			triangle = *(char**) (mesh + 4);
-			for (i = 0; i < *(int*) ((char*) b->kontext + 0xc); triangle += 0x28, i++) {
+			for (i = 0; i < *(int*) ((char*) node->kontext + 0xc); triangle += 0x28, i++) {
 				points = (float**) triangle;
-				if (d3_TestTriangleBoxOverlap(points, &bounds->minX, &bounds->maxX)) {
-					bounds->loAligned = MIN(bounds->loAligned, points[0][1]);
-					bounds->loAligned = MIN(bounds->loAligned, points[1][1]);
-					bounds->loAligned = MIN(bounds->loAligned, points[2][1]);
-					bounds->hiAligned = MAX(bounds->hiAligned, points[0][1]);
-					bounds->hiAligned = MAX(bounds->hiAligned, points[1][1]);
-					bounds->hiAligned = MAX(bounds->hiAligned, points[2][1]);
+				if (d3_TestTriangleBoxOverlap(points, &bounds->min_x, &bounds->max_x)) {
+					bounds->min_hit_y = MIN(bounds->min_hit_y, points[0][1]);
+					bounds->min_hit_y = MIN(bounds->min_hit_y, points[1][1]);
+					bounds->min_hit_y = MIN(bounds->min_hit_y, points[2][1]);
+					bounds->max_hit_y = MAX(bounds->max_hit_y, points[0][1]);
+					bounds->max_hit_y = MAX(bounds->max_hit_y, points[1][1]);
+					bounds->max_hit_y = MAX(bounds->max_hit_y, points[2][1]);
 				}
 			}
 		}
 		no_eligible_mesh = 0;
 	}
-	for (child = b->kinder; child != 0; child = child->naechstes) {
+	for (child = node->kinder; child != 0; child = child->naechstes) {
 		no_eligible_mesh &= d3_AccumulateMeshHeightRange(bounds, child);
 	}
 	return no_eligible_mesh;
@@ -149,26 +149,27 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
 #else
 /* ADDRESS: GOLDTL 0x00413fb0 */
 /* ADDRESS: GOLDDE 0x00412560 */
-int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
+int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node)
 {
 	int no_eligible_mesh;
 	int i;
-	VB mesh_max;
-	VB mesh_min;
+	D3_MESH_BOUND_CORNER mesh_max;
+	D3_MESH_BOUND_CORNER mesh_min;
 	float* transformed_vertices;
-	V* vertex;
-	I* mesh_interface;
-	B* child;
+	D3_MESH_VERTEX* vertex;
+	D3_MESH_INTERFACE* mesh_interface;
+	D3_MESH_HIERARCHY_NODE* child;
 
 	no_eligible_mesh = 1;
-	if (b->type == 4) {
-		if (b->obj == 0) {
+	if (node->type == 4) {
+		if (node->mesh_context == 0) {
 			return no_eligible_mesh;
 		}
-		if ((b->flags & 0x20) == 0) {
-			d3_UpdateObjectCameraTransform(b, d3_ActiveCamera, 0);
+		if ((node->flags & 0x20) == 0) {
+			d3_UpdateObjectCameraTransform(node, d3_ActiveCamera, 0);
 		}
-		vertex = b->obj->itf->getv(b, b->obj, b->mat->m);
+		vertex =
+			node->mesh_context->mesh_interface->get_bounds_vertices(node, node->mesh_context, node->transform->matrix);
 		mesh_min.x = vertex->x;
 		mesh_min.y = vertex->y;
 		mesh_min.z = vertex->z;
@@ -186,49 +187,57 @@ int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
 			mesh_max.z = MAX(mesh_max.z, vertex->z);
 			vertex++;
 		}
-		if (mesh_min.x < bounds->maxX && bounds->minX < mesh_max.x && bounds->maxY > mesh_min.y &&
-			bounds->maxZ > mesh_min.z && bounds->minZ < mesh_max.z) {
-			mesh_interface = b->obj->itf;
-			transformed_vertices = m_alloc(mesh_interface->count, "!d3t:Vertices");
-			for (i = 0; i < mesh_interface->count; i++) {
-				transformed_vertices[i * 3 + 0] = mesh_interface->points[i].z * b->mat->m[8] +
-												  mesh_interface->points[i].y * b->mat->m[4] +
-												  mesh_interface->points[i].x * b->mat->m[0] + b->mat->m[12];
-				transformed_vertices[i * 3 + 1] = mesh_interface->points[i].z * b->mat->m[9] +
-												  mesh_interface->points[i].y * b->mat->m[5] +
-												  b->mat->m[1] * mesh_interface->points[i].x + b->mat->m[13];
-				transformed_vertices[i * 3 + 2] = mesh_interface->points[i].z * b->mat->m[10] +
-												  mesh_interface->points[i].y * b->mat->m[6] +
-												  b->mat->m[2] * mesh_interface->points[i].x + b->mat->m[14];
+		if (mesh_min.x < bounds->max_x && bounds->min_x < mesh_max.x && bounds->max_y > mesh_min.y &&
+			bounds->max_z > mesh_min.z && bounds->min_z < mesh_max.z) {
+			mesh_interface = node->mesh_context->mesh_interface;
+			transformed_vertices = m_alloc(mesh_interface->element_count, "!d3t:Vertices");
+			for (i = 0; i < mesh_interface->element_count; i++) {
+				transformed_vertices[i * 3 + 0] = mesh_interface->points[i].z * node->transform->matrix[8] +
+												  mesh_interface->points[i].y * node->transform->matrix[4] +
+												  mesh_interface->points[i].x * node->transform->matrix[0] +
+												  node->transform->matrix[12];
+				transformed_vertices[i * 3 + 1] = mesh_interface->points[i].z * node->transform->matrix[9] +
+												  mesh_interface->points[i].y * node->transform->matrix[5] +
+												  node->transform->matrix[1] * mesh_interface->points[i].x +
+												  node->transform->matrix[13];
+				transformed_vertices[i * 3 + 2] = mesh_interface->points[i].z * node->transform->matrix[10] +
+												  mesh_interface->points[i].y * node->transform->matrix[6] +
+												  node->transform->matrix[2] * mesh_interface->points[i].x +
+												  node->transform->matrix[14];
 			}
-			for (i = 0; i < mesh_interface->count; i++) {
-				V3* point;
-				point = (V3*) &transformed_vertices[mesh_interface->idx[i * 3 + 0] * 3];
+			for (i = 0; i < mesh_interface->element_count; i++) {
+				D3_MESH_POINT* point;
+				point = (D3_MESH_POINT*) &transformed_vertices[mesh_interface->triangle_indices[i * 3 + 0] * 3];
 				if (d3_TestTriangleBoxOverlap(
 						(float*) point,
-						&transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3],
-						&transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3],
-						&bounds->minX,
-						&bounds->maxX
+						&transformed_vertices[mesh_interface->triangle_indices[i * 3 + 1] * 3],
+						&transformed_vertices[mesh_interface->triangle_indices[i * 3 + 2] * 3],
+						&bounds->min_x,
+						&bounds->max_x
 					)) {
-					bounds->loAligned = MIN(bounds->loAligned, point->y);
-					bounds->loAligned =
-						MIN(bounds->loAligned, transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3 + 1]);
-					bounds->loAligned =
-						MIN(bounds->loAligned, transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3 + 1]);
-					bounds->hiAligned =
-						MAX(bounds->hiAligned, transformed_vertices[mesh_interface->idx[i * 3 + 0] * 3 + 1]);
-					bounds->hiAligned =
-						MAX(bounds->hiAligned, transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3 + 1]);
-					bounds->hiAligned =
-						MAX(bounds->hiAligned, transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3 + 1]);
+					bounds->min_hit_y = MIN(bounds->min_hit_y, point->y);
+					bounds->min_hit_y =
+						MIN(bounds->min_hit_y,
+							transformed_vertices[mesh_interface->triangle_indices[i * 3 + 1] * 3 + 1]);
+					bounds->min_hit_y =
+						MIN(bounds->min_hit_y,
+							transformed_vertices[mesh_interface->triangle_indices[i * 3 + 2] * 3 + 1]);
+					bounds->max_hit_y =
+						MAX(bounds->max_hit_y,
+							transformed_vertices[mesh_interface->triangle_indices[i * 3 + 0] * 3 + 1]);
+					bounds->max_hit_y =
+						MAX(bounds->max_hit_y,
+							transformed_vertices[mesh_interface->triangle_indices[i * 3 + 1] * 3 + 1]);
+					bounds->max_hit_y =
+						MAX(bounds->max_hit_y,
+							transformed_vertices[mesh_interface->triangle_indices[i * 3 + 2] * 3 + 1]);
 				}
 			}
 			m_FreeTracked(transformed_vertices);
 		}
 		no_eligible_mesh = 0;
 	}
-	for (child = b->child; child != 0; child = child->next) {
+	for (child = node->child; child != 0; child = child->next) {
 		no_eligible_mesh &= d3_AccumulateMeshHeightRange(bounds, child);
 	}
 	return no_eligible_mesh;
