@@ -85,17 +85,17 @@ typedef struct ENTITY_SLOT {
 		int s32;
 		unsigned char u8[4];
 	} slot_name;
-	unsigned char f_84;          /* +0x084 */
-	unsigned char pad_85[0x87];  /* +0x085 */
-	float f_10c;                 /* +0x10c */
-	unsigned char pad_110[0x14]; /* +0x110 */
-	float f_124;                 /* +0x124 */
-	float f_128;                 /* +0x128 */
-	unsigned char pad_12c[0x5];  /* +0x12c */
-	unsigned char f_131;         /* +0x131 */
-	unsigned char f_132;         /* +0x132 */
-	unsigned char pad_133[0x31]; /* +0x133 */
-	union {                      /* +0x164 */
+	unsigned char f_84;              /* +0x084 */
+	unsigned char pad_85[0x87];      /* +0x085 */
+	float f_10c;                     /* +0x10c */
+	unsigned char pad_110[0x14];     /* +0x110 */
+	float f_124;                     /* +0x124 */
+	float f_128;                     /* +0x128 */
+	unsigned char pad_12c[0x5];      /* +0x12c */
+	unsigned char current_method_id; /* +0x131 */
+	unsigned char saved_method_id;   /* +0x132 */
+	unsigned char pad_133[0x31];     /* +0x133 */
+	union {                          /* +0x164 */
 		char c;
 		unsigned char u8;
 	} occupation_code;
