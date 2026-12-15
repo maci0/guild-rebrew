@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #if defined(REBREW_SERVERDE)
 #define RAW_PACKET_ALLOC_TAG "tmp"
@@ -7,7 +8,7 @@ extern char str_tmp[4];
 #endif
 #include <string.h>
 
-int gm_LookupEntityRecordById(int value);
+ENTITY_SLOT* gm_LookupEntityRecordById(int value);
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 

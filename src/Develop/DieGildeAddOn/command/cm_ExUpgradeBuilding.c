@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/net/net.h"
 
 #include <stdio.h>
@@ -46,7 +47,6 @@ void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 void d3_SetObjectGroundPosition(int, void*);
 void d3_RemoveSubTreeFromCellTree(int, int);
-void d3_DestroyObject(int);
 char d3_CalcObjectBoundingSphere(char*, char*, float*, float*);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, ...);
@@ -62,10 +62,6 @@ int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);
 
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
-/* Raw addresses per edition; GOLD values from the pushes in its native body. */
-#define UPG_SEASON_VISIT 0x511630
-#define UPG_SCENE_VISIT 0x449da0
-
 void d3_InflateObject(char*);
 void d3_UpdateObjectHierarchyLighting(char*);
 
@@ -195,14 +191,14 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 				(char*) d3_ActiveScene,
 				(char*) upgradeBuilding->f_61.s32,
 				0x2c0,
-				(void (*)(char*)) UPG_SEASON_VISIT
+				(void (*)(char*)) d3_ReparentFackelLights
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_VisitSceneObjectsUntilStopped(
 				(char*) d3_ActiveScene,
 				upgradeBuilding->f_61.p,
 				0x21e,
-				(char (*)(char*, void*)) UPG_SCENE_VISIT,
+				(char (*)(char*, void*)) d3_InterpolateObjectSlotCallback,
 				&f
 			);
 			d3_UpdateObjectHierarchyLighting((char*) upgradeBuilding->f_61.s32);
