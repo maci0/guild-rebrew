@@ -1377,7 +1377,7 @@ int gm_IsRawItem(int item)
 #endif
 
 /* Client-only season-table helpers (TL 0x5016f0, 0x502450; discarded). The 5 x 0x2a90 season tables are
- * the server's g_town_records (0x1009b760, 54480 bytes): the client's at 0x85ab80 sit at the offset
+ * the server's market tables (0x1009b760, 54480 bytes). The client's at 0x85ab80 sit at the offset
  * g_slot_array (0x85ab90) and g_entity_type_table (0x868050) have, and gm_GetSeasonPrice reads them.
  * 0x5016f0 sits before gm_ObjectsAvailble in the client; placed there, its g_item_def_table reference
  * would become the TU's first and change gm_ObjectsAvailble's registers (as for TL 0x5013c0). */
@@ -1468,7 +1468,7 @@ int gm_GetSlotProduction(int player, int slot)
  * the slot's +0x24/+0x20 ratio, scaled by +0x20 over the stock in the item's tavern (or the season's
  * kind-47 building's 0x1db store) when that exceeds +0x20, clamped to 0.25..5, moved 0.4 of the way
  * from the slot's last price (+0x38); with no last price, at least 512. */
-/* The five season tables, 0x10 bytes before g_slot_array (the server's g_town_records at 0x1009b760). */
+/* The five season tables, 0x10 bytes before g_slot_array (server catalog gm_SeasonMarketTables at 0x1009b760). */
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90])((char*) &g_slot_array - 0x10))
 
 float gm_GetSlotPrice(int season, int slot)
