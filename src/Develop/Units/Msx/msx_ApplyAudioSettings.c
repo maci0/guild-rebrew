@@ -14,12 +14,12 @@ void msx_SetAmbientVolume(int);
 /* ADDRESS: GOLDTL 0x005e2590 */
 void msx_ApplyAudioSettings(void)
 {
-	float s;
+	float master_volume_scale;
 
-	s = RED((*(unsigned long*) msx_AudioVolumeSettings)) * (1.0f / 127.0f);
-	sb_SetMasterVolume((int) (GREEN((*(unsigned long*) msx_AudioVolumeSettings)) * s));
-	SetMasterVolume((BLUE((*(unsigned long*) msx_AudioVolumeSettings)) * s));
-	msx_SetAmbientVolume((GREEN((*(unsigned long*) msx_AudioVolumeSettings)) * s));
+	master_volume_scale = RED((*(unsigned long*) msx_AudioVolumeSettings)) * (1.0f / 127.0f);
+	sb_SetMasterVolume((int) (GREEN((*(unsigned long*) msx_AudioVolumeSettings)) * master_volume_scale));
+	SetMasterVolume((BLUE((*(unsigned long*) msx_AudioVolumeSettings)) * master_volume_scale));
+	msx_SetAmbientVolume((GREEN((*(unsigned long*) msx_AudioVolumeSettings)) * master_volume_scale));
 	d3snd_VoiceVolumeScale = ALPHA((*(unsigned long*) msx_AudioVolumeSettings)) * (1.0f / 127.0f);
 	msx_MusicFrequency = RED((*(unsigned long*) msx_AudioExtraSettings)) * 0.25f;
 }

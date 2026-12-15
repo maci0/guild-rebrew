@@ -12,24 +12,24 @@ extern AILLastErrorFn imp_AIL_last_error;
 /* ADDRESS: GOLDTL 0x0042abd0 */
 int msx_OpenStream(int* device, int filename, int* outHandle)
 {
-	int r = 0;
-	int i;
-	int j;
+	int result = 0;
+	int wave_driver_index;
+	int stream_slot_index;
 
-	if (msx_Initialized != 0 && (i = msx_FindWaveDriverIndex(device)) >= 0 &&
-		(j = msx_FindFreeStreamSlot(device)) >= 0) {
-		*outHandle = imp_AIL_open_stream(*device, filename, r);
+	if (msx_Initialized != 0 && (wave_driver_index = msx_FindWaveDriverIndex(device)) >= 0 &&
+		(stream_slot_index = msx_FindFreeStreamSlot(device)) >= 0) {
+		*outHandle = imp_AIL_open_stream(*device, filename, result);
 		if (*outHandle != 0) {
-			msx_StreamHandles[i][j] = *outHandle;
+			msx_StreamHandles[wave_driver_index][stream_slot_index] = *outHandle;
 			device[5]++;
 		}
 		else {
 			imp_AIL_last_error();
-			r = -1;
+			result = -1;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

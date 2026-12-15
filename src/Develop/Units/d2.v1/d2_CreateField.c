@@ -1,22 +1,20 @@
-#include <stdio.h>
-
 #include "Develop/client_types.h"
+
+#include <stdio.h>
 extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
 extern char str_FONT[6];
 extern char str_0_ii[7];
 typedef UI_FIELD D2_CREATED_FIELD;
 /* SIZE 0x160 */
 
-typedef struct
-{
+typedef struct {
 	char pad00[0x50];
-	short w;
-	short h;
+	short width;
+	short height;
 } D2_FIELD_RES_DEF;
 /* SIZE 0x54 */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_FIELD_ELEMENT_WORDS;
 /* SIZE 0x2f4 */
@@ -25,8 +23,8 @@ extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
 extern char* d2_FileObjTable;
 #endif
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_67d47c[];
 extern char s_67d474[];
 extern char s_67d46c[];
@@ -69,8 +67,8 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	f->def = def;
 	f->idx = i;
 	resource = &((D2_FIELD_RES_DEF*) d2_FileObjTable)[def];
-	f->w = resource->w;
-	f->h = resource->h;
+	f->w = resource->width;
+	f->h = resource->height;
 	f->f1c = 0;
 	f->f12c = 0;
 	f->max = 999;
@@ -135,8 +133,8 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	f->y = y;
 	f->def = def;
 	f->idx = i;
-	f->w = ((D2_FIELD_RES_DEF*)d2_FileObjTable)[def].w;
-	f->h = ((D2_FIELD_RES_DEF*)d2_FileObjTable)[def].h;
+	f->w = ((D2_FIELD_RES_DEF*) d2_FileObjTable)[def].width;
+	f->h = ((D2_FIELD_RES_DEF*) d2_FileObjTable)[def].height;
 	f->f1c = 0;
 	f->f12c = 0;
 	f->max = 999;
@@ -163,20 +161,20 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 		f->max = f->max > 0x19 ? f->max : 0x19;
 	}
 	id = d2_AllocateElement();
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].kind) = 0x41;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].x) = f->x;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].y) = f->y;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = f->w;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = f->h;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_008) = def;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_088) = i;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].mode) = 2;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = d2_ViewportWidth;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].data) = (int) f;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].font) = d2_DefaultFont;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].kind) = 0x41;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].x) = f->x;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].y) = f->y;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].width) = f->w;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].height) = f->h;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].value_008) = def;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].value_088) = i;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].mode) = 2;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].clip_top) = 0;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].clip_left) = 0;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].clip_right) = d2_ViewportWidth;
+	(*(int*) &((D2_CONTROL_TL*) d2_Controls)[id].data) = (int) f;
+	(*&((D2_CONTROL_TL*) d2_Controls)[id].font) = d2_DefaultFont;
 	f->ent = id;
 	return id;
 #endif

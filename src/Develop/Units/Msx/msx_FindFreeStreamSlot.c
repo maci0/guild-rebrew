@@ -6,14 +6,14 @@ int msx_FindWaveDriverIndex(char*);
 /* ADDRESS: GOLDTL 0x0042b180 */
 int msx_FindFreeStreamSlot(char* context)
 {
-	int i;
-	int j;
+	int wave_driver_index;
+	int stream_slot_index;
 
-	i = msx_FindWaveDriverIndex(context);
-	if (i >= 0 && *(int*) (context + 0x14) < *(int*) (context + 0x18)) {
-		for (j = 0; j < *(int*) (context + 0x18); j++) {
-			if (msx_StreamHandles[i][j] == 0) {
-				return j;
+	wave_driver_index = msx_FindWaveDriverIndex(context);
+	if (wave_driver_index >= 0 && *(int*) (context + 0x14) < *(int*) (context + 0x18)) {
+		for (stream_slot_index = 0; stream_slot_index < *(int*) (context + 0x18); stream_slot_index++) {
+			if (msx_StreamHandles[wave_driver_index][stream_slot_index] == 0) {
+				return stream_slot_index;
 			}
 		}
 	}

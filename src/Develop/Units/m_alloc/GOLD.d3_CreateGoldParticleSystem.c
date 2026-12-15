@@ -49,12 +49,12 @@ typedef struct D3_PARTICLE_SYSTEM {
 	} f_d0;
 	int f_d4;
 	int f_d8;
-	char* f_dc;
-	char* f_e0;
+	char* particle_points;
+	char* particle_polygons;
 	union {
 		float f32;
 		int s32;
-	} f_e4;
+	} initial_point_size;
 	unsigned char pad_e8[0x1f8];
 	int f_2e0;
 	unsigned char pad_2e4[0xc];
@@ -78,7 +78,14 @@ void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 void* m_alloc(unsigned int size, const char* file_and_line);
 void d3_InitSceneObject(char* o);
 /* ADDRESS: GOLD 0x00455820 */
-char* d3_CreateGoldParticleSystem(unsigned int entryCount, char* assetName, unsigned int a2, float a3, int a4, int a5)
+char* d3_CreateGoldParticleSystem(
+	unsigned int entryCount,
+	char* assetName,
+	unsigned int a2,
+	float initialPointSize,
+	int a4,
+	int a5
+)
 {
 	D3_PARTICLE_SYSTEM* s;
 	int stamp;
@@ -86,7 +93,7 @@ char* d3_CreateGoldParticleSystem(unsigned int entryCount, char* assetName, unsi
 	int i;
 
 	s = 0;
-	if (a3 > 0.0 && entryCount > 0) {
+	if (initialPointSize > 0.0 && entryCount > 0) {
 		assetHandle = (int) d3_LoadTexture(assetName, a2, 0, 0);
 		if (assetHandle != 0) {
 			d3_LoadTextureSurface((SCENE_RESOURCE*) assetHandle, 0);
@@ -95,11 +102,11 @@ char* d3_CreateGoldParticleSystem(unsigned int entryCount, char* assetName, unsi
 			i = (assetHandle - g_fb9074) >> 7;
 			s->f_d8 = i;
 			s->f_d0.s32 = entryCount;
-			s->f_e4.f32 = a3;
+			s->initial_point_size.f32 = initialPointSize;
 			s->f_310 = a5;
 			s->f_28.p = m_alloc(s->f_d0.u32 * 0x54, "d3_par:Particles");
-			s->f_dc = m_alloc(s->f_d0.u32 * 0x140, "d3_par:ParticlePoints");
-			s->f_e0 = m_alloc(s->f_d0.u32 * 0x50, "d3_par:ParticlePolys");
+			s->particle_points = m_alloc(s->f_d0.u32 * 0x140, "d3_par:ParticlePoints");
+			s->particle_polygons = m_alloc(s->f_d0.u32 * 0x50, "d3_par:ParticlePolys");
 			s->f_0 = 0;
 			s->f_4.s32 = 0;
 			s->f_8 = 0;
@@ -119,7 +126,7 @@ char* d3_CreateGoldParticleSystem(unsigned int entryCount, char* assetName, unsi
 				*(int*) (s->f_28.p + i * 0x54 + 4) = 0;
 				*(int*) (s->f_28.p + i * 0x54 + 8) = 0;
 				*(int*) (s->f_28.p + i * 0x54 + 0x30) = stamp;
-				*(int*) (s->f_28.p + i * 0x54 + 0x48) = s->f_e4.s32;
+				*(int*) (s->f_28.p + i * 0x54 + 0x48) = s->initial_point_size.s32;
 				*(unsigned char*) (s->f_28.p + i * 0x54 + 0x51) &= 0xfe;
 				*(unsigned char*) (s->f_28.p + i * 0x54 + 0x50) = 0;
 				*(int*) (s->f_28.p + i * 0x54 + 0x4c) = -1;
