@@ -25,23 +25,23 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 /* ADDRESS: GOLDDE 0x005461b0 */
 void he_RunLagerErweitern(char* action)
 {
-	char* q;
+	char* next_update_time;
 	char buf[1024];
 	int warehouse_object_and_quantity[2];
-	BUILDING_RECORD* ent;
-	char* info;
-	int cat;
-	int msg;
-	int px;
-	int entityId;
-	int categoryId;
+	BUILDING_RECORD* warehouse_building;
+	char* building_owner;
+	int primary_slot_object;
+	int message_id;
+	int recipient_entity_id;
+	int building_entity_id;
+	int primary_slot_entity_id;
 
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 		return;
 	case 1:
-		q = action + 0x52;
+		next_update_time = action + 0x52;
 		break;
 	case 0xfffffffe:
 	case 0xffffffff:
@@ -50,7 +50,7 @@ void he_RunLagerErweitern(char* action)
 	default:
 		return;
 	}
-	if (gm_CompareGameTime(q, (char*) &gm_GameTime) >= 0) {
+	if (gm_CompareGameTime(next_update_time, (char*) &gm_GameTime) >= 0) {
 		return;
 	}
 	warehouse_object_and_quantity[1] = 1;
@@ -68,34 +68,44 @@ void he_RunLagerErweitern(char* action)
 		);
 		cm_RequestChangeAttribute();
 		if (--((HE_ACTION_RECORD*) action)->f_b0 <= 0) {
-			msg = 0x606;
-			ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
-			if (ent) {
-				info = (char*) gm_FindBuildingOwner((int) ent);
-				if (info != 0 && (((ENTITY_SLOT*) info)->f_1b4.u8 & 1)) {
-					msg = 0x60b;
+			message_id = 0x606;
+			warehouse_building = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			if (warehouse_building) {
+				building_owner = (char*) gm_FindBuildingOwner((int) warehouse_building);
+				if (building_owner != 0 && (((ENTITY_SLOT*) building_owner)->f_1b4.u8 & 1)) {
+					message_id = 0x60b;
 				}
-				cat = gm_FindBuildingPrimarySlot(ent);
-				io_FormatTextBuffer(buf, 0x1bbb, ent);
+				primary_slot_object = gm_FindBuildingPrimarySlot(warehouse_building);
+				io_FormatTextBuffer(buf, 0x1bbb, warehouse_building);
 
-				if (cat) {
-					categoryId = ((OBJECT_INSTANCE*) cat)->entity_id.s32;
-					entityId = ent->entity_id.s32;
-					px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
-					he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, categoryId, 0, 0);
+				if (primary_slot_object) {
+					primary_slot_entity_id = ((OBJECT_INSTANCE*) primary_slot_object)->entity_id.s32;
+					building_entity_id = warehouse_building->entity_id.s32;
+					recipient_entity_id = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
+					he_MessageBoxQuickjump(
+						recipient_entity_id,
+						-1,
+						buf,
+						0,
+						message_id,
+						building_entity_id,
+						primary_slot_entity_id,
+						0,
+						0
+					);
 				}
 				else {
-					entityId = ent->entity_id.s32;
-					px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
-					he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, -1, 0, 0);
+					building_entity_id = warehouse_building->entity_id.s32;
+					recipient_entity_id = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
+					he_MessageBoxQuickjump(recipient_entity_id, -1, buf, 0, message_id, building_entity_id, -1, 0, 0);
 				}
 				he_FreeAction(action);
 				return;
 			}
 		}
 		else {
-			*(pos14_7f4c00*) q = gm_GameTime;
-			gm_AddTime(q, 0, 0xf, 0);
+			*(pos14_7f4c00*) next_update_time = gm_GameTime;
+			gm_AddTime(next_update_time, 0, 0xf, 0);
 			return;
 		}
 	}
@@ -105,8 +115,4 @@ void he_RunLagerErweitern(char* action)
 		return;
 	}
 	he_FreeAction(action);
-}
-
-void fcn_00557fc0(void)
-{
 }
