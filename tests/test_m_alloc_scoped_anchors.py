@@ -272,3 +272,31 @@ def test_scoped_library_imports_use_sdk_declarations() -> None:
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen" in dig
     assert "__declspec(dllimport) int __stdcall AIL_get_preference" in dig
     assert "#include <string.h>" not in dig
+
+
+def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
+    # Scoped VAs are game FUNCTION rows below the D3DX8 band; native bodies
+    # call CRT (rand/memcpy/memmove/strncpy/atoi/sprintf) and Miles imports
+    # through IAT slots. Sources must include CRT/SDK headers and must not
+    # define those library symbols or cast raw library-band addresses.
+    expectations = {
+        "d3_RemoveDisplayAdapter.c": ("#include <string.h>", "memmove("),
+        "d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
+        "d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
+        "d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
+        "evt_AllocVariable.c": ("#include <string.h>", "memset("),
+        "hmt_CreateBinaryFile.c": ("#include <windows.h>", "GetPrivateProfileStringA("),
+        "main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
+        "rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
+    }
+    for name, (include, call) in expectations.items():
+        text = (M_ALLOC / name).read_text(encoding="latin-1")
+        assert include in text, name
+        assert call in text, name
+    snow = (M_ALLOC / "d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
+    assert "#include <string.h>" in snow and "memcpy(" in snow
+    dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
+    assert "#pragma optimize" in dig
+    for name in EXPECTED:
+        text = (M_ALLOC / name).read_text(encoding="latin-1")
+        assert "0x5eaa" not in text and "0x64d" not in text, name
