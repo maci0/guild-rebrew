@@ -2802,8 +2802,8 @@ int srv_RecvGame(void)
 	char* entity_state_ptr;
 
 	file_handle = vfs_OpenStream(
-		(unsigned char*) g_download_buffer,
-		g_download_total_size,
+		(unsigned char*) srv_DownloadState.buffer,
+		srv_DownloadState.total_size,
 		s_gzip_mode_rb
 	); /* shortcut: integer buffer view; type after download-state ownership review. */
 	if (file_handle == 0) {

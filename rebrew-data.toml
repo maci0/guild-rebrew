@@ -21567,17 +21567,17 @@ measured_at = "2026-11-26T11:38:26+00:00"
 
 ["SERVER.0x101deac8"]
 file = "src/bss_layout/bss_late.c"
-name = "g_download_slots"
+name = "srv_DownloadSlotProgress"
 kind = "GLOBAL"
 type = "unsigned int[8]"
 size = 32
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T13:20:17+00:00"
 storage_kind = "alias"
 backing = "srv_DownloadState"
-status = "EXACT"
 note = "Interior view of srv_DownloadState (0x101deac0) at offset 8; unsigned int[8], 32 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x101deac8".verification]
 status = "EXACT"
@@ -21590,17 +21590,17 @@ measured_at = "2026-11-26T11:38:26+00:00"
 
 ["SERVER.0x101deae8"]
 file = "src/bss_layout/bss_late.c"
-name = "g_download_buffer"
+name = "srv_DownloadBuffer"
 kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-07T22:36:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T13:20:17+00:00"
 storage_kind = "alias"
 backing = "srv_DownloadState"
-status = "EXACT"
 note = "Interior view of srv_DownloadState (0x101deac0) at offset 40; unsigned int, 4 bytes; no separate allocation."
+status = "EXACT"
 
 ["SERVER.0x101deae8".verification]
 status = "EXACT"

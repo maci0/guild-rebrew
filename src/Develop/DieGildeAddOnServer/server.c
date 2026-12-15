@@ -493,11 +493,11 @@ send_start_commands:
 		while (phase_complete == 0) {
 			phase_complete = 1;
 			player_slot = (unsigned int*) srv_ConnectionSlots;
-			transfer_progress = (unsigned int*) g_download_slots;
+			transfer_progress = (unsigned int*) srv_DownloadState.slots;
 			do {
 				if ((*player_slot & 4) != 0) {
 					if (*transfer_progress == 0xffffffff) {
-						total_size = *(unsigned int*) &g_download_total_size;
+						total_size = *(unsigned int*) &srv_DownloadState.total_size;
 						cmd_buffer_primary[0] = 8;
 						cmd_buffer_primary[3] = 0xff;
 						*(unsigned int*) (cmd_buffer_primary + 4) = *transfer_progress;
@@ -509,7 +509,8 @@ send_start_commands:
 						*transfer_progress = 0;
 					}
 					else {
-						payload_src = (unsigned int*) ((char*) *(void**) &g_download_buffer + *transfer_progress);
+						payload_src =
+							(unsigned int*) ((char*) *(void**) &srv_DownloadState.buffer + *transfer_progress);
 						payload_dst = (unsigned int*) (cmd_buffer_primary + 0x10);
 						cmd_buffer_primary[0] = 9;
 						cmd_buffer_primary[3] = 0xff;
@@ -530,7 +531,7 @@ send_start_commands:
 						}
 
 						sent_bytes = *transfer_progress;
-						if (sent_bytes >= *(unsigned int*) &g_download_total_size) {
+						if (sent_bytes >= *(unsigned int*) &srv_DownloadState.total_size) {
 							*player_slot = *player_slot & 0xfffffffb;
 						}
 					}
@@ -540,7 +541,7 @@ send_start_commands:
 
 				transfer_progress = transfer_progress + 1;
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-			} while ((int) transfer_progress < (int) (g_download_slots + 8));
+			} while ((int) transfer_progress < (int) (srv_DownloadState.slots + 8));
 
 			if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
 				LogMessageInternal(
@@ -575,13 +576,13 @@ send_start_commands:
 		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 	}
 
-	m_FreeTracked(*(void**) &g_download_buffer);
+	m_FreeTracked(*(void**) &srv_DownloadState.buffer);
 	host_flags = *(unsigned char*) &g_host_flags;
 
 	/* the reference stores 0x101deae8 before 0x101deac0 (0x10009931,
 	 * 0x10009937); the store order follows the source order here */
-	*(void**) &g_download_buffer = (void*) 0;
-	*(unsigned int*) &g_download_total_size = 0;
+	*(void**) &srv_DownloadState.buffer = (void*) 0;
+	*(unsigned int*) &srv_DownloadState.total_size = 0;
 	if ((host_flags & 4) == 0) {
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOnServer\\server.c",
@@ -1371,10 +1372,10 @@ int srv_LoadBuf(void)
 						 * the way the original does. Making either store volatile,
 						 * or moving the memset first, rotates the registers here
 						 * and in the memcpy arm below. */
-						g_download_total_size = total;
+						srv_DownloadState.total_size = total;
 						srv_DownloadReceivedBytes = 0;
-						memset(g_download_slots, 0xff, 32);
-						g_download_buffer = (unsigned int) m_alloc(total, "srv_LoadBuf");
+						memset(srv_DownloadState.slots, 0xff, 32);
+						srv_DownloadState.buffer = (unsigned int) m_alloc(total, "srv_LoadBuf");
 					}
 					else if (*LB_SLOT(0x18) == 9) {
 						unsigned int rec;
@@ -1387,11 +1388,11 @@ int srv_LoadBuf(void)
 						 * them non-advancing copies; inline reads load into edi
 						 * and emit `add edi,ecx`. */
 						rec = srv_DownloadReceivedBytes;
-						buf = g_download_buffer;
+						buf = srv_DownloadState.buffer;
 						memcpy((void*) (buf + rec), LB_SLOT(0x28), 0x80);
 						srv_DownloadReceivedBytes = srv_DownloadReceivedBytes + 0x80;
 					}
-					if (srv_DownloadReceivedBytes >= g_download_total_size) {
+					if (srv_DownloadReceivedBytes >= srv_DownloadState.total_size) {
 						*conn = *conn & 0xfffffff7;
 					}
 					connection_flags = *conn & 0xffffff7f;
