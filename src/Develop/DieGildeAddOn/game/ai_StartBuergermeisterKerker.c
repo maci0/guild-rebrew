@@ -35,119 +35,141 @@ extern float gm_GetCityStatsSummary(float* a0);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
 /* ADDRESS: GOLDDE 0x0048c7c0 */
-int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90* a3, Msg_49dd90* a4)
+int ai_StartBuergermeisterKerker(
+	int a0,
+	unsigned short* actor,
+	int unused_context,
+	Msg_49dd90* primary_method_output,
+	Msg_49dd90* secondary_method_output
+)
 {
 	BUILDING_RECORD* targetEntity;
-	float v15[10];
-	Msg_49dd90 v11;
-	Msg_49dd90 v12;
-	int v9;
-	int v14;
-	int v13;
-	int v6;
-	int v7;
-	int v19;
-	int rv;
-	char* v6p;
-	int v20;
+	float city_stats[10];
+	Msg_49dd90 secondary_method_input;
+	Msg_49dd90 primary_method_input;
+	int target_entity_id;
+	int upgrade_item_type;
+	int upgrade_container_id;
+	int result;
+	int treasury_value;
+	int next_building_type;
+	int upgrade_random_roll;
+	char* treasury;
+	int next_building_value;
 	int filterLo;
 	int filterHi;
 
 	gm_FindPublicTreasury(1);
 	filterHi = 0;
 	filterLo = 0x40;
-	if (a3 != 0 && *(unsigned char*) ((char*) a1 + 0x166) == 0xf && a3->type == 0 &&
-		(a0 == 0 || (char) ((const ENTITY_RECORD_VIEW*) a1)->current_drive_id == 7 ||
-		 (char) ((const ENTITY_RECORD_VIEW*) a1)->current_drive_id == 6)) {
-		if (((int (*)(unsigned short* a0, int a1, int a2, int a3, int a4, float a5, int* a6))
-				 ai_FindEntityInFavorRange)(a1, 2, filterLo, filterHi, 0, 100.0f, &v9) == 0) {
+	if (primary_method_output != 0 && *(unsigned char*) ((char*) actor + 0x166) == 0xf &&
+		primary_method_output->type == 0 &&
+		(a0 == 0 || (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id == 7 ||
+		 (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id == 6)) {
+		if (((int (*)(
+				unsigned short* a0,
+				int actor,
+				int unused_context,
+				int primary_method_output,
+				int secondary_method_output,
+				float a5,
+				int* a6
+			)) ai_FindEntityInFavorRange)(actor, 2, filterLo, filterHi, 0, 100.0f, &target_entity_id) == 0) {
 			return 0;
 		}
-		gm_ResolveEntityById((void**) &targetEntity, 0, 0, v9);
+		gm_ResolveEntityById((void**) &targetEntity, 0, 0, target_entity_id);
 		if (targetEntity == 0) {
 			return 0;
 		}
-		v6p = (char*) gm_FindPublicTreasury(1);
-		if (v6p == 0) {
+		treasury = (char*) gm_FindPublicTreasury(1);
+		if (treasury == 0) {
 			return 0;
 		}
-		v7 = gm_SumQueryEntryValues(((OBJECT_INSTANCE*) v6p)->children, gm_ActiveTownIndex);
+		treasury_value = gm_SumQueryEntryValues(((OBJECT_INSTANCE*) treasury)->children, gm_ActiveTownIndex);
 		if ((targetEntity->state_flags.c[0] & 4) == 0) {
 			if ((int) targetEntity->condition_percent.c < (gm_RandomMod(0x40) + 0x25)) {
-				v12.b = 1;
-				v12.a = targetEntity->entity_id.s32;
-				v12.type = 4;
+				primary_method_input.b = 1;
+				primary_method_input.a = targetEntity->entity_id.s32;
+				primary_method_input.type = 4;
 				if (targetEntity->condition_percent.c < '!') {
-					v12.d = 0x32;
+					primary_method_input.d = 0x32;
 				}
 				else {
-					v12.d = ((targetEntity->condition_percent.c >= 'B') - 1 & 0x14) + 10;
+					primary_method_input.d = ((targetEntity->condition_percent.c >= 'B') - 1 & 0x14) + 10;
 				}
-				v11.type = 1;
-				v11.a = ((OBJECT_INSTANCE*) v6p)->entity_id.s32;
-				v11.b = v7;
-				v11.d = 1;
-				v6 = ai_SelectBestMethod(0xf, (unsigned short) *a1, 0, &v12, &v11);
-				if (v6 != 0) {
+				secondary_method_input.type = 1;
+				secondary_method_input.a = ((OBJECT_INSTANCE*) treasury)->entity_id.s32;
+				secondary_method_input.b = treasury_value;
+				secondary_method_input.d = 1;
+				result = ai_SelectBestMethod(
+					0xf,
+					(unsigned short) *actor,
+					0,
+					&primary_method_input,
+					&secondary_method_input
+				);
+				if (result != 0) {
 					goto label_49df97;
 				}
 			}
 		}
-		v6 = ((int (*)(void* a0, void* a1, char* a2, int a3))
-				  ai_FindMissingBuildingUpgrade)(&v14, &v13, (char*) targetEntity, 0);
-		if (v6 != 0) {
-			v12.type = 2;
-			v12.a = v14;
-			v12.b = 1;
-			if (v13 != -1) {
-				v11.type = 1;
-				v11.a = v13;
+		result = ((
+			int (*)(void* a0, void* actor, char* unused_context, int primary_method_output)
+		) ai_FindMissingBuildingUpgrade)(&upgrade_item_type, &upgrade_container_id, (char*) targetEntity, 0);
+		if (result != 0) {
+			primary_method_input.type = 2;
+			primary_method_input.a = upgrade_item_type;
+			primary_method_input.b = 1;
+			if (upgrade_container_id != -1) {
+				secondary_method_input.type = 1;
+				secondary_method_input.a = upgrade_container_id;
 			}
 			else {
-				v11.type = 4;
-				v11.a = targetEntity->entity_id.s32;
+				secondary_method_input.type = 4;
+				secondary_method_input.a = targetEntity->entity_id.s32;
 			}
-			v11.b = 1;
-			v11.value = 0.44f;
-			v6 = ai_SelectBestMethod(0x15, (unsigned short) *a1, 1, &v12, &v11);
+			secondary_method_input.b = 1;
+			secondary_method_input.value = 0.44f;
+			result =
+				ai_SelectBestMethod(0x15, (unsigned short) *actor, 1, &primary_method_input, &secondary_method_input);
 		}
-		if (v6 != 0) {
+		if (result != 0) {
 		label_49df97:
-			memcpy(a3, &v12, sizeof(v12));
-			memcpy(a4, &v11, sizeof(v11));
-			return v6;
+			memcpy(primary_method_output, &primary_method_input, sizeof(primary_method_input));
+			memcpy(secondary_method_output, &secondary_method_input, sizeof(secondary_method_input));
+			return result;
 		}
 		if ((targetEntity->state_flags.c[0] & 0x41) == 0) {
-			gm_GetCityStatsSummary(v15);
+			gm_GetCityStatsSummary(city_stats);
 			if (targetEntity->type.c != 0x11) {
 				if (targetEntity->type.c != 0x12) {
 					return 0;
 				}
-				v19 = 0x13;
-				rv = gm_RandomMod(0x400);
-				if ((float) rv + v15[6] < 5000.0f) {
+				next_building_type = 0x13;
+				upgrade_random_roll = gm_RandomMod(0x400);
+				if ((float) upgrade_random_roll + city_stats[6] < 5000.0f) {
 					return 0;
 				}
 			}
 			else {
-				v19 = 0x12;
-				rv = gm_RandomMod(0x200);
-				if ((float) rv + v15[6] < 1250.0f) {
+				next_building_type = 0x12;
+				upgrade_random_roll = gm_RandomMod(0x200);
+				if ((float) upgrade_random_roll + city_stats[6] < 1250.0f) {
 					return 0;
 				}
 			}
-			v20 = gm_GetTypeProductValue(v19);
-			if ((float) v20 * 0.4f > (float) v7) {
+			next_building_value = gm_GetTypeProductValue(next_building_type);
+			if ((float) next_building_value * 0.4f > (float) treasury_value) {
 				return 0;
 			}
-			a3->type = 4;
-			a3->a = v19;
-			a3->b = 1;
-			a3->d = 0;
-			a4->type = 4;
-			a4->a = targetEntity->entity_id.s32;
-			a4->b = 1;
-			a4->d = 0;
+			primary_method_output->type = 4;
+			primary_method_output->a = next_building_type;
+			primary_method_output->b = 1;
+			primary_method_output->d = 0;
+			secondary_method_output->type = 4;
+			secondary_method_output->a = targetEntity->entity_id.s32;
+			secondary_method_output->b = 1;
+			secondary_method_output->d = 0;
 			return 0x3c;
 		}
 	}

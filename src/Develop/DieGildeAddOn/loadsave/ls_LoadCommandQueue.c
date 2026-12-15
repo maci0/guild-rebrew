@@ -25,88 +25,94 @@ extern unsigned int cm_CommandSyncEnd;
 /* ADDRESS: GOLDDE 0x0050e5a0 */
 int ls_LoadCommandQueue(void* queueStream)
 {
-	char* r;
-	int n;
-	int i;
+	char* record_cursor;
+	int stored_index_or_count;
+	int entry_index;
 
-	for (r = (char*) cm_CommandQueuePool + 0x91; (int) r < (int) cm_CommandQueuePool + 0x132091; r += 0x99) {
-		if (!ls_ReadVfsDataChecked(r - 0x91, 0x99, 1, queueStream)) {
+	for (record_cursor = (char*) cm_CommandQueuePool + 0x91; (int) record_cursor < (int) cm_CommandQueuePool + 0x132091;
+		 record_cursor += 0x99) {
+		if (!ls_ReadVfsDataChecked(record_cursor - 0x91, 0x99, 1, queueStream)) {
 			goto read_failed;
 		}
-		if (*(int*) r == -1) {
-			*(int*) r = 0;
+		if (*(int*) record_cursor == -1) {
+			*(int*) record_cursor = 0;
 		}
 		else {
-			*(int*) r = (int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) r];
+			*(int*) record_cursor = (int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) record_cursor];
 		}
-		if (*(int*) (r + 4) == -1) {
-			*(int*) (r + 4) = 0;
+		if (*(int*) (record_cursor + 4) == -1) {
+			*(int*) (record_cursor + 4) = 0;
 		}
 		else {
-			*(int*) (r + 4) = (int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) (r + 4)];
+			*(int*) (record_cursor + 4) =
+				(int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) (record_cursor + 4)];
 		}
 	}
-	if (!ls_ReadVfsDataChecked(&n, 4, 1, queueStream)) {
+	if (!ls_ReadVfsDataChecked(&stored_index_or_count, 4, 1, queueStream)) {
 	read_failed:
 		return 0;
 	}
-	if (n == -1) {
+	if (stored_index_or_count == -1) {
 		cm_CommandQueueHead = 0;
 	}
 	else {
-		cm_CommandQueueHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[n];
+		cm_CommandQueueHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[stored_index_or_count];
 	}
-	i = 0;
-	if (!ls_ReadVfsDataChecked(&n, 4, 1, queueStream)) {
+	entry_index = 0;
+	if (!ls_ReadVfsDataChecked(&stored_index_or_count, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (n == -1) {
+	if (stored_index_or_count == -1) {
 		cm_CommandQueueFreeHead = 0;
 	}
 	else {
-		cm_CommandQueueFreeHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[n];
+		cm_CommandQueueFreeHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[stored_index_or_count];
 	}
-	n = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
-	for (r = (char*) cm_CommandStatusQueue + 2; (int) r < (int) cm_CommandStatusQueue + 0x50002; r += 0xa) {
-		*(int*) (r + 4) = 0;
-		*(int*) r = -1;
-		*(r - 2) = 1;
+	stored_index_or_count = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
+	for (record_cursor = (char*) cm_CommandStatusQueue + 2; (int) record_cursor < (int) cm_CommandStatusQueue + 0x50002;
+		 record_cursor += 0xa) {
+		*(int*) (record_cursor + 4) = 0;
+		*(int*) record_cursor = -1;
+		*(record_cursor - 2) = 1;
 	}
-	if (n > 0) {
-		for (; i < n; i++) {
-			if (!ls_ReadVfsDataChecked(&cm_ClientPacketPool[i], 0x99, 1, queueStream)) {
+	if (stored_index_or_count > 0) {
+		for (; entry_index < stored_index_or_count; entry_index++) {
+			if (!ls_ReadVfsDataChecked(&cm_ClientPacketPool[entry_index], 0x99, 1, queueStream)) {
 				return 0;
 			}
-			if ((int) cm_ClientPacketPool[i].prev == -1) {
-				cm_ClientPacketPool[i].prev = 0;
+			if ((int) cm_ClientPacketPool[entry_index].prev == -1) {
+				cm_ClientPacketPool[entry_index].prev = 0;
 			}
 			else {
-				cm_ClientPacketPool[i].prev = &cm_ClientPacketPool[(int) cm_ClientPacketPool[i].prev];
+				cm_ClientPacketPool[entry_index].prev =
+					&cm_ClientPacketPool[(int) cm_ClientPacketPool[entry_index].prev];
 			}
-			if ((int) cm_ClientPacketPool[i].next == -1) {
-				cm_ClientPacketPool[i].next = 0;
+			if ((int) cm_ClientPacketPool[entry_index].next == -1) {
+				cm_ClientPacketPool[entry_index].next = 0;
 			}
 			else {
-				cm_ClientPacketPool[i].next = &cm_ClientPacketPool[(int) cm_ClientPacketPool[i].next];
+				cm_ClientPacketPool[entry_index].next =
+					&cm_ClientPacketPool[(int) cm_ClientPacketPool[entry_index].next];
 			}
 		}
 	}
-	i = 0;
-	if (!ls_ReadVfsDataChecked(&n, 4, 1, queueStream)) {
+	entry_index = 0;
+	if (!ls_ReadVfsDataChecked(&stored_index_or_count, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (n == -1) {
+	if (stored_index_or_count == -1) {
 		cm_ClientPacketQueueHead = 0;
 	}
 	else {
-		cm_ClientPacketQueueHead = &cm_ClientPacketPool[n];
+		cm_ClientPacketQueueHead = &cm_ClientPacketPool[stored_index_or_count];
 	}
 	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, queueStream)) {
 		return 0;
 	}
-	n = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
-	for (r = (char*) cm_CommandStatusQueue; i < n; i++, r += 0xa) {
-		if (!ls_ReadVfsDataChecked(r, 0xa, 1, queueStream)) {
+	stored_index_or_count = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
+	for (record_cursor = (char*) cm_CommandStatusQueue; entry_index < stored_index_or_count;
+		 entry_index++, record_cursor += 0xa) {
+		if (!ls_ReadVfsDataChecked(record_cursor, 0xa, 1, queueStream)) {
 			return 0;
 		}
 	}

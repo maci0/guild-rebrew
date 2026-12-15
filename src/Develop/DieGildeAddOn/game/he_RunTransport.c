@@ -90,190 +90,192 @@ int gm_IsGebaeudeOpen(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x0055ea30 */
 /* ADDRESS: GOLDDE 0x00544c40 */
-void he_RunTransport(char* e)
+void he_RunTransport(char* action)
 {
-	BUILDING_RECORD* p44;
-	char* p45;
-	OBJECT_INSTANCE* pB0;
-	BUILDING_RECORD* pB4;
-	int v;
+	BUILDING_RECORD* transit_building;
+	char* required_type45_building;
+	OBJECT_INSTANCE* transport;
+	BUILDING_RECORD* destination_building;
+	int destination_building_id;
 	char* q;
-	float f;
+	float condition_chance_percent;
 	char* r;
-	char c;
+	char town_index;
 	int n;
-	char buf[1128];
-	pos14_7f4c00 stamp;
+	char message_buffer[1128];
+	pos14_7f4c00 adjusted_game_time;
 
-	if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) e)->pending_command_id) != -1) {
+	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) action)->pending_command_id) != -1) {
 		if (!cm_GetCommandStatus(n)) {
 			return;
 		}
-		((HE_ACTION_RECORD*) e)->pending_command_id = -1;
+		((HE_ACTION_RECORD*) action)->pending_command_id = -1;
 	}
-	p44 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
-	p45 = gm_StartFilteredEntitySearch(1, 0, 0x45);
-	q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
-	pB4 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
-	if (p44 == 0 || q == 0 || pB4 == 0 || p45 == 0) {
-		((HE_ACTION_RECORD*) e)->action_state = -1;
+	transit_building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+	required_type45_building = gm_StartFilteredEntitySearch(1, 0, 0x45);
+	q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
+	destination_building =
+		(BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
+	if (transit_building == 0 || q == 0 || destination_building == 0 || required_type45_building == 0) {
+		((HE_ACTION_RECORD*) action)->action_state = -1;
 	}
-	pB0 = gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-	if (pB0 == 0) {
+	transport = gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	if (transport == 0) {
 		goto ret190;
 	}
-	switch (((HE_ACTION_RECORD*) e)->action_state) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		((HE_ACTION_RECORD*) e)->f_e8 = -1;
-		gm_AddTime(e + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(((HE_ACTION_RECORD*) e)->action_state + 1, e);
+		((HE_ACTION_RECORD*) action)->f_e8 = -1;
+		gm_AddTime(action + 0x52, 0, 0, 1);
+		((HE_ACTION_RECORD*) action)->pending_command_id =
+			cm_SendSetHE(((HE_ACTION_RECORD*) action)->action_state + 1, action);
 		return;
 	case 1:
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		r = e + 0x52;
+		r = action + 0x52;
 		if (gm_CompareGameTime(r, (int) &TRANSPORT_GAME_TIME) >= 0) {
 			break;
 		}
-		n = ((HE_ACTION_RECORD*) e)->f_ec;
+		n = ((HE_ACTION_RECORD*) action)->f_ec;
 		if (n != -1 && !cm_GetCommandStatus(n)) {
 			break;
 		}
-		n = ((HE_ACTION_RECORD*) e)->f_ec;
+		n = ((HE_ACTION_RECORD*) action)->f_ec;
 		if (n != -1 && cm_GetCommandStatus(n) == 2) {
 			goto ret_minus1;
 		}
-		n = ((HE_ACTION_RECORD*) e)->f_c8.s32;
-		((HE_ACTION_RECORD*) e)->f_ec = -1;
+		n = ((HE_ACTION_RECORD*) action)->f_c8.s32;
+		((HE_ACTION_RECORD*) action)->f_ec = -1;
 		if (n == 2) {
-			he_StepTransportCart(e);
+			he_StepTransportCart(action);
 		}
 		else if (n == 1) {
-			he_StepTransportCarrier(e);
+			he_StepTransportCarrier(action);
 		}
 		else if (n == 3) {
-			he_TransportStadtStadt(e);
+			he_TransportStadtStadt(action);
 		}
 		else if (n == 4) {
-			he_StepTransportEntry(e);
+			he_StepTransportEntry(action);
 		}
 		else {
 			ReportClientMessage(TRANSPORT_ERROR_TEXT);
 		}
-		((HE_ACTION_RECORD*) e)->f_d4 = ((HE_ACTION_RECORD*) e)->f_d4 + 1;
-		*(pos14_7f4c00*) (e + 0x60) = TRANSPORT_GAME_TIME;
-		r = e + 0x52;
+		((HE_ACTION_RECORD*) action)->f_d4 = ((HE_ACTION_RECORD*) action)->f_d4 + 1;
+		*(pos14_7f4c00*) (action + 0x60) = TRANSPORT_GAME_TIME;
+		r = action + 0x52;
 		*(pos14_7f4c00*) r = TRANSPORT_GAME_TIME;
 		gm_AddTime(r, 0, 5, 0);
-		if (((HE_ACTION_RECORD*) e)->f_d4 == 5) {
-			gm_ResolveEntityById(0, &q, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
+		if (((HE_ACTION_RECORD*) action)->f_d4 == 5) {
+			gm_ResolveEntityById(0, &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 			if (gm_RandomMod(0x1e) > *(unsigned char*) (q + 0x12)) {
-				io_FormatTextBuffer(buf + 0x68, 0x1c46, *(unsigned short*) q * 2 + 0x9a8);
+				io_FormatTextBuffer(message_buffer + 0x68, 0x1c46, *(unsigned short*) q * 2 + 0x9a8);
 				he_PostEntityMessage(
-					TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].id,
+					TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) action)->house].id,
 					-1,
-					buf + 0x68,
+					message_buffer + 0x68,
 					0,
 					0x5ec,
 					0
 				);
 				cm_SendKillTransporter(*(int*) (q + 2));
-				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+				((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 				return;
 			}
 		}
-		if (e[0xf1]) {
+		if (action[0xf1]) {
 			return;
 		}
-		if (((HE_ACTION_RECORD*) e)->f_d4 < 5) {
+		if (((HE_ACTION_RECORD*) action)->f_d4 < 5) {
 			return;
 		}
-		f = 0.0f;
-		gm_ResolveEntityById(0, &q, 0, ((HE_ACTION_RECORD*) e)->f_ac.s32);
+		condition_chance_percent = 0.0f;
+		gm_ResolveEntityById(0, &q, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		r = gm_SearchTable67(*(int*) (q + 0x1c));
 		if (r != 0) {
-			f = (float) gm_GetBuildingTechEffect(r, 2, 1) + TRANSPORT_BASE_CHANCE;
+			condition_chance_percent = (float) gm_GetBuildingTechEffect(r, 2, 1) + TRANSPORT_BASE_CHANCE;
 		}
 		if (TRANSPORT_SNOW_EFFECT != 0 && *TRANSPORT_SNOW_EFFECT > 0x64) {
-			f = f - TRANSPORT_SNOW_PENALTY;
+			condition_chance_percent = condition_chance_percent - TRANSPORT_SNOW_PENALTY;
 		}
 		else {
 			if (TRANSPORT_RAIN_EFFECT != 0 && *TRANSPORT_RAIN_EFFECT > 200) {
-				f = f - TRANSPORT_RAIN_PENALTY;
+				condition_chance_percent = condition_chance_percent - TRANSPORT_RAIN_PENALTY;
 			}
 		}
 		n = gm_RandomMod(0x69);
-		if ((double) n > (f * 0.01) * (double) *(unsigned char*) (q + 0x12)) {
-			if ((TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 6 ||
-				 TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 7) &&
+		if ((double) n > (condition_chance_percent * 0.01) * (double) *(unsigned char*) (q + 0x12)) {
+			if ((TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) action)->house].kind == 6 ||
+				 TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) action)->house].kind == 7) &&
 				(*(unsigned char*) (q + 0x20) & 1) == 0) {
-				io_FormatTextBuffer(buf + 0x68, 0x1c45);
+				io_FormatTextBuffer(message_buffer + 0x68, 0x1c45);
 				he_PostEntityMessage(
-					TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].id,
+					TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) action)->house].id,
 					-1,
-					buf + 0x68,
+					message_buffer + 0x68,
 					0,
 					0x608,
 					0
 				);
 			}
 			gm_ChangeObjektZustand(*(char**) (q + 2), -0xa);
-			e[0xf1] = 2;
+			action[0xf1] = 2;
 			return;
 		}
-		e[0xf1] = 1;
+		action[0xf1] = 1;
 		return;
 	case 2:
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 == 0) & 2) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 == 0) & 2) {
 			break;
 		}
-		n = ((HE_ACTION_RECORD*) e)->f_ec;
+		n = ((HE_ACTION_RECORD*) action)->f_ec;
 		if (n == -1 || cm_GetCommandStatus(n)) {
-			((HE_ACTION_RECORD*) e)->f_ec = -1;
-			gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
-			stamp = TRANSPORT_GAME_TIME;
-			gm_AddTime((char*) &stamp, 0, 0, 1);
-			r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
-			v = *(int*) (r + 1);
-			cm_RequestSysMessage(4, &v);
+			((HE_ACTION_RECORD*) action)->f_ec = -1;
+			gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
+			adjusted_game_time = TRANSPORT_GAME_TIME;
+			gm_AddTime((char*) &adjusted_game_time, 0, 0, 1);
+			r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
+			destination_building_id = *(int*) (r + 1);
+			cm_RequestSysMessage(4, &destination_building_id);
 			if (TRANSPORT_VISITED_BUILDING == r || TRANSPORT_INTERIOR_BUILDING == r) {
 				sb_PlayVoice(TRANSPORT_VOICE_HANDLE, TRANSPORT_VOICE_TAG, 1, 0x3f, 0x7f, 0, 0);
 			}
-			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(3, action);
 			return;
 		}
 		break;
 	case 3:
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		if (e[0xf2] != 0) {
-			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(4, e);
+		if (action[0xf2] != 0) {
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(4, action);
 			return;
 		}
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 		return;
 	case 4:
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		c = TRANSPORT_ACTIVE_TOWN;
-		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
+		town_index = TRANSPORT_ACTIVE_TOWN;
+		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 		if (*r == 'G') {
-			c = *(unsigned char*) (r + 0x65);
+			town_index = *(unsigned char*) (r + 0x65);
 		}
-		he_UnloadTransportCargoAtStop(pB0, c);
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(5, e);
+		he_UnloadTransportCargoAtStop(transport, town_index);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(5, action);
 		return;
 	case 5:
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		r = gm_GetChainNodeAtIndex(pB0->f_29.s32, pB0->f_2d.s32);
+		r = gm_GetChainNodeAtIndex(transport->f_29.s32, transport->f_2d.s32);
 		if (r == 0) {
 			goto ret_minus1;
 		}
@@ -282,23 +284,23 @@ void he_RunTransport(char* e)
 			goto ret_minus1;
 		}
 		if (gm_IsGebaeudeOpen(r, 0, 0) != 0) {
-			c = TRANSPORT_ACTIVE_TOWN;
+			town_index = TRANSPORT_ACTIVE_TOWN;
 			if (*r == 'G') {
-				c = *(unsigned char*) (r + 0x65);
+				town_index = *(unsigned char*) (r + 0x65);
 			}
-			he_BuyTransportCargoAtStop(pB0, c);
-			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+			he_BuyTransportCargoAtStop(transport, town_index);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 			return;
 		}
-		r = e + 0x52;
+		r = action + 0x52;
 		*(pos14_7f4c00*) r = TRANSPORT_GAME_TIME;
 		gm_AddTime(r, 0, 0xf, 0);
 		return;
 	case -2:
-		he_SetActionSubject(e, *TRANSPORT_CITY_ENTITY);
-		if (((HE_ACTION_RECORD*) e)->f_c4.s32 != p44->entity_id.s32) {
-			if (((HE_ACTION_RECORD*) e)->f_c4.s32 != pB4->entity_id.s32) {
-				if (((HE_ACTION_RECORD*) e)->f_c4.s32 != *(int*) (q + 1)) {
+		he_SetActionSubject(action, *TRANSPORT_CITY_ENTITY);
+		if (((HE_ACTION_RECORD*) action)->f_c4.s32 != transit_building->entity_id.s32) {
+			if (((HE_ACTION_RECORD*) action)->f_c4.s32 != destination_building->entity_id.s32) {
+				if (((HE_ACTION_RECORD*) action)->f_c4.s32 != *(int*) (q + 1)) {
 					break;
 				}
 				goto transport_success;
@@ -307,22 +309,22 @@ void he_RunTransport(char* e)
 		}
 		goto transport_success;
 	transport_success:
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(1, e);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
 		return;
 	ret_minus1:
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 		return;
 	case -1:
-		r = (char*) gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
-		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) != 0) {
+		r = (char*) gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
 			if (r == 0) {
 				goto ret190;
 			}
 			if (gm_RandomMod(100) > 0x4b) {
 				gm_ChangeObjektZustand(*(char**) (r + 2), -2);
 			}
-			if (((HE_ACTION_RECORD*) e)->f_e8 != -1) {
-				d2_CloseWindow(((HE_ACTION_RECORD*) e)->f_e8);
+			if (((HE_ACTION_RECORD*) action)->f_e8 != -1) {
+				d2_CloseWindow(((HE_ACTION_RECORD*) action)->f_e8);
 			}
 		}
 		if (r != 0) {
@@ -335,5 +337,5 @@ void he_RunTransport(char* e)
 	}
 	return;
 ret190:
-	he_FreeAction(e);
+	he_FreeAction(action);
 }
