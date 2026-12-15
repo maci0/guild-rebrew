@@ -40,8 +40,13 @@ __declspec(dllimport) unsigned long __stdcall inet_addr(const char* cp);
 __declspec(dllimport) HostEnt_420db0* __stdcall gethostbyname(const char* name);
 __declspec(dllimport) unsigned short __stdcall htons(unsigned short v);
 __declspec(dllimport) int __stdcall connect(unsigned int s, const void* addr, int len);
-__declspec(dllimport
-) int __stdcall select(int n, FdSet_420db0* r, FdSet_420db0* w, FdSet_420db0* e, const TimeVal_420db0* tv);
+__declspec(dllimport) int __stdcall select(
+	int n,
+	FdSet_420db0* r,
+	FdSet_420db0* w,
+	FdSet_420db0* e,
+	const TimeVal_420db0* tv
+);
 __declspec(dllimport) int __stdcall shutdown(unsigned int s, int how);
 __declspec(dllimport) int __stdcall closesocket(unsigned int s);
 
@@ -54,105 +59,105 @@ __declspec(dllimport) int __stdcall closesocket(unsigned int s);
 /* ADDRESS: GOLDDE 0x0041dc80 */
 int nt_ConnectTcp(char* host, int port)
 {
-	char wsa[0x190];
-	FdSet_420db0 fds;
-	char buf[0x80];
-	SockAddrIn_420db0 addr;
-	TimeVal_420db0 tv;
-	HostEnt_420db0* h;
-	int len;
-	int opt;
-	unsigned int s;
-	int i;
-	int r;
-	int(__stdcall * lasterror)(void);
+	char startup_data[0x190];
+	FdSet_420db0 writable_set;
+	char option_log_buffer[0x80];
+	SockAddrIn_420db0 server_address;
+	TimeVal_420db0 poll_timeout;
+	HostEnt_420db0* host_entry;
+	int option_length;
+	int option_value;
+	unsigned int socket_handle;
+	int select_poll_count;
+	int select_result;
+	int(__stdcall * get_last_error)(void);
 
 	nt_ResetPacketStats();
-	s = (unsigned int) -1;
-	nt_ClientSocket = s;
+	socket_handle = (unsigned int) -1;
+	nt_ClientSocket = socket_handle;
 	nt_RecvBuffer = 0;
 	nt_SendBuffer = 0;
 	nt_RecvOffset = 0;
 	nt_SendOffset = 0;
 	nt_ConnectionClosed = 0;
 	if (host == 0) {
-		return s;
+		return socket_handle;
 	}
-	WSAStartup(2, wsa);
+	WSAStartup(2, startup_data);
 	nt_WsaInitialized = 1;
-	s = socket(2, 1, 6);
-	if (s == (unsigned int) -1) {
+	socket_handle = socket(2, 1, 6);
+	if (socket_handle == (unsigned int) -1) {
 		goto cleanup;
 	}
-	opt = 1;
-	if (setsockopt(s, 0xffff, 4, (char*) &opt, 4) == -1) {
+	option_value = 1;
+	if (setsockopt(socket_handle, 0xffff, 4, (char*) &option_value, 4) == -1) {
 		goto fail;
 	}
-	opt = 1;
-	if (setsockopt(s, 0xffff, ~0x80, (char*) &opt, 4) == -1) {
+	option_value = 1;
+	if (setsockopt(socket_handle, 0xffff, ~0x80, (char*) &option_value, 4) == -1) {
 		goto fail;
 	}
-	opt = 0x40000;
-	if (setsockopt(s, 0xffff, 0x1002, (char*) &opt, 4) == -1) {
+	option_value = 0x40000;
+	if (setsockopt(socket_handle, 0xffff, 0x1002, (char*) &option_value, 4) == -1) {
 		goto fail;
 	}
-	opt = 0x20000;
-	if (setsockopt(s, 0xffff, 0x1001, (char*) &opt, 4) == -1) {
+	option_value = 0x20000;
+	if (setsockopt(socket_handle, 0xffff, 0x1001, (char*) &option_value, 4) == -1) {
 		goto fail;
 	}
-	opt = 1;
-	if (ioctlsocket(s, 0x8004667e, (unsigned long*) &opt) == -1) {
+	option_value = 1;
+	if (ioctlsocket(socket_handle, 0x8004667e, (unsigned long*) &option_value) == -1) {
 		goto fail;
 	}
-	addr.sin_family = 2;
-	addr.sin_addr = inet_addr(host);
-	if (addr.sin_addr == 0xffffffff) {
-		h = gethostbyname(host);
-		if (h == 0) {
+	server_address.sin_family = 2;
+	server_address.sin_addr = inet_addr(host);
+	if (server_address.sin_addr == 0xffffffff) {
+		host_entry = gethostbyname(host);
+		if (host_entry == 0) {
 			goto fail;
 		}
-		addr.sin_addr = **(unsigned long**) h->h_addr_list;
+		server_address.sin_addr = **(unsigned long**) host_entry->h_addr_list;
 	}
-	addr.sin_port = htons(port);
-	if (connect(s, &addr, 16) != 0) {
-		lasterror = WSAGetLastError;
-		if (lasterror() != 0x2733) {
-			nt_LogWinsockError(lasterror());
+	server_address.sin_port = htons(port);
+	if (connect(socket_handle, &server_address, 16) != 0) {
+		get_last_error = WSAGetLastError;
+		if (get_last_error() != 0x2733) {
+			nt_LogWinsockError(get_last_error());
 			goto fail;
 		}
 	}
-	i = 0;
-	tv.tv_sec = 0;
-	tv.tv_usec = 500000;
+	select_poll_count = 0;
+	poll_timeout.tv_sec = 0;
+	poll_timeout.tv_usec = 500000;
 poll:
-	fds.fd_array[0] = s;
-	fds.fd_count = 1;
-	r = select(1, 0, &fds, 0, &tv);
-	if (r == -1) {
+	writable_set.fd_array[0] = socket_handle;
+	writable_set.fd_count = 1;
+	select_result = select(1, 0, &writable_set, 0, &poll_timeout);
+	if (select_result == -1) {
 		goto report;
 	}
-	if (r == 0) {
-		i++;
-		if (i < 16) {
+	if (select_result == 0) {
+		select_poll_count++;
+		if (select_poll_count < 16) {
 			goto poll;
 		}
 		goto report;
 	}
-	len = 4;
-	if (getsockopt(s, 0xffff, 0x1001, (char*) &opt, &len) != -1) {
-		sprintf(buf, "getsockopt SO_SNDBUF: %d", opt);
+	option_length = 4;
+	if (getsockopt(socket_handle, 0xffff, 0x1001, (char*) &option_value, &option_length) != -1) {
+		sprintf(option_log_buffer, "getsockopt SO_SNDBUF: %d", option_value);
 	}
-	len = 4;
-	if (getsockopt(s, 0xffff, 0x1002, (char*) &opt, &len) != -1) {
-		sprintf(buf, "getsockopt SO_RCVBUF: %d", opt);
+	option_length = 4;
+	if (getsockopt(socket_handle, 0xffff, 0x1002, (char*) &option_value, &option_length) != -1) {
+		sprintf(option_log_buffer, "getsockopt SO_RCVBUF: %d", option_value);
 	}
-	nt_ClientSocket = s;
-	return s;
+	nt_ClientSocket = socket_handle;
+	return socket_handle;
 report:
 	nt_LogWinsockError(WSAGetLastError());
 fail:
-	shutdown(s, 2);
-	closesocket(s);
+	shutdown(socket_handle, 2);
+	closesocket(socket_handle);
 cleanup:
 	nt_WsaInitialized = 0;
 	WSACleanup();

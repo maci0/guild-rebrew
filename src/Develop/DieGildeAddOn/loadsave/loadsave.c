@@ -1304,21 +1304,21 @@ int ls_SaveTownData(void* file)
 	return 1;
 }
 
-int ls_SaveRelationships(void* file)
+int ls_SaveRelationships(void* stream)
 {
-	int i;
-	int j;
+	int column;
+	int row;
 
-	for (j = 0; j < 0x300; j++) {
-		for (i = 0; i < 0x300; i++) {
-			if (vfs_fwrite(&g_relationship_matrix_primary[j * 0x300 + i], 1, 1, file) <= 0) {
+	for (row = 0; row < 0x300; row++) {
+		for (column = 0; column < 0x300; column++) {
+			if (vfs_fwrite(&g_relationship_matrix_primary[row * 0x300 + column], 1, 1, stream) <= 0) {
 				return 0;
 			}
 		}
 	}
-	for (j = 0; j < 0x300; j++) {
-		for (i = 0; i < 0x300; i++) {
-			if (vfs_fwrite(&g_relationship_matrix_secondary[j * 0x300 + i], 1, 1, file) <= 0) {
+	for (row = 0; row < 0x300; row++) {
+		for (column = 0; column < 0x300; column++) {
+			if (vfs_fwrite(&g_relationship_matrix_secondary[row * 0x300 + column], 1, 1, stream) <= 0) {
 				return 0;
 			}
 		}

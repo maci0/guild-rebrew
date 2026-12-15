@@ -25,59 +25,64 @@ void d3_WriteSceneFile(int, int);
 /* ADDRESS: GOLD 0x00519ad0 */
 void ls_ResolveSavedSceneRefs(void)
 {
-	int save;
-	int i;
-	char* e;
+	int saved_context_index;
+	int building_or_reference_index;
+	char* building_instance;
 
-	save = d3_CurrentContextIndex;
+	saved_context_index = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	for (i = 0; i < 0x100; i++) {
-		e = (char*) lpGebaeudeINST + i * 0xa9;
-		if (*e != 0 && *(char**) (e + 0x61) != 0) {
-			*(char**) (*(char**) (e + 0x61) + 0x200) = e;
+	for (building_or_reference_index = 0; building_or_reference_index < 0x100; building_or_reference_index++) {
+		building_instance = (char*) lpGebaeudeINST + building_or_reference_index * 0xa9;
+		if (*building_instance != 0 && *(char**) (building_instance + 0x61) != 0) {
+			*(char**) (*(char**) (building_instance + 0x61) + 0x200) = building_instance;
 		}
 	}
-	d3_SelectSceneContext(save, 1);
-	for (i = 0; i < 0x8000; i++) {
-		if (ls_SavedSceneRefs[i].reference_value != 0) {
-			if (ls_SavedSceneRefs[i].reference_kind == 1) {
-				ls_SavedSceneRefs[i].reference_value = gm_LookupEntityRecordById(ls_SavedSceneRefs[i].reference_value);
+	d3_SelectSceneContext(saved_context_index, 1);
+	for (building_or_reference_index = 0; building_or_reference_index < 0x8000; building_or_reference_index++) {
+		if (ls_SavedSceneRefs[building_or_reference_index].reference_value != 0) {
+			if (ls_SavedSceneRefs[building_or_reference_index].reference_kind == 1) {
+				ls_SavedSceneRefs[building_or_reference_index].reference_value =
+					gm_LookupEntityRecordById(ls_SavedSceneRefs[building_or_reference_index].reference_value);
 			}
-			if (ls_SavedSceneRefs[i].reference_kind == 3) {
-				ls_SavedSceneRefs[i].reference_value = gm_FindRecordById(ls_SavedSceneRefs[i].reference_value);
+			if (ls_SavedSceneRefs[building_or_reference_index].reference_kind == 3) {
+				ls_SavedSceneRefs[building_or_reference_index].reference_value =
+					gm_FindRecordById(ls_SavedSceneRefs[building_or_reference_index].reference_value);
 			}
-			if (ls_SavedSceneRefs[i].reference_kind == 2) {
-				ls_SavedSceneRefs[i].reference_value = gm_SearchTable67(ls_SavedSceneRefs[i].reference_value);
+			if (ls_SavedSceneRefs[building_or_reference_index].reference_kind == 2) {
+				ls_SavedSceneRefs[building_or_reference_index].reference_value =
+					gm_SearchTable67(ls_SavedSceneRefs[building_or_reference_index].reference_value);
 			}
-			if (ls_SavedSceneRefs[i].reference_kind == 9) {
-				ls_SavedSceneRefs[i].reference_value = cut_FindCutsceneById(ls_SavedSceneRefs[i].reference_value);
+			if (ls_SavedSceneRefs[building_or_reference_index].reference_kind == 9) {
+				ls_SavedSceneRefs[building_or_reference_index].reference_value =
+					cut_FindCutsceneById(ls_SavedSceneRefs[building_or_reference_index].reference_value);
 			}
 		}
 	}
 }
 
 /* ADDRESS: GOLD 0x00519b80 */
-int ls_SaveSceneWithBuildingIds(int a)
+int ls_SaveSceneWithBuildingIds(int scene_stream)
 {
-	int save;
-	int i;
-	char* e;
+	int saved_context_index;
+	int building_index;
+	char* building_instance;
 
-	save = d3_CurrentContextIndex;
+	saved_context_index = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	for (i = 0; i < 0x100; i++) {
-		if (((char*) lpGebaeudeINST)[i * 0xa9] != 0 && *(char**) ((char*) lpGebaeudeINST + i * 0xa9 + 0x61) != 0) {
-			*(int*) (*(char**) ((char*) lpGebaeudeINST + i * 0xa9 + 0x61) + 0x200) =
-				*(int*) ((char*) lpGebaeudeINST + i * 0xa9 + 1);
+	for (building_index = 0; building_index < 0x100; building_index++) {
+		if (((char*) lpGebaeudeINST)[building_index * 0xa9] != 0 &&
+			*(char**) ((char*) lpGebaeudeINST + building_index * 0xa9 + 0x61) != 0) {
+			*(int*) (*(char**) ((char*) lpGebaeudeINST + building_index * 0xa9 + 0x61) + 0x200) =
+				*(int*) ((char*) lpGebaeudeINST + building_index * 0xa9 + 1);
 		}
 	}
-	d3_WriteSceneFile(0, a);
-	for (i = 0; i < 0x100; i++) {
-		e = (char*) lpGebaeudeINST + i * 0xa9;
-		if (*e != 0 && *(char**) (e + 0x61) != 0) {
-			*(char**) (*(char**) (e + 0x61) + 0x200) = e;
+	d3_WriteSceneFile(0, scene_stream);
+	for (building_index = 0; building_index < 0x100; building_index++) {
+		building_instance = (char*) lpGebaeudeINST + building_index * 0xa9;
+		if (*building_instance != 0 && *(char**) (building_instance + 0x61) != 0) {
+			*(char**) (*(char**) (building_instance + 0x61) + 0x200) = building_instance;
 		}
 	}
-	d3_SelectSceneContext(save, 1);
+	d3_SelectSceneContext(saved_context_index, 1);
 	return 1;
 }

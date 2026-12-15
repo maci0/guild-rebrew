@@ -26,56 +26,56 @@ Figure* ch_AllocateCharacterSlot(int);
 /* ADDRESS: GOLD 0x0051e780 */
 /* ADDRESS: GOLDTL 0x00523710 */
 /* ADDRESS: GOLDDE 0x0050c9e0 */
-Figure* ls_ReadCharacterRecord(void* f)
+Figure* ls_ReadCharacterRecord(void* stream)
 {
-	int v;
-	char flag;
-	Figure* o;
+	int slot_index_or_saved_value;
+	char has_flag_20;
+	Figure* figure;
 
-	if (ls_ReadVfsDataChecked(&v, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&slot_index_or_saved_value, 4, 1, stream) == 0) {
 		return 0;
 	}
-	o = ch_AllocateCharacterSlot(v);
-	if (ls_ReadVfsDataChecked(o->name, 0x20, 1, f) == 0) {
+	figure = ch_AllocateCharacterSlot(slot_index_or_saved_value);
+	if (ls_ReadVfsDataChecked(figure->name, 0x20, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&o->x2c, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&figure->x2c, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&o->x30, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&figure->x30, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&o->flags, 2, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&figure->flags, 2, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(o->x170, 0x30, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(figure->x170, 0x30, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(o->x130, 0x40, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(figure->x130, 0x40, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(o->x38, 0x10, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(figure->x38, 0x10, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(o->x48, 0xc, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(figure->x48, 0xc, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&flag, 1, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&has_flag_20, 1, 1, stream) == 0) {
 		return 0;
 	}
-	if (flag == 1) {
-		o->flags |= 0x20;
+	if (has_flag_20 == 1) {
+		figure->flags |= 0x20;
 	}
-	if (ls_ReadVfsDataChecked(&v, 4, 1, f) == 0) {
+	if (ls_ReadVfsDataChecked(&slot_index_or_saved_value, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10013 && ls_ReadVfsDataChecked(o->x1a8, 0x40, 1, f) == 0) {
+	if (ls_SaveVersion >= 0x10013 && ls_ReadVfsDataChecked(figure->x1a8, 0x40, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x1005a && ls_ReadVfsDataChecked(o->x1e8, 0x40, 1, f) == 0) {
+	if (ls_SaveVersion >= 0x1005a && ls_ReadVfsDataChecked(figure->x1e8, 0x40, 1, stream) == 0) {
 		return 0;
 	}
-	o->value = v;
-	o->flags &= 0xdffb;
-	return o;
+	figure->value = slot_index_or_saved_value;
+	figure->flags &= 0xdffb;
+	return figure;
 }
