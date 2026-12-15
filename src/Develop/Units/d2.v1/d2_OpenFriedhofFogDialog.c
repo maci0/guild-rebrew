@@ -1,10 +1,10 @@
 /* Open the arena betting page: query the match, build the layout and poll
  * input until the page is closed. */
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
 void io_FormatTextBuffer(char*, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 void d3snd_QueueSound(int, int, char*, int, int);
@@ -140,20 +140,16 @@ void d2_OpenFriedhofFogDialog(int building)
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(dialogId, 1);
 	io_AppendText((char*) (0x40b7), 0x40b6, ((BUILDING_RECORD*) rec)->slot_index.u16, rec);
-	firstControl = d2_AddWindowValueGauge(100, 0xa0, 200, 0, 2, 0x7b, 0x82,
-	                  *&d2_CurrentWindowId);
+	firstControl = d2_AddWindowValueGauge(100, 0xa0, 200, 0, 2, 0x7b, 0x82, *&d2_CurrentWindowId);
 	d2_SetElementValue(firstControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(firstControl, 0x82);
 	d2_SetValueGaugeLabel(firstControl, *(int*) FOG_14B561C);
-	d2_SetValueGaugeStepLabels(firstControl, 3, *(int*) FOG_14B5620, *(int*) FOG_14B5624,
-	             *(int*) FOG_14B5628);
-	secondControl = d2_AddWindowValueGauge(100, 0xbe, 200, 0, 2, 0x7b, 0x82,
-	                  *&d2_CurrentWindowId);
+	d2_SetValueGaugeStepLabels(firstControl, 3, *(int*) FOG_14B5620, *(int*) FOG_14B5624, *(int*) FOG_14B5628);
+	secondControl = d2_AddWindowValueGauge(100, 0xbe, 200, 0, 2, 0x7b, 0x82, *&d2_CurrentWindowId);
 	d2_SetElementValue(secondControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(secondControl, 0x82);
 	d2_SetValueGaugeLabel(secondControl, *(int*) FOG_14B562C);
-	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) FOG_14B5630, *(int*) FOG_14B5634,
-	             *(int*) FOG_14B5638);
+	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) FOG_14B5630, *(int*) FOG_14B5634, *(int*) FOG_14B5638);
 	d2_SetForm(dialogId, 2);
 	v30 = io_AppendText((char*) (0x40be));
 	v27 = d2_GetWindowListItem(dialogId, 2, v30);
@@ -166,7 +162,7 @@ void d2_OpenFriedhofFogDialog(int building)
 		io_AppendText((char*) (0x40b9));
 		io_AppendText((char*) (0x40ba), v6);
 		if (io_RightButtonReleased) {
-			goto label_58df76;
+			goto request_dialog_close;
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == v27) {
@@ -177,18 +173,20 @@ void d2_OpenFriedhofFogDialog(int building)
 					}
 					((char*) req)[4] = 0x90;
 					((char*) req)[0x36] = 2;
-					((HE_MESSAGE_HEADER*) req)->f_8.s32 = *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
+					((HE_MESSAGE_HEADER*) req)->f_8.s32 =
+						*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField);
 					((HE_MESSAGE_HEADER*) req)->f_c.s32 = *(int*) (building + 1);
 					*(pos14_7f4c00*) ((char*) req + 0x28) = gm_GameTime;
 					*(int*) ((char*) req + 0x5c) = d2_GetControlValue(firstControl);
 					*(int*) ((char*) req + 0x60) = d2_GetControlValue(secondControl);
 					*(int*) ((char*) req + 0x58) = ((BUILDING_RECORD*) rec)->entity_id.s32;
 					cm_SendCopyEntityData(req);
-				label_58df76:
+				request_dialog_close:
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (d2_CurrentElementId == v30) {
-				goto label_58df76;
+			}
+			else if (d2_CurrentElementId == v30) {
+				goto request_dialog_close;
 			}
 		}
 	} while (main_RunFrameLoop(FOG_58DBE0, 0x677c7));

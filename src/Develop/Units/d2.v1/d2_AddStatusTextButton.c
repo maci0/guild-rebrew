@@ -216,7 +216,7 @@ void main_Menue(void)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					goto label_53a8e3;
+					goto reenable_menu_window;
 				}
 			}
 			else if (d2_CurrentElementId == b[10]) {
@@ -229,7 +229,7 @@ void main_Menue(void)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-				label_53a8e3:
+				reenable_menu_window:
 					d2_ApplyElementEnabled(menu_window_id, 1);
 				}
 			}
@@ -247,7 +247,7 @@ void main_Menue(void)
 					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, profileValueA, 0x60, first_scenario_path);
 					main_LoadCitySelectionScene(profileValueA, 0);
 				}
-				goto label_53a8e3;
+				goto reenable_menu_window;
 			}
 			else if (d2_CurrentElementId == b[5]) {
 				d2_ApplyElementEnabled(menu_window_id, 0);

@@ -209,26 +209,26 @@ void d2_RunWorldHudLoop(void)
 					}
 					if (gm_CheckEntityType((void*) v9)) {
 						d2_EnterGebaeudeInterior(v9);
-						goto label_59a83a;
+						goto run_next_hud_frame;
 					}
 					if (!gm_IsWarehouse((void*) v9)) {
 						gm_RunGebaeudeVisit(v9, *(unsigned short*) (v9 + 0x29));
-						goto label_59a83a;
+						goto run_next_hud_frame;
 					}
 					if (gm_IsWarehouse((void*) v9)) {
 						d3_FocusCameraOnEntity(v9);
-						goto label_59a834;
+						goto clear_interior_flag;
 					}
-					goto label_59a83a;
+					goto run_next_hud_frame;
 				}
 			}
 			else {
 				d3_FocusCameraOnEntity(v9);
 			}
-		label_59a834:
+		clear_interior_flag:
 			d2_InsideBuildingActive = 0;
 		}
-	label_59a83a:
+	run_next_hud_frame:
 		v9 = main_RunFrameLoop((int) d2_RunWorldHudLoop, 0x67fff);
 	}
 	d3snd_AmbientEnabled = 0;

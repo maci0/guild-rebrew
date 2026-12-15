@@ -176,12 +176,12 @@ int d2_ShowServerBrowser(int load_saved_game)
 					*server_row_cursor = -1;
 					if (announcement_size == 0x3f) {
 						if (load_saved_game != 0) {
-							goto label_539d27;
+							goto advance_server_row;
 						}
 					}
 					if (announcement_size == 0x7f) {
 						if (load_saved_game == 0) {
-							goto label_539d27;
+							goto advance_server_row;
 						}
 					}
 					if (*(int*) ((int) ((int*) ((char*) hosts + 0x7c)) + scan_offset_or_result) == 0x3f) {
@@ -206,7 +206,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 								do {
 									if (((int*) (header1 + 0x78))[header_index] != *announced_player_ids) {
 										refresh_or_save_match = 0;
-										goto label_539ba4;
+										goto close_incompatible_save;
 									}
 									header_index += 1;
 									announced_player_ids = &announced_player_ids[1];
@@ -214,7 +214,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 								CloseVfsStream(scan_offset_or_result);
 							}
 							else {
-							label_539ba4:
+							close_incompatible_save:
 								CloseVfsStream(scan_offset_or_result);
 							}
 						}
@@ -232,7 +232,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 					}
 					if (refresh_or_save_match == 0) {
 						*server_row_cursor = -1;
-						goto label_539d27;
+						goto advance_server_row;
 					}
 					{
 						__strupr(mapName);
@@ -270,7 +270,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 						);
 						scan_offset_or_result = host_record_offset;
 					}
-				label_539d27:
+				advance_server_row:
 					server_row_cursor = &server_row_cursor[3];
 					scan_offset_or_result += 0x80;
 					copy_delta_or_host_offset -= 0x80;
