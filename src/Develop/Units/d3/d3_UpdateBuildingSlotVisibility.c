@@ -1,10 +1,11 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+
+#include <string.h>
 extern char* g_7f3b24;
 extern char* d3_ViewedBuildingRecord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -39,21 +40,27 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	slot = 0;
 	id = ((D3_OBJECT_VIEW_TL*) record)->f_48.u32 & 0xffffff;
 	k0 = record[0x4b];
-	if (g_7f3b24 != 0)
+	if (g_7f3b24 != 0) {
 		list = (char*) *(int*) (g_7f3b24 + 0x14);
-	else
+	}
+	else {
 		list = (char*) *(int*) (d3_ViewedBuildingRecord + 0x5d);
+	}
 	if (k0 == 1) {
 		entry = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
-		if (*entry == 2)
-			goto label_59eb;
-		if (*entry == 0x1d)
-			goto label_5a7a;
-		if (*entry == 0x21 || *entry == 6)
-			goto label_59eb;
+		if (*entry == 2) {
+			goto query_slot_entity;
+		}
+		if (*entry == 0x1d) {
+			goto hide_unoccupied_slot;
+		}
+		if (*entry == 0x21 || *entry == 6) {
+			goto query_slot_entity;
+		}
 		slot = gm_QueryEntities((int) list, 1, 0, id);
-		if (slot == 0)
-			goto label_59eb;
+		if (slot == 0) {
+			goto query_slot_entity;
+		}
 		slot->f_18.u32 = 0;
 		table = ((D3_OBJECT_VIEW_TL*) record)->eltern.p;
 		if (table != 0) {
@@ -65,7 +72,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				other = gm_QueryEntities((int) list, 1, 0, id2);
 				if (other != 0) {
 					d3_SetSubtreeVisible(record, 1);
-					((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char *) slot;
+					((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
 					((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
 					slot->f_18.p = record;
 					if (gm_IsRawItem(slot->type.u16) != 0) {
@@ -84,17 +91,21 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 
 								best = -1;
 								second = -1;
-								row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) d3_ViewedBuildingRecord];
+								row =
+									&((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) d3_ViewedBuildingRecord];
 								for (i = 0; i < row->component_count; i++) {
 									if ((row->components[i] & 0x7fff) != 0) {
-										if (itemId == (row->components[i] & 0x7fff))
+										if (itemId == (row->components[i] & 0x7fff)) {
 											best = i;
-										else if (slotId == (row->components[i] & 0x7fff))
+										}
+										else if (slotId == (row->components[i] & 0x7fff)) {
 											second = i;
+										}
 									}
 								}
-								if (best != -1 && best > second)
+								if (best != -1 && best > second) {
 									d3_SetSubtreeVisible(record, 0);
+								}
 							}
 							item = gm_NextEntityQueryMatch();
 						}
@@ -103,72 +114,84 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 					if (gm_IsRawItem(slot->type.u16) != 0) {
 						item = gm_QueryEntities((int) list, 1, 4, *proto);
 						while (item != 0) {
-							if (*item > *other)
+							if (*item > *other) {
 								d3_SetSubtreeVisible(record, 0);
+							}
 							item = gm_NextEntityQueryMatch();
 						}
 					}
-				} else {
+				}
+				else {
 					d3_SetSubtreeVisible(record, 0);
 					((D3_OBJECT_VIEW_TL*) record)->f_204.u32 = 0;
 				}
-			} else {
+			}
+			else {
 				d3_SetSubtreeVisible(record, 1);
-				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char *) slot;
+				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
 				((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
 				slot->f_18.p = record;
 				if (gm_IsRawItem(slot->type.u16) != 0) {
 					item = gm_QueryEntities((int) list, 1, 4, *entry);
 					while (item != 0) {
-						if (*item > slot->type.u16)
+						if (*item > slot->type.u16) {
 							d3_SetSubtreeVisible(record, 0);
+						}
 						item = gm_NextEntityQueryMatch();
 					}
 				}
 			}
-		} else {
+		}
+		else {
 			proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
 			d3_SetSubtreeVisible(record, 1);
-			((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char *) slot;
-			if (*proto != 0x1d)
+			((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
+			if (*proto != 0x1d) {
 				((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
+			}
 			slot->f_18.p = record;
 			if (gm_IsRawItem(slot->type.u16) != 0) {
 				item = gm_QueryEntities((int) list, 1, 4, *proto);
 				while (item != 0) {
-					if (*item > slot->type.u16)
+					if (*item > slot->type.u16) {
 						d3_SetSubtreeVisible(record, 0);
+					}
 					item = gm_NextEntityQueryMatch();
 				}
 			}
 		}
-		goto label_5aab;
-label_59eb:
+		goto play_slot_upgrade_effect;
+	query_slot_entity:
 		if (*entry != 0x1d) {
 			slot = gm_QueryEntities((int) *(void**) (d3_ViewedBuildingRecord + 0x5d), 2, 6, 0, id);
 			if (slot != 0) {
 				d3_SetSubtreeVisible(record, 1);
-				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char *) slot;
+				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
-					if (((int (*)(int a, void* table, void* record, int mode)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) & 0x4000) {
+					if (((int (*)(int a, void* table, void* record, int mode))
+							 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) &
+						0x4000) {
 						((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 1;
 						slot->f_18.p = record;
-						goto label_5aab;
+						goto play_slot_upgrade_effect;
 					}
-				} else {
+				}
+				else {
 					((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 0;
 				}
 				slot->f_18.p = record;
-				goto label_5aab;
+				goto play_slot_upgrade_effect;
 			}
 		}
-label_5a7a:
-		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x1d && ((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x21) {
+	hide_unoccupied_slot:
+		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x1d &&
+			((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x21) {
 			((D3_OBJECT_VIEW_TL*) record)->f_204.u32 = 0;
-			if (((D3_OBJECT_VIEW_TL*) record)->flags2.s32 != 1)
+			if (((D3_OBJECT_VIEW_TL*) record)->flags2.s32 != 1) {
 				d3_SetSubtreeVisible(record, 0);
+			}
 		}
-label_5aab:
+	play_slot_upgrade_effect:
 		if (slot != 0 && (slot->f_13.u8 & 0xa0) != 0) {
 			if (((D3_OBJECT_VIEW_TL*) record)->zeichendaten.s32 != 0) {
 				float value;
@@ -178,9 +201,18 @@ label_5aab:
 				if (d3_ComputeObjectBoundingSphere(record, d3_ActiveCamera, buf, &value)) {
 					scaled = (value * dbl_1_5);
 					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
-					if (handle != 0)
-						evt_CallScriptFunction(handle, 6, (int) buf[0], (int) buf[1],
-							(int) buf[2], (int) value, scaled, record);
+					if (handle != 0) {
+						evt_CallScriptFunction(
+							handle,
+							6,
+							(int) buf[0],
+							(int) buf[1],
+							(int) buf[2],
+							(int) value,
+							scaled,
+							record
+						);
+					}
 				}
 			}
 			slot->f_13.u8 &= 0x5f;
@@ -190,24 +222,28 @@ label_5aab:
 		idx = gm_FindObjektPrototypeByName(record + 6);
 		if (idx != -1) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind == 2) {
-				if (gm_QueryEntities(*(int*) (d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0)
+				if (gm_QueryEntities(*(int*) (d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0) {
 					d3_SetSubtreeVisible(record, 0);
-				else
+				}
+				else {
 					d3_SetSubtreeVisible(record, 1);
-			} else {
-				if (gm_QueryEntities((int) list, 1, 0, idx) != 0)
+				}
+			}
+			else {
+				if (gm_QueryEntities((int) list, 1, 0, idx) != 0) {
 					d3_SetSubtreeVisible(record, 0);
-				else
+				}
+				else {
 					d3_SetSubtreeVisible(record, 1);
+				}
 			}
 		}
-	} else if (strncmp(record, "pfl_", 4) == 0
-			|| strncmp(record, "vg_", 3) == 0) {
+	}
+	else if (strncmp(record, "pfl_", 4) == 0 || strncmp(record, "vg_", 3) == 0) {
 		if (((D3_OBJECT_VIEW_TL*) record)->kontext.s32 != 0) {
 			SelectTextureSet(record, ((D3_OBJECT_VIEW_TL*) record)->kontext.s32, d3_CurrentSeason, 1);
 			return;
 		}
-		SelectTextureSet(record, ((D3_OBJECT_VIEW_TL*) record)->zeichendaten.s32 + 0xf4,
-			d3_CurrentSeason, 1);
+		SelectTextureSet(record, ((D3_OBJECT_VIEW_TL*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
 	}
 }

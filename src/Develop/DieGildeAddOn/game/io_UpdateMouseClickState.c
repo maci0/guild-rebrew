@@ -194,7 +194,7 @@ after_state2:
 	else {
 		timedout = io_ActiveInputState[14];
 	}
-label_411e58:
+consume_pending_click_state:
 	state = io_ActiveInputState[12];
 	if (state) {
 		state = 0;

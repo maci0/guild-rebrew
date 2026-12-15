@@ -137,7 +137,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					if ((worker_kind_or_building_category != prototype_or_building_record[0x22f] &&
 						 worker_kind_or_building_category != prototype_or_building_record[0x230]) ||
 						worker_state_cursor[-0x20]) {
-						goto label_529c64;
+						goto advance_entity_slot;
 					}
 				}
 				else if ((unsigned char) d2_PlayerBarEntityFilterMode == 1) {
@@ -146,7 +146,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					if (worker_state_cursor[-0x20] ||
 						(slot_index_or_gear_value != 10 && slot_index_or_gear_value != 0xb &&
 						 slot_index_or_gear_value != 0xc)) {
-						goto label_529c64;
+						goto advance_entity_slot;
 					}
 				}
 				slot_index_or_gear_value = 0;
@@ -154,7 +154,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				do {
 					if (*worker_slot_cursor == entity_slot_or_byte_offset) {
 						if (slot_index_or_gear_value < 0x20) {
-							goto label_529c64;
+							goto advance_entity_slot;
 						}
 						break;
 					}
@@ -245,7 +245,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					d2_SetElementValue(*(volatile unsigned int*) (slot_index_or_gear_value + WORKER_SLOTS_BASE), 0);
 				}
 			}
-		label_529c64:
+		advance_entity_slot:
 			worker_state_cursor += 0x21c;
 			entity_slot_or_byte_offset += 1;
 		} while ((int) worker_state_cursor < WORKER_ENTITY_END + 0x1f);
@@ -256,7 +256,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			if (*(int*) WORKER_ACTION_ADDRESS != action_sentinel_or_row_y) {
 				entity_slot_or_byte_offset = *worker_slot_cursor;
 				if (entity_slot_or_byte_offset == 0xffff) {
-					goto label_529d30;
+					goto disable_worker_control;
 				}
 				if (d2_CurrentElementId == worker_slot_cursor[-4]) {
 					if (((D2_CONTROL_TL*) d2_Controls)[worker_slot_cursor[-4]].value_038) {
@@ -269,14 +269,14 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				}
 			}
 			if (*worker_slot_cursor == 0xffff) {
-				goto label_529d30;
+				goto disable_worker_control;
 			}
 			entity_slot_or_byte_offset = *worker_slot_cursor * 0x21c;
 			if (*(int*) (*(int*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x184)) + 0x2c) !=
 					*(int*) (prototype_or_building_record + 1) ||
 				(*(unsigned char*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x1ca)) & 8) ||
 				*(char*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x180)) == 0x14) {
-			label_529d30:
+			disable_worker_control:
 				d2_SetElementEnabled(worker_slot_cursor[-4], 0);
 			}
 			else {
@@ -352,7 +352,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						else {
 							if (slot_index_or_gear_value ==
 								*(&((D2_CONTROL_TL*) d2_Controls)[row_y_or_gear_result].value_008)) {
-								goto label_529f4c;
+								goto update_gear_control;
 							}
 							d2_DestroyElement(row_y_or_gear_result);
 							worker_slot_cursor[2] = -1;
@@ -375,7 +375,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 							}
 						}
 					}
-				label_529f4c:
+				update_gear_control:
 					if (label_control_or_second_gear_icon != -1) {
 						slot_index_or_gear_value = worker_slot_cursor[3];
 						if (slot_index_or_gear_value == -1) {
@@ -401,7 +401,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						else {
 							if (label_control_or_second_gear_icon ==
 								*(&((D2_CONTROL_TL*) d2_Controls)[slot_index_or_gear_value].value_008)) {
-								goto label_529fe5;
+								goto advance_worker_row;
 							}
 							d2_DestroyElement(slot_index_or_gear_value);
 							worker_slot_cursor[3] = -1;
@@ -422,7 +422,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					}
 				}
 			}
-		label_529fe5:
+		advance_worker_row:
 			action_sentinel_or_row_y += 0x4e;
 			worker_slot_cursor = &worker_slot_cursor[10];
 		} while (action_sentinel_or_row_y < 0x9e8);

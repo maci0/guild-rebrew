@@ -131,14 +131,14 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						while (idx < ai_ResourceCount) {
 							if (pa[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
 								if (idx < ai_ResourceCount && base_price_or_buy_margin < pa[idx].unit_margin) {
-									goto label_485b77;
+									goto advance_first_child_query;
 								}
 								break;
 							}
 							idx++;
 						}
 						if (idx >= 0x80) {
-							goto label_485b77;
+							goto advance_first_child_query;
 						}
 						pa[idx].unit_margin = base_price_or_buy_margin;
 						pa[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
@@ -170,7 +170,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 							} while (q);
 						}
 					}
-				label_485b77:
+				advance_first_child_query:
 					slot = gm_NextEntityQueryMatch();
 				}
 				cont2 = gm_QueryEntities(ent->object_list_head.s32, 2, 0, 0x1db, 6);
@@ -189,14 +189,14 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 								if (pb[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
 									if (idx < ai_ProductionGoodsCount &&
 										season_price_or_sell_margin < pb[idx].unit_margin) {
-										goto label_485d61;
+										goto advance_second_child_query;
 									}
 									break;
 								}
 								idx++;
 							}
 							if (idx < ai_ProductionGoodsCount) {
-								goto label_485d61;
+								goto advance_second_child_query;
 							}
 							while (idx < ai_ProductionGoodsCount) {
 								idx++;
@@ -236,7 +236,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 								}
 							}
 						}
-					label_485d61:
+					advance_second_child_query:
 						slot = gm_NextEntityQueryMatch();
 					}
 				}
@@ -271,14 +271,14 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				while (idx < ai_ResourceCount) {
 					if (pa[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
 						if (idx < ai_ResourceCount && base_price_or_buy_margin < pa[idx].unit_margin) {
-							goto label_485f7e;
+							goto advance_building_child_query;
 						}
 						break;
 					}
 					idx++;
 				}
 				if (idx >= 0x80) {
-					goto label_485f7e;
+					goto advance_building_child_query;
 				}
 				pa[idx].unit_margin = base_price_or_buy_margin;
 				pa[idx].building = rec;
@@ -309,7 +309,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					} while (q);
 				}
 			}
-		label_485f7e:
+		advance_building_child_query:
 			slot = gm_NextEntityQueryMatch();
 		}
 	next_rec:

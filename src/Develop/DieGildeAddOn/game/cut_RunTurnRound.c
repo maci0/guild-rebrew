@@ -4,10 +4,10 @@
  * the per-type handler and its associated window.
  */
 
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
 
@@ -22,7 +22,7 @@ typedef struct {
 } rec35c;
 /* SIZE 0x35c */
 
-typedef void (* cmd_handler)(void*, int);
+typedef void (*cmd_handler)(void*, int);
 
 typedef struct {
 	cmd_handler f0;
@@ -32,22 +32,22 @@ typedef struct {
 } cmd_entry;
 /* SIZE 0x14 */
 
-extern unsigned char gm_ClientModeFlags;   /* 0x007747b0 */
-extern int cut_EventLoopFlags;             /* 0x0068bfb8 */
-extern int cut_TurnDurationTicks;             /* 0x0068bfbc */
-extern int str_empty;             /* 0x006b5c60 */
-extern int cut_ActivePlayerEntity;             /* 0x00772f24 */
-extern int cut_DuelTurnPhase;             /* 0x00772f28 */
-extern int cut_DuelTurnCounter;             /* 0x00772f2c */
-extern int cut_CurrentTick;             /* 0x00772f30 */
-extern int cut_ClockDeadline;             /* 0x00772f34 */
+extern unsigned char gm_ClientModeFlags; /* 0x007747b0 */
+extern int cut_EventLoopFlags;           /* 0x0068bfb8 */
+extern int cut_TurnDurationTicks;        /* 0x0068bfbc */
+extern int str_empty;                    /* 0x006b5c60 */
+extern int cut_ActivePlayerEntity;       /* 0x00772f24 */
+extern int cut_DuelTurnPhase;            /* 0x00772f28 */
+extern int cut_DuelTurnCounter;          /* 0x00772f2c */
+extern int cut_CurrentTick;              /* 0x00772f30 */
+extern int cut_ClockDeadline;            /* 0x00772f34 */
 extern int cut_ClockExpired;             /* 0x00772f38 */
-extern int cut_SkipMode;             /* 0x00772f3c */
-extern int g_14ac5e8;            /* 0x014ac5e8 */
-extern int g_14ac5ec;            /* 0x014ac5ec */
+extern int cut_SkipMode;                 /* 0x00772f3c */
+extern int g_14ac5e8;                    /* 0x014ac5e8 */
+extern int g_14ac5ec;                    /* 0x014ac5ec */
 
-extern char cut_ParticipantSlots[];          /* 0x009b0e20 */
-extern cmd_entry cut_CmdEntryTable[];     /* 0x009b0844 */
+extern char cut_ParticipantSlots[];   /* 0x009b0e20 */
+extern cmd_entry cut_CmdEntryTable[]; /* 0x009b0844 */
 
 extern char s_68d580[]; /* "cut_type:%i" */
 extern char s_68b300[]; /* 0x0068b300 */
@@ -101,14 +101,14 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	if (gm_ClientModeFlags & 4) {
 		if (*(int*) (cutscene + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 			if (cut_SkipMode != 0) {
-				goto label_4e526f;
+				goto wait_for_turn_sync;
 			}
 			memset(&msg, 0, sizeof(msg));
 			msg.head = *(int*) cutscene;
 			sprintf(msg.text, s_68d580, cutscene[8]);
 			cm_RequestSysMessage(0x11, &msg);
 		}
-	label_4e526f:
+	wait_for_turn_sync:
 		if (cut_SkipMode == 0) {
 			cm_WaitNetworkSyncBanner(g_14ac5e8);
 		}

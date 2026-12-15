@@ -133,11 +133,11 @@ make_task:
 	ch_CreateAction(rec->character_instance.p, 0x3b, cut_RandMod(0x1e) + 0x8c);
 check_174:
 	if (r->f_0 != 0x174) {
-		goto label_4d84fc;
+		goto check_pot_throw;
 	}
 block_174:
 	if (p[8] == 0) {
-		goto label_4d84fc;
+		goto check_pot_throw;
 	}
 	task = ch_CreateQueuedAction(rec->character_instance.p, (void (*)(int)) cut_FinishBombThrow, 6, 0x2e, 1);
 	task->f_17c.ip = (int*) ent;
@@ -163,7 +163,7 @@ block_174:
 		p[0] = -1;
 		p[1] = 0;
 	}
-label_4d84fc:
+check_pot_throw:
 	if (r->f_0 != 0x176) {
 		return;
 	}
