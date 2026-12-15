@@ -2,6 +2,10 @@
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 
 #include <string.h>
+
+/* No subsystem header declares these yet; kept TU-local. Definitions:
+ * ch_FindCharacterByName (client_scene_transform.c), d3_GetContextIndex
+ * (d3_GetContextIndex.c), ch_CreateAction (ch_CreateAction.c, variadic). */
 char* ch_FindCharacterByName(char*);
 int d3_GetContextIndex(int);
 char* ch_CreateAction(char*, int, int, int, int);

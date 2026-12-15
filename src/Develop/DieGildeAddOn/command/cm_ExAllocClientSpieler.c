@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* No subsystem header declares this yet; TU-local prototype kept.
+ * Definition gm_AllocClientSpieler.c returns short; callers use unsigned short. */
 unsigned short gm_AllocClientSpieler(
 	unsigned int,
 	int,

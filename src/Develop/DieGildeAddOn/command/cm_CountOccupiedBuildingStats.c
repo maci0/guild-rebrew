@@ -1,3 +1,4 @@
+/* Callee in command.c takes uchar*; char* matches this TU call site. */
 int cm_GetBuildingStatCount(char*);
 
 /* ADDRESS: GOLDDE 0x004dd610 */

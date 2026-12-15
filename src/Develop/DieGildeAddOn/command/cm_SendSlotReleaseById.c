@@ -1,5 +1,6 @@
 /* cm_SendSlotReleaseById -- pass an 8-byte tagged pair plus the argument to a helper. */
 
+/* Callee defined void in cm_RequestSlot170Command.c; this TU uses its int return. */
 int cm_RequestSlot170Command(int* values);
 
 /* ADDRESS: GOLDTL 0x004f0930 */

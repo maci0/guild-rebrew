@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 
+/* TU-local externs: no subsystem header declares these yet. */
 extern int d2_CityMapPreviewSurface;
 extern char d2_ResourceBaseDir[];
 extern char str_fmt_s_bmp_maps_s_bmp[];

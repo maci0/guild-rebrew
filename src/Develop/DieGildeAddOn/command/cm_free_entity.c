@@ -28,6 +28,7 @@ typedef struct {
 	unsigned short entity_id;
 } CM_FREE_ENTITY_CMD;
 
+/* No subsystem header declares this yet; TU-local prototype kept. */
 void gm_KillSpieler(int entity_id, int flag);
 
 /* ADDRESS: GOLD 0x004c6ec0 */

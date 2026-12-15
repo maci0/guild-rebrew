@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
+
+/* No subsystem header declares this yet; TU-local prototype kept. */
 char* ch_FindCharacterByName(char*);
 
 /* Sub-record at CH_CHARACTER_RECORD.f_128; only +0xf0/+0xf4 evidenced here. */
