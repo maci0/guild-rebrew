@@ -38,11 +38,16 @@ char ls_LegacyTitle[] = "Savegame";
 
 extern int g_active_player_count; /* 0x1003543c */
 
-extern int g_save_header_aux;
-
-extern int g_save_header_aux_b;
-
-extern int g_save_extra_field;
+#if defined(REBREW_SERVER)
+/* MSVC's legacy save unit accesses the first equipment dword as a scalar. */
+extern int gm_RichterKatholisch;
+extern int gm_RichterEvangelisch;
+extern int gm_DuelistEquippedItems;
+#else
+extern char* gm_RichterKatholisch;
+extern char* gm_RichterEvangelisch;
+extern char* gm_DuelistEquippedItems[8];
+#endif
 
 /* Loads graveyard-specific data from a save file. Reads
  * production slots, worker assignments, and field states
@@ -788,22 +793,27 @@ int ls_SaveEntities(void* file)
 		return 0;
 	}
 #if defined(REBREW_SERVER)
-	if (vfs_fwrite(g_save_header_aux ? (char*) g_save_header_aux + 4 : (char*) &none, 4, 1, s) <= 0) {
+	if (vfs_fwrite(gm_RichterKatholisch ? (char*) gm_RichterKatholisch + 4 : (char*) &none, 4, 1, s) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite(g_save_header_aux_b ? (char*) g_save_header_aux_b + 4 : (char*) &none, 4, 1, s) <= 0) {
+	if (vfs_fwrite(gm_RichterEvangelisch ? (char*) gm_RichterEvangelisch + 4 : (char*) &none, 4, 1, s) <= 0) {
 		return 0;
 	}
 	for (i = 0; i < 8; i++) {
 		id = -1;
-		if (vfs_fwrite((&g_save_extra_field)[i] ? (char*) (&g_save_extra_field)[i] + 4 : (char*) &id, 4, 1, s) <= 0) {
+		if (vfs_fwrite(
+				(&gm_DuelistEquippedItems)[i] ? (char*) (&gm_DuelistEquippedItems)[i] + 4 : (char*) &id,
+				4,
+				1,
+				s
+			) <= 0) {
 			return 0;
 		}
 	}
 	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
 #else
-	if (g_save_header_aux) {
-		if (vfs_fwrite((char*) g_save_header_aux + 4, 4, 1, s) <= 0) {
+	if (gm_RichterKatholisch) {
+		if (vfs_fwrite(gm_RichterKatholisch + 4, 4, 1, s) <= 0) {
 			return 0;
 		}
 	}
@@ -812,8 +822,8 @@ int ls_SaveEntities(void* file)
 			return 0;
 		}
 	}
-	if (g_save_header_aux_b) {
-		if (vfs_fwrite((char*) g_save_header_aux_b + 4, 4, 1, s) <= 0) {
+	if (gm_RichterEvangelisch) {
+		if (vfs_fwrite(gm_RichterEvangelisch + 4, 4, 1, s) <= 0) {
 			return 0;
 		}
 	}
@@ -822,9 +832,9 @@ int ls_SaveEntities(void* file)
 			return 0;
 		}
 	}
-	slot = (char*) &g_save_extra_field;
-	while ((int) slot < (int) &g_save_extra_field + 0x20) {
-		if (vfs_fwrite(*(int*) slot ? (char*) *(int*) slot + 4 : (char*) &none, 4, 1, s) <= 0) {
+	slot = (char*) &gm_DuelistEquippedItems;
+	while ((int) slot < (int) &gm_DuelistEquippedItems + 0x20) {
+		if (vfs_fwrite(*(char**) slot ? *(char**) slot + 4 : (char*) &none, 4, 1, s) <= 0) {
 			return 0;
 		}
 		slot += 4;
@@ -1993,20 +2003,20 @@ int ls_LoadEntities(void* stream_ctx)
 		return 0;
 	}
 	g_citizen_count = entity_count;
-	if (ls_ReadVfsDataChecked(&g_save_header_aux, 4, 1, stream_ctx) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_RichterKatholisch, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&g_save_header_aux_b, 4, 1, stream_ctx) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_RichterEvangelisch, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
 
 	if (ls_FileVersion >= 0x10017) {
-		int* extra_field_cursor = &g_save_extra_field;
-		while ((int) extra_field_cursor < (int) &g_save_extra_field + 0x20) {
-			if (ls_ReadVfsDataChecked(extra_field_cursor, 4, 1, stream_ctx) == 0) {
+		int* equipped_item_cursor = (int*) &gm_DuelistEquippedItems;
+		while ((int) equipped_item_cursor < (int) &gm_DuelistEquippedItems + 0x20) {
+			if (ls_ReadVfsDataChecked(equipped_item_cursor, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			extra_field_cursor = extra_field_cursor + 1;
+			equipped_item_cursor = equipped_item_cursor + 1;
 		}
 	}
 
@@ -2680,7 +2690,8 @@ unsigned int ls_ID2Ptr(void)
 	}
 	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
 	if (ls_FileVersion >= 0x10017) {
-		for (id_cursor = (int*) &g_save_extra_field; (int) id_cursor < (int) ((char*) &g_save_extra_field + 0x20);
+		for (id_cursor = (int*) &gm_DuelistEquippedItems;
+			 (int) id_cursor < (int) ((char*) &gm_DuelistEquippedItems + 0x20);
 			 id_cursor++) {
 			*id_cursor = gm_LookupEntityRecordById(*id_cursor);
 		}
