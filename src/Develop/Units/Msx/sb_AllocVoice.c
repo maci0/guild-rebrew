@@ -12,10 +12,10 @@ void msx_InitSample(int h);
 /* ADDRESS: GOLDTL 0x004229b0 */
 Voice* sb_AllocVoice(void)
 {
-	Voice* best;
+	Voice* oldest_available_voice;
 	int i;
 
-	best = 0;
+	oldest_available_voice = 0;
 	if (sb_WaveDriver == 0) {
 		return &sb_DummyVoice;
 	}
@@ -23,25 +23,25 @@ Voice* sb_AllocVoice(void)
 		for (i = 0; i < sb_VoiceCount; i++) {
 			if (msx_GetSampleStatus(((Voice*) sb_Voices)[i].sample_handle) != 4 &&
 				(((Voice*) sb_Voices)[i].playback_flags & 0x10) == 0) {
-				best = &((Voice*) sb_Voices)[i++];
+				oldest_available_voice = &((Voice*) sb_Voices)[i++];
 				break;
 			}
 		}
-		if (best != 0) {
+		if (oldest_available_voice != 0) {
 			for (; i < sb_VoiceCount; i++) {
-				if (((Voice*) sb_Voices)[i].last_start_tick < best->last_start_tick &&
+				if (((Voice*) sb_Voices)[i].last_start_tick < oldest_available_voice->last_start_tick &&
 					msx_GetSampleStatus(((Voice*) sb_Voices)[i].sample_handle) != 4 &&
 					(((Voice*) sb_Voices)[i].playback_flags & 0x10) == 0) {
-					best = &((Voice*) sb_Voices)[i];
+					oldest_available_voice = &((Voice*) sb_Voices)[i];
 				}
 			}
-			msx_InitSample(best->sample_handle);
-			best->playback_flags = 0;
-			best->repeat_interval = 0;
-			best->loop_count = 1;
+			msx_InitSample(oldest_available_voice->sample_handle);
+			oldest_available_voice->playback_flags = 0;
+			oldest_available_voice->repeat_interval = 0;
+			oldest_available_voice->loop_count = 1;
 		}
 	}
-	return best;
+	return oldest_available_voice;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_6b7d7c[268];

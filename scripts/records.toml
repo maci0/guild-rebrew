@@ -1011,6 +1011,14 @@ seed_params = [
 
 [records.d3_projectile_entry.field_records]
 
+[records.d3_projectile_entry.field_names]
+"0x10" = "velocityX"
+"0x14" = "velocityY"
+"0x18" = "velocityZ"
+"0x30" = "positionX"
+"0x34" = "positionY"
+"0x38" = "positionZ"
+
 [records.d3_particle_emitter]
 seed_locals = ["d3_UpdateDriftEmitter:e"]
 access_views = true
@@ -1487,6 +1495,7 @@ seed_params = ["cm_ExUpdateResidenceDecor:0"]
 # Inferred command view: cm_ExAssignResidence reads the payload written by cm_RequestSetWohnsitz.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_assign_residence_cmd]
+seed_locals = ["cm_RequestSetWohnsitz:buf"]
 struct_name = "CM_ASSIGN_RESIDENCE_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
@@ -1500,6 +1509,7 @@ seed_params = ["cm_ExAssignResidence:0"]
 [records.cm_assign_residence_cmd.field_records]
 
 [records.cm_assign_residence_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "building_id"
 "0x14" = "entity_id"
 

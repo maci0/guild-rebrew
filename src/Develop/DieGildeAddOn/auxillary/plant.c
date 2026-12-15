@@ -112,7 +112,7 @@ char* plt_FindRecordById(char* base, int id)
 /* ADDRESS: GOLDTL 0x004bcc80 */
 /* ADDRESS: GOLDDE 0x004aab00 */
 /* ADDRESS: SERVERDE 0x10013a40 */
-int plt_FindCoveringPlant(char* base, int x, int y)
+int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 {
 	int i;
 	char* rec;
@@ -124,16 +124,16 @@ int plt_FindCoveringPlant(char* base, int x, int y)
 			goto next;
 		}
 		center = (signed char) *(rec + 4) / 2;
-		if (x < (int) (unsigned char) *rec - center) {
+		if (map_x < (int) (unsigned char) *rec - center) {
 			goto next;
 		}
-		if (x > (int) (unsigned char) *rec + center) {
+		if (map_x > (int) (unsigned char) *rec + center) {
 			goto next;
 		}
-		if (y < (int) (unsigned char) *(rec + 1) - center) {
+		if (map_y < (int) (unsigned char) *(rec + 1) - center) {
 			goto next;
 		}
-		if (y <= (int) (unsigned char) *(rec + 1) + center) {
+		if (map_y <= (int) (unsigned char) *(rec + 1) + center) {
 			return (int) (base + i * 24);
 		}
 	next:
@@ -152,7 +152,7 @@ int plt_FindCoveringPlant(char* base, int x, int y)
 /* ADDRESS: GOLDTL 0x004bccf0 */
 /* ADDRESS: GOLDDE 0x004aab70 */
 /* ADDRESS: SERVERDE 0x10013ab0 */
-int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, int zone_type)
+int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int map_y, int zone_type)
 {
 	int i;
 	int j;
@@ -166,7 +166,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, in
 		if (*(signed char*) (zone_cursor + 5) == (char) 0xff) {
 			found_free = 1;
 		}
-		else if ((unsigned char) *zone_cursor == x && (unsigned char) *(zone_cursor + 1) == y) {
+		else if ((unsigned char) *zone_cursor == map_x && (unsigned char) *(zone_cursor + 1) == map_y) {
 			return 0;
 		}
 		i++;
@@ -177,7 +177,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, in
 	}
 	for (j = 0; j < zone_type; j++) {
 		for (i = 0; i < zone_type; i++) {
-			if (plt_FindCoveringPlant((char*) zone_table, x + i - zone_type / 2, y + j - zone_type / 2)) {
+			if (plt_FindCoveringPlant((char*) zone_table, map_x + i - zone_type / 2, map_y + j - zone_type / 2)) {
 				return 0;
 			}
 		}
@@ -191,7 +191,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, in
 
 /* ADDRESS: SERVER 0x100150a0 */
 /* ADDRESS: SERVERDE 0x10013b60 */
-int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_type, int extra)
+int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int zone_type, int extra)
 {
 	char* map;
 	char* rec;
@@ -213,7 +213,7 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 	i = 0;
 	record_cursor = (char*) zone_table + 9;
 	while (i < 0x40) {
-		if ((unsigned char) record_cursor[-1] == x && (unsigned char) record_cursor[0] == y &&
+		if ((unsigned char) record_cursor[-1] == map_x && (unsigned char) record_cursor[0] == map_y &&
 			record_cursor[4] != (char) marker) {
 			goto apply;
 		}
@@ -268,8 +268,8 @@ apply:
 		*(char*) (rec + 0xd) = 0xff;
 	}
 set_xy:
-	*(char*) (rec + 8) = (char) x;
-	*(char*) (rec + 9) = (char) y;
+	*(char*) (rec + 8) = (char) map_x;
+	*(char*) (rec + 9) = (char) map_y;
 	if (map != 0) {
 		*(char*) (rec + 0xc) = *(char*) (map + 0x42);
 	}

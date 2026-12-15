@@ -67,9 +67,9 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		return 1;
 	}
 	do {
-		v[0] = obj->f_10;
-		v[1] = obj->f_14;
-		v[2] = obj->f_18;
+		v[0] = obj->velocityX;
+		v[1] = obj->velocityY;
+		v[2] = obj->velocityZ;
 		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
 		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
 		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
@@ -86,9 +86,9 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
 		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
 		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
-		pf[0] = obj->f_30;
-		pf[1] = obj->f_34;
-		pf[2] = obj->f_38;
+		pf[0] = obj->positionX;
+		pf[1] = obj->positionY;
+		pf[2] = obj->positionZ;
 		obj->f_60 = obj->f_60 + 1;
 		obj->f_64.s32 = obj->f_64.s32 + 1;
 		t[0] = r[0] + f[0];
@@ -104,30 +104,32 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		a[1] = t[1] + m[1];
 		a[1] *= 0.5f;
 		a[2] *= 0.5f;
-		obj->f_10 = a[0] + obj->f_10;
-		d[0] = obj->f_10;
-		obj->f_14 = a[1] + obj->f_14;
-		d[1] = obj->f_14;
-		obj->f_18 = a[2] + obj->f_18;
-		d[2] = obj->f_18;
+		obj->velocityX = a[0] + obj->velocityX;
+		d[0] = obj->velocityX;
+		obj->velocityY = a[1] + obj->velocityY;
+		d[1] = obj->velocityY;
+		obj->velocityZ = a[2] + obj->velocityZ;
+		d[2] = obj->velocityZ;
 		pf[0] += (d[0] * 39.37008f) * flt_inv_148;
 		pf[1] += (d[1] * 39.37008f) * flt_inv_148;
 		pf[2] += (d[2] * 39.37008f) * flt_inv_148;
 		if (d3_TraceTerrainSegment(map, (float*) (((char*) obj) + 0x30), pf, ox, oy, &nx, &ny) == 0 ||
 			obj->f_64.u32 <= 0x32) {
-			obj->f_30 = pf[0];
-			obj->f_34 = pf[1];
-			obj->f_38 = pf[2];
+			obj->positionX = pf[0];
+			obj->positionY = pf[1];
+			obj->positionZ = pf[2];
 			ox = nx;
 			oy = ny;
 			n++;
 		}
 		else {
-			obj->f_30 = pf[0];
+			obj->positionX = pf[0];
 			obj->f_5c = 2;
-			obj->f_34 = pf[1];
-			obj->f_38 = pf[2];
-			obj->f_58.f32 = (obj->f_18 * obj->f_18 + obj->f_14 * obj->f_14 + obj->f_10 * obj->f_10) * obj->f_54 * 0.5f;
+			obj->positionY = pf[1];
+			obj->positionZ = pf[2];
+			obj->f_58.f32 =
+				(obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY + obj->velocityX * obj->velocityX) *
+				obj->f_54 * 0.5f;
 			return 0;
 		}
 	} while (n < remain);
