@@ -42,47 +42,45 @@ int d2_RefreshWorkshopInventoryGrids();
 int d2_SyncProduktionSlotGrid();
 int d2_RunRoomSlotDialog();
 
-#define v23 (*(int*) (frame + 0x1c))
-#define v28 (*(int*) (frame + 0x0))
-#define v29 (*(int*) (frame + 0x8))
-#define v30 (*(int*) (frame + 0x20))
-#define v31 (*(char*) (frame + 0x40))
-#define v32 (*(unsigned int*) (frame + 0x44))
-#define v33 (*(unsigned int*) (frame + 0x48))
-#define v34 (*(unsigned int*) (frame + 0x64))
-#define v35 (*(unsigned int*) (frame + 0x68))
-#define v36 (*(unsigned int*) (frame + 0x6c))
-#define v37 (*(unsigned short*) (frame + 0x70))
-#define v38 (*(char*) (frame + 0x72))
-#define v39 (*(unsigned int*) (frame + 0x94))
-#define v40 (*(unsigned int*) (frame + 0x98))
-#define v41 (*(unsigned int*) (frame + 0x9c))
-#define v42 (*(char*) (frame + 0x138))
-#define v43 (*(unsigned int*) (frame + 0x13c))
-#define v44 (*(unsigned int*) (frame + 0x140))
-#define v45 (*(unsigned int*) (frame + 0x15c))
-#define v46 (*(unsigned int*) (frame + 0x160))
-#define v47 (*(unsigned int*) (frame + 0x164))
-#define v48 (*(unsigned short*) (frame + 0x168))
-#define v49 (*(char*) (frame + 0x16a))
-#define v50 (*(unsigned int*) (frame + 0x18c))
-#define v51 (*(unsigned int*) (frame + 0x190))
-#define v52 (*(unsigned int*) (frame + 0x194))
-#define v53 (*(char*) (frame + 0x230))
-#define v54 (*(unsigned int*) (frame + 0x234))
-#define v55 (*(unsigned int*) (frame + 0x238))
-#define v56 (*(unsigned int*) (frame + 0x254))
-#define v57 (*(unsigned int*) (frame + 0x258))
-#define v58 (*(unsigned int*) (frame + 0x25c))
-#define v59 (*(unsigned short*) (frame + 0x260))
-#define v60 (*(char*) (frame + 0x262))
-#define v61 (*(unsigned int*) (frame + 0x284))
-#define v62 (*(unsigned int*) (frame + 0x288))
-#define v18 (*(int*) (frame + 0x4))
-#define v6 (*(int*) (frame + 0x14))
-#define v7 (*(int*) (frame + 0x18))
-#define v26 ((char*) (frame + 0x324))
-#define v2 buildingRecord
+#define generated_slot_button (*(int*) (frame + 0x1c))
+#define capacity_button (*(int*) (frame + 0x0))
+#define slot_button (*(int*) (frame + 0x8))
+#define generated_capacity_button (*(int*) (frame + 0x20))
+#define X_SLOT_UPGRADE_ACTION_KIND (*(char*) (frame + 0x40))
+#define X_SLOT_UPGRADE_OWNER_HANDLE (*(unsigned int*) (frame + 0x44))
+#define X_SLOT_UPGRADE_BUILDING_ID (*(unsigned int*) (frame + 0x48))
+#define X_SLOT_UPGRADE_GAME_TIME (*(unsigned int*) (frame + 0x64))
+#define X_SLOT_UPGRADE_GAME_TIME_HOUR (*(unsigned int*) (frame + 0x68))
+#define X_SLOT_UPGRADE_GAME_TIME_SLICE (*(unsigned int*) (frame + 0x6c))
+#define X_SLOT_UPGRADE_GAME_TIME_TAIL (*(unsigned short*) (frame + 0x70))
+#define X_SLOT_UPGRADE_HEADER_BYTE_36 (*(char*) (frame + 0x72))
+#define X_SLOT_UPGRADE_STORAGE_ENTITY_ID (*(unsigned int*) (frame + 0x94))
+#define X_SLOT_UPGRADE_X_SLOT_DELTA (*(unsigned int*) (frame + 0x98))
+#define X_SLOT_UPGRADE_Y_SLOT_DELTA (*(unsigned int*) (frame + 0x9c))
+#define Y_SLOT_UPGRADE_ACTION_KIND (*(char*) (frame + 0x138))
+#define Y_SLOT_UPGRADE_OWNER_HANDLE (*(unsigned int*) (frame + 0x13c))
+#define Y_SLOT_UPGRADE_BUILDING_ID (*(unsigned int*) (frame + 0x140))
+#define Y_SLOT_UPGRADE_GAME_TIME (*(unsigned int*) (frame + 0x15c))
+#define Y_SLOT_UPGRADE_GAME_TIME_HOUR (*(unsigned int*) (frame + 0x160))
+#define Y_SLOT_UPGRADE_GAME_TIME_SLICE (*(unsigned int*) (frame + 0x164))
+#define Y_SLOT_UPGRADE_GAME_TIME_TAIL (*(unsigned short*) (frame + 0x168))
+#define Y_SLOT_UPGRADE_HEADER_BYTE_36 (*(char*) (frame + 0x16a))
+#define Y_SLOT_UPGRADE_STORAGE_ENTITY_ID (*(unsigned int*) (frame + 0x18c))
+#define Y_SLOT_UPGRADE_X_SLOT_DELTA (*(unsigned int*) (frame + 0x190))
+#define Y_SLOT_UPGRADE_Y_SLOT_DELTA (*(unsigned int*) (frame + 0x194))
+#define CAPACITY_UPGRADE_ACTION_KIND (*(char*) (frame + 0x230))
+#define CAPACITY_UPGRADE_OWNER_HANDLE (*(unsigned int*) (frame + 0x234))
+#define CAPACITY_UPGRADE_BUILDING_ID (*(unsigned int*) (frame + 0x238))
+#define CAPACITY_UPGRADE_GAME_TIME (*(unsigned int*) (frame + 0x254))
+#define CAPACITY_UPGRADE_GAME_TIME_HOUR (*(unsigned int*) (frame + 0x258))
+#define CAPACITY_UPGRADE_GAME_TIME_SLICE (*(unsigned int*) (frame + 0x25c))
+#define CAPACITY_UPGRADE_GAME_TIME_TAIL (*(unsigned short*) (frame + 0x260))
+#define CAPACITY_UPGRADE_HEADER_BYTE_36 (*(char*) (frame + 0x262))
+#define CAPACITY_UPGRADE_STORAGE_ENTITY_ID (*(unsigned int*) (frame + 0x284))
+#define CAPACITY_UPGRADE_CAPACITY_DELTA (*(unsigned int*) (frame + 0x288))
+#define building_prototype (*(int*) (frame + 0x4))
+#define pending_capacity_upgrade (*(int*) (frame + 0x18))
+#define confirmation_text ((char*) (frame + 0x324))
 
 /* Record blocks begin at 0x3c/0x134/0x22c; the 0x400-byte text buffer
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
@@ -100,51 +98,52 @@ extern short gm_GameTimeTailWord;
 /* ADDRESS: GOLDDE 0x005a05a0 */
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 {
-	unsigned int* v1;
-	int v3;
+	unsigned int* prototype_or_next_word;
+	int owner_lookup_or_pending_upgrade;
 	unsigned int dialogId;
-	int v10;
-	unsigned int v11;
-	int v12;
-	int v13;
-	unsigned int* v14;
-	unsigned int v15;
-	unsigned int v19;
-	OBJECT_INSTANCE* v4;
-	unsigned int v8;
-	int v9;
+	unsigned int credit_command_or_control_value;
+	int status_or_player_or_clear_count;
+	int expansion_confirmed;
+	unsigned int* message_write_cursor;
+	unsigned int x_count_or_y_limit;
+	unsigned int pending_y_upgrade;
+	OBJECT_INSTANCE* storage_record;
+	unsigned int y_count_or_x_limit;
+	int chosen_slot_axis;
 	int kind;
 	unsigned char frame[0x718];
-	v2 = buildingRecord;
-	v3 = d2_CheckOwnerBlocked(buildingRecord);
-	if (v3) {
+	owner_lookup_or_pending_upgrade = d2_CheckOwnerBlocked(buildingRecord);
+	if (owner_lookup_or_pending_upgrade) {
 		return;
 	}
-	kind = (unsigned char) *v2;
-	v1 = (unsigned int*) ((*(int*) LAGER_ADDR(0x868050, 0x8100f0)) + kind);
+	kind = (unsigned char) *buildingRecord;
+	prototype_or_next_word = (unsigned int*) ((*(int*) LAGER_ADDR(0x868050, 0x8100f0)) + kind);
 	kind = kind + kind * 2;
 	kind = kind << 4;
-	kind = kind + (unsigned char) *v2;
-	v3 = ownerEntityId;
+	kind = kind + (unsigned char) *buildingRecord;
+	owner_lookup_or_pending_upgrade = ownerEntityId;
 	kind = kind + kind * 2;
-	v18 = (int) v1 + kind * 4;
-	if (!v3) {
-		v3 = gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.u32, 1, 4, 2);
-		if (v3) { /* branch-flip */
-			v3 = *(int*) (v3 + 0x14);
+	building_prototype = (int) prototype_or_next_word + kind * 4;
+	if (!owner_lookup_or_pending_upgrade) {
+		owner_lookup_or_pending_upgrade =
+			gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.u32, 1, 4, 2);
+		if (owner_lookup_or_pending_upgrade) { /* branch-flip */
+			owner_lookup_or_pending_upgrade = *(int*) (owner_lookup_or_pending_upgrade + 0x14);
 		}
 		else {
-			v3 = ((BUILDING_RECORD*) buildingRecord)->object_list_head.s32;
+			owner_lookup_or_pending_upgrade = ((BUILDING_RECORD*) buildingRecord)->object_list_head.s32;
 		}
 	}
-	v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3, 2, 0, 0x2a, 6);
-	if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3, 2, 0, 0x116, 6), !v4)) &&
-		(v4 = (OBJECT_INSTANCE*)
+	storage_record = (OBJECT_INSTANCE*) gm_QueryEntities(owner_lookup_or_pending_upgrade, 2, 0, 0x2a, 6);
+	if (((!storage_record) &&
+		 (storage_record = (OBJECT_INSTANCE*) gm_QueryEntities(owner_lookup_or_pending_upgrade, 2, 0, 0x116, 6),
+		  !storage_record)) &&
+		(storage_record = (OBJECT_INSTANCE*)
 			 gm_QueryEntities(((BUILDING_RECORD*) buildingRecord)->object_list_head.u32, 2, 0, 0x2a, 6),
-		 !v4)) {
+		 !storage_record)) {
 		return;
 	}
-	d2_DispatchTutorialInput(0x1d, v2, 0, 0);
+	d2_DispatchTutorialInput(0x1d, buildingRecord, 0, 0);
 	dialogId = d2_LoadForm(0, 0, str_Handel_Handel_Lageroptionen);
 	d2_CenterDialogWindows(dialogId);
 	d2_SetForm(dialogId, 3);
@@ -155,246 +154,269 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 	d2_CreateButtonRow(
 		d2_CurrentWindowId,
 		0,
-		&v23,
+		&generated_slot_button,
 		2,
 		(*(int*) LAGER_ADDR(0x14a570c, 0x144a66c)),
 		(*(int*) LAGER_ADDR(0x14a5710, 0x144a670))
 	);
-	v29 = v23;
-	v28 = v30;
+	slot_button = generated_slot_button;
+	capacity_button = generated_capacity_button;
 	if (!((*(signed char*) LAGER_ADDR(0x7747b0, 0x71d8d0)) >= 0)) {
-		d2_SetElementEnabled(v30, 0);
+		d2_SetElementEnabled(generated_capacity_button, 0);
 	}
 	d2_ResetBuildingUiSlots();
 	d2_SetOverlayAnimation(0, 0);
 	do {
-		v3 = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
-		while (v3 && !*(int*) (v3 + 0xb0)) {
-			v3 = he_fn_Handlung();
+		owner_lookup_or_pending_upgrade =
+			he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
+		while (owner_lookup_or_pending_upgrade && !*(int*) (owner_lookup_or_pending_upgrade + 0xb0)) {
+			owner_lookup_or_pending_upgrade = he_fn_Handlung();
 		}
-		v19 = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
-		while (v19 && !*(int*) (v19 + 0xb4)) {
-			v19 = he_fn_Handlung();
+		pending_y_upgrade = he_StartHandlungSearch(2, 0, 0x12, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
+		while (pending_y_upgrade && !*(int*) (pending_y_upgrade + 0xb4)) {
+			pending_y_upgrade = he_fn_Handlung();
 		}
-		v7 = he_StartHandlungSearch(2, 0, 0x13, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
+		pending_capacity_upgrade =
+			he_StartHandlungSearch(2, 0, 0x13, 3, ((BUILDING_RECORD*) buildingRecord)->entity_id.u32);
 		d2_SetForm(dialogId, 2);
-		if (v4->type.s16 != 0x116) { /* branch-flip */
-			io_AppendText((char*) (0xfe), (unsigned char) v4->f_1c.s16, *(unsigned char*) (v18 + 0x240));
+		if (storage_record->type.s16 != 0x116) { /* branch-flip */
+			io_AppendText(
+				(char*) (0xfe),
+				(unsigned char) storage_record->f_1c.s16,
+				*(unsigned char*) (building_prototype + 0x240)
+			);
 			io_AppendText((char*) (0xff), 8000);
-			if (v3) { /* branch-flip */
-				io_AppendText((char*) (0x100), *(unsigned int*) (v3 + 0xb0));
+			if (owner_lookup_or_pending_upgrade) { /* branch-flip */
+				io_AppendText((char*) (0x100), *(unsigned int*) (owner_lookup_or_pending_upgrade + 0xb0));
 			}
 			else {
 				io_AppendText((char*) (0x101));
 			}
-			io_AppendText((char*) (0x102), v4->f_1c.u8[1], *(unsigned char*) (v18 + 0x241));
+			io_AppendText((char*) (0x102), storage_record->f_1c.u8[1], *(unsigned char*) (building_prototype + 0x241));
 			io_AppendText((char*) (0xff), 8000);
-			if (v19) {
-				io_AppendText((char*) (0x100), *(unsigned int*) (v19 + 0xb4));
+			if (pending_y_upgrade) {
+				io_AppendText((char*) (0x100), *(unsigned int*) (pending_y_upgrade + 0xb4));
 			}
 			else {
 				io_AppendText((char*) (0x101));
 			}
 		}
 		else {
-			io_AppendText((char*) (0x104), (unsigned char) v4->f_1c.s16, *(unsigned char*) (v18 + 0x242));
+			io_AppendText(
+				(char*) (0x104),
+				(unsigned char) storage_record->f_1c.s16,
+				*(unsigned char*) (building_prototype + 0x242)
+			);
 			io_AppendText((char*) (0x105), 8000);
-			if (v3) {
-				io_AppendText((char*) (0x106), *(unsigned int*) (v3 + 0xb0));
+			if (owner_lookup_or_pending_upgrade) {
+				io_AppendText((char*) (0x106), *(unsigned int*) (owner_lookup_or_pending_upgrade + 0xb0));
 			}
 			else {
 				io_AppendText((char*) (0x107));
 			}
 		}
-		io_AppendText((char*) (0x103), v4->quantity + 0x107, 0x3200);
+		io_AppendText((char*) (0x103), storage_record->quantity + 0x107, 0x3200);
 		if ((*(int*) LAGER_ADDR(0x100f1dc, 0xfb66d4)) != -1) {
-			if (v29 == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) {
-				v15 = v4->f_1c.u8[0];
-				if (v3) {
-					v15 += *(int*) (v3 + 0xb0);
+			if (slot_button == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) {
+				x_count_or_y_limit = storage_record->f_1c.u8[0];
+				if (owner_lookup_or_pending_upgrade) {
+					x_count_or_y_limit += *(int*) (owner_lookup_or_pending_upgrade + 0xb0);
 				}
-				v8 = v4->f_1c.u8[1];
-				if (v19) {
-					v8 += *(int*) (v19 + 0xb4);
+				y_count_or_x_limit = storage_record->f_1c.u8[1];
+				if (pending_y_upgrade) {
+					y_count_or_x_limit += *(int*) (pending_y_upgrade + 0xb4);
 				}
-				v9 = d2_RunRoomSlotDialog((short*) v4, v2, v15, v8);
+				chosen_slot_axis = d2_RunRoomSlotDialog(
+					(short*) storage_record,
+					buildingRecord,
+					x_count_or_y_limit,
+					y_count_or_x_limit
+				);
 				gm_SumQueryEntryValues(
 					*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) (gm_EntitySlotTable + 0x178))),
 					gm_ActiveTownIndex
 				);
-				if (v9 == 1) {
+				if (chosen_slot_axis == 1) {
 					if (gm_CheckEntityStock(
 							(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 							8000,
 							gm_ActiveTownIndex
 						)) {
-						v11 = cm_RequestMoveCredits(
+						credit_command_or_control_value = cm_RequestMoveCredits(
 							0xffffffff,
 							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
 											  ((int) (gm_EntitySlotTable + 4))),
 							gm_ActiveTownIndex,
 							8000
 						);
-						v12 = cm_GetCommandStatus(v11);
-						while (!v12) {
+						status_or_player_or_clear_count = cm_GetCommandStatus(credit_command_or_control_value);
+						while (!status_or_player_or_clear_count) {
 							cm_StepCommandQueue();
-							v12 = cm_GetCommandStatus(v11);
+							status_or_player_or_clear_count = cm_GetCommandStatus(credit_command_or_control_value);
 						}
-						if (cm_GetCommandStatus(v11) == 1) {
-							v12 = gm_GetEntityTableEntry(
+						if (cm_GetCommandStatus(credit_command_or_control_value) == 1) {
+							status_or_player_or_clear_count = gm_GetEntityTableEntry(
 								(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)
 							);
-							if (v12) {
-								*(int*) (v12 + 0x50) = *(int*) (v12 + 0x50) + 8000;
+							if (status_or_player_or_clear_count) {
+								*(int*) (status_or_player_or_clear_count + 0x50) =
+									*(int*) (status_or_player_or_clear_count + 0x50) + 8000;
 							}
-							if (v3) {
-								*(int*) (v3 + 0xb0) = *(int*) (v3 + 0xb0) + 1;
+							if (owner_lookup_or_pending_upgrade) {
+								*(int*) (owner_lookup_or_pending_upgrade + 0xb0) =
+									*(int*) (owner_lookup_or_pending_upgrade + 0xb0) + 1;
 							}
 							else {
-								v12 = 0x3e;
-								v14 = (unsigned int*) (frame + 0x3c);
-								while (v12) {
-									v1 = &v14[1];
-									*v14 = 0;
-									v12 -= 1;
-									v14 = v1;
+								status_or_player_or_clear_count = 0x3e;
+								message_write_cursor = (unsigned int*) (frame + 0x3c);
+								while (status_or_player_or_clear_count) {
+									prototype_or_next_word = &message_write_cursor[1];
+									*message_write_cursor = 0;
+									status_or_player_or_clear_count -= 1;
+									message_write_cursor = prototype_or_next_word;
 								}
-								v31 = 0x12;
-								v38 = 1;
-								v40 = 1;
-								v32 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
-																->slot_index.u16 *
-															0x21c +
-														((int) (gm_EntitySlotTable + 4)));
-								v41 = 0;
-								v33 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
-								v34 = (*(int*) ((int) &gm_GameTime));
-								v35 = (*(int*) ((int) &gm_GameTimeHour));
-								v36 = (*(int*) ((int) &gm_GameTimeSliceDword));
-								v37 = (*(int*) ((int) &gm_GameTimeTailWord));
-								v39 = v4->entity_id.u32;
-								v14 = (unsigned int*) (frame + 0x3c);
+								X_SLOT_UPGRADE_ACTION_KIND = 0x12;
+								X_SLOT_UPGRADE_HEADER_BYTE_36 = 1;
+								X_SLOT_UPGRADE_X_SLOT_DELTA = 1;
+								X_SLOT_UPGRADE_OWNER_HANDLE =
+									*(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
+															  ->slot_index.u16 *
+														  0x21c +
+													  ((int) (gm_EntitySlotTable + 4)));
+								X_SLOT_UPGRADE_Y_SLOT_DELTA = 0;
+								X_SLOT_UPGRADE_BUILDING_ID = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
+								X_SLOT_UPGRADE_GAME_TIME = (*(int*) ((int) &gm_GameTime));
+								X_SLOT_UPGRADE_GAME_TIME_HOUR = (*(int*) ((int) &gm_GameTimeHour));
+								X_SLOT_UPGRADE_GAME_TIME_SLICE = (*(int*) ((int) &gm_GameTimeSliceDword));
+								X_SLOT_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
+								X_SLOT_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
+								message_write_cursor = (unsigned int*) (frame + 0x3c);
 								goto label_5be970;
 							}
 						}
 					}
 				}
-				if (v9 == 2) {
+				if (chosen_slot_axis == 2) {
 					if (gm_CheckEntityStock(
 							(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 							8000,
 							gm_ActiveTownIndex
 						)) {
-						v11 = cm_RequestMoveCredits(
+						credit_command_or_control_value = cm_RequestMoveCredits(
 							0xffffffff,
 							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
 											  ((int) (gm_EntitySlotTable + 4))),
 							gm_ActiveTownIndex,
 							8000
 						);
-						v12 = cm_GetCommandStatus(v11);
-						while (!v12) {
+						status_or_player_or_clear_count = cm_GetCommandStatus(credit_command_or_control_value);
+						while (!status_or_player_or_clear_count) {
 							cm_StepCommandQueue();
-							v12 = cm_GetCommandStatus(v11);
+							status_or_player_or_clear_count = cm_GetCommandStatus(credit_command_or_control_value);
 						}
-						if (cm_GetCommandStatus(v11) == 1) {
-							v12 = gm_GetEntityTableEntry(
+						if (cm_GetCommandStatus(credit_command_or_control_value) == 1) {
+							status_or_player_or_clear_count = gm_GetEntityTableEntry(
 								(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)
 							);
-							if (v12) {
-								*(int*) (v12 + 0x50) = *(int*) (v12 + 0x50) + 8000;
+							if (status_or_player_or_clear_count) {
+								*(int*) (status_or_player_or_clear_count + 0x50) =
+									*(int*) (status_or_player_or_clear_count + 0x50) + 8000;
 							}
-							if (v19) {
-								*(int*) (v19 + 0xb4) = *(int*) (v19 + 0xb4) + 1;
+							if (pending_y_upgrade) {
+								*(int*) (pending_y_upgrade + 0xb4) = *(int*) (pending_y_upgrade + 0xb4) + 1;
 							}
 							else {
-								v12 = 0x3e;
-								v14 = (unsigned int*) (frame + 0x134);
-								while (v12) {
-									v1 = &v14[1];
-									*v14 = 0;
-									v12 -= 1;
-									v14 = v1;
+								status_or_player_or_clear_count = 0x3e;
+								message_write_cursor = (unsigned int*) (frame + 0x134);
+								while (status_or_player_or_clear_count) {
+									prototype_or_next_word = &message_write_cursor[1];
+									*message_write_cursor = 0;
+									status_or_player_or_clear_count -= 1;
+									message_write_cursor = prototype_or_next_word;
 								}
-								v42 = 0x12;
-								v47 = (*(int*) ((int) &gm_GameTimeSliceDword));
-								v49 = 1;
-								v51 = 0;
-								v52 = 1;
-								v43 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
-																->slot_index.u16 *
-															0x21c +
-														((int) (gm_EntitySlotTable + 4)));
-								v44 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
-								v45 = (*(int*) ((int) &gm_GameTime));
-								v46 = (*(int*) ((int) &gm_GameTimeHour));
-								v48 = (*(int*) ((int) &gm_GameTimeTailWord));
-								v50 = v4->entity_id.u32;
-								v14 = (unsigned int*) (frame + 0x134);
+								Y_SLOT_UPGRADE_ACTION_KIND = 0x12;
+								Y_SLOT_UPGRADE_GAME_TIME_SLICE = (*(int*) ((int) &gm_GameTimeSliceDword));
+								Y_SLOT_UPGRADE_HEADER_BYTE_36 = 1;
+								Y_SLOT_UPGRADE_X_SLOT_DELTA = 0;
+								Y_SLOT_UPGRADE_Y_SLOT_DELTA = 1;
+								Y_SLOT_UPGRADE_OWNER_HANDLE =
+									*(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
+															  ->slot_index.u16 *
+														  0x21c +
+													  ((int) (gm_EntitySlotTable + 4)));
+								Y_SLOT_UPGRADE_BUILDING_ID = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
+								Y_SLOT_UPGRADE_GAME_TIME = (*(int*) ((int) &gm_GameTime));
+								Y_SLOT_UPGRADE_GAME_TIME_HOUR = (*(int*) ((int) &gm_GameTimeHour));
+								Y_SLOT_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
+								Y_SLOT_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
+								message_write_cursor = (unsigned int*) (frame + 0x134);
 							label_5be96f:
 							label_5be970:
-								cm_SendCopyEntityData(v14);
+								cm_SendCopyEntityData(message_write_cursor);
 							}
 						}
 					}
 				}
 			}
 			else { /* branch-flip */
-				if (((v28 == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) &&
+				if (((capacity_button == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) &&
 					 ((*(signed char*) LAGER_ADDR(0x7747b0, 0x71d8d0)) >= 0)) &&
 					gm_CheckEntityStock(
 						(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 						0x3200,
 						gm_ActiveTownIndex
 					)) {
-					io_FormatTextBuffer(v26, 0x113, 0x3200);
-					v13 = d2_ShowModalMessageBox(v26, 0x101);
-					if (v13) {
-						v11 = cm_RequestMoveCredits(
+					io_FormatTextBuffer(confirmation_text, 0x113, 0x3200);
+					expansion_confirmed = d2_ShowModalMessageBox(confirmation_text, 0x101);
+					if (expansion_confirmed) {
+						credit_command_or_control_value = cm_RequestMoveCredits(
 							0xffffffff,
 							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
 											  ((int) (gm_EntitySlotTable + 4))),
 							gm_ActiveTownIndex,
 							0x3200
 						);
-						v12 = cm_GetCommandStatus(v11);
-						while (!v12) {
+						status_or_player_or_clear_count = cm_GetCommandStatus(credit_command_or_control_value);
+						while (!status_or_player_or_clear_count) {
 							cm_StepCommandQueue();
-							v12 = cm_GetCommandStatus(v11);
+							status_or_player_or_clear_count = cm_GetCommandStatus(credit_command_or_control_value);
 						}
-						if (cm_GetCommandStatus(v11) == 1) {
-							v12 = gm_GetEntityTableEntry(
+						if (cm_GetCommandStatus(credit_command_or_control_value) == 1) {
+							status_or_player_or_clear_count = gm_GetEntityTableEntry(
 								(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)
 							);
-							if (v12) {
-								*(int*) (v12 + 0x50) = *(int*) (v12 + 0x50) + 0x3200;
+							if (status_or_player_or_clear_count) {
+								*(int*) (status_or_player_or_clear_count + 0x50) =
+									*(int*) (status_or_player_or_clear_count + 0x50) + 0x3200;
 							}
-							if (v7) {
-								*(int*) (v7 + 0xb0) = *(int*) (v7 + 0xb0) + 1;
+							if (pending_capacity_upgrade) {
+								*(int*) (pending_capacity_upgrade + 0xb0) =
+									*(int*) (pending_capacity_upgrade + 0xb0) + 1;
 							}
 							else {
-								v12 = 0x3e;
-								v14 = (unsigned int*) (frame + 0x22c);
-								while (v12) {
-									v1 = &v14[1];
-									*v14 = 0;
-									v12 -= 1;
-									v14 = v1;
+								status_or_player_or_clear_count = 0x3e;
+								message_write_cursor = (unsigned int*) (frame + 0x22c);
+								while (status_or_player_or_clear_count) {
+									prototype_or_next_word = &message_write_cursor[1];
+									*message_write_cursor = 0;
+									status_or_player_or_clear_count -= 1;
+									message_write_cursor = prototype_or_next_word;
 								}
-								v53 = 0x13;
-								v60 = 1;
-								v62 = 1;
-								v54 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
-																->slot_index.u16 *
-															0x21c +
-														((int) (gm_EntitySlotTable + 4)));
-								v55 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
-								v56 = (*(int*) ((int) &gm_GameTime));
-								v57 = (*(int*) ((int) &gm_GameTimeHour));
-								v58 = (*(int*) ((int) &gm_GameTimeSliceDword));
-								v59 = (*(int*) ((int) &gm_GameTimeTailWord));
-								v61 = v4->entity_id.u32;
-								v14 = (unsigned int*) (frame + 0x22c);
+								CAPACITY_UPGRADE_ACTION_KIND = 0x13;
+								CAPACITY_UPGRADE_HEADER_BYTE_36 = 1;
+								CAPACITY_UPGRADE_CAPACITY_DELTA = 1;
+								CAPACITY_UPGRADE_OWNER_HANDLE =
+									*(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
+															  ->slot_index.u16 *
+														  0x21c +
+													  ((int) (gm_EntitySlotTable + 4)));
+								CAPACITY_UPGRADE_BUILDING_ID = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
+								CAPACITY_UPGRADE_GAME_TIME = (*(int*) ((int) &gm_GameTime));
+								CAPACITY_UPGRADE_GAME_TIME_HOUR = (*(int*) ((int) &gm_GameTimeHour));
+								CAPACITY_UPGRADE_GAME_TIME_SLICE = (*(int*) ((int) &gm_GameTimeSliceDword));
+								CAPACITY_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
+								CAPACITY_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
+								message_write_cursor = (unsigned int*) (frame + 0x22c);
 								goto label_5be96f;
 							}
 						}
@@ -402,78 +424,79 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				}
 			}
 		}
-		if (v4->type.s16 != 0x116) { /* branch-flip */
-			v8 = *(unsigned char*) (v18 + 0x240);
-			if (v3) {
-				v8 -= *(int*) (v3 + 0xb0);
+		if (storage_record->type.s16 != 0x116) { /* branch-flip */
+			y_count_or_x_limit = *(unsigned char*) (building_prototype + 0x240);
+			if (owner_lookup_or_pending_upgrade) {
+				y_count_or_x_limit -= *(int*) (owner_lookup_or_pending_upgrade + 0xb0);
 			}
-			v15 = *(unsigned char*) (v18 + 0x241);
-			if (v19) {
-				v15 -= *(int*) (v19 + 0xb4);
+			x_count_or_y_limit = *(unsigned char*) (building_prototype + 0x241);
+			if (pending_y_upgrade) {
+				x_count_or_y_limit -= *(int*) (pending_y_upgrade + 0xb4);
 			}
-			if ((int) (unsigned char) v4->f_1c.u8[0] >= (int) v8) {
-				if ((int) (unsigned char) v4->f_1c.u8[1] >= (int) v15) {
-					if (v29 != -1) {
-						v11 = v29 * 0x2f4;
-						*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
-						*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
+			if ((int) (unsigned char) storage_record->f_1c.u8[0] >= (int) y_count_or_x_limit) {
+				if ((int) (unsigned char) storage_record->f_1c.u8[1] >= (int) x_count_or_y_limit) {
+					if (slot_button != -1) {
+						credit_command_or_control_value = slot_button * 0x2f4;
+						*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
+						*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
 					}
 				}
 			}
 		}
 		else {
-			v15 = 0;
-			v8 = *(unsigned char*) (v18 + 0x242);
-			if (v3) {
-				v8 -= *(int*) (v3 + 0xb0);
+			x_count_or_y_limit = 0;
+			y_count_or_x_limit = *(unsigned char*) (building_prototype + 0x242);
+			if (owner_lookup_or_pending_upgrade) {
+				y_count_or_x_limit -= *(int*) (owner_lookup_or_pending_upgrade + 0xb0);
 			}
-			if ((int) (unsigned char) v4->f_1c.u8[0] >= (int) v8) {
-				if (v29 != -1) {
-					v11 = v29 * 0x2f4;
-					*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
-					*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
+			if ((int) (unsigned char) storage_record->f_1c.u8[0] >= (int) y_count_or_x_limit) {
+				if (slot_button != -1) {
+					credit_command_or_control_value = slot_button * 0x2f4;
+					*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
+					*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
 				}
 			}
 		}
-		if ((3 <= v4->quantity) || (v7)) {
-			if (v28 != -1) {
-				v11 = v28 * 0x2f4;
-				*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
-				*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
-				if (v7) {
-					v11 = (*(int*) LAGER_ADDR(0x14a5714, 0x144a674));
-					d2_SetControlText(v28, v11);
+		if ((3 <= storage_record->quantity) || (pending_capacity_upgrade)) {
+			if (capacity_button != -1) {
+				credit_command_or_control_value = capacity_button * 0x2f4;
+				*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
+				*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
+				if (pending_capacity_upgrade) {
+					credit_command_or_control_value = (*(int*) LAGER_ADDR(0x14a5714, 0x144a674));
+					d2_SetControlText(capacity_button, credit_command_or_control_value);
 				}
 				else {
 					goto label_5bea6c;
 				}
 			}
 		}
-		else if (v28 != -1) {
-			v11 = v28 * 0x2f4;
-			*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 0;
-			*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 0;
+		else if (capacity_button != -1) {
+			credit_command_or_control_value = capacity_button * 0x2f4;
+			*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 0;
+			*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 0;
 		label_5bea6c:
-			v11 = (*(int*) LAGER_ADDR(0x14a5710, 0x144a670));
-			d2_SetControlText(v28, v11);
+			credit_command_or_control_value = (*(int*) LAGER_ADDR(0x14a5710, 0x144a670));
+			d2_SetControlText(capacity_button, credit_command_or_control_value);
 		}
-		if (((3 <= v4->quantity) && ((int) (unsigned int) v4->f_1c.u8[0] >= (int) v8)) &&
-			((int) (unsigned int) v4->f_1c.u8[1] >= (int) v15)) {
-			if (v28 != -1) {
-				d2_SetSlotVisibility(v28, 0);
+		if (((3 <= storage_record->quantity) &&
+			 ((int) (unsigned int) storage_record->f_1c.u8[0] >= (int) y_count_or_x_limit)) &&
+			((int) (unsigned int) storage_record->f_1c.u8[1] >= (int) x_count_or_y_limit)) {
+			if (capacity_button != -1) {
+				d2_SetSlotVisibility(capacity_button, 0);
 			}
 			d2_SetForm(dialogId, 4);
 			io_AppendText((char*) (0x112));
-			v28 = -1;
-			v29 = -1;
+			capacity_button = -1;
+			slot_button = -1;
 		}
-		if (v4->type.s16 == 0x116) {
-			d2_SyncProduktionSlotGrid(v2, (short*) v4);
-			d2_DrawProduktionSlotGrid(dialogId, 1, 1, v2, (short*) v4);
+		if (storage_record->type.s16 == 0x116) {
+			d2_SyncProduktionSlotGrid(buildingRecord, (short*) storage_record);
+			d2_DrawProduktionSlotGrid(dialogId, 1, 1, (int) buildingRecord, (short*) storage_record);
 		}
 		else { /* branch-flip */
-			d2_SyncWareProduktionSlotGrid(v2, (short*) v4);
-			d2_RefreshWorkshopInventoryGrids(dialogId, 1, 0, v2);
+			d2_SyncWareProduktionSlotGrid(buildingRecord, (short*) storage_record);
+			d2_RefreshWorkshopInventoryGrids(dialogId, 1, 0, buildingRecord);
 		}
 		if (((*(int*) LAGER_ADDR(0x14ce8e0, 0x14737e0))) && (d2_CanCloseWindowDuringTutorial() == 1)) {
 			(*(int*) LAGER_ADDR(0x774654, 0x71d770)) = 1;
@@ -481,7 +504,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		if (!main_RunFrameLoop(LAGER_ADDR(0x5be140, 0x5a05a0), 0x657c7)) {
 			d3_EndCameraAndUiMode();
 			d2_DestroyForm(dialogId);
-			d2_DispatchTutorialInput(0x1d, v2, 1, 0);
+			d2_DispatchTutorialInput(0x1d, buildingRecord, 1, 0);
 			return;
 		}
 	} while (1);
