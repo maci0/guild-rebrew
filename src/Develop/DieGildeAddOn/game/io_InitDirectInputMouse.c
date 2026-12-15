@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_input.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 /* SIZE 0x14 */
 typedef struct {
 	DWORD dwSize;
@@ -11,10 +10,8 @@ typedef struct {
 	DWORD dwData;
 } PropDword;
 
-
 extern HINSTANCE io_DirectInputInstance;
 extern int io_MouseAcquireFlags;
-
 
 extern int io_ActiveInputState[];
 extern short io_MouseY;
@@ -36,10 +33,9 @@ extern char str_SetDataFormat_c_dfDIKeyboard[];
 
 HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void* iid, void** out, void* outer);
 
-
 #if defined(REBREW_GOLD)
 extern HINSTANCE g_1467364;
-extern int g_6310b8;
+extern int io_GoldMouseAcquireFlags;
 extern short g_14673e4;
 extern char g_5eee60[];
 extern char g_5eee50[];
@@ -59,7 +55,7 @@ extern char g_5f3294[];
 extern char g_5f3274[];
 extern char g_5f3254[];
 #define io_DirectInputInstance g_1467364
-#define io_MouseAcquireFlags g_6310b8
+#define io_MouseAcquireFlags io_GoldMouseAcquireFlags
 #define io_MouseWheelDelta g_14673e4
 #include "Develop/Units/d2.v1/client_cursor.h"
 #define io_ActiveInputState (&io_ActiveInputCursorX)
@@ -133,15 +129,18 @@ int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	}
 	if (flags & 2) {
 		hr = io_MouseDevice->vtbl->SetCooperativeLevel(io_MouseDevice, hwnd, 0xa);
-	} else {
+	}
+	else {
 		hr = io_MouseDevice->vtbl->SetCooperativeLevel(io_MouseDevice, hwnd, 5);
 	}
 	if (hr != 0) {
 		if (hr == 0x80070057) {
 			io_FormatInputError(0, hr, str_SetCooperativeLevel_SysMouse_InvalidParam);
-		} else if (hr == 0x80070015) {
+		}
+		else if (hr == 0x80070015) {
 			io_FormatInputError(0, hr, str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE);
-		} else {
+		}
+		else {
 			io_FormatInputError(0, hr, str_SetCooperativeLevel_SysMouse_Unknown_error);
 		}
 	}
@@ -176,7 +175,8 @@ int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	}
 	if (flags & 1) {
 		hr = io_KeyboardDevice->vtbl->SetCooperativeLevel(io_KeyboardDevice, hwnd, 0x15);
-	} else {
+	}
+	else {
 		hr = io_KeyboardDevice->vtbl->SetCooperativeLevel(io_KeyboardDevice, hwnd, 0xa);
 	}
 	if (hr != 0) {

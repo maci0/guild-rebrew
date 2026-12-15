@@ -1,5 +1,5 @@
 void d3_ShutdownShadowSystem(void);
-extern unsigned char g_633451;
+extern unsigned char d3_GoldInitialized;
 extern unsigned char g_63345c;
 extern unsigned int g_633dc4;
 extern char* g_633448;
@@ -47,10 +47,10 @@ void d3_Shutdown(void)
 	char* context;
 	char* temp;
 
-	if (g_633451 == 0) {
+	if (d3_GoldInitialized == 0) {
 		return;
 	}
-	g_633451 = 0;
+	d3_GoldInitialized = 0;
 	saved = g_633444;
 	(*(int**) (g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
 	(*(int**) (g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;

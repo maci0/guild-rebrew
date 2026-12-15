@@ -1,25 +1,24 @@
 #if defined(REBREW_GOLD)
 typedef struct MouseEvent {
-    int offset, data, timestamp, sequence;
+	int offset, data, timestamp, sequence;
 } MouseEvent;
 
 typedef struct Point {
-    long x, y;
+	long x, y;
 } Point;
 
 typedef struct MouseDevice MouseDevice;
 typedef struct MouseVtable {
-    void *methods[10];
-    long (__stdcall *GetDeviceData)(MouseDevice *, unsigned long,
-                                    MouseEvent *, unsigned long *, unsigned long);
+	void* methods[10];
+	long(__stdcall* GetDeviceData)(MouseDevice*, unsigned long, MouseEvent*, unsigned long*, unsigned long);
 } MouseVtable;
 
 struct MouseDevice {
-    MouseVtable *vtbl;
+	MouseVtable* vtbl;
 };
 
-extern MouseDevice *g_1467360;
-extern void *g_146735c;
+extern MouseDevice* g_1467360;
+extern void* g_146735c;
 extern int g_1467380;
 extern short g_1467382;
 extern int g_14673a8;
@@ -29,12 +28,12 @@ extern int g_14673ec, g_14673f0, g_14673f8, g_14673fc;
 extern int g_1467400, g_1467404, g_146740c;
 extern int g_1467410, g_1467414, g_146741c, g_1467420, g_1467424;
 extern int g_5f3234, g_5f3238, g_5f323c, g_5f3240;
-extern int g_6310b0, g_6310b4, g_6310b8;
+extern int g_6310b0, g_6310b4, io_GoldMouseAcquireFlags;
 extern float g_5eb910;
 
-extern __declspec(dllimport) int __stdcall GetCursorPos(Point *);
-extern __declspec(dllimport) int __stdcall ScreenToClient(void *, Point *);
-extern __declspec(dllimport) int __stdcall ClientToScreen(void *, Point *);
+extern __declspec(dllimport) int __stdcall GetCursorPos(Point*);
+extern __declspec(dllimport) int __stdcall ScreenToClient(void*, Point*);
+extern __declspec(dllimport) int __stdcall ClientToScreen(void*, Point*);
 extern __declspec(dllimport) int __stdcall SetCursorPos(int, int);
 extern void io_SwapMouseButtons(void);
 extern void io_UpdateMouseClickState(void);
@@ -67,7 +66,7 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/client_cursor.h"
-#define io_ActiveInputState (*(int (*)[19]) &io_ActiveInputCursorX)
+#define io_ActiveInputState (*(int (*)[19]) & io_ActiveInputCursorX)
 #define io_MouseY CursorY2
 #define io_MouseWheelDelta (*(short*) 0x14673e4)
 #define io_MiddleButtonHeld (*(int*) 0x14673a8)
@@ -87,145 +86,157 @@ typedef struct {
 void io_PollMouseInput(void)
 {
 #if defined(REBREW_GOLD)
-    unsigned long count;
-    Point pt;
-    MouseEvent ev;
-    int v;
+	unsigned long count;
+	Point pt;
+	MouseEvent ev;
+	int v;
 
-    count = 1;
-    g_14673e6 = 0;
-    g_14673e8 = 0;
-    g_14673ea = 0;
-    if (g_1467360 == 0)
-        return;
+	count = 1;
+	g_14673e6 = 0;
+	g_14673e8 = 0;
+	g_14673ea = 0;
+	if (g_1467360 == 0) {
+		return;
+	}
 
-    while (1) {
-        g_14673f8 = 0;
-        g_14673ec = 0;
-        g_14673fc = 0;
-        g_146740c = 0;
-        g_1467400 = 0;
-        g_146741c = 0;
-        g_1467410 = 0;
-        g_1467420 = 0;
-        g_1467424 = 0;
-        if (g_1467360->vtbl->GetDeviceData(g_1467360, sizeof(ev), &ev, &count, 0) < 0 || count == 0)
-            break;
+	while (1) {
+		g_14673f8 = 0;
+		g_14673ec = 0;
+		g_14673fc = 0;
+		g_146740c = 0;
+		g_1467400 = 0;
+		g_146741c = 0;
+		g_1467410 = 0;
+		g_1467420 = 0;
+		g_1467424 = 0;
+		if (g_1467360->vtbl->GetDeviceData(g_1467360, sizeof(ev), &ev, &count, 0) < 0 || count == 0) {
+			break;
+		}
 
-        switch (ev.offset) {
-        case 0:
-            v = (int)((g_5f3234 * g_5eb910) * ev.data);
-            g_14673e0 += (short)v;
-            g_14673e6 = (short)v;
-            break;
-        case 4:
-            v = (int)((g_5f3234 * g_5eb910) * ev.data);
-            g_14673e2 += (short)v;
-            g_14673e8 = (short)v;
-            break;
-        case 8:
-            v = (g_5f3234 * ev.data) >> 8;
-            if (v > 0)
-                g_1467424 = 1;
-            else if (v < 0)
-                g_1467420 = 1;
-            g_14673e4 += (short)v;
-            g_14673ea = (short)v;
-            io_UpdateMouseClickState();
-            break;
-        case 12:
-            v = ev.data;
-            if (v & 0x80) {
-                g_14673f0 = 1;
-                g_14673ec = 0;
-                if (g_14673a8 == 0)
-                    g_14673f8 = 1;
-                io_SwapMouseButtons();
-                io_UpdateMouseClickState();
-            }
-            if (!(v & 0x80)) {
-                g_14673ec = 1;
-                g_14673f0 = 0;
-                io_SwapMouseButtons();
-                io_UpdateMouseClickState();
-            }
-            break;
-        case 13:
-            v = ev.data;
-            if (v & 0x80) {
-                g_1467404 = 1;
-                g_1467400 = 0;
-                g_146740c = 1;
-                io_SwapMouseButtons();
-                io_UpdateMouseClickState();
-            }
-            if (!(v & 0x80)) {
-                g_1467400 = 1;
-                g_1467404 = 0;
-                io_SwapMouseButtons();
-                io_UpdateMouseClickState();
-            }
-            break;
-        case 14:
-            v = ev.data;
-            if (v & 0x80) {
-                g_1467414 = 1;
-                g_1467410 = 0;
-                g_146741c = 1;
-                io_SwapMouseButtons();
-                io_UpdateMouseClickState();
-            }
-            if (!(v & 0x80)) {
-                g_1467410 = 1;
-                g_1467414 = 0;
-                io_SwapMouseButtons();
-                io_UpdateMouseClickState();
-            }
-            break;
-        }
-    }
+		switch (ev.offset) {
+		case 0:
+			v = (int) ((g_5f3234 * g_5eb910) * ev.data);
+			g_14673e0 += (short) v;
+			g_14673e6 = (short) v;
+			break;
+		case 4:
+			v = (int) ((g_5f3234 * g_5eb910) * ev.data);
+			g_14673e2 += (short) v;
+			g_14673e8 = (short) v;
+			break;
+		case 8:
+			v = (g_5f3234 * ev.data) >> 8;
+			if (v > 0) {
+				g_1467424 = 1;
+			}
+			else if (v < 0) {
+				g_1467420 = 1;
+			}
+			g_14673e4 += (short) v;
+			g_14673ea = (short) v;
+			io_UpdateMouseClickState();
+			break;
+		case 12:
+			v = ev.data;
+			if (v & 0x80) {
+				g_14673f0 = 1;
+				g_14673ec = 0;
+				if (g_14673a8 == 0) {
+					g_14673f8 = 1;
+				}
+				io_SwapMouseButtons();
+				io_UpdateMouseClickState();
+			}
+			if (!(v & 0x80)) {
+				g_14673ec = 1;
+				g_14673f0 = 0;
+				io_SwapMouseButtons();
+				io_UpdateMouseClickState();
+			}
+			break;
+		case 13:
+			v = ev.data;
+			if (v & 0x80) {
+				g_1467404 = 1;
+				g_1467400 = 0;
+				g_146740c = 1;
+				io_SwapMouseButtons();
+				io_UpdateMouseClickState();
+			}
+			if (!(v & 0x80)) {
+				g_1467400 = 1;
+				g_1467404 = 0;
+				io_SwapMouseButtons();
+				io_UpdateMouseClickState();
+			}
+			break;
+		case 14:
+			v = ev.data;
+			if (v & 0x80) {
+				g_1467414 = 1;
+				g_1467410 = 0;
+				g_146741c = 1;
+				io_SwapMouseButtons();
+				io_UpdateMouseClickState();
+			}
+			if (!(v & 0x80)) {
+				g_1467410 = 1;
+				g_1467414 = 0;
+				io_SwapMouseButtons();
+				io_UpdateMouseClickState();
+			}
+			break;
+		}
+	}
 
-    if (g_14673e0 < g_6310b0)
-        g_14673e0 = (short)g_6310b0;
-    if (g_14673e0 > g_5f3238)
-        g_14673e0 = (short)g_5f3238;
-    if (g_14673e2 < g_6310b4)
-        g_14673e2 = (short)g_6310b4;
-    if (g_14673e2 > g_5f323c)
-        g_14673e2 = (short)g_5f323c;
+	if (g_14673e0 < g_6310b0) {
+		g_14673e0 = (short) g_6310b0;
+	}
+	if (g_14673e0 > g_5f3238) {
+		g_14673e0 = (short) g_5f3238;
+	}
+	if (g_14673e2 < g_6310b4) {
+		g_14673e2 = (short) g_6310b4;
+	}
+	if (g_14673e2 > g_5f323c) {
+		g_14673e2 = (short) g_5f323c;
+	}
 
-    if (g_6310b8 & 4) {
-        GetCursorPos(&pt);
-        ScreenToClient(g_146735c, &pt);
-        if (g_5f3240 == 0) {
-            g_14673e0 += (short)(pt.x - g_1467380);
-            g_14673e2 += (short)pt.y - g_1467382;
-            pt.x = (short)g_1467380;
-            pt.y = g_1467382;
-            ClientToScreen(g_146735c, &pt);
-            SetCursorPos(pt.x, pt.y);
-            io_UpdateMouseClickState();
-            return;
-        }
-        v = pt.x < g_5f3238 ? pt.x : g_5f3238;
-        if (g_6310b0 > v) {
-            g_14673e0 = (short)g_6310b0;
-        } else {
-            g_14673e0 = (short)pt.x;
-            if (pt.x >= g_5f3238)
-                g_14673e0 = (short)g_5f3238;
-        }
-        v = pt.y < g_5f323c ? pt.y : g_5f323c;
-        if (g_6310b4 > v) {
-            g_14673e2 = (short)g_6310b4;
-            io_UpdateMouseClickState();
-            return;
-        }
-        g_14673e2 = (short)pt.y;
-        if (pt.y >= g_5f323c)
-            g_14673e2 = (short)g_5f323c;
-    }
-    io_UpdateMouseClickState();
+	if (io_GoldMouseAcquireFlags & 4) {
+		GetCursorPos(&pt);
+		ScreenToClient(g_146735c, &pt);
+		if (g_5f3240 == 0) {
+			g_14673e0 += (short) (pt.x - g_1467380);
+			g_14673e2 += (short) pt.y - g_1467382;
+			pt.x = (short) g_1467380;
+			pt.y = g_1467382;
+			ClientToScreen(g_146735c, &pt);
+			SetCursorPos(pt.x, pt.y);
+			io_UpdateMouseClickState();
+			return;
+		}
+		v = pt.x < g_5f3238 ? pt.x : g_5f3238;
+		if (g_6310b0 > v) {
+			g_14673e0 = (short) g_6310b0;
+		}
+		else {
+			g_14673e0 = (short) pt.x;
+			if (pt.x >= g_5f3238) {
+				g_14673e0 = (short) g_5f3238;
+			}
+		}
+		v = pt.y < g_5f323c ? pt.y : g_5f323c;
+		if (g_6310b4 > v) {
+			g_14673e2 = (short) g_6310b4;
+			io_UpdateMouseClickState();
+			return;
+		}
+		g_14673e2 = (short) pt.y;
+		if (pt.y >= g_5f323c) {
+			g_14673e2 = (short) g_5f323c;
+		}
+	}
+	io_UpdateMouseClickState();
 #else
 	DWORD count;
 	DI_OBJDATA_411FE0 ev;
@@ -248,7 +259,10 @@ void io_PollMouseInput(void)
 		io_ActiveInputState[12] = 0;
 		io_ActiveInputState[16] = 0;
 		io_ActiveInputState[17] = 0;
-		if (io_MouseDevice->vtbl->GetDeviceData(io_MouseDevice, sizeof(DI_OBJDATA_411FE0), (LPDIDEVICEOBJECTDATA) &ev, &count, 0) < 0 || count == 0) {
+		if (io_MouseDevice->vtbl
+					->GetDeviceData(io_MouseDevice, sizeof(DI_OBJDATA_411FE0), (LPDIDEVICEOBJECTDATA) &ev, &count, 0) <
+				0 ||
+			count == 0) {
 			break;
 		}
 		switch (ev.dwOfs) {
@@ -267,7 +281,8 @@ void io_PollMouseInput(void)
 			v >>= 8;
 			if (v > 0) {
 				io_ActiveInputState[17] = 1;
-			} else if (v < 0) {
+			}
+			else if (v < 0) {
 				io_ActiveInputState[16] = 1;
 			}
 			io_MouseWheelDelta += (short) v;

@@ -9306,8 +9306,8 @@ io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_5f3
 io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_5f33f8
 io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _io_InputHwnd
 io_ShutdownInput.c.obj : error LNK2001: unresolved external symbol _io_InputHwnd
-io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_6310b8
-io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_6310b8
+io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _io_GoldMouseAcquireFlags
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _io_GoldMouseAcquireFlags
 io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _io_DirectInput
 io_ShutdownInput.c.obj : error LNK2001: unresolved external symbol _io_DirectInput
 io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_1467364
@@ -12853,9 +12853,9 @@ d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _g_6334a
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_6334a0
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_6334a0
 d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _g_fc2930
-d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _g_633451
-d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_633451
-d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_633451
+d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _d3_GoldInitialized
+d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_GoldInitialized
+d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_GoldInitialized
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_63347c
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_633480
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_fe75b4
