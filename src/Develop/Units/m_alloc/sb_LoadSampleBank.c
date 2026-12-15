@@ -4,8 +4,12 @@
 typedef struct Bank Bank;
 
 typedef struct {
-	int id;
-	char name[0x3c];
+	unsigned int bank_file_offset;
+	char sample_name[0x32];
+	unsigned char sample_type;
+	char pad_37;
+	void* loaded_payload;
+	int last_play_tick;
 } Sample;
 
 /* SIZE 0x144 */
@@ -15,7 +19,7 @@ struct Bank {
 	int count;
 	Sample* samples;
 	Bank* next;
-	int loaded;
+	int reference_count;
 };
 
 /* on-disk header of a sample bank file, SIZE 0x144 */
@@ -73,7 +77,7 @@ Bank* sb_LoadSampleBank(char* bankName, int loadEntries)
 						}
 						MemUsed = MemUsed + bankHeader.count * 0x40 + 0x144;
 						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", bankName, MemUsed);
-						bank->loaded = 1;
+						bank->reference_count = 1;
 						if (loadEntries != 0) {
 							for (sampleIndex = 0; sampleIndex < bankHeader.count; sampleIndex++) {
 								sb_LoadEntry(bank, &bank->samples[sampleIndex]);
@@ -93,7 +97,7 @@ Bank* sb_LoadSampleBank(char* bankName, int loadEntries)
 		}
 	}
 	else {
-		bank->loaded++;
+		bank->reference_count++;
 	}
 	return bank;
 }

@@ -12,8 +12,12 @@ void sb_LoadEntry(char*, char*);
 typedef struct Bank Bank;
 
 typedef struct {
-	int id;
-	char name[0x3c];
+	unsigned int bank_file_offset;
+	char sample_name[0x32];
+	unsigned char sample_type;
+	char pad_37;
+	void* loaded_payload;
+	int last_play_tick;
 } Sample;
 
 struct Bank {
@@ -22,7 +26,7 @@ struct Bank {
 	int count;
 	Sample* samples;
 	Bank* next;
-	int loaded;
+	int reference_count;
 };
 
 typedef struct {
@@ -72,7 +76,7 @@ char* sb_LoadSampleBankFromFile(char* name, int load)
 						}
 						MemUsed = MemUsed + hdr.count * 0x40 + 0x144;
 						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);
-						bank->loaded = 1;
+						bank->reference_count = 1;
 						if (load != 0) {
 							for (i = 0; i < hdr.count; i++) {
 								sb_LoadEntry((char*) bank, (char*) &bank->samples[i]);
@@ -92,7 +96,7 @@ char* sb_LoadSampleBankFromFile(char* name, int load)
 		}
 	}
 	else {
-		bank->loaded++;
+		bank->reference_count++;
 	}
 	return (char*) bank;
 }
