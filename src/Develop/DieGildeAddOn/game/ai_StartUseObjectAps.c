@@ -1,10 +1,11 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+
 #include <string.h>
 
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
-	int a;
+	int object;
 	int b;
 	int c;
 	int d;
@@ -13,10 +14,10 @@ typedef struct Msg {
 /* SIZE 0x18 */
 
 typedef struct Slot {
-	int id;
-	int a;
-	int b;
-	char* item;
+	int special_object_id;
+	int availability_value;
+	int object_entity_id;
+	char* object_instance;
 } Slot;
 
 typedef struct Counts {
@@ -46,21 +47,21 @@ int ai_StartUseObjectAps(int kind, char* actor, int busy, Msg* out1, Msg* out2)
 	}
 	if (busy == 0) {
 		memset(slot, 0, sizeof(slot));
-		slot[0].id = 0x173;
-		slot[1].id = 0x15b;
+		slot[0].special_object_id = 0x173;
+		slot[1].special_object_id = 0x15b;
 		gm_CheckEntityObjectSlots(actor, 2, slot, &cnt);
 		if ((cnt.total != 6 || cnt.free != 0) && cnt.blocked != 2) {
 			if (cnt.total < 6 && cnt.free == 0) {
 				i = gm_RandomMod(2);
-				while (slot[i].a != 0) {
+				while (slot[i].availability_value != 0) {
 					i = (i + 1) % 2;
 				}
 				a.type = 2;
-				a.a = slot[i].id;
+				a.object = slot[i].special_object_id;
 				a.b = 1;
 				a.f = 0.05f;
 				b.type = 7;
-				b.a = *(int*) (actor + 4);
+				b.object = *(int*) (actor + 4);
 				b.b = 1;
 				r = ai_SelectBestMethod(action, *(unsigned short*) actor, 2, &a, &b);
 				if (r != 0) {
@@ -71,14 +72,14 @@ int ai_StartUseObjectAps(int kind, char* actor, int busy, Msg* out1, Msg* out2)
 			}
 			if (cnt.free != 0) {
 				i = gm_RandomMod(2);
-				while (slot[i].a < 1) {
+				while (slot[i].availability_value < 1) {
 					i = (i + 1) % 2;
 				}
-				b.a = slot[i].b;
+				b.object = slot[i].object_entity_id;
 				b.type = 1;
 				b.b = 1;
 				a.type = 0;
-				a.a = -1;
+				a.object = -1;
 				a.b = -1;
 				a.d = 0x1d;
 				if (i == 0) {

@@ -6052,3 +6052,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLDTL.0x00773d99	g_773d99	gm_QueryFilterFlag2	inferred	high	GOLD.0x006f1be9,GOLDDE.0x0071d0b9	Existing client data identities; query writer and iterator use the same field.
 2026-12-15	GOLDTL.0x00773d9a	g_773d9a	gm_QueryFilterFlag3	inferred	high	GOLD.0x006f1bea,GOLDDE.0x0071d0ba	Existing client data identities; query writer and iterator use the same field.
 2026-12-15	GOLDTL.0x00868058	g_868058	gm_QueryMatchCount	inferred	high	GOLD.0x007e3f38,GOLDDE.0x008100f8	Existing client data identities; query writer and iterator use the same field.
+2026-12-15	GOLDTL.0x005ec3f0	fcn.005ec3f0	??0D3DXPLANE@@QAE@MMMM@Z	attested	high		Four-float constructor in the pinned d3dxmath.obj; strict complete native review.
+2026-12-15	GOLDTL.0x005ec472	fcn.005ec472	??GD3DXPLANE@@QBE?AU0@XZ	attested	high		Unary minus operator in the pinned d3dxmath.obj; strict complete native review.

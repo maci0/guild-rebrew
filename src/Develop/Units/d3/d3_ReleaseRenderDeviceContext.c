@@ -5,10 +5,9 @@ extern unsigned long d3_LastReleaseRefCount;
 typedef struct {
 	int (*f0)(void);
 	int (*f1)(void);
-	int (__stdcall* release)(void*);
+	int(__stdcall* release)(void*);
 } D3_RENDER_CTX_VTBL;
 /* SIZE 0xc */
-
 
 /* ADDRESS: GOLDTL 0x0043bcf0 */
 /* ADDRESS: GOLDDE 0x004349b0 */
@@ -85,9 +84,9 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		}
 		q = e;
 	}
-	if (a->f_10.s32 != 0) {
-		m_FreeTracked((void*) a->f_10.s32);
-		a->f_10.s32 = 0;
+	if (a->heightMap.s32 != 0) {
+		m_FreeTracked((void*) a->heightMap.s32);
+		a->heightMap.s32 = 0;
 	}
 	if (a->f_14.s32 != 0) {
 		m_FreeTracked((void*) a->f_14.s32);

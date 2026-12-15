@@ -50,9 +50,9 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 	}
 	D3DXMatrixTranslationDispatch(
 		world,
-		floor->f_50.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
-		floor->f_54.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x50),
-		floor->f_58.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x54)
+		floor->floorOriginX.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
+		floor->floorOriginY.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x50),
+		floor->floorOriginZ.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x54)
 	);
 	D3DXMatrixMultiplyDispatch(world, world, (float*) (((char*) d3_ActiveCamera) + 0x18c));
 	r2 = radius * radius;
@@ -78,20 +78,21 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 	for (b = 0; b < 8; b++) {
 		for (a = 0; a < 8; a++) {
 			if (((D3_FLOOR_PICK_CELL*) (((char*) floor) + 0xa0))[b * 8 + a].active > 0) {
-				pos[0] = (float) (floor->f_4 * b) * floor->f_70;
-				pos[1] = (float) (floor->f_4 * b) * floor->f_74;
-				pos[2] = (float) (floor->f_4 * b) * floor->f_78.f32;
-				pos[0] += (float) (floor->f_4 * a) * floor->f_60.f32;
-				pos[1] += (float) (floor->f_4 * a) * floor->f_64;
-				pos[2] += (float) (floor->f_4 * a) * floor->f_68;
-				for (row = 0; row < floor->f_4; row++) {
-					height = floor->f_10.up + (floor->f_4 * b + row) * floor->f_0 + floor->f_4 * a;
+				pos[0] = (float) (floor->floorCellSpan * b) * floor->cellYAxisX;
+				pos[1] = (float) (floor->floorCellSpan * b) * floor->cellYAxisY;
+				pos[2] = (float) (floor->floorCellSpan * b) * floor->cellYAxisZ.f32;
+				pos[0] += (float) (floor->floorCellSpan * a) * floor->cellXAxisX.f32;
+				pos[1] += (float) (floor->floorCellSpan * a) * floor->cellXAxisY;
+				pos[2] += (float) (floor->floorCellSpan * a) * floor->cellXAxisZ;
+				for (row = 0; row < floor->floorCellSpan; row++) {
+					height = floor->heightMap.up + (floor->floorCellSpan * b + row) * floor->heightGridSide +
+							 floor->floorCellSpan * a;
 					cur[0] = pos[0];
 					cur[1] = pos[1];
 					cur[2] = pos[2];
-					for (col = 0; col < floor->f_4; height++, col++) {
+					for (col = 0; col < floor->floorCellSpan; height++, col++) {
 						v[0] = cur[0];
-						v[1] = (float) *height * floor->f_84.f32 + cur[1];
+						v[1] = (float) *height * floor->cellZAxisY.f32 + cur[1];
 						v[2] = cur[2];
 						D3DXVec3ProjectDispatch(
 							p,
@@ -112,23 +113,24 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 							dx = (float) mx - p[0];
 							if (dx * dx + dy * dy < r2) {
 								z = (float) sqrt(dx * dx + dy * dy) / radius * (p[2] / d3_FrameMaxDepth);
-								if (z < best && (floor->f_4 * b + row) < floor->f_0 &&
-									(floor->f_4 * a + col) < floor->f_0) {
+								if (z < best && (floor->floorCellSpan * b + row) < floor->heightGridSide &&
+									(floor->floorCellSpan * a + col) < floor->heightGridSide) {
 									best = z;
-									packed = ((floor->f_4 * b + row) << 16) | (floor->f_4 * a + col);
+									packed =
+										((floor->floorCellSpan * b + row) << 16) | (floor->floorCellSpan * a + col);
 									out[0] = p[0];
 									out[1] = p[1];
 									out[2] = p[2];
 								}
 							}
 						}
-						cur[0] += floor->f_60.f32;
-						cur[1] += floor->f_64;
-						cur[2] += floor->f_68;
+						cur[0] += floor->cellXAxisX.f32;
+						cur[1] += floor->cellXAxisY;
+						cur[2] += floor->cellXAxisZ;
 					}
-					pos[0] += floor->f_70;
-					pos[1] += floor->f_74;
-					pos[2] += floor->f_78.f32;
+					pos[0] += floor->cellYAxisX;
+					pos[1] += floor->cellYAxisY;
+					pos[2] += floor->cellYAxisZ.f32;
 				}
 			}
 		}

@@ -6,70 +6,70 @@
 #pragma pack(push, 1)
 /* SIZE 0x8038 */
 typedef struct D3_FLOOR_TL {
-    int f_0; /* +0x000 */
-    int f_4; /* +0x004 */
-    unsigned char pad_8[0x4]; /* +0x008 */
-    int f_c; /* +0x00c */
-    union { /* +0x010 */
-        int s32;
-        unsigned char *up;
-        void *vp;
-    } f_10;
-    union { /* +0x014 */
-        int s32;
-        void *vp;
-    } f_14;
-    union { /* +0x018 */
-        int s32;
-        void *vp;
-    } f_18;
-    int f_1c; /* +0x01c */
-    int f_20; /* +0x020 */
-    int f_24; /* +0x024 */
-    unsigned char pad_28[0x28]; /* +0x028 */
-    union { /* +0x050 */
-        float f32;
-        int s32;
-    } f_50;
-    union { /* +0x054 */
-        float f32;
-        int s32;
-    } f_54;
-    union { /* +0x058 */
-        float f32;
-        int s32;
-    } f_58;
-    unsigned char pad_5c[0x4]; /* +0x05c */
-    union { /* +0x060 */
-        float f32;
-        int s32;
-    } f_60;
-    float f_64; /* +0x064 */
-    float f_68; /* +0x068 */
-    unsigned char pad_6c[0x4]; /* +0x06c */
-    float f_70; /* +0x070 */
-    float f_74; /* +0x074 */
-    union { /* +0x078 */
-        float f32;
-        int s32;
-    } f_78;
-    unsigned char pad_7c[0x4]; /* +0x07c */
-    float f_80; /* +0x080 */
-    union { /* +0x084 */
-        float f32;
-        int s32;
-    } f_84;
-    float f_88; /* +0x088 */
-    unsigned char pad_8c[0x7d14]; /* +0x08c */
-    int f_7da0; /* +0x7da0 */
-    char f_7da4; /* +0x7da4 */
-    unsigned char pad_7da5[0x3f]; /* +0x7da5 */
-    char f_7de4; /* +0x7de4 */
-    unsigned char pad_7de5[0x24f]; /* +0x7de5 */
-    unsigned char f_8034; /* +0x8034 */
-    unsigned char f_8035; /* +0x8035 */
-    unsigned char f_8036; /* +0x8036 */
-    unsigned char pad_8037[0x1]; /* +0x8037 */
+	int heightGridSide;       /* +0x000 */
+	int floorCellSpan;        /* +0x004 */
+	unsigned char pad_8[0x4]; /* +0x008 */
+	int f_c;                  /* +0x00c */
+	union {                   /* +0x010 */
+		int s32;
+		unsigned char* up;
+		void* vp;
+	} heightMap;
+	union { /* +0x014 */
+		int s32;
+		void* vp;
+	} f_14;
+	union { /* +0x018 */
+		int s32;
+		void* vp;
+	} f_18;
+	int f_1c;                   /* +0x01c */
+	int f_20;                   /* +0x020 */
+	int f_24;                   /* +0x024 */
+	unsigned char pad_28[0x28]; /* +0x028 */
+	union {                     /* +0x050 */
+		float f32;
+		int s32;
+	} floorOriginX;
+	union { /* +0x054 */
+		float f32;
+		int s32;
+	} floorOriginY;
+	union { /* +0x058 */
+		float f32;
+		int s32;
+	} floorOriginZ;
+	unsigned char pad_5c[0x4]; /* +0x05c */
+	union {                    /* +0x060 */
+		float f32;
+		int s32;
+	} cellXAxisX;
+	float cellXAxisY;          /* +0x064 */
+	float cellXAxisZ;          /* +0x068 */
+	unsigned char pad_6c[0x4]; /* +0x06c */
+	float cellYAxisX;          /* +0x070 */
+	float cellYAxisY;          /* +0x074 */
+	union {                    /* +0x078 */
+		float f32;
+		int s32;
+	} cellYAxisZ;
+	unsigned char pad_7c[0x4]; /* +0x07c */
+	float cellZAxisX;          /* +0x080 */
+	union {                    /* +0x084 */
+		float f32;
+		int s32;
+	} cellZAxisY;
+	float cellZAxisZ;              /* +0x088 */
+	unsigned char pad_8c[0x7d14];  /* +0x08c */
+	int f_7da0;                    /* +0x7da0 */
+	char f_7da4;                   /* +0x7da4 */
+	unsigned char pad_7da5[0x3f];  /* +0x7da5 */
+	char f_7de4;                   /* +0x7de4 */
+	unsigned char pad_7de5[0x24f]; /* +0x7de5 */
+	unsigned char f_8034;          /* +0x8034 */
+	unsigned char f_8035;          /* +0x8035 */
+	unsigned char f_8036;          /* +0x8036 */
+	unsigned char pad_8037[0x1];   /* +0x8037 */
 } D3_FLOOR_TL;
 #pragma pack(pop)
 

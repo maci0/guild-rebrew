@@ -1131366,14 +1131366,82 @@ updated_at = "2026-12-15T03:18:55+00:00"
 
 ["GOLDTL.0x005ec3f0"]
 size = 32
-updated_by = "fix-sizes"
-updated_at = "2026-12-15T03:18:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-15T03:50:40+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXPLANE@@QAE@MMMM@Z"
+name = "_0D3DXPLANE_QAE_MMMM_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec3f0".binding_history]]
+action = "rebind"
+reason = "Pinned d3dxmath.obj complete native D3DXPLANE four-float constructor body."
+changed_at = "2026-12-15T03:50:40.185640+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec3f0".binding_history.previous]
+size = 32
+
+["GOLDTL.0x005ec3f0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXPLANE@@QAE@MMMM@Z"
+name = "_0D3DXPLANE_QAE_MMMM_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005ec3f0".native_identity]
+symbol = "??0D3DXPLANE@@QAE@MMMM@Z"
+size = 32
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "e1be1ced1b28175c071fd8d6fda60f5b01f8d21158a45224a50d254d4c944358"
+reason = "Pinned d3dxmath.obj complete native D3DXPLANE four-float constructor body."
+reviewed_at = "2026-12-15T03:50:50.439393+00:00"
+
+["GOLDTL.0x005ec3f0".native_identity.bindings]
+
+["GOLDTL.0x005ec3f0".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXPLANE@@QAE@MMMM@Z"
+name = "_0D3DXPLANE_QAE_MMMM_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005ec472"]
 size = 37
-updated_by = "fix-sizes"
-updated_at = "2026-12-15T03:18:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-15T03:51:05+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXPLANE@@QBE?AU0@XZ"
+name = "GD3DXPLANE_QBE_AU0_XZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec472".binding_history]]
+action = "rebind"
+reason = "Pinned d3dxmath.obj complete native D3DXPLANE unary minus operator body."
+changed_at = "2026-12-15T03:51:05.100470+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec472".binding_history.previous]
+size = 37
+
+["GOLDTL.0x005ec472".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXPLANE@@QBE?AU0@XZ"
+name = "GD3DXPLANE_QBE_AU0_XZ"
+kind = "LIBRARY"
+
+["GOLDTL.0x005ec472".native_identity]
+symbol = "??GD3DXPLANE@@QBE?AU0@XZ"
+size = 37
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+object_hash = "e1be1ced1b28175c071fd8d6fda60f5b01f8d21158a45224a50d254d4c944358"
+reason = "Pinned d3dxmath.obj complete native D3DXPLANE unary minus operator body."
+reviewed_at = "2026-12-15T03:51:19.060439+00:00"
+
+["GOLDTL.0x005ec472".native_identity.bindings]
+
+["GOLDTL.0x005ec472".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXPLANE@@QBE?AU0@XZ"
+name = "GD3DXPLANE_QBE_AU0_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005ec497"]
 size = 28
 updated_by = "fix-sizes"

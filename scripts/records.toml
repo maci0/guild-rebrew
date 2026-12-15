@@ -59,6 +59,9 @@ default_records = [
     "d2_shape_bank",
     "cm_sell_objekt_cmd",
     "cm_employ_worker_cmd",
+    "cm_set_geb_besitzer_cmd",
+    "cm_change_player_identity_cmd",
+    "cm_move_credits_cmd",
     "cm_alloc_spieler_cmd",
     "d2_window_gold",
     "d2_control_gold",
@@ -1056,6 +1059,23 @@ seed_params = [
 ]
 
 [records.d3_floor_tl.field_records]
+
+[records.d3_floor_tl.field_names]
+"0x0" = "heightGridSide"
+"0x4" = "floorCellSpan"
+"0x10" = "heightMap"
+"0x50" = "floorOriginX"
+"0x54" = "floorOriginY"
+"0x58" = "floorOriginZ"
+"0x60" = "cellXAxisX"
+"0x64" = "cellXAxisY"
+"0x68" = "cellXAxisZ"
+"0x70" = "cellYAxisX"
+"0x74" = "cellYAxisY"
+"0x78" = "cellYAxisZ"
+"0x80" = "cellZAxisX"
+"0x84" = "cellZAxisY"
+"0x88" = "cellZAxisZ"
 
 [records.d3_floor_gold]
 access_views = true
@@ -2104,3 +2124,58 @@ stride = 0xe
 access_views = true
 seed_locals = ["gm_DaytimeMinutesBetween:cur"]
 seed_params = ["gm_DaytimeMinutesBetween:0", "gm_DaytimeMinutesBetween:1", "gm_CompareGameTime:0", "gm_CompareGameTime:1"]
+
+[records.cm_move_credits_cmd]
+struct_name = "CM_MOVE_CREDITS_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExMoveCredits:0", "cm_ExTransferCurrencyNoKill:0"]
+seed_locals = ["cm_RequestMoveCredits:buf", "cm_RequestTransferCurrencyNoKill:buf"]
+[records.cm_move_credits_cmd.field_records]
+[records.cm_move_credits_cmd.field_names]
+"0x0" = "command_id"
+"0x10" = "destination_entity_id"
+"0x14" = "source_entity_id"
+"0x18" = "assigned_object_id"
+"0x1c" = "slot_kind"
+"0x1d" = "amount"
+
+[records.cm_change_player_identity_cmd]
+struct_name = "CM_CHANGE_PLAYER_IDENTITY_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExChangePlayerIdentity:0"]
+seed_locals = ["cm_SendChangePlayerIdentity:buf"]
+[records.cm_change_player_identity_cmd.field_records]
+[records.cm_change_player_identity_cmd.field_names]
+"0x0" = "command_id"
+"0x10" = "player_id"
+"0x14" = "identity_id"
+
+[records.cm_set_geb_besitzer_cmd]
+struct_name = "CM_SET_GEB_BESITZER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExSetGebBesitzer:0"]
+seed_locals = ["cm_SendSetGebBesitzer:buf"]
+[records.cm_set_geb_besitzer_cmd.field_records]
+[records.cm_set_geb_besitzer_cmd.field_names]
+"0x0" = "command_id"
+"0x10" = "building_id"
+"0x14" = "new_owner_id"
+"0x18" = "previous_owner_id"

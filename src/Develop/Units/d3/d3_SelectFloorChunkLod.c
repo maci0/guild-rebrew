@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
+
 /* SIZE 0x1 */
 typedef struct State {
 	unsigned char lo : 2;
@@ -26,9 +28,11 @@ char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
 	s = (40.0f - n) * 0.4f;
 	if (t > *(float*) (b + 0x48) + (*(float*) (a + 0x1c68) + s)) {
 		r = 4;
-	} else if (t > *(float*) (b + 0x48) + (*(float*) (a + 0x1c64) + s)) {
+	}
+	else if (t > *(float*) (b + 0x48) + (*(float*) (a + 0x1c64) + s)) {
 		r = 2;
-	} else {
+	}
+	else {
 		r = 1;
 	}
 	prev = b[0x5f];
@@ -56,13 +60,15 @@ char d3_SelectFloorChunkLod(char* floor, char* cell, int unused, int n)
 	if (*(int*) (floor + 0x24) == 0) {
 		return 0;
 	}
-	t = *(float*) (cell + 0x1dc) / *(float*) (floor + 0x60);
+	t = *(float*) (cell + 0x1dc) / ((D3_FLOOR_TL*) floor)->cellXAxisX.f32;
 	s = (40.0f - n) * 0.4f;
 	if (t > *(float*) (floor + 0x8028) + *(float*) (cell + 0x1d8) + s) {
 		r = 4;
-	} else if (t > *(float*) (floor + 0x8024) + *(float*) (cell + 0x1d8) + s) {
+	}
+	else if (t > *(float*) (floor + 0x8024) + *(float*) (cell + 0x1d8) + s) {
 		r = 2;
-	} else {
+	}
+	else {
 		r = 1;
 	}
 	prev = cell[0x1ef];

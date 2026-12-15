@@ -14,11 +14,6 @@ __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int d
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 /* Native Gold driver tables and helper entries. */
-#define msx_Initialized (*(int*) 0x6333b0)
-#define msx_SampleHandleLimit (*(int*) 0x6333b4)
-#define msx_WaveDrivers ((int**) 0x6332f0)
-#define msx_SampleHandles ((int**) 0x633330)
-#define msx_StreamHandles ((int**) 0x633370)
 #define msx_FindFreeWaveDriver ((int (*)(void)) 0x42c1c0)
 #define msx_CountActiveWaveDrivers ((int (*)(void)) 0x42c380)
 #define msx_SetSampleHandleLimit ((int (*)(int)) 0x42bb40)

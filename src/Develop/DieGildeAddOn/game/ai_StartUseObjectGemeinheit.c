@@ -6,7 +6,7 @@
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
-	int a;
+	int object;
 	int b;
 	int c;
 	int d;
@@ -15,10 +15,10 @@ typedef struct Msg {
 /* SIZE 0x18 */
 
 typedef struct Slot {
-	int id;
-	int a;
-	int b;
-	char* item;
+	int special_object_id;
+	int availability_value;
+	int object_entity_id;
+	char* object_instance;
 } Slot;
 
 typedef struct Counts {
@@ -76,18 +76,18 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out
 		return 0;
 	}
 	memset(slot, 0, sizeof(slot));
-	slot[0].id = 0x169;
-	slot[1].id = 0x16a;
-	slot[2].id = 0x177;
-	slot[3].id = 0x178;
-	slot[4].id = 0x17d;
-	slot[5].id = 0x16d;
-	slot[6].id = 0x17b;
-	slot[7].id = 0x22c;
-	slot[8].id = 0x22b;
-	slot[9].id = 0x22d;
-	slot[10].id = 0x29a;
-	slot[11].id = 0x29c;
+	slot[0].special_object_id = 0x169;
+	slot[1].special_object_id = 0x16a;
+	slot[2].special_object_id = 0x177;
+	slot[3].special_object_id = 0x178;
+	slot[4].special_object_id = 0x17d;
+	slot[5].special_object_id = 0x16d;
+	slot[6].special_object_id = 0x17b;
+	slot[7].special_object_id = 0x22c;
+	slot[8].special_object_id = 0x22b;
+	slot[9].special_object_id = 0x22d;
+	slot[10].special_object_id = 0x29a;
+	slot[11].special_object_id = 0x29c;
 	gm_CheckEntityObjectSlots(e, 12, slot, &cnt);
 	if (cnt.total == 6 && cnt.free == 0) {
 		return 0;
@@ -100,17 +100,17 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out
 			goto occupied;
 		}
 		i = gm_RandomMod(0xc) & 0xffff;
-		while (slot[i].a != 0) {
+		while (slot[i].availability_value != 0) {
 			i = (i + 1) % 12;
 		}
 		r = *(int*) (e + 4);
-		a.a = slot[i].id;
+		a.object = slot[i].special_object_id;
 		a.b = 1;
 		b.b = 1;
 		a.type = 2;
 		a.f = 0.05f;
 		b.type = 7;
-		b.a = r;
+		b.object = r;
 		goto sel2;
 	}
 	if (cnt.free == 0) {
@@ -118,23 +118,23 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out
 	}
 occupied:
 	i = (ids[0] = gm_RandomMod(0xc), ids[0]);
-	if (slot[i].a >= 1) {
+	if (slot[i].availability_value >= 1) {
 		goto occdone;
 	}
 occagain:
 	i = (i + 1) % 12;
-	if (slot[i].a < 1) {
+	if (slot[i].availability_value < 1) {
 		goto occagain;
 	}
 occdone:
 	a.type = 1;
 	a.b = 1;
 	a.f = 0.05f;
-	a.a = slot[i].b;
+	a.object = slot[i].object_entity_id;
 	sv = &slot[i];
-	if (sv->id != 0x169 && sv->id != 0x16d) {
+	if (sv->special_object_id != 0x169 && sv->special_object_id != 0x16d) {
 		ncolors = 1;
-		if (sv->id == 0x29a) {
+		if (sv->special_object_id == 0x29a) {
 			goto cred;
 		}
 		colors[0] = 0xf00500;
@@ -148,10 +148,10 @@ occdone:
 		colors[0] = 0xf00500;
 		colors[1] = 0xf00500;
 	}
-	if (sv->id == 0x177) {
+	if (sv->special_object_id == 0x177) {
 		colors[0] |= 0x10000;
 	}
-	if (sv->id == 0x178) {
+	if (sv->special_object_id == 0x178) {
 		f.filterLo = 0xa07c4390;
 		f.filterHi = 1;
 		found = -1;
@@ -169,11 +169,11 @@ occdone:
 			return 0;
 		}
 	}
-	switch (sv->id) {
+	switch (sv->special_object_id) {
 	case 0x169:
 	case 0x16d:
 		b.type = 7;
-		b.a = *(int*) (gm_EntityIdField + (ids[0] & 0xffff) * 540);
+		b.object = *(int*) (gm_EntityIdField + (ids[0] & 0xffff) * 540);
 		b.b = *(int*) (gm_EntityIdField + (ids[1] & 0xffff) * 540);
 		break;
 	case 0x16a:
@@ -186,17 +186,17 @@ occdone:
 	case 0x29c:
 		b.type = 7;
 		b.b = -1;
-		b.a = *(int*) (gm_EntityIdField + (ids[0] & 0xffff) * 540);
+		b.object = *(int*) (gm_EntityIdField + (ids[0] & 0xffff) * 540);
 		break;
 	case 0x177:
 		b.type = 4;
 		found = *(int*) (*(char**) (gm_EntityIdField + (ids[0] & 0xffff) * 540 + 0x16c) + 1);
 		b.b = -1;
-		b.a = found;
+		b.object = found;
 		break;
 	case 0x178:
 		b.type = 4;
-		b.a = found;
+		b.object = found;
 		b.b = -1;
 		break;
 	default:

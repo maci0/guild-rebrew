@@ -1,7 +1,7 @@
-#include <math.h>
-
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <math.h>
 
 extern float d3_FloorCellAxisYX;
 extern float d3_FloorCellAxisYY;
@@ -20,8 +20,7 @@ extern float d3_FloorCellAxisXZ;
 extern unsigned int d3_ProjectFloorCellBounds(int, int, int, int);
 extern unsigned char d3_TestBoxAgainstFrustum(void*, char*, char*);
 
-typedef int (__stdcall* D3_MESH_QUERY_FN)(void*);
-
+typedef int(__stdcall* D3_MESH_QUERY_FN)(void*);
 
 /* ADDRESS: GOLDTL 0x00441050 */
 /* Recomputes the two cached shadow boxes of an entity from the eight
@@ -35,14 +34,12 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	float dy;
 	float dz;
 
-
 	float* f;
 	float* p;
 	char* w;
 	void** objects;
 	D3_MESH_QUERY_FN fn;
 	int count;
-
 
 	float center[4];
 	unsigned int i;
@@ -51,39 +48,31 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	unsigned char res;
 
 	m = (float*) d3_ActiveCamera;
-	dx = floor->f_50.f32 - m[0x13];
-	dy = floor->f_54.f32 - m[0x14];
-	dz = floor->f_58.f32 - m[0x15];
+	dx = floor->floorOriginX.f32 - m[0x13];
+	dy = floor->floorOriginY.f32 - m[0x14];
+	dz = floor->floorOriginZ.f32 - m[0x15];
 	count = 0;
 	d3_FloorCellOriginX = dy * m[0x67] + dz * m[0x6b] + dx * m[0x63];
 	d3_FloorCellOriginY = dx * m[0x64] + dy * m[0x68] + dz * m[0x6c];
 	d3_FloorCellOriginZ = dy * m[0x69] + dz * m[0x6d] + dx * m[0x65];
-	d3_FloorCellAxisXX = floor->f_64 * m[0x67] + floor->f_68 * m[0x6b]
-		+ m[0x63] * floor->f_60.f32;
-	d3_FloorCellAxisXY = m[0x64] * floor->f_60.f32 + m[0x68] * floor->f_64
-		+ m[0x6c] * floor->f_68;
-	d3_FloorCellAxisXZ = floor->f_64 * m[0x69] + floor->f_68 * m[0x6d]
-		+ m[0x65] * floor->f_60.f32;
-	d3_FloorCellAxisYX = floor->f_74 * m[0x67] + floor->f_78.f32 * m[0x6b]
-		+ m[0x63] * floor->f_70;
-	d3_FloorCellAxisYY = m[0x64] * floor->f_70 + m[0x68] * floor->f_74
-		+ m[0x6c] * floor->f_78.f32;
-	d3_FloorCellAxisYZ = floor->f_74 * m[0x69] + floor->f_78.f32 * m[0x6d]
-		+ m[0x65] * floor->f_70;
-	g_1042160 = floor->f_84.f32 * m[0x67] + floor->f_88 * m[0x6b]
-		+ m[0x63] * floor->f_80;
-	g_1042164 = m[0x64] * floor->f_80 + m[0x68] * floor->f_84.f32
-		+ m[0x6c] * floor->f_88;
-	g_1042168 = floor->f_84.f32 * m[0x69] + floor->f_88 * m[0x6d]
-		+ m[0x65] * floor->f_80;
-	for (i = 0, w = ((char *) floor) + 0x280; i < 8; i++) {
+	d3_FloorCellAxisXX = floor->cellXAxisY * m[0x67] + floor->cellXAxisZ * m[0x6b] + m[0x63] * floor->cellXAxisX.f32;
+	d3_FloorCellAxisXY = m[0x64] * floor->cellXAxisX.f32 + m[0x68] * floor->cellXAxisY + m[0x6c] * floor->cellXAxisZ;
+	d3_FloorCellAxisXZ = floor->cellXAxisY * m[0x69] + floor->cellXAxisZ * m[0x6d] + m[0x65] * floor->cellXAxisX.f32;
+	d3_FloorCellAxisYX = floor->cellYAxisY * m[0x67] + floor->cellYAxisZ.f32 * m[0x6b] + m[0x63] * floor->cellYAxisX;
+	d3_FloorCellAxisYY = m[0x64] * floor->cellYAxisX + m[0x68] * floor->cellYAxisY + m[0x6c] * floor->cellYAxisZ.f32;
+	d3_FloorCellAxisYZ = floor->cellYAxisY * m[0x69] + floor->cellYAxisZ.f32 * m[0x6d] + m[0x65] * floor->cellYAxisX;
+	g_1042160 = floor->cellZAxisY.f32 * m[0x67] + floor->cellZAxisZ * m[0x6b] + m[0x63] * floor->cellZAxisX;
+	g_1042164 = m[0x64] * floor->cellZAxisX + m[0x68] * floor->cellZAxisY.f32 + m[0x6c] * floor->cellZAxisZ;
+	g_1042168 = floor->cellZAxisY.f32 * m[0x69] + floor->cellZAxisZ * m[0x6d] + m[0x65] * floor->cellZAxisX;
+	for (i = 0, w = ((char*) floor) + 0x280; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			p = (float*) d3_ProjectFloorCellBounds((int) floor, (int) (w - 0x1e0), j, i);
 			res = d3_TestBoxAgainstFrustum(p, w, w + 4);
 			*(unsigned char*) (w + 0x11) = res;
 			if ((res & 0x40) != 0) {
 				w[0xe] = 0;
-			} else {
+			}
+			else {
 				w[0xe] = 1;
 				f = p + 0x16;
 				center[0] = p[0];
@@ -112,16 +101,20 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 			do {
 				if (objects[1] != 0) {
 					if (*(unsigned char*) (w + 0xe) > 0) {
-						d3_RenderedVertexCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x14))(objects[1]);
-						d3_RenderedFaceCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x10))(objects[1]);
+						d3_RenderedVertexCount +=
+							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x14))(objects[1]);
+						d3_RenderedFaceCount +=
+							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x10))(objects[1]);
 					}
 					d3_FrameFaceCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x10))(objects[1]);
 					d3_FrameVertexCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x14))(objects[1]);
 				}
 				if (objects[0] != 0) {
 					if (*(unsigned char*) (w + 0xe) > 0) {
-						d3_RenderedVertexCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x14))(objects[0]);
-						d3_RenderedFaceCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x10))(objects[0]);
+						d3_RenderedVertexCount +=
+							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x14))(objects[0]);
+						d3_RenderedFaceCount +=
+							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x10))(objects[0]);
 					}
 					d3_FrameFaceCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x10))(objects[0]);
 					d3_FrameVertexCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x14))(objects[0]);

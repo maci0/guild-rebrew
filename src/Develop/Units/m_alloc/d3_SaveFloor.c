@@ -150,16 +150,26 @@ void d3_SaveFloor(void* s, char* o)
 
 	vfs_WriteCString(s, o + 0x7da4);
 	if (o[0x7da4] != 0) {
-		vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->f_0);
-		vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_10.vp);
-		buf = m_alloc(((D3_FLOOR_TL*) o)->f_0 * ((D3_FLOOR_TL*) o)->f_0 * 4, "!d3:LOfs");
-		vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0 * 4, ((D3_FLOOR_TL*) o)->f_0, buf);
+		vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->heightGridSide);
+		vfs_WriteArray(
+			(int) s,
+			((D3_FLOOR_TL*) o)->heightGridSide,
+			((D3_FLOOR_TL*) o)->heightGridSide,
+			(int) ((D3_FLOOR_TL*) o)->heightMap.vp
+		);
+		buf = m_alloc(((D3_FLOOR_TL*) o)->heightGridSide * ((D3_FLOOR_TL*) o)->heightGridSide * 4, "!d3:LOfs");
+		vfs_WriteArray((int) s, ((D3_FLOOR_TL*) o)->heightGridSide * 4, ((D3_FLOOR_TL*) o)->heightGridSide, (int) buf);
 		m_FreeTracked(buf);
 		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->f_18.s32 != 0);
 		if (((D3_FLOOR_TL*) o)->f_18.s32 != 0) {
 			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->f_8035);
 			if (((D3_FLOOR_TL*) o)->f_8035 > 0) {
-				vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_18.vp);
+				vfs_WriteArray(
+					(int) s,
+					((D3_FLOOR_TL*) o)->heightGridSide,
+					((D3_FLOOR_TL*) o)->heightGridSide,
+					(int) ((D3_FLOOR_TL*) o)->f_18.vp
+				);
 			}
 			for (i = 0; i < ((D3_FLOOR_TL*) o)->f_8035; i++) {
 				if (PART(i).model != 0) {
@@ -192,13 +202,18 @@ void d3_SaveFloor(void* s, char* o)
 	}
 	vfs_WriteCString(s, o + 0x7de4);
 	if (o[0x7de4] != 0) {
-		vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_14.vp);
+		vfs_WriteArray(
+			(int) s,
+			((D3_FLOOR_TL*) o)->heightGridSide,
+			((D3_FLOOR_TL*) o)->heightGridSide,
+			(int) ((D3_FLOOR_TL*) o)->f_14.vp
+		);
 	}
 	for (i = 0; i < 8; i++) {
 		vfs_WriteCString(s, o + 0x7e24 + i * 0x40);
 	}
-	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->f_60.s32);
-	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->f_84.s32);
+	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->cellXAxisX.s32);
+	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->cellZAxisY.s32);
 	vfs_WriteVec3(s, o + 0x50);
 }
 #endif
