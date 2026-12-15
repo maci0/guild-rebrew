@@ -1,4 +1,6 @@
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <string.h>
 
 /* SIZE 0x30 */
@@ -6,7 +8,6 @@ struct EVT_SYMBOL {
 	char pad0[0x2c];
 	void* data;
 };
-
 
 /* Frees a script with its symbol data, child scripts and buffers. */
 /* ADDRESS: GOLDTL 0x00429d30 */
@@ -44,9 +45,9 @@ int evt_FreeScript(char* script)
 		m_FreeTracked(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
 	}
-	if (*(void**) (script + 0x11c) != 0) {
-		m_FreeTracked(*(void**) (script + 0x11c));
-		*(void**) (script + 0x11c) = 0;
+	if (((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p != 0) {
+		m_FreeTracked(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p);
+		((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.p = 0;
 	}
 	if (*(void**) (script + 0xc30) != 0) {
 		m_FreeTracked(*(void**) (script + 0xc30));

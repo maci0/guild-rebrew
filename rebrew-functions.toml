@@ -884500,7 +884500,7 @@ source_hash = "3f697ad88b34f58314ac8d45b7df4a5e9d18a1275b5dd2ea93ab3fb03a994961"
 evidence = "Gold 0x004c0230 compares RELOC 174/174 with this body; its fill core repeats the GOLDTL 0x004c0aba-0x004c0ae7 byte-fill sequence (mov ah,al; shl eax,16; dword/byte split by alignment), the hand-written memset shape MSVC6 C does not emit from a loop"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c".evt_AllocateLocalVariable.GOLD]
-source_hash = "4ad64b5ca0f9ef78982891367bf9dc723e22a6b3ed9109076841e5f644eebee7"
+source_hash = "fa95b5d19d691031f73357c2cf942b120117303361fd0a3592f4ed8bccf09f32"
 evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
 
 [source.definitions."src/Develop/Units/m_alloc/evt_AllocVariable.c".evt_AllocVariable.GOLD]

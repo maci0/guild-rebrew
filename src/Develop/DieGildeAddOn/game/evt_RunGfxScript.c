@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 extern int evt_GfxScriptStackDepth;
 extern char* evt_GfxScriptStack[0x20];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_SelectSceneContext(int, int);
-
 
 /* Runs a script until it blocks, with the script pushed as the current one
  * for the duration. */
@@ -23,7 +23,8 @@ void evt_RunGfxScript(char* s)
 		evt_GfxScriptStackDepth++;
 	}
 	evt_CurrentScript = s;
-	if (*(int*) (s + 0x104) == -1 || *(int*) (s + 0x104) == evt_ActiveContextId || *(int*) (s + 0xc8c) != 0 || (s[0x124] & evt_SCRIPT_EXIT_REQUESTED) || *(int*) (s + 0x118) == 0) {
+	if (*(int*) (s + 0x104) == -1 || *(int*) (s + 0x104) == evt_ActiveContextId || *(int*) (s + 0xc8c) != 0 ||
+		(s[0x124] & evt_SCRIPT_EXIT_REQUESTED) || *(int*) &(((EVT_SCRIPT_RECORD*) (s))->skript_text_zeiger.p) == 0) {
 		c = *(char**) (s + 0xc94);
 		if (c != 0 && *(int*) (c + 0x30) != *(int*) (s + 0x104) && *(int*) (c + 0x2c) != *(int*) (s + 0x104)) {
 			if (evt_GfxScriptStackDepth > 0) {
