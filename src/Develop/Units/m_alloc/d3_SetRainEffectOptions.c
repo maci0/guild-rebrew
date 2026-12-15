@@ -6,12 +6,12 @@
 
 /* SIZE 0x28 */
 typedef struct {
-	float x;
-	float y;
-	float z;
-	float size;
-	float drift_a;
-	float drift_b;
+	float pos_x;
+	float pos_y;
+	float pos_z;
+	float scale;
+	float drift_x;
+	float drift_y;
 	char pad18[0x28 - 0x18];
 } Drop;
 
@@ -19,20 +19,20 @@ typedef struct {
 typedef struct {
 	int count;
 	int cap;
-	int f08;
-	int f0c;
+	int count_start;
+	int count_end;
 	Drop* drops;
-	int f14;
-	int f18;
-	int f1c;
-	int f20;
-	float size24;
-	float size28;
-	int f2c;
-	int f30;
-	int f34;
-	int f38;
-	int f3c;
+	float wind_x_start;
+	float wind_y_start;
+	float wind_x_end;
+	float wind_y_end;
+	float size_start;
+	float size_end;
+	int size_start_tick;
+	int count_start_tick;
+	int count_end_tick;
+	int size_end_tick;
+	int size_end_tick_plus;
 } Rain;
 
 extern char str_d3t_RainDropList[17];
@@ -65,12 +65,12 @@ void d3_SetRainEffectOptions(Rain* effect, int optionCount, ...)
 		if (optionMode >= 0) {
 			if (optionMode > 1) {
 				if (optionMode == D3_RAIN_OPTION_SET_PROPERTIES) {
-					effect->size24 = (float) va_arg(args, int) * 0.001f;
-					effect->f14 = effect->f1c;
-					effect->f18 = effect->f20;
-					effect->size28 = (float) va_arg(args, int) * 0.001f;
-					effect->f38 = effect->f2c;
-					effect->f3c = va_arg(args, int) + effect->f2c;
+					effect->size_start = (float) va_arg(args, int) * 0.001f;
+					effect->wind_x_start = effect->wind_x_end;
+					effect->wind_y_start = effect->wind_y_end;
+					effect->size_end = (float) va_arg(args, int) * 0.001f;
+					effect->size_end_tick = effect->size_start_tick;
+					effect->size_end_tick_plus = va_arg(args, int) + effect->size_start_tick;
 				}
 			}
 			else {
@@ -89,12 +89,12 @@ void d3_SetRainEffectOptions(Rain* effect, int optionCount, ...)
 					if (effect->count < k) {
 						k -= effect->count;
 						do {
-							drop->x = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
-							drop->y = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
-							drop->z = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
-							drop->size = (float) rand() * 7.629627e-06f + 0.25f;
-							drop->drift_a = (float) rand() * 1.5259255e-06f + 0.25f;
-							drop->drift_b = (float) rand() * 1.5259255e-06f + 0.25f;
+							drop->pos_x = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
+							drop->pos_y = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
+							drop->pos_z = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
+							drop->scale = (float) rand() * 7.629627e-06f + 0.25f;
+							drop->drift_x = (float) rand() * 1.5259255e-06f + 0.25f;
+							drop->drift_y = (float) rand() * 1.5259255e-06f + 0.25f;
 							drop++;
 						} while (--k);
 					}
@@ -103,10 +103,10 @@ void d3_SetRainEffectOptions(Rain* effect, int optionCount, ...)
 					effect->count = *((int*) args - 1);
 				}
 				else {
-					effect->f08 = effect->count;
-					effect->f0c = *((int*) args - 1);
-					effect->f30 = effect->f2c;
-					effect->f34 = va_arg(args, int) + effect->f2c;
+					effect->count_start = effect->count;
+					effect->count_end = *((int*) args - 1);
+					effect->count_start_tick = effect->size_start_tick;
+					effect->count_end_tick = va_arg(args, int) + effect->size_start_tick;
 				}
 			}
 		}

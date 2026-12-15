@@ -11,12 +11,12 @@ extern char* d2_SelectedBuilding;
 extern char* d2_SelectedPerson;
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
-extern int g_774664;
+extern int gm_DebugCheatSlotIndex;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern unsigned char gm_ClientModeFlags;
-extern int g_774804;
+extern int cut_CombatCutsceneLightingActive;
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
@@ -102,7 +102,7 @@ void d2_DispatchDebugHotkey(void)
 	case 0x16: {
 		int i;
 
-		i = g_774664;
+		i = gm_DebugCheatSlotIndex;
 		*(int*) (gm_EntitySlotTable + i * 0x21c + 0x24) += gm_RandomMod(0x80) & 0xffff;
 		return;
 	}
@@ -220,7 +220,7 @@ void d2_DispatchDebugHotkey(void)
 		int n;
 		int i;
 
-		if (g_774804 != 0) {
+		if (cut_CombatCutsceneLightingActive != 0) {
 			return;
 		}
 		for (i = 0; i < 0x45; i++) {
