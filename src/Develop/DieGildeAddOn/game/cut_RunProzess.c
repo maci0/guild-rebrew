@@ -54,13 +54,13 @@ void cut_RunTurnRound(unsigned int* a0, int a1);
 void* memcpy(void*, const void*, unsigned int);
 
 typedef struct CMsg {
-	int state;      /* +0x00 */
-	float f04;      /* +0x04 */
-	int i08;        /* +0x08 */
-	float f0c;      /* +0x0c */
-	unsigned char text[4];   /* +0x10 */
-	int id[6];      /* +0x14 */
-	int pad[9];     /* +0x2c */
+	int state;             /* +0x00 */
+	float f04;             /* +0x04 */
+	int i08;               /* +0x08 */
+	float f0c;             /* +0x0c */
+	unsigned char text[4]; /* +0x10 */
+	int id[6];             /* +0x14 */
+	int pad[9];            /* +0x2c */
 	int hnd[8];
 } CMsg;
 
@@ -324,8 +324,7 @@ int cut_RunProzess(int a0)
 	{
 		int cnt2;
 		int idx;
-		int v1;
-		int v2;
+		int verdict;
 
 		cnt2 = *(unsigned char*) (a0 + 0x30);
 		idx = 0;
@@ -338,16 +337,16 @@ int cut_RunProzess(int a0)
 			} while (idx < cnt2);
 		}
 		msg.f0c = *(float*) (0x9b0eb8 + idx * 0x35c);
-		v1 = *(int*) (cut_TrialVerdicts + idx * 0x35c);
+		verdict = *(int*) (cut_TrialVerdicts + idx * 0x35c);
 		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		msg.state = 4;
-		if (v1 == 1) {
+		if (verdict == 1) {
 			float fm;
 
 			fm = gm_CalcEntityFavor(p38->entity_index.u16, p34->entity_index.u16, 1);
-			msg.i08 = v1;
+			msg.i08 = verdict;
 			fm *= fsum;
 			fm *= flt_0_002;
 			msg.f04 = fsum - fm;

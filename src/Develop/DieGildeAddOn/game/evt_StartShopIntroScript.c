@@ -1,8 +1,7 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_slocations_s_Einkauf_s_esc[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "game_data.h"
 extern int evt_ShopIntroScriptId;
 extern void* vfs_RootDir;
 extern char evt_ScriptPath[];
@@ -25,76 +24,93 @@ typedef struct Player Player;
 void evt_StartShopIntroScript(Player* building, OBJECT_INSTANCE* visitor)
 {
 	int zv[2];
-	char v7[48];
+	char owner_scene_name[48];
 	char path[260];
-	int v9;
-	int v8;
-	int v3;
-	int* p;
-	int r;
+	int matched_owner;
+	int context_character;
+	int owner_prototype_or_script;
+	int* character_cursor;
+	int script_file_or_instance;
 
 	zv[0] = 0;
-	v9 = 0;
-	v8 = 0;
-	v3 = gm_FindBuildingOwner(building);
-	p = (int*) ch_ContextCharacters;
+	matched_owner = 0;
+	context_character = 0;
+	owner_prototype_or_script = gm_FindBuildingOwner(building);
+	character_cursor = (int*) ch_ContextCharacters;
 loop:
-	if (v9) {
+	if (matched_owner) {
 		goto found;
 	}
-	v8 = *p;
-	if (v8 && v8 == v3) {
-		v9 = v8;
+	context_character = *character_cursor;
+	if (context_character && context_character == owner_prototype_or_script) {
+		matched_owner = context_character;
 	}
-	p++;
-	if ((int) p < (int) (ch_ContextCharacters + 32)) {
+	character_cursor++;
+	if ((int) character_cursor < (int) (ch_ContextCharacters + 32)) {
 		goto loop;
 	}
-	if (!v9) {
+	if (!matched_owner) {
 		return;
 	}
 found:
-	if (*(unsigned char*) (v9 + 8) <= 1) {
+	if (*(unsigned char*) (matched_owner + 8) <= 1) {
 		return;
 	}
-	if (visitor && *(int*) (*(int*) (v9 + 0x184) + 0x30) != visitor->entity_id.s32) {
+	if (visitor && *(int*) (*(int*) (matched_owner + 0x184) + 0x30) != visitor->entity_id.s32) {
 		return;
 	}
 	if (gm_CheckEntityType(building)) {
-		v3 = (int) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) building];
+		owner_prototype_or_script = (int) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) building];
 		goto fmt;
 	}
 	else {
-		v3 = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[visitor->type.u16]);
-		if (!v3) {
-			v3 = zv[0];
-fmt:
-			v3++;
-			sprintf(path, (char*) &str_slocations_s_Einkauf_s_esc, evt_ScriptPath, v3, v3);
+		owner_prototype_or_script = (int) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[visitor->type.u16]);
+		if (!owner_prototype_or_script) {
+			owner_prototype_or_script = zv[0];
+		fmt:
+			owner_prototype_or_script++;
+			sprintf(
+				path,
+				(char*) &str_slocations_s_Einkauf_s_esc,
+				evt_ScriptPath,
+				owner_prototype_or_script,
+				owner_prototype_or_script
+			);
 		}
 		else {
-			v3++;
-			sprintf(path, (char*) &str_slocations_s_Einkauf_s_esc, evt_ScriptPath, v3, v3);
+			owner_prototype_or_script++;
+			sprintf(
+				path,
+				(char*) &str_slocations_s_Einkauf_s_esc,
+				evt_ScriptPath,
+				owner_prototype_or_script,
+				owner_prototype_or_script
+			);
 		}
 	}
-	r = (int) vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &zv[1]);
-	if (!r) {
+	script_file_or_instance = (int) vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &zv[1]);
+	if (!script_file_or_instance) {
 		return;
 	}
-	sprintf(v7, str_sp_fmt_i, *(int*) (v8 + 4));
-	r = evt_LoadScript(path);
-	if (r) {
-		v3 = *(int*) (*(int*) (v8 + 0x184) + 0x28);
-		if (v3 != -1) {
-			v3 = evt_FindScriptById(v3);
-			if (v3) {
-				evt_RequestScriptExit(v3);
+	sprintf(owner_scene_name, str_sp_fmt_i, *(int*) (context_character + 4));
+	script_file_or_instance = evt_LoadScript(path);
+	if (script_file_or_instance) {
+		owner_prototype_or_script = *(int*) (*(int*) (context_character + 0x184) + 0x28);
+		if (owner_prototype_or_script != -1) {
+			owner_prototype_or_script = evt_FindScriptById(owner_prototype_or_script);
+			if (owner_prototype_or_script) {
+				evt_RequestScriptExit(owner_prototype_or_script);
 			}
 		}
-		evt_CallScriptFunction(r, 2, *(int*) (v8 + 0x184), (int) d3snd_PlayShopFavorGreeting);
-		*(int*) (r + 0xc94) = *(int*) (v8 + 0x184);
-		*(int*) (*(int*) (v8 + 0x184) + 0x28) = *(int*) (r + 0x100);
-		evt_ShopIntroScriptId = *(int*) (r + 0x100);
+		evt_CallScriptFunction(
+			script_file_or_instance,
+			2,
+			*(int*) (context_character + 0x184),
+			(int) d3snd_PlayShopFavorGreeting
+		);
+		*(int*) (script_file_or_instance + 0xc94) = *(int*) (context_character + 0x184);
+		*(int*) (*(int*) (context_character + 0x184) + 0x28) = *(int*) (script_file_or_instance + 0x100);
+		evt_ShopIntroScriptId = *(int*) (script_file_or_instance + 0x100);
 	}
 	else {
 		evt_ShopIntroScriptId = -1;
