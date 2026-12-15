@@ -39,7 +39,14 @@ float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 void d3_SetNodePosition(int h, float* p);
 int plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
 void d3_SetSubtreeColor(int a, int b, int c, int d);
-int cm_SendChainRecordLookup(int a, int b, int c, int d, int e, int f);
+int cm_SendChainRecordLookup(
+	int entity_id,
+	int grid_x,
+	int grid_y,
+	int plant_type_id,
+	int lookup_mode,
+	int action_serial
+);
 int cm_GetCommandStatus(int a);
 int main_RunFrameLoop(void* fn, int msg);
 int cm_GetCommandResult(int a);

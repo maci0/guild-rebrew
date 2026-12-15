@@ -20,7 +20,7 @@
  */
 
 /* Entity resolution and lookup */
-extern int gm_GetFieldByType(char*, int);
+extern int gm_GetFieldByType(char* packet, int value_or_selector);
 extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern int gm_LookupEntityRecordById(int);
 /* NOTE (round 183): this declaration is WRONG and is kept deliberately.

@@ -79,7 +79,7 @@ int cm_RequestCopyEntityData(int, int, int, int);
 void cm_SendCopyEntityData(Msg*);
 int cm_SendSetGebBesitzer(int, int, int);
 int cm_RequestAssignWorker(unsigned char*, int, int, int);
-int cm_RequestCreateGeb(int, int, char*, float*);
+int cm_RequestCreateGeb(int entity_id, int building_kind, char* position, float* rotation);
 void gm_UpdateEconomyStats(void);
 int gm_FindNextFilteredEntity(void);
 int gm_StartFilteredEntitySearch(int, ...);

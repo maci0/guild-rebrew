@@ -11,14 +11,14 @@ int* cm_SecondaryPacketSource;
 /* ADDRESS: GOLD 0x004c3e70 */
 /* ADDRESS: GOLDTL 0x004c47e0 */
 /* ADDRESS: GOLDDE 0x004b21f0 */
-void cm_BeginSecondaryPacketDelta(int* p)
+void cm_BeginSecondaryPacketDelta(int* entity)
 {
-	int v;
+	int entity_id;
 
-	v = p[1];
+	entity_id = entity[1];
 	cm_SecondaryPacketDelta.count = 0;
-	cm_SecondaryPacketDelta.id = v;
+	cm_SecondaryPacketDelta.id = entity_id;
 	memset(cm_SecondaryPacketDelta.data, 0, sizeof(cm_SecondaryPacketDelta.data));
 	cm_SecondaryPacketBytes = 0;
-	cm_SecondaryPacketSource = p;
+	cm_SecondaryPacketSource = entity;
 }

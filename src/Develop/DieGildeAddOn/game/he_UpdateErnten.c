@@ -34,7 +34,14 @@ typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int evt_CallScriptFunction(char*, int, ...);
-void cm_SendChainRecordLookup(int, char, char, short, char, int);
+void cm_SendChainRecordLookup(
+	int entity_id,
+	char grid_x,
+	char grid_y,
+	short plant_type_id,
+	char lookup_mode,
+	int action_serial
+);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int cm_SendSellObjekt(int, int, unsigned int, int, char, int);
 void cm_SendCopyEntityData(int);

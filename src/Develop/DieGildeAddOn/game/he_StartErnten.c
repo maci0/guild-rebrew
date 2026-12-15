@@ -11,7 +11,14 @@ PLANT_RECORD* plt_FindRecordById(int a, int b);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_QueryEntities(int a, int b, int c, int d);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-int cm_SendChainRecordLookup(int a, char b, char c, int d, char e, int f);
+int cm_SendChainRecordLookup(
+	int entity_id,
+	char grid_x,
+	char grid_y,
+	int plant_type_id,
+	char lookup_mode,
+	int action_serial
+);
 void he_FreeAction(char* obj);
 
 /* ADDRESS: GOLDTL 0x00565980 */

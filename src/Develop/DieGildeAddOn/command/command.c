@@ -1980,13 +1980,13 @@ error:
  * Performs entity ID resolution through the global entity
  * tables. Returns the resolved value or 0 on failure. */
 /* ADDRESS: SERVERDE 0x1000bd50 */
-int gm_GetFieldByType(char* p, int type)
+int gm_GetFieldByType(char* packet, int value_or_selector)
 {
 	unsigned int byte_value;
 	unsigned int i;
 
-	if (type == -2) {
-		byte_value = (unsigned char) p[3];
+	if (value_or_selector == -2) {
+		byte_value = (unsigned char) packet[3];
 		i = byte_value << 4;
 		i += byte_value;
 		i <<= 8;
@@ -1995,8 +1995,8 @@ int gm_GetFieldByType(char* p, int type)
 		i += byte_value;
 		return ((int*) (srv_ConnectionSlots + 0x264200))[i * 9];
 	}
-	if (type == -3) {
-		byte_value = (unsigned char) p[3];
+	if (value_or_selector == -3) {
+		byte_value = (unsigned char) packet[3];
 		i = byte_value << 4;
 		i += byte_value;
 		i <<= 8;
@@ -2005,8 +2005,8 @@ int gm_GetFieldByType(char* p, int type)
 		i += byte_value;
 		return ((int*) (srv_ConnectionSlots + 0x264204))[i * 9];
 	}
-	if (type == -4) {
-		byte_value = (unsigned char) p[3];
+	if (value_or_selector == -4) {
+		byte_value = (unsigned char) packet[3];
 		i = byte_value << 4;
 		i += byte_value;
 		i <<= 8;
@@ -2015,7 +2015,7 @@ int gm_GetFieldByType(char* p, int type)
 		i += byte_value;
 		return ((int*) (srv_ConnectionSlots + 0x264208))[i * 9];
 	}
-	return type;
+	return value_or_selector;
 }
 
 int cm_ChkMoveCredits();

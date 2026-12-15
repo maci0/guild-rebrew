@@ -10,7 +10,7 @@ void cm_BeginPacketFieldDelta(char* src, int id);
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void cm_RequestChangeAttribute(void);
 void cm_RequestChangeFloat(int entity_id, int offset, float delta);
-void cm_BeginSecondaryPacketDelta(int* p);
+void cm_BeginSecondaryPacketDelta(int* entity);
 int cm_AppendDesireDelta(unsigned char kind, int value);
 void cm_SendChangeDesire(void);
 /* ADDRESS: GOLD 0x004faa00 */

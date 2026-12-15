@@ -3,7 +3,7 @@
 extern AM_METHOD am_Methods[];
 extern char* ai_FeudTargetEntity;
 
-void cm_BeginSecondaryPacketDelta(void*);
+void cm_BeginSecondaryPacketDelta(void* entity);
 void cm_BeginPacketFieldDelta(void*, int);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
@@ -23,17 +23,23 @@ int ai_RunSelectedMethod(int entity_idx)
 	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
 	if (entity->saved_method) {
 		fn = am_Methods[entity->saved_method].run;
-		if (fn && ((int (*) (void*, void*, void*)) fn) (entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
+		if (fn && ((int (*)(void*, void*, void*)) fn)(entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
 			cm_BeginSecondaryPacketDelta(entity);
 			for (i = 0; i < 4; i++) {
-				if (am_Methods[entity->current_method].effects[i].type < 0xe)
-					cm_AppendDesireDelta(am_Methods[entity->current_method].effects[i].type,
-						am_Methods[entity->current_method].effects[i].value * -0.5f);
+				if (am_Methods[entity->current_method].effects[i].type < 0xe) {
+					cm_AppendDesireDelta(
+						am_Methods[entity->current_method].effects[i].type,
+						am_Methods[entity->current_method].effects[i].value * -0.5f
+					);
+				}
 			}
 			for (i = 0; i < 4; i++) {
-				if (am_Methods[entity->saved_method].effects[i].type < 0xe)
-					cm_AppendDesireDelta(am_Methods[entity->saved_method].saved_effects[i].type,
-						am_Methods[entity->saved_method].saved_effects[i].value * -0.5f);
+				if (am_Methods[entity->saved_method].effects[i].type < 0xe) {
+					cm_AppendDesireDelta(
+						am_Methods[entity->saved_method].saved_effects[i].type,
+						am_Methods[entity->saved_method].saved_effects[i].value * -0.5f
+					);
+				}
 			}
 			if (entity->current_method == entity->saved_method) {
 				cm_AppendDesireDelta(0xd, 500.0f);
@@ -43,7 +49,8 @@ int ai_RunSelectedMethod(int entity_idx)
 					cm_AppendPacketFieldValue(1, 1, 0x215, &entity_idx);
 					cm_RequestChangeAttribute();
 				}
-			} else {
+			}
+			else {
 				cm_AppendDesireDelta(0xd, 250.0f);
 				if (ai_FeudTargetEntity && *(int*) (ai_FeudTargetEntity + 4) == entity->relationship_id) {
 					*(unsigned char*) &entity_idx = 1;
@@ -54,7 +61,11 @@ int ai_RunSelectedMethod(int entity_idx)
 			}
 			cm_SendChangeDesire();
 			copy_effects = memcpy;
-			copy_effects(am_Methods[entity->saved_method].saved_effects, am_Methods[entity->saved_method].effects, 0x20);
+			copy_effects(
+				am_Methods[entity->saved_method].saved_effects,
+				am_Methods[entity->saved_method].effects,
+				0x20
+			);
 			return 1;
 		}
 	}
