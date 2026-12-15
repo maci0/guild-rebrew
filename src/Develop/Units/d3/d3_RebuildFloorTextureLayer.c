@@ -10,7 +10,7 @@ int d3_RebuildFloorTextureLayer(char* p, int a, int b)
 {
 	void** slot;
 	int count, result;
-	p[0x1a64 + b * 64] = *(char*) 0x631090;
+	((D3_FLOOR_GOLD*) p)->textureNames[b * 64] = *(char*) 0x631090;
 	slot = (void**) (p + 0x30 + b * 4);
 	count = 3;
 	do {
@@ -43,7 +43,7 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 	d3_InvalidateFloorChunks(floor);
 	for (slot = 0; slot < 8; ++slot) {
 		for (level = 0; level < 3; ++level) {
-			strcpy(path, floor + 0x1a64 + slot * 64);
+			strcpy(path, ((D3_FLOOR_GOLD*) floor)->textureNames + slot * 64);
 			strcat(path, (char*) (0x5ebaa8 + level * 11));
 			resolved = d3_ResolveTexturePath(path);
 			if (resolved != 0) {
@@ -208,7 +208,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	*(float*) (raw + 0xc4) = floorSpec->height_unit_scale;
 	*(float*) (raw + 0x1c64) = 20.0f;
 	*(float*) (raw + 0x1c68) = 40.0f;
-	texture_basename_or_layer_cursor = raw + 0x1a64;
+	texture_basename_or_layer_cursor = ((D3_FLOOR_GOLD*) raw)->textureNames;
 	name = ((char*) floorSpec) + 0xa4;
 	count = 8;
 	do {

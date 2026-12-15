@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
@@ -262,7 +263,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		d3_ReleaseRenderDeviceContext(floor_patch);
 		return 0;
 	}
-	slot = raw + 0x7e24;
+	slot = ((D3_FLOOR_TL*) raw)->textureNames;
 	count = 8;
 	*(float*) (raw + 0x50) =
 		(float) (-*floor_patch) * floorSpec->horizontal_cell_size * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);

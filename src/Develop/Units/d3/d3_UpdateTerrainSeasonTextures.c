@@ -2,15 +2,12 @@ extern int d3_CurrentFloor;
 extern char gm_GameTime[];
 
 #if defined(REBREW_GOLD)
-#define FLOOR_TEX_OFF 0x1a64
+#include "Develop/Units/d3/d3_floor_gold.h"
+typedef D3_FLOOR_GOLD FLOOR_TEXTURE_VIEW;
 #else
-#define FLOOR_TEX_OFF 0x7e24
+#include "Develop/Units/d3/d3_floor_tl.h"
+typedef D3_FLOOR_TL FLOOR_TEXTURE_VIEW;
 #endif
-
-typedef struct FloorTex {
-	char pad[FLOOR_TEX_OFF];
-	char tex[8][0x40];
-} FloorTex;
 
 int gm_GetSeason(char*);
 char* strstr(char*, char*);
@@ -40,8 +37,8 @@ void d3_UpdateTerrainSeasonTextures(void)
 	if (mode == 3) {
 		found = 0;
 		for (i = 0; !found && i < 8; i++) {
-			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
-			    strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_SNOW") != 0) {
+			if (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames[i * 0x40] != 0 &&
+				strstr((((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40), "_SNOW") != 0) {
 				found = 1;
 			}
 		}
@@ -49,7 +46,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			return;
 		}
 		for (i = 0; i < 8; i++) {
-			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
+			p = (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40);
 			if (*p == 0) {
 				continue;
 			}
@@ -73,7 +70,8 @@ void d3_UpdateTerrainSeasonTextures(void)
 			sprintf(name, "%s_SNOW", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
 				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, name, i);
-			} else {
+			}
+			else {
 				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 			}
 		}
@@ -82,8 +80,8 @@ void d3_UpdateTerrainSeasonTextures(void)
 	if (mode == 2) {
 		found = 0;
 		for (i = 0; !found && i < 8; i++) {
-			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
-			    strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_HERBST") != 0) {
+			if (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames[i * 0x40] != 0 &&
+				strstr((((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40), "_HERBST") != 0) {
 				found = 1;
 			}
 		}
@@ -91,7 +89,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			return;
 		}
 		for (i = 0; i < 8; i++) {
-			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
+			p = (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40);
 			if (*p == 0) {
 				continue;
 			}
@@ -115,7 +113,8 @@ void d3_UpdateTerrainSeasonTextures(void)
 			sprintf(name, "%s_HERBST", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
 				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, name, i);
-			} else {
+			}
+			else {
 				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 			}
 		}
@@ -124,8 +123,8 @@ void d3_UpdateTerrainSeasonTextures(void)
 	if (mode == 0) {
 		found = 0;
 		for (i = 0; !found && i < 8; i++) {
-			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
-			    strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_FRUEHLING") != 0) {
+			if (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames[i * 0x40] != 0 &&
+				strstr((((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40), "_FRUEHLING") != 0) {
 				found = 1;
 			}
 		}
@@ -133,7 +132,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			return;
 		}
 		for (i = 0; i < 8; i++) {
-			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
+			p = (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40);
 			if (*p == 0) {
 				continue;
 			}
@@ -157,7 +156,8 @@ void d3_UpdateTerrainSeasonTextures(void)
 			sprintf(name, "%s_FRUEHLING", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
 				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, name, i);
-			} else {
+			}
+			else {
 				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 			}
 		}
@@ -166,10 +166,10 @@ void d3_UpdateTerrainSeasonTextures(void)
 	if (mode == 1) {
 		found = 0;
 		for (i = 0; !found && i < 8; i++) {
-			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
-			    (strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_FRUEHLING") != 0 ||
-			     strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_HERBST") != 0 ||
-			     strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_SNOW") != 0)) {
+			if (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames[i * 0x40] != 0 &&
+				(strstr((((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40), "_FRUEHLING") != 0 ||
+				 strstr((((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40), "_HERBST") != 0 ||
+				 strstr((((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40), "_SNOW") != 0)) {
 				found = 1;
 			}
 		}
@@ -177,7 +177,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			return;
 		}
 		for (i = 0; i < 8; i++) {
-			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
+			p = (((FLOOR_TEXTURE_VIEW*) d3_CurrentFloor)->textureNames + i * 0x40);
 			if (*p == 0) {
 				continue;
 			}

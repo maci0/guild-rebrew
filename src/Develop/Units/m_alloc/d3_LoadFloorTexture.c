@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <stdio.h>
@@ -15,10 +16,8 @@ typedef struct {
 typedef struct {
 	char pad0000[0x30];
 	int anims[8];
-	char pad0050[0x7e24 - 0x50];
-	char names[8][0x40];
 } D3_FLOOR_TL_VIEW;
-/* SIZE 0x8024 */
+/* SIZE 0x50 */
 
 int d3_ResolveTexturePath(char* name);
 int d3_LoadOrReuseTexture(char* name, D3_FLOOR_TINT tint, int a, int b);
@@ -33,11 +32,11 @@ int d3_LoadFloorTexture(D3_FLOOR_TL_VIEW* floorView, char* textureName, int text
 	char texturePath[0x100];
 
 	if (textureSlot < 0) {
-		for (textureSlot = 0; floorView->names[textureSlot][0] != 0; textureSlot++) {
+		for (textureSlot = 0; ((D3_FLOOR_TL*) floorView)->textureNames[textureSlot * 0x40] != 0; textureSlot++) {
 		}
 	}
 	if (textureSlot < 8) {
-		strcpy(floorView->names[textureSlot], "");
+		strcpy(((D3_FLOOR_TL*) floorView)->textureNames + textureSlot * 0x40, "");
 		if (floorView->anims[textureSlot] != 0) {
 			d3_ReleaseTexture(floorView->anims[textureSlot]);
 			floorView->anims[textureSlot] = 0;
@@ -45,7 +44,7 @@ int d3_LoadFloorTexture(D3_FLOOR_TL_VIEW* floorView, char* textureName, int text
 		strcpy(texturePath, textureName);
 		strcat(texturePath, "_high");
 		if (d3_ResolveTexturePath(texturePath) != 0) {
-			strncpy(floorView->names[textureSlot], textureName, 0x40);
+			strncpy(((D3_FLOOR_TL*) floorView)->textureNames + textureSlot * 0x40, textureName, 0x40);
 			strcpy(lookupBuffer, textureName);
 			strcat(lookupBuffer, "_high");
 			if (d3_ResolveTexturePath(lookupBuffer) != 0) {
