@@ -2,6 +2,9 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 
+STRAFTAT_RECORD cm_CrimeRecords[512];
+CRIME_EVIDENCE_LINK cm_CrimeEvidenceLinks[0x800];
+
 /* ADDRESS: GOLD 0x004f4350 */
 /* ADDRESS: GOLDTL 0x004f6740 */
 /* ADDRESS: GOLDDE 0x004e2520 */
