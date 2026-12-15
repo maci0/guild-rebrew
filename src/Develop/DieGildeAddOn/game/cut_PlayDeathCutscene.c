@@ -55,43 +55,43 @@ void sb_ReleaseSampleBank(void* h);
 /* ADDRESS: GOLDDE 0x004cf580 */
 void cut_PlayDeathCutscene(void* arg)
 {
-	float f10;
+	float fog_blend_or_packet_value;
 	int yslot;
 	int xslot;
-	int w[6];
+	int timing_thresholds[6];
 	char buf1[0x400];
 	char buf2[0x1fb8];
 	ENTITY_SLOT* obj;
-	int handle;
+	int sample_bank;
 	int i;
 	int state;
-	int start;
+	int fog_start_tick;
 	int r;
-	int idxval;
+	int entity_index;
 	unsigned int mask;
 
 	obj = (void*) gm_LookupEntityRecordById(*(int*) ((char*) arg + 0x34));
 	mask = *(unsigned int*) DEATH_TIME_WORD;
 	i = 0;
-	w[0] = 8;
-	w[1] = 0xa;
-	w[2] = 0xc;
-	w[3] = 0xf;
-	w[4] = 0x12;
-	w[5] = 0x14;
+	timing_thresholds[0] = 8;
+	timing_thresholds[1] = 0xa;
+	timing_thresholds[2] = 0xc;
+	timing_thresholds[3] = 0xf;
+	timing_thresholds[4] = 0x12;
+	timing_thresholds[5] = 0x14;
 	state = 6;
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
 	mask &= 0xffff;
 	while (i < 6) {
-		if ((int) mask < w[i]) {
+		if ((int) mask < timing_thresholds[i]) {
 			state = i;
 			break;
 		}
 		i++;
 	}
 	msx_StartMusicIfAllowed(str_cd2_AmKuehlenGrabe_mp3);
-	handle = sb_LoadLocalizedSampleBank((char*) DEATH_SAMPLE_BANK, 1);
+	sample_bank = sb_LoadLocalizedSampleBank((char*) DEATH_SAMPLE_BANK, 1);
 	cut_StartSceneCutscene(str_Tod_ed3);
 	d3_InitSkyLayer(str_Sky_Schoen_02);
 	d3_BlendSceneLightingPreset(state, 0, 1.0f, 1);
@@ -99,27 +99,28 @@ void cut_PlayDeathCutscene(void* arg)
 	xslot = evt_StartGfxScript((char*) DEATH_SCRIPT_NAME, str_empty);
 	r = cut_WaitForTimeoutOrInput(3000, 0, 0);
 	if (r == 0) {
-		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 0, 0);
-		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 2, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 3, 3000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 4, 2000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 5, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 6, 500);
+		d3snd_QueueSoundIfAllowed(-8, sample_bank, str_TOD_HS, 0, 0);
+		d3snd_QueueSoundIfAllowed(-8, sample_bank, str_TOD_HS, 2, 4000);
+		d3snd_QueueSoundIfAllowed(-8, sample_bank, str_TOD_HS, 3, 3000);
+		d3snd_QueueSoundIfAllowed(-8, sample_bank, str_TOD_HS, 4, 2000);
+		d3snd_QueueSoundIfAllowed(-8, sample_bank, str_TOD_HS, 5, 4000);
+		d3snd_QueueSoundIfAllowed(-8, sample_bank, str_TOD_HS, 6, 500);
 		state = cut_WaitForTimeoutOrInput(0x2af8, 0, 0);
 		if (state == 0) {
-			start = gm_GameTicks;
-			while (*(volatile unsigned int*) &gm_GameTicks < (unsigned int) (start + 0x339) && state == 0) {
+			fog_start_tick = gm_GameTicks;
+			while (*(volatile unsigned int*) &gm_GameTicks < (unsigned int) (fog_start_tick + 0x339) && state == 0) {
 				main_RunFrameLoop(0, cut_EventLoopFlags);
 				if (io_RightButtonReleased != 0) {
 					state = 1;
 				}
-				if ((float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f) < 1.0f) {
-					f10 = (float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f);
+				if ((float) (unsigned int) (gm_GameTicks - fog_start_tick) * (1.0f / 825.0f) < 1.0f) {
+					fog_blend_or_packet_value =
+						(float) (unsigned int) (gm_GameTicks - fog_start_tick) * (1.0f / 825.0f);
 				}
 				else {
-					f10 = 1.0f;
+					fog_blend_or_packet_value = 1.0f;
 				}
-				d3_InterpolateSceneFog(0, 1, f10);
+				d3_InterpolateSceneFog(0, 1, fog_blend_or_packet_value);
 			}
 			d3_InterpolateSceneFog(0, 1, 1.0f);
 			cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
@@ -135,8 +136,8 @@ void cut_PlayDeathCutscene(void* arg)
 		if ((obj->entity_flags.s32 & 2) != 0) {
 			goto dialog_fallback;
 		}
-		idxval = obj->entity_index.u16;
-		io_FormatTextBuffer(buf1, 0x40fb, 0x40f5, idxval);
+		entity_index = obj->entity_index.u16;
+		io_FormatTextBuffer(buf1, 0x40fb, 0x40f5, entity_index);
 		if (d2_ShowMessageBox(buf1, 0x10) == 0) {
 		dialog_fallback:
 			d2_RunStammbaumDialog(
@@ -150,8 +151,8 @@ void cut_PlayDeathCutscene(void* arg)
 			int alo;
 			alo = 0;
 			cm_BeginPacketFieldDelta(obj, obj->entity_id.s32);
-			f10 = 100.0f;
-			cm_AppendPacketFieldDelta(4, 1, 0x1c, &f10);
+			fog_blend_or_packet_value = 100.0f;
+			cm_AppendPacketFieldDelta(4, 1, 0x1c, &fog_blend_or_packet_value);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &alo);
 #if !defined(REBREW_GOLDDE)
 			obj->health.c = 100;
@@ -163,13 +164,13 @@ void cut_PlayDeathCutscene(void* arg)
 	else {
 		if ((obj->entity_flags.s32 & 1) != 0 && (obj->entity_flags.s32 & 2) == 0) {
 			float alo;
-			*(int*) &f10 = 0;
+			*(int*) &fog_blend_or_packet_value = 0;
 			alo = 100.0f;
 			io_FormatTextBuffer(buf1, 0x40fc, 0x40f5, obj->entity_index.u16);
 			d2_ShowMessageBox(buf1, 0x10);
 			cm_BeginPacketFieldDelta(obj, obj->entity_id.s32);
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &alo);
-			cm_AppendPacketFieldDelta(4, 1, 0x24, &f10);
+			cm_AppendPacketFieldDelta(4, 1, 0x24, &fog_blend_or_packet_value);
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
 #if !defined(REBREW_GOLDDE)
@@ -199,7 +200,7 @@ void cut_PlayDeathCutscene(void* arg)
 	d3_DestroySkyLayer();
 	cut_CleanupCutscene();
 	d3snd_StopTrackedVoices();
-	sb_ReleaseSampleBank((void*) handle);
+	sb_ReleaseSampleBank((void*) sample_bank);
 	msx_RestoreMusicIfAllowed();
 	cut_StartTick = 0;
 }
