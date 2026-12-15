@@ -4,7 +4,7 @@ extern int *sb_PlayVoice(char *bank, char *name, int loop, int pan, int vol,
     int a, int b);
 extern void sb_SetVoiceVolume(int *voice, int vol);
 extern void sb_StopVoice(int *voice, int flag);
-extern void sprintf();
+extern int sprintf(char* buf, const char* fmt, ...);
 extern int rand(void);
 extern int ch_CountCharacters(int a, int b);
 extern int ch_CountCharactersNear(int a, int b, char *buf, int d);

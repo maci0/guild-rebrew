@@ -30,7 +30,11 @@ int d2_AddElementToWindow(int a, int b, int c, int d);
 void d2_AddToRadioGroup(int a, int b);
 int d2_CreateRadioGroup(int a, ...);
 int d3_PickFloorPoint(char* a, int b, int c, float d, float* out);
+#if defined(REBREW_GOLD)
+void d3_TransposeMatrix4x4(int* src, int* dst);
+#else
 float* __stdcall D3DXMatrixTranspose(float* a, const float* b);
+#endif
 void d3_SetNodePosition(int h, float* p);
 int plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
 void d3_SetSubtreeColor(int a, int b, int c, int d);
@@ -177,7 +181,11 @@ void ob_HandleBepflanzung(char* gebaeude)
 		if (v18 != 0xffffffff && v6) {
 			v34 = v18 & 0xffff;
 			v37 = (int) v18 >> 0x10;
+#if defined(REBREW_GOLD)
+			d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) matrix);
+#else
 			D3DXMatrixTranspose(matrix, (float*) (d3_ActiveCamera + 0x18c));
+#endif
 			world[0] = matrix[0] * pick[0] + (matrix[4] * pick[1] + matrix[8] * pick[2]);
 			world[1] = matrix[9] * pick[2] + matrix[5] * pick[1] + matrix[1] * pick[0];
 			world[2] = matrix[10] * pick[2] + matrix[6] * pick[1] + matrix[2] * pick[0];
