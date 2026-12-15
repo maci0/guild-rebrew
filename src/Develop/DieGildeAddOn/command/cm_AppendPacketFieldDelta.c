@@ -3,45 +3,53 @@
 /* ADDRESS: GOLD 0x004c3c00 */
 /* ADDRESS: GOLDTL 0x004c4570 */
 /* ADDRESS: GOLDDE 0x004b1f80 */
-int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src)
+int cm_AppendPacketFieldDelta(
+	unsigned char element_size,
+	unsigned char element_count,
+	unsigned short field_offset,
+	char* current_field
+)
 {
-	unsigned char* p;
-	char* base;
-	unsigned int need;
-	unsigned int i;
+	unsigned char* write_cursor;
+	char* previous_field;
+	unsigned int packet_bytes_needed;
+	unsigned int element_index;
 
-	if (size != 1 && size != 2 && size != 4)
+	if (element_size != 1 && element_size != 2 && element_size != 4) {
 		return 1;
-	need = count * size + cm_AttributePacketBytes + 4;
-	if (need >= 0x77)
+	}
+	packet_bytes_needed = element_count * element_size + cm_AttributePacketBytes + 4;
+	if (packet_bytes_needed >= 0x77) {
 		return 1;
-	p = cm_AttributePacketData.data + cm_AttributePacketBytes;
-	cm_AttributePacketBytes = need;
+	}
+	write_cursor = cm_AttributePacketData.data + cm_AttributePacketBytes;
+	cm_AttributePacketBytes = packet_bytes_needed;
 	cm_AttributePacketData.count++;
-	*p++ = size;
-	*p++ = count;
-	*(unsigned short*) p = off;
-	p += 2;
-	base = cm_PacketDeltaBase + off;
-	switch (size) {
+	*write_cursor++ = element_size;
+	*write_cursor++ = element_count;
+	*(unsigned short*) write_cursor = field_offset;
+	write_cursor += 2;
+	previous_field = cm_PacketDeltaBase + field_offset;
+	switch (element_size) {
 	case 1:
-		for (i = 0; i < count; i++)
-			*p++ = *src++ - *base++;
+		for (element_index = 0; element_index < element_count; element_index++) {
+			*write_cursor++ = *current_field++ - *previous_field++;
+		}
 		break;
 	case 2:
-		for (i = 0; i < count; i++) {
-			*(short*) p = *(short*) src - *(short*) base;
-			base += 2;
-			p += 2;
-			src += 2;
+		for (element_index = 0; element_index < element_count; element_index++) {
+			*(short*) write_cursor = *(short*) current_field - *(short*) previous_field;
+			previous_field += 2;
+			write_cursor += 2;
+			current_field += 2;
 		}
 		break;
 	case 4:
-		for (i = 0; i < count; i++) {
-			*(int*) p = *(int*) src - *(int*) base;
-			base += 4;
-			p += 4;
-			src += 4;
+		for (element_index = 0; element_index < element_count; element_index++) {
+			*(int*) write_cursor = *(int*) current_field - *(int*) previous_field;
+			previous_field += 4;
+			write_cursor += 4;
+			current_field += 4;
 		}
 		break;
 	}

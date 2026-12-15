@@ -16,46 +16,48 @@ int cm_SendLoadChunk(char*);
 void main_PumpWindowMessages(void);
 void cm_StepCommandQueue(void);
 
+#define SAVE_TRANSFER_CHUNK_BYTES 128
+
 /* ADDRESS: GOLD 0x00520a60 */
 /* ADDRESS: GOLDTL 0x005259f0 */
 /* ADDRESS: GOLDDE 0x0050ecc0 */
-int ls_SendGame(char* path)
+int ls_SendGame(char* save_path)
 {
-	int n;
-	void* h;
-	int size;
-	int total;
-	char* buf;
-	char* p;
-	int sent;
+	int chunks_queued;
+	void* save_stream;
+	int save_size;
+	int transfer_size;
+	char* save_buffer;
+	char* chunk_cursor;
+	int bytes_queued;
 
-	n = 0;
-	h = vfs_Tfopen(path, str_rbn, vfs_RootDir);
-	if (h == 0) {
+	chunks_queued = 0;
+	save_stream = vfs_Tfopen(save_path, str_rbn, vfs_RootDir);
+	if (save_stream == 0) {
 		return 0;
 	}
-	vfs_fseek(h, 0, 2);
-	size = vfs_TellStream(h);
-	total = (size / 128 + 1) * 128;
-	vfs_fseek(h, 0, 0);
-	buf = m_alloc(total, "ls_SendGame");
-	if (buf == 0) {
-		CloseVfsStream(h);
+	vfs_fseek(save_stream, 0, 2);
+	save_size = vfs_TellStream(save_stream);
+	transfer_size = (save_size / SAVE_TRANSFER_CHUNK_BYTES + 1) * SAVE_TRANSFER_CHUNK_BYTES;
+	vfs_fseek(save_stream, 0, 0);
+	save_buffer = m_alloc(transfer_size, "ls_SendGame");
+	if (save_buffer == 0) {
+		CloseVfsStream(save_stream);
 		return 0;
 	}
-	if (vfs_ReadData(buf, size, 1, h) == -1) {
-		m_FreeTracked(buf);
-		CloseVfsStream(h);
+	if (vfs_ReadData(save_buffer, save_size, 1, save_stream) == -1) {
+		m_FreeTracked(save_buffer);
+		CloseVfsStream(save_stream);
 		return 0;
 	}
-	cm_RequestSendGameHeader(total);
-	p = buf;
-	sent = 0;
-	while (sent < total) {
-		if (cm_SendLoadChunk(p) != -1) {
-			p += 0x80;
-			sent += 0x80;
-			if (n++ % 16 == 0) {
+	cm_RequestSendGameHeader(transfer_size);
+	chunk_cursor = save_buffer;
+	bytes_queued = 0;
+	while (bytes_queued < transfer_size) {
+		if (cm_SendLoadChunk(chunk_cursor) != -1) {
+			chunk_cursor += SAVE_TRANSFER_CHUNK_BYTES;
+			bytes_queued += SAVE_TRANSFER_CHUNK_BYTES;
+			if (chunks_queued++ % 16 == 0) {
 				Sleep(15);
 			}
 		}
@@ -66,7 +68,7 @@ int ls_SendGame(char* path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	m_FreeTracked(buf);
-	CloseVfsStream(h);
+	m_FreeTracked(save_buffer);
+	CloseVfsStream(save_stream);
 	return 1;
 }
