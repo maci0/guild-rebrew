@@ -609,6 +609,10 @@ param_index = 1
 
 [records.object_instance.field_names]
 "0xe" = "quantity"
+"0x29" = "route_points"
+"0x2d" = "transport_route_index"
+"0x31" = "transport_step_pattern_index"
+"0x32" = "transport_step_progress"
 
 [[records.object_instance.name_sources]]
 header = "src/Develop/game_structs.h"

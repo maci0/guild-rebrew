@@ -48,10 +48,10 @@ void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 	int unit_price;
 	int* route_stop;
 
-	if (transport->f_29.s32 == 0) {
+	if (transport->route_points.s32 == 0) {
 		return;
 	}
-	route_stop = gm_GetChainNodeAtIndex(transport->f_29.s32, transport->f_2d.s32);
+	route_stop = gm_GetChainNodeAtIndex(transport->route_points.s32, transport->transport_route_index.s32);
 	transport_owner = gm_ResolveParentEntity((char*) transport);
 	stop_building = (BUILDING_RECORD*) gm_SearchTable67(route_stop[1]);
 	if (stop_building == 0) {

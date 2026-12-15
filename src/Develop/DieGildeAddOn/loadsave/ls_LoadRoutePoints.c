@@ -67,11 +67,11 @@ int ls_LoadRoutePoints(int streamHandle)
 	while (recordIndex < recordCount) {
 		routeRecord = &savedRouteRecords[recordIndex];
 		ownerEntity = gm_FindRecordById(routeRecord->owner_entity_id);
-		ownerEntity->f_29.s32 = 0;
+		ownerEntity->route_points.s32 = 0;
 		do {
-			routePointNode = rt_AllocRoutePoint(ownerEntity->f_29.s32);
-			if (ownerEntity->f_29.s32 == 0) {
-				ownerEntity->f_29.s32 = (int) routePointNode;
+			routePointNode = rt_AllocRoutePoint(ownerEntity->route_points.s32);
+			if (ownerEntity->route_points.s32 == 0) {
+				ownerEntity->route_points.s32 = (int) routePointNode;
 			}
 			*(int*) (routePointNode + 4) = routeRecord->target_table_id;
 			*(int*) routePointNode = routeRecord->owner_entity_id;

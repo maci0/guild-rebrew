@@ -26,9 +26,9 @@ int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* u
 	if (p == 0) {
 		return -1;
 	}
-	if (p->f_29.s32 != 0) {
-		rt_FreeRoutePoints(p->f_29.vp);
-		p->f_29.s32 = 0;
+	if (p->route_points.s32 != 0) {
+		rt_FreeRoutePoints(p->route_points.vp);
+		p->route_points.s32 = 0;
 	}
 	n = *(int*) (command + 0x14);
 	memcpy(buf, cm_IncomingPacketData, n * 64);
@@ -41,7 +41,7 @@ int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* u
 		node += 0x40;
 	}
 	*(int*) (buf + i * 0x40 - 4) = 0;
-	p->f_29.vp = rt_CloneRoutePoints(buf);
+	p->route_points.vp = rt_CloneRoutePoints(buf);
 	if (response != 0) {
 		response[0] = 1;
 	}

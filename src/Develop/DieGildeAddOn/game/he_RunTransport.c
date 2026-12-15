@@ -275,7 +275,7 @@ void he_RunTransport(char* action)
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		r = gm_GetChainNodeAtIndex(transport->f_29.s32, transport->f_2d.s32);
+		r = gm_GetChainNodeAtIndex(transport->route_points.s32, transport->transport_route_index.s32);
 		if (r == 0) {
 			goto ret_minus1;
 		}

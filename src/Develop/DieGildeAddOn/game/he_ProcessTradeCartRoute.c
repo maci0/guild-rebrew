@@ -96,30 +96,30 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		cm_SendCopyEntityData((int) &job);
 		return;
 	}
-	entry = gm_GetChainNodeAtIndex(rec->f_29.u32, rec->f_2d.u32);
+	entry = gm_GetChainNodeAtIndex(rec->route_points.u32, rec->transport_route_index.u32);
 	if (entry != 0) {
 		entry = gm_SearchTable67(*(unsigned int*) (entry + 4));
 	}
 	if (entry != 0) {
-		if (rec->f_2d.s32 == 0) {
-			previous = rec->f_32;
+		if (rec->transport_route_index.s32 == 0) {
+			previous = rec->transport_step_progress;
 			steps[0] = 0x0c;
 			steps[1] = 8;
 			steps[2] = 4;
 			steps[3] = 2;
 			steps[4] = 0;
-			next = steps[(unsigned char) rec->f_31];
-			rec->f_32 = (previous + 1);
+			next = steps[(unsigned char) rec->transport_step_pattern_index];
+			rec->transport_step_progress = (previous + 1);
 			if ((int) (unsigned char) (previous + 1) < next) {
 				return;
 			}
-			rec->f_32 = 0;
+			rec->transport_step_progress = 0;
 		}
 		if (ch_IsEntityNearBuildingDoor(rec, entry) != 0 &&
 			(gm_IsWarehouse(entry) == 0 || rec->f_6.s32 == *(int*) ((char*) he_TradeCartSearchList + 1))) {
 			int next_idx;
-			next = rt_CountRoutePoints(rec->f_29.u32);
-			next_idx = rec->f_2d.s32 + 1;
+			next = rt_CountRoutePoints(rec->route_points.u32);
+			next_idx = rec->transport_route_index.s32 + 1;
 			if (next_idx >= next) {
 				next_idx = 0;
 			}
@@ -180,7 +180,8 @@ void he_RunRouteSupervisor(char* h)
 				e = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 				if (e) {
 					do {
-						if (((OBJECT_INSTANCE*) e)->f_29.s32 && !(e[0x20] & 1) && !(e[0x13] & 0x20) && e[0x33]) {
+						if (((OBJECT_INSTANCE*) e)->route_points.s32 && !(e[0x20] & 1) && !(e[0x13] & 0x20) &&
+							e[0x33]) {
 							he_ProcessTradeCartRoute((int) h, e);
 						}
 						e = (char*) gm_NextEntityQueryMatch();

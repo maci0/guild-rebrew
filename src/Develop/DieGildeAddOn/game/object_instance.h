@@ -56,16 +56,16 @@ typedef struct OBJECT_INSTANCE {
 		int s32;
 		unsigned int u32;
 		void* vp;
-	} f_29;
+	} route_points;
 	union { /* +0x02d */
 		int s32;
 		unsigned int u32;
-	} f_2d;
-	char f_31;                 /* +0x031 */
-	char f_32;                 /* +0x032 */
-	char f_33;                 /* +0x033 */
-	unsigned char pad_34[0x2]; /* +0x034 */
-	union {                    /* +0x036 */
+	} transport_route_index;
+	char transport_step_pattern_index; /* +0x031 */
+	char transport_step_progress;      /* +0x032 */
+	char f_33;                         /* +0x033 */
+	unsigned char pad_34[0x2];         /* +0x034 */
+	union {                            /* +0x036 */
 		char c;
 		unsigned char u8;
 	} f_36;

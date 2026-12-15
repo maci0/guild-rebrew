@@ -39,10 +39,10 @@ void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* transport, int town_index)
 	Slots building_stock;
 	Slots transport_inventory;
 
-	if (transport->f_29.s32 == 0) {
+	if (transport->route_points.s32 == 0) {
 		return;
 	}
-	route_cursor = (char*) gm_GetChainNodeAtIndex(transport->f_29.s32, transport->f_2d.s32);
+	route_cursor = (char*) gm_GetChainNodeAtIndex(transport->route_points.s32, transport->transport_route_index.s32);
 	stop_building = (BUILDING_RECORD*) gm_SearchTable67(*(int*) (route_cursor + 4));
 	if (stop_building == 0) {
 		return;

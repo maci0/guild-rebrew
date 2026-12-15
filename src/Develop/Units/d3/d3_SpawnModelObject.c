@@ -2,7 +2,7 @@ char* d3_SpawnObject(int type, char* name);
 void d3_AttachSceneNode(char* parent, char* child);
 int d3_FindModelByName(char* name);
 void d3_LoadModel(char* name, char* path);
-void d3_AssignObjectMesh(char* obj, int flags, char* name);
+void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name);
 void d3_LoadTextureSurface(char* tex, int flags);
 void d3_SetNodePosition(char* obj, float* pos);
 void d3_SetObjectRotation(char* obj, float* rot);

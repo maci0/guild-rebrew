@@ -20,9 +20,9 @@ int cm_ExClearObjektResources(char* packet, char* reply)
 	if (node == 0) {
 		return -1;
 	}
-	if (node->f_29.s32 != 0) {
-		rt_FreeRoutePoints(node->f_29.p);
-		node->f_29.s32 = 0;
+	if (node->route_points.s32 != 0) {
+		rt_FreeRoutePoints(node->route_points.p);
+		node->route_points.s32 = 0;
 	}
 	if (reply != 0) {
 		*reply = 1;
