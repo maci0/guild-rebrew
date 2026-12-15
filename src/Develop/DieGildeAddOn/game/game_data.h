@@ -38,15 +38,15 @@ extern float g_graveyard_const_c;
 /* ADDRESS: SERVER 0x100257d0 */
 extern double g_const_half;
 /* ADDRESS: SERVER 0x10025fa0 */
-extern double g_const_1_over_720;
+extern double gm_ItemMakerWeightReciprocal;
 /* ADDRESS: SERVER 0x10025fa8 */
-extern float g_const_896_0;
+extern float gm_ItemMakerWeightBase;
 /* ADDRESS: SERVER 0x10025fac */
 extern float gm_ItemPriceCacheWriteScale;
 /* ADDRESS: SERVER 0x10025fb0 */
-extern float g_const_2_2;
+extern float gm_ItemPriceResultMultiplier;
 /* ADDRESS: SERVER 0x10025fb4 */
-extern float g_const_1_5;
+extern float gm_ItemPriceKind3CachedMultiplier;
 
 extern short io_ActiveCursorX;
 

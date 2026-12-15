@@ -68,9 +68,9 @@ g_player_trait_ranges
 g_const_0_6
 g_const_8
 g_const_900
-g_const_1_over_720
-g_const_896_0
+gm_ItemMakerWeightReciprocal
+gm_ItemMakerWeightBase
 gm_ItemPriceCacheWriteScale
-g_const_2_2
-g_const_1_5
+gm_ItemPriceResultMultiplier
+gm_ItemPriceKind3CachedMultiplier
 gm_ItemPricePercentToRatio

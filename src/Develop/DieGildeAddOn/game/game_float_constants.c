@@ -444,15 +444,15 @@ __declspec(selectany) const double g_const_8 = 8.0;
 
 __declspec(selectany) const double g_const_900 = 900.0;
 
-__declspec(selectany) const double g_const_1_over_720 = 0.0013888888888888887;
+__declspec(selectany) const double gm_ItemMakerWeightReciprocal = 0.0013888888888888887;
 
-__declspec(selectany) const float g_const_896_0 = 896.0f;
+__declspec(selectany) const float gm_ItemMakerWeightBase = 896.0f;
 
 __declspec(selectany) const float gm_ItemPriceCacheWriteScale = 0.06875f;
 
-__declspec(selectany) const float g_const_2_2 = 2.2f;
+__declspec(selectany) const float gm_ItemPriceResultMultiplier = 2.2f;
 
-__declspec(selectany) const float g_const_1_5 = 1.5f;
+__declspec(selectany) const float gm_ItemPriceKind3CachedMultiplier = 1.5f;
 
 __declspec(selectany) const float gm_ItemPricePercentToRatio = 0.01f;
 

@@ -6176,7 +6176,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 		cached = cached * (int) *p2_alias;
 		cached = cached * gm_ItemPricePercentToRatio;
 		if (kind == 3) {
-			cached = cached * g_const_1_5;
+			cached = cached * gm_ItemPriceKind3CachedMultiplier;
 		}
 		return cached;
 	}
@@ -6197,7 +6197,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 		mod_value = g_const_0_0;
 		for (i = 0; i < 2; i++) {
 			weight = *(unsigned char*) (record + i + 0x233);
-			mod_value = (float) ((double) weight * g_const_896_0 * g_const_1_over_720 + mod_value);
+			mod_value = (float) ((double) weight * gm_ItemMakerWeightBase * gm_ItemMakerWeightReciprocal + mod_value);
 		}
 	}
 	else {
@@ -6218,7 +6218,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	value = quot_f;
 	if (*(char*) entity == 0x17) {
 		mod_value = value;
-		return (float) ((double) mod_value * g_const_2_2);
+		return (float) ((double) mod_value * gm_ItemPriceResultMultiplier);
 	}
 	ingredient_cursor = (unsigned short*) (entity + 0x2e);
 	/* A `while` with the counter incremented ahead of the pointer gives the
@@ -6268,7 +6268,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	acc = p2_wide;
 	acc = acc * value;
 	acc = acc * gm_ItemPricePercentToRatio;
-	return acc * g_const_2_2;
+	return acc * gm_ItemPriceResultMultiplier;
 }
 #pragma optimize("", on)
 #endif
