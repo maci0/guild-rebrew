@@ -17889,12 +17889,12 @@ updated_by = "test"
 ["GOLD.0x004176f0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T16:44:31+00:00"
-file = "src/Develop/Units/m_alloc/d3_FreeBuffer6b5d08.c"
-symbol = "_d3_FreeBuffer6b5d08"
+updated_by = "rename"
+updated_at = "2026-12-15T16:36:59+00:00"
+file = "src/Develop/Units/m_alloc/d3snd_FreeSoundSources.c"
+symbol = "_d3snd_FreeSoundSources"
 kind = "FUNCTION"
-name = "d3_FreeBuffer6b5d08"
+name = "d3snd_FreeSoundSources"
 similarity = 100.0
 
 ["GOLD.0x004176f0".verification]
@@ -103065,12 +103065,12 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x004fdfb0"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:22:56+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:37:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FreeBuffer773d44"
+symbol = "_gm_FreeHeadIconEntries"
 kind = "FUNCTION"
-name = "gm_FreeBuffer773d44"
+name = "gm_FreeHeadIconEntries"
 similarity = 100.0
 
 ["GOLD.0x004fdfb0".verification]
@@ -116312,12 +116312,12 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x00538010"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_FreeTable7e1d60.c"
-symbol = "_d3_FreeTable7e1d60"
+updated_by = "rename"
+updated_at = "2026-12-15T16:37:05+00:00"
+file = "src/Develop/Units/d3/main_ReleasePreloadedSampleBanks.c"
+symbol = "_main_ReleasePreloadedSampleBanks"
 kind = "FUNCTION"
-name = "d3_FreeTable7e1d60"
+name = "main_ReleasePreloadedSampleBanks"
 similarity = 100.0
 
 ["GOLD.0x00538010".verification]
@@ -159976,12 +159976,12 @@ measured_at = "2026-12-12T00:55:21+00:00"
 ["GOLDTL.0x00418c60"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/m_alloc/d3_FreeBuffer6b5d08.c"
-symbol = "_d3_FreeBuffer6b5d08"
+updated_by = "rename"
+updated_at = "2026-12-15T16:36:59+00:00"
+file = "src/Develop/Units/m_alloc/d3snd_FreeSoundSources.c"
+symbol = "_d3snd_FreeSoundSources"
 kind = "FUNCTION"
-name = "d3_FreeBuffer6b5d08"
+name = "d3snd_FreeSoundSources"
 similarity = 100.0
 
 ["GOLDTL.0x00418c60".verification]
@@ -251375,12 +251375,12 @@ measured_at = "2026-12-12T00:55:27+00:00"
 ["GOLDTL.0x00500a20"]
 size = 29
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:22:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:37:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-symbol = "_gm_FreeBuffer773d44"
+symbol = "_gm_FreeHeadIconEntries"
 kind = "FUNCTION"
-name = "gm_FreeBuffer773d44"
+name = "gm_FreeHeadIconEntries"
 similarity = 100.0
 
 ["GOLDTL.0x00500a20".verification]
@@ -266171,12 +266171,12 @@ measured_at = "2026-12-12T00:55:28+00:00"
 ["GOLDTL.0x0053f8f0"]
 size = 34
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_FreeTable7e1d60.c"
-symbol = "_d3_FreeTable7e1d60"
+updated_by = "rename"
+updated_at = "2026-12-15T16:37:05+00:00"
+file = "src/Develop/Units/d3/main_ReleasePreloadedSampleBanks.c"
+symbol = "_main_ReleasePreloadedSampleBanks"
 kind = "FUNCTION"
-name = "d3_FreeTable7e1d60"
+name = "main_ReleasePreloadedSampleBanks"
 similarity = 84.615384
 
 ["GOLDTL.0x0053f8f0".verification]
@@ -1027040,14 +1027040,14 @@ status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDE.0x004ec190"]
 file = "src/Develop/DieGildeAddOn/game/sim.c"
-name = "gm_FreeBuffer773d44"
+name = "gm_FreeHeadIconEntries"
 kind = "FUNCTION"
-symbol = "_gm_FreeBuffer773d44"
+symbol = "_gm_FreeHeadIconEntries"
 size = 29
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:37:11+00:00"
 
 ["GOLDDE.0x004ec190".verification]
 source_hash = "4f8b9848b9547acd98b6d11cdde2ef64ae77f371dd4fdfdddf763352261d6375"
@@ -1068329,15 +1068329,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x00526400"]
-file = "src/Develop/Units/d3/d3_FreeTable7e1d60.c"
-name = "d3_FreeTable7e1d60"
+file = "src/Develop/Units/d3/main_ReleasePreloadedSampleBanks.c"
+name = "main_ReleasePreloadedSampleBanks"
 kind = "FUNCTION"
-symbol = "_d3_FreeTable7e1d60"
+symbol = "_main_ReleasePreloadedSampleBanks"
 size = 34
 status = "RELOC"
 similarity = 84.615384
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:37:05+00:00"
 
 ["GOLDDE.0x00526400".verification]
 source_hash = "c817510faad6fdc55c490e6755356c394f12e172de95a4b2b60dd4219a0d3470"
@@ -1082522,15 +1082522,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x004169f0"]
-file = "src/Develop/Units/m_alloc/d3_FreeBuffer6b5d08.c"
-name = "d3_FreeBuffer6b5d08"
+file = "src/Develop/Units/m_alloc/d3snd_FreeSoundSources.c"
+name = "d3snd_FreeSoundSources"
 kind = "FUNCTION"
-symbol = "_d3_FreeBuffer6b5d08"
+symbol = "_d3snd_FreeSoundSources"
 size = 29
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:36:59+00:00"
 
 ["GOLDDE.0x004169f0".verification]
 source_hash = "a2e1a0e8b26ab8cf08138ca446713d69ce489a9aeb54cc31f886a5d0af01709c"

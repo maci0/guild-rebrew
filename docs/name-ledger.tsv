@@ -6753,3 +6753,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00592370	ls_LoadSlot779d00	ls_LoadCameraBookmarks	inferred	high	GOLD.0x00589e00,GOLDDE.0x00578020	Restores the same records during savegame loading.
 2026-12-16	GOLDTL.0x005b1f10	ls_SaveList774a78	ls_SaveProdSettings	inferred	high	GOLD.0x005a8a90,GOLDDE.0x00596910	Serializes hp_ProdEntryList, which production and price routines use.
 2026-12-16	GOLDTL.0x005b1ff0	ls_LoadList774a78	ls_LoadProdSettings	inferred	high	GOLD.0x005a8b70,GOLDDE.0x005969f0	Rebuilds the production settings list from the saved records.
+2026-12-16	GOLDTL.0x00418c60	d3_FreeBuffer6b5d08	d3snd_FreeSoundSources	inferred	high	GOLD.0x004176f0,GOLDDE.0x004169f0	Frees and clears tp_SoundSources, allocated by d3snd_InitSources.
+2026-12-16	GOLDTL.0x0053f8f0	d3_FreeTable7e1d60	main_ReleasePreloadedSampleBanks	inferred	high	GOLD.0x00538010,GOLDDE.0x00526400	Releases the 128 slots populated by main_PreloadSound.
+2026-12-16	GOLDTL.0x00500a20	gm_FreeBuffer773d44	gm_FreeHeadIconEntries	inferred	high	GOLD.0x004fdfb0,GOLDDE.0x004ec190	Frees the filename table allocated by init_LoadCharacterNames; Gold uses the gm_HeadIconEntries pointer slot at 0x006f1b94.

@@ -13099,7 +13099,7 @@ d3snd_InitSoundSources.c.obj : error LNK2001: unresolved external symbol _d3snd_
 d3snd_StopAllObjectSounds.c.obj : error LNK2001: unresolved external symbol _d3snd_SourceCount
 d3snd_UpdateSoundSources.c.obj : error LNK2001: unresolved external symbol _d3snd_SourceCount
 d3snd_sound_sources.c.obj : error LNK2001: unresolved external symbol _d3snd_SourceCount
-d3_FreeBuffer6b5d08.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
+d3snd_FreeSoundSources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_InitSoundSources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_StopAllObjectSounds.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_UpdateSoundSources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources

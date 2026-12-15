@@ -92,7 +92,7 @@ char d3_CollectActiveMeshObjects(char* e, char* ctx);
 char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi);
 int* d3_CreateRain(int count);
 int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed);
-void d3_FreeBuffer6b5d08(void);
+void d3snd_FreeSoundSources(void);
 void d3_FreeMeshObject(char* o);
 void d3_FreeQuadtreeNode(char** n);
 void d3_InitLightBuffers(int nlist, int nactive);

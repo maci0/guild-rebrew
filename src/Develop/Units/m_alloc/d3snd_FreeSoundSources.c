@@ -4,7 +4,7 @@
 /* ADDRESS: GOLD 0x004176f0 */
 /* ADDRESS: GOLDTL 0x00418c60 */
 /* ADDRESS: GOLDDE 0x004169f0 */
-void d3_FreeBuffer6b5d08(void)
+void d3snd_FreeSoundSources(void)
 {
 	if (tp_SoundSources != 0) {
 		m_FreeTracked(tp_SoundSources);

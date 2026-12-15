@@ -2093,7 +2093,7 @@ d3snd_UpdateSoundSources.c.obj : error LNK2001: unresolved external symbol _d3sn
 d3snd_StopAllObjectSounds.c.obj : error LNK2001: unresolved external symbol _d3snd_SourceCount
 d3snd_StopAllObjectSounds.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_InitSources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
-d3_FreeBuffer6b5d08.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
+d3snd_FreeSoundSources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_sound_sources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_UpdateSoundSources.c.obj : error LNK2001: unresolved external symbol _tp_SoundSources
 d3snd_sound_sources.c.obj : error LNK2001: unresolved external symbol _dbl_0_0254
@@ -13857,7 +13857,7 @@ d2_ShowLoadingScreen.c.obj : error LNK2001: unresolved external symbol _str_Misc
 d2_ShowLoadingScreen.c.obj : error LNK2001: unresolved external symbol _str_Misc_Loading_net
 d2_UpdateSceneLoadProgress.c.obj : error LNK2001: unresolved external symbol _d2_SceneLoadProgressLastPct
 main_PreloadSound.c.obj : error LNK2001: unresolved external symbol _main_PreloadedSampleBanks
-d3_FreeTable7e1d60.c.obj : error LNK2001: unresolved external symbol _main_PreloadedSampleBanks
+main_ReleasePreloadedSampleBanks.c.obj : error LNK2001: unresolved external symbol _main_PreloadedSampleBanks
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _gm_RoundSummaryShown
 gm_BeginPlayerTurn.c.obj : error LNK2001: unresolved external symbol _gm_RoundSummaryShown
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _gm_RoundSummaryShown

@@ -4,7 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 void d3snd_Shutdown(void);
-void d3_FreeBuffer6b5d08(void);
+void d3snd_FreeSoundSources(void);
 void d3sndw_Shutdown(void);
 void txt_ReleaseTextBanks(void);
 void ahm_FreeAlchemyPrototypes(void);
@@ -17,13 +17,13 @@ void cm_InitCommandQueuePool(void);
 void main_ShutdownGameModules(void)
 {
 	io_SaveIniSettings();
-	gm_FreeBuffer773d44();
-	d3_FreeTable7e1d60();
+	gm_FreeHeadIconEntries();
+	main_ReleasePreloadedSampleBanks();
 	evt_ShutdownScripts();
 	main_CloseFrameRateTimer();
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_Shutdown();
-		d3_FreeBuffer6b5d08();
+		d3snd_FreeSoundSources();
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_ShutdownDrivers();

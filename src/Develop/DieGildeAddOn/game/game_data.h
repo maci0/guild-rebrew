@@ -868,7 +868,7 @@ int gm_FindNearestWalkableTile(int x, int y, int* out_x, int* out_y);
 int* gm_FindNextMissionSpec(int key, int* previous);
 int gm_FindSlot170Entry(int value);
 int gm_FindStraftatIndex(unsigned int key, int start);
-void gm_FreeBuffer773d44(void);
+void gm_FreeHeadIconEntries(void);
 int gm_FreeGebaeude(unsigned char* o);
 int gm_FreeHistoricalTable(void);
 extern int gm_GameTimeSliceDword;

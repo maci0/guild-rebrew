@@ -6,7 +6,7 @@ void sb_ReleaseSampleBank(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00538010 */
-void d3_FreeTable7e1d60(void)
+void main_ReleasePreloadedSampleBanks(void)
 {
 	int p;
 	for (p = 0x75df20; p < 0x75e120; p += 4) {
@@ -18,7 +18,7 @@ void d3_FreeTable7e1d60(void)
 #else
 /* ADDRESS: GOLDTL 0x0053f8f0 */
 /* ADDRESS: GOLDDE 0x00526400 */
-void d3_FreeTable7e1d60(void)
+void main_ReleasePreloadedSampleBanks(void)
 {
 	int* entry;
 

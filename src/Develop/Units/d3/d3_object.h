@@ -349,7 +349,7 @@ extern int d3_FrameFaceCount;
 extern int d3_FrameVertexCount;
 void d3_FreeEventGfxSlot(int* s);
 void d3_FreeOctreeNodes(void);
-void d3_FreeTable7e1d60(void);
+void main_ReleasePreloadedSampleBanks(void);
 extern float d3_GammaBrightness[3];
 extern float d3_GammaContrast[3];
 extern float d3_GammaExponent[3];

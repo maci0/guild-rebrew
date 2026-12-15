@@ -1008,7 +1008,7 @@ void init_LoadCharacterNames(void)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500a20 */
 /* ADDRESS: GOLDDE 0x004ec190 */
-void gm_FreeBuffer773d44(void)
+void gm_FreeHeadIconEntries(void)
 {
 	if (*(int*) &gm_HeadIconEntries != 0) {
 		m_FreeTracked((void*) *(int*) &gm_HeadIconEntries);
@@ -1019,7 +1019,7 @@ void gm_FreeBuffer773d44(void)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004fdfb0 */
-void gm_FreeBuffer773d44(void)
+void gm_FreeHeadIconEntries(void)
 {
 	int h;
 	h = *(int*) 0x6f1b94;
