@@ -237,7 +237,7 @@ void d2_ShowWeinkellerDialog(void);
 #endif
 
 #ifndef REBREW_SERVER
-int d2_ShowNetworkLoadGame(void);
+int d2_ShowNetworkLoadGame(const char* preview);
 #endif
 
 #ifndef REBREW_SERVER

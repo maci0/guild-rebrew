@@ -108,7 +108,7 @@ extern char str_Gamedata_network_s_SAV[];
 #endif
 
 /* ADDRESS: GOLDDE 0x005c24f0 */
-int d2_ShowNetworkLoadGame(void)
+int d2_ShowNetworkLoadGame(const char* preview)
 {
 	int i;
 	int dlg;
@@ -123,6 +123,8 @@ int d2_ShowNetworkLoadGame(void)
 	Slot slots[16];
 	Rec recs[32];
 	int flag;
+
+	(void) preview;
 
 	wait = main_LoopFlags;
 	dlg = d2_LoadForm(0, 0, s_6acfdc);
