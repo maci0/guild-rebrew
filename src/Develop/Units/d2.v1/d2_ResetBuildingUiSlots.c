@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	int x8;
@@ -8,8 +7,7 @@ typedef struct
 } Pair;
 /* SIZE 0x14 */
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int a[4];
 	int b[4];
@@ -124,11 +122,12 @@ unsigned char _dpad_779c83[53];
 #endif
 
 #ifndef REBREW_GOLD
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 extern int d2_CurrentWindowId;
 extern char* lpObjektePROT;
 #ifndef REBREW_GOLD
@@ -184,10 +183,10 @@ typedef struct {
 	int f16;
 	int f20;
 	char pad18[0x10];
-	int c28;
-	int c2c;
-	int c30;
-	unsigned short c34;
+	int game_time;
+	int game_time_hour;
+	int game_time_slice_dword;
+	unsigned short game_time_tail_word;
 	char flag36;
 	char pad37[0x21];
 	unsigned short id;
@@ -353,10 +352,10 @@ int d2_RunMetalProduktionDialog(char* building)
 								req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4);
 							}
 							m = *(unsigned int*) (building + 1);
-							req.c28 = gm_GameTime;
-							req.c2c = gm_GameTimeHour;
-							req.c30 = gm_GameTimeSliceDword;
-							req.c34 = gm_GameTimeTailWord;
+							req.game_time = gm_GameTime;
+							req.game_time_hour = gm_GameTimeHour;
+							req.game_time_slice_dword = gm_GameTimeSliceDword;
+							req.game_time_tail_word = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (ADDR_779160 + k);
 							req.f12 = m;
 							req.f16 = 0;

@@ -2314,3 +2314,25 @@ seed_params = ["cm_ExMoveObjekt:0"]
 "0x10" = "destination_owner_id"
 "0x14" = "source_owner_id"
 "0x18" = "object_id"
+
+# Inferred packet view: command ID 0x12 dispatches to cm_ExProdObjekt.
+[records.cm_production_order_cmd]
+struct_name = "CM_PRODUCTION_ORDER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_locals = ["cm_SendProdObjekt:buf"]
+seed_params = ["cm_ExProdObjekt:0"]
+
+[records.cm_production_order_cmd.field_records]
+
+[records.cm_production_order_cmd.field_names]
+"0x0" = "command_id"
+"0x10" = "building_id"
+"0x14" = "item_id"
+"0x16" = "amount"
+"0x1a" = "next_entity_id"

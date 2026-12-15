@@ -53,10 +53,10 @@ typedef struct {
 	int f16;
 	int f20;
 	char pad24[0x10];
-	int c28;
-	int c2c;
-	int c30;
-	unsigned short c34;
+	int game_time;
+	int game_time_hour;
+	int game_time_slice_dword;
+	unsigned short game_time_tail_word;
 	char flag36;
 	char pad37[0x21];
 	unsigned short id;
@@ -190,10 +190,10 @@ int d2_RunProductionTradeDialog(char* building)
 								*(unsigned int*) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)]
 									 .entity_id;
 							req.building_entity_id = *(unsigned int*) (building + 1);
-							req.c28 = gm_GameTime;
-							req.c2c = gm_GameTimeHour;
-							req.c30 = gm_GameTimeSliceDword;
-							req.c34 = gm_GameTimeTailWord;
+							req.game_time = gm_GameTime;
+							req.game_time_hour = gm_GameTimeHour;
+							req.game_time_slice_dword = gm_GameTimeSliceDword;
+							req.game_time_tail_word = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (d2_ProductionPanels + k * 0x58);
 							req.building_entity_id_copy = req.building_entity_id;
 							req.f70 = ((OBJECT_INSTANCE*) r)->entity_id.u32;

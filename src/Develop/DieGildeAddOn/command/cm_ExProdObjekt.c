@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -13,6 +14,7 @@ int gm_eval_SlotVoll(char*, int, int);
 /* ADDRESS: GOLDDE 0x004b5c40 */
 int cm_ExProdObjekt(int msg, char* result)
 {
+	CM_PRODUCTION_ORDER_CMD* packet;
 	int quantity;
 	int loop_count;
 	ushort* obj_entry;
@@ -27,11 +29,12 @@ int cm_ExProdObjekt(int msg, char* result)
 	char* recipe_shift;
 	uint recipe_idx;
 
+	packet = (CM_PRODUCTION_ORDER_CMD*) msg;
 	if (nt_ClientSocket != -1) {
-		gm_NextEntityId = *(int*) (msg + 0x1a);
+		gm_NextEntityId = packet->next_entity_id;
 	}
-	quantity = gm_GetFieldByType((char*) msg, *(int*) (msg + 0x10));
-	*(int*) (msg + 0x10) = quantity;
+	quantity = gm_GetFieldByType((char*) msg, packet->building_id);
+	packet->building_id = quantity;
 	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
 	if (quantity == 0) {
 		return 1;
@@ -43,8 +46,8 @@ int cm_ExProdObjekt(int msg, char* result)
 	if (owner == (short*) 0) {
 		return 1;
 	}
-	recipe_idx = *(ushort*) (msg + 0x14);
-	quantity = *(int*) (msg + 0x16);
+	recipe_idx = packet->item_id;
+	quantity = packet->amount;
 	recipe_shift = g_item_def_table + (recipe_idx << 6);
 	recipe_def = recipe_shift + recipe_idx;
 	material_iter = (ushort*) (recipe_def + 0x26);
@@ -65,11 +68,8 @@ int cm_ExProdObjekt(int msg, char* result)
 		material_iter = material_iter + 1;
 	}
 	recipe = recipe_def;
-	production_cap = gm_eval_SlotVoll(
-		(char*) lager,
-		(uint) * (ushort*) (msg + 0x14),
-		(uint) * (ushort*) (recipe_def + 0x36) * quantity
-	);
+	production_cap =
+		gm_eval_SlotVoll((char*) lager, (uint) packet->item_id, (uint) * (ushort*) (recipe_def + 0x36) * quantity);
 	production_cap = production_cap / (int) (uint) * (ushort*) (recipe + 0x36);
 	if (quantity >= production_cap) {
 		quantity = production_cap;
@@ -101,7 +101,7 @@ int cm_ExProdObjekt(int msg, char* result)
 			}
 		}
 	}
-	material_iter = (ushort*) gm_ff_Objekt(lager->children, 1, 0, (uint) * (ushort*) (msg + 0x14));
+	material_iter = (ushort*) gm_ff_Objekt(lager->children, 1, 0, (uint) packet->item_id);
 	recipe = recipe_def;
 	if (material_iter != (ushort*) 0) {
 		*(uint*) (material_iter + 7) = *(int*) (material_iter + 7) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
@@ -109,7 +109,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	else {
 		material_iter = (ushort*) gm_AllocObjekt(
 			lager->entity_id.s32,
-			(uint) * (ushort*) (msg + 0x14),
+			(uint) packet->item_id,
 			(uint) * (ushort*) (recipe_def + 0x36) * quantity
 		);
 		if (material_iter == (ushort*) 0) {
@@ -126,12 +126,12 @@ int cm_ExProdObjekt(int msg, char* result)
 			*(int*) (material_iter + 0xe) = 4;
 		}
 	}
-	production_value = (eval_ObjektPreis2Credits((uint) * (ushort*) (msg + 0x14), 100) * quantity);
+	production_value = (eval_ObjektPreis2Credits((uint) packet->item_id, 100) * quantity);
 	production_cap = gm_EntityAccumulate(lager);
 	if (production_cap != 0) {
 		*(int*) (production_cap + 0x4d) = *(int*) (production_cap + 0x4d) + (int) production_value;
 	}
-	recipe = gm_FindSlotById(gm_ActiveTownIndex, *(ushort*) (msg + 0x14));
+	recipe = gm_FindSlotById(gm_ActiveTownIndex, packet->item_id);
 	if (recipe != (char*) 0) {
 		*(uint*) (recipe + 0x10) = *(int*) (recipe + 0x10) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
 	}
@@ -139,7 +139,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	if (player_entry != 0) {
 		player_entry->f_24 = player_entry->f_24 + (int) production_value;
 	}
-	if ((result != (char*) 0) && ((*result = '\x01', *(int*) (msg + 0x10) != -1))) {
+	if ((result != (char*) 0) && ((*result = '\x01', packet->building_id != -1))) {
 		result[1] = '\x03';
 		*(ushort**) (result + 6) = material_iter;
 	}

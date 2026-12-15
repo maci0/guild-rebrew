@@ -2630,9 +2630,9 @@ int ls_LoadRelationships(void* stream_ctx)
 /* ADDRESS: SERVERDE 0x10012d60 */
 unsigned int ls_ID2Ptr(void)
 {
-	int v1;
-	int v2;
-	int v3;
+	int dynamic_entity;
+	int existing_entity;
+	int static_entity;
 	unsigned char* entity_cursor;
 	int* id_cursor;
 	int i;
@@ -2642,7 +2642,7 @@ unsigned int ls_ID2Ptr(void)
 	void* nxt;
 	unsigned char* rec;
 
-	g_entity_table_end = gm_LookupEntityRecordById(g_entity_table_end);
+	g_entity_table_end = (unsigned short*) gm_LookupEntityRecordById((unsigned int) g_entity_table_end);
 	if (g_entity_table_end == 0) {
 #if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
@@ -2687,7 +2687,12 @@ unsigned int ls_ID2Ptr(void)
 			*(int*) (record_cursor + 0x24) = 0;
 		}
 		if (*(int*) (record_cursor + 6) != -1) {
-			if (!gm_ResolveEntityById(&v1, &v2, &v3, *(int*) (record_cursor + 6))) {
+			if (!gm_ResolveEntityById(
+					(void**) &dynamic_entity,
+					(void**) &existing_entity,
+					(void**) &static_entity,
+					*(int*) (record_cursor + 6)
+				)) {
 #if !defined(REBREW_SERVERDE)
 				LogMessageInternal(
 					"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
@@ -2697,10 +2702,10 @@ unsigned int ls_ID2Ptr(void)
 				);
 #endif
 			}
-			else if (v1 != 0) {
-				node = *(void**) (v1 + 0x5d);
+			else if (dynamic_entity != 0) {
+				node = *(void**) (dynamic_entity + 0x5d);
 				if (node == 0) {
-					*(void**) (v1 + 0x5d) = record_cursor;
+					*(void**) (dynamic_entity + 0x5d) = record_cursor;
 				}
 				else {
 					if (*(void**) ((char*) node + 0x3f) != 0) {
@@ -2713,10 +2718,10 @@ unsigned int ls_ID2Ptr(void)
 					*(void**) ((char*) node + 0x3f) = record_cursor;
 				}
 			}
-			else if (v2 != 0) {
-				node = *(void**) (v2 + 0x14);
+			else if (existing_entity != 0) {
+				node = *(void**) (existing_entity + 0x14);
 				if (node == 0) {
-					*(void**) (v2 + 0x14) = record_cursor;
+					*(void**) (existing_entity + 0x14) = record_cursor;
 				}
 				else {
 					if (*(void**) ((char*) node + 0x3f) != 0) {
@@ -2730,9 +2735,9 @@ unsigned int ls_ID2Ptr(void)
 				}
 			}
 			else {
-				node = *(void**) (v3 + 0x178);
+				node = *(void**) (static_entity + 0x178);
 				if (node == 0) {
-					*(void**) (v3 + 0x178) = record_cursor;
+					*(void**) (static_entity + 0x178) = record_cursor;
 				}
 				else {
 					if (*(void**) ((char*) node + 0x3f) != 0) {
