@@ -1757,7 +1757,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 						return 0;
 					}
 					*(int*) (esi + 0x65) = gv_AllocGraveyardField((unsigned char*) esi);
-					goto label_10012d72;
+					goto load_versioned_entity_tail;
 				}
 				if (load_result == 0) {
 					return 0;
@@ -1775,7 +1775,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 					ahm_info = (int*) m_alloc(0x3c, "AHM_INFO");
 					*(int*) (esi + 0x65) = (int) ahm_info;
 					*ahm_info = neg1;
-					goto label_10012d72;
+					goto load_versioned_entity_tail;
 				}
 				if (load_result == 0) {
 					return 0;
@@ -1787,7 +1787,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 				}
 			}
 
-		label_10012d72:
+		load_versioned_entity_tail:
 			if (ls_FileVersion >= 0x10043) {
 				if (!ls_ReadVfsDataChecked(esi + 0x99, 0x10, 1, stream_ctx)) {
 					return 0;

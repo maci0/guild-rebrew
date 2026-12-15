@@ -3877,11 +3877,11 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 						*(int*) (source_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 				}
 				else {
-					goto LAB_1000def2;
+					goto credit_default_sale_proceeds;
 				}
 			}
 			else {
-			LAB_1000def2:
+			credit_default_sale_proceeds:
 				*(int*) (source_owner_entity + 0xce) =
 					*(int*) (source_owner_entity + 0xce) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 			}
@@ -3952,19 +3952,19 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 				if (*dest_dynamic_entity == 0x1db) {
 					*(int*) (dest_owner_entity + 0xd0) =
 						*(int*) (dest_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
-					goto LAB_1000e0e7;
+					goto write_sale_result;
 				}
 				if (*dest_dynamic_entity == 0x1dc) {
 					*(int*) (dest_owner_entity + 0xd2) =
 						*(int*) (dest_owner_entity + 0xd2) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
-					goto LAB_1000e0e7;
+					goto write_sale_result;
 				}
 			}
 			*(int*) (dest_owner_entity + 0xcc) =
 				*(int*) (dest_owner_entity + 0xcc) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 		}
 	}
-LAB_1000e0e7:
+write_sale_result:
 	if (result != (uchar*) 0) {
 		*result = 1;
 		if (*(int*) (cmd + 0x10) != -1) {
@@ -4221,11 +4221,11 @@ LAB_1000e0e7:
 						*(int*) (source_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 				}
 				else {
-					goto LAB_1000def2;
+					goto credit_default_sale_proceeds;
 				}
 			}
 			else {
-			LAB_1000def2:
+			credit_default_sale_proceeds:
 				*(int*) (source_owner_entity + 0xce) =
 					*(int*) (source_owner_entity + 0xce) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 			}
@@ -4276,19 +4276,19 @@ LAB_1000e0e7:
 				if (*dest_dynamic_entity == 0x1db) {
 					*(int*) (dest_owner_entity + 0xd0) =
 						*(int*) (dest_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
-					goto LAB_1000e0e7;
+					goto notify_local_seller;
 				}
 				if (*dest_dynamic_entity == 0x1dc) {
 					*(int*) (dest_owner_entity + 0xd2) =
 						*(int*) (dest_owner_entity + 0xd2) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
-					goto LAB_1000e0e7;
+					goto notify_local_seller;
 				}
 			}
 			*(int*) (dest_owner_entity + 0xcc) =
 				*(int*) (dest_owner_entity + 0xcc) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 		}
 	}
-LAB_1000e0e7:
+notify_local_seller:
 	if (source_dynamic_entity != (short*) 0 && (*source_dynamic_entity == 0x2a || *source_dynamic_entity == 0x116) &&
 		source_owner_entity != (short*) 0 && *(int*) (cmd + 0x23) != 0 &&
 		*source_owner_entity == (short) gm_LocalPlayerSlot) {
