@@ -107,14 +107,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	char* cp;
 
 	int h;
-	int containerId;
-	int v10;
+	int taunt_sample_bank;
+	int cargo_container_id;
+	int pain_sample_bank;
+	int cargo_container;
 	int slots[3];
 	char ids[12];
 	unsigned char c;
 	unsigned short* sp;
 	int** pp;
-	unsigned char pathbuf[0x10];
+	unsigned char cart_spawn_position[0x10];
 	char buf[0x100];
 	mode = 0xa;
 	if ((((unsigned char*) arg)[0x7c] & 1) != 0) {
@@ -284,12 +286,12 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		e = *(int*) ((int) &cut_AttackerAttackSampleBank);
 		ent = *(int*) ((int) &cut_AttackerOrderSampleBank);
 		*(int*) ((int) &cut_DefenderClickSampleBank) = t;
-		containerId = *(int*) ((int) &cut_AttackerTauntSampleBank);
+		taunt_sample_bank = *(int*) ((int) &cut_AttackerTauntSampleBank);
 		*(int*) ((int) &cut_DefenderAttackSampleBank) = e;
-		v10 = *(int*) ((int) &cut_AttackerPainSampleBank);
+		pain_sample_bank = *(int*) ((int) &cut_AttackerPainSampleBank);
 		*(int*) ((int) &cut_DefenderOrderSampleBank) = ent;
-		*(int*) ((int) &cut_DefenderTauntSampleBank) = containerId;
-		*(int*) ((int) &cut_DefenderPainSampleBank) = v10;
+		*(int*) ((int) &cut_DefenderTauntSampleBank) = taunt_sample_bank;
+		*(int*) ((int) &cut_DefenderPainSampleBank) = pain_sample_bank;
 	}
 	*(int*) ((int) &cut_BootMarkerModel) = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
 	if (cur == 0) {
@@ -380,16 +382,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					*p = -1;
 				}
 				else {
-					containerId = *(int*) (ent + 0x14);
-					v10 = gm_QueryEntities(containerId, 1, 0, 0x1dd);
+					cargo_container_id = *(int*) (ent + 0x14);
+					cargo_container = gm_QueryEntities(cargo_container_id, 1, 0, 0x1dd);
 					n = 0;
-					m = gm_QueryEntities(((OBJECT_INSTANCE*) v10)->children, 1, 5, containerId);
+					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5, cargo_container_id);
 					while (n < 3 && m != 0) {
 						slots[n] = m;
 						n++;
 						m = gm_NextEntityQueryMatch();
 					}
-					d3_TransformPoint(h, h + 0x4c, pathbuf);
+					d3_TransformPoint(h, h + 0x4c, cart_spawn_position);
 					if (*(short*) ent == 0x134) {
 						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", d3_GroupsPath);
 					}
@@ -400,7 +402,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
 					}
 					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
-					d3_SetNodePosition(e, pathbuf);
+					d3_SetNodePosition(e, cart_spawn_position);
 					*(int*) (e + 0x204) = ent;
 					cp = ids;
 					for (k = 0; k < 3; k++, cp++) {
