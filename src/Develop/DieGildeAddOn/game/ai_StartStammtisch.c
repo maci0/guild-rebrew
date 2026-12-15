@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
-
 #pragma pack(1)
 typedef struct Rec {
 	unsigned char type;
@@ -15,10 +14,10 @@ typedef struct Rec {
 #pragma pack()
 
 typedef struct Act {
-	unsigned char code;
+	unsigned char record_type;
 	char pad[3];
-	int a;
-	int b;
+	int entity_id;
+	int operation_code;
 } Act;
 /* SIZE 0xc */
 
@@ -111,22 +110,22 @@ int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Ac
 			p++;
 		}
 		if (cnt == 0 && gm_RandomMod(4) == 0) {
-			out->code = 4;
-			out->a = cand[sel]->id;
-			out->b = 0x6c656176;
+			out->record_type = 4;
+			out->entity_id = cand[sel]->id;
+			out->operation_code = 0x6c656176;
 			return 0x35;
 		}
 		sum = sum / (float) (cnt * 100);
 		if (sum > 0.666f) {
 			if (gm_RandomFloat01() + 0.166667f < sum) {
-				out->code = 4;
-				out->a = cand[sel]->id;
-				out->b = 0x6c656176;
+				out->record_type = 4;
+				out->entity_id = cand[sel]->id;
+				out->operation_code = 0x6c656176;
 				return 0x35;
 			}
-			out->code = 0;
-			out->a = -1;
-			out->b = 0x6e6f6f70;
+			out->record_type = 0;
+			out->entity_id = -1;
+			out->operation_code = 0x6e6f6f70;
 			return 0x35;
 		}
 		return 0;
@@ -146,17 +145,17 @@ int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Ac
 		return 0;
 	}
 	if (gm_RandomFloat01() > 0.75f) {
-		out->code = 4;
-		out->a = cand[sel]->id;
-		out->b = 0x6a6f696e;
-		out2->code = 0x12;
-		out2->a = gm_EntityIdField[cand[sel]->owner * 135];
-		out2->b = 0;
+		out->record_type = 4;
+		out->entity_id = cand[sel]->id;
+		out->operation_code = 0x6a6f696e;
+		out2->record_type = 0x12;
+		out2->entity_id = gm_EntityIdField[cand[sel]->owner * 135];
+		out2->operation_code = 0;
 		return 0x35;
 	}
 noop:
-	out->code = 0;
-	out->a = -1;
-	out->b = 0x6e6f6f70;
+	out->record_type = 0;
+	out->entity_id = -1;
+	out->operation_code = 0x6e6f6f70;
 	return 0x35;
 }

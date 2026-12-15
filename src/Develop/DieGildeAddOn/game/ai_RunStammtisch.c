@@ -1,7 +1,7 @@
 typedef struct Small3i {
-	int code;
-	int a;
-	int b;
+	int operation_code;
+	int actor_entity_id;
+	int meeting_entity_id;
 } Small3i;
 /* SIZE 0xc */
 
@@ -19,9 +19,9 @@ int ai_RunStammtisch(char* actor, char* request)
 	Small3i msg;
 
 	if (*(int*) (request + 8) == 0x6a6f696e) {
-		msg.code = *(int*) (request + 8);
-		msg.a = *(int*) (actor + 4);
-		msg.b = *(int*) (request + 4);
+		msg.operation_code = *(int*) (request + 8);
+		msg.actor_entity_id = *(int*) (actor + 4);
+		msg.meeting_entity_id = *(int*) (request + 4);
 		cm_SendLogAction(str_stammtisch_join_AI_Plr);
 		cm_RequestJoinLeaveElection(&msg);
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x2000000, 0);
@@ -29,9 +29,9 @@ int ai_RunStammtisch(char* actor, char* request)
 		return 0x35;
 	}
 	if (*(int*) (request + 8) == 0x6c656176) {
-		msg.code = *(int*) (request + 8);
-		msg.a = *(int*) (actor + 4);
-		msg.b = *(int*) (request + 4);
+		msg.operation_code = *(int*) (request + 8);
+		msg.actor_entity_id = *(int*) (actor + 4);
+		msg.meeting_entity_id = *(int*) (request + 4);
 		cm_SendLogAction(str_stammtisch_leave_AI_Plr);
 		cm_RequestJoinLeaveElection(&msg);
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x2000000, 0);

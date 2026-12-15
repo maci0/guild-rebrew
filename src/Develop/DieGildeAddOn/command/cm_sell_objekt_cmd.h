@@ -6,7 +6,7 @@
 /* SIZE 0x27 */
 typedef struct CM_SELL_OBJEKT_CMD {
 	unsigned char pad_0[0x8]; /* +0x000 */
-	int f_8;                  /* +0x008 */
+	int command_tick;         /* +0x008 */
 	unsigned char pad_c[0x4]; /* +0x00c */
 	int target_owner_id;      /* +0x010 */
 	int source_owner_id;      /* +0x014 */

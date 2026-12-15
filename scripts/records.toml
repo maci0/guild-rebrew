@@ -1322,6 +1322,7 @@ seed_params = [
 [records.cm_sell_objekt_cmd.field_records]
 
 [records.cm_sell_objekt_cmd.field_names]
+"0x8" = "command_tick"
 "0x10" = "target_owner_id"
 "0x14" = "source_owner_id"
 "0x18" = "item_id"
