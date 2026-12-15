@@ -1473,41 +1473,41 @@ void gm_CleanupObjectEntities(void);
 /* ADDRESS: GOLD 0x0051d400 */
 /* ADDRESS: GOLDDE 0x0050b660 */
 /* ADDRESS: SERVERDE 0x10011500 */
-int ls_LoadExistingEntities(void* arg1)
+int ls_LoadExistingEntities(void* stream_ctx)
 {
 	int count;
 	int i;
 	unsigned char* record_cursor;
 
 	gm_CleanupObjectEntities();
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, arg1)) {
+	if (!ls_ReadVfsDataChecked(&count, 4, 1, stream_ctx)) {
 		return 0;
 	}
 	for (i = 0; i < count; i++) {
 		record_cursor = (unsigned char*) g_query_base + i * 0x43;
-		if (!ls_ReadVfsDataChecked(record_cursor, 2, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor, 2, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 2, 4, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor + 2, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 6, 4, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor + 6, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0xa, 4, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor + 0xa, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0xe, 4, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor + 0xe, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0x12, 1, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor + 0x12, 1, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(record_cursor + 0x13, 1, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor + 0x13, 1, 1, stream_ctx)) {
 			return 0;
 		}
 		record_cursor += 0x1c;
-		if (!ls_ReadVfsDataChecked(record_cursor, 0x1f, 1, arg1)) {
+		if (!ls_ReadVfsDataChecked(record_cursor, 0x1f, 1, stream_ctx)) {
 			return 0;
 		}
 	}

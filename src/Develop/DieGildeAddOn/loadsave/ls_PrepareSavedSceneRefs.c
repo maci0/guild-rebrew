@@ -6,7 +6,7 @@ extern unsigned char* lpGebaeudeINST;
 struct LS_SAVED_SCENE_REF {
 	char reference_kind;
 	char pad[4];
-	char* reference;
+	char* reference_value;
 	char pad2;
 };
 #pragma pack()
@@ -39,21 +39,22 @@ void ls_PrepareSavedSceneRefs(void)
 	}
 	d3_SelectSceneContext(savedContextIndex, 1);
 	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
-		if (ls_SavedSceneRefs[referenceIndex].reference != 0) {
+		if (ls_SavedSceneRefs[referenceIndex].reference_value != 0) {
 			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 1) {
-				ls_SavedSceneRefs[referenceIndex].reference =
-					*(char**) (ls_SavedSceneRefs[referenceIndex].reference + 4);
+				ls_SavedSceneRefs[referenceIndex].reference_value =
+					*(char**) (ls_SavedSceneRefs[referenceIndex].reference_value + 4);
 			}
 			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 3) {
-				ls_SavedSceneRefs[referenceIndex].reference =
-					*(char**) (ls_SavedSceneRefs[referenceIndex].reference + 2);
+				ls_SavedSceneRefs[referenceIndex].reference_value =
+					*(char**) (ls_SavedSceneRefs[referenceIndex].reference_value + 2);
 			}
 			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 2) {
-				ls_SavedSceneRefs[referenceIndex].reference =
-					*(char**) (ls_SavedSceneRefs[referenceIndex].reference + 1);
+				ls_SavedSceneRefs[referenceIndex].reference_value =
+					*(char**) (ls_SavedSceneRefs[referenceIndex].reference_value + 1);
 			}
 			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 9) {
-				ls_SavedSceneRefs[referenceIndex].reference = *(char**) ls_SavedSceneRefs[referenceIndex].reference;
+				ls_SavedSceneRefs[referenceIndex].reference_value =
+					*(char**) ls_SavedSceneRefs[referenceIndex].reference_value;
 			}
 		}
 	}

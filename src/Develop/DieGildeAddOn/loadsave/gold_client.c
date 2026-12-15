@@ -3,9 +3,9 @@ extern unsigned char* lpGebaeudeINST;
 
 #pragma pack(1)
 struct SAVED_SCENE_REF {
-	char type;
+	char reference_kind;
 	char pad[4];
-	int ref;
+	int reference_value;
 	char pad2;
 };
 #pragma pack()
@@ -39,18 +39,18 @@ void ls_ResolveSavedSceneRefs(void)
 	}
 	d3_SelectSceneContext(save, 1);
 	for (i = 0; i < 0x8000; i++) {
-		if (ls_SavedSceneRefs[i].ref != 0) {
-			if (ls_SavedSceneRefs[i].type == 1) {
-				ls_SavedSceneRefs[i].ref = gm_LookupEntityRecordById(ls_SavedSceneRefs[i].ref);
+		if (ls_SavedSceneRefs[i].reference_value != 0) {
+			if (ls_SavedSceneRefs[i].reference_kind == 1) {
+				ls_SavedSceneRefs[i].reference_value = gm_LookupEntityRecordById(ls_SavedSceneRefs[i].reference_value);
 			}
-			if (ls_SavedSceneRefs[i].type == 3) {
-				ls_SavedSceneRefs[i].ref = gm_FindRecordById(ls_SavedSceneRefs[i].ref);
+			if (ls_SavedSceneRefs[i].reference_kind == 3) {
+				ls_SavedSceneRefs[i].reference_value = gm_FindRecordById(ls_SavedSceneRefs[i].reference_value);
 			}
-			if (ls_SavedSceneRefs[i].type == 2) {
-				ls_SavedSceneRefs[i].ref = gm_SearchTable67(ls_SavedSceneRefs[i].ref);
+			if (ls_SavedSceneRefs[i].reference_kind == 2) {
+				ls_SavedSceneRefs[i].reference_value = gm_SearchTable67(ls_SavedSceneRefs[i].reference_value);
 			}
-			if (ls_SavedSceneRefs[i].type == 9) {
-				ls_SavedSceneRefs[i].ref = cut_FindCutsceneById(ls_SavedSceneRefs[i].ref);
+			if (ls_SavedSceneRefs[i].reference_kind == 9) {
+				ls_SavedSceneRefs[i].reference_value = cut_FindCutsceneById(ls_SavedSceneRefs[i].reference_value);
 			}
 		}
 	}
@@ -67,7 +67,8 @@ int ls_SaveSceneWithBuildingIds(int a)
 	d3_SelectSceneContext(0, 1);
 	for (i = 0; i < 0x100; i++) {
 		if (((char*) lpGebaeudeINST)[i * 0xa9] != 0 && *(char**) ((char*) lpGebaeudeINST + i * 0xa9 + 0x61) != 0) {
-			*(int*) (*(char**) ((char*) lpGebaeudeINST + i * 0xa9 + 0x61) + 0x200) = *(int*) ((char*) lpGebaeudeINST + i * 0xa9 + 1);
+			*(int*) (*(char**) ((char*) lpGebaeudeINST + i * 0xa9 + 0x61) + 0x200) =
+				*(int*) ((char*) lpGebaeudeINST + i * 0xa9 + 1);
 		}
 	}
 	d3_WriteSceneFile(0, a);
