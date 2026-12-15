@@ -69,26 +69,26 @@ typedef struct B {
 } B;
 #endif
 
-typedef struct A {
+typedef struct D3_MESH_HEIGHT_BOUNDS {
 	char pad0[0x10];
-	float f10;
-	float f14;
+	float loAligned;
+	float hiAligned;
 	char pad1[0x40];
-	float f58;
+	float minX;
 	char pad2[4];
-	float f60;
+	float minZ;
 	char pad3[4];
-	float f68;
-	float f6c;
-	float f70;
-} A;
+	float maxX;
+	float maxY;
+	float maxZ;
+} D3_MESH_HEIGHT_BOUNDS;
 
 #if defined(REBREW_GOLD)
 void d3_UpdateObjectLodMesh(void*);
 void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00412800 */
-int d3_AccumulateMeshHeightRange(A* bounds, B* b)
+int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
 {
 	int no_eligible_mesh;
 	int i;
@@ -124,18 +124,18 @@ int d3_AccumulateMeshHeightRange(A* bounds, B* b)
 			mesh_max.y = MAX(mesh_max.y, vertex->y);
 			mesh_max.z = MAX(mesh_max.z, vertex->z);
 		}
-		if (mesh_min.x < bounds->f68 && bounds->f58 < mesh_max.x && bounds->f6c > mesh_min.y &&
-			bounds->f70 > mesh_min.z && bounds->f60 < mesh_max.z) {
+		if (mesh_min.x < bounds->maxX && bounds->minX < mesh_max.x && bounds->maxY > mesh_min.y &&
+			bounds->maxZ > mesh_min.z && bounds->minZ < mesh_max.z) {
 			triangle = *(char**) (mesh + 4);
 			for (i = 0; i < *(int*) ((char*) b->kontext + 0xc); triangle += 0x28, i++) {
 				points = (float**) triangle;
-				if (d3_TestTriangleBoxOverlap(points, &bounds->f58, &bounds->f68)) {
-					bounds->f10 = MIN(bounds->f10, points[0][1]);
-					bounds->f10 = MIN(bounds->f10, points[1][1]);
-					bounds->f10 = MIN(bounds->f10, points[2][1]);
-					bounds->f14 = MAX(bounds->f14, points[0][1]);
-					bounds->f14 = MAX(bounds->f14, points[1][1]);
-					bounds->f14 = MAX(bounds->f14, points[2][1]);
+				if (d3_TestTriangleBoxOverlap(points, &bounds->minX, &bounds->maxX)) {
+					bounds->loAligned = MIN(bounds->loAligned, points[0][1]);
+					bounds->loAligned = MIN(bounds->loAligned, points[1][1]);
+					bounds->loAligned = MIN(bounds->loAligned, points[2][1]);
+					bounds->hiAligned = MAX(bounds->hiAligned, points[0][1]);
+					bounds->hiAligned = MAX(bounds->hiAligned, points[1][1]);
+					bounds->hiAligned = MAX(bounds->hiAligned, points[2][1]);
 				}
 			}
 		}
@@ -149,7 +149,7 @@ int d3_AccumulateMeshHeightRange(A* bounds, B* b)
 #else
 /* ADDRESS: GOLDTL 0x00413fb0 */
 /* ADDRESS: GOLDDE 0x00412560 */
-int d3_AccumulateMeshHeightRange(A* bounds, B* b)
+int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, B* b)
 {
 	int no_eligible_mesh;
 	int i;
@@ -186,8 +186,8 @@ int d3_AccumulateMeshHeightRange(A* bounds, B* b)
 			mesh_max.z = MAX(mesh_max.z, vertex->z);
 			vertex++;
 		}
-		if (mesh_min.x < bounds->f68 && bounds->f58 < mesh_max.x && bounds->f6c > mesh_min.y &&
-			bounds->f70 > mesh_min.z && bounds->f60 < mesh_max.z) {
+		if (mesh_min.x < bounds->maxX && bounds->minX < mesh_max.x && bounds->maxY > mesh_min.y &&
+			bounds->maxZ > mesh_min.z && bounds->minZ < mesh_max.z) {
 			mesh_interface = b->obj->itf;
 			transformed_vertices = m_alloc(mesh_interface->count, "!d3t:Vertices");
 			for (i = 0; i < mesh_interface->count; i++) {
@@ -208,15 +208,20 @@ int d3_AccumulateMeshHeightRange(A* bounds, B* b)
 						(float*) point,
 						&transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3],
 						&transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3],
-						&bounds->f58,
-						&bounds->f68
+						&bounds->minX,
+						&bounds->maxX
 					)) {
-					bounds->f10 = MIN(bounds->f10, point->y);
-					bounds->f10 = MIN(bounds->f10, transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3 + 1]);
-					bounds->f10 = MIN(bounds->f10, transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3 + 1]);
-					bounds->f14 = MAX(bounds->f14, transformed_vertices[mesh_interface->idx[i * 3 + 0] * 3 + 1]);
-					bounds->f14 = MAX(bounds->f14, transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3 + 1]);
-					bounds->f14 = MAX(bounds->f14, transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3 + 1]);
+					bounds->loAligned = MIN(bounds->loAligned, point->y);
+					bounds->loAligned =
+						MIN(bounds->loAligned, transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3 + 1]);
+					bounds->loAligned =
+						MIN(bounds->loAligned, transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3 + 1]);
+					bounds->hiAligned =
+						MAX(bounds->hiAligned, transformed_vertices[mesh_interface->idx[i * 3 + 0] * 3 + 1]);
+					bounds->hiAligned =
+						MAX(bounds->hiAligned, transformed_vertices[mesh_interface->idx[i * 3 + 1] * 3 + 1]);
+					bounds->hiAligned =
+						MAX(bounds->hiAligned, transformed_vertices[mesh_interface->idx[i * 3 + 2] * 3 + 1]);
 				}
 			}
 			m_FreeTracked(transformed_vertices);
