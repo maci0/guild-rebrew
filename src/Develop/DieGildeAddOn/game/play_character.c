@@ -1,27 +1,23 @@
-#include "Develop/DieGildeAddOn/game/ch_script.h"
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
-#include "Develop/DieGildeAddOn/game/evt_script_record.h"
-
-#include "Develop/Units/Msx/client_sound.h"
+#include "Develop/DieGildeAddOn/game/ch_script.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
-void evt_LogScriptError(char*, int, const char*);
-EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
+#include "Develop/Units/Msx/client_sound.h"
 
+#include <string.h>
+char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
 
 void ch_RunAnimationScript();
 
-#include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD
 #define VA_40D130 0x40c210
 #else
 #define VA_40D130 0x40d130
 #endif
-
 
 #ifdef REBREW_GOLD
 #define VA_40CFB0 0x40c090
@@ -31,13 +27,11 @@ void ch_RunAnimationScript();
 #define VA_40CFF0 0x40cff0
 #endif
 
-
 #ifdef REBREW_GOLD
 #define VA_40CEE0 0x40bfc0
 #else
 #define VA_40CEE0 0x40cee0
 #endif
-
 
 /* PlayCharacterAniSound(): queues a character animation task with a sound;
  * the calling script waits for it when it blocks. */
@@ -48,23 +42,28 @@ int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level
 {
 	char* task;
 
-	if (evt_WaitingScriptTask != 0 && *(int (**)()) (evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniSound) {
+	if (evt_WaitingScriptTask != 0 &&
+		*(int (**)())(evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniSound) {
 		if (*(int*) (*ch + 0x128) != 0) {
-			*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniSound;
+			*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniSound;
 		}
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "PlayCharacterAniSound(): invalid character");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
+			"PlayCharacterAniSound(): invalid character"
+		);
 		return 1;
 	}
-	task = ch_CreateQueuedAction(*ch, (void (*)())PlayEntitySound, *level, 0x2e, *kind);
+	task = ch_CreateQueuedAction(*ch, (void (*)()) PlayEntitySound, *level, 0x2e, *kind);
 	if (task != 0) {
 		strcpy(task + 0xf0, *ani);
 		strcpy(task + 0x130, *sound);
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniSound;
+		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniSound;
 	}
 	return 0;
 }
@@ -79,7 +78,7 @@ void ch_RunAnimationScript(char* task)
 
 	script = evt_LoadGfxScript(task + 0x90);
 	if (script != 0) {
-		evt_RunScript((char *) script);
+		evt_RunScript((char*) script);
 		script->f_104 = *(int*) (task + 0x17c);
 	}
 }
@@ -93,20 +92,29 @@ int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* l
 {
 	char* task;
 
-	if (evt_WaitingScriptTask != 0 && *(int (**)()) (evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniScript) {
+	if (evt_WaitingScriptTask != 0 &&
+		*(int (**)())(evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniScript) {
 		if (*(int*) (*ch + 0x128) != 0) {
-			*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScript;
+			*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScript;
 		}
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "PlayCharacterAniScript(): invalid character");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
+			"PlayCharacterAniScript(): invalid character"
+		);
 		return 1;
 	}
 	task = ch_CreateQueuedAction(*ch, ch_RunAnimationScript, *level, 0x2e, *kind);
 	if (task != 0) {
 		if (strlen(*script) >= 0x5f) {
-			evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "PlayCharacterAniScript(): script name too long");
+			evt_LogScriptError(
+				evt_CurrentScript,
+				*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
+				"PlayCharacterAniScript(): script name too long"
+			);
 			return 1;
 		}
 		strncpy(task + 0xf0, *script, 0x3f);
@@ -114,7 +122,7 @@ int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* l
 		((CH_ACTION_RECORD*) task)->f_17c.s32 = evt_ActiveContextId;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScript;
+		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScript;
 	}
 	return 0;
 }
@@ -128,14 +136,19 @@ int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char
 {
 	char* task;
 
-	if (evt_WaitingScriptTask != 0 && *(int (**)()) (evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniScriptInt) {
+	if (evt_WaitingScriptTask != 0 &&
+		*(int (**)())(evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniScriptInt) {
 		if (*(int*) (*ch + 0x128) != 0) {
-			*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScriptInt;
+			*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScriptInt;
 		}
 		return 0;
 	}
 	if (*ch == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "PlayCharacterAniScriptInt(): invalid character");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),
+			"PlayCharacterAniScriptInt(): invalid character"
+		);
 		return 1;
 	}
 	task = ch_CreateQueuedAction(*ch, ch_RunQueuedAniScript, *level, 0x2e, *kind);
@@ -150,7 +163,7 @@ int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char
 		((CH_ACTION_RECORD*) task)->f_180.s32 = *param;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScriptInt;
+		*(int (**)())(evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScriptInt;
 	}
 	return 0;
 }

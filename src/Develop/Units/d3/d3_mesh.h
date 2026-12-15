@@ -38,9 +38,9 @@ typedef struct D3_MESH {
 	void* f_288;                 /* +0x288 */
 	void* f_28c;                 /* +0x28c */
 	unsigned char pad_290[0x4];  /* +0x290 */
-	void* f_294;                 /* +0x294 */
+	void* vertexIdPairs;         /* +0x294 */
 	void* f_298;                 /* +0x298 */
-	void* f_29c;                 /* +0x29c */
+	void* cellVertexCounts;      /* +0x29c */
 	char f_2a0;                  /* +0x2a0 */
 	unsigned char flags;         /* +0x2a1 */
 	unsigned char pad_2a2[0x2];  /* +0x2a2 */

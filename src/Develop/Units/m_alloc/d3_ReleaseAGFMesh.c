@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 struct D3_MESH_COM_IFACE;
 
@@ -62,12 +63,12 @@ void d3_ReleaseAGFMesh(char* e)
 			d3_LastReleaseRefCount = (*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
 			*(int*) (e + 0x268) = 0;
 		}
-		m_FreeTracked(*(void**) (e + 0x294));
-		*(int*) (e + 0x294) = 0;
+		m_FreeTracked(((D3_MESH*) e)->vertexIdPairs);
+		((D3_MESH*) e)->vertexIdPairs = 0;
 		m_FreeTracked(*(void**) (e + 0x298));
 		*(int*) (e + 0x298) = 0;
-		m_FreeTracked(*(void**) (e + 0x29c));
-		*(int*) (e + 0x29c) = 0;
+		m_FreeTracked(((D3_MESH*) e)->cellVertexCounts);
+		((D3_MESH*) e)->cellVertexCounts = 0;
 	}
 	m_FreeTracked(e);
 }

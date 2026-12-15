@@ -1,27 +1,28 @@
 extern char evt_CurrentScript[];
 #include "Develop/DieGildeAddOn/game/ch_script.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 int d3_FindSceneObject(int, int, int, int);
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040cd00 */
 int CharacterSitting(char** object)
 {
-    unsigned char* p;
+	unsigned char* p;
 
-    p = (unsigned char*) *object;
-    if (p == 0) {
-        evt_LogScriptError(*(void**) &evt_CurrentScript,
-            *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
-            "CharacterSitting(): invalid character");
-        return 0;
-    }
-    if ((p[0x8c] >> 4) & 1) {
-        return 1;
-    }
-    return 0;
+	p = (unsigned char*) *object;
+	if (p == 0) {
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
+			*(int*) &(((EVT_SCRIPT_RECORD*) ((char*) *(void**) &evt_CurrentScript))->skript_text_zeiger.p),
+			"CharacterSitting(): invalid character"
+		);
+		return 0;
+	}
+	if ((p[0x8c] >> 4) & 1) {
+		return 1;
+	}
+	return 0;
 }
-
-
 
 /* ADDRESS: GOLDDE 0x0040cd40 */
 /* ADDRESS: GOLD 0x0040d010 */
@@ -31,7 +32,11 @@ int GetCharacterSubObjectHandle(char** character, int* selector)
 
 	p = *character;
 	if (p == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "GetCharacterSubObjectHandle(): invalid character");
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
+			*(int*) &(((EVT_SCRIPT_RECORD*) ((char*) *(void**) &evt_CurrentScript))->skript_text_zeiger.p),
+			"GetCharacterSubObjectHandle(): invalid character"
+		);
 		return 0;
 	}
 	return d3_FindSceneObject(*(int*) (p + 0x34), 0x140, 0, *selector);

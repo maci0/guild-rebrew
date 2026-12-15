@@ -29,6 +29,8 @@
  * runs before the argument pop, so it is [esp+0x68] there); `first` holds it.
  */
 
+#include "Develop/Units/d3/d3_mesh.h"
+
 extern float flt_0_007843138;
 extern float flt_128_0;
 #if defined(REBREW_GOLDDE)
@@ -36,13 +38,13 @@ extern float flt_128_0;
 #define F_STEP_K flt_0_007843138
 #else
 #define F_STEP_BIAS (*(float*) 0x662a7c)
-#define F_STEP_K    (*(float*) 0x662c78)
+#define F_STEP_K (*(float*) 0x662c78)
 #endif
 
-#define LAYER_BASE   0x32c
+#define LAYER_BASE 0x32c
 #define LAYER_STRIDE 0x7c
-#define REC_STRIDE   0xc0
-#define CELL_STRIDE  3
+#define REC_STRIDE 0xc0
+#define CELL_STRIDE 3
 #define VERTEX_STRIDE 0x20
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -51,11 +53,11 @@ extern float flt_128_0;
 /* 0xc0-byte frame record: two 3-float vectors plus two byte-grid taps. */
 typedef struct Rec {
 	unsigned char pad00[0x08];
-	float b[3];		/* +0x08 */
-	float a[3];		/* +0x14 */
+	float b[3]; /* +0x08 */
+	float a[3]; /* +0x14 */
 	unsigned char pad20[0x94];
-	unsigned char* p0;	/* +0xb4 */
-	unsigned char* p1;	/* +0xb8 */
+	unsigned char* p0; /* +0xb4 */
+	unsigned char* p1; /* +0xb8 */
 	unsigned char padbc[4];
 } Rec;
 
@@ -73,7 +75,7 @@ void d3_CalcMorphFrameWeights(unsigned char* blend, float* w1, float* w0);
 void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float* bounds)
 {
 	unsigned char* first;
-	unsigned char* layout;
+	D3_MESH* layout;
 	int* ids;
 	unsigned char* layer;
 	Rec* r0;
@@ -97,8 +99,8 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	float t6, t7, t8, t9, t10, t11;
 
 	first = (unsigned char*) d3_SelectBaseMorphSlot(entity);
-	layout = (unsigned char*) *(int*) ((unsigned char*) entity + 0x318);
-	ids = (int*) *(int*) (layout + 0x294);
+	layout = (D3_MESH*) *(int*) ((unsigned char*) entity + 0x318);
+	ids = (int*) layout->vertexIdPairs;
 	count = 1;
 	layer = (unsigned char*) entity + LAYER_BASE;
 	layers = 3;
@@ -189,19 +191,19 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			*p0 = (float) tapA[2][1][o] * wA[2][1][0] + (float) tapA[1][0][o] * wA[1][0][0] +
 				  (float) tapA[0][0][o] * wA[0][0][0] + (float) tapA[0][1][o] * wA[0][1][0] +
 				  (float) tapA[2][0][o] * wA[2][0][0] + (float) tapA[1][1][o] * wA[1][1][0] +
-				  ((float*) *(int*) (layout + 0x27c))[o] + wC[2][1][0] + wC[2][0][0] + wC[1][1][0] + wC[1][0][0] +
+				  ((float*) layout->vertexPositions)[o] + wC[2][1][0] + wC[2][0][0] + wC[1][1][0] + wC[1][0][0] +
 				  wC[0][1][0] + wC[0][0][0];
 			p1 = &v->f[1];
 			*p1 = (float) tapA[2][1][o1] * wA[2][1][1] + (float) tapA[1][0][o1] * wA[1][0][1] +
 				  (float) tapA[0][0][o1] * wA[0][0][1] + (float) tapA[0][1][o1] * wA[0][1][1] +
 				  (float) tapA[2][0][o1] * wA[2][0][1] + (float) tapA[1][1][o1] * wA[1][1][1] +
-				  ((float*) *(int*) (layout + 0x27c))[o1] + wC[2][1][1] + wC[2][0][1] + wC[1][1][1] + wC[1][0][1] +
+				  ((float*) layout->vertexPositions)[o1] + wC[2][1][1] + wC[2][0][1] + wC[1][1][1] + wC[1][0][1] +
 				  wC[0][1][1] + wC[0][0][1];
 			p2 = &v->f[2];
 			*p2 = (float) tapA[2][1][o2] * wA[2][1][2] + (float) tapA[1][0][o2] * wA[1][0][2] +
 				  (float) tapA[0][0][o2] * wA[0][0][2] + (float) tapA[0][1][o2] * wA[0][1][2] +
 				  (float) tapA[2][0][o2] * wA[2][0][2] + (float) tapA[1][1][o2] * wA[1][1][2] +
-				  ((float*) *(int*) (layout + 0x27c))[o2] + wC[2][1][2] + wC[2][0][2] + wC[1][1][2] + wC[1][0][2] +
+				  ((float*) layout->vertexPositions)[o2] + wC[2][1][2] + wC[2][0][2] + wC[1][1][2] + wC[1][0][2] +
 				  wC[0][1][2] + wC[0][0][2];
 			p3 = &v->f[3];
 			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] + ((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) *
@@ -246,15 +248,15 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			p0 = &v->f[0];
 			*p0 = (float) tapA[1][1][o] * wA[1][1][0] + (float) tapA[1][0][o] * wA[1][0][0] +
 				  (float) tapA[0][1][o] * wA[0][1][0] + (float) tapA[0][0][o] * wA[0][0][0] +
-				  ((float*) *(int*) (layout + 0x27c))[o] + wC[1][1][0] + wC[1][0][0] + wC[0][1][0] + wC[0][0][0];
+				  ((float*) layout->vertexPositions)[o] + wC[1][1][0] + wC[1][0][0] + wC[0][1][0] + wC[0][0][0];
 			p1 = &v->f[1];
 			*p1 = (float) tapA[1][1][o1] * wA[1][1][1] + (float) tapA[1][0][o1] * wA[1][0][1] +
 				  (float) tapA[0][1][o1] * wA[0][1][1] + (float) tapA[0][0][o1] * wA[0][0][1] +
-				  ((float*) *(int*) (layout + 0x27c))[o1] + wC[1][1][1] + wC[1][0][1] + wC[0][1][1] + wC[0][0][1];
+				  ((float*) layout->vertexPositions)[o1] + wC[1][1][1] + wC[1][0][1] + wC[0][1][1] + wC[0][0][1];
 			p2 = &v->f[2];
 			*p2 = (float) tapA[1][1][o2] * wA[1][1][2] + (float) tapA[1][0][o2] * wA[1][0][2] +
 				  (float) tapA[0][1][o2] * wA[0][1][2] + (float) tapA[0][0][o2] * wA[0][0][2] +
-				  ((float*) *(int*) (layout + 0x27c))[o2] + wC[1][1][2] + wC[1][0][2] + wC[0][1][2] + wC[0][0][2];
+				  ((float*) layout->vertexPositions)[o2] + wC[1][1][2] + wC[1][0][2] + wC[0][1][2] + wC[0][0][2];
 			p3 = &v->f[3];
 			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] + ((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) *
 				  F_STEP_K;
@@ -297,13 +299,13 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			o1 = o + 1;
 			p0 = &v->f[0];
 			*p0 = (float) tapA[0][1][o] * wA[0][1][0] + (float) tapA[0][0][o] * wA[0][0][0] +
-				  ((float*) *(int*) (layout + 0x27c))[o] + wC[0][1][0] + wC[0][0][0];
+				  ((float*) layout->vertexPositions)[o] + wC[0][1][0] + wC[0][0][0];
 			p1 = &v->f[1];
 			*p1 = (float) tapA[0][1][o1] * wA[0][1][1] + (float) tapA[0][0][o1] * wA[0][0][1] +
-				  ((float*) *(int*) (layout + 0x27c))[o1] + wC[0][1][1] + wC[0][0][1];
+				  ((float*) layout->vertexPositions)[o1] + wC[0][1][1] + wC[0][0][1];
 			p2 = &v->f[2];
 			*p2 = (float) tapA[0][1][o2] * wA[0][1][2] + (float) tapA[0][0][o2] * wA[0][0][2] +
-				  ((float*) *(int*) (layout + 0x27c))[o2] + wC[0][1][2] + wC[0][0][2];
+				  ((float*) layout->vertexPositions)[o2] + wC[0][1][2] + wC[0][0][2];
 			p3 = &v->f[3];
 			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] + ((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) *
 				  F_STEP_K;
