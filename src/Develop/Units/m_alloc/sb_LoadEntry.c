@@ -11,50 +11,55 @@ typedef struct {
 	unsigned char type;
 	unsigned char pad37;
 	void* block;
-	int mem;
+	int load_tick;
 } SB_LOAD_STATE;
 
 #if defined(REBREW_GOLD)
 /* DATA TODO: 0x633190 (sample mem limit), 0x633194 (MemUsed), 0x1460920 (log buffer) */
 /* ADDRESS: GOLD 0x00426660 */
-int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
+int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 {
-	FILE* f;
-	unsigned char hdr[12];
-	unsigned char hdr2[12];
-	void* blk;
-	int rc;
-	int i;
-	int sum;
+	FILE* bank_file;
+	unsigned char single_sample_header[12];
+	unsigned char variation_group_header[12];
+	void* loaded_block;
+	int result;
+	int variation_index;
+	int payload_offset;
 
-	blk = 0;
-	sum = 0;
-	rc = 0;
+	loaded_block = 0;
+	payload_offset = 0;
+	result = 0;
 	if (sb_WaveDriver == 0) {
 		return 0;
 	}
-	if (loadState->block == 0 && a0 != 0) {
-		f = fopen(((SB_SAMPLE_BANK_PATH_VIEW*) a0)->file_path, "rb");
-		if (f != 0) {
-			if (fseek(f, loadState->offset, 0) == 0) {
+	if (loadState->block == 0 && sample_bank != 0) {
+		bank_file = fopen(((SB_SAMPLE_BANK_PATH_VIEW*) sample_bank)->file_path, "rb");
+		if (bank_file != 0) {
+			if (fseek(bank_file, loadState->offset, 0) == 0) {
 				if (loadState->type == 1) {
-					if (fread(hdr, 0xc, 1, f) == 1) {
-						if (sb_MaxSampleMemory - MemUsed < *(int*) (hdr + 4) + 0xc) {
-							sb_EnsureSampleMemory(*(int*) (hdr + 4) + 0xc);
+					if (fread(single_sample_header, 0xc, 1, bank_file) == 1) {
+						if (sb_MaxSampleMemory - MemUsed < *(int*) (single_sample_header + 4) + 0xc) {
+							sb_EnsureSampleMemory(*(int*) (single_sample_header + 4) + 0xc);
 						}
-						blk = m_alloc(*(int*) (hdr + 4) + 0xc, "sb_LoadEntry");
-						if (blk != 0) {
-							*(unsigned char*) blk = hdr[0];
-							*(int*) ((char*) blk + 4) = *(int*) (hdr + 4);
-							*(void**) ((char*) blk + 8) = (char*) blk + 0xc;
-							if (fread(*(void**) ((char*) blk + 8), *(int*) ((char*) blk + 4), 1, f) == 1) {
-								loadState->mem = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
-								MemUsed += *(int*) (hdr + 4) + 0xc;
+						loaded_block = m_alloc(*(int*) (single_sample_header + 4) + 0xc, "sb_LoadEntry");
+						if (loaded_block != 0) {
+							*(unsigned char*) loaded_block = single_sample_header[0];
+							*(int*) ((char*) loaded_block + 4) = *(int*) (single_sample_header + 4);
+							*(void**) ((char*) loaded_block + 8) = (char*) loaded_block + 0xc;
+							if (fread(
+									*(void**) ((char*) loaded_block + 8),
+									*(int*) ((char*) loaded_block + 4),
+									1,
+									bank_file
+								) == 1) {
+								loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+								MemUsed += *(int*) (single_sample_header + 4) + 0xc;
 							}
 							else {
-								m_FreeTracked(blk);
-								blk = 0;
-								rc = -1;
+								m_FreeTracked(loaded_block);
+								loaded_block = 0;
+								result = -1;
 							}
 						}
 						else {
@@ -62,27 +67,33 @@ int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 						}
 					}
 					else {
-						rc = -1;
+						result = -1;
 					}
-					loadState->block = blk;
+					loadState->block = loaded_block;
 				}
-				else if (loadState->type == 2 && fread(hdr2, 0xc, 1, f) == 1) {
-					if (sb_MaxSampleMemory - MemUsed < *(int*) (hdr2 + 8) + 0xc) {
-						rc = sb_EnsureSampleMemory(*(int*) (hdr2 + 8) + 0xc);
+				else if (loadState->type == 2 && fread(variation_group_header, 0xc, 1, bank_file) == 1) {
+					if (sb_MaxSampleMemory - MemUsed < *(int*) (variation_group_header + 8) + 0xc) {
+						result = sb_EnsureSampleMemory(*(int*) (variation_group_header + 8) + 0xc);
 					}
-					blk = m_alloc(*(int*) (hdr2 + 8) + 0xc, "sb_LoadEntry");
-					if (blk != 0) {
-						*(int*) blk = *(int*) hdr2;
-						*(int*) ((char*) blk + 8) = *(int*) (hdr2 + 8);
-						*(void**) ((char*) blk + 4) = (char*) blk + 0xc;
-						if (fread(*(void**) ((char*) blk + 4), *(int*) ((char*) blk + 8), 1, f) == 1) {
-							for (i = 0; i < *(int*) blk; i++) {
-								*(int*) (*(char**) ((char*) blk + 4) + i * 0xc + 8) =
-									*(int*) ((char*) blk + 4) + *(int*) blk * 0xc + sum;
-								sum += *(int*) (*(char**) ((char*) blk + 4) + i * 0xc + 4);
+					loaded_block = m_alloc(*(int*) (variation_group_header + 8) + 0xc, "sb_LoadEntry");
+					if (loaded_block != 0) {
+						*(int*) loaded_block = *(int*) variation_group_header;
+						*(int*) ((char*) loaded_block + 8) = *(int*) (variation_group_header + 8);
+						*(void**) ((char*) loaded_block + 4) = (char*) loaded_block + 0xc;
+						if (fread(
+								*(void**) ((char*) loaded_block + 4),
+								*(int*) ((char*) loaded_block + 8),
+								1,
+								bank_file
+							) == 1) {
+							for (variation_index = 0; variation_index < *(int*) loaded_block; variation_index++) {
+								*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 8) =
+									*(int*) ((char*) loaded_block + 4) + *(int*) loaded_block * 0xc + payload_offset;
+								payload_offset +=
+									*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 4);
 							}
-							MemUsed += *(int*) (hdr2 + 8) + 0xc;
-							loadState->mem = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+							MemUsed += *(int*) (variation_group_header + 8) + 0xc;
+							loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 							sprintf(
 								sb_LogBuffer,
 								"Variation %s loaded ! MemUsed is now %d bytes.",
@@ -91,75 +102,80 @@ int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 							);
 						}
 						else {
-							m_FreeTracked(blk);
-							blk = 0;
-							rc = -1;
+							m_FreeTracked(loaded_block);
+							loaded_block = 0;
+							result = -1;
 						}
 					}
 					else {
-						rc = -1;
+						result = -1;
 					}
-					loadState->block = blk;
+					loadState->block = loaded_block;
 				}
 				else {
-					rc = -1;
+					result = -1;
 				}
 			}
 			else {
-				rc = -1;
+				result = -1;
 			}
-			fclose(f);
+			fclose(bank_file);
 		}
 		else {
-			rc = -1;
+			result = -1;
 		}
 	}
 	else {
-		rc = -1;
+		result = -1;
 	}
-	return rc;
+	return result;
 }
 #else
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
-int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
+int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* loadState)
 {
-	FILE* f;
-	unsigned char hdr[12];
-	unsigned char hdr2[12];
-	void* blk;
-	int rc;
-	int i;
-	int sum;
+	FILE* bank_file;
+	unsigned char single_sample_header[12];
+	unsigned char variation_group_header[12];
+	void* loaded_block;
+	int result;
+	int variation_index;
+	int payload_offset;
 
-	blk = 0;
-	sum = 0;
-	rc = 0;
+	loaded_block = 0;
+	payload_offset = 0;
+	result = 0;
 	if (sb_WaveDriver == 0) {
 		return 0;
 	}
-	if (loadState->block == 0 && a0 != 0) {
-		f = fopen(((SB_SAMPLE_BANK_PATH_VIEW*) a0)->file_path, "rb");
-		if (f != 0) {
-			if (fseek(f, loadState->offset, 0) == 0) {
+	if (loadState->block == 0 && sample_bank != 0) {
+		bank_file = fopen(((SB_SAMPLE_BANK_PATH_VIEW*) sample_bank)->file_path, "rb");
+		if (bank_file != 0) {
+			if (fseek(bank_file, loadState->offset, 0) == 0) {
 				if (loadState->type == 1) {
-					if (fread(hdr, 0xc, 1, f) == 1) {
-						if (sb_MaxSampleMemory - MemUsed < *(int*) (hdr + 4) + 0xc) {
-							sb_EnsureSampleMemory(*(int*) (hdr + 4) + 0xc);
+					if (fread(single_sample_header, 0xc, 1, bank_file) == 1) {
+						if (sb_MaxSampleMemory - MemUsed < *(int*) (single_sample_header + 4) + 0xc) {
+							sb_EnsureSampleMemory(*(int*) (single_sample_header + 4) + 0xc);
 						}
-						blk = m_alloc(*(int*) (hdr + 4) + 0xc, "sb_LoadEntry");
-						if (blk != 0) {
-							*(unsigned char*) blk = hdr[0];
-							*(int*) ((char*) blk + 4) = *(int*) (hdr + 4);
-							*(void**) ((char*) blk + 8) = (char*) blk + 0xc;
-							if (fread(*(void**) ((char*) blk + 8), *(int*) ((char*) blk + 4), 1, f) == 1) {
-								loadState->mem = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
-								MemUsed += *(int*) (hdr + 4) + 0xc;
+						loaded_block = m_alloc(*(int*) (single_sample_header + 4) + 0xc, "sb_LoadEntry");
+						if (loaded_block != 0) {
+							*(unsigned char*) loaded_block = single_sample_header[0];
+							*(int*) ((char*) loaded_block + 4) = *(int*) (single_sample_header + 4);
+							*(void**) ((char*) loaded_block + 8) = (char*) loaded_block + 0xc;
+							if (fread(
+									*(void**) ((char*) loaded_block + 8),
+									*(int*) ((char*) loaded_block + 4),
+									1,
+									bank_file
+								) == 1) {
+								loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+								MemUsed += *(int*) (single_sample_header + 4) + 0xc;
 							}
 							else {
-								m_FreeTracked(blk);
-								blk = 0;
-								rc = -1;
+								m_FreeTracked(loaded_block);
+								loaded_block = 0;
+								result = -1;
 							}
 						}
 						else {
@@ -167,27 +183,33 @@ int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 						}
 					}
 					else {
-						rc = -1;
+						result = -1;
 					}
-					loadState->block = blk;
+					loadState->block = loaded_block;
 				}
-				else if (loadState->type == 2 && fread(hdr2, 0xc, 1, f) == 1) {
-					if (sb_MaxSampleMemory - MemUsed < *(int*) (hdr2 + 8) + 0xc) {
-						rc = sb_EnsureSampleMemory(*(int*) (hdr2 + 8) + 0xc);
+				else if (loadState->type == 2 && fread(variation_group_header, 0xc, 1, bank_file) == 1) {
+					if (sb_MaxSampleMemory - MemUsed < *(int*) (variation_group_header + 8) + 0xc) {
+						result = sb_EnsureSampleMemory(*(int*) (variation_group_header + 8) + 0xc);
 					}
-					blk = m_alloc(*(int*) (hdr2 + 8) + 0xc, "sb_LoadEntry");
-					if (blk != 0) {
-						*(int*) blk = *(int*) hdr2;
-						*(int*) ((char*) blk + 8) = *(int*) (hdr2 + 8);
-						*(void**) ((char*) blk + 4) = (char*) blk + 0xc;
-						if (fread(*(void**) ((char*) blk + 4), *(int*) ((char*) blk + 8), 1, f) == 1) {
-							for (i = 0; i < *(int*) blk; i++) {
-								*(int*) (*(char**) ((char*) blk + 4) + i * 0xc + 8) =
-									*(int*) ((char*) blk + 4) + *(int*) blk * 0xc + sum;
-								sum += *(int*) (*(char**) ((char*) blk + 4) + i * 0xc + 4);
+					loaded_block = m_alloc(*(int*) (variation_group_header + 8) + 0xc, "sb_LoadEntry");
+					if (loaded_block != 0) {
+						*(int*) loaded_block = *(int*) variation_group_header;
+						*(int*) ((char*) loaded_block + 8) = *(int*) (variation_group_header + 8);
+						*(void**) ((char*) loaded_block + 4) = (char*) loaded_block + 0xc;
+						if (fread(
+								*(void**) ((char*) loaded_block + 4),
+								*(int*) ((char*) loaded_block + 8),
+								1,
+								bank_file
+							) == 1) {
+							for (variation_index = 0; variation_index < *(int*) loaded_block; variation_index++) {
+								*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 8) =
+									*(int*) ((char*) loaded_block + 4) + *(int*) loaded_block * 0xc + payload_offset;
+								payload_offset +=
+									*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 4);
 							}
-							MemUsed += *(int*) (hdr2 + 8) + 0xc;
-							loadState->mem = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+							MemUsed += *(int*) (variation_group_header + 8) + 0xc;
+							loadState->load_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 							sprintf(
 								sb_LogBuffer,
 								"Variation %s loaded ! MemUsed is now %d bytes.",
@@ -196,32 +218,32 @@ int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 							);
 						}
 						else {
-							m_FreeTracked(blk);
-							blk = 0;
-							rc = -1;
+							m_FreeTracked(loaded_block);
+							loaded_block = 0;
+							result = -1;
 						}
 					}
 					else {
-						rc = -1;
+						result = -1;
 					}
-					loadState->block = blk;
+					loadState->block = loaded_block;
 				}
 				else {
-					rc = -1;
+					result = -1;
 				}
 			}
 			else {
-				rc = -1;
+				result = -1;
 			}
-			fclose(f);
+			fclose(bank_file);
 		}
 		else {
-			rc = -1;
+			result = -1;
 		}
 	}
 	else {
-		rc = -1;
+		result = -1;
 	}
-	return rc;
+	return result;
 }
 #endif

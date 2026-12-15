@@ -10,25 +10,25 @@ int sb_StartVoice(Voice* v, int a, int b);
 /* ADDRESS: GOLDDE 0x00420290 */
 /* ADDRESS: GOLD 0x00426fa0 */
 /* ADDRESS: GOLDTL 0x004234e0 */
-Voice* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b)
+Voice* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int fade_in, int repeat_interval)
 {
-	Voice* v;
+	Voice* voice;
 
 	if (sb_WaveDriver == 0) {
 		return &sb_DummyVoice;
 	}
-	v = sb_AllocVoice();
-	if (v != 0) {
-		v->sample = sb_FindSampleByName(bank, name);
-		if (v->sample != 0) {
-			v->loop_count = loop;
-			v->pan = pan;
-			v->vol = vol;
-			sb_StartVoice(v, a, b);
+	voice = sb_AllocVoice();
+	if (voice != 0) {
+		voice->sample = sb_FindSampleByName(bank, name);
+		if (voice->sample != 0) {
+			voice->loop_count = loop;
+			voice->pan = pan;
+			voice->vol = vol;
+			sb_StartVoice(voice, fade_in, repeat_interval);
 		}
 		else {
-			v = 0;
+			voice = 0;
 		}
 	}
-	return v;
+	return voice;
 }

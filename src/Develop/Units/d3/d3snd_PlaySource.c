@@ -1,30 +1,31 @@
-#include <stdio.h>
 #include "Develop/Units/Msx/msx.h"
+
+#include <stdio.h>
 
 int sb_StartVoice(char* o, int a, int b);
 
 /* ADDRESS: GOLDDE 0x00416ff0 */
-void d3snd_PlaySource(char* r, int a2, int a3, int a4)
+void d3snd_PlaySource(char* source, int fade_in, int loop_count, int repeat_interval)
 {
-	char buf[0x100];
+	char diagnostic_text[0x100];
 
-	if (r == 0 || *(char**) (r + 0x34) == 0) {
+	if (source == 0 || *(char**) (source + 0x34) == 0) {
 		return;
 	}
-	if (*(int*) (*(char**) (r + 0x34) + 4) == 0) {
-		sprintf(buf, "Entry-Handle missing for %s", r);
-		sprintf(buf, "3dSound-Handle is attached to %s", *(char**) (r + 0x38));
+	if (*(int*) (*(char**) (source + 0x34) + 4) == 0) {
+		sprintf(diagnostic_text, "Entry-Handle missing for %s", source);
+		sprintf(diagnostic_text, "3dSound-Handle is attached to %s", *(char**) (source + 0x38));
 		return;
 	}
-	*(int*) (*(char**) (r + 0x34) + 0xc) = a3;
-	*(int*) (r + 0x44) = a3;
-	sb_SetVoiceLoopCount(*(char**) (r + 0x34), a3);
-	*(int*) (r + 0x4c) = a4;
-	if (*(int*) (r + 0x50) == 0) {
-		sb_StartVoice(*(char**) (r + 0x34), a2, a4);
-		*(int*) (r + 0x3c) = 0;
+	*(int*) (*(char**) (source + 0x34) + 0xc) = loop_count;
+	*(int*) (source + 0x44) = loop_count;
+	sb_SetVoiceLoopCount((int*) *(char**) (source + 0x34), loop_count);
+	*(int*) (source + 0x4c) = repeat_interval;
+	if (*(int*) (source + 0x50) == 0) {
+		sb_StartVoice(*(char**) (source + 0x34), fade_in, repeat_interval);
+		*(int*) (source + 0x3c) = 0;
 		return;
 	}
-	sb_ResumeOrStartVoice(*(char**) (r + 0x34));
-	*(int*) (r + 0x3c) = 0;
+	sb_ResumeOrStartVoice((int*) *(char**) (source + 0x34));
+	*(int*) (source + 0x3c) = 0;
 }

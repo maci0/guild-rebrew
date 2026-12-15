@@ -1968,7 +1968,7 @@ header = "src/Develop/Units/Msx/sb_sample_block_header.h"
 include = "Develop/Units/Msx/sb_sample_block_header.h"
 stride = 0xc
 producer_functions = []
-seed_locals = ["sb_LoadEntry:blk"]
+seed_locals = ["sb_LoadEntry:loaded_block"]
 
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d3_sky_record]
