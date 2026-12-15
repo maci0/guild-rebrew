@@ -29,6 +29,7 @@
 | Linked image layout | [Link layout](msvc6-link-layout.md) |
 | Original and reconstructed assembly | [Assembly audit](assembly-audit.md) |
 | Game systems and formats | [Game reference](game-compendium.md), [community research](community-research.md) |
+| Multiplayer wire format | [Network protocol](network-protocol.md) |
 | Rebrew design | [Design principles](../PRINCIPLES.md), [project principles](project-principles.md) |
 
 <a id="evidence-lookup"></a><a id="keep-it-short"></a>
