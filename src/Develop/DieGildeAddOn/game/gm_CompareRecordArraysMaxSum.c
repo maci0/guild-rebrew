@@ -6,75 +6,80 @@ typedef struct SCORED_RECORD {
 } SCORED_RECORD;
 
 /* ADDRESS: GOLDTL 0x004f14c0 */
-int gm_CompareRecordArraysMaxSum(SCORED_RECORD* a, int na, SCORED_RECORD* b, int nb)
+int gm_CompareRecordArraysMaxSum(
+	SCORED_RECORD* first_records,
+	int first_record_count,
+	SCORED_RECORD* second_records,
+	int second_record_count
+)
 {
-	SCORED_RECORD* best_a;
-	SCORED_RECORD* best_b;
-	int sum_a;
-	int sum_b;
-	int sum;
-	int j;
-	int i;
+	SCORED_RECORD* best_first_record;
+	SCORED_RECORD* best_second_record;
+	int best_first_score_sum;
+	int best_second_score_sum;
+	int candidate_score_sum;
+	int score_component_index;
+	int record_index;
 
-	sum_a = 0;
-	sum_b = 0;
-	best_a = 0;
-	best_b = 0;
-	for (i = 0; i < na; i++) {
-		if (a[i].id == -1) {
+	best_first_score_sum = 0;
+	best_second_score_sum = 0;
+	best_first_record = 0;
+	best_second_record = 0;
+	for (record_index = 0; record_index < first_record_count; record_index++) {
+		if (first_records[record_index].id == -1) {
 			continue;
 		}
-		if (best_a == 0) {
-			best_a = a + i;
-			for (j = 0; j < 5; j++) {
-				sum_a += a[i].score_components[j];
+		if (best_first_record == 0) {
+			best_first_record = first_records + record_index;
+			for (score_component_index = 0; score_component_index < 5; score_component_index++) {
+				best_first_score_sum += first_records[record_index].score_components[score_component_index];
 			}
 		}
 		else {
-			sum = 0;
-			for (j = 0; j < 5; j++) {
-				sum += a[i].score_components[j];
+			candidate_score_sum = 0;
+			for (score_component_index = 0; score_component_index < 5; score_component_index++) {
+				candidate_score_sum += first_records[record_index].score_components[score_component_index];
 			}
-			if (sum > sum_a) {
-				best_a = a + i;
-				sum_a = sum;
+			if (candidate_score_sum > best_first_score_sum) {
+				best_first_record = first_records + record_index;
+				best_first_score_sum = candidate_score_sum;
 			}
 		}
 	}
-	for (i = 0; i < nb; i++) {
-		if (b[i].id == -1) {
+	for (record_index = 0; record_index < second_record_count; record_index++) {
+		if (second_records[record_index].id == -1) {
 			continue;
 		}
-		if (best_b == 0) {
-			best_b = b + i;
-			for (j = 0; j < 5; j++) {
-				sum_b += b[i].score_components[j];
+		if (best_second_record == 0) {
+			best_second_record = second_records + record_index;
+			for (score_component_index = 0; score_component_index < 5; score_component_index++) {
+				best_second_score_sum += second_records[record_index].score_components[score_component_index];
 			}
 		}
 		else {
-			sum = 0;
-			for (j = 0; j < 5; j++) {
-				sum += b[i].score_components[j];
+			candidate_score_sum = 0;
+			for (score_component_index = 0; score_component_index < 5; score_component_index++) {
+				candidate_score_sum += second_records[record_index].score_components[score_component_index];
 			}
-			if (sum > sum_b) {
-				best_b = b + i;
-				sum_b = sum;
+			if (candidate_score_sum > best_second_score_sum) {
+				best_second_record = second_records + record_index;
+				best_second_score_sum = candidate_score_sum;
 			}
 		}
 	}
-	if (best_a == 0) {
-		if (best_b != 0) {
-			goto fail_1;
+	if (best_first_record == 0) {
+		if (best_second_record != 0) {
+			goto second_records_preferred;
 		}
 		return -2;
 	}
-	if (best_b == 0) {
+	if (best_second_record == 0) {
 		return -1;
 	}
-	if (sum_b > sum_a) {
-		goto fail_1;
+	if (best_second_score_sum > best_first_score_sum) {
+		goto second_records_preferred;
 	}
-	return (sum_b >= sum_a) - 1;
-fail_1:
+	return (best_second_score_sum >= best_first_score_sum) - 1;
+second_records_preferred:
 	return 1;
 }

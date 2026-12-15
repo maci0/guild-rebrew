@@ -13,7 +13,7 @@ extern char* lpGebaeudePROT;
 
 /* SIZE 0x38 */
 typedef struct {
-	int id;
+	int item_type_id;
 	int f04;
 	int x;
 	int y;
@@ -25,12 +25,11 @@ typedef struct {
 	int obj;
 	int f28;
 	int f2c;
-	int f30;
-	int f34;
+	int item_quantity;
+	int storage_capacity;
 } PRODUKTION_SLOT_ROW;
 
 #include "Develop/Units/d2.v1/d2_win.h"
-
 
 /* g_1038144 is the page index table; g_1015f40 the window pool. */
 extern int d2_FormPageWindows[];
@@ -106,8 +105,14 @@ void d2_DestroyGuiElement(int);
 #endif
 /* ADDRESS: GOLDTL 0x00596d70 */
 /* ADDRESS: GOLDDE 0x0057c830 */
-void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, int makeIcon,
-                          unsigned char flags, unsigned char* p)
+void d2_UpdateProduktionSlotTile(
+	int dialog,
+	int form,
+	PRODUKTION_SLOT_ROW* r,
+	int makeIcon,
+	unsigned char flags,
+	unsigned char* p
+)
 {
 	D2_WIN_TYPE* w;
 	char text[0x20];
@@ -119,7 +124,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 
 	d2_SetForm(dialog, form);
 	w = &((D2_WIN_TYPE*) d2_Windows)[d2_FormPageWindows[D2_FORM_PAGE_IDX(dialog, form)]];
-	if (r->id != 0) {
+	if (r->item_type_id != 0) {
 		if (r->title == -1) {
 			r->title = D2_ADD_VALUE_GAUGE(r->x + 6, r->y, 0x30, 0, 100, 0x6a, 0x3d, d2_CurrentWindowId);
 		}
@@ -129,33 +134,38 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 				if (d2_SelectedEntityUiFlags & 0x200) {
 					v = 0xca;
 				}
-				r->icon = d2_AddWindowField(r->x + 0xf, r->y + 6, r->id + 0xdf, v, d2_CurrentWindowId);
+				r->icon = d2_AddWindowField(r->x + 0xf, r->y + 6, r->item_type_id + 0xdf, v, d2_CurrentWindowId);
 				D2_SET_ELEM_FONT(r->icon, 0x54);
-			} else {
-				r->icon = d2_AddElementToWindow(r->x + 0xf, r->y + 6, r->id + 0xdf, d2_CurrentWindowId);
+			}
+			else {
+				r->icon = d2_AddElementToWindow(r->x + 0xf, r->y + 6, r->item_type_id + 0xdf, d2_CurrentWindowId);
 				D2_CTL_V05C(r->icon) = 1;
 			}
 		}
 		if (r->icon2 == -1) {
 			if (flags & 1) {
 				r->icon2 = d2_AddElementToWindow(r->x + 0xf, r->y + 0x3a, 0x747, d2_CurrentWindowId);
-			} else if (flags & 2) {
+			}
+			else if (flags & 2) {
 				r->icon2 = d2_AddElementToWindow(r->x + 0xf, r->y + 0x3a, 0x746, d2_CurrentWindowId);
 			}
 		}
 		if (flags & 2) {
 			proto = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p];
 			if (*p == 0x47) {
-				f = gm_GetSeasonPrice(r->id, p[0x65]);
-			} else if (*proto == '\n') {
-				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * 1.1;
-			} else {
-				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * *(float*) (p + 0x49);
+				f = gm_GetSeasonPrice(r->item_type_id, p[0x65]);
+			}
+			else if (*proto == '\n') {
+				f = gm_GetSeasonPrice(r->item_type_id, gm_ActiveTownIndex) * 1.1;
+			}
+			else {
+				f = gm_GetSeasonPrice(r->item_type_id, gm_ActiveTownIndex) * *(float*) (p + 0x49);
 			}
 			d2_FormatCurrencyString(f, gm_ActiveTownIndex, text);
 			if (r->text1 == -1) {
 				r->text1 = d2_ShowTxt(r->x + 0x10, r->y + 0x40, text, d2_CurrentWindowId);
-			} else {
+			}
+			else {
 				d2_SetLabelText(r->text1, text);
 			}
 			D2_CTL_WIDTH(r->text1) = 0x2d;
@@ -164,14 +174,16 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 		}
 		if (flags & 1) {
 			if (*p == 0x47) {
-				f = gm_GetSeasonPrice(r->id, p[0x65]);
-			} else {
-				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * 0.9;
+				f = gm_GetSeasonPrice(r->item_type_id, p[0x65]);
+			}
+			else {
+				f = gm_GetSeasonPrice(r->item_type_id, gm_ActiveTownIndex) * 0.9;
 			}
 			d2_FormatCurrencyString(f, gm_ActiveTownIndex, text);
 			if (r->text2 == -1) {
 				r->text2 = d2_ShowTxt(r->x + 0x10, r->y + 0x49, text, d2_CurrentWindowId);
-			} else {
+			}
+			else {
 				d2_SetLabelText(r->text2, text);
 			}
 			D2_CTL_WIDTH(r->text2) = 0x2d;
@@ -180,7 +192,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 		}
 		obj = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (p + 1));
 		while (obj != 0) {
-			if (obj->f_ac.u16 == r->id) {
+			if (obj->f_ac.u16 == r->item_type_id) {
 				break;
 			}
 			obj = he_fn_Handlung();
@@ -188,7 +200,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 		if (obj == 0) {
 			obj = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (p + 1));
 			while (obj != 0) {
-				if (obj->f_ac.u16 == r->id) {
+				if (obj->f_ac.u16 == r->item_type_id) {
 					break;
 				}
 				obj = he_fn_Handlung();
@@ -196,47 +208,55 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 		}
 		if (obj != 0 && (obj->f_14 != 0 || obj->f_18 != 0)) {
 			if (obj->kind.c == 4) {
-				D2_CTL_V1F4_REAL(r->icon) =
-					1.0 - obj->f_b4.f32 / *(float*) (((char *) obj) + 0xb8);
-			} else if (obj->kind.c == 3) {
-				D2_CTL_V1F4_REAL(r->icon) =
-					1.0 - obj->f_b0 / obj->f_b4.f32;
+				D2_CTL_V1F4_REAL(r->icon) = 1.0 - obj->f_b4.f32 / *(float*) (((char*) obj) + 0xb8);
 			}
-		} else if (r->icon != -1) {
+			else if (obj->kind.c == 3) {
+				D2_CTL_V1F4_REAL(r->icon) = 1.0 - obj->f_b0 / obj->f_b4.f32;
+			}
+		}
+		else if (r->icon != -1) {
 			D2_CTL_V1F4_BITS(r->icon) = 0;
 		}
 		if (makeIcon) {
 			v = d2_GetControlValue(r->icon);
-			if (v > r->f30) {
-				v = r->f30;
+			if (v > r->item_quantity) {
+				v = r->item_quantity;
 			}
-			n = r->f30;
+			n = r->item_quantity;
 			if (!(d2_SelectedEntityUiFlags & 0x200)) {
 				n -= r->f2c;
 			}
 			n = n < 0 ? 0 : n;
 			d2_SetElementValue(r->icon, 0, n, v);
-			if (r->f30) {
+			if (r->item_quantity) {
 				D2_CTL_V060(r->icon) = 0;
-			} else {
+			}
+			else {
 				D2_CTL_V060(r->icon) = 1;
 			}
-			n = r->f34;
+			n = r->storage_capacity;
 			v = d2_GetControlValue(r->icon);
-			d2_SetElementValue(r->title, 0, n, r->f30 - (v < 0 ? 0 : v), r->f2c);
-		} else {
-			if (r->f30) {
+			d2_SetElementValue(r->title, 0, n, r->item_quantity - (v < 0 ? 0 : v), r->f2c);
+		}
+		else {
+			if (r->item_quantity) {
 				D2_CTL_V060(r->icon) = 0;
-			} else {
+			}
+			else {
 				D2_CTL_V060(r->icon) = 1;
 			}
-			d2_SetElementValue(r->title, 0, r->f34, r->f30, r->f2c);
+			d2_SetElementValue(r->title, 0, r->storage_capacity, r->item_quantity, r->f2c);
 		}
 		D2_CTL_FLAGS1D0(r->icon) = 0x22;
 		D2_CTL_V1DC(r->icon) = 4;
 		D2_CTL_V1E0(r->icon) = 0;
-		sprintf(D2_CTL_NAME(r->icon), "%s~ %li %s",
-				((unsigned int*) d2_ObjektNameTable)[r->id * 2], r->f30, g_14b52c0);
+		sprintf(
+			D2_CTL_NAME(r->icon),
+			"%s~ %li %s",
+			((unsigned int*) d2_ObjektNameTable)[r->item_type_id * 2],
+			r->item_quantity,
+			g_14b52c0
+		);
 		if (r->icon >= 0) {
 			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
 		}
@@ -253,8 +273,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 6, D2_WIN_TOP(w) + r->y, r->title);
 		}
 		if (r->obj >= 0) {
-			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6,
-					D2_WIN_SLOT_ID(r->obj));
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, D2_WIN_SLOT_ID(r->obj));
 		}
 		return;
 	}
