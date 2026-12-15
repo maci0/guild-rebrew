@@ -884514,8 +884514,8 @@ source_hash = "e4dde1c00711cc7acaa907417349be2a9a9a1877b37f430cb52990955034747f"
 evidence = "TL inline cores in the function body: text copy 0x4b3267, cache fill 0x4b335a, cache copy 0x4b338e: fixed-EBX inline core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD or MOVSB/MOVSD, operands homed from locals), the documented original-assembly family (see vfs_AddFile, d3_LoadFloorPatch). Checked with rebrew binary asm show 2026-12-01; lane 180 receipt .scratch/fleet/180/ns1/023.asm. The cache operand is an edition macro that expands to the unchanged offset g_1007ba0 here (German 0xfaf6e0). Replaces the generic pending-decompilation blocker that alone quieted W020. Reviewed again 2026-12-05 against the same three native cores; inline assembly blocks unchanged. Only the text-table declaration and edition address macro were reconciled with the canonical allocation. Receipt .scratch/readability-route-text-views/assembly-review.json."
 
 [source.definitions."src/Develop/Units/d3/d3_BuildTextureMipMaps.c".d3_BuildTextureMipMaps.GOLD]
-source_hash = "c8dfaceee440a159c1698a3750a11e6945164eda3423809b1818f9c596481792"
-evidence = "Gold native 0x437228–0x437240 and 0x4372a1–0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged."
+source_hash = "00e1e746d273b8eeb7818d3021826b051df0d378278f6dbaa140a287b325e4b4"
+evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged."
 
 [source.definitions."src/Develop/Units/d3/d3_SelectSceneContext.c".d3_SelectSceneContext.GOLD]
 source_hash = "aada05416697b75d7a0ba34b437426eae50c233efdbedd64d008371e60b20e11"
