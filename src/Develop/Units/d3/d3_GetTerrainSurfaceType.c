@@ -7,7 +7,6 @@ extern char d3_TerrainSurfaceNames[15][9];
 /* GOLD twin of GOLDTL d3sm_GetCellMaterial: the name strings sit at img + 0x1a64
  * instead of 0x7e24. */
 
-
 int d3_GetTerrainSurfaceType(int x, int y, int* img)
 {
 	int off;
@@ -129,8 +128,9 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 			for (x = 0; x < blocks; x++) {
 				h10 = ((unsigned char*) dstMap[10])[(y * scale) * dstW + (((x * scale + scale) & (dstW - 1)))];
 				h00 = ((unsigned char*) dstMap[10])[(y * scale) * dstW + x * scale];
-				h11 = ((unsigned char*) dstMap[10]
-				)[(((y * scale + scale) & (dstW - 1))) * dstW + (((x * scale + scale) & (dstW - 1)))];
+				h11 = ((
+					unsigned char*
+				) dstMap[10])[(((y * scale + scale) & (dstW - 1))) * dstW + (((x * scale + scale) & (dstW - 1)))];
 				h01 = ((unsigned char*) dstMap[10])[(((y * scale + scale) & (dstW - 1))) * dstW + x * scale];
 				mid = (h01 + (h00 + h11) + h10) >> 2;
 				t00 = *(int*) ((char*) dstMap[9] + ((y * scale) * dstW + x * scale) * 0x1c);
@@ -149,16 +149,18 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 char d3_ExpandObjectBounds(void* obj, float* bounds)
 {
 	int* mesh;
-	float* v;
-	int i, j;
+	float* vertex_coords;
+	int vertex_index, axis;
 
 	mesh = ((int**) obj)[0x73];
 	if (mesh != 0 && ((((unsigned char*) obj)[0x212] & 0xc) == 0 || (((unsigned char*) obj)[0x212] & 0x10) != 0)) {
-		v = (float*) mesh[0];
-		for (i = 0; i < ((int**) obj)[0x73][2]; i++, v += 0x14) {
-			for (j = 0; j < 3; j++) {
-				bounds[j] = (double) bounds[j] < (double) v[j] ? bounds[j] : v[j];
-				bounds[j + 4] = (double) bounds[j + 4] > (double) v[j] ? bounds[j + 4] : v[j];
+		vertex_coords = (float*) mesh[0];
+		for (vertex_index = 0; vertex_index < ((int**) obj)[0x73][2]; vertex_index++, vertex_coords += 0x14) {
+			for (axis = 0; axis < 3; axis++) {
+				bounds[axis] =
+					(double) bounds[axis] < (double) vertex_coords[axis] ? bounds[axis] : vertex_coords[axis];
+				bounds[axis + 4] =
+					(double) bounds[axis + 4] > (double) vertex_coords[axis] ? bounds[axis + 4] : vertex_coords[axis];
 			}
 		}
 	}
@@ -173,15 +175,15 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 	unsigned char _mk_43;
 	int _dummy_6;
 	float invScale[4];
-	float* v;
+	float* vertex_coords;
 	unsigned char flags;
-	int i, count;
+	int i, remaining_faces;
 	int* face;
-	float h;
-	int v0, v1, v2;
-	signed char fbyte;
+	float projected_height;
+	int vertex_a, vertex_b, vertex_c;
+	signed char face_flags;
 	int cflag;
-	register int maxH;
+	register int highest_vertex;
 	_mk_43 = 2;
 
 	if (((int**) obj)[0x73] != 0) {
@@ -193,67 +195,70 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 			*(invScale + i) = 1.0f / ((float*) smap)[4 + i];
 		}
 		/* fabs intrinsic target pattern */
-		v = (float*) ((int**) obj)[0x73][0];
-		for (i = 0; i < ((int**) obj)[0x73][_mk_43]; i++, v += 0x14) {
-			v[4] = (v[0] - ((float*) smap)[0]) * 0 [invScale] + 0.875f;
-			v[5] = 2 [invScale] * (v[2] - ((float*) smap)[2]) + 0.875f;
-			h = (v[1] - ((float*) smap)[1]) * invScale[1];
-			h = 254.0f < (1.0f > h ? 1.0 : h) ? 254.0f : (1.0f > h ? 1.0f : h);
-			((unsigned char*) v)[0x42] = h;
+		vertex_coords = (float*) ((int**) obj)[0x73][0];
+		for (i = 0; i < ((int**) obj)[0x73][_mk_43]; i++, vertex_coords += 0x14) {
+			vertex_coords[4] = (vertex_coords[0] - ((float*) smap)[0]) * 0 [invScale] + 0.875f;
+			vertex_coords[5] = 2 [invScale] * (vertex_coords[2] - ((float*) smap)[2]) + 0.875f;
+			projected_height = (vertex_coords[1] - ((float*) smap)[1]) * invScale[1];
+			projected_height = 254.0f < (1.0f > projected_height ? 1.0 : projected_height)
+								   ? 254.0f
+								   : (1.0f > projected_height ? 1.0f : projected_height);
+			((unsigned char*) vertex_coords)[0x42] = projected_height;
 			flags = ((unsigned char*) obj)[0x212];
-			((unsigned char*) v)[0x41] =
+			((unsigned char*) vertex_coords)[0x41] =
 				((((((flags >> 2) & 3) & ((unsigned char*) smap)[0x30]) == 0) | (((flags & 0x20) == 0x20) << 1)) << 1 |
 				 ((flags & 0x10) == 0x10));
 		}
-		count = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
-		if (((int**) obj)[0x73][3] < count) {
-			count = ((int**) obj)[0x73][3];
+		remaining_faces = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
+		if (((int**) obj)[0x73][3] < remaining_faces) {
+			remaining_faces = ((int**) obj)[0x73][3];
 		}
 		face = (int*) ((int**) obj)[0x73][1];
-		for (; count > 0; --count, face += 10) {
-			v2 = 2 [face];
-			v0 = face[0];
-			v1 = face[1];
-			d3_CalculateTriangleNormal((void*) v0, (void*) v1, (void*) v2, invScale);
+		for (; remaining_faces > 0; --remaining_faces, face += 10) {
+			vertex_c = 2 [face];
+			vertex_a = face[0];
+			vertex_b = face[1];
+			d3_CalculateTriangleNormal((void*) vertex_a, (void*) vertex_b, (void*) vertex_c, invScale);
 			if (fabs(invScale[1]) < 0.05 && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
-				fbyte = (0xc0 | ((unsigned char*) face)[0x24]);
-				((unsigned char*) face)[0x24] = fbyte;
+				face_flags = (0xc0 | ((unsigned char*) face)[0x24]);
+				((unsigned char*) face)[0x24] = face_flags;
 			}
 			else {
 				if (!(((((unsigned char*) face)[0x26] & 4) != 0 ||
-					   (*(float*) (v1 + 0x14) * *(float*) (v2 + 0x10) - *(float*) (0x10 + v1) * *(float*) (v2 + 0x14) +
-							*(float*) (v1 + _mk_38) * *(float*) (v0 + 0x14) -
-							(*(float*) (v1 + 0x14)) * (*(float*) (v0 + 0x10)) +
-							*(float*) (v2 + 0x14) * *(float*) (v0 + 0x10) -
-							*(float*) (v2 + 0x10) * *(float*) (v0 + 0x14) <
+					   (*(float*) (vertex_b + 0x14) * *(float*) (vertex_c + 0x10) -
+							*(float*) (0x10 + vertex_b) * *(float*) (vertex_c + 0x14) +
+							*(float*) (vertex_b + _mk_38) * *(float*) (vertex_a + 0x14) -
+							(*(float*) (vertex_b + 0x14)) * (*(float*) (vertex_a + 0x10)) +
+							*(float*) (vertex_c + 0x14) * *(float*) (vertex_a + 0x10) -
+							*(float*) (vertex_c + 0x10) * *(float*) (vertex_a + 0x14) <
 						0.0f)))) {
 					cflag = 1;
 				}
 				else {
 					cflag &= 0;
 				}
-				fbyte = (((cflag << 7) & 0x80) ^ (((unsigned char*) face)[0x24] & 0x3f));
+				face_flags = (((cflag << 7) & 0x80) ^ (((unsigned char*) face)[0x24] & 0x3f));
 			}
-			((unsigned char*) face)[0x24] = fbyte;
-			if ((0 > fbyte && (((unsigned char*) face)[0x26] & 2) == 0 && *(float*) (v0 + 0x10) >= 0.0f &&
-				 *(float*) (v0 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v0 + 0x14) >= 0.0f &&
-				 *(float*) (v0 + 0x14) < (float) ((int*) smap)[8] && *(float*) (v1 + 0x10) >= 0.0f &&
-				 *(float*) (v1 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v1 + 0x14) >= 0.0f &&
-				 *(float*) (v1 + 0x14) < (float) ((int*) smap)[8] && *(float*) (v2 + 0x10) >= 0.0f &&
-				 *(float*) (v2 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v2 + 0x14) >= 0.0f) &&
-				(*(float*) (v2 + 0x14) < (float) ((int*) smap)[8])) {
+			((unsigned char*) face)[0x24] = face_flags;
+			if ((0 > face_flags && (((unsigned char*) face)[0x26] & 2) == 0 && *(float*) (vertex_a + 0x10) >= 0.0f &&
+				 *(float*) (vertex_a + 0x10) < (float) ((int*) smap)[8] && *(float*) (vertex_a + 0x14) >= 0.0f &&
+				 *(float*) (vertex_a + 0x14) < (float) ((int*) smap)[8] && *(float*) (vertex_b + 0x10) >= 0.0f &&
+				 *(float*) (vertex_b + 0x10) < (float) ((int*) smap)[8] && *(float*) (vertex_b + 0x14) >= 0.0f &&
+				 *(float*) (vertex_b + 0x14) < (float) ((int*) smap)[8] && *(float*) (vertex_c + 0x10) >= 0.0f &&
+				 *(float*) (vertex_c + 0x10) < (float) ((int*) smap)[8] && *(float*) (vertex_c + 0x14) >= 0.0f) &&
+				(*(float*) (vertex_c + 0x14) < (float) ((int*) smap)[8])) {
 				((int*) *(int**) 0xfc2dc8)[1] = face;
 				(*(int*) 0xfc2dcc)++;
-				maxH = *(signed char*) (v0 + 0x42);
-				if (maxH <= *(unsigned char*) (v1 + 0x42)) {
-					maxH = *(unsigned char*) (v1 + 0x42);
+				highest_vertex = *(signed char*) (vertex_a + 0x42);
+				if (highest_vertex <= *(unsigned char*) (vertex_b + 0x42)) {
+					highest_vertex = *(unsigned char*) (vertex_b + 0x42);
 				}
-				if (maxH <= *(unsigned char*) (v2 + 0x42)) {
-					maxH = *(unsigned char*) (v2 + 0x42);
+				if (highest_vertex <= *(unsigned char*) (vertex_c + 0x42)) {
+					highest_vertex = *(unsigned char*) (vertex_c + 0x42);
 				}
 				{
 					register int _reg_96;
-					((int*) *(int**) 0xfc2dc8)[0] = (maxH * 0x300);
+					((int*) *(int**) 0xfc2dc8)[0] = (highest_vertex * 0x300);
 					*(int**) 0xfc2dc8 = (int**) ((int*) *(int**) 0xfc2dc8 + 2);
 				}
 			}

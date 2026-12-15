@@ -40912,3 +40912,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name skill duel participants and score from the scoring call, and give the attacker ID its own local. Affected measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name production requests, supplier limits and workshop actions from their uses. Split quantity and loop locals and remove two unused declarations. Affected measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name terrain projection vertices, face flags and bounds axes from their mesh uses. Format the translation unit. Affected measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
