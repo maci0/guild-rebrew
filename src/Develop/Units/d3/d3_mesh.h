@@ -29,8 +29,8 @@ typedef struct D3_MESH {
 	int f_1fc;                   /* +0x1fc */
 	void* f_200;                 /* +0x200 */
 	unsigned char pad_204[0x60]; /* +0x204 */
-	char* f_264;                 /* +0x264 */
-	char* f_268;                 /* +0x268 */
+	char* originalMesh;          /* +0x264 */
+	char* blendedMesh;           /* +0x268 */
 	unsigned char pad_26c[0x10]; /* +0x26c */
 	char* vertexPositions;       /* +0x27c */
 	char* triangleIndices;       /* +0x280 */
@@ -39,7 +39,7 @@ typedef struct D3_MESH {
 	void* faceCornerUVs;         /* +0x28c */
 	unsigned char pad_290[0x4];  /* +0x290 */
 	void* vertexIdPairs;         /* +0x294 */
-	void* f_298;                 /* +0x298 */
+	void* meshVertexData;        /* +0x298 */
 	void* cellVertexCounts;      /* +0x29c */
 	char f_2a0;                  /* +0x2a0 */
 	unsigned char flags;         /* +0x2a1 */

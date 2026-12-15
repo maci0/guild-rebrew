@@ -2,7 +2,7 @@ typedef struct IRes IRes;
 /* SIZE 0xc */
 typedef struct {
 	void* slots[2];
-	unsigned long (__stdcall* Release)(IRes*);
+	unsigned long(__stdcall* Release)(IRes*);
 } IResVtbl;
 /* SIZE 0x4 */
 struct IRes {
@@ -11,6 +11,7 @@ struct IRes {
 
 extern unsigned long d3_LastReleaseRefCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 
 void d3_ReleaseSkyDomeBuffers(int a);
@@ -31,9 +32,10 @@ char d3_ResetDeviceObjects(void)
 	r = 0;
 	d3_ReleaseVertexBufferPtr();
 	for (o = d3_ModelListHead; o != d3_ModelListSentinel; o = *(char**) (o + 0x1f8)) {
-		if (*(IRes**) (o + 0x268) != 0) {
-			d3_LastReleaseRefCount = (*(IRes**) (o + 0x268))->v->Release(*(IRes**) (o + 0x268));
-			*(IRes**) (o + 0x268) = 0;
+		if (((D3_MESH*) o)->blendedMesh != 0) {
+			d3_LastReleaseRefCount =
+				((IRes*) ((D3_MESH*) o)->blendedMesh)->v->Release((IRes*) ((D3_MESH*) o)->blendedMesh);
+			((D3_MESH*) o)->blendedMesh = 0;
 		}
 	}
 	if (d3_CurrentFloor != 0) {

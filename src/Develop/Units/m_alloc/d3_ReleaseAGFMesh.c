@@ -44,10 +44,10 @@ void d3_ReleaseAGFMesh(char* e)
 	*(int*) (e + 0x200) = 0;
 	m_FreeTracked(((D3_MESH*) e)->textures);
 	((D3_MESH*) e)->textures = 0;
-	p = *(char**) (e + 0x264);
+	p = ((D3_MESH*) e)->originalMesh;
 	if (p != 0) {
 		d3_LastReleaseRefCount = (*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
-		*(int*) (e + 0x264) = 0;
+		((D3_MESH*) e)->originalMesh = 0;
 	}
 	m_FreeTracked(*(void**) (e + 0x27c));
 	*(int*) (e + 0x27c) = 0;
@@ -58,15 +58,15 @@ void d3_ReleaseAGFMesh(char* e)
 	m_FreeTracked(((D3_MESH*) e)->faceCornerUVs);
 	((D3_MESH*) e)->faceCornerUVs = 0;
 	if ((*(unsigned char*) (e + 0x2a1) & 2) != 0) {
-		p = *(char**) (e + 0x268);
+		p = ((D3_MESH*) e)->blendedMesh;
 		if (p != 0) {
 			d3_LastReleaseRefCount = (*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
-			*(int*) (e + 0x268) = 0;
+			((D3_MESH*) e)->blendedMesh = 0;
 		}
 		m_FreeTracked(((D3_MESH*) e)->vertexIdPairs);
 		((D3_MESH*) e)->vertexIdPairs = 0;
-		m_FreeTracked(*(void**) (e + 0x298));
-		*(int*) (e + 0x298) = 0;
+		m_FreeTracked(((D3_MESH*) e)->meshVertexData);
+		((D3_MESH*) e)->meshVertexData = 0;
 		m_FreeTracked(((D3_MESH*) e)->cellVertexCounts);
 		((D3_MESH*) e)->cellVertexCounts = 0;
 	}

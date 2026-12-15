@@ -52,7 +52,7 @@ D3_MESH_INTERFACE* d3_CreateObjectMesh(char* e)
 	}
 	if (((D3_MESH_LOCK_METHOD) m->vtable->entries[16])(m, 0, &vb) >= 0) {
 		n2 = *(int*) (e + 0x4c) * 6;
-		src2 = *(void**) (e + 0x298);
+		src2 = ((D3_MESH*) e)->meshVertexData;
 		__asm {
 			mov edi, vb
 			mov esi, src2

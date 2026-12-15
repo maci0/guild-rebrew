@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+
 #include <string.h>
 extern void* g_6333fc;
 extern char g_5f1084[];
@@ -22,7 +24,6 @@ extern unsigned short g_75e13c;
 extern unsigned char g_76f924;
 extern int g_76f9b8;
 extern int g_6f23fc;
-extern int g_61a638;
 extern int g_6f1b88;
 extern int g_6f1bfc;
 extern int g_6f1c00;
@@ -115,7 +116,7 @@ int ls_LoadSavegame(char* savegamePath)
 		g_6f23fc = g_76f9b8;
 	}
 	if (g_623658 >= 0x10030) {
-		ls_ReadVfsDataChecked(&g_61a638, 4, 1, stream);
+		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, stream);
 	}
 	if (g_623658 >= 0x1003d) {
 		ls_ReadVfsDataChecked(&g_6f1b88, 4, 1, stream);
@@ -257,7 +258,7 @@ int ls_LoadSavegame(char* savegamePath)
 	d3_RefreshBuildingPennants();
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
-	fcn_005135c0(g_633738, 1);
+	fcn_005135c0((int) g_633738, 1);
 	strcpy(g_75e640, g_76f9bc);
 	return 1;
 }
