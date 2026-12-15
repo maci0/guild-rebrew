@@ -6783,3 +6783,13 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x006248b4	g_6248b4	d3_GoldViewportRight	inferred	high		Screen control setup reads this viewport coordinate for its shape crop. The Gold placeholder keeps its linked address.
 2026-12-16	GOLD.0x006248b8	g_6248b8	d3_GoldViewportBottom	inferred	high		Screen control setup reads this viewport coordinate for its shape crop. The Gold placeholder keeps its linked address.
 2026-12-16	GOLD.0x0075df00	g_75df00	d2_GoldLoadingScreenFormId	inferred	high		Loading-screen code uses this form ID to select the loading window. The Gold placeholder keeps its linked address.
+2026-12-16	GOLD.0x00623848	g_623848	d2_GoldHudTopBarWindowId	inferred	high		Stores the top bar window created and centered by d2_InitScreenControls. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x00623858	g_623858	d2_GoldHudClockRectSlot	inferred	high		Stores the clock rectangle slot allocated near the viewport right edge. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x0062385c	g_62385c	d2_GoldHudThemeResourceId	inferred	high		Stores the resource ID used to draw the HUD theme. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x006238ac	g_6238ac	d2_GoldEventBarToggleButtonId	inferred	high		Stores the event bar toggle created by d2_InitScreenControls. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x006f22c0	g_6f22c0	d2_GoldHudRightBarShape	inferred	high		Stores the HUD shape cropped by shp_CreateShapeFromSurface. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x006f22c8	g_6f22c8	d2_GoldHudAuxSurface	inferred	high		Stores the additional surface created and cleared during HUD setup. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x007662e0	g_7662e0	d2_GoldGroundplanElements	inferred	high		Stores fifteen groundplan element IDs, reset to -1 during HUD setup. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x006f0454	g_6f0454	shp_GoldKeyColorRed	inferred	high		First byte of the RGB key-color record. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x006f0455	g_6f0455	shp_GoldKeyColorGreen	inferred	high		Second byte of the RGB key-color record. The Gold placeholder retains its linked address.
+2026-12-16	GOLD.0x006f0456	g_6f0456	shp_GoldKeyColorBlue	inferred	high		Third byte of the RGB key-color record. The Gold placeholder retains its linked address.

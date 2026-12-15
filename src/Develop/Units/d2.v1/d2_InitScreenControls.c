@@ -1,8 +1,8 @@
 extern short d2_GoldScreenHeight;
 extern short d2_GoldViewportWidth;
-extern int g_623858;
-extern int g_623848;
-extern void* g_6f22c0;
+extern int d2_GoldHudClockRectSlot;
+extern int d2_GoldHudTopBarWindowId;
+extern void* d2_GoldHudRightBarShape;
 extern char* g_6ed92c;
 extern int d3_GoldViewportLeft;
 extern int d3_GoldViewportTop;
@@ -12,14 +12,14 @@ extern int d2_GoldDirtyMaxX;
 extern int d2_GoldDirtyMaxY;
 extern int d2_GoldDirtyMinX;
 extern int d2_GoldDirtyMinY;
-extern unsigned char g_6f0454;
-extern unsigned char g_6f0455;
-extern unsigned char g_6f0456;
-extern int g_7662e0[15];
-extern int g_62385c;
-extern int g_6238ac;
+extern unsigned char shp_GoldKeyColorRed;
+extern unsigned char shp_GoldKeyColorGreen;
+extern unsigned char shp_GoldKeyColorBlue;
+extern int d2_GoldGroundplanElements[15];
+extern int d2_GoldHudThemeResourceId;
+extern int d2_GoldEventBarToggleButtonId;
 extern int* g_f8f080;
-extern char* g_6f22c8;
+extern char* d2_GoldHudAuxSurface;
 
 void d2_SetClipRect(int x, int y, int w, int h);
 int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
@@ -43,23 +43,23 @@ void d2_InitScreenControls(int resource_id)
 	char* shape;
 
 	d2_SetClipRect(0, 0, d2_GoldViewportWidth, d2_GoldScreenHeight);
-	g_623858 = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
-	g_623848 = d2_CreateGuiWindow(4, 0xa, 0x288, 0x30, 0);
-	d2_CenterWindow(g_623848, 1);
+	d2_GoldHudClockRectSlot = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_GoldHudTopBarWindowId = d2_CreateGuiWindow(4, 0xa, 0x288, 0x30, 0);
+	d2_CenterWindow(d2_GoldHudTopBarWindowId, 1);
 
-	if (g_6f22c0 != 0) {
-		m_FreeTracked(g_6f22c0);
-		g_6f22c0 = 0;
+	if (d2_GoldHudRightBarShape != 0) {
+		m_FreeTracked(d2_GoldHudRightBarShape);
+		d2_GoldHudRightBarShape = 0;
 	}
 
 	shape = d2_GetResourceData(resource_id);
 	if (d2_LockSurface(g_6ed92c)) {
 		d2_ClearSurface(g_6ed92c);
 		d2_DrawShapeFrame(0, 0, g_6ed92c, shape, 0);
-		g_6f0454 = 0;
-		g_6f0455 = 0;
-		g_6f0456 = 0;
-		g_6f22c0 = shp_CreateShapeFromSurface(
+		shp_GoldKeyColorRed = 0;
+		shp_GoldKeyColorGreen = 0;
+		shp_GoldKeyColorBlue = 0;
+		d2_GoldHudRightBarShape = shp_CreateShapeFromSurface(
 			d3_GoldViewportLeft,
 			d3_GoldViewportTop,
 			d3_GoldViewportRight - d3_GoldViewportLeft + 1,
@@ -73,7 +73,7 @@ void d2_InitScreenControls(int resource_id)
 	}
 
 	for (i = 0; i < 15; i++) {
-		g_7662e0[i] = -1;
+		d2_GoldGroundplanElements[i] = -1;
 	}
 
 	d2_GoldDirtyMaxX = d3_GoldViewportLeft;
@@ -84,15 +84,15 @@ void d2_InitScreenControls(int resource_id)
 		surface_description[i] = 0;
 	}
 
-	g_62385c = resource_id;
+	d2_GoldHudThemeResourceId = resource_id;
 	d2_GoldDirtyMinY = d3_GoldViewportBottom;
 	surface_description[1] = 0x68;
 	surface_description[2] = 0x6e;
 
-	g_6f22c8 = gfx_CreateSurface(surface_description, 3);
-	d2_ClearSurface(g_6f22c8);
+	d2_GoldHudAuxSurface = gfx_CreateSurface(surface_description, 3);
+	d2_ClearSurface(d2_GoldHudAuxSurface);
 
-	g_6238ac = d2_CreateElementAt(0x286, 0x23c, 0x544);
-	*(int*) ((char*) (g_f8f080 + g_6238ac * 187) + 0x4c) = 1;
-	d2_ApplyElementEnabled(g_6238ac, 0);
+	d2_GoldEventBarToggleButtonId = d2_CreateElementAt(0x286, 0x23c, 0x544);
+	*(int*) ((char*) (g_f8f080 + d2_GoldEventBarToggleButtonId * 187) + 0x4c) = 1;
+	d2_ApplyElementEnabled(d2_GoldEventBarToggleButtonId, 0);
 }
