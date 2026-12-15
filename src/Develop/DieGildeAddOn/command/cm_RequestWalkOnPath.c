@@ -6,14 +6,14 @@
 /* ADDRESS: GOLD 0x004c5100 */
 /* ADDRESS: GOLDTL 0x004c5b50 */
 /* ADDRESS: GOLDDE 0x004b3480 */
-void cm_RequestWalkOnPath(int entity_id, int x, int y, int target_id)
+void cm_RequestWalkOnPath(int entity_id, int cell_x, int cell_y, int target_id)
 {
-	char buf[0x9c];
+	char packet[0x9c];
 
-	buf[0] = cmdt_EX_WALK_TO_DUMMY_ACTION;
-	*(int*) (buf + 0x10) = entity_id;
-	*(int*) (buf + 0x14) = x;
-	*(int*) (buf + 0x18) = y;
-	*(int*) (buf + 0x1c) = target_id;
-	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+	packet[0] = cmdt_EX_WALK_TO_DUMMY_ACTION;
+	*(int*) (packet + 0x10) = entity_id;
+	*(int*) (packet + 0x14) = cell_x;
+	*(int*) (packet + 0x18) = cell_y;
+	*(int*) (packet + 0x1c) = target_id;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) packet);
 }

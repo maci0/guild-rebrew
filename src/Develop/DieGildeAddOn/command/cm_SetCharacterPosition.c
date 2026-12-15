@@ -1,7 +1,4 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdio.h>
@@ -11,20 +8,21 @@ char* ch_FindCharacterByName(char*);
 /* ADDRESS: GOLD 0x004c9c80 */
 /* ADDRESS: GOLDTL 0x004ca830 */
 /* ADDRESS: GOLDDE 0x004b8010 */
-int cm_SetCharacterPosition(char* x, char* out)
+int cm_SetCharacterPosition(char* packet, char* result)
 {
-	char buf[0x80];
-	char* o;
+	char character_name[0x80];
+	char* character;
 
-	sprintf(buf, str_sp_fmt_i, *(int*) (x + 0x10));
-	o = ch_FindCharacterByName(buf);
-	if (o == 0)
+	sprintf(character_name, str_sp_fmt_i, *(int*) (packet + 0x10));
+	character = ch_FindCharacterByName(character_name);
+	if (character == 0) {
 		return 1;
-	ch_SetPosition(o, (float*) (x + 0x14), 1);
-	if (out != 0) {
-		out[0] = 2;
-		out[1] = 0;
-		*(int*) (out + 6) = 0;
+	}
+	ch_SetPosition(character, (float*) (packet + 0x14), 1);
+	if (result != 0) {
+		result[0] = 2;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
 	}
 	return 0;
 }

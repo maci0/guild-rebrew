@@ -17,13 +17,13 @@ int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 /* ADDRESS: GOLD 0x004c88a0 */
 /* ADDRESS: GOLDTL 0x004c9440 */
 /* ADDRESS: GOLDDE 0x004b6c20 */
-int cm_ExAdvanceGameTick(char* x, char* out)
+int cm_ExAdvanceGameTick(char* packet, char* result)
 {
-	int i;
+	int slot_index;
 	ENTITY_RECORD_VIEW* slot;
 
-	if (gm_CompareGameTime(&(*(GAME_TIMESTAMP*) &gm_GameTime), (GAME_TIMESTAMP*) (x + 0x10)) < 0) {
-		(*(GAME_TIMESTAMP*) &gm_GameTime) = *(GAME_TIMESTAMP*) (x + 0x10);
+	if (gm_CompareGameTime(&(*(GAME_TIMESTAMP*) &gm_GameTime), (GAME_TIMESTAMP*) (packet + 0x10)) < 0) {
+		(*(GAME_TIMESTAMP*) &gm_GameTime) = *(GAME_TIMESTAMP*) (packet + 0x10);
 		if (he_ActionsTickEnabled != 0) {
 			he_RunDueActions();
 		}
@@ -39,8 +39,8 @@ int cm_ExAdvanceGameTick(char* x, char* out)
 		memset(&ai_MeisterDebugState, 0, 0xb00);
 		if (ai_TickEnabled != 0) {
 			ai_DispatchedTradeCount = 0;
-			for (i = 0; i < 0x300; i++) {
-				slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i];
+			for (slot_index = 0; slot_index < 0x300; slot_index++) {
+				slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slot_index];
 				if (slot->entity_index != 0xffff) {
 					ai_EvaluateMeister((char*) slot);
 				}
@@ -50,8 +50,8 @@ int cm_ExAdvanceGameTick(char* x, char* out)
 		gm_TickStampedItems();
 		gm_UpdateGraveyardFlags();
 	}
-	if (out != 0) {
-		*out = 1;
+	if (result != 0) {
+		*result = 1;
 	}
 	return 0;
 }

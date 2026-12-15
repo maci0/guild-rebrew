@@ -4,10 +4,10 @@
 /* ADDRESS: GOLD 0x004c3ae0 */
 /* ADDRESS: GOLDTL 0x004c4450 */
 /* ADDRESS: GOLDDE 0x004b1e60 */
-int cm_GetCommandStatus(int i)
+int cm_GetCommandStatus(int command_handle)
 {
-	if (i >= 0 && i < 0x8000) {
-		return (unsigned char) cm_CommandStatusQueue[i].status;
+	if (command_handle >= 0 && command_handle < 0x8000) {
+		return (unsigned char) cm_CommandStatusQueue[command_handle].status;
 	}
 	return -1;
 }
