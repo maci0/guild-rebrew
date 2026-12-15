@@ -11,12 +11,12 @@ void d3_TransformPointToView(char* object, D3_OBJECT_VIEW_GOLD* camera, float* p
 		return;
 	}
 	d3_TransformPoint(object, position, v);
-	v[0] -= camera->f_4c.f32;
-	v[1] -= camera->f_50.f32;
-	v[2] -= camera->f_54.f32;
-	v[0] -= camera->f_78.f32;
-	v[1] -= camera->f_7c.f32;
-	v[2] -= camera->f_80.f32;
+	v[0] -= camera->positionX.f32;
+	v[1] -= camera->positionY.f32;
+	v[2] -= camera->positionZ.f32;
+	v[0] -= camera->positionOffsetX.f32;
+	v[1] -= camera->positionOffsetY.f32;
+	v[2] -= camera->positionOffsetZ.f32;
 	out[0] = v[2] * camera->transformZX + v[1] * camera->transformYX + v[0] * camera->transformXX;
 	out[1] = v[2] * camera->transformZY + v[1] * camera->transformYY + v[0] * camera->transformXY;
 	out[2] = v[2] * camera->transformZZ + v[1] * camera->transformYZ + v[0] * camera->transformXZ;

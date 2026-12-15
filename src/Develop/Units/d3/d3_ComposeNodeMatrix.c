@@ -1,5 +1,5 @@
-#include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_view_gold.h"
 
 /* Composes the object's matrix (+0x18c) with m and recurses up the parent
  * chain (+0x1f8). Unless flags is set, the +0x6c offset is added to the
@@ -16,21 +16,20 @@ void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* ou
 		o->f_1bc.s32 = 0;
 		o->f_1c0.s32 = 0;
 		o->f_1c4.s32 = 0;
-	} else {
-		m[12] += o->f_6c.f32;
-		m[13] += o->f_70.f32;
-		m[14] += o->f_74.f32;
-		o->f_1bc.f32 = o->f_4c.f32 - o->f_6c.f32
-			+ o->f_78.f32;
-		o->f_1c0.f32 = o->f_50.f32 - o->f_70.f32
-			+ o->f_7c.f32;
-		o->f_1c4.f32 = o->f_54.f32 - o->f_74.f32
-			+ o->f_80.f32;
+	}
+	else {
+		m[12] += o->transformOffsetX.f32;
+		m[13] += o->transformOffsetY.f32;
+		m[14] += o->transformOffsetZ.f32;
+		o->f_1bc.f32 = o->positionX.f32 - o->transformOffsetX.f32 + o->positionOffsetX.f32;
+		o->f_1c0.f32 = o->positionY.f32 - o->transformOffsetY.f32 + o->positionOffsetY.f32;
+		o->f_1c4.f32 = o->positionZ.f32 - o->transformOffsetZ.f32 + o->positionOffsetZ.f32;
 	}
 	if (parent != 0) {
-		d3_MultiplyAffineMatrices(m, (float*) (((char *) o) + 0x18c), t);
+		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), t);
 		d3_ComposeNodeMatrix(parent, flags, t, out);
-	} else {
-		d3_MultiplyAffineMatrices(m, (float*) (((char *) o) + 0x18c), out);
+	}
+	else {
+		d3_MultiplyAffineMatrices(m, (float*) (((char*) o) + 0x18c), out);
 	}
 }

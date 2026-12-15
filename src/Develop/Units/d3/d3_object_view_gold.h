@@ -14,15 +14,15 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 	union {                    /* +0x04c */
 		float f32;
 		int s32;
-	} f_4c;
+	} positionX;
 	union { /* +0x050 */
 		float f32;
 		int s32;
-	} f_50;
+	} positionY;
 	union { /* +0x054 */
 		float f32;
 		int s32;
-	} f_54;
+	} positionZ;
 	unsigned char pad_58[0x4]; /* +0x058 */
 	int f_5c;                  /* +0x05c */
 	int f_60;                  /* +0x060 */
@@ -31,27 +31,27 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 	union {                    /* +0x06c */
 		float f32;
 		int s32;
-	} f_6c;
+	} transformOffsetX;
 	union { /* +0x070 */
 		float f32;
 		int s32;
-	} f_70;
+	} transformOffsetY;
 	union { /* +0x074 */
 		float f32;
 		int s32;
-	} f_74;
+	} transformOffsetZ;
 	union { /* +0x078 */
 		float f32;
 		int s32;
-	} f_78;
+	} positionOffsetX;
 	union { /* +0x07c */
 		float f32;
 		int s32;
-	} f_7c;
+	} positionOffsetY;
 	union { /* +0x080 */
 		float f32;
 		int s32;
-	} f_80;
+	} positionOffsetZ;
 	int f_84; /* +0x084 */
 	union {   /* +0x088 */
 		float f32;
