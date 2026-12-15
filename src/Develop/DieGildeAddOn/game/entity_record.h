@@ -25,6 +25,16 @@
 #define CLIENT_ENTITY_RECORD_H
 
 /* SIZE 0x21c: client records advance by 0x21c at 0x55073b. Unknown regions retain offsets. */
+enum {
+	ENTITY_DRIVE_COUNT = 13
+};
+
+typedef struct ENTITY_DRIVE_STATE {
+	float increment;
+	float damping;
+	float score;
+} ENTITY_DRIVE_STATE;
+
 typedef struct ENTITY_RECORD {
 	unsigned short entity_index;
 	unsigned char entity_state;
@@ -48,11 +58,11 @@ typedef struct ENTITY_RECORD {
 	unsigned char unk_052[0x0a];
 	int unk_05c[8];
 	unsigned char unk_07c[0x0c];
-	unsigned char unk_088[0x9c];
-	float drive_focus_decay_increment; /* 0x124 */
-	float drive_focus_decay_damping;   /* 0x128 */
-	float drive_focus_decay;           /* 0x12c */
-	unsigned char current_drive_id;    /* 0x130 */
+	ENTITY_DRIVE_STATE drives[ENTITY_DRIVE_COUNT]; /* 0x088 */
+	float drive_focus_decay_increment;             /* 0x124 */
+	float drive_focus_decay_damping;               /* 0x128 */
+	float drive_focus_decay;                       /* 0x12c */
+	unsigned char current_drive_id;                /* 0x130 */
 	unsigned char current_method;
 	unsigned char saved_method;
 	unsigned char unk_133[0x31];

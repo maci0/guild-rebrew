@@ -85,12 +85,12 @@ int ai_ComputeActionScore(
 	for (i = 4; i != 0; --i) {
 		if (*(float*) (effect_cursor + 4) > 0.0f) {
 			if (*(unsigned char*) effect_cursor == ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id) {
-				contribution = (*(float*) (actor + (*(unsigned char*) effect_cursor + 0xc) * 0xc) *
+				contribution = (((const ENTITY_RECORD*) actor)->drives[*(unsigned char*) effect_cursor].score *
 								*(float*) (effect_cursor + 4)) /
 							   (matching_effect_divisor + severity_adjustment);
 			}
 			else {
-				contribution = (*(float*) (actor + (*(unsigned char*) effect_cursor + 0xc) * 0xc) *
+				contribution = (((const ENTITY_RECORD*) actor)->drives[*(unsigned char*) effect_cursor].score *
 								*(float*) (effect_cursor + 4)) /
 							   (other_effect_divisor + severity_adjustment);
 			}
@@ -106,17 +106,17 @@ int ai_ComputeActionScore(
 			}
 			if (0) {
 			}
-			contribution = contribution * *(float*) (actor + (*(unsigned char*) effect_cursor + 0xc) * 0xc);
+			contribution = contribution * ((const ENTITY_RECORD*) actor)->drives[*(unsigned char*) effect_cursor].score;
 			*first_score += contribution;
 		}
 		if (*(float*) (effect_cursor + 0x44) > 0.0f) {
 			if (*(unsigned char*) (effect_cursor + 0x40) == ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id) {
-				contribution = (*(float*) (actor + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
+				contribution = (((const ENTITY_RECORD*) actor)->drives[*(unsigned char*) (effect_cursor + 0x40)].score *
 								*(float*) (effect_cursor + 0x44)) /
 							   (matching_effect_divisor + severity_adjustment);
 			}
 			else {
-				contribution = (*(float*) (actor + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
+				contribution = (((const ENTITY_RECORD*) actor)->drives[*(unsigned char*) (effect_cursor + 0x40)].score *
 								*(float*) (effect_cursor + 0x44)) /
 							   (other_effect_divisor + severity_adjustment);
 			}
@@ -129,7 +129,7 @@ int ai_ComputeActionScore(
 			else {
 				contribution = contribution / other_effect_divisor;
 			}
-			contribution *= *(float*) (actor + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc);
+			contribution *= ((const ENTITY_RECORD*) actor)->drives[*(unsigned char*) (effect_cursor + 0x40)].score;
 		}
 		*second_score += contribution;
 		effect_cursor += 8;
