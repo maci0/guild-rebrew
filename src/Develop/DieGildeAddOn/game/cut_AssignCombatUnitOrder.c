@@ -24,8 +24,8 @@ void cut_AssignCombatUnitOrder(char* rec, char* e)
 {
 	char* obj;
 	char* map;
-	unsigned int gridX;
-	float f4;
+	unsigned int grid_x;
+	float sampled_height;
 	unsigned int grid_z;
 	if (!e || !((ENTITY_SLOT*) e)->character_instance.p ||
 		(e[8] && *(int*) (*(char**) (((ENTITY_SLOT*) e)->character_instance.p + 0x34) + 0x218) != 1)) {
@@ -42,14 +42,20 @@ void cut_AssignCombatUnitOrder(char* rec, char* e)
 				if (d3sm_3D2SuperMap(
 						map,
 						(float*) (*(char**) (((ENTITY_SLOT*) e)->character_instance.p + 0x34) + 0x4c),
-						(int*) &gridX,
+						(int*) &grid_x,
 						(int*) &grid_z,
-						&f4
+						&sampled_height
 					)) {
-					obj = (char*)
-						gm_FindBestCombatCell(e, gridX, grid_z, (flt_500_0 / *(float*) (map + 0x10)), &gridX, &grid_z);
+					obj = (char*) gm_FindBestCombatCell(
+						e,
+						grid_x,
+						grid_z,
+						(flt_500_0 / *(float*) (map + 0x10)),
+						&grid_x,
+						&grid_z
+					);
 					if (obj != 0) {
-						cut_AssignTargetOrder(rec, e, 0, gridX, grid_z);
+						cut_AssignTargetOrder(rec, e, 0, grid_x, grid_z);
 						return;
 					}
 				}
