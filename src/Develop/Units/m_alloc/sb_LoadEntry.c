@@ -1,24 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_bank_sample_slot.h"
 #include "Develop/Units/Msx/sb_sample_bank_path.h"
-#include "Develop/Units/Msx/sb_sample_block_header.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
 
-typedef struct {
-	unsigned int bank_file_offset;
-	char sample_name[0x32];
-	unsigned char sample_type;
-	unsigned char pad_37;
-	void* loaded_payload;
-	int last_play_tick;
-} SB_LOAD_STATE;
-
 #if defined(REBREW_GOLD)
 /* DATA TODO: 0x633190 (sample mem limit), 0x633194 (MemUsed), 0x1460920 (log buffer) */
 /* ADDRESS: GOLD 0x00426660 */
-int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
+int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 {
 	FILE* bank_file;
 	SB_SAMPLE_BLOCK_HEADER single_sample_header;
@@ -163,7 +154,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 #else
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
-int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
+int sb_LoadEntry(char* sample_bank, SB_BANK_SAMPLE_SLOT* sample_slot)
 {
 	FILE* bank_file;
 	SB_SAMPLE_BLOCK_HEADER single_sample_header;

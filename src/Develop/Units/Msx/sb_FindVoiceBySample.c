@@ -1,4 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_bank_sample_slot.h"
 #include "Develop/client_types.h"
 typedef SOUND_VOICE VOICE_ENTRY;
 
@@ -103,16 +104,6 @@ char* sb_FindOldestUnusedSample(void)
 	}
 	return selected_sample_slot;
 }
-
-/* SIZE 0x40 */
-typedef struct SB_BANK_SAMPLE_SLOT {
-	unsigned int bank_file_offset;
-	char sample_name[0x32];
-	unsigned char sample_type;
-	char pad_37;
-	int* loaded_payload;
-	int last_play_tick;
-} SB_BANK_SAMPLE_SLOT;
 
 typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
 

@@ -1,30 +1,33 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_bank_sample_slot.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x0041f790 */
 /* ADDRESS: GOLD 0x004264a0 */
 /* ADDRESS: GOLDTL 0x00422910 */
-int sb_EnsureSampleMemory(int need)
+int sb_EnsureSampleMemory(int required_bytes)
 {
-	char* s;
+	SB_BANK_SAMPLE_SLOT* sample_slot;
 
-	while (sb_MaxSampleMemory - MemUsed < need) {
-		s = sb_FindOldestUnusedSample();
-		if (s != 0) {
-			if (*(char**) (s + 0x38) == 0) {
+	while (sb_MaxSampleMemory - MemUsed < required_bytes) {
+		sample_slot = (SB_BANK_SAMPLE_SLOT*) sb_FindOldestUnusedSample();
+		if (sample_slot != 0) {
+			if (sample_slot->loaded_payload == 0) {
 				return -1;
 			}
-			if (s[0x36] == 1) {
-				MemUsed += -12 - *(int*) (*(char**) (s + 0x38) + 4);
+			if (sample_slot->sample_type == 1) {
+				MemUsed +=
+					-(int) sizeof(SB_SAMPLE_BLOCK_HEADER) - sample_slot->loaded_payload->sample_size_or_entries.s32;
 			}
 			else {
-				MemUsed += -12 - *(int*) (*(char**) (s + 0x38) + 8);
+				MemUsed +=
+					-(int) sizeof(SB_SAMPLE_BLOCK_HEADER) - sample_slot->loaded_payload->sample_data_or_group_size.s32;
 			}
-			m_FreeTracked(*(char**) (s + 0x38));
-			*(char**) (s + 0x38) = 0;
+			m_FreeTracked(sample_slot->loaded_payload);
+			sample_slot->loaded_payload = 0;
 		}
-		else if (sb_MaxSampleMemory - MemUsed < need) {
+		else if (sb_MaxSampleMemory - MemUsed < required_bytes) {
 			return -1;
 		}
 	}
