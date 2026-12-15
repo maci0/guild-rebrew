@@ -1,16 +1,25 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_texture_tl.h"
 #pragma optimize("y", off)
 
 #include <string.h>
-
 
 void* d3_AllocTextureSlot(int c, int* out);
 char* strncpy(char* d, const char* s, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
 /* ADDRESS: GOLDDE 0x00452080 */
-int* d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps)
+int* d3_CreateTexture(
+	char* name,
+	int texSize,
+	int format,
+	int mipFlag,
+	int colorKey,
+	unsigned char flagBit0,
+	unsigned char frameDelay,
+	char noMipmaps
+)
 {
 #if defined(REBREW_GOLDDE)
 #define CREATE_TEXTURE_COUNT (*(int*) 0xfe5a04)
@@ -21,7 +30,6 @@ int* d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colo
 	int n;
 	unsigned char b;
 	int g;
-
 
 	p = d3_AllocTextureSlot(colorKey, &n);
 	if (p == 0) {
@@ -47,18 +55,18 @@ int* d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colo
 		rep stosb
 	}
 	strncpy((char*) p, name, 0x3f);
-	p[0x19] = texSize;
-	p[0x1a] = texSize;
+	((D3_TEXTURE_TL*) p)->width = texSize;
+	((D3_TEXTURE_TL*) p)->source_width = texSize;
 	p[0x11] = (texSize * texSize - 1) | (texSize - 1);
 	p[0x13] = 0;
-	p[0x16] = colorKey;
+	((D3_TEXTURE_TL*) p)->style_key = colorKey;
 	p[0x14] = 0;
 	g = ((unsigned char*) &colorKey)[1];
-	p[0x1b] = (g << 8 | g) << 8 | g;
+	((D3_TEXTURE_TL*) p)->repeated_color_byte = (g << 8 | g) << 8 | g;
 	p[0x17] = 0;
-	p[0x18] = format;
-	p[0x12] = -1;
-	p[0x10] = 1;
+	((D3_TEXTURE_TL*) p)->format = format;
+	((D3_TEXTURE_TL*) p)->animation_group_id = -1;
+	((D3_TEXTURE_TL*) p)->reference_count = 1;
 	b = ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
 	((unsigned char*) p)[0x56] = (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
 	((unsigned char*) p)[0x54] = (((((noMipmaps == 0) * 4) ^ b) & 4) ^ b);

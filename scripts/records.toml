@@ -1938,6 +1938,9 @@ targets = ["GOLDTL", "GOLDDE"]
 "0x5e" = "animation_rate_flags"
 "0x60" = "format"
 "0x64" = "width"
+"0x68" = "source_width"
+"0x6c" = "repeated_color_byte"
+
 [records.d3_texture_tl.byte_span_names]
 "0x1" = "name_tail"
 

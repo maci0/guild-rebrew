@@ -26,7 +26,8 @@ typedef struct D3_TEXTURE_TL {
 	unsigned char pad_5f;                /* +0x05f */
 	int format;                          /* +0x060 */
 	int width;                           /* +0x064 */
-	unsigned char pad_68[0x8];           /* +0x068 */
+	int source_width;                    /* +0x068 */
+	unsigned int repeated_color_byte;    /* +0x06c */
 } D3_TEXTURE_TL;
 #pragma pack(pop)
 
