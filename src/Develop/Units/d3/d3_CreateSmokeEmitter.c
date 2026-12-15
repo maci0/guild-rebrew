@@ -3,13 +3,13 @@
 
 /* SIZE 0x4 */
 typedef struct {
-    unsigned char a;
-    unsigned char b;
-    unsigned char c;
-    unsigned char d;
+	unsigned char a;
+	unsigned char b;
+	unsigned char c;
+	unsigned char d;
 } Bytes4;
 
-int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (* cb)(void));
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (*cb)(void));
 void d3_SetEffectPosition(int* s, float* pos);
 void d3_UpdateSmokeParticles(void);
 extern volatile int gm_GameTicks;
@@ -27,86 +27,93 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDDE 0x00415e00 */
 /* ADDRESS: GOLD 0x00416340 */
 int* d3_CreateSmokeEmitter(
-	int a1,
-	float* pos,
-	int n,
-	int a4,
-	int a5,
-	int v0,
-	float f6,
-	int v2,
-	float f8,
-	float* p,
-	int v3,
-	int timeStep,
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	int base_particle_scale,
+	int unused_particle_parameter,
+	int vertical_peak_reference,
+	float initial_vertical_direction,
+	int intensity_scale,
+	float direction_jitter_width,
+	float* direction,
+	int duration_ticks,
+	int spawn_interval_ticks,
 	Bytes4 color
 )
 {
-	Bytes4 f;
-	float v[4];
-	int* s;
-	int k;
-	float spread;
-	unsigned char* rec;
-	int sum;
-	int i;
-	int mask;
+	Bytes4 texture_flags;
+	float direction_jitter[4];
+	int* emitter;
+	int start_tick;
+	float half_jitter_width;
+	unsigned char* particle;
+	int spawn_delay_ticks;
+	int particle_index;
+	int color_variation_mask;
 
-	memset(&f, 0, sizeof(f));
-	f.a = 0x7f;
-	f.c |= 2;
-	s = d3_CreateParticleSystem(n, "Rauch", f, a4, a1, d3_UpdateSmokeParticles);
-	if (s != 0) {
-		k = gm_GameTicks;
-		mask = color.d;
-		d3_SetEffectPosition(s, pos);
-		s[0] = v2;
-		s[1] = v0;
-		s[4] = *(int*) &p[0];
-		s[5] = *(int*) &p[1];
-		s[6] = *(int*) &p[2];
-		s[8] = v3;
-		i = 0;
-		rec = (unsigned char*) s[10];
-		if (s[D3_SMOKE_PARTICLE_COUNT_INDEX] > 0) {
-			sum = 0;
-			spread = f8 * 0.5f;
+	memset(&texture_flags, 0, sizeof(texture_flags));
+	texture_flags.a = 0x7f;
+	texture_flags.c |= 2;
+	emitter = d3_CreateParticleSystem(
+		particle_count,
+		"Rauch",
+		texture_flags,
+		base_particle_scale,
+		attached_scene_object,
+		d3_UpdateSmokeParticles
+	);
+	if (emitter != 0) {
+		start_tick = gm_GameTicks;
+		color_variation_mask = color.d;
+		d3_SetEffectPosition(emitter, emitter_position);
+		emitter[0] = intensity_scale;
+		emitter[1] = vertical_peak_reference;
+		emitter[4] = *(int*) &direction[0];
+		emitter[5] = *(int*) &direction[1];
+		emitter[6] = *(int*) &direction[2];
+		emitter[8] = duration_ticks;
+		particle_index = 0;
+		particle = (unsigned char*) emitter[10];
+		if (emitter[D3_SMOKE_PARTICLE_COUNT_INDEX] > 0) {
+			spawn_delay_ticks = 0;
+			half_jitter_width = direction_jitter_width * 0.5f;
 			do {
-				*(float*) (rec + 0x10) = p[0];
-				*(float*) (rec + 0x14) = p[1];
-				*(float*) (rec + 0x18) = p[2];
-				*(float*) (rec + 0x14) = f6;
-				v[0] = (float) rand() * 3.0518509447574615e-05f;
-				v[1] = (float) rand() * 3.0518509447574615e-05f;
-				v[2] = (float) rand() * 3.0518509447574615e-05f;
-				v[0] *= f8;
-				v[1] *= f8;
-				v[2] *= f8;
-				v[0] -= spread;
-				v[1] -= spread;
-				v[2] -= spread;
-				*(float*) (rec + 0x10) += v[0];
-				*(float*) (rec + 0x14) += v[1];
-				*(float*) (rec + 0x18) += v[2];
-				*(float*) rec = 1.0f / (*(float*) (rec + 0x1c) =
-											(*(float*) (rec + 0x14) - *(float*) (s + 1)) / *(float*) (rec + 0x14));
-				rec[0x4f] = 0;
-				*(float*) (rec + 4) = 1.0f / (1.0f - *(float*) (rec + 0x1c));
-				rec[0x4e] = ((rand() & mask) + color.c);
-				rec[0x4d] = ((rand() & mask) + color.b);
-				rec[0x4c] = ((rand() & mask) + color.a);
-				*(int*) (rec + 0x30) = (rand() & 7) + sum + k;
-				++i;
-				sum += timeStep;
-				rec += 0x54;
-			} while (i < s[D3_SMOKE_PARTICLE_COUNT_INDEX]);
+				*(float*) (particle + 0x10) = direction[0];
+				*(float*) (particle + 0x14) = direction[1];
+				*(float*) (particle + 0x18) = direction[2];
+				*(float*) (particle + 0x14) = initial_vertical_direction;
+				direction_jitter[0] = (float) rand() * 3.0518509447574615e-05f;
+				direction_jitter[1] = (float) rand() * 3.0518509447574615e-05f;
+				direction_jitter[2] = (float) rand() * 3.0518509447574615e-05f;
+				direction_jitter[0] *= direction_jitter_width;
+				direction_jitter[1] *= direction_jitter_width;
+				direction_jitter[2] *= direction_jitter_width;
+				direction_jitter[0] -= half_jitter_width;
+				direction_jitter[1] -= half_jitter_width;
+				direction_jitter[2] -= half_jitter_width;
+				*(float*) (particle + 0x10) += direction_jitter[0];
+				*(float*) (particle + 0x14) += direction_jitter[1];
+				*(float*) (particle + 0x18) += direction_jitter[2];
+				*(float*) particle =
+					1.0f / (*(float*) (particle + 0x1c) =
+								(*(float*) (particle + 0x14) - *(float*) (emitter + 1)) / *(float*) (particle + 0x14));
+				particle[0x4f] = 0;
+				*(float*) (particle + 4) = 1.0f / (1.0f - *(float*) (particle + 0x1c));
+				particle[0x4e] = ((rand() & color_variation_mask) + color.c);
+				particle[0x4d] = ((rand() & color_variation_mask) + color.b);
+				particle[0x4c] = ((rand() & color_variation_mask) + color.a);
+				*(int*) (particle + 0x30) = (rand() & 7) + spawn_delay_ticks + start_tick;
+				++particle_index;
+				spawn_delay_ticks += spawn_interval_ticks;
+				particle += 0x54;
+			} while (particle_index < emitter[D3_SMOKE_PARTICLE_COUNT_INDEX]);
 		}
 	}
-	return s;
+	return emitter;
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #if !defined(REBREW_GOLD)
 #pragma data_seg(".text")
 #endif
-
