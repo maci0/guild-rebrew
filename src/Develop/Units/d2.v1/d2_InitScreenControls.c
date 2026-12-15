@@ -18,7 +18,7 @@ extern unsigned char shp_GoldKeyColorBlue;
 extern int d2_GoldGroundplanElements[15];
 extern int d2_GoldHudThemeResourceId;
 extern int d2_GoldEventBarToggleButtonId;
-extern int* g_f8f080;
+extern int* d2_GoldControlTable;
 extern char* d2_GoldHudAuxSurface;
 
 void d2_SetClipRect(int x, int y, int w, int h);
@@ -93,6 +93,6 @@ void d2_InitScreenControls(int resource_id)
 	d2_ClearSurface(d2_GoldHudAuxSurface);
 
 	d2_GoldEventBarToggleButtonId = d2_CreateElementAt(0x286, 0x23c, 0x544);
-	*(int*) ((char*) (g_f8f080 + d2_GoldEventBarToggleButtonId * 187) + 0x4c) = 1;
+	*(int*) ((char*) (d2_GoldControlTable + d2_GoldEventBarToggleButtonId * 187) + 0x4c) = 1;
 	d2_ApplyElementEnabled(d2_GoldEventBarToggleButtonId, 0);
 }

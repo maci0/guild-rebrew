@@ -41,12 +41,12 @@ extern short d2_HoverPreviousX;
 extern short d2_HoverPreviousY;
 extern int g_5fe718;
 extern int d2_HoveredWindow;
-extern int g_6ed9dc;
+extern int tp_d2_GoldSelectedControl;
 extern int g_5fe710;
 extern int g_5fe730;
 extern int io_MouseWheelDown;
 extern int io_MouseWheelUp;
-extern Control* g_f8f080;
+extern Control* d2_GoldControlTable;
 extern Win d2_Windows[];
 
 void io_ClearInputAxes(unsigned char flags);
@@ -104,16 +104,16 @@ done:
 		}
 	}
 	if (d2_HoveredWindow != -1 && (w = &d2_Windows[d2_HoveredWindow]) != 0 && io_LeftButtonHeld != 0 &&
-		w->up_btn != -1 && w->down_btn != -1 && g_6ed9dc == 0) {
+		w->up_btn != -1 && w->down_btn != -1 && tp_d2_GoldSelectedControl == 0) {
 		if (g_5fe710 == w->up_btn) {
-			w = &d2_Windows[g_f8f080[w->up_btn].value_1e0];
+			w = &d2_Windows[d2_GoldControlTable[w->up_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = w->step;
 				d2_ScrollWindow(0, d, w->id);
 			}
 		}
 		else if (g_5fe710 == w->down_btn) {
-			w = &d2_Windows[g_f8f080[w->down_btn].value_1e0];
+			w = &d2_Windows[d2_GoldControlTable[w->down_btn].value_1e0];
 			if (w->scroll == w->scroll_limit || w->scroll == 0) {
 				d = -w->step;
 				d2_ScrollWindow(0, d, w->id);
@@ -121,7 +121,7 @@ done:
 		}
 	}
 	if (g_5fe730 != -1 && (w = &d2_Windows[g_5fe730]) != 0 && io_MouseWheelDown - io_MouseWheelUp != 0 &&
-		(d = w->step) != 0 && g_6ed9dc == 0) {
+		(d = w->step) != 0 && tp_d2_GoldSelectedControl == 0) {
 		if (io_MouseWheelDown != 0) {
 			d2_ScrollWindow(0, -d, w->id);
 		}

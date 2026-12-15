@@ -36,10 +36,10 @@ typedef struct Resource {
 	char pad140[0x20];
 } Resource;
 
-extern Control* g_f8f080;
+extern Control* d2_GoldControlTable;
 extern Control** g_6ed964;
 extern int g_6ed94c;
-extern Resource* g_6ed9dc;
+extern Resource* tp_d2_GoldSelectedControl;
 extern Resource g_fa6020[];
 void d2_FreeAnimationSlot(int);
 void d2_DestroyElementWindow(int);
@@ -63,7 +63,7 @@ void d2_DestroyGuiElement(int slot)
 	int i;
 	int count;
 
-	element = &g_f8f080[slot];
+	element = &d2_GoldControlTable[slot];
 	if (!element->used) {
 		return;
 	}
@@ -82,8 +82,8 @@ void d2_DestroyGuiElement(int slot)
 	case 0x41:
 		resourceId = element->data;
 		resource = &g_fa6020[resourceId];
-		if (g_6ed9dc == resource) {
-			g_6ed9dc = 0;
+		if (tp_d2_GoldSelectedControl == resource) {
+			tp_d2_GoldSelectedControl = 0;
 		}
 		if (resource->ref != -1) {
 			d2_DecrementRefcount(resource->ref);
@@ -149,6 +149,6 @@ void d2_DestroyGuiElement(int slot)
 	if (slot == g_6ed94c) {
 		g_6ed94c = slot - 1;
 	}
-	memset(&g_f8f080[slot], 0, sizeof(*element));
-	g_f8f080[slot].id = slot;
+	memset(&d2_GoldControlTable[slot], 0, sizeof(*element));
+	d2_GoldControlTable[slot].id = slot;
 }

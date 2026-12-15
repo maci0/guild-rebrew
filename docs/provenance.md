@@ -40658,3 +40658,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name the shared Gold UI drawing surface from screen setup, dirty rectangle flushes and resource shutdown. Keep its placeholder at the same linked address. Both English clients link, all 14,083 client measurements agree, and both existing server DLLs and all 1,446 server data checks match. Strict lint and 280 tests pass, and the checkpoint has no new findings. Naming scope approved by the repository owner.
 
 - 2026-12-16. Format three Gold control table callers before naming the shared placeholder. Their measured bytes and match statuses are unchanged. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name five Gold rebuild placeholders from control table iteration, selection reset and saved mouse bounds. Keep their linked addresses and the existing native data identities. Both English clients link and all 14,083 client measurements agree. The existing server DLLs match their references and all 1,446 server data rows verify exactly. Strict lint and 280 tests pass with no new checkpoint findings. Naming scope approved by the repository owner.
