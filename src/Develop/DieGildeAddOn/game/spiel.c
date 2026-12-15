@@ -895,7 +895,7 @@ int gm_Open(char* map_id)
 		header_tail[-2] = 1000;
 		header_tail[-1] = city_seed_word;
 		first_slot[-1] = 1000;
-		memcpy((void*) first_slot, (void*) &g_producer_id_table, 0x2a80);
+		memcpy((void*) first_slot, (void*) &gm_MarketDefaults, 0x2a80);
 #else
 		unsigned int* first_slot;
 		unsigned int* header_tail;
@@ -906,7 +906,7 @@ int gm_Open(char* map_id)
 		header_tail[-2] = 1000;
 		header_tail[-1] = city_seed_word;
 		first_slot[-1] = 1000;
-		memcpy((void*) first_slot, (void*) &g_producer_id_table, 0x2a80);
+		memcpy((void*) first_slot, (void*) &gm_MarketDefaults, 0x2a80);
 #endif
 		city_seed = city_seed + 0xbd;
 		market_seed = market_seed + 0xaa4;
@@ -1406,7 +1406,7 @@ int gm_GetSlotBase(int season, int slot)
 	return (int) (*(int*) ((char*) &gm_MarketSlots - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
 }
 
-/* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from g_producer_id_table (fields
+/* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from gm_MarketDefaults (fields
  * +0xc and +0x30), their base (gm_GetSlotBase, or gm_GetSlotProduction for kinds 0x17 and 0x25) and
  * their production value. */
 void gm_RefreshSeasonSlots(int season)
@@ -1420,8 +1420,8 @@ void gm_RefreshSeasonSlots(int season)
 	for (slot = 0; slot < 0x55; slot++) {
 		cell = (char*) &gm_MarketSlots + season * 0x2a90 + slot * 0x80;
 		def = g_item_def_table + *(unsigned short*) cell * 0x40 + *(unsigned short*) cell;
-		*(int*) (cell + 0xc) = *(int*) ((char*) &g_producer_id_table + 0xc + slot * 0x80);
-		*(int*) (cell + 0x30) = *(int*) ((char*) &g_producer_id_table + 0x30 + slot * 0x80);
+		*(int*) (cell + 0xc) = *(int*) ((char*) &gm_MarketDefaults + 0xc + slot * 0x80);
+		*(int*) (cell + 0x30) = *(int*) ((char*) &gm_MarketDefaults + 0x30 + slot * 0x80);
 		if (*def == 0x17 || *def == 0x25) {
 			*(int*) (cell + 0x34) = gm_GetSlotProduction(season, slot);
 		}
@@ -3864,7 +3864,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 
 		sub = (char*) gm_AllocObjekt(*(int*) (obj + 2), 0xff, 1);
 		alloc_count = 0;
-		prod = (char*) &g_producer_id_table;
+		prod = (char*) &gm_MarketDefaults;
 		slot += 4;
 		/* Signed bound: the reference ends the walk with `jl`, so the
 		 * limit compare must be on int, not on the pointer (which would
@@ -3889,7 +3889,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 			}
 			prod += 0x80;
 			slot += 0x80;
-		} while ((int) prod < (int) ((char*) &g_producer_id_table + 0x2a80));
+		} while ((int) prod < (int) ((char*) &gm_MarketDefaults + 0x2a80));
 	}
 
 	return obj;

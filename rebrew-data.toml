@@ -16709,23 +16709,23 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002dde0"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_producer_id_table"
+name = "gm_MarketDefaults"
 kind = "DATA"
 type = "int[2720]"
 size = 10880
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-11-30T05:24:42+00:00"
+updated_at = "2026-12-15T08:33:12+00:00"
+note = "Template for 85 market slots of 128 bytes. gm_Open copies it at header +0x10 in every market table. Source operand at 0x100159b5."
 status = "EXACT"
 
 ["SERVER.0x1002dde0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "a1e8cded80b06ee91e2a816713f5978bda094313d6aa8b6f02f5b711380715e3"
 definition_hash = "ce21232a38f573baeb98420280d13294c719f7a48df0351a65856588aff83705"
+input_hash = "a1e8cded80b06ee91e2a816713f5978bda094313d6aa8b6f02f5b711380715e3"
 built_va = "0x1002dde0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10030860"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
@@ -113086,26 +113086,25 @@ measured_at = "2026-12-05T05:50:34+00:00"
 
 ["SERVERDE.0x1002af38"]
 storage_kind = "object"
-link_symbol = "_g_producer_id_table"
+link_symbol = "_gm_MarketDefaults"
 type = "int[2720]"
-name = "g_producer_id_table"
+name = "gm_MarketDefaults"
 size = 10880
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_producer_id_table, 10880 B). Referenced by 2 German reloc(s) (first 0x10014327)."
-updated_by = "data"
-updated_at = "2026-12-05T06:26:52+00:00"
+note = "Template for 85 market slots of 128 bytes. gm_Open copies it at header +0x10 in every market table. Two native references, the first operand at 0x10014327."
+updated_by = "verify"
+updated_at = "2026-12-15T08:33:12+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002af38".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "684641893017e36af135637428f78f9e0aeb9235bee08098eb2ba437130a13fa"
-definition_hash = "456004cea115e63cad6b751c6c944131fe93b49cc7a81098ab5684d23a4dfd05"
+definition_hash = "20ffe27c4127c11894dfb61548888363e10c00a655c239108d97cb50e3aa3067"
+input_hash = "8ab03b2223c2488071adfd8e4df7e2f944e42d3ab603730688b219444754b876"
 built_va = "0x1002af38"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:04:15+00:00"
+writer = "verify"
 ["SERVERDE.0x1002d9b8"]
 storage_kind = "object"
 link_symbol = "_g_building_defaults"
