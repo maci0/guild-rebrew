@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
@@ -145,12 +146,12 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 				sprintf(msg, (char*) 0x5fbc44, path);
 			}
 		}
-		*(unsigned char*) (raw + 0x1c6d) = floorSpec->water_record_count.u8;
-		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * (int) sizeof(D3_FLOOR_MATERIAL);
+		((D3_FLOOR_GOLD*) raw)->waterRegionCount = floorSpec->water_record_count.u8;
+		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
 		dst = (char*) m_alloc(count, (char*) 0x5fbc2c);
 		floor_patch[0x678] = (int) dst;
 		name = (char*) floorSpec->water_records;
-		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * (int) sizeof(D3_FLOOR_MATERIAL);
+		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
 		memcpy(dst, name, count);
 	}
 	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
@@ -425,7 +426,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	if (cursor[-1] >= 0) {
 		do {
 			temp = *(unsigned char*) (cursor + 2);
-			material = *(char**) (floor + 0x19e0) + temp * (int) sizeof(D3_FLOOR_MATERIAL);
+			material = ((D3_FLOOR_GOLD*) floor)->waterRegions.p + temp * (int) sizeof(D3_FLOOR_MATERIAL);
 			row = cursor[-1];
 			x = cursor[0];
 			rowOffset = (row & mask) * n;
@@ -606,7 +607,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 	for (i = 0; i < faces; ++i) {
 		if ((unsigned char) face[0x24] & 0x80) {
-			material = *(char**) (floor + 0x19e0) + (unsigned char) face[0x25] * (int) sizeof(D3_FLOOR_MATERIAL);
+			material =
+				((D3_FLOOR_GOLD*) floor)->waterRegions.p + (unsigned char) face[0x25] * (int) sizeof(D3_FLOOR_MATERIAL);
 			texture = (char*) ((D3_FLOOR_MATERIAL*) material)->active_texture;
 			(*(int**) 0xfc2dc8)[1] = (int) face;
 
@@ -620,8 +622,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 			*(char**) (face + 0x14) = texture;
 			*(char**) (face + 0xc) = state;
-			*(int*) (face + 0x1c) = *(int*) (material + 0x148);
-			*(int*) (face + 0x20) = *(int*) (material + 0x14c);
+			*(int*) (face + 0x1c) = *(int*) &((D3_FLOOR_MATERIAL*) material)->u_scroll;
+			*(int*) (face + 0x20) = *(int*) &((D3_FLOOR_MATERIAL*) material)->v_scroll;
 			offset = *(int*) 0xfc2dcc;
 			cursor = *(int**) 0xfc2dc8;
 			*(int**) 0xfc2dc8 = cursor + 2;

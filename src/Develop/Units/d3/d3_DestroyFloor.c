@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -70,14 +71,14 @@ void d3_DestroyFloor(char* scene)
 		m_FreeTracked(SLOT(scene, 0x20));
 		SLOT(scene, 0x20) = 0;
 	}
-	if (SLOT(scene, 0x19e0) != 0) {
-		for (i = 0; i < *(volatile unsigned char*) (scene + 0x1c6d); i++) {
-			d3_ReleaseSceneResourceRef(
-				((D3_FLOOR_MATERIAL*) ((char*) SLOT(scene, 0x19e0) + i * sizeof(D3_FLOOR_MATERIAL)))->base_texture
-			);
+	if (((D3_FLOOR_GOLD*) scene)->waterRegions.vp != 0) {
+		for (i = 0; i < ((volatile D3_FLOOR_GOLD*) scene)->waterRegionCount; i++) {
+			d3_ReleaseSceneResourceRef(((D3_FLOOR_MATERIAL*) ((char*) ((D3_FLOOR_GOLD*) scene)->waterRegions.vp +
+															  i * sizeof(D3_FLOOR_MATERIAL)))
+										   ->base_texture);
 		}
-		m_FreeTracked(SLOT(scene, 0x19e0));
-		SLOT(scene, 0x19e0) = 0;
+		m_FreeTracked(((D3_FLOOR_GOLD*) scene)->waterRegions.vp);
+		((D3_FLOOR_GOLD*) scene)->waterRegions.vp = 0;
 	}
 	for (i = 3; i != 0; i--) {
 		if (SLOT(scene, 0x24 + (3 - i) * 4) != 0) {

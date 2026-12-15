@@ -1269,6 +1269,10 @@ seed_params = [
 
 [records.d3_floor_gold.field_records]
 
+[records.d3_floor_gold.field_names]
+"0x19e0" = "waterRegions"
+"0x1c6d" = "waterRegionCount"
+
 [records.d3_floor_chunk_gold]
 access_views = true
 struct_name = "D3_FLOOR_CHUNK_GOLD"

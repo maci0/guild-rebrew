@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_floor_cell.h"
 #include "Develop/Units/d3/d3_floor_material.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 
 #include <math.h>
 typedef struct IDev IDev;
@@ -140,7 +141,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 			vertex_position[0] = vertex_position[0] + span_end_field[-1] * *(float*) (floor + 0x60);
 			vertex_position[1] = vertex_position[1] + span_end_field[-1] * *(float*) (floor + 0x64);
 			vertex_position[2] = vertex_position[2] + span_end_field[-1] * *(float*) (floor + 0x68);
-			patch_record = *(char**) (floor + 0x7da0) + row * sizeof(D3_FLOOR_MATERIAL);
+			patch_record = (char*) ((D3_FLOOR_TL*) floor)->waterRegions + row * sizeof(D3_FLOOR_MATERIAL);
 			bd = ((D3_FLOOR_MATERIAL*) patch_record)->brightness_base;
 			h2 = d * ((D3_FLOOR_MATERIAL*) patch_record)->brightness_scale + (float) bd;
 			if ((((D3_FLOOR_MATERIAL*) patch_record)->water_render_flags & 1) != 0) {
@@ -263,12 +264,12 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetIndices(*(void**) DIRECT3D_DEVICE_VA, cell->indexBuffer, 0);
 	for (draw_index = 0; draw_index < cell->waterDrawRecordCount; draw_index++) {
 		material = *(char**) (cell->waterDrawRecords + draw_index * 0x14 + 0x10);
-		texture_record = *(char**) (material + 4);
+		texture_record = (char*) ((D3_FLOOR_MATERIAL*) material)->active_texture;
 		d3_SetRenderMaterialState(
-			*((unsigned char*) material + 8),
-			*((unsigned char*) material + 0xa) & 1,
+			((D3_FLOOR_MATERIAL*) material)->brightness_base,
+			((D3_FLOOR_MATERIAL*) material)->water_render_flags & 1,
 			0,
-			(*((unsigned char*) material + 0xa) >> 1) & 1,
+			(((D3_FLOOR_MATERIAL*) material)->water_render_flags >> 1) & 1,
 			0
 		);
 		((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetRenderState(*(void**) DIRECT3D_DEVICE_VA, 0x2f, 0);

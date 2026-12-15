@@ -831,8 +831,8 @@ void PrepareFloorWater(char* floor)
 	char texture_name[64], diagnostic_text[256];
 	char *rec, *water_region_table, *water_region_record, *water_vertex, *water_triangle;
 	SCENE_RESOURCE* texture;
-	old_region_count_or_sample_index = ((D3_FLOOR_GOLD*) floor)->f_1c6d;
-	((D3_FLOOR_GOLD*) floor)->f_1c6d = 0;
+	old_region_count_or_sample_index = ((D3_FLOOR_GOLD*) floor)->waterRegionCount;
+	((D3_FLOOR_GOLD*) floor)->waterRegionCount = 0;
 	if (((D3_FLOOR_GOLD*) floor)->f_1c6c.u8 == 0xff) {
 		for (column_index = 0; column_index < 8; column_index++) {
 			strcpy(texture_name, floor + 0x1a64 + column_index * 0x40);
@@ -1090,22 +1090,26 @@ void PrepareFloorWater(char* floor)
 					column_index,
 					outer_index,
 					254,
-					(((D3_FLOOR_GOLD*) floor)->f_1c6d)++
+					(((D3_FLOOR_GOLD*) floor)->waterRegionCount)++
 				);
 			}
 		}
 	}
 
-	if (((D3_FLOOR_GOLD*) floor)->f_1c6d != old_region_count_or_sample_index) {
-		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor)->f_1c6d * 0x158, str_d3_fl_Water_Regions);
-		if (old_region_count_or_sample_index > ((D3_FLOOR_GOLD*) floor)->f_1c6d) {
-			memcpy(water_region_table, ((D3_FLOOR_GOLD*) floor)->f_19e0.vp, ((D3_FLOOR_GOLD*) floor)->f_1c6d * 0x158);
+	if (((D3_FLOOR_GOLD*) floor)->waterRegionCount != old_region_count_or_sample_index) {
+		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
+		if (old_region_count_or_sample_index > ((D3_FLOOR_GOLD*) floor)->waterRegionCount) {
+			memcpy(
+				water_region_table,
+				((D3_FLOOR_GOLD*) floor)->waterRegions.vp,
+				((D3_FLOOR_GOLD*) floor)->waterRegionCount * 0x158
+			);
 		}
 		else {
 			if (old_region_count_or_sample_index > 0) {
 				memcpy(
 					water_region_table,
-					((D3_FLOOR_GOLD*) floor)->f_19e0.vp,
+					((D3_FLOOR_GOLD*) floor)->waterRegions.vp,
 					old_region_count_or_sample_index * 0x158
 				);
 			}
@@ -1117,14 +1121,14 @@ void PrepareFloorWater(char* floor)
 				}
 			}
 			for (row_region_or_vertex_index = old_region_count_or_sample_index;
-				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->f_1c6d;
+				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->waterRegionCount;
 				 row_region_or_vertex_index++) {
 				water_region_record = water_region_table + row_region_or_vertex_index * 0x158;
 				*(SCENE_RESOURCE**) water_region_record = texture;
 				*(SCENE_RESOURCE**) (water_region_record + 4) = texture;
 				if (texture != 0) {
 					*(int*) (water_region_record + 8) = *(int*) ((char*) texture + 0x6c);
-					if (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->f_1c6d - 1) {
+					if (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->waterRegionCount - 1) {
 						d3_AddRefTexture(texture, 1);
 					}
 				}
@@ -1151,11 +1155,11 @@ void PrepareFloorWater(char* floor)
 				*(int*) (water_region_record + 0x150) = gm_GameTicks;
 			}
 		}
-		if (((D3_FLOOR_GOLD*) floor)->f_19e0.vp != 0) {
-			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->f_19e0.vp);
-			((D3_FLOOR_GOLD*) floor)->f_19e0.vp = 0;
+		if (((D3_FLOOR_GOLD*) floor)->waterRegions.vp != 0) {
+			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->waterRegions.vp);
+			((D3_FLOOR_GOLD*) floor)->waterRegions.vp = 0;
 		}
-		((D3_FLOOR_GOLD*) floor)->f_19e0.p = water_region_table;
+		((D3_FLOOR_GOLD*) floor)->waterRegions.p = water_region_table;
 	}
 	outer_index = 0;
 	do {
@@ -1395,16 +1399,17 @@ teardown:
 		}
 	}
 	if (((D3_FLOOR_GOLD*) floor)->f_1c6c.u8 == 255) {
-		if (((D3_FLOOR_GOLD*) floor)->f_19e0.vp != 0) {
-			for (row_region_or_vertex_index = 0; row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->f_1c6d;
+		if (((D3_FLOOR_GOLD*) floor)->waterRegions.vp != 0) {
+			for (row_region_or_vertex_index = 0;
+				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->waterRegionCount;
 				 row_region_or_vertex_index++) {
-				d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (((D3_FLOOR_GOLD*) floor)->f_19e0.p +
+				d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (((D3_FLOOR_GOLD*) floor)->waterRegions.p +
 																row_region_or_vertex_index * 0x158));
 			}
-			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->f_19e0.vp);
-			((D3_FLOOR_GOLD*) floor)->f_19e0.vp = 0;
+			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->waterRegions.vp);
+			((D3_FLOOR_GOLD*) floor)->waterRegions.vp = 0;
 		}
-		((D3_FLOOR_GOLD*) floor)->f_1c6d = 0;
+		((D3_FLOOR_GOLD*) floor)->waterRegionCount = 0;
 		if (((D3_FLOOR_GOLD*) floor)->f_18.vp != 0) {
 			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->f_18.vp);
 			((D3_FLOOR_GOLD*) floor)->f_18.vp = 0;

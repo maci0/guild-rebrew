@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 /* SIZE 0x1f4 */
@@ -32,7 +33,11 @@ void d3_RenderWaterFloorCells(char* floor, char update_animated_materials)
 	D3DXMatrixMultiplyDispatch(floor_transform, floor_transform, (float*) ((d3_ActiveCamera) + 0x18c));
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, floor_transform);
 	if (update_animated_materials != 0) {
-		d3_UpdateAnimatedFloorMaterials(gm_GameTicks, *(unsigned char*) (floor + 0x8035), *(int*) (floor + 0x7da0));
+		d3_UpdateAnimatedFloorMaterials(
+			gm_GameTicks,
+			((D3_FLOOR_TL*) floor)->waterRegionCount,
+			((D3_FLOOR_TL*) floor)->waterRegions
+		);
 	}
 	cells = (Cell(*)[8])(floor + 0xa0);
 	for (cell_row = 0; cell_row < 8; cell_row++) {
