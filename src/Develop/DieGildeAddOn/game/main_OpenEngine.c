@@ -1,9 +1,9 @@
-#include "Develop/Units/Msx/msx.h"
-
-#include <stdio.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
+
+#include <stdio.h>
 
 int d2_LoadForm(int, int, char*);
 float eval_ObjektPreis2Credits(int, int);
@@ -20,8 +20,8 @@ typedef struct {
 	char pad8[0x2ac - 8];
 } Screen;
 
-#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/client_sprites.h"
+#include "Develop/Units/d2.v1/gold_window.h"
 
 extern int main_SoundEnabledInitFlag;
 extern char str_project_game[];
@@ -80,7 +80,8 @@ int main_OpenEngine(void)
 	if (main_SoundEnabledInitFlag != 0) {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		txt_CompileTextResources(path, 0);
-	} else {
+	}
+	else {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {
 			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
@@ -90,8 +91,11 @@ int main_OpenEngine(void)
 	d2_ResetDisplaySurface();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
 	d2_CenterWindowAxes(g_fb1024[screen].image, 3);
-	d2_MoveElement(0, d2_ScreenHeight - d2_Windows[g_fb1024[screen].window].height - 0x30,
-		d2_Windows[g_fb1024[screen].window].id);
+	d2_MoveElement(
+		0,
+		d2_ScreenHeight - d2_Windows[g_fb1024[screen].window].height - 0x30,
+		d2_Windows[g_fb1024[screen].window].id
+	);
 	d2_CenterWindowAxes(g_fb1024[screen].window, 1);
 	io_AppendText(0x73, g_75e760);
 	nt_ConnectToHost(0, 0);
@@ -190,9 +194,9 @@ typedef struct {
 	char pad8[0x2bc - 8];
 } Screen;
 
-#include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d2.v1/d2_win.h"
 
 extern int main_SoundEnabledInitFlag;
 extern char str_project_game[];
@@ -253,7 +257,8 @@ int main_OpenEngine(void)
 	if (main_SoundEnabledInitFlag != 0) {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		txt_OpenText(path, 0);
-	} else {
+	}
+	else {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextFileDefinition(path) == 0) {
 			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
@@ -262,14 +267,17 @@ int main_OpenEngine(void)
 	txt_ResetHistoryTextBanks();
 	d2_ClearScreen();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
-	d2_PositionWindow(((Screen*)d2_FormPageWindows)[screen].image, 3);
-	d2_PositionControl(0, d2_ScreenHeight - ((D2_WIN*)d2_Windows)[((Screen*)d2_FormPageWindows)[screen].window].height - 0x30,
-		((D2_WIN*)d2_Windows)[((Screen*)d2_FormPageWindows)[screen].window].slot);
-	d2_PositionWindow(((Screen*)d2_FormPageWindows)[screen].window, 1);
+	d2_PositionWindow(((Screen*) d2_FormPageWindows)[screen].image, 3);
+	d2_PositionControl(
+		0,
+		d2_ScreenHeight - ((D2_WIN*) d2_Windows)[((Screen*) d2_FormPageWindows)[screen].window].height - 0x30,
+		((D2_WIN*) d2_Windows)[((Screen*) d2_FormPageWindows)[screen].window].slot
+	);
+	d2_PositionWindow(((Screen*) d2_FormPageWindows)[screen].window, 1);
 #if defined(REBREW_GOLDDE)
 	io_AppendText("$ADie Gilde - Gold Edition - Version 2.05$X");
 #else
-	io_AppendText((char*)0x73, g_7e25a0);
+	io_AppendText((char*) 0x73, g_7e25a0);
 #endif
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
@@ -296,7 +304,7 @@ int main_OpenEngine(void)
 		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", str_project_game);
 		sb_SetSampleBasePath(path);
-		(*(int*)&d3snd_SystemSampleBank) = sb_LoadSampleBank("system.sbf", 0);
+		(*(int*) &d3snd_SystemSampleBank) = sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
 		main_PreloadSound(ini);
 	}
@@ -346,14 +354,14 @@ int main_OpenEngine(void)
 		add ecx, ebx
 		rep stosb
 	}
-	(*(unsigned char*)&main_WindowActivated) = 1;
+	(*(unsigned char*) &main_WindowActivated) = 1;
 	evt_AllocScriptEngineBuffers();
 	evt_RegisterCoreCommands();
 	evt_RegisterSceneCommands();
 	ch_RegisterScriptCommands();
 	evt_RegisterSoundCommands();
 	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
-	(*(int*)&d3_AnimCacheBudget) = 0x400000;
+	(*(int*) &d3_AnimCacheBudget) = 0x400000;
 	gm_ApplyGameSettings();
 	main_PumpWindowMessages();
 	return 1;
