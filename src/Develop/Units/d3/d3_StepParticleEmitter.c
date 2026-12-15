@@ -3,10 +3,10 @@
 
 #include <math.h>
 #include <stdlib.h>
-#define STRIDE_453D80 0x54
-#define RAND_UNIT_453D80 0.000030518f
-#define TWO_PI_F_453D80 6.2831855f
-#define TWO_PI_D_453D80 6.283185307179586
+#define PARTICLE_STRIDE 0x54
+#define RAND_TO_UNIT_FLOAT 0.000030518f
+#define TWO_PI_FLOAT 6.2831855f
+#define TWO_PI_DOUBLE 6.283185307179586
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -19,59 +19,53 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 {
 	D3_PARTICLE_EMITTER* emitter;
 	char* particle;
-	int i;
-	int cnt;
-	int n;
-	int wanted;
+	int slot_index;
+	int frame_count;
+	int spawned_count;
+	int spawn_limit;
 	int age;
-	float dt;
-	float fade;
-	float r;
-	float s1;
-	float s2;
-	float s3;
-	float s4;
-	float s[4];
-	float t;
-	float u;
-	float v;
-	float w;
-	float x;
-	float y;
-	float z;
+	float elapsed_ticks;
+	float fade_factor;
+	float random_age_fraction;
+
+	float scratch_vector[4];
+	float phase_x;
+	float phase_y;
+	float phase_z;
+	float size_phase;
 
 	emitter = emitterArg;
-	cnt = 1;
+	frame_count = 1;
 	if (emitter->tickOrColor.s32 == tick) {
 		return 1;
 	}
 	if (emitter->f_d4 & 0x80) {
-		wanted = ((float) emitter->particleCapacity * emitter->particleCapacityFraction);
+		spawn_limit = ((float) emitter->particleCapacity * emitter->particleCapacityFraction);
 	}
 	else {
-		wanted = emitter->particleCapacity;
+		spawn_limit = emitter->particleCapacity;
 	}
 	if (emitter->f_dc != 0 && *(unsigned char*) (emitter->f_dc + 0x5c) > 0) {
-		cnt = *(unsigned char*) (emitter->f_dc + 0x5c);
+		frame_count = *(unsigned char*) (emitter->f_dc + 0x5c);
 	}
 	emitter->fadeInReciprocal = 1.0f / (float) emitter->fadeInEndAge;
 	emitter->fadeOutReciprocal = 1.0f / (float) (emitter->lifetimeEndAge - emitter->fadeOutStartAge);
 	particle = emitter->particles;
-	n = 0;
-	i = 0;
-	while (i < emitter->particleCapacity) {
+	spawned_count = 0;
+	slot_index = 0;
+	while (slot_index < emitter->particleCapacity) {
 		if (!(((D3_EMITTER_PARTICLE*) particle)->flags & 1)) {
-			if (n < wanted && (!(emitter->f_d4 & 0x80) || emitter->f_d5 & 2)) {
-				n++;
+			if (spawned_count < spawn_limit && (!(emitter->f_d4 & 0x80) || emitter->f_d5 & 2)) {
+				spawned_count++;
 				((D3_EMITTER_PARTICLE*) particle)->positionPhaseX =
-					TWO_PI_F_453D80 * ((float) rand() * RAND_UNIT_453D80);
+					TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
 				((D3_EMITTER_PARTICLE*) particle)->positionPhaseY =
-					TWO_PI_F_453D80 * ((float) rand() * RAND_UNIT_453D80);
+					TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
 				((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ =
-					TWO_PI_F_453D80 * ((float) rand() * RAND_UNIT_453D80);
-				((D3_EMITTER_PARTICLE*) particle)->sizePhase = TWO_PI_F_453D80 * ((float) rand() * RAND_UNIT_453D80);
-				((D3_EMITTER_PARTICLE*) particle)->opacityPhase = TWO_PI_F_453D80 * ((float) rand() * RAND_UNIT_453D80);
-				((D3_EMITTER_PARTICLE*) particle)->animationFrame = (i % cnt);
+					TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
+				((D3_EMITTER_PARTICLE*) particle)->sizePhase = TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
+				((D3_EMITTER_PARTICLE*) particle)->opacityPhase = TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
+				((D3_EMITTER_PARTICLE*) particle)->animationFrame = (slot_index % frame_count);
 				((D3_EMITTER_PARTICLE*) particle)->f4e =
 					(unsigned char) (rand() & emitter->f_d0.u8[3]) + emitter->f_d0.u8[2];
 				((D3_EMITTER_PARTICLE*) particle)->f4d =
@@ -80,23 +74,23 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 					(unsigned char) (rand() & emitter->f_d0.u8[3]) + emitter->f_d0.u8[0];
 				((D3_EMITTER_PARTICLE*) particle)->f4f.u8 = 0;
 				((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
-				s[0] = 2.0f * ((float) rand() * RAND_UNIT_453D80) - 1.0f;
-				s[1] = 2.0f * ((float) rand() * RAND_UNIT_453D80) - 1.0f;
-				s[2] = 2.0f * ((float) rand() * RAND_UNIT_453D80) - 1.0f;
-				((D3_EMITTER_PARTICLE*) particle)->positionX = s[0] * emitter->f_68;
-				((D3_EMITTER_PARTICLE*) particle)->positionY = s[1] * emitter->f_6c;
-				((D3_EMITTER_PARTICLE*) particle)->positionZ = s[2] * emitter->f_70;
+				scratch_vector[0] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
+				scratch_vector[1] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
+				scratch_vector[2] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
+				((D3_EMITTER_PARTICLE*) particle)->positionX = scratch_vector[0] * emitter->f_68;
+				((D3_EMITTER_PARTICLE*) particle)->positionY = scratch_vector[1] * emitter->f_6c;
+				((D3_EMITTER_PARTICLE*) particle)->positionZ = scratch_vector[2] * emitter->f_70;
 				if (emitter->f_d4 & 0x40) {
-					r = (float) rand() * RAND_UNIT_453D80;
+					random_age_fraction = (float) rand() * RAND_TO_UNIT_FLOAT;
 					((D3_EMITTER_PARTICLE*) particle)->birthTick.s32 =
-						((float) tick - r * (float) emitter->lifetimeEndAge);
+						((float) tick - random_age_fraction * (float) emitter->lifetimeEndAge);
 				}
 				else {
 					((D3_EMITTER_PARTICLE*) particle)->birthTick.u32 = tick;
 				}
-				((D3_EMITTER_PARTICLE*) particle)->velocityX = (float) rand() * RAND_UNIT_453D80;
-				((D3_EMITTER_PARTICLE*) particle)->velocityY = (float) rand() * RAND_UNIT_453D80;
-				((D3_EMITTER_PARTICLE*) particle)->velocityZ = (float) rand() * RAND_UNIT_453D80;
+				((D3_EMITTER_PARTICLE*) particle)->velocityX = (float) rand() * RAND_TO_UNIT_FLOAT;
+				((D3_EMITTER_PARTICLE*) particle)->velocityY = (float) rand() * RAND_TO_UNIT_FLOAT;
+				((D3_EMITTER_PARTICLE*) particle)->velocityZ = (float) rand() * RAND_TO_UNIT_FLOAT;
 				((D3_EMITTER_PARTICLE*) particle)->velocityX *= emitter->initialVelocityRangeX;
 				((D3_EMITTER_PARTICLE*) particle)->velocityY *= emitter->initialVelocityRangeY;
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ *= emitter->initialVelocityRangeZ;
@@ -104,51 +98,54 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 			}
 		}
 		else {
-			dt = (tick - ((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick);
-			if (dt > 150.0f) {
+			elapsed_ticks = (tick - ((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick);
+			if (elapsed_ticks > 150.0f) {
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.u32 +=
 					tick - ((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick;
-				dt = 0.0f;
+				elapsed_ticks = 0.0f;
 			}
 			((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
 			if (emitter->f_d4 & 0x1f) {
 				((D3_EMITTER_PARTICLE*) particle)->animationFrame =
-					((int) (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32) / (emitter->f_d4 & 0x1f) % cnt);
+					((int) (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32) / (emitter->f_d4 & 0x1f) %
+					 frame_count);
 			}
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX += dt * emitter->positionPhaseRateX;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY += dt * emitter->positionPhaseRateY;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ += dt * emitter->positionPhaseRateZ;
-			((D3_EMITTER_PARTICLE*) particle)->sizePhase += dt * emitter->sizePhaseRate;
-			t = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseX =
-				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseX, TWO_PI_D_453D80);
-			u = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseY =
-				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseY, TWO_PI_D_453D80);
-			v = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ =
-				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ, TWO_PI_D_453D80);
-			w = ((D3_EMITTER_PARTICLE*) particle)->sizePhase =
-				fmod(((D3_EMITTER_PARTICLE*) particle)->sizePhase, TWO_PI_D_453D80);
-			((D3_EMITTER_PARTICLE*) particle)->opacityPhase =
-				fmod(((D3_EMITTER_PARTICLE*) particle)->opacityPhase + dt * emitter->opacityPhaseRate, TWO_PI_D_453D80);
-			((D3_EMITTER_PARTICLE*) particle)->velocityX += dt * emitter->accelerationX;
-			((D3_EMITTER_PARTICLE*) particle)->velocityY += dt * emitter->accelerationY;
-			((D3_EMITTER_PARTICLE*) particle)->velocityZ += dt * emitter->accelerationZ;
-			s[0] = emitter->baseVelocityX + ((D3_EMITTER_PARTICLE*) particle)->velocityX;
-			s[1] = emitter->baseVelocityY + ((D3_EMITTER_PARTICLE*) particle)->velocityY;
-			s[2] = emitter->baseVelocityZ + ((D3_EMITTER_PARTICLE*) particle)->velocityZ;
-			((D3_EMITTER_PARTICLE*) particle)->positionX += dt * s[0];
-			((D3_EMITTER_PARTICLE*) particle)->positionY += dt * s[1];
-			((D3_EMITTER_PARTICLE*) particle)->positionZ += dt * s[2];
-			s[0] = sin(t);
-			s[1] = sin(u);
-			s[2] = sin(v);
-			s[3] = sin(w);
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX += elapsed_ticks * emitter->positionPhaseRateX;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY += elapsed_ticks * emitter->positionPhaseRateY;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ += elapsed_ticks * emitter->positionPhaseRateZ;
+			((D3_EMITTER_PARTICLE*) particle)->sizePhase += elapsed_ticks * emitter->sizePhaseRate;
+			phase_x = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseX =
+				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseX, TWO_PI_DOUBLE);
+			phase_y = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseY =
+				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseY, TWO_PI_DOUBLE);
+			phase_z = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ =
+				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ, TWO_PI_DOUBLE);
+			size_phase = ((D3_EMITTER_PARTICLE*) particle)->sizePhase =
+				fmod(((D3_EMITTER_PARTICLE*) particle)->sizePhase, TWO_PI_DOUBLE);
+			((D3_EMITTER_PARTICLE*) particle)->opacityPhase = fmod(
+				((D3_EMITTER_PARTICLE*) particle)->opacityPhase + elapsed_ticks * emitter->opacityPhaseRate,
+				TWO_PI_DOUBLE
+			);
+			((D3_EMITTER_PARTICLE*) particle)->velocityX += elapsed_ticks * emitter->accelerationX;
+			((D3_EMITTER_PARTICLE*) particle)->velocityY += elapsed_ticks * emitter->accelerationY;
+			((D3_EMITTER_PARTICLE*) particle)->velocityZ += elapsed_ticks * emitter->accelerationZ;
+			scratch_vector[0] = emitter->baseVelocityX + ((D3_EMITTER_PARTICLE*) particle)->velocityX;
+			scratch_vector[1] = emitter->baseVelocityY + ((D3_EMITTER_PARTICLE*) particle)->velocityY;
+			scratch_vector[2] = emitter->baseVelocityZ + ((D3_EMITTER_PARTICLE*) particle)->velocityZ;
+			((D3_EMITTER_PARTICLE*) particle)->positionX += elapsed_ticks * scratch_vector[0];
+			((D3_EMITTER_PARTICLE*) particle)->positionY += elapsed_ticks * scratch_vector[1];
+			((D3_EMITTER_PARTICLE*) particle)->positionZ += elapsed_ticks * scratch_vector[2];
+			scratch_vector[0] = sin(phase_x);
+			scratch_vector[1] = sin(phase_y);
+			scratch_vector[2] = sin(phase_z);
+			scratch_vector[3] = sin(size_phase);
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionX =
-				emitter->positionAmplitudeX * s[0] + ((D3_EMITTER_PARTICLE*) particle)->positionX;
+				emitter->positionAmplitudeX * scratch_vector[0] + ((D3_EMITTER_PARTICLE*) particle)->positionX;
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionY =
-				emitter->positionAmplitudeY * s[1] + ((D3_EMITTER_PARTICLE*) particle)->positionY;
+				emitter->positionAmplitudeY * scratch_vector[1] + ((D3_EMITTER_PARTICLE*) particle)->positionY;
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 =
-				emitter->positionAmplitudeZ * s[2] + ((D3_EMITTER_PARTICLE*) particle)->positionZ;
-			((D3_EMITTER_PARTICLE*) particle)->f48 = emitter->sizeAmplitude * s[3] + emitter->f_e4.f32;
+				emitter->positionAmplitudeZ * scratch_vector[2] + ((D3_EMITTER_PARTICLE*) particle)->positionZ;
+			((D3_EMITTER_PARTICLE*) particle)->f48 = emitter->sizeAmplitude * scratch_vector[3] + emitter->f_e4.f32;
 			((D3_EMITTER_PARTICLE*) particle)->opacity =
 				emitter->opacityAmplitude * (float) sin(((D3_EMITTER_PARTICLE*) particle)->opacityPhase) +
 				emitter->baseOpacity;
@@ -163,23 +160,23 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 			}
 			age = (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32);
 			if (age < emitter->fadeInEndAge) {
-				fade = 1.0f - (float) (emitter->fadeInEndAge - age) * emitter->fadeInReciprocal;
-				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f, fade * *(float*) (particle + 0x44)));
+				fade_factor = 1.0f - (float) (emitter->fadeInEndAge - age) * emitter->fadeInReciprocal;
+				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f, fade_factor * *(float*) (particle + 0x44)));
 			}
 			else if (age < emitter->fadeOutStartAge) {
 				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f, *(float*) (particle + 0x44)));
 			}
 			else if (age < emitter->lifetimeEndAge) {
-				fade = (float) (emitter->lifetimeEndAge - age) * emitter->fadeOutReciprocal;
-				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f, fade * *(float*) (particle + 0x44)));
+				fade_factor = (float) (emitter->lifetimeEndAge - age) * emitter->fadeOutReciprocal;
+				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f, fade_factor * *(float*) (particle + 0x44)));
 			}
 			else {
 				((D3_EMITTER_PARTICLE*) particle)->flags &= 0xfe;
 				(emitter->f_20.s32)++;
 			}
 		}
-		i++;
-		particle += STRIDE_453D80;
+		slot_index++;
+		particle += PARTICLE_STRIDE;
 	}
 	if (emitter->f_d4 & 0x20) {
 		emitter->f_d4 &= 0xdf;
@@ -188,7 +185,7 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 		emitter->f_d5 &= 0xfd;
 	}
 	emitter->tickOrColor.u32 = tick;
-	return (emitter->f_d5 & 1) && emitter->f_20.s32 >= wanted ? 0 : 1;
+	return (emitter->f_d5 & 1) && emitter->f_20.s32 >= spawn_limit ? 0 : 1;
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
