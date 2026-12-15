@@ -2,7 +2,7 @@
 extern char str_dollar_C[];
 void d2_FormatWorkerFullName(void*, void*);
 void d2_FormatCandidateRolePair(char*, char*);
-int d2_EqualizeWindowButtonWidths(void*, int, void*, int);
+int d2_EqualizeWindowButtonWidths(int x, int y, char* text, int window_id);
 void d2_DrawSegmentedBar(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int d2_AddWindowTextButton(int, int, int, int, int);
@@ -51,57 +51,59 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
-#define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*)d2_Controls)[(n)].width)
+#define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*) d2_Controls)[(n)].width)
 #endif
-/* Fill and draw the eight trade-goods rows of the market window: compact the
-   non-empty entries from the supplier record, build one icon plus five price
-   gauges per row, then draw the detail text for the selected entry. */
 #ifndef REBREW_GOLD
-#define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*)d2_Controls)[(n)].width)
-#define HIRE_WIDTH(n) (*(int*)((n)*0x3cc+(char*)d2_WindowMetricsView))
-#define HIRE_HEIGHT(n) (*(int*)((n)*0x3cc+(char*)d2_WindowMetricsView+4))
-#define HIRE_SCROLL(n) (*(unsigned int*)((n)*0x3cc+(char*)d2_WindowMetricsView+0x24c))
+#define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*) d2_Controls)[(n)].width)
+#define HIRE_WIDTH(n) (*(int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView))
+#define HIRE_HEIGHT(n) (*(int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView + 4))
+#define HIRE_SCROLL(n) (*(unsigned int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView + 0x24c))
 #endif
 /* ADDRESS: GOLDTL 0x0058b440 */
 /* ADDRESS: GOLDDE 0x00571100 */
-void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
+void d2_PopulateHireCandidateRows(
+	unsigned int unused_graveyard,
+	unsigned int* dialog_state,
+	int previous_group_index,
+	int picker_mode
+)
 {
-	char v12[256];
-	char v13[256];
-	char v11[4];
-	char v10[4];
-	char v9[4];
-	int* v1;
-	int* v15;
-	unsigned int* v2;
-	unsigned int* v4;
-	unsigned int v6;
-	unsigned int v19;
-	int v17;
-	int v14;
-	int v7;
-	int v8;
+	char display_text[256];
+	char candidate_role_text[256];
+	char scroll_down_control[4];
+	char scroll_up_control[4];
+	char scroll_count_label[4];
+	int* selected_group;
+	int* candidate_row_record_slot;
+	unsigned int* state;
+	unsigned int* candidate_row_cursor;
+	unsigned int action_button_id;
+	unsigned int saved_scroll;
+	int candidate_control_value;
+	int window_control_or_row_index;
+	int text_y;
+	int row_x_or_label_id;
 	int rowCount;
 	int rowIndex;
 	int i;
 	int count;
-	ENTITY_SLOT* v5;
+	ENTITY_SLOT* linked_entity;
 
-	v2 = a1;
-	v19 = 0;
+	state = dialog_state;
+	saved_scroll = 0;
 	rowCount = 0;
-	v1 = (int*) a1[a1[0x4d] * 4 + 0xe];
-	count = *(int*) ((char*) gm_PowerOfTwoMasks + *v1 * 4);
+	selected_group = (int*) dialog_state[dialog_state[0x4d] * 4 + 0xe];
+	count = *(int*) ((char*) gm_PowerOfTwoMasks + *selected_group * 4);
 	if (count > 0) {
 		i = 0;
-		v4 = &a1[0x51];
+		candidate_row_cursor = &dialog_state[0x51];
 		do {
-			if (*(int*) (v1[4] + i) != -1) {
-				v4[-2] = v1[4] + i;
-				v4 += 3;
+			if (*(int*) (selected_group[4] + i) != -1) {
+				candidate_row_cursor[-2] = selected_group[4] + i;
+				candidate_row_cursor += 3;
 				rowCount++;
-				v4[-2] = *(unsigned int*) (v1[4] + i);
-				v4[-3] = 0xffffffff;
+				candidate_row_cursor[-2] = *(unsigned int*) (selected_group[4] + i);
+				candidate_row_cursor[-3] = 0xffffffff;
 			}
 			i += 0x44;
 			count--;
@@ -109,110 +111,134 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	}
 	if (rowCount < 8) {
 		for (i = rowCount; i < 8; i++) {
-			a1[i * 3 + 0x50] = 0;
-			a1[i * 3 + 0x51] = 0xffffffff;
-			a1[i * 3 + 0x4f] = 0xffffffff;
+			dialog_state[i * 3 + 0x50] = 0;
+			dialog_state[i * 3 + 0x51] = 0xffffffff;
+			dialog_state[i * 3 + 0x4f] = 0xffffffff;
 		}
 	}
-	a1[0x4e] = 0xffffffff;
-	if (a2 == (int) a1[0x4d]) {
-		v19 = HIRE_SCROLL(a1[3]);
+	dialog_state[0x4e] = 0xffffffff;
+	if (previous_group_index == (int) dialog_state[0x4d]) {
+		saved_scroll = HIRE_SCROLL(dialog_state[3]);
 	}
-	d2_SetForm(*a1, 3);
+	d2_SetForm(*dialog_state, 3);
 	io_AppendText(str_dollar_C);
-	d2_SetForm(*v2, 5);
+	d2_SetForm(*state, 5);
 	io_AppendText(str_dollar_C);
-	d2_SetForm(*v2, 7);
+	d2_SetForm(*state, 7);
 	io_AppendText(str_dollar_C);
-	d2_CreateWindowScrollbar(0, 0, v2[6], v2[3], HIRE_HEIGHT(v2[3]), (int*) v11, (int*) v10, (int*) v9);
-	d2_SetForm(*v2, 3);
+	d2_CreateWindowScrollbar(
+		0,
+		0,
+		state[6],
+		state[3],
+		HIRE_HEIGHT(state[3]),
+		(int*) scroll_down_control,
+		(int*) scroll_up_control,
+		(int*) scroll_count_label
+	);
+	d2_SetForm(*state, 3);
 	rowIndex = 0;
 	if (rowCount > 0) {
-		v17 = a3 == 0;
-		v15 = (int*) &v2[0x50];
+		candidate_control_value = picker_mode == 0;
+		candidate_row_record_slot = (int*) &state[0x50];
 		do {
-			v14 = v2[3];
-			v8 = (HIRE_WIDTH(v14) - (int) *(short*) ((int) d2_FileObjTable + 0x2399c)) / 2;
-			v15[-1] = d2_AddElementToWindow(v8, HIRE_HEIGHT(v14) * rowIndex + 2, 0x6c7, v14);
-			v14 =
-				d2_AddElementToWindow(v8 + 2, HIRE_HEIGHT(v2[3]) * rowIndex + 4, *(unsigned int*) (*v15 + 0x3c), v2[3]);
-			v15[-1] = v14;
-			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].value_05c) = v17;
-			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-1]].flags_1d0) = 3;
-			d2_FormatWorkerFullName((void*) *v15, v12);
-			d2_FormatCandidateRolePair((char*) *v15, v13);
-			v7 = HIRE_HEIGHT(v2[3]) * rowIndex + 0x38;
-			v14 = d2_EqualizeWindowButtonWidths(0, v7, v12, v2[3]);
-			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].value_06c) = 1;
-			HIRE_CONTROL_WIDTH(v14) = HIRE_WIDTH(v2[3]);
-			d2_SetElementFont(v14, 0x54);
-			v7 += 0xd;
-			v14 = d2_EqualizeWindowButtonWidths(0, v7, v13, v2[3]);
-			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].value_06c) = 1;
-			HIRE_CONTROL_WIDTH(v14) = HIRE_WIDTH(v2[3]);
-			d2_SetElementFont(v14, 0x54);
-			v7 += 0x12;
+			window_control_or_row_index = state[3];
+			row_x_or_label_id =
+				(HIRE_WIDTH(window_control_or_row_index) - (int) *(short*) ((int) d2_FileObjTable + 0x2399c)) / 2;
+			candidate_row_record_slot[-1] = d2_AddElementToWindow(
+				row_x_or_label_id,
+				HIRE_HEIGHT(window_control_or_row_index) * rowIndex + 2,
+				0x6c7,
+				window_control_or_row_index
+			);
+			window_control_or_row_index = d2_AddElementToWindow(
+				row_x_or_label_id + 2,
+				HIRE_HEIGHT(state[3]) * rowIndex + 4,
+				*(unsigned int*) (*candidate_row_record_slot + 0x3c),
+				state[3]
+			);
+			candidate_row_record_slot[-1] = window_control_or_row_index;
+			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[window_control_or_row_index].value_05c) =
+				candidate_control_value;
+			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[candidate_row_record_slot[-1]].flags_1d0) = 3;
+			d2_FormatWorkerFullName((void*) *candidate_row_record_slot, display_text);
+			d2_FormatCandidateRolePair((char*) *candidate_row_record_slot, candidate_role_text);
+			text_y = HIRE_HEIGHT(state[3]) * rowIndex + 0x38;
+			window_control_or_row_index = d2_EqualizeWindowButtonWidths(0, text_y, display_text, state[3]);
+			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[window_control_or_row_index].value_06c) = 1;
+			HIRE_CONTROL_WIDTH(window_control_or_row_index) = HIRE_WIDTH(state[3]);
+			d2_SetElementFont(window_control_or_row_index, 0x54);
+			text_y += 0xd;
+			window_control_or_row_index = d2_EqualizeWindowButtonWidths(0, text_y, candidate_role_text, state[3]);
+			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[window_control_or_row_index].value_06c) = 1;
+			HIRE_CONTROL_WIDTH(window_control_or_row_index) = HIRE_WIDTH(state[3]);
+			d2_SetElementFont(window_control_or_row_index, 0x54);
+			text_y += 0x12;
 			i = 0;
 			do {
-				io_FormatTextBuffer(v12, "%s:", i + 0x16b7);
-				v8 = d2_EqualizeWindowButtonWidths(0x28, v7, v12, v2[3]);
-				HIRE_CONTROL_WIDTH(v8) = 300;
-				d2_SetElementFont(v8, 0x54);
-				d2_DrawSegmentedBar(0xa0, v7, *(unsigned char*) (*v15 + 0x24 + i), 0x4df);
+				io_FormatTextBuffer(display_text, "%s:", i + 0x16b7);
+				row_x_or_label_id = d2_EqualizeWindowButtonWidths(0x28, text_y, display_text, state[3]);
+				HIRE_CONTROL_WIDTH(row_x_or_label_id) = 300;
+				d2_SetElementFont(row_x_or_label_id, 0x54);
+				d2_DrawSegmentedBar(0xa0, text_y, *(unsigned char*) (*candidate_row_record_slot + 0x24 + i), 0x4df);
 				i++;
-				v7 += 0xd;
+				text_y += 0xd;
 			} while (i < 5);
 			rowIndex += 1;
-			v15 = &v15[3];
+			candidate_row_record_slot = &candidate_row_record_slot[3];
 		} while (rowIndex < rowCount);
 	}
-	HIRE_SCROLL(v2[3]) = v19;
-	d2_SetForm(*v2, 7);
+	HIRE_SCROLL(state[3]) = saved_scroll;
+	d2_SetForm(*state, 7);
 	io_AppendText(str_dollar_C);
-	if (v1[1] == -1) {
-		v12[0] = 0;
-		io_FormatTextBuffer(v12, 0x4100, *(int*) (*v1 * 4 + (char*) he_GraveSlotTextIds));
-		io_AppendText("$Z%s", (int) v12);
+	if (selected_group[1] == -1) {
+		display_text[0] = 0;
+		io_FormatTextBuffer(display_text, 0x4100, *(int*) (*selected_group * 4 + (char*) he_GraveSlotTextIds));
+		io_AppendText("$Z%s", (int) display_text);
 	}
 	else {
-		v5 = gm_LookupEntityRecordById(v1[1]);
-		v12[0] = 0;
-		if (v5) {
-			io_FormatTextBuffer(v12, "%1N3", v5->entity_index.u16);
+		linked_entity = gm_LookupEntityRecordById(selected_group[1]);
+		display_text[0] = 0;
+		if (linked_entity) {
+			io_FormatTextBuffer(display_text, "%1N3", linked_entity->entity_index.u16);
 		}
 		else {
-			v14 = 0;
+			window_control_or_row_index = 0;
 			if (rowCount > 0) {
-				v4 = &v2[0x50];
+				candidate_row_cursor = &state[0x50];
 				do {
-					if (*(int*) *v4 == v1[1]) {
-						d2_FormatWorkerFullName((void*) v2[v14 * 3 + 0x50], v12);
+					if (*(int*) *candidate_row_cursor == selected_group[1]) {
+						d2_FormatWorkerFullName((void*) state[window_control_or_row_index * 3 + 0x50], display_text);
 						break;
 					}
-					v14 += 1;
-					v4 = &v4[3];
-				} while (v14 < rowCount);
+					window_control_or_row_index += 1;
+					candidate_row_cursor = &candidate_row_cursor[3];
+				} while (window_control_or_row_index < rowCount);
 			}
 		}
-		io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4101, (int) v12);
-		io_FormatTextBuffer(v12, "AD %i", *(unsigned short*) ((char*) v1 + 10) + 0x578);
-		io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4102, (int) v12);
-		io_FormatTextBuffer(v12, "%i %%", (int) (((float) *(unsigned char*) ((char*) v1 + 0xc) / 255.0f) * 100.0f));
-		io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4103, (int) v12);
-		if (a3 == 1) {
-			v14 = d2_CurrentWindowId;
-			v6 = d2_AddWindowTextButton(
-				(HIRE_WIDTH(v14) - 0xb4) / 2,
-				HIRE_HEIGHT(v14) - 0x21,
+		io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4101, (int) display_text);
+		io_FormatTextBuffer(display_text, "AD %i", *(unsigned short*) ((char*) selected_group + 10) + 0x578);
+		io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4102, (int) display_text);
+		io_FormatTextBuffer(
+			display_text,
+			"%i %%",
+			(int) (((float) *(unsigned char*) ((char*) selected_group + 0xc) / 255.0f) * 100.0f)
+		);
+		io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4103, (int) display_text);
+		if (picker_mode == 1) {
+			window_control_or_row_index = d2_CurrentWindowId;
+			action_button_id = d2_AddWindowTextButton(
+				(HIRE_WIDTH(window_control_or_row_index) - 0xb4) / 2,
+				HIRE_HEIGHT(window_control_or_row_index) - 0x21,
 				0xbf,
 				*(int*) HIRE_BTN_TEXT_ADDR,
-				v14
+				window_control_or_row_index
 			);
-			v2[0x4e] = v6;
-			d2_SetElementWidth(v6, 0xb4);
+			state[0x4e] = action_button_id;
+			d2_SetElementWidth(action_button_id, 0xb4);
 		}
 	}
-	HIRE_SCROLL(v2[3]) = v19;
-	d2_UpdateWindowScroll(v2[3]);
+	HIRE_SCROLL(state[3]) = saved_scroll;
+	d2_UpdateWindowScroll(state[3]);
 	return;
 }
