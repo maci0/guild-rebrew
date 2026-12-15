@@ -7,7 +7,7 @@ extern char* d3_TextureBank;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/tex_slot.h"
 typedef TexSlot D3_TEXTURE_BANK_ENTRY;
-#define TEXTURE_REFERENCE_COUNT(entry) ((entry)->refs)
+#define TEXTURE_REFERENCE_COUNT(entry) ((entry)->reference_count)
 #else
 #include "Develop/Units/d3/d3_texture_tl.h"
 typedef D3_TEXTURE_TL D3_TEXTURE_BANK_ENTRY;
