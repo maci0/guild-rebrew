@@ -1,8 +1,8 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char * cm_PacketDeltaBase;
+#include "Develop/Units/d2.v1/d2_gui.h"
+extern char* cm_PacketDeltaBase;
 extern int d2_SelectedEntityUiFlags;
 unsigned short* gm_QueryEntities(int, int, ...);
 int gm_GetStorageSlotCapacity(char*, int);
@@ -18,40 +18,40 @@ int d2_GetControlValue(int);
    message records into the 0x38-byte slot rows, then resolve each slot
    reference to its field values. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57cfa0: addresses read from its body (D18) */
-#define ADDR_778D4C 0x7210cc
-#define ADDR_778D9C 0x72111c
-#define ADDR_778DA0 0x721120
-#define ADDR_779120 0x7214a0
+#define SLOT_LAYOUT_ROWS_VA 0x7210cc
+#define SLOT_LAYOUT_ROWS_END_VA 0x72111c
+#define SLOT_ITEM_TYPE_VA 0x721120
+#define SLOT_ITEM_TYPE_END_VA 0x7214a0
 #else
-#define ADDR_778D4C 0x778d4c
-#define ADDR_778D9C 0x778d9c
-#define ADDR_778DA0 0x778da0
-#define ADDR_779120 0x779120
+#define SLOT_LAYOUT_ROWS_VA 0x778d4c
+#define SLOT_LAYOUT_ROWS_END_VA 0x778d9c
+#define SLOT_ITEM_TYPE_VA 0x778da0
+#define SLOT_ITEM_TYPE_END_VA 0x779120
 #endif
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x57cfa0: paired native operands (D18) */
-#define ADDR_778DB0 0x721130
-#define ADDR_778DC0 0x721140
-#define ADDR_778DCC 0x72114c
-#define ADDR_778DD0 0x721150
-#define ADDR_778DD4 0x721154
-#define ADDR_779130 0x7214b0
-#define ADDR_779140 0x7214c0
-#define ADDR_779150 0x7214d0
-#define ADDR_14CE8D8 0x14737d8
+#define SLOT_VALUE_CONTROL_VA 0x721130
+#define SLOT_EDIT_CONTROL_VA 0x721140
+#define SLOT_FILL_LEVEL_VA 0x72114c
+#define SLOT_DISPLAY_VALUE_VA 0x721150
+#define SLOT_CAPACITY_VA 0x721154
+#define SLOT_VALUE_CONTROL_END_VA 0x7214b0
+#define SLOT_EDIT_CONTROL_END_VA 0x7214c0
+#define SLOT_DISPLAY_VALUE_END_VA 0x7214d0
+#define SLOT_EDIT_CONTEXT_VA 0x14737d8
 #else
-#define ADDR_778DB0 0x778db0
-#define ADDR_778DC0 0x778dc0
-#define ADDR_778DCC 0x778dcc
-#define ADDR_778DD0 0x778dd0
-#define ADDR_778DD4 0x778dd4
-#define ADDR_779130 0x779130
-#define ADDR_779140 0x779140
-#define ADDR_779150 0x779150
-#define ADDR_14CE8D8 0x14ce8d8
+#define SLOT_VALUE_CONTROL_VA 0x778db0
+#define SLOT_EDIT_CONTROL_VA 0x778dc0
+#define SLOT_FILL_LEVEL_VA 0x778dcc
+#define SLOT_DISPLAY_VALUE_VA 0x778dd0
+#define SLOT_CAPACITY_VA 0x778dd4
+#define SLOT_VALUE_CONTROL_END_VA 0x779130
+#define SLOT_EDIT_CONTROL_END_VA 0x779140
+#define SLOT_DISPLAY_VALUE_END_VA 0x779150
+#define SLOT_EDIT_CONTEXT_VA 0x14ce8d8
 #endif
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDE 0x0057cfa0 */
-int d2_SyncProduktionSlotGrid(int ctx, char* panel)
+int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 {
 	char _pad_9[12];
 	int _dummy_19;
@@ -68,143 +68,162 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 	unsigned int layoutValues[68] = {2, 0, 0, 0, 2, 0, 0,      0, 2, 0, 0, 0, 3, 0, 0,      0, 4, 0, 0, 0, 3, 2, 0,
 									 0, 4, 2, 0, 0, 4, _mk_55, 0, 0, 4, 4, 0, 0, 4, 3,      2, 0, 4, 3, 3, 0, 4, 4,
 									 3, 0, 4, 4, 4, 0, 4,      4, 3, 2, 4, 4, 3, 3, _mk_95, 4, 4, 3, 4, 4, 4, 4};
-	unsigned int* v13;
+	unsigned int* layout_or_slot_value_cursor;
 
-	register unsigned short* v5;
-	unsigned short* v9;
-	unsigned int* v6;
-	int v8;
-	volatile int* v7;
-	register int v10;
-	int v12;
-	short v2;
-	char* v3;
-	int v12_store;
+	register unsigned short* query_match;
+	unsigned short* slot_object;
+	unsigned int* item_row_scan;
+	int layout_index_or_lookup_value;
+	volatile int* slot_or_control_cursor;
+	register int slot_index_or_object_or_active;
+	int layout_row_or_item_type;
+	short record_or_item_type;
+	char* storage_record;
+	int next_slot_fill_level;
 	_dummy_reg_65 = 0;
 
-	v3 = (unsigned int) panel;
+	storage_record = (char*) (unsigned int) storage_panel;
 
-	v12 = 0;
-	v13 = (unsigned int*) ADDR_778D4C;
+	layout_row_or_item_type = 0;
+	layout_or_slot_value_cursor = (unsigned int*) SLOT_LAYOUT_ROWS_VA;
 	do {
-		v13 += 5;
-		v8 = v12 + *(unsigned char*) (v3 + 0x1c) * 4;
-		v12 += 1;
-		*(v13 - 5) = layoutValues[v8];
-	} while ((int) v13 < ADDR_778D9C);
+		layout_or_slot_value_cursor += 5;
+		layout_index_or_lookup_value = layout_row_or_item_type + *(unsigned char*) (storage_record + 0x1c) * 4;
+		layout_row_or_item_type += 1;
+		*(layout_or_slot_value_cursor - 5) = layoutValues[layout_index_or_lookup_value];
+	} while ((int) layout_or_slot_value_cursor < SLOT_LAYOUT_ROWS_END_VA);
 
-	v5 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 5);
+	query_match = gm_QueryEntities(*(unsigned int*) (storage_record + 0x14), 1, 5);
 _loop_4:
-	if (!(v5)) {
+	if (!(query_match)) {
 		goto _end_4;
 	}
-	v6 = (unsigned int*) ADDR_778DA0, v10 = 0;
-	v12 = *v5;
-	while ((int) v6 < ADDR_779120) {
-		if (*v6 == (unsigned int) v12) {
+	item_row_scan = (unsigned int*) SLOT_ITEM_TYPE_VA, slot_index_or_object_or_active = 0;
+	layout_row_or_item_type = *query_match;
+	while ((int) item_row_scan < SLOT_ITEM_TYPE_END_VA) {
+		if (*item_row_scan == (unsigned int) layout_row_or_item_type) {
 			break;
 		}
-		v6 = &*(v6 + 0xe), v10 += 1;
+		item_row_scan = &*(item_row_scan + 0xe), slot_index_or_object_or_active += 1;
 	}
-	if ((int) v6 >= ADDR_779120) {
+	if ((int) item_row_scan >= SLOT_ITEM_TYPE_END_VA) {
 		goto empty_slot;
 	}
-	if (v10 >= 0x10) {
+	if (slot_index_or_object_or_active >= 0x10) {
 	empty_slot:
-		v7 = (int*) ADDR_778DA0, v10 = 0;
-		while ((int) v7 < ADDR_779120) {
-			if (!*v7) {
+		slot_or_control_cursor = (int*) SLOT_ITEM_TYPE_VA, slot_index_or_object_or_active = 0;
+		while ((int) slot_or_control_cursor < SLOT_ITEM_TYPE_END_VA) {
+			if (!*slot_or_control_cursor) {
 				break;
 			}
-			v7 = &*(v7 + 0xe), v10 += 1;
+			slot_or_control_cursor = &*(slot_or_control_cursor + 0xe), slot_index_or_object_or_active += 1;
 		}
-		if (v10 < 0x10) {
-			v2 = *(unsigned short*) v3;
-			if (v2 == 0x1db || v2 == 0x1dc) {
-				v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), v12);
-				if (v8) {
-					if (!*(int*) (v8 + 4)) {
+		if (slot_index_or_object_or_active < 0x10) {
+			record_or_item_type = *(unsigned short*) storage_record;
+			if (record_or_item_type == 0x1db || record_or_item_type == 0x1dc) {
+				layout_index_or_lookup_value =
+					(int) gm_FindSlotById(*(unsigned int*) ((char*) market_context + 0x65), layout_row_or_item_type);
+				if (layout_index_or_lookup_value) {
+					if (!*(int*) (layout_index_or_lookup_value + 4)) {
 						goto next_match;
 					}
 				}
 			}
-			v2 = *v5;
-			*(unsigned int*) (v10 + ADDR_778DCC) = 0;
-			*(unsigned int*) (v10 + ADDR_778DA0) = v2;
-			v10 *= 0x38;
-			*(unsigned int*) (v10 + ADDR_778DD0) = 0;
-			*(unsigned int*) (v10 + ADDR_778DD4) = 0;
+			record_or_item_type = *query_match;
+			*(unsigned int*) (slot_index_or_object_or_active + SLOT_FILL_LEVEL_VA) = 0;
+			*(unsigned int*) (slot_index_or_object_or_active + SLOT_ITEM_TYPE_VA) = record_or_item_type;
+			slot_index_or_object_or_active *= 0x38;
+			*(unsigned int*) (slot_index_or_object_or_active + SLOT_DISPLAY_VALUE_VA) = 0;
+			*(unsigned int*) (slot_index_or_object_or_active + SLOT_CAPACITY_VA) = 0;
 		}
 	}
 	else {
-		v10 *= 0x38;
-		*(unsigned int*) (v10 + ADDR_778DD0) = gm_GetMsgField(v3, (char*) v5);
+		slot_index_or_object_or_active *= 0x38;
+		*(unsigned int*) (slot_index_or_object_or_active + SLOT_DISPLAY_VALUE_VA) =
+			gm_GetMsgField(storage_record, (char*) query_match);
 	}
 next_match:
-	v5 = gm_NextEntityQueryMatch();
+	query_match = gm_NextEntityQueryMatch();
 	goto _loop_4;
 _end_4:;
 
-	v13 = (unsigned int*) ADDR_778DD0;
+	layout_or_slot_value_cursor = (unsigned int*) SLOT_DISPLAY_VALUE_VA;
 	do {
-		v9 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, *(v13 - 12));
-		if (!v9) {
-			v13[-12] = 0;
+		slot_object =
+			gm_QueryEntities(*(unsigned int*) (storage_record + 0x14), 1, 0, *(layout_or_slot_value_cursor - 12));
+		if (!slot_object) {
+			layout_or_slot_value_cursor[-12] = 0;
 		}
 		else {
-			v2 = *(unsigned short*) v3;
-			if (v2 == 0x1db || v2 == 0x1dc) {
-				v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), *v9);
-				if (v8 && *(int*) (v8 + 4)) {
-					0 [v13] = gm_GetMsgField(v3, (char*) v9);
-					*(v13 + 1) = gm_GetStorageSlotCapacity(v3, *v9);
+			record_or_item_type = *(unsigned short*) storage_record;
+			if (record_or_item_type == 0x1db || record_or_item_type == 0x1dc) {
+				layout_index_or_lookup_value =
+					(int) gm_FindSlotById(*(unsigned int*) ((char*) market_context + 0x65), *slot_object);
+				if (layout_index_or_lookup_value && *(int*) (layout_index_or_lookup_value + 4)) {
+					0 [layout_or_slot_value_cursor] = gm_GetMsgField(storage_record, (char*) slot_object);
+					*(layout_or_slot_value_cursor + 1) = gm_GetStorageSlotCapacity(storage_record, *slot_object);
 				}
 			}
 			else {
-				*(v13 - 1) =
-					(unsigned int) (gm_GetStorageSlotCapacity(v3, *v9) * ((OBJECT_INSTANCE*) v9)->f_1c.s32) >> 2;
-				v13[0] = gm_GetMsgField(v3, (char*) v9);
-				*(v13 + 1) = gm_GetStorageSlotCapacity(v3, *v9);
+				*(layout_or_slot_value_cursor - 1) =
+					(unsigned int) (gm_GetStorageSlotCapacity(storage_record, *slot_object) *
+									((OBJECT_INSTANCE*) slot_object)->f_1c.s32) >>
+					2;
+				layout_or_slot_value_cursor[0] = gm_GetMsgField(storage_record, (char*) slot_object);
+				*(layout_or_slot_value_cursor + 1) = gm_GetStorageSlotCapacity(storage_record, *slot_object);
 			}
 		}
-		v13 = &v13[0xe];
-	} while ((int) v13 < ADDR_779150);
+		layout_or_slot_value_cursor = &layout_or_slot_value_cursor[0xe];
+	} while ((int) layout_or_slot_value_cursor < SLOT_DISPLAY_VALUE_END_VA);
 
-	if ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) ADDR_14CE8D8 && !CountDisplayCounters()) {
-		v7 = (int*) ADDR_778DC0;
+	if ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) SLOT_EDIT_CONTEXT_VA &&
+		!CountDisplayCounters()) {
+		slot_or_control_cursor = (int*) SLOT_EDIT_CONTROL_VA;
 		do {
-			if (*v7 != -1) {
-				if ((*v7 == d2_CurrentElementId)) {
+			if (*slot_or_control_cursor != -1) {
+				if ((*slot_or_control_cursor == d2_CurrentElementId)) {
 					if (0) {
 					}
-					v8 = v7[-8];
-					v10 = (int) gm_QueryEntities(*(volatile unsigned int*) (v3 + 0x14), 1, 0, v8);
-					if (!v10) {
+					layout_index_or_lookup_value = slot_or_control_cursor[-8];
+					slot_index_or_object_or_active = (int) gm_QueryEntities(
+						*(volatile unsigned int*) (storage_record + 0x14),
+						1,
+						0,
+						layout_index_or_lookup_value
+					);
+					if (!slot_index_or_object_or_active) {
 						break;
 					}
-					v12_store = 4 <= *(unsigned int*) (0x1c + v10) ? 0 : *(unsigned int*) (v10 + 0x1c) + 1;
-					cm_BeginPacketFieldDelta((void*) v10, *(unsigned int*) (v10 + 2));
-					v8 = v10 - *(int*) &cm_PacketDeltaBase + 0x1c;
-					cm_AppendCommandSyncField(4, 1, v8, &v12_store);
+					next_slot_fill_level = 4 <= *(unsigned int*) (0x1c + slot_index_or_object_or_active)
+											   ? 0
+											   : *(unsigned int*) (slot_index_or_object_or_active + 0x1c) + 1;
+					cm_BeginPacketFieldDelta(
+						(void*) slot_index_or_object_or_active,
+						*(unsigned int*) (slot_index_or_object_or_active + 2)
+					);
+					layout_index_or_lookup_value = slot_index_or_object_or_active - *(int*) &cm_PacketDeltaBase + 0x1c;
+					cm_AppendCommandSyncField(4, 1, layout_index_or_lookup_value, &next_slot_fill_level);
 					cm_SendSetAttribute();
-					*(int*) (v10 + 0x1c) = v12_store;
+					*(int*) (slot_index_or_object_or_active + 0x1c) = next_slot_fill_level;
 				}
 			}
-			v7 = &v7[0xe];
-		} while ((int) v7 < ADDR_779140);
+			slot_or_control_cursor = &slot_or_control_cursor[0xe];
+		} while ((int) slot_or_control_cursor < SLOT_EDIT_CONTROL_END_VA);
 	}
 
-	v10 &= 0;
-	v7 = (int*) ADDR_778DB0;
+	slot_index_or_object_or_active &= 0;
+	slot_or_control_cursor = (int*) SLOT_VALUE_CONTROL_VA;
 	do {
-		if ((int) v7 >= ADDR_779130) {
+		if ((int) slot_or_control_cursor >= SLOT_VALUE_CONTROL_END_VA) {
 			break;
 		}
-		v8 = *v7;
-		if (v8 != -1 && ((D2_CONTROL_TL*) d2_Controls)[v8].kind == 0x41 && d2_GetControlValue(v8)) {
-			v10 = 1;
+		layout_index_or_lookup_value = *slot_or_control_cursor;
+		if (layout_index_or_lookup_value != -1 &&
+			((D2_CONTROL_TL*) d2_Controls)[layout_index_or_lookup_value].kind == 0x41 &&
+			d2_GetControlValue(layout_index_or_lookup_value)) {
+			slot_index_or_object_or_active = 1;
 		}
-		v7 = &v7[0xe];
-	} while (!v10);
-	return v10;
+		slot_or_control_cursor = &slot_or_control_cursor[0xe];
+	} while (!slot_index_or_object_or_active);
+	return slot_index_or_object_or_active;
 }
