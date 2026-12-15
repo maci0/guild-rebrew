@@ -54,8 +54,8 @@ void he_RunCityPopulationEvent(char* p)
 {
 	float ts[0xa];
 	int limits[2];
-	int v34;
-	int v38;
+	int initial_side;
+	int initial_entity_state;
 	BUILDING_RECORD* ent;
 	char* obj;
 	int n;
@@ -150,8 +150,8 @@ void he_RunCityPopulationEvent(char* p)
 		}
 		idx = (int) cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_b8);
 		obj = (char*) idx;
-		v38 = 0;
-		v34 = gm_RandomMod(2) & 0xffff;
+		initial_entity_state = 0;
+		initial_side = gm_RandomMod(2) & 0xffff;
 		if (obj == 0) {
 			gm_AddTime(p + 0x52, 1, 0, 0);
 			((HE_ACTION_RECORD*) p)->f_b8 = -1;
@@ -183,8 +183,8 @@ void he_RunCityPopulationEvent(char* p)
 		i = gm_RandomMod(0x32);
 		cm_RequestTransferCurrencyNoKill(*(int*) (obj + 4), -1, gm_ActiveTownIndex, ((i & 0xffff) + 0x33) * 0x20);
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 4));
-		cm_AppendPacketFieldDelta(1, 1, 2, &v38);
-		cm_AppendPacketFieldDelta(1, 1, 0xc, &v34);
+		cm_AppendPacketFieldDelta(1, 1, 2, &initial_entity_state);
+		cm_AppendPacketFieldDelta(1, 1, 0xc, &initial_side);
 		cm_RequestChangeAttribute();
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);

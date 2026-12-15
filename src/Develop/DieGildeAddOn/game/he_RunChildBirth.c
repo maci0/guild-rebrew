@@ -29,7 +29,7 @@ void he_RunChildBirth(char* action)
 	register int state;
 	ENTITY_SLOT* rec;
 	int* ids;
-	volatile int v20;
+	volatile int birth_location_id;
 	int count;
 	int i;
 	ENTITY_SLOT* entry;
@@ -39,7 +39,7 @@ void he_RunChildBirth(char* action)
 	int rec_id;
 
 	entry = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house]);
-	v20 = -1;
+	birth_location_id = -1;
 	rec = gm_LookupEntityRecordById(entry->spouse_entity_id);
 	if (rec == 0 || rec->health.c == 0) {
 		goto tail;
@@ -79,15 +79,15 @@ void he_RunChildBirth(char* action)
 			}
 			*(float*) (action + 0xac) = 0;
 			if (entry->current_building.s32 != 0) {
-				v20 = *(int*) (entry->current_building.s32 + 0);
+				birth_location_id = *(int*) (entry->current_building.s32 + 0);
 			}
 			if (entry->gender.c == 0) {
-				cm_RequestAllocSpieler(8, entry->entity_id.s32, rec->entity_id.s32, 0, v20, 0, 0, 2);
+				cm_RequestAllocSpieler(8, entry->entity_id.s32, rec->entity_id.s32, 0, birth_location_id, 0, 0, 2);
 			}
 			else {
 				if (0) {
 				}
-				cm_RequestAllocSpieler(8, rec->entity_id.s32, entry->entity_id.s32, 0, v20, 0, 0, 2);
+				cm_RequestAllocSpieler(8, rec->entity_id.s32, entry->entity_id.s32, 0, birth_location_id, 0, 0, 2);
 			}
 			((HE_ACTION_RECORD*) action)->action_state = 0;
 			((HE_ACTION_RECORD*) action)->f_52 += (gm_RandomMod(8) & 0xffff) + 1;

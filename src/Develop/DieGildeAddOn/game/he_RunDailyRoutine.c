@@ -74,7 +74,7 @@ void he_RunDailyRoutine(char* action)
 	int hour;
 	int found;
 	int moved;
-	int v18;
+	int home_building_or_move_count;
 	int out1;
 	int out2;
 	int idx;
@@ -84,22 +84,23 @@ void he_RunDailyRoutine(char* action)
 	int id;
 	float dist;
 	char* list[0x20];
-	float v10[4];
-	float v11[4];
+	float home_world_position[4];
+	float current_building_world_position[4];
 
-	v18 = 0;
+	home_building_or_move_count = 0;
 	hour = gm_GetSeason((int*) &gm_GameTime);
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		for (idx = 0, p = (char*) (DAILY_7F4E0C - 0x18); (int) p < ADDR_85A20C - 0x18; p += 0x21c, idx += 1) {
-			if (1 <= v18) {
+			if (1 <= home_building_or_move_count) {
 				break;
 			}
 			if ((p[0x11] != 0 || p[0x10] != 0) && *(int*) (p + 0x18) != 0 && *(int*) (p + 0x30) != 0 &&
 				(*(unsigned int*) (p + 0x74) & 0x1000) == 0 && he_GetEntityReturnTarget(p - 0x154, &out1, &out2) != 0) {
 				if (out1 != *(int*) (*(int*) (p + 0x30) + 0x2c)) {
-					v18 = *(int*) (p + 0x18);
-					if (gm_CheckEntityType((char*) v18) != 0 || *(int*) (*(int*) (p + 0x18) + 0x61) == 0) {
+					home_building_or_move_count = *(int*) (p + 0x18);
+					if (gm_CheckEntityType((char*) home_building_or_move_count) != 0 ||
+						*(int*) (*(int*) (p + 0x18) + 0x61) == 0) {
 						cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
 						cm_RequestChrMoveToUniverse(*(int*) (p - 0x150), out1, out2, "dummy_EINGANG");
 						cm_RequestChrWalkToDummy(*(int*) (p - 0x150), out1, out2, str_empty);
@@ -116,11 +117,19 @@ void he_RunDailyRoutine(char* action)
 
 								src = *(char**) (*(int*) (p + 0x18) + 0x61);
 
-								d3_TransformPoint(src, src + 0x4c, v10);
-								d3_TransformPoint(other->scene_object.p, other->scene_object.p + 0x4c, v11);
+								d3_TransformPoint(src, src + 0x4c, home_world_position);
+								d3_TransformPoint(
+									other->scene_object.p,
+									other->scene_object.p + 0x4c,
+									current_building_world_position
+								);
 								dist = sqrt(
-									(v10[2] - v11[2]) * (v10[2] - v11[2]) + (v10[1] - v11[1]) * (v10[1] - v11[1]) +
-									(v10[0] - v11[0]) * (v10[0] - v11[0])
+									(home_world_position[2] - current_building_world_position[2]) *
+										(home_world_position[2] - current_building_world_position[2]) +
+									(home_world_position[1] - current_building_world_position[1]) *
+										(home_world_position[1] - current_building_world_position[1]) +
+									(home_world_position[0] - current_building_world_position[0]) *
+										(home_world_position[0] - current_building_world_position[0])
 								);
 								if (!(dist < flt_7000_0)) {
 									goto store0;
@@ -129,7 +138,7 @@ void he_RunDailyRoutine(char* action)
 							if ((float) (gm_GameTimeHour & 0xffff) < gm_BuildingOpenHours[hour] - 1.0f) {
 								cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
 								ch_StartMovement(*(int*) (p - 0x150), out1, out2, 0, 0, "Go to work");
-								v18 += 1;
+								home_building_or_move_count += 1;
 								*(unsigned int*) (p + 0x74) |= 0x1000;
 							}
 						}
@@ -139,7 +148,7 @@ void he_RunDailyRoutine(char* action)
 				}
 			}
 		}
-		if (v18 != 0) {
+		if (home_building_or_move_count != 0) {
 			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
 			*(int*) (action + 0x56) = gm_GameTimeHour;
 			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
@@ -228,9 +237,9 @@ void he_RunDailyRoutine(char* action)
 				}
 			}
 		}
-		v18 = found;
+		home_building_or_move_count = found;
 		for (idx = 0, p = (char*) (DAILY_7F4E0C - 0x18); (int) p < ADDR_85A20C - 0x18; p += 0x21c, idx += 1) {
-			if (1 <= v18) {
+			if (1 <= home_building_or_move_count) {
 				break;
 			}
 			if ((p[0x11] != 0 || p[0x10] != 0) && *(int*) (p + 0x18) != 0 && *(int*) (p + 0x30) != 0 &&
@@ -254,11 +263,11 @@ void he_RunDailyRoutine(char* action)
 				}
 				*(unsigned int*) (p + 0x74) |= 0x800;
 				cm_RequestChangeBits(*(int*) (p - 0x150), 0x1c8, 4, 0x800, 0x1000);
-				v18 += 1;
+				home_building_or_move_count += 1;
 				((HE_ACTION_RECORD*) action)->f_ac.s32 = idx;
 			}
 		}
-		if (v18 != 0) {
+		if (home_building_or_move_count != 0) {
 			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
 			*(int*) (action + 0x56) = gm_GameTimeHour;
 			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;

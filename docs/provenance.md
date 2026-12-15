@@ -40810,3 +40810,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name dismissal destinations and relation changes, plus the promotion character and saved context. Target measurements agree and both English clients link. Both existing server DLLs match their references. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name the ransom handler's hostage, payer, home target and reused lookup results from the transfer, release and movement calls. All three measurements agree and both English clients link. Both existing server DLLs match their references. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name birth location, initial population state and side, and the daily routine's world positions and reused movement counter. All seven measurements agree and both English clients link. Both existing server DLLs match their references. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
