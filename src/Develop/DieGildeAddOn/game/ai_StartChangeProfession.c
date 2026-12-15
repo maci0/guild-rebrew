@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+
+#include <string.h>
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 extern char gm_ActiveTownIndex;
@@ -21,88 +22,89 @@ int gm_GetTypeProductValue(int);
 /* ADDRESS: GOLDDE 0x0048da30 */
 unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
 {
-	int v8;
-	int v15[6];
-	int v14[6];
-	int v12[17];
-	int v13[17];
-	int v7;
-	int v9;
-	int v10;
+	int season_treasury;
+	int build_command[6];
+	int site_command[6];
+	int building_count_by_guild_slot[17];
+	int profession_rank_by_slot[17];
+	int entity_entry_or_budget_or_stat_id;
+	int pending_action_or_site_result;
+	int guild_slot_or_building_type;
 	int i;
 	int limit;
 	unsigned char* p;
 
-	v7 = gm_GetEntityTableEntry((int) a1);
+	entity_entry_or_budget_or_stat_id = gm_GetEntityTableEntry((int) a1);
 	if (a1[2] != 5) {
 		return 0;
 	}
 	if (*(int*) (a1 + 0x194) < 4) {
 		return 0;
 	}
-	if (v7 == 0) {
+	if (entity_entry_or_budget_or_stat_id == 0) {
 		return 0;
 	}
-	v8 = gm_GetSeasonTreasury((int) a1, gm_ActiveTownIndex);
-	if (v8 / 0x20 < 5000) {
+	season_treasury = gm_GetSeasonTreasury((int) a1, gm_ActiveTownIndex);
+	if (season_treasury / 0x20 < 5000) {
 		return 0;
 	}
-	v9 = he_StartHandlungSearch(1, 0, 0x24);
-	while (v9 != 0) {
-		if (*(int*) (v9 + 0xac) == *(int*) (a1 + 4)) {
+	pending_action_or_site_result = he_StartHandlungSearch(1, 0, 0x24);
+	while (pending_action_or_site_result != 0) {
+		if (*(int*) (pending_action_or_site_result + 0xac) == *(int*) (a1 + 4)) {
 			return 0;
 		}
-		v9 = he_fn_Handlung();
+		pending_action_or_site_result = he_fn_Handlung();
 	}
 	gm_GetOppositeStatIndex(*(unsigned char*) (a1 + 0x164));
-	p = (unsigned char*) (v7 + 0x75);
-	memset(&v12[1], 0, 0x3c);
+	p = (unsigned char*) (entity_entry_or_budget_or_stat_id + 0x75);
+	memset(&building_count_by_guild_slot[1], 0, 0x3c);
 	i = 0;
 	do {
-		*(int*) ((char*) v13 + i + 4) = gm_GetOppositeStatIndex(*p);
+		*(int*) ((char*) profession_rank_by_slot + i + 4) = gm_GetOppositeStatIndex(*p);
 		i += 4;
 		p++;
 	} while (i < 0x3c);
 	for (i = 0; i < 0x100; i++) {
 		if (((unsigned char*) lpGebaeudeINST)[i * 0xa9] != 0) {
-			p = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[((unsigned char*) lpGebaeudeINST)[i * 0xa9]];
-			v12[gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*)p)->category)]++;
+			p = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[((unsigned char*) lpGebaeudeINST)[i * 0xa9]];
+			building_count_by_guild_slot[gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*) p)->category)]++;
 		}
 	}
 	limit = (int) gm_RandomMod(4) + 1;
-	v10 = gm_RandomMod(0x10) & 0xffff;
-	v7 = 0x10;
+	guild_slot_or_building_type = gm_RandomMod(0x10) & 0xffff;
+	entity_entry_or_budget_or_stat_id = 0x10;
 	do {
-		if (v10 != 0 && v13[v10] == 0 && v12[v10] < limit) {
-			if (v10 == -1) {
+		if (guild_slot_or_building_type != 0 && profession_rank_by_slot[guild_slot_or_building_type] == 0 &&
+			building_count_by_guild_slot[guild_slot_or_building_type] < limit) {
+			if (guild_slot_or_building_type == -1) {
 				return 0;
 			}
-			v7 = gm_GetRangeStatId(v10, 1);
-			v10 = gm_JobToBuildingType(v7);
-			if (v10 == 0) {
+			entity_entry_or_budget_or_stat_id = gm_GetRangeStatId(guild_slot_or_building_type, 1);
+			guild_slot_or_building_type = gm_JobToBuildingType(entity_entry_or_budget_or_stat_id);
+			if (guild_slot_or_building_type == 0) {
 				return 0;
 			}
-			v15[1] = v10;
-			*(unsigned char*) v15 = 5;
-			v15[2] = 1;
-			*(unsigned char*) v14 = 0;
-			v14[1] = 0;
-			v14[2] = 0;
-			v9 = ai_PrepareBuildSite(a0, (int) a1, a2, v15, v14, 1);
-			if (v9 == 0) {
+			build_command[1] = guild_slot_or_building_type;
+			*(unsigned char*) build_command = 5;
+			build_command[2] = 1;
+			*(unsigned char*) site_command = 0;
+			site_command[1] = 0;
+			site_command[2] = 0;
+			pending_action_or_site_result = ai_PrepareBuildSite(a0, (int) a1, a2, build_command, site_command, 1);
+			if (pending_action_or_site_result == 0) {
 				return 0;
 			}
-			if (v8 < gm_GetTypeProductValue(v15[1])) {
+			if (season_treasury < gm_GetTypeProductValue(build_command[1])) {
 				return 0;
 			}
-			memcpy(a3, v15, 0x18);
-			a3[4] = v7;
-			memcpy(a4, v14, 0x18);
+			memcpy(a3, build_command, 0x18);
+			a3[4] = entity_entry_or_budget_or_stat_id;
+			memcpy(a4, site_command, 0x18);
 			return 0x34;
 		}
-		v10 = (v10 + 1) % 0x10;
-		v7--;
-	} while (v7 != 0);
+		guild_slot_or_building_type = (guild_slot_or_building_type + 1) % 0x10;
+		entity_entry_or_budget_or_stat_id--;
+	} while (entity_entry_or_budget_or_stat_id != 0);
 	return 0;
 #if defined(REBREW_GOLDDE)
 #undef gm_ActiveTownIndex

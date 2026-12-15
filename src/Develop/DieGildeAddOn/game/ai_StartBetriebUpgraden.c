@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -16,7 +16,15 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 void gm_ResolveEntityById(void** out, int, int, int id);
@@ -31,8 +39,8 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	Blk24 b1;
 	int found;
 	char* building;
-	int v1;
-	int v0;
+	int upgrade_container_id;
+	int upgrade_item_id;
 	register int one;
 	F8 f;
 
@@ -48,21 +56,22 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	one = 1;
 	f.mask = 0xa07d7bb0;
 	f.b = one;
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)
-		) ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+			 ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&building), 0, 0, found);
-	if (((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&v0, &v1, building, 0) == 0) {
+	if (((int (*)(int* a, int* b, char* q, int c))
+			 ai_FindMissingBuildingUpgrade)(&upgrade_item_id, &upgrade_container_id, building, 0) == 0) {
 		return 0;
 	}
 	b1.kind = 2;
-	b1.a = v0;
+	b1.a = upgrade_item_id;
 	b1.b = one;
 	b1.f = flt_0_44;
-	if (v1 != -1) {
+	if (upgrade_container_id != -1) {
 		b2.kind = one;
-		b2.a = v1;
+		b2.a = upgrade_container_id;
 		b2.b = one;
 	}
 	else {

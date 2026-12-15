@@ -4,7 +4,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int d3_RenderedVertexCount, d3_RenderedFaceCount; extern void* d3_AlphaRenderListHead;
+extern int d3_RenderedVertexCount, d3_RenderedFaceCount;
+extern void* d3_AlphaRenderListHead;
 typedef struct {
 	char pad0[0x1dc];
 	float f1dc;
@@ -57,53 +58,53 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 /* ADDRESS: GOLDDE 0x00431830 */
 unsigned char d3_RenderRootSceneObjects(int a0)
 {
-	Obj4385e0* v1;
+	Obj4385e0* render_object;
 	Mesh4385e0* m;
-	int v16;
-	int v17;
+	int drawable_mesh;
+	int alpha_chain_anchor;
 	int slotIndex;
-	float v14;
-	float v15;
+	float light_radius;
+	float light_scale;
 	int* rec;
 	Particle4385e0* p;
 	unsigned char flag;
 	extern int d3_RenderedRootObjectCount;
 
 	slotIndex = 0;
-	v1 = *(Obj4385e0**) (a0 + 0x1cc);
-	if (v1->mesh == 0 || v1->mesh->f264 == 0 || *(int*) (a0 + 0x1ec) == 0) {
+	render_object = *(Obj4385e0**) (a0 + 0x1cc);
+	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (a0 + 0x1ec) == 0) {
 		goto tail;
 	}
-	v16 = (int) d3_GetObjectMesh((char*) v1, &v14);
-	v17 = 0;
+	drawable_mesh = (int) d3_GetObjectMesh((char*) render_object, &light_radius);
+	alpha_chain_anchor = 0;
 	flag = 0;
-	if (v1->mesh->f2a1 & 4) {
+	if (render_object->mesh->f2a1 & 4) {
 		*(int*) ADDR_1043028 = a0;
 	}
-	m = v1->mesh;
-	v14 = v14 + m->f1dc;
-	v15 = *(float*) (*(int*) (a0 + 0x1ec) + 0x15f8);
+	m = render_object->mesh;
+	light_radius = light_radius + m->f1dc;
+	light_scale = *(float*) (*(int*) (a0 + 0x1ec) + 0x15f8);
 	if (*(int*) (a0 + 0x220) == 1) {
-		v15 = -v15;
+		light_scale = -light_scale;
 	}
-	for (; slotIndex < m->count; slotIndex++, m = v1->mesh) {
-		rec = (int*) v1->f31c[m->count + slotIndex];
-		if (v16 != m->f268 &&
+	for (; slotIndex < m->count; slotIndex++, m = render_object->mesh) {
+		rec = (int*) render_object->f31c[m->count + slotIndex];
+		if (drawable_mesh != m->f268 &&
 			(*(unsigned char*) ((char*) rec + 0x58) < 0xff || (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
 			p = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
 			p->f00 = a0;
 			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;
-			p->f08 = v16;
+			p->f08 = drawable_mesh;
 			p->f0c = (int) rec;
-			p->f10 = v14;
-			p->f14 = v15;
+			p->f10 = light_radius;
+			p->f14 = light_scale;
 			p->f18 = slotIndex;
-			p->f1c = (*(unsigned char*) (a0 + 0x215) & 0x20) ? v1->f49c : *(int*) ((char*) rec + 0x58);
-			p->f20 = *(int*) ((char*) rec + 0x6c) | v1->f324;
-			p->f24 = v17;
-			if (v17 != 0) {
-				p->f28 = *(int*) (v17 + 0x28);
-				v17 = (int) p;
+			p->f1c = (*(unsigned char*) (a0 + 0x215) & 0x20) ? render_object->f49c : *(int*) ((char*) rec + 0x58);
+			p->f20 = *(int*) ((char*) rec + 0x6c) | render_object->f324;
+			p->f24 = alpha_chain_anchor;
+			if (alpha_chain_anchor != 0) {
+				p->f28 = *(int*) (alpha_chain_anchor + 0x28);
+				alpha_chain_anchor = (int) p;
 			}
 			else {
 				p->f28 = (int) d3_AlphaRenderListHead;
@@ -112,7 +113,7 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 		}
 		else {
 			if (!flag) {
-				d3_SelectActiveObjectLights(v14, v15, v1->f280, 0, 0);
+				d3_SelectActiveObjectLights(light_radius, light_scale, render_object->f280, 0, 0);
 				(*(void(__stdcall**)(void*, int, void*))(*(int*) (*(int*) D3_DEVICE8_VA) + 0x94))(
 					(void*) *(int*) D3_DEVICE8_VA,
 					0x100,
@@ -128,16 +129,16 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 			d3_SetRenderMaterialState(
 				*(unsigned char*) ((char*) rec + 0x58),
 				(*(unsigned char*) ((char*) rec + 0x54) & 1) * 2 | (*(unsigned char*) ((char*) rec + 0x5a) & 1),
-				*(int*) ((char*) rec + 0x6c) | v1->f324,
+				*(int*) ((char*) rec + 0x6c) | render_object->f324,
 				(*(unsigned char*) ((char*) rec + 0x5a) >> 1) & 1,
 				(*(unsigned char*) ((char*) rec + 0x54) >> 3) & 1
 			);
-			(*(void(__stdcall**)(int, int))(*(int*) v16 + 0xc))(v16, slotIndex);
+			(*(void(__stdcall**)(int, int))(*(int*) drawable_mesh + 0xc))(drawable_mesh, slotIndex);
 		}
 	}
 tail:
-	d3_RenderedVertexCount += v1->f310;
-	d3_RenderedFaceCount += v1->f314;
+	d3_RenderedVertexCount += render_object->f310;
+	d3_RenderedFaceCount += render_object->f314;
 	d3_RenderedRootObjectCount++;
 	return 1;
 }

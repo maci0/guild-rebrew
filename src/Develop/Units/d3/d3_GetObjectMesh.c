@@ -7,8 +7,8 @@ void d3_BlendMeshVertices(char* a0, int* a1, int a2, int* a3);
 /* ADDRESS: GOLDDE 0x0042fe50 */
 void* d3_GetObjectMesh(char* sceneObject, int* out)
 {
-	char* v1;
-	char* v2;
+	char* mesh_layout;
+	char* blended_mesh;
 	void* r;
 	int buf;
 
@@ -19,25 +19,25 @@ void* d3_GetObjectMesh(char* sceneObject, int* out)
 	if (sceneObject == 0) {
 		goto done;
 	}
-	v1 = *(char**) (sceneObject + 0x318);
-	if (v1 == 0) {
+	mesh_layout = *(char**) (sceneObject + 0x318);
+	if (mesh_layout == 0) {
 		goto done;
 	}
 	if (sceneObject[0x4a0] != 0) {
-		if (((D3_MESH*) v1)->originalMesh != 0 && (((D3_MESH*) v1)->flags & 2) != 0 &&
-			((D3_MESH*) v1)->blendedMesh == 0) {
-			((D3_MESH*) *(char**) (sceneObject + 0x318))->blendedMesh = d3_CreateObjectMesh(v1);
+		if (((D3_MESH*) mesh_layout)->originalMesh != 0 && (((D3_MESH*) mesh_layout)->flags & 2) != 0 &&
+			((D3_MESH*) mesh_layout)->blendedMesh == 0) {
+			((D3_MESH*) *(char**) (sceneObject + 0x318))->blendedMesh = d3_CreateObjectMesh(mesh_layout);
 		}
 		if (sceneObject[0x4a0] != 0) {
-			v1 = *(char**) (sceneObject + 0x318);
-			v2 = (char*) ((D3_MESH*) v1)->blendedMesh;
-			if (v2 != 0) {
-				if (((int(__stdcall*)(void*, int, void**)) * (void**) (*(int*) v2 + 0x38))(v2, 0x2000, (void**) &buf) >=
-					0) {
-					d3_BlendMeshVertices(sceneObject, (int*) ((D3_MESH*) v1)->cellVertexCounts, buf, out);
-					((void(__stdcall*)(void*)) * (void**) (*(int*) v2 + 0x3c))(v2);
+			mesh_layout = *(char**) (sceneObject + 0x318);
+			blended_mesh = (char*) ((D3_MESH*) mesh_layout)->blendedMesh;
+			if (blended_mesh != 0) {
+				if (((int(__stdcall*)(void*, int, void**)) *
+					 (void**) (*(int*) blended_mesh + 0x38))(blended_mesh, 0x2000, (void**) &buf) >= 0) {
+					d3_BlendMeshVertices(sceneObject, (int*) ((D3_MESH*) mesh_layout)->cellVertexCounts, buf, out);
+					((void(__stdcall*)(void*)) * (void**) (*(int*) blended_mesh + 0x3c))(blended_mesh);
 				}
-				r = v2;
+				r = blended_mesh;
 				goto done;
 			}
 		}
