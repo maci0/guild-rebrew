@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+
 #if defined(REBREW_GOLD)
 typedef struct {
 	char pad00[0x40];
@@ -25,49 +27,67 @@ typedef struct {
 #endif
 
 extern char* d3_TextureBank;
+#if defined(REBREW_GOLD)
+#define d3_TextureFramePeriodByRate ((unsigned int*) 0x5ebc60)
+#define TEXTURE_OWNER_OFFSET 0x10
+#define TEXTURE_TABLE_OFFSET 0x14
+#define OWNER_TEXTURE_COUNT_OFFSET 0x1e0
+#else
 extern int d3_TextureFramePeriodByRate[];
+#define TEXTURE_OWNER_OFFSET 0x318
+#define TEXTURE_TABLE_OFFSET 0x31c
+#define OWNER_TEXTURE_COUNT_OFFSET 0x1e4
+#endif
+
+#define TEXTURE_ANIMATION_RATE_MASK 0xf
 
 unsigned int vfs_CalcCrc32(void* buf, unsigned int n);
-int d3_FindTextureVariant(int idx, int frame);
 
 /* ADDRESS: GOLDTL 0x0045cbe0 */
 /* ADDRESS: GOLDDE 0x00451b90 */
-char d3_UpdateAnimatedTextures(char* o, unsigned int t)
+char d3_UpdateAnimatedTextures(char* object, unsigned int animation_time)
 {
 #if defined(REBREW_GOLD)
-	char* m;
-	D3_TEX_ANIM_SLOT** arr;
-	D3_TEX_ANIM_SLOT* e;
-	D3_TEX_ANIM_SLOT* res;
-	D3_TEX_ANIM_SLOT** mat;
-	unsigned int h;
-	int i;
-	int j;
-	int n;
-	int mat_count;
+	char* texture_context;
+	D3_TEX_ANIM_SLOT** texture_slots;
+	D3_TEX_ANIM_SLOT* base_frame;
+	D3_TEX_ANIM_SLOT* active_frame;
+	D3_TEX_ANIM_SLOT** material_texture_slot;
+	unsigned int object_phase;
+	int texture_index;
+	int material_index;
+	int texture_count;
+	int material_count;
+	char* materials;
 	int animation_group_id;
 
-	m = *(char**) (o + 0x1cc);
-	if (m != 0 && *(int*) (m + 0x10) != 0 && *(int*) (m + 8) > 0) {
-		arr = *(D3_TEX_ANIM_SLOT***) (m + 0x14);
-		h = vfs_CalcCrc32(&o, 4);
-		m = *(char**) (o + 0x1cc);
-		mat_count = *(int*) (m + 0xc);
-		n = *(int*) (*(char**) (m + 0x10) + 0x1e0);
-		for (i = 0; i < n; i++) {
-			e = arr[i];
-			if (e != 0 && e->animation_frame_count > 0 && e->animation_frame_index == 0 &&
-				(e->animation_rate_flags & 0xf) > 0 && e->reference_count > 0) {
-				animation_group_id = e->animation_group_id;
-				res = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
-					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
-					(t / ((unsigned int*) 0x5ebc60)[e->animation_rate_flags & 0xf] + h) % e->animation_frame_count
+	texture_context = (char*) ((D3_OBJECT*) object)->kontext;
+	if (texture_context != 0 && *(int*) (texture_context + TEXTURE_OWNER_OFFSET) != 0 &&
+		*(int*) (texture_context + 8) > 0) {
+		texture_slots = *(D3_TEX_ANIM_SLOT***) (texture_context + TEXTURE_TABLE_OFFSET);
+		object_phase = vfs_CalcCrc32(&object, 4);
+		texture_context = (char*) ((D3_OBJECT*) object)->kontext;
+		material_count = *(int*) (texture_context + 0xc);
+		texture_count = *(int*) (*(char**) (texture_context + TEXTURE_OWNER_OFFSET) + OWNER_TEXTURE_COUNT_OFFSET);
+		for (texture_index = 0; texture_index < texture_count; texture_index++) {
+			base_frame = texture_slots[texture_index];
+			if (base_frame != 0 && base_frame->animation_frame_count > 0 && base_frame->animation_frame_index == 0 &&
+				(base_frame->animation_rate_flags & TEXTURE_ANIMATION_RATE_MASK) > 0 &&
+				base_frame->reference_count > 0) {
+				animation_group_id = base_frame->animation_group_id;
+				active_frame = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
+					base_frame - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
+					(animation_time /
+						 d3_TextureFramePeriodByRate[base_frame->animation_rate_flags & TEXTURE_ANIMATION_RATE_MASK] +
+					 object_phase) %
+						base_frame->animation_frame_count
 				);
-				m = *(char**) (*(char**) (o + 0x1cc) + 4);
-				for (j = 0; j < mat_count; j++) {
-					mat = (D3_TEX_ANIM_SLOT**) (m + j * 0x28 + 0x14);
-					if (*mat != 0 && (*mat)->animation_group_id == animation_group_id) {
-						*mat = res;
+				materials = *(char**) ((char*) ((D3_OBJECT*) object)->kontext + 4);
+				for (material_index = 0; material_index < material_count; material_index++) {
+					material_texture_slot = (D3_TEX_ANIM_SLOT**) (materials + material_index * 0x28 + 0x14);
+					if (*material_texture_slot != 0 &&
+						(*material_texture_slot)->animation_group_id == animation_group_id) {
+						*material_texture_slot = active_frame;
 					}
 				}
 			}
@@ -75,26 +95,31 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 	}
 	return 1;
 #else
-	char* m;
-	D3_TEX_ANIM_SLOT** arr;
-	D3_TEX_ANIM_SLOT* e;
-	unsigned int h;
-	int i;
-	int n;
+	char* texture_context;
+	D3_TEX_ANIM_SLOT** texture_slots;
+	D3_TEX_ANIM_SLOT* base_frame;
+	unsigned int object_phase;
+	int texture_index;
+	int texture_count;
 
-	m = *(char**) (o + 0x1cc);
-	if (m != 0 && *(int*) (m + 0x318) != 0 && *(int*) (m + 0x310) > 0) {
-		arr = *(D3_TEX_ANIM_SLOT***) (m + 0x31c);
-		h = vfs_CalcCrc32(&o, 4);
-		n = *(int*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1e4);
-		for (i = 0; i < n; i++) {
-			e = arr[i];
-			if (e != 0 && e->animation_frame_count > 0 && e->animation_frame_index == 0 &&
-				(e->animation_rate_flags & 0xf) > 0 && e->reference_count > 0) {
-				arr[n + i] = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
-					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
-					(t / (unsigned int) d3_TextureFramePeriodByRate[e->animation_rate_flags & 0xf] + h) %
-						e->animation_frame_count
+	texture_context = (char*) ((D3_OBJECT*) object)->kontext;
+	if (texture_context != 0 && *(int*) (texture_context + TEXTURE_OWNER_OFFSET) != 0 &&
+		*(int*) (texture_context + 0x310) > 0) {
+		texture_slots = *(D3_TEX_ANIM_SLOT***) (texture_context + TEXTURE_TABLE_OFFSET);
+		object_phase = vfs_CalcCrc32(&object, 4);
+		texture_count =
+			*(int*) (*(char**) ((char*) ((D3_OBJECT*) object)->kontext + 0x318) + OWNER_TEXTURE_COUNT_OFFSET);
+		for (texture_index = 0; texture_index < texture_count; texture_index++) {
+			base_frame = texture_slots[texture_index];
+			if (base_frame != 0 && base_frame->animation_frame_count > 0 && base_frame->animation_frame_index == 0 &&
+				(base_frame->animation_rate_flags & TEXTURE_ANIMATION_RATE_MASK) > 0 &&
+				base_frame->reference_count > 0) {
+				texture_slots[texture_count + texture_index] = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
+					base_frame - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
+					(animation_time / (unsigned int) d3_TextureFramePeriodByRate
+										  [base_frame->animation_rate_flags & TEXTURE_ANIMATION_RATE_MASK] +
+					 object_phase) %
+						base_frame->animation_frame_count
 				);
 			}
 		}
