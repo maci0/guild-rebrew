@@ -83,8 +83,8 @@ int d2_RunTradeRouteEditor(char* obj)
 		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 		d2_ActiveRouteListHead = (ROUTING_NODE*) rt_AllocRoutePoint(0);
-		*(int*) ((char*) d2_ActiveRouteListHead + 4) = *(int*) (obj + 0x1c);
-		*(int*) d2_ActiveRouteListHead = *(int*) (obj + 2);
+		d2_ActiveRouteListHead->target_table_id = *(int*) (obj + 0x1c);
+		d2_ActiveRouteListHead->owner_entity_id = *(int*) (obj + 2);
 		d2_AddRoutePointMarker(town, obj, (void*) d2_ActiveRouteListHead, (void*) d2_ActiveRouteListHead);
 		d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
 		d2_SelectedRoutePointObj = 0;
@@ -93,7 +93,7 @@ int d2_RunTradeRouteEditor(char* obj)
 		p = (char*) d2_ActiveRouteListHead;
 		while (p != 0) {
 			d2_AddRoutePointMarker(town, obj, (void*) d2_ActiveRouteListHead, p);
-			p = *(char**) (p + 0x3c);
+			p = (char*) ((ROUTING_NODE*) p)->next;
 		}
 	}
 	d2_SetForm(*(int*) town, 2);

@@ -1,14 +1,15 @@
+#include "Develop/DieGildeAddOn/game/route_point.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x004abe00 */
-void rt_FreeRoutePoints(char* p)
+void rt_FreeRoutePoints(char* head)
 {
-	char* q;
+	ROUTING_NODE* point;
 
-	while (p != 0) {
-		q = p;
-		p = *(char**) (p + 0x3c);
-		m_FreeTracked(q);
+	while (head != 0) {
+		point = (ROUTING_NODE*) head;
+		head = (char*) point->next;
+		m_FreeTracked(point);
 	}
 }

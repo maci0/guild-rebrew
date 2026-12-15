@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/route_point.h"
 
 #include <string.h>
 
@@ -12,22 +13,22 @@ void cm_SendSetObjektRoute(char* record, char* head)
 	char items[0x200];
 	int count;
 	int i;
-	char* p;
+	ROUTING_NODE* point;
 	char* dst;
-	char* src;
+	ROUTING_NODE* point_to_copy;
 
-	p = head;
-	count = rt_CountRoutePoints(p);
+	point = (ROUTING_NODE*) head;
+	count = rt_CountRoutePoints((char*) point);
 	buf[0] = 0x68;
 	*(int*) (buf + 0x10) = *(int*) (record + 2);
 	*(int*) (buf + 0x14) = count;
 	if (count > 0) {
 		dst = items;
 		for (i = count; i > 0; i--) {
-			src = p;
-			p = *(char**) (p + 0x3c);
-			memcpy(dst, src, 0x40);
-			dst += 0x40;
+			point_to_copy = point;
+			point = point->next;
+			memcpy(dst, point_to_copy, sizeof(*point_to_copy));
+			dst += sizeof(*point_to_copy);
 		}
 	}
 	cm_StageRawPacketPayload((count << 6), items);
