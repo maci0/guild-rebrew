@@ -1,3 +1,5 @@
+#include "Develop/Units/Msx/msx_dig_driver.h"
+
 #include <string.h>
 extern char str_sfx_OpenDigOutput[18];
 extern int msx_Initialized, msx_SampleHandleLimit;
@@ -20,56 +22,56 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 /* Inferred name: opens a wave driver and allocates its handle tables. */
 /* ADDRESS: GOLD 0x0042b7c0 */
-int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
+int msx_OpenWaveOutput(int* out, int channels, int bits_per_sample, int sample_rate)
 {
-	char* rec;
-	volatile int index;
+	MSX_DIG_DRIVER* driver_record;
+	volatile int driver_index;
 	char* sample_handles;
 	char* stream_handles;
-	int** wd;
-	int** shp;
-	int** stp;
-	int** wp;
-	int q;
+	int** driver_slot;
+	int** sample_table_slot;
+	int** stream_table_slot;
+	int** allocated_driver_address;
+	int bytes_per_frame;
 
 	*out = 0;
 	if (msx_Initialized == 0) {
 		goto fail;
 	}
-	index = msx_FindFreeWaveDriver();
-	if (index < 0) {
+	driver_index = msx_FindFreeWaveDriver();
+	if (driver_index < 0) {
 		goto fail;
 	}
-	rec = m_alloc(0x1c, str_sfx_OpenDigOutput);
-	wd = &msx_WaveDrivers[index];
-	wp = (int**) rec;
-	*wd = (int*) rec;
-	*(short*) ((char*) rec + 4) = 1;
-	*(short*) ((char*) *wd + 6) = channels;
-	*(int*) ((char*) *wd + 8) = rate;
-	q = ((unsigned int) bits >> 3) * channels;
-	*(int*) ((char*) *wd + 0xc) = q * rate;
-	*(short*) ((char*) *wd + 0x10) = q;
-	*(short*) ((char*) *wd + 0x12) = bits;
-	if (AIL_waveOutOpen(*wd, 0, 0, (char*) *wd + 4) != 0) {
-		m_FreeTracked(*wd);
-		*wd = 0;
+	driver_record = m_alloc(sizeof(*driver_record), str_sfx_OpenDigOutput);
+	driver_slot = &msx_WaveDrivers[driver_index];
+	allocated_driver_address = (int**) driver_record;
+	*driver_slot = (int*) driver_record;
+	driver_record->format_tag = 1;
+	((MSX_DIG_DRIVER*) *driver_slot)->channels = channels;
+	((MSX_DIG_DRIVER*) *driver_slot)->samples_per_sec = sample_rate;
+	bytes_per_frame = ((unsigned int) bits_per_sample >> 3) * channels;
+	((MSX_DIG_DRIVER*) *driver_slot)->avg_bytes_per_sec = bytes_per_frame * sample_rate;
+	((MSX_DIG_DRIVER*) *driver_slot)->block_align = bytes_per_frame;
+	((MSX_DIG_DRIVER*) *driver_slot)->bits_per_sample = bits_per_sample;
+	if (AIL_waveOutOpen(*driver_slot, 0, 0, &((MSX_DIG_DRIVER*) *driver_slot)->format_tag) != 0) {
+		m_FreeTracked(*driver_slot);
+		*driver_slot = 0;
 	fail:
 		return -1;
 	}
 	if (msx_CountActiveWaveDrivers() == 1 && msx_SampleHandleLimit == 0) {
 		msx_SetSampleHandleLimit(AIL_get_preference(1));
 	}
-	shp = &msx_SampleHandles[index];
-	*shp = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
-	sample_handles = (char*) *shp;
-	stp = &msx_StreamHandles[index];
-	*stp = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
-	stream_handles = (char*) *stp;
+	sample_table_slot = &msx_SampleHandles[driver_index];
+	*sample_table_slot = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
+	sample_handles = (char*) *sample_table_slot;
+	stream_table_slot = &msx_StreamHandles[driver_index];
+	*stream_table_slot = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
+	stream_handles = (char*) *stream_table_slot;
 	memset(sample_handles, 0, msx_SampleHandleLimit * 4);
 	memset(stream_handles, 0, msx_SampleHandleLimit * 4);
-	*(int*) ((char*) *wd + 0x18) = msx_SampleHandleLimit;
-	*(int*) ((char*) *wd + 0x14) = 0;
-	*out = (int) *wd;
-	return (int) wp & 0;
+	((MSX_DIG_DRIVER*) *driver_slot)->sample_handle_limit = msx_SampleHandleLimit;
+	((MSX_DIG_DRIVER*) *driver_slot)->active_handle_count = 0;
+	*out = (int) *driver_slot;
+	return (int) allocated_driver_address & 0;
 }
