@@ -5572,7 +5572,7 @@ int cm_ExSetHE(char* cmd, char* result)
 
 /* Execution handler: sets synchronization flags on a player slot.
  * Handles three flag types: 0x01 (sets flag 0x20), 0x0e (sets
- * flag 0x40), 0x12 (sets game speed from g_game_speed_table). */
+ * flag 0x40), 0x12 (sets game speed from cm_GameSpeedTickMs). */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dee0 */
 int cm_ExSysMessage(int cmd, char* result)
@@ -5592,7 +5592,7 @@ int cm_ExSysMessage(int cmd, char* result)
 		if (4 <= speed_index) {
 			speed_index = 4;
 		}
-		cm_SimulationTickIntervalMs = g_game_speed_table[speed_index];
+		cm_SimulationTickIntervalMs = cm_GameSpeedTickMs[speed_index];
 		cm_GameSpeedIndex = speed_index;
 	}
 	return 0;

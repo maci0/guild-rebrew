@@ -28,7 +28,7 @@ __declspec(selectany) const float gm_CannonShotParameters[5][3] = {
 
 __declspec(selectany) const float g_const_0_25 = 0.25f;
 
-__declspec(selectany) const int g_game_speed_table[5] = {1155, 937, 770, 577, 385};
+__declspec(selectany) const int cm_GameSpeedTickMs[5] = {1155, 937, 770, 577, 385};
 
 __declspec(selectany)
 const float gv_GraveOwnerShare[4] = {0.800000011920929f, 0.699999988079071f, 0.6000000238418579f, 0.5f};

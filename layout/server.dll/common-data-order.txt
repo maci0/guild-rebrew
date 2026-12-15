@@ -44,7 +44,7 @@ g_const_0_0
 g_const_0_001
 gm_CannonShotParameters
 g_const_0_25
-g_game_speed_table
+cm_GameSpeedTickMs
 gv_GraveOwnerShare
 gv_GravePlotProgressDecayByType
 gv_GraveWorkerEntryCapacityByType
