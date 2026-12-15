@@ -296,7 +296,7 @@ int d2_AllocGuiElement(void);
 int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);
 int d2_AllocateElement(void);
 extern int d2_AlternLassenTitleTextId;
-void d2_AppendFormattedText61166c(int arg, int textBuf);
+void d2_FormatCityScrollEntryText(int arg, int textBuf);
 void d2_AppendPendingPlayerNames(unsigned char* ctx);
 int d2_AppendWindowText(int x, int y, char* text, int win);
 void d2_ApplyElementEnabled(int id, int flag);

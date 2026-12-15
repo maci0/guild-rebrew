@@ -134442,12 +134442,12 @@ measured_at = "2026-12-12T00:56:32+00:00"
 ["GOLD.0x005a6ca0"]
 size = 24
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AppendFormattedText61166c.c"
-symbol = "_d2_AppendFormattedText61166c"
+updated_by = "rename"
+updated_at = "2026-12-15T16:45:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_FormatCityScrollEntryText.c"
+symbol = "_d2_FormatCityScrollEntryText"
 kind = "FUNCTION"
-name = "d2_AppendFormattedText61166c"
+name = "d2_FormatCityScrollEntryText"
 similarity = 100.0
 
 ["GOLD.0x005a6ca0".verification]
@@ -135706,11 +135706,11 @@ kind = "FUNCTION"
 size = 29
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-15T16:31:33+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeList774a78.c"
-symbol = "_ls_FreeList774a78"
+updated_at = "2026-12-15T16:45:19+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+symbol = "_ls_FreeProdSettings"
 kind = "FUNCTION"
-name = "ls_FreeList774a78"
+name = "ls_FreeProdSettings"
 similarity = 100.0
 
 ["GOLD.0x005a8a70".verification]
@@ -287585,11 +287585,11 @@ measured_at = "2026-12-12T00:55:29+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rename"
-updated_at = "2026-12-15T16:31:33+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeList774a78.c"
-symbol = "_ls_FreeList774a78"
+updated_at = "2026-12-15T16:45:19+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+symbol = "_ls_FreeProdSettings"
 kind = "FUNCTION"
-name = "ls_FreeList774a78"
+name = "ls_FreeProdSettings"
 similarity = 100.0
 
 ["GOLDTL.0x005b1ef0".verification]
@@ -884727,7 +884727,7 @@ evidence = "Shared definition with GOLDTL. GOLDDE row measures RELOC with same r
 
 
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c".ls_LoadProdSettings.GOLD]
-source_hash = "3d7a10e38c100c5fb6d48ec7fa553838b443296ecb7d6cee884d918ea7962c0e"
+source_hash = "c588633bbcb0519654cc9c31f42a0691664c20c638196bc6124a32dda7d69f8b"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8bd6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.files."src/crt_region/amsg_exit.c".SERVER]
@@ -1030252,15 +1030252,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:41+00:00"
 ["GOLDDE.0x005968f0"]
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeList774a78.c"
-name = "ls_FreeList774a78"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+name = "ls_FreeProdSettings"
 kind = "FUNCTION"
-symbol = "_ls_FreeList774a78"
+symbol = "_ls_FreeProdSettings"
 size = 29
 status = "RELOC"
 similarity = 100.0
 updated_by = "rename"
-updated_at = "2026-12-15T16:31:33+00:00"
+updated_at = "2026-12-15T16:45:19+00:00"
 
 ["GOLDDE.0x005968f0".verification]
 source_hash = "57e3b0e55c3866e566512a7b714b78739b684757f9a151bcceca85735a9f2f9d"

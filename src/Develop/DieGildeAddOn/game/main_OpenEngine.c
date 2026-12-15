@@ -105,7 +105,7 @@ int main_OpenEngine(void)
 	gm_InitializeGameTables(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
-	ls_FreeList774a78();
+	ls_FreeProdSettings();
 	eval_ObjektPreis2Credits(0x1d5, 100);
 	eval_ObjektPreis2Credits(0x1d7, 100);
 	eval_ObjektPreis2Credits(0x1d4, 100);
@@ -286,7 +286,7 @@ int main_OpenEngine(void)
 	gm_InitGameData(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
-	ls_FreeList774a78();
+	ls_FreeProdSettings();
 	eval_ObjektPreis2Credits(0x1d5, 100);
 	eval_ObjektPreis2Credits(0x1d7, 100);
 	eval_ObjektPreis2Credits(0x1d4, 100);

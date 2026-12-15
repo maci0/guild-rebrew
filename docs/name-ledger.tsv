@@ -6757,3 +6757,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x0053f8f0	d3_FreeTable7e1d60	main_ReleasePreloadedSampleBanks	inferred	high	GOLD.0x00538010,GOLDDE.0x00526400	Releases the 128 slots populated by main_PreloadSound.
 2026-12-16	GOLDTL.0x00500a20	gm_FreeBuffer773d44	gm_FreeHeadIconEntries	inferred	high	GOLD.0x004fdfb0,GOLDDE.0x004ec190	Frees the filename table allocated by init_LoadCharacterNames; Gold uses the gm_HeadIconEntries pointer slot at 0x006f1b94.
 2026-12-16	GOLDTL.0x00500a20	gm_FreeHeadIconEntries	gm_FreeHeadIconTable	inferred	high	GOLD.0x004fdfb0,GOLDDE.0x004ec190	The shared header spelling retains the isolated 3689-byte gm_AllocSpieler RELOC measurement.
+2026-12-16	GOLDTL.0x005b1ef0	ls_FreeList774a78	ls_FreeProdSettings	inferred	high	GOLD.0x005a8a70,GOLDDE.0x005968f0	Frees every hp_ProdEntryList node during reload, startup and shutdown.
+2026-12-16	GOLD.0x005a6ca0	d2_AppendFormattedText61166c	d2_FormatCityScrollEntryText	inferred	high		Both original callers are in d2_BuildCityScrollMap and use the %1G template to format entry text.

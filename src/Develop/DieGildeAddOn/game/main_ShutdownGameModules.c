@@ -35,7 +35,7 @@ void main_ShutdownGameModules(void)
 	io_SaveMessageFilterMask();
 	txt_ReleaseTextBanks();
 	gm_CleanupAllEntities();
-	ls_FreeList774a78();
+	ls_FreeProdSettings();
 	ahm_FreeAlchemyPrototypes();
 	gm_FreeHistoricalTable();
 	d3_DestroySceneSlotObjects();

@@ -30,7 +30,7 @@ int srv_RecvGame(void);
 
 #ifndef REBREW_SERVER
 int ls_CanSaveGame(void);
-void ls_FreeList774a78(void);
+void ls_FreeProdSettings(void);
 int ls_LoadActionsAndEvents(void* S);
 int ls_LoadAlchemyDrawSlots(void* file);
 int ls_LoadCharacter(void* stream);

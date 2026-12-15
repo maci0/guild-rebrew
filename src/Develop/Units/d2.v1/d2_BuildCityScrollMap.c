@@ -43,7 +43,7 @@ typedef struct ScrollSlot {
 #include "Develop/Units/d2.v1/gold_window.h"
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 void d2_MoveElement(short, short, int);
-void d2_AppendFormattedText61166c(int, int);
+void d2_FormatCityScrollEntryText(int, int);
 char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_GRID (*(char**) 0xfd7c50)
 #define CITY_BASE_X 0x7e422c
@@ -82,7 +82,7 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_MAP_HEIGHT (*(int*) 0x6f4ee4)
 #define CITY_SAMPLE d3_SampleHeightmap
 #define CITY_POSITION d2_MoveElement
-#define CITY_FORMAT d2_AppendFormattedText61166c
+#define CITY_FORMAT d2_FormatCityScrollEntryText
 #define CITY_FIND d3_FindSceneObjectGold
 #else
 #define CITY_GRID tp_ch_PathGrid

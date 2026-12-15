@@ -2,7 +2,7 @@
 
 extern char s_6ab408[];
 
-void ls_FreeList774a78(void);
+void ls_FreeProdSettings(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 char* m_alloc(int, char*);
 
@@ -18,7 +18,7 @@ int ls_LoadProdSettings(void* fh)
 	char* listEntry;
 	int settingIndex;
 
-	ls_FreeList774a78();
+	ls_FreeProdSettings();
 	if (ls_ReadVfsDataChecked(&listEntryCount, 4, 1, fh) == 0) {
 		return 0;
 	}
@@ -75,6 +75,6 @@ int ls_LoadProdSettings(void* fh)
 	}
 	return 1;
 fail:
-	ls_FreeList774a78();
+	ls_FreeProdSettings();
 	return 0;
 }

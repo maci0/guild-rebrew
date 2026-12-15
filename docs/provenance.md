@@ -40626,3 +40626,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Use gm_FreeHeadIconTable after the first spelling reduced the isolated MSVC match for gm_AllocSpieler. The alternate name describes the same table and restores the 3689-byte RELOC result. Naming scope approved by the repository owner.
 
 - 2026-12-16. Format main_OpenEngine before naming the production settings cleanup routine. The three client builds of the startup function retain their 913-, 907- and 905-byte RELOC results. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name the production settings cleanup helper and Gold's city scroll entry formatter from their callers and data. Move both source files with their bindings and refresh three affected type records. All 14,083 client measurements agree after accounting for the two names. Both existing server DLLs still match their references and all 1,446 server data rows verify exactly. Naming scope approved by the repository owner.

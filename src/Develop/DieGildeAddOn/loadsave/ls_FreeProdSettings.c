@@ -4,7 +4,7 @@
 /* ADDRESS: GOLD 0x005a8a70 */
 /* ADDRESS: GOLDTL 0x005b1ef0 */
 /* ADDRESS: GOLDDE 0x005968f0 */
-void ls_FreeList774a78(void)
+void ls_FreeProdSettings(void)
 {
 	if (hp_ProdEntryList != 0) {
 		ls_FreeListNodes(hp_ProdEntryList);
