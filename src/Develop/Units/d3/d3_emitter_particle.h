@@ -6,41 +6,41 @@
 #pragma pack(push, 1)
 /* SIZE 0x54 */
 typedef struct D3_EMITTER_PARTICLE {
-    float f00; /* +0x000 */
-    float f04; /* +0x004 */
-    float f08; /* +0x008 */
-    float f0c; /* +0x00c */
-    float f10; /* +0x010 */
-    float f14; /* +0x014 */
-    float f18; /* +0x018 */
-    float f1c; /* +0x01c */
-    float f20; /* +0x020 */
-    float f24; /* +0x024 */
-    float f28; /* +0x028 */
-    unsigned char pad_2c[0x4]; /* +0x02c */
-    unsigned int f30; /* +0x030 */
-    union { /* +0x034 */
-        int s32;
-        unsigned int u32;
-    } f34;
-    float f38; /* +0x038 */
-    float f3c; /* +0x03c */
-    union { /* +0x040 */
-        float f32;
-        int s32;
-    } f40;
-    float f44; /* +0x044 */
-    float f48; /* +0x048 */
-    unsigned char f4c; /* +0x04c */
-    unsigned char f4d; /* +0x04d */
-    unsigned char f4e; /* +0x04e */
-    union { /* +0x04f */
-        char c;
-        unsigned char u8;
-    } f4f;
-    unsigned char f50; /* +0x050 */
-    unsigned char flags; /* +0x051 */
-    unsigned char pad_52[0x2]; /* +0x052 */
+	float velocityX;             /* +0x000 */
+	float velocityY;             /* +0x004 */
+	float velocityZ;             /* +0x008 */
+	float opacityPhase;          /* +0x00c */
+	float positionPhaseX;        /* +0x010 */
+	float positionPhaseY;        /* +0x014 */
+	float positionPhaseZ;        /* +0x018 */
+	float sizePhase;             /* +0x01c */
+	float positionX;             /* +0x020 */
+	float positionY;             /* +0x024 */
+	float positionZ;             /* +0x028 */
+	unsigned char pad_2c[0x4];   /* +0x02c */
+	unsigned int lastUpdateTick; /* +0x030 */
+	union {                      /* +0x034 */
+		int s32;
+		unsigned int u32;
+	} birthTick;
+	float renderPositionX; /* +0x038 */
+	float renderPositionY; /* +0x03c */
+	union {                /* +0x040 */
+		float f32;
+		int s32;
+	} renderPositionZ;
+	float opacity;     /* +0x044 */
+	float f48;         /* +0x048 */
+	unsigned char f4c; /* +0x04c */
+	unsigned char f4d; /* +0x04d */
+	unsigned char f4e; /* +0x04e */
+	union {            /* +0x04f */
+		char c;
+		unsigned char u8;
+	} f4f;
+	unsigned char animationFrame; /* +0x050 */
+	unsigned char flags;          /* +0x051 */
+	unsigned char pad_52[0x2];    /* +0x052 */
 } D3_EMITTER_PARTICLE;
 #pragma pack(pop)
 

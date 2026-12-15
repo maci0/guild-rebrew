@@ -10,30 +10,30 @@ extern const float flt_0_0;
 int rand(void);
 
 typedef struct EMITTER_PARTICLE {
-	float f00;
-	float f04;
-	float f08;
-	float f0c;
-	float f10;
-	float f14;
-	float f18;
-	float f1c;
-	float f20;
-	float f24;
-	float f28;
+	float velocityX;
+	float velocityY;
+	float velocityZ;
+	float opacityPhase;
+	float positionPhaseX;
+	float positionPhaseY;
+	float positionPhaseZ;
+	float sizePhase;
+	float positionX;
+	float positionY;
+	float positionZ;
 	float f2c;
-	unsigned int f30;
-	unsigned int f34;
-	float f38;
-	float f3c;
-	float f40;
-	float f44;
+	unsigned int lastUpdateTick;
+	unsigned int birthTick;
+	float renderPositionX;
+	float renderPositionY;
+	float renderPositionZ;
+	float opacity;
 	float f48;
 	char f4c;
 	char f4d;
 	char f4e;
 	char f4f;
-	char f50;
+	char animationFrame;
 	char flags;
 	char pad52[2];
 } EMITTER_PARTICLE;
@@ -165,117 +165,118 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)
 				continue;
 			}
 			cnt++;
-			p->f10 = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->f14 = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->f18 = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->f1c = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->f0c = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
-			p->f50 = (i % den);
+			p->positionPhaseX = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->positionPhaseY = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->positionPhaseZ = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->sizePhase = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->opacityPhase = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->animationFrame = (i % den);
 			p->f4e = ((rand() & e->d3) + e->d2);
 			p->f4d = ((rand() & e->d3) + e->d1);
 			p->f4c = ((rand() & e->d3) + e->d0);
 			p->f4f = 0;
-			p->f30 = t;
+			p->lastUpdateTick = t;
 			v[0] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
 			v[1] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
 			v[2] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
 			d3_NormalizeVector(v);
 			if (!(e->d4 & 0x60)) {
-				p->f34 = t;
-				p->f20 = v[0] * (e->f68 * 1.0f);
-				p->f24 = v[1] * (e->f68 * 1.0f);
-				p->f28 = v[2] * (e->f68 * 1.0f);
+				p->birthTick = t;
+				p->positionX = v[0] * (e->f68 * 1.0f);
+				p->positionY = v[1] * (e->f68 * 1.0f);
+				p->positionZ = v[2] * (e->f68 * 1.0f);
 			}
 			else {
 				r = (float) rand() * *(float*) ADDR_662A18;
-				p->f34 = (int) ((double) t - e->lifetimeEndAge * r);
+				p->birthTick = (int) ((double) t - e->lifetimeEndAge * r);
 				lo = GOLDTL_MIN(e->f68, e->f6c);
 				hi = GOLDTL_MAX(e->f68, e->f6c);
 				r = lo + (hi - lo) * r;
-				p->f20 = v[0] * r;
-				p->f24 = v[1] * r;
-				p->f28 = v[2] * r;
+				p->positionX = v[0] * r;
+				p->positionY = v[1] * r;
+				p->positionZ = v[2] * r;
 			}
-			p->f00 = v[0] * len;
-			p->f04 = v[1] * len;
-			p->f08 = v[2] * len;
+			p->velocityX = v[0] * len;
+			p->velocityY = v[1] * len;
+			p->velocityZ = v[2] * len;
 			v[0] = (float) rand() * *(float*) ADDR_662A18;
 			v[1] = (float) rand() * *(float*) ADDR_662A18;
 			v[2] = (float) rand() * *(float*) ADDR_662A18;
 			v[0] *= e->f8c;
 			v[1] *= e->f90;
 			v[2] *= e->f94;
-			p->f00 += v[0];
-			p->f04 += v[1];
-			p->f08 += v[2];
-			v[0] = sin(p->f10);
-			v[1] = sin(p->f14);
-			v[2] = sin(p->f18);
-			v[3] = sin(p->f1c);
-			p->f38 = v[0] * e->f48 + p->f20;
-			p->f3c = v[1] * e->f4c + p->f24;
-			p->f40 = v[2] * e->f50 + p->f28;
+			p->velocityX += v[0];
+			p->velocityY += v[1];
+			p->velocityZ += v[2];
+			v[0] = sin(p->positionPhaseX);
+			v[1] = sin(p->positionPhaseY);
+			v[2] = sin(p->positionPhaseZ);
+			v[3] = sin(p->sizePhase);
+			p->renderPositionX = v[0] * e->f48 + p->positionX;
+			p->renderPositionY = v[1] * e->f4c + p->positionY;
+			p->renderPositionZ = v[2] * e->f50 + p->positionZ;
 			p->f48 = v[3] * e->f54 + e->fe4;
 			p->flags = p->flags | 1;
 		}
 		else {
 			unsigned int d;
 
-			d = t - p->f30;
+			d = t - p->lastUpdateTick;
 			dt = d;
 			if (dt > 150.0f) {
-				p->f34 += t - p->f30;
+				p->birthTick += t - p->lastUpdateTick;
 				dt = 0.0f;
 			}
-			age = (t - p->f34);
-			p->f30 = t;
+			age = (t - p->birthTick);
+			p->lastUpdateTick = t;
 			if (e->d4 & 0x1f) {
-				p->f50 = ((age / (e->d4 & 0x1f)) % den);
+				p->animationFrame = ((age / (e->d4 & 0x1f)) % den);
 			}
-			p->f10 += dt * e->f58;
-			p->f14 += dt * e->f5c;
-			p->f18 += dt * e->f60;
-			p->f1c += dt * e->f64;
-			p->f10 = fmod(p->f10, 6.283185307179586);
-			p->f14 = fmod(p->f14, 6.283185307179586);
-			p->f18 = fmod(p->f18, 6.283185307179586);
-			p->f1c = fmod(p->f1c, 6.283185307179586);
-			p->f0c = fmod(p->f0c + dt * e->fbc, 6.283185307179586);
-			p->f00 += dt * e->f98;
-			p->f04 += dt * e->f9c;
-			p->f08 += dt * e->fa0;
-			v[0] = e->f80 + p->f00;
-			v[1] = e->f84 + p->f04;
-			v[2] = e->f88 + p->f08;
-			p->f20 += dt * v[0];
-			p->f24 += dt * v[1];
-			p->f28 += dt * v[2];
-			v[0] = sin(p->f10);
-			v[1] = sin(p->f14);
-			v[2] = sin(p->f18);
-			v[3] = sin(p->f1c);
-			p->f38 = v[0] * e->f48 + p->f20;
-			p->f3c = v[1] * e->f4c + p->f24;
-			p->f40 = v[2] * e->f50 + p->f28;
+			p->positionPhaseX += dt * e->f58;
+			p->positionPhaseY += dt * e->f5c;
+			p->positionPhaseZ += dt * e->f60;
+			p->sizePhase += dt * e->f64;
+			p->positionPhaseX = fmod(p->positionPhaseX, 6.283185307179586);
+			p->positionPhaseY = fmod(p->positionPhaseY, 6.283185307179586);
+			p->positionPhaseZ = fmod(p->positionPhaseZ, 6.283185307179586);
+			p->sizePhase = fmod(p->sizePhase, 6.283185307179586);
+			p->opacityPhase = fmod(p->opacityPhase + dt * e->fbc, 6.283185307179586);
+			p->velocityX += dt * e->f98;
+			p->velocityY += dt * e->f9c;
+			p->velocityZ += dt * e->fa0;
+			v[0] = e->f80 + p->velocityX;
+			v[1] = e->f84 + p->velocityY;
+			v[2] = e->f88 + p->velocityZ;
+			p->positionX += dt * v[0];
+			p->positionY += dt * v[1];
+			p->positionZ += dt * v[2];
+			v[0] = sin(p->positionPhaseX);
+			v[1] = sin(p->positionPhaseY);
+			v[2] = sin(p->positionPhaseZ);
+			v[3] = sin(p->sizePhase);
+			p->renderPositionX = v[0] * e->f48 + p->positionX;
+			p->renderPositionY = v[1] * e->f4c + p->positionY;
+			p->renderPositionZ = v[2] * e->f50 + p->positionZ;
 			p->f48 = v[3] * e->f54 + e->fe4;
-			p->f44 = (float) sin(p->f0c) * e->fb8 + e->fc0;
-			if ((e->fb0 < flt_0_0 && p->f40 < e->fb0) || (e->fb0 > flt_0_0 && p->f40 > e->fb0)) {
-				p->f40 = e->fb0;
-				p->f00 *= e->fa4;
-				p->f04 *= e->fa8;
-				p->f08 *= e->fac;
+			p->opacity = (float) sin(p->opacityPhase) * e->fb8 + e->fc0;
+			if ((e->fb0 < flt_0_0 && p->renderPositionZ < e->fb0) ||
+				(e->fb0 > flt_0_0 && p->renderPositionZ > e->fb0)) {
+				p->renderPositionZ = e->fb0;
+				p->velocityX *= e->fa4;
+				p->velocityY *= e->fa8;
+				p->velocityZ *= e->fac;
 			}
 			if (age < e->fadeInEndAge) {
 				p->f4f = (char) GOLDTL_MAX(
 					0.0f,
-					GOLDTL_MIN(255.0f, (1.0f - (float) (e->fadeInEndAge - age) * e->fadeInReciprocal) * p->f44)
+					GOLDTL_MIN(255.0f, (1.0f - (float) (e->fadeInEndAge - age) * e->fadeInReciprocal) * p->opacity)
 				);
 			}
 			else if (age < e->fadeOutStartAge) {
-				p->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, p->f44));
+				p->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, p->opacity));
 			}
 			else if (age < e->lifetimeEndAge) {
-				r = (float) (e->lifetimeEndAge - age) * p->f44;
+				r = (float) (e->lifetimeEndAge - age) * p->opacity;
 				p->f4f = (char) GOLDTL_MAX(0.0f, GOLDTL_MIN(255.0f, r * e->fadeOutReciprocal));
 			}
 			else {
@@ -351,12 +352,12 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				continue;
 			}
 			n++;
-			((D3_EMITTER_PARTICLE*) p)->f10 = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) p)->f14 = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) p)->f18 = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) p)->f1c = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) p)->f0c = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
-			((D3_EMITTER_PARTICLE*) p)->f50 = (i % cnt);
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseX = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseY = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseZ = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
+			((D3_EMITTER_PARTICLE*) p)->sizePhase = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
+			((D3_EMITTER_PARTICLE*) p)->opacityPhase = (float) rand() * RAND_UNIT_453470 * TWO_PI_F_453470;
+			((D3_EMITTER_PARTICLE*) p)->animationFrame = (i % cnt);
 			((D3_EMITTER_PARTICLE*) p)->f4e = (unsigned char) (rand() & ((D3_PARTICLE_EMITTER*) e)->f_d0.u8[3]) +
 											  ((D3_PARTICLE_EMITTER*) e)->f_d0.u8[2];
 			((D3_EMITTER_PARTICLE*) p)->f4d = (unsigned char) (rand() & ((D3_PARTICLE_EMITTER*) e)->f_d0.u8[3]) +
@@ -364,68 +365,68 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			((D3_EMITTER_PARTICLE*) p)->f4c = (unsigned char) (rand() & ((D3_PARTICLE_EMITTER*) e)->f_d0.u8[3]) +
 											  ((D3_PARTICLE_EMITTER*) e)->f_d0.u8[0];
 			((D3_EMITTER_PARTICLE*) p)->f4f.u8 = 0;
-			((D3_EMITTER_PARTICLE*) p)->f30 = tick;
+			((D3_EMITTER_PARTICLE*) p)->lastUpdateTick = tick;
 			v[0] = (float) rand() * RAND_UNIT_453470 - 0.5f;
 			v[1] = (float) rand() * RAND_UNIT_453470 - 0.5f;
 			v[2] = 0.0f;
 			d3_NormalizeVector(v);
 			if (!(((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x60)) {
-				((D3_EMITTER_PARTICLE*) p)->f34.u32 = tick;
+				((D3_EMITTER_PARTICLE*) p)->birthTick.u32 = tick;
 				r = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) e)->f_68;
-				((D3_EMITTER_PARTICLE*) p)->f20 = v[0] * r;
-				((D3_EMITTER_PARTICLE*) p)->f24 = v[1] * r;
-				((D3_EMITTER_PARTICLE*) p)->f28 = v[2] * r;
+				((D3_EMITTER_PARTICLE*) p)->positionX = v[0] * r;
+				((D3_EMITTER_PARTICLE*) p)->positionY = v[1] * r;
+				((D3_EMITTER_PARTICLE*) p)->positionZ = v[2] * r;
 				if (((D3_PARTICLE_EMITTER*) e)->f_68 != flt_0_0) {
 					r = r * ((D3_PARTICLE_EMITTER*) e)->f_44;
 				}
 				else {
-					((D3_EMITTER_PARTICLE*) p)->f20 = 0.0f;
-					((D3_EMITTER_PARTICLE*) p)->f24 = 0.0f;
-					((D3_EMITTER_PARTICLE*) p)->f28 = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->positionX = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->positionY = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->positionZ = 0.0f;
 					r = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) e)->f_6c;
 				}
 				v[0] = v[0] * r;
 				v[1] = v[1] * r;
 				v[2] = ((D3_PARTICLE_EMITTER*) e)->f_70;
-				v[0] -= ((D3_EMITTER_PARTICLE*) p)->f20;
-				v[1] -= ((D3_EMITTER_PARTICLE*) p)->f24;
-				v[2] -= ((D3_EMITTER_PARTICLE*) p)->f28;
+				v[0] -= ((D3_EMITTER_PARTICLE*) p)->positionX;
+				v[1] -= ((D3_EMITTER_PARTICLE*) p)->positionY;
+				v[2] -= ((D3_EMITTER_PARTICLE*) p)->positionZ;
 				d3_NormalizeVector(v);
-				((D3_EMITTER_PARTICLE*) p)->f00 = v[0] * len;
-				((D3_EMITTER_PARTICLE*) p)->f04 = v[1] * len;
-				((D3_EMITTER_PARTICLE*) p)->f08 = v[2] * len;
+				((D3_EMITTER_PARTICLE*) p)->velocityX = v[0] * len;
+				((D3_EMITTER_PARTICLE*) p)->velocityY = v[1] * len;
+				((D3_EMITTER_PARTICLE*) p)->velocityZ = v[2] * len;
 			}
 			else {
 				if (((D3_PARTICLE_EMITTER*) e)->f_68 != flt_0_0) {
 					r = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) e)->f_68;
-					((D3_EMITTER_PARTICLE*) p)->f20 = v[0] * r;
-					((D3_EMITTER_PARTICLE*) p)->f24 = v[1] * r;
-					((D3_EMITTER_PARTICLE*) p)->f28 = v[2] * r;
+					((D3_EMITTER_PARTICLE*) p)->positionX = v[0] * r;
+					((D3_EMITTER_PARTICLE*) p)->positionY = v[1] * r;
+					((D3_EMITTER_PARTICLE*) p)->positionZ = v[2] * r;
 					r = r * ((D3_PARTICLE_EMITTER*) e)->f_44;
 				}
 				else {
-					((D3_EMITTER_PARTICLE*) p)->f20 = 0.0f;
-					((D3_EMITTER_PARTICLE*) p)->f24 = 0.0f;
-					((D3_EMITTER_PARTICLE*) p)->f28 = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->positionX = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->positionY = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->positionZ = 0.0f;
 					r = (float) rand() * RAND_UNIT_453470 * ((D3_PARTICLE_EMITTER*) e)->f_6c;
 				}
 				v[0] = v[0] * r;
 				v[1] = v[1] * r;
 				v[2] = ((D3_PARTICLE_EMITTER*) e)->f_70;
-				v[0] -= ((D3_EMITTER_PARTICLE*) p)->f20;
-				v[1] -= ((D3_EMITTER_PARTICLE*) p)->f24;
-				v[2] -= ((D3_EMITTER_PARTICLE*) p)->f28;
+				v[0] -= ((D3_EMITTER_PARTICLE*) p)->positionX;
+				v[1] -= ((D3_EMITTER_PARTICLE*) p)->positionY;
+				v[2] -= ((D3_EMITTER_PARTICLE*) p)->positionZ;
 				d3_NormalizeVector(v);
 				r = (float) rand() * RAND_UNIT_453470;
-				((D3_EMITTER_PARTICLE*) p)->f34.s32 =
+				((D3_EMITTER_PARTICLE*) p)->birthTick.s32 =
 					((double) tick - (float) ((D3_PARTICLE_EMITTER*) e)->lifetimeEndAge * r);
 				r = r * ((D3_PARTICLE_EMITTER*) e)->f_70;
-				((D3_EMITTER_PARTICLE*) p)->f20 += v[0] * r;
-				((D3_EMITTER_PARTICLE*) p)->f24 += v[1] * r;
-				((D3_EMITTER_PARTICLE*) p)->f28 += v[2] * r;
-				((D3_EMITTER_PARTICLE*) p)->f00 = v[0] * len;
-				((D3_EMITTER_PARTICLE*) p)->f04 = v[1] * len;
-				((D3_EMITTER_PARTICLE*) p)->f08 = v[2] * len;
+				((D3_EMITTER_PARTICLE*) p)->positionX += v[0] * r;
+				((D3_EMITTER_PARTICLE*) p)->positionY += v[1] * r;
+				((D3_EMITTER_PARTICLE*) p)->positionZ += v[2] * r;
+				((D3_EMITTER_PARTICLE*) p)->velocityX = v[0] * len;
+				((D3_EMITTER_PARTICLE*) p)->velocityY = v[1] * len;
+				((D3_EMITTER_PARTICLE*) p)->velocityZ = v[2] * len;
 			}
 			v[0] = (float) rand() * RAND_UNIT_453470;
 			v[1] = (float) rand() * RAND_UNIT_453470;
@@ -433,17 +434,19 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			v[0] *= ((D3_PARTICLE_EMITTER*) e)->initialVelocityRangeX;
 			v[1] *= ((D3_PARTICLE_EMITTER*) e)->initialVelocityRangeY;
 			v[2] *= ((D3_PARTICLE_EMITTER*) e)->initialVelocityRangeZ;
-			((D3_EMITTER_PARTICLE*) p)->f00 += v[0];
-			((D3_EMITTER_PARTICLE*) p)->f04 += v[1];
-			((D3_EMITTER_PARTICLE*) p)->f08 += v[2];
-			v[0] = sin(((D3_EMITTER_PARTICLE*) p)->f10);
-			v[1] = sin(((D3_EMITTER_PARTICLE*) p)->f14);
-			v[2] = sin(((D3_EMITTER_PARTICLE*) p)->f18);
-			v[3] = sin(((D3_EMITTER_PARTICLE*) p)->f1c);
-			((D3_EMITTER_PARTICLE*) p)->f38 = v[0] * ((D3_PARTICLE_EMITTER*) e)->f_48 + ((D3_EMITTER_PARTICLE*) p)->f20;
-			((D3_EMITTER_PARTICLE*) p)->f3c = v[1] * ((D3_PARTICLE_EMITTER*) e)->f_4c + ((D3_EMITTER_PARTICLE*) p)->f24;
-			((D3_EMITTER_PARTICLE*) p)->f40.f32 =
-				v[2] * ((D3_PARTICLE_EMITTER*) e)->f_50 + ((D3_EMITTER_PARTICLE*) p)->f28;
+			((D3_EMITTER_PARTICLE*) p)->velocityX += v[0];
+			((D3_EMITTER_PARTICLE*) p)->velocityY += v[1];
+			((D3_EMITTER_PARTICLE*) p)->velocityZ += v[2];
+			v[0] = sin(((D3_EMITTER_PARTICLE*) p)->positionPhaseX);
+			v[1] = sin(((D3_EMITTER_PARTICLE*) p)->positionPhaseY);
+			v[2] = sin(((D3_EMITTER_PARTICLE*) p)->positionPhaseZ);
+			v[3] = sin(((D3_EMITTER_PARTICLE*) p)->sizePhase);
+			((D3_EMITTER_PARTICLE*) p)->renderPositionX =
+				v[0] * ((D3_PARTICLE_EMITTER*) e)->f_48 + ((D3_EMITTER_PARTICLE*) p)->positionX;
+			((D3_EMITTER_PARTICLE*) p)->renderPositionY =
+				v[1] * ((D3_PARTICLE_EMITTER*) e)->f_4c + ((D3_EMITTER_PARTICLE*) p)->positionY;
+			((D3_EMITTER_PARTICLE*) p)->renderPositionZ.f32 =
+				v[2] * ((D3_PARTICLE_EMITTER*) e)->f_50 + ((D3_EMITTER_PARTICLE*) p)->positionZ;
 			((D3_EMITTER_PARTICLE*) p)->f48 =
 				v[3] * ((D3_PARTICLE_EMITTER*) e)->f_54 + ((D3_PARTICLE_EMITTER*) e)->f_e4.f32;
 			((D3_EMITTER_PARTICLE*) p)->flags |= 1;
@@ -451,57 +454,64 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 		else {
 			unsigned int d;
 
-			d = tick - ((D3_EMITTER_PARTICLE*) p)->f30;
+			d = tick - ((D3_EMITTER_PARTICLE*) p)->lastUpdateTick;
 			dt = d;
 			if (dt > 150.0f) {
-				((D3_EMITTER_PARTICLE*) p)->f34.u32 += tick - ((D3_EMITTER_PARTICLE*) p)->f30;
+				((D3_EMITTER_PARTICLE*) p)->birthTick.u32 += tick - ((D3_EMITTER_PARTICLE*) p)->lastUpdateTick;
 				dt = 0.0f;
 			}
-			age = (tick - ((D3_EMITTER_PARTICLE*) p)->f34.u32);
-			((D3_EMITTER_PARTICLE*) p)->f30 = tick;
+			age = (tick - ((D3_EMITTER_PARTICLE*) p)->birthTick.u32);
+			((D3_EMITTER_PARTICLE*) p)->lastUpdateTick = tick;
 			if (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x1f) {
-				((D3_EMITTER_PARTICLE*) p)->f50 = ((age / (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x1f)) % cnt);
+				((D3_EMITTER_PARTICLE*) p)->animationFrame = ((age / (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x1f)) % cnt);
 			}
-			((D3_EMITTER_PARTICLE*) p)->f10 += dt * ((D3_PARTICLE_EMITTER*) e)->f_58;
-			((D3_EMITTER_PARTICLE*) p)->f14 += dt * ((D3_PARTICLE_EMITTER*) e)->f_5c;
-			((D3_EMITTER_PARTICLE*) p)->f18 += dt * ((D3_PARTICLE_EMITTER*) e)->f_60;
-			((D3_EMITTER_PARTICLE*) p)->f1c += dt * ((D3_PARTICLE_EMITTER*) e)->f_64;
-			((D3_EMITTER_PARTICLE*) p)->f10 = fmod(((D3_EMITTER_PARTICLE*) p)->f10, 6.2831854820251465);
-			((D3_EMITTER_PARTICLE*) p)->f14 = fmod(((D3_EMITTER_PARTICLE*) p)->f14, 6.2831854820251465);
-			((D3_EMITTER_PARTICLE*) p)->f18 = fmod(((D3_EMITTER_PARTICLE*) p)->f18, 6.2831854820251465);
-			((D3_EMITTER_PARTICLE*) p)->f1c = fmod(((D3_EMITTER_PARTICLE*) p)->f1c, 6.2831854820251465);
-			((D3_EMITTER_PARTICLE*) p)->f0c =
-				fmod(((D3_EMITTER_PARTICLE*) p)->f0c + dt * ((D3_PARTICLE_EMITTER*) e)->f_bc, 6.2831854820251465);
-			((D3_EMITTER_PARTICLE*) p)->f00 += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationX;
-			((D3_EMITTER_PARTICLE*) p)->f04 += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationY;
-			((D3_EMITTER_PARTICLE*) p)->f08 += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationZ;
-			v[0] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityX + ((D3_EMITTER_PARTICLE*) p)->f00;
-			v[1] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityY + ((D3_EMITTER_PARTICLE*) p)->f04;
-			v[2] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityZ + ((D3_EMITTER_PARTICLE*) p)->f08;
-			((D3_EMITTER_PARTICLE*) p)->f20 += dt * v[0];
-			((D3_EMITTER_PARTICLE*) p)->f24 += dt * v[1];
-			((D3_EMITTER_PARTICLE*) p)->f28 += dt * v[2];
-			v[0] = sin(((D3_EMITTER_PARTICLE*) p)->f10);
-			v[1] = sin(((D3_EMITTER_PARTICLE*) p)->f14);
-			v[2] = sin(((D3_EMITTER_PARTICLE*) p)->f18);
-			v[3] = sin(((D3_EMITTER_PARTICLE*) p)->f1c);
-			((D3_EMITTER_PARTICLE*) p)->f38 = v[0] * ((D3_PARTICLE_EMITTER*) e)->f_48 + ((D3_EMITTER_PARTICLE*) p)->f20;
-			((D3_EMITTER_PARTICLE*) p)->f3c = v[1] * ((D3_PARTICLE_EMITTER*) e)->f_4c + ((D3_EMITTER_PARTICLE*) p)->f24;
-			((D3_EMITTER_PARTICLE*) p)->f40.f32 =
-				v[2] * ((D3_PARTICLE_EMITTER*) e)->f_50 + ((D3_EMITTER_PARTICLE*) p)->f28;
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseX += dt * ((D3_PARTICLE_EMITTER*) e)->f_58;
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseY += dt * ((D3_PARTICLE_EMITTER*) e)->f_5c;
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseZ += dt * ((D3_PARTICLE_EMITTER*) e)->f_60;
+			((D3_EMITTER_PARTICLE*) p)->sizePhase += dt * ((D3_PARTICLE_EMITTER*) e)->f_64;
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseX =
+				fmod(((D3_EMITTER_PARTICLE*) p)->positionPhaseX, 6.2831854820251465);
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseY =
+				fmod(((D3_EMITTER_PARTICLE*) p)->positionPhaseY, 6.2831854820251465);
+			((D3_EMITTER_PARTICLE*) p)->positionPhaseZ =
+				fmod(((D3_EMITTER_PARTICLE*) p)->positionPhaseZ, 6.2831854820251465);
+			((D3_EMITTER_PARTICLE*) p)->sizePhase = fmod(((D3_EMITTER_PARTICLE*) p)->sizePhase, 6.2831854820251465);
+			((D3_EMITTER_PARTICLE*) p)->opacityPhase = fmod(
+				((D3_EMITTER_PARTICLE*) p)->opacityPhase + dt * ((D3_PARTICLE_EMITTER*) e)->f_bc,
+				6.2831854820251465
+			);
+			((D3_EMITTER_PARTICLE*) p)->velocityX += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationX;
+			((D3_EMITTER_PARTICLE*) p)->velocityY += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationY;
+			((D3_EMITTER_PARTICLE*) p)->velocityZ += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationZ;
+			v[0] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityX + ((D3_EMITTER_PARTICLE*) p)->velocityX;
+			v[1] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityY + ((D3_EMITTER_PARTICLE*) p)->velocityY;
+			v[2] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityZ + ((D3_EMITTER_PARTICLE*) p)->velocityZ;
+			((D3_EMITTER_PARTICLE*) p)->positionX += dt * v[0];
+			((D3_EMITTER_PARTICLE*) p)->positionY += dt * v[1];
+			((D3_EMITTER_PARTICLE*) p)->positionZ += dt * v[2];
+			v[0] = sin(((D3_EMITTER_PARTICLE*) p)->positionPhaseX);
+			v[1] = sin(((D3_EMITTER_PARTICLE*) p)->positionPhaseY);
+			v[2] = sin(((D3_EMITTER_PARTICLE*) p)->positionPhaseZ);
+			v[3] = sin(((D3_EMITTER_PARTICLE*) p)->sizePhase);
+			((D3_EMITTER_PARTICLE*) p)->renderPositionX =
+				v[0] * ((D3_PARTICLE_EMITTER*) e)->f_48 + ((D3_EMITTER_PARTICLE*) p)->positionX;
+			((D3_EMITTER_PARTICLE*) p)->renderPositionY =
+				v[1] * ((D3_PARTICLE_EMITTER*) e)->f_4c + ((D3_EMITTER_PARTICLE*) p)->positionY;
+			((D3_EMITTER_PARTICLE*) p)->renderPositionZ.f32 =
+				v[2] * ((D3_PARTICLE_EMITTER*) e)->f_50 + ((D3_EMITTER_PARTICLE*) p)->positionZ;
 			((D3_EMITTER_PARTICLE*) p)->f48 =
 				v[3] * ((D3_PARTICLE_EMITTER*) e)->f_54 + ((D3_PARTICLE_EMITTER*) e)->f_e4.f32;
-			((D3_EMITTER_PARTICLE*) p)->f44 =
-				((D3_PARTICLE_EMITTER*) e)->f_b8 * (float) sin(((D3_EMITTER_PARTICLE*) p)->f0c) +
+			((D3_EMITTER_PARTICLE*) p)->opacity =
+				((D3_PARTICLE_EMITTER*) e)->f_b8 * (float) sin(((D3_EMITTER_PARTICLE*) p)->opacityPhase) +
 				((D3_PARTICLE_EMITTER*) e)->f_c0;
 			if ((((D3_PARTICLE_EMITTER*) e)->f_b0.f32 < 0.0f &&
-				 ((D3_EMITTER_PARTICLE*) p)->f40.f32 < ((D3_PARTICLE_EMITTER*) e)->f_b0.f32) ||
+				 ((D3_EMITTER_PARTICLE*) p)->renderPositionZ.f32 < ((D3_PARTICLE_EMITTER*) e)->f_b0.f32) ||
 				(((D3_PARTICLE_EMITTER*) e)->f_b0.f32 > 0.0f &&
-				 ((D3_EMITTER_PARTICLE*) p)->f40.f32 > ((D3_PARTICLE_EMITTER*) e)->f_b0.f32)) {
-				((D3_EMITTER_PARTICLE*) p)->f40.s32 = ((D3_PARTICLE_EMITTER*) e)->f_b0.s32;
-				((D3_EMITTER_PARTICLE*) p)->f00 *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleX;
-				((D3_EMITTER_PARTICLE*) p)->f04 *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleY;
-				((D3_EMITTER_PARTICLE*) p)->f08 *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleZ;
+				 ((D3_EMITTER_PARTICLE*) p)->renderPositionZ.f32 > ((D3_PARTICLE_EMITTER*) e)->f_b0.f32)) {
+				((D3_EMITTER_PARTICLE*) p)->renderPositionZ.s32 = ((D3_PARTICLE_EMITTER*) e)->f_b0.s32;
+				((D3_EMITTER_PARTICLE*) p)->velocityX *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleX;
+				((D3_EMITTER_PARTICLE*) p)->velocityY *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleY;
+				((D3_EMITTER_PARTICLE*) p)->velocityZ *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleZ;
 			}
 			if (age < ((D3_PARTICLE_EMITTER*) e)->fadeInEndAge) {
 				p[0x4f] = (char) MAX(

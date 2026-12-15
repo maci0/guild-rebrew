@@ -2311,6 +2311,26 @@ seed_locals = ["d3_StepParticleEmitter:particle", "d3_UpdateDriftEmitter:p"]
 header = "src/Develop/Units/d3/d3_particle_emitters.c"
 struct = "EMITTER_PARTICLE"
 
+[records.d3_emitter_particle.field_names]
+"0x00" = "velocityX"
+"0x04" = "velocityY"
+"0x08" = "velocityZ"
+"0x0c" = "opacityPhase"
+"0x10" = "positionPhaseX"
+"0x14" = "positionPhaseY"
+"0x18" = "positionPhaseZ"
+"0x1c" = "sizePhase"
+"0x20" = "positionX"
+"0x24" = "positionY"
+"0x28" = "positionZ"
+"0x30" = "lastUpdateTick"
+"0x34" = "birthTick"
+"0x38" = "renderPositionX"
+"0x3c" = "renderPositionY"
+"0x40" = "renderPositionZ"
+"0x44" = "opacity"
+"0x50" = "animationFrame"
+
 [records.d3_shadow_patch]
 struct_name = "D3_SHADOW_PATCH"
 header = "src/Develop/Units/d3/d3_shadow_patch.h"
