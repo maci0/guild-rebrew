@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_candidate.h"
+
+#include <string.h>
 
 typedef struct Query {
 	int x0;
@@ -14,7 +15,6 @@ typedef struct Query {
 } Query;
 /* SIZE 0x50 */
 
-
 extern char* ai_FeudTargetEntity;
 extern unsigned int gm_EntityCandidateCount;
 
@@ -24,54 +24,61 @@ ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 /* ADDRESS: GOLD 0x004a58d0 */
 /* ADDRESS: GOLDTL 0x004a5340 */
 /* ADDRESS: GOLDDE 0x00493d40 */
-int ai_SelectRankedCandidates(unsigned short* e, unsigned int n, unsigned int* ids,
-	float lo, float hi, unsigned short* out)
+int ai_SelectRankedCandidates(
+	unsigned short* actor,
+	unsigned int requested_count,
+	unsigned int* filter_flags,
+	float minimum_score,
+	float maximum_score,
+	unsigned short* candidate_slots
+)
 {
-	Query q;
-	int k;
+	Query query;
+	int selected_count;
 	int found;
-	int i;
-	int j;
-	ENTITY_CANDIDATE* t;
+	int candidates_remaining;
+	int exclusion_index;
+	ENTITY_CANDIDATE* candidate;
 
-	if (n > 3) {
+	if (requested_count > 3) {
 		return 0;
 	}
-	memset(&q, 0, sizeof(q));
-	for (j = 0; j < 0x10; j++) {
-		q.name[j] = 0xffff;
+	memset(&query, 0, sizeof(query));
+	for (exclusion_index = 0; exclusion_index < 0x10; exclusion_index++) {
+		query.name[exclusion_index] = 0xffff;
 	}
-	k = 0;
-	q.kind = 2;
-	if (ai_FeudTargetEntity != 0 && !(q.flags & 0x10000000)) {
-		q.x40 = 0;
-		q.flags = *ids;
-		if (gm_MatchesTargetFilter(*e, *((unsigned short*) ai_FeudTargetEntity), &q, 0) != 0) {
-			*out = *((unsigned short*) ai_FeudTargetEntity);
-			k = 1;
+	selected_count = 0;
+	query.kind = 2;
+	if (ai_FeudTargetEntity != 0 && !(query.flags & 0x10000000)) {
+		query.x40 = 0;
+		query.flags = *filter_flags;
+		if (gm_MatchesTargetFilter(*actor, *((unsigned short*) ai_FeudTargetEntity), (unsigned char*) &query, 0) != 0) {
+			*candidate_slots = *((unsigned short*) ai_FeudTargetEntity);
+			selected_count = 1;
 		}
 	}
-	for (; k < n; k++) {
-		q.flags = ids[k];
-		if (k != 0) {
-			q.name[k] = out[k - 1];
-		} else {
-			q.name[0] = *e;
+	for (; selected_count < requested_count; selected_count++) {
+		query.flags = filter_flags[selected_count];
+		if (selected_count != 0) {
+			query.name[selected_count] = candidate_slots[selected_count - 1];
+		}
+		else {
+			query.name[0] = *actor;
 		}
 		found = 0;
-		i = *(int*) &gm_EntityCandidateCount;
-		t = gm_StepEntityCandidateRing();
-		while (i != 0) {
-			if (t->entity == 0) {
+		candidates_remaining = *(int*) &gm_EntityCandidateCount;
+		candidate = gm_StepEntityCandidateRing();
+		while (candidates_remaining != 0) {
+			if (candidate->entity == 0) {
 				return 0;
 			}
-			if (!(t->score < lo) && !(t->score > hi)
-			    && gm_MatchesTargetFilter(*e, *(unsigned short*)t->entity, &q, 0) != 0) {
-				out[k] = *(unsigned short*)t->entity;
+			if (!(candidate->score < minimum_score) && !(candidate->score > maximum_score) &&
+				gm_MatchesTargetFilter(*actor, *(unsigned short*) candidate->entity, (unsigned char*) &query, 0) != 0) {
+				candidate_slots[selected_count] = *(unsigned short*) candidate->entity;
 				found = 1;
 			}
-			i--;
-			t = gm_StepEntityCandidateRing();
+			candidates_remaining--;
+			candidate = gm_StepEntityCandidateRing();
 			if (!found) {
 				continue;
 			}
