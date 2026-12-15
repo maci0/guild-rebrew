@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/cut_entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* d3_ActiveScene;
 
 CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int, char*);
@@ -36,14 +36,20 @@ void d2_ShowCombatSlotStatus(int slotId, char* entity)
 		return;
 	case 2:
 		opponent = gm_LookupEntityRecordIn32SlotTable(rec->f_10);
-		sceneObj = *(int*) (opponent->f_184.s32 + 0x34);
+		sceneObj = *(int*) (opponent->character_instance.s32 + 0x34);
 		if (d3sm_3D2SuperMap(top, sceneObj + 0x4c, &col, &row, &height)) {
 			d3_SetObjectColorRgb(sceneObj, 0xff, 0, 0);
 		}
 		{
-			char* oppGear = gm_GetEquippedCombatGear((char *) opponent);
-			io_FormatTextBuffer(buf, 0x1177, *(int*) (gear + 0x54), *(unsigned short*) entity,
-				*(int*) (oppGear + 0x54), opponent->entity_index.u16);
+			char* oppGear = gm_GetEquippedCombatGear((char*) opponent);
+			io_FormatTextBuffer(
+				buf,
+				0x1177,
+				*(int*) (gear + 0x54),
+				*(unsigned short*) entity,
+				*(int*) (oppGear + 0x54),
+				opponent->entity_index.u16
+			);
 		}
 		d2_ShowStatusBanner(buf);
 		return;

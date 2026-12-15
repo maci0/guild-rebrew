@@ -83,7 +83,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 		citizen_entity->occupation_code.c = '\0';
 	}
 	citizen_entity->entity_state.c = cmd->assignment_flag.c;
-	if (citizen_entity->f_184.p == 0) {
+	if (citizen_entity->character_instance.p == 0) {
 		if (workplace_entity != (ushort*) 0) {
 			q = sim_StartEntityQueryByType((uchar*) workplace_entity);
 			if (q != 0 && *(int*) (q + 2) != -1) {

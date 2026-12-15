@@ -98,7 +98,7 @@ void he_RunSchutzgeld(char* self)
 		((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(2, self);
 		return;
 	case 2:
-		if (*(int*) (ent->f_184.s32 + 0x128) != 0) {
+		if (*(int*) (ent->character_instance.s32 + 0x128) != 0) {
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, step, 0);
 			((HE_ACTION_RECORD*) self)->action_state = 2;

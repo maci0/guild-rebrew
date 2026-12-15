@@ -183,7 +183,7 @@ void he_RunRazzia(char* e)
 			do {
 				if (*(int*) p != -1) {
 					u = gm_LookupEntityRecordById(*(int*) p);
-					if (u != 0 && *(int*) (((ENTITY_SLOT*) u)->f_184.s32 + 0x128) != 0) {
+					if (u != 0 && *(int*) (((ENTITY_SLOT*) u)->character_instance.s32 + 0x128) != 0) {
 						break;
 					}
 				}

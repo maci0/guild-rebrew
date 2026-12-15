@@ -147,7 +147,7 @@ typedef struct ENTITY_SLOT {
 		int s32;
 		unsigned int u32;
 		void* vp;
-	} f_184;
+	} character_instance;
 	char selected;              /* +0x188 */
 	unsigned char pad_189[0x3]; /* +0x189 */
 	int target_id;              /* +0x18c */

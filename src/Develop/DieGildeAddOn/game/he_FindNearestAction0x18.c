@@ -25,7 +25,7 @@ char* he_FindNearestAction0x18(ENTITY_SLOT* who, ENTITY_SLOT* self, int skip)
 
 	best_e = 0;
 	best = 1e7f;
-	q = self->f_184.p;
+	q = self->character_instance.p;
 	if (q == 0) {
 		return 0;
 	}

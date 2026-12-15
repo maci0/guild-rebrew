@@ -144,7 +144,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				looked = gm_LookupEntityRecordIn32SlotTable(*id);
 				looked_kind = looked[8];
 				if (looked_kind != 0 && looked_kind != 4 &&
-					*(int*) (*(int*) (((ENTITY_SLOT*) looked)->f_184.s32 + 0x34) + 0x218) != 1) {
+					*(int*) (*(int*) (((ENTITY_SLOT*) looked)->character_instance.s32 + 0x34) + 0x218) != 1) {
 					tally++;
 				}
 			}
@@ -155,7 +155,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				looked = gm_LookupEntityRecordIn32SlotTable(*id);
 				looked_kind = looked[8];
 				if (looked_kind != 0 && looked_kind != 4 &&
-					*(int*) (*(int*) (((ENTITY_SLOT*) looked)->f_184.s32 + 0x34) + 0x218) != 1) {
+					*(int*) (*(int*) (((ENTITY_SLOT*) looked)->character_instance.s32 + 0x34) + 0x218) != 1) {
 					n++;
 				}
 			}
@@ -468,8 +468,10 @@ kind_done:;
 			goto sync;
 		}
 	}
-	else if (self[0x7c] != 0 && side == cut_CombatDefenderEntity && cut_CombatDefenderEntity[2] != 6 &&
-			 cut_CombatDefenderEntity[2] != 7) {
+	else if (
+		self[0x7c] != 0 && side == cut_CombatDefenderEntity && cut_CombatDefenderEntity[2] != 6 &&
+		cut_CombatDefenderEntity[2] != 7
+	) {
 		i = gm_MapBuildingCatToGuildSlot((unsigned char) *ent);
 		if (gm_CheckStatLevel(*(unsigned short*) cut_CombatDefenderEntity, i) == 0 || *ent == 0xd || *ent == 0xc ||
 			*ent == 0xb) {
@@ -521,8 +523,8 @@ kind_done:;
 								);
 							}
 							sum =
-								(gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n + (double) sum
-								);
+								(gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n +
+								 (double) sum);
 							p = gm_NextEntityQueryMatch();
 						}
 					}

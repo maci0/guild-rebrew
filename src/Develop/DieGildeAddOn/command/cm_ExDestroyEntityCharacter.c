@@ -15,9 +15,9 @@ int cm_ExDestroyEntityCharacter(char* packet, char* reply)
 		*(int*) (reply + 6) = 0;
 	}
 	entity_slot = gm_LookupEntityRecordById(*(int*) (packet + 0x10));
-	if (entity_slot != 0 && entity_slot->f_184.p != 0) {
-		ch_DestroyCharacter(entity_slot->f_184.p);
-		entity_slot->f_184.p = 0;
+	if (entity_slot != 0 && entity_slot->character_instance.p != 0) {
+		ch_DestroyCharacter(entity_slot->character_instance.p);
+		entity_slot->character_instance.p = 0;
 		if (reply != 0) {
 			reply[0] = 1;
 		}

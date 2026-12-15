@@ -20,5 +20,5 @@ void gm_CancelEntityActionQueue(int* request)
 	if (record == 0) {
 		return;
 	}
-	ch_CancelActionQueue((char*) record->f_184.s32);
+	ch_CancelActionQueue((char*) record->character_instance.s32);
 }

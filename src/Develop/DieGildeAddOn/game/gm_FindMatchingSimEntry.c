@@ -8,21 +8,20 @@ struct SIM_ENTITY_ENTRY {
 	int b;
 };
 
-
 /* ADDRESS: GOLDTL 0x00555490 */
 /* ADDRESS: GOLDDE 0x0053b840 */
 int gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* out)
 {
 	int i;
 
-	if (o->entity_index.u16 != 0xffff && o->health.c != 0 && o->entity_state.c == 0 && o->f_184.p != 0 &&
-	    gm_IsLocalSimEntity((char *) o) != 0) {
+	if (o->entity_index.u16 != 0xffff && o->health.c != 0 && o->entity_state.c == 0 && o->character_instance.p != 0 &&
+		gm_IsLocalSimEntity((char*) o) != 0) {
 		for (i = 0; i < 16; i++) {
 			if (tab[i].e == 0) {
 				return 0;
 			}
-			if (*(int*) (tab[i].e + 1) == *(int*) (o->f_184.p + 0x2c) &&
-			    *(unsigned short*) (tab[i].e + 0x27) != 0xffff) {
+			if (*(int*) (tab[i].e + 1) == *(int*) (o->character_instance.p + 0x2c) &&
+				*(unsigned short*) (tab[i].e + 0x27) != 0xffff) {
 				*out = i;
 				return 1;
 			}

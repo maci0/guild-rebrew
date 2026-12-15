@@ -1,10 +1,10 @@
-#include <math.h>
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 
-void d3_VisitSceneObjects(char*, int, int, int(*)(char*, char**), char**);
+#include <math.h>
+
+void d3_VisitSceneObjects(char*, int, int, char (*)(char*, char**), char**);
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004c07e0 */
@@ -24,8 +24,8 @@ char* d3_FindNearestEscapeNode(ENTITY_SLOT* e)
 	res = 0;
 	best = 1000000.0f;
 	d3_CollectedNodeCount = 0;
-	d3_VisitSceneObjects(((char*)d3_ActiveScene), 0, 0xc0, d3_CollectEscapePointsCallback, list);
-	c = *(char**) (e->f_184.p + 0x34);
+	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0xc0, d3_CollectEscapePointsCallback, list);
+	c = *(char**) (e->character_instance.p + 0x34);
 	d3_TransformPoint(c, c + 0x4c, pos);
 	for (i = 0; i < d3_CollectedNodeCount; i++) {
 		c = list[i];

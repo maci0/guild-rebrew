@@ -12,8 +12,8 @@ typedef struct {
 } ent2c;
 /* SIZE 0x2c */
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* gm_LookupEntityRecordIn32SlotTable(int);
 ent2c* gm_FindOrCreateEntitySlot(char*, char*);
@@ -27,27 +27,33 @@ void cut_AssignIdleCombatOrders(char* team)
 	ent2c* unitSlot;
 
 	teamSlot = 0;
-	for (i = 0; i < ((unsigned char*)cut_ActiveBattleContext)[0x30]; i++) {
-		if (*(int*) (((unsigned char*)cut_ActiveBattleContext) + 0x34 + i * 4) == *(int*) (team + 4)) {
+	for (i = 0; i < ((unsigned char*) cut_ActiveBattleContext)[0x30]; i++) {
+		if (*(int*) (((unsigned char*) cut_ActiveBattleContext) + 0x34 + i * 4) == *(int*) (team + 4)) {
 			teamSlot = cut_ParticipantSlots + i * 0x35c;
 			break;
 		}
 	}
-	if (team == ((char*)cut_CombatDefenderEntity))
-		base = (int*) (((unsigned char*)cut_ActiveBattleContext) + 0xc0);
-	else
-		base = (int*) (((unsigned char*)cut_ActiveBattleContext) + 0x80);
+	if (team == ((char*) cut_CombatDefenderEntity)) {
+		base = (int*) (((unsigned char*) cut_ActiveBattleContext) + 0xc0);
+	}
+	else {
+		base = (int*) (((unsigned char*) cut_ActiveBattleContext) + 0x80);
+	}
 	for (i = 0; i < 16; i++) {
-		if (base[i] == -1)
+		if (base[i] == -1) {
 			continue;
+		}
 		unit = gm_LookupEntityRecordIn32SlotTable(base[i]);
-		if (unit == 0)
+		if (unit == 0) {
 			continue;
+		}
 		unitSlot = gm_FindOrCreateEntitySlot(teamSlot, unit);
 		if (unitSlot->f8 == 1 || cm_GetCommandStatus(unitSlot->f8) != 0) {
 			unitSlot->f8 = -1;
-			if (unitSlot->f4 == 0 && *(int*) (*(char**) (((ENTITY_SLOT*) unit)->f_184.p + 0x34) + 0x218) != 1)
+			if (unitSlot->f4 == 0 &&
+				*(int*) (*(char**) (((ENTITY_SLOT*) unit)->character_instance.p + 0x34) + 0x218) != 1) {
 				cut_AssignCombatUnitOrder(teamSlot, unit);
+			}
 		}
 	}
 }

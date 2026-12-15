@@ -97,7 +97,7 @@ void he_UpdateRobberyAction(char* action)
 		for (i = 4; i != 0; i--) {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && actor->f_184.s32 != 0) {
+				if (actor != 0 && actor->character_instance.s32 != 0) {
 					base = ((float) actor->slot_name.u8[2] * 0.023809524f + 1.0f);
 					kind = (gm_RandomMod(4) & 0xffff) + 3;
 					while (kind > 0) {
@@ -165,7 +165,7 @@ void he_UpdateRobberyAction(char* action)
 		for (i = 4; i != 0; i--) {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && actor->f_184.s32 != 0) {
+				if (actor != 0 && actor->character_instance.s32 != 0) {
 					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
 					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, str_Streife);
@@ -187,7 +187,8 @@ void he_UpdateRobberyAction(char* action)
 		do {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && actor->f_184.s32 != 0 && *(int*) (actor->f_184.s32 + 0x128) != 0) {
+				if (actor != 0 && actor->character_instance.s32 != 0 &&
+					*(int*) (actor->character_instance.s32 + 0x128) != 0) {
 					return;
 				}
 			}
@@ -204,7 +205,8 @@ void he_UpdateRobberyAction(char* action)
 		do {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && actor->f_184.s32 != 0 && *(int*) (actor->f_184.s32 + 0x128) != 0) {
+				if (actor != 0 && actor->character_instance.s32 != 0 &&
+					*(int*) (actor->character_instance.s32 + 0x128) != 0) {
 					gm_AddTime(action + 0x52, 0, 4, 0);
 					((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(0x400, action);
 					return;
@@ -239,7 +241,7 @@ void he_UpdateRobberyAction(char* action)
 			for (i = 4; i != 0; i--) {
 				if (*(int*) memberPtr != -1) {
 					actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-					if (actor != 0 && actor->f_184.s32 != 0) {
+					if (actor != 0 && actor->character_instance.s32 != 0) {
 						char gest[3][0x20] = {"gestik/kopf_kratzen", "gestik/durch_haar_fahr", "gestik/kinn_kratzen"};
 
 						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);

@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int v[9];
 } blk24;
@@ -22,21 +22,23 @@ void gm_StartGroundCollectAction(int* args)
 	char* p;
 	char* o;
 
-	if (args[1] == 0 || args[0] == -1)
+	if (args[1] == 0 || args[0] == -1) {
 		return;
+	}
 	e = gm_LookupEntityRecordIn32SlotTable(args[0]);
 	s = e->home_building.u16p;
-	ch_CancelActionQueue((char*) e->f_184.s32);
+	ch_CancelActionQueue((char*) e->character_instance.s32);
 	p = d3_FindSceneObject(0, 0x40, 0, args + 4);
-	if (p == 0)
+	if (p == 0) {
 		return;
+	}
 #ifdef REBREW_GOLD
 	*(int*) (*(char**) (p + 0x200) + 0xa) = *s;
 #else
 	*(int*) (*(char**) (p + 0x204) + 0xa) = *s;
 #endif
-	o = ch_CreateQueuedAction(e->f_184.s32, cut_CollectGroundItem, 5, 0x2e, 1);
-	((CH_ACTION_RECORD*) o)->f_17c.p = (char *) e;
+	o = ch_CreateQueuedAction(e->character_instance.s32, cut_CollectGroundItem, 5, 0x2e, 1);
+	((CH_ACTION_RECORD*) o)->f_17c.p = (char*) e;
 	((CH_ACTION_RECORD*) o)->f_180.p = p;
 	*(blk24*) (o + 0xf0) = ch_PickupAnimName;
 }

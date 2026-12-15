@@ -16,7 +16,7 @@ int cm_ExStopEntityScript(char* request, char* response)
 	if (entity == 0) {
 		return 1;
 	}
-	q = entity->f_184.p;
+	q = entity->character_instance.p;
 	if (q != 0) {
 		v = *(int*) (q + 0x28);
 		if (v != -1) {

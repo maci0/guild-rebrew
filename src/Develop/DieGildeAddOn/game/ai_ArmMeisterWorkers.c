@@ -37,7 +37,8 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 		worker = (ENTITY_SLOT*) (gm_EntitySlotTable + worker_slot_index * 0x21c);
 		if (worker->entity_index.u16 == 0xffff ||
 			worker->home_building.p != ((ENTITY_SLOT*) meister_entity)->home_building.p || worker->role_id.c == 0 ||
-			worker->f_184.p == 0 || *(int*) (worker->f_184.p + 0x2c) != *(int*) (worker->home_building.p + 1)) {
+			worker->character_instance.p == 0 ||
+			*(int*) (worker->character_instance.p + 0x2c) != *(int*) (worker->home_building.p + 1)) {
 			continue;
 		}
 		selected_request = 0;

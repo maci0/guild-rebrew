@@ -45,13 +45,15 @@ int he_DetectNearbyPatrolAction(struct search* query)
 		if (found != 0) {
 			break;
 		}
-		if (((HE_ACTION_RECORD*) patrol)->f_d4 != -1 || ((HE_ACTION_RECORD*) patrol)->owner == *(int*) (query->house + 0xc)) {
+		if (((HE_ACTION_RECORD*) patrol)->f_d4 != -1 ||
+			((HE_ACTION_RECORD*) patrol)->owner == *(int*) (query->house + 0xc)) {
 			continue;
 		}
 		for (j = 0; j < 4; j++) {
-			if (((int*) (patrol + 0xc4))[j] != -1 && (guard = (ENTITY_SLOT*) gm_LookupEntityRecordById(((int*) (patrol + 0xc4))[j])) != 0) {
+			if (((int*) (patrol + 0xc4))[j] != -1 &&
+				(guard = (ENTITY_SLOT*) gm_LookupEntityRecordById(((int*) (patrol + 0xc4))[j])) != 0) {
 				who_pos = *(char**) (query->who + 0x61);
-				guard_pos = *(char**) (guard->f_184.p + 0x34);
+				guard_pos = *(char**) (guard->character_instance.p + 0x34);
 				dx = *(float*) (who_pos + 0x4c) - *(float*) (guard_pos + 0x4c);
 				dy = *(float*) (who_pos + 0x50) - *(float*) (guard_pos + 0x50);
 				dz = *(float*) (who_pos + 0x54) - *(float*) (guard_pos + 0x54);

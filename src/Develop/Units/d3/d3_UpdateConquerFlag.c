@@ -49,7 +49,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 	info = d3_FindSceneObject(0, 0x40, 0, (char*) orderRecord + 0x10);
 	if (orderRecord[0] != -1) {
 		ent = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(orderRecord[0]);
-		*((unsigned char*) ent->f_184.s32 + 0x8d) |= 4;
+		*((unsigned char*) ent->character_instance.s32 + 0x8d) |= 4;
 		io_FormatTextBuffer(buf, 0x11b8, ent->entity_index.u16);
 		d2_ShowStatusBanner(buf);
 	}

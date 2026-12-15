@@ -31,14 +31,14 @@ void d2_RunKerkerZelleMenu(void* buildingEntity, void* visitMessage)
 	if (v != -1) {
 		esi = gm_LookupEntityRecordById(v);
 		if (esi != 0) {
-			if (((ENTITY_SLOT*) esi)->f_184.vp == 0) {
+			if (((ENTITY_SLOT*) esi)->character_instance.vp == 0) {
 				if ((unsigned char) *((char*) esi + 2) != 6 && (unsigned char) *((char*) esi + 2) != 7) {
 					w = d3_CurrentContextIndex;
 					made = (long) ch_SpawnEntityCharacter(esi, (void*) w, 0, 0, 0, 0x6a69a8);
 				}
 			}
-			if (((ENTITY_SLOT*) esi)->f_184.vp != 0) {
-				w = *(int*) (((ENTITY_SLOT*) esi)->f_184.p + 0x30);
+			if (((ENTITY_SLOT*) esi)->character_instance.vp != 0) {
+				w = *(int*) (((ENTITY_SLOT*) esi)->character_instance.p + 0x30);
 				v = *(int*) ((char*) visitMessage + 2);
 				if (w != v) {
 					cm_RequestChrMoveToUniverse(
@@ -85,7 +85,7 @@ void d2_RunKerkerZelleMenu(void* buildingEntity, void* visitMessage)
 
 	if (made != 0 && esi != 0) {
 		ch_DestroyCharacter((void*) made);
-		((ENTITY_SLOT*) esi)->f_184.vp = 0;
+		((ENTITY_SLOT*) esi)->character_instance.vp = 0;
 	}
 	return;
 }

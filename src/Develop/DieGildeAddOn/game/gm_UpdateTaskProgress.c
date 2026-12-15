@@ -191,8 +191,8 @@ void gm_UpdateTaskProgress(char* context)
 				tgt = gm_LookupEntityRecordIn32SlotTable(p->f10);
 				if (tgt) {
 					if (!*((unsigned char*) tgt + 8) ||
-						*(int*) ((*(int*) (((ENTITY_SLOT*) tgt)->f_184.s32 + 0x34)) + 0x218) == 1 || obj == 0 ||
-						*((unsigned char*) obj + 8) == 0) {
+						*(int*) ((*(int*) (((ENTITY_SLOT*) tgt)->character_instance.s32 + 0x34)) + 0x218) == 1 ||
+						obj == 0 || *((unsigned char*) obj + 8) == 0) {
 						msg.f[0] = *(int*) (obj + 4);
 						msg.f[1] = 0;
 						cm_SendCutCommand55(obj, 6, msg.f);
@@ -379,7 +379,7 @@ void gm_UpdateTaskProgress(char* context)
 					if (tgt) {
 						if (!d3sm_3D2SuperMap(
 								base,
-								(float*) ((*(int*) (((ENTITY_SLOT*) tgt)->f_184.s32 + 0x34)) + 0x4c),
+								(float*) ((*(int*) (((ENTITY_SLOT*) tgt)->character_instance.s32 + 0x34)) + 0x4c),
 								&p->f14,
 								&p->f18,
 								&v28

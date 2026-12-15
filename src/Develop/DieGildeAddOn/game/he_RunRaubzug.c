@@ -119,7 +119,7 @@ void he_RunRaubzug(char* actionRecord)
 		for (i = 0; i < 8; i++) {
 			if (*(int*) (actionRecord + 0x8c + i * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + i * 4));
-				if (e != 0 && e->f_184.s32 != 0 && gm_IsEntityAtBuilding((int) e, (int) rec1) == 0) {
+				if (e != 0 && e->character_instance.s32 != 0 && gm_IsEntityAtBuilding((int) e, (int) rec1) == 0) {
 					*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
 					gm_AddTime(actionRecord + 0x52, 0, 4, 0);
 					return;

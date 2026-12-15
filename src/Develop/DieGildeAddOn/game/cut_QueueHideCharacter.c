@@ -17,10 +17,11 @@ void cut_QueueHideCharacter(int* a)
 	char* e;
 	char* o;
 
-	if (a[1] == 0 || a[0] == -1)
+	if (a[1] == 0 || a[0] == -1) {
 		return;
+	}
 	e = gm_LookupEntityRecordIn32SlotTable(a[0]);
-	o = ch_CreateQueuedAction(((ENTITY_SLOT*) e)->f_184.s32, ch_HideAttachedCharacter, 5, 0x2e, 1);
+	o = ch_CreateQueuedAction(((ENTITY_SLOT*) e)->character_instance.s32, ch_HideAttachedCharacter, 5, 0x2e, 1);
 	((CH_ACTION_RECORD*) o)->f_17c.p = e;
 	*(stamp14*) (o + 0xf0) = cut_DefaultStamp14;
 }

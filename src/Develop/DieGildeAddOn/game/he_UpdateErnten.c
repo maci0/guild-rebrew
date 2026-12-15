@@ -71,7 +71,7 @@ void he_UpdateErnten(char* harvest_action)
 		if (harvest_plant != 0) {
 			if (worker != 0) {
 				if (harvest_plant->f_10 == -1 || harvest_plant->f_10 == ((HE_ACTION_RECORD*) harvest_action)->serial) {
-					worker_script_target = worker->f_184.p;
+					worker_script_target = worker->character_instance.p;
 					plantInfo = plt_FindPlantInfo(harvest_plant->f_a.u16);
 					switch (((HE_ACTION_RECORD*) harvest_action)->action_state) {
 					case 0:

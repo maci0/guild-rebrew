@@ -258,7 +258,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 							}
 							delta = 0;
 							tile2 = ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id2]);
-							r = (unsigned char*) ((ENTITY_SLOT*) tile2)->f_184.s32;
+							r = (unsigned char*) ((ENTITY_SLOT*) tile2)->character_instance.s32;
 							if (r == 0) {
 								if (((ENTITY_SLOT*) tile2)->current_building.s32 != 0) {
 									q = sim_StartEntityQueryByType(((ENTITY_SLOT*) tile2)->current_building.up);

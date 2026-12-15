@@ -1,13 +1,13 @@
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
+#include "entity.h"
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
-#include "entity.h"
 
 #pragma intrinsic(memcpy, memset)
 
@@ -15,10 +15,9 @@ void gm_KillAllSpieler(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "spiel.h"
 
-
 /* Inferred 32-slot entity lookup. */
 #ifdef REBREW_GOLD
-#define gm_SMALL_ENTITY_BASE ((int)gm_SmallEntityTable)
+#define gm_SMALL_ENTITY_BASE ((int) gm_SmallEntityTable)
 #elif defined(REBREW_GOLDDE)
 #define gm_SMALL_ENTITY_BASE 0x95c7c0
 #else
@@ -48,8 +47,9 @@ int gm_LookupEntityRecordIn32SlotTable(int search_id)
 /* Gets a pointer to an entity's type table entry.
  * Indexes into g_entity_type_table by the entity's type byte. */
 
-#include <math.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+
+#include <math.h>
 extern unsigned short* cut_CombatDefenderEntity;
 char d3_GridPointToWorld(void*, int, int, float*);
 
@@ -76,7 +76,8 @@ float gm_ScorePositionBalance(char* self, int x, int z, float range)
 	if (*(int*) (self + 0x16c) == (int) cut_CombatDefenderEntity) {
 		listB = (int*) (cut_ActiveBattleContext + 0xc0);
 		listA = (int*) (cut_ActiveBattleContext + 0x80);
-	} else {
+	}
+	else {
 		listB = (int*) (cut_ActiveBattleContext + 0x80);
 		listA = (int*) (cut_ActiveBattleContext + 0xc0);
 	}
@@ -92,7 +93,7 @@ float gm_ScorePositionBalance(char* self, int x, int z, float range)
 		if (e->health.u8 <= 0) {
 			continue;
 		}
-		p = (float*) (*(int*) (e->f_184.s32 + 0x34));
+		p = (float*) (*(int*) (e->character_instance.s32 + 0x34));
 		dx = pos[0] - p[0x13];
 		dy = pos[1] - p[0x14];
 		dz = pos[2] - p[0x15];
@@ -104,8 +105,8 @@ float gm_ScorePositionBalance(char* self, int x, int z, float range)
 	for (i = 0; i < 16; i++) {
 		if (listB[i] != -1) {
 			e = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(listB[i]);
-			if (e != 0 && e->health.u8 > 0 && ((char *) e) != self) {
-				p = (float*) (*(int*) (e->f_184.s32 + 0x34));
+			if (e != 0 && e->health.u8 > 0 && ((char*) e) != self) {
+				p = (float*) (*(int*) (e->character_instance.s32 + 0x34));
 				dx = pos[0] - p[0x13];
 				dy = pos[1] - p[0x14];
 				dz = pos[2] - p[0x15];
@@ -155,15 +156,20 @@ int cut_GetCombatActionWeights(int id)
 	mode = 6;
 	if ((flags & 1) != 0 && (int) cut_CombatDefenderEntity == id) {
 		mode = 0;
-	} else if ((flags & 1) != 0 && (int) cut_CombatAttackerEntity == id) {
+	}
+	else if ((flags & 1) != 0 && (int) cut_CombatAttackerEntity == id) {
 		mode = 1;
-	} else if ((flags & 2) != 0 && (int) cut_CombatDefenderEntity == id) {
+	}
+	else if ((flags & 2) != 0 && (int) cut_CombatDefenderEntity == id) {
 		mode = 2;
-	} else if ((flags & 2) != 0 && (int) cut_CombatAttackerEntity == id) {
+	}
+	else if ((flags & 2) != 0 && (int) cut_CombatAttackerEntity == id) {
 		mode = 3;
-	} else if ((flags & 4) != 0 && (int) cut_CombatDefenderEntity == id) {
+	}
+	else if ((flags & 4) != 0 && (int) cut_CombatDefenderEntity == id) {
 		mode = 4;
-	} else if ((flags & 4) != 0 && (int) cut_CombatAttackerEntity == id) {
+	}
+	else if ((flags & 4) != 0 && (int) cut_CombatAttackerEntity == id) {
 		mode = 5;
 	}
 	sum_lo = 0.0f;
@@ -199,24 +205,30 @@ int cut_GetCombatActionWeights(int id)
 	}
 	if (id == (int) cut_CombatDefenderEntity) {
 		ratio = sum_hi / sum_lo;
-	} else {
+	}
+	else {
 		ratio = sum_lo / sum_hi;
 	}
 	if (ratio >= 1.75f) {
 		band = 4;
-	} else if (ratio >= 1.25f) {
+	}
+	else if (ratio >= 1.25f) {
 		band = 3;
-	} else if (ratio >= 0.75f) {
+	}
+	else if (ratio >= 0.75f) {
 		band = 2;
-	} else if (ratio >= 0.5f) {
+	}
+	else if (ratio >= 0.5f) {
 		band = 1;
-	} else {
+	}
+	else {
 		band = 0;
 	}
 	if (id == (int) cut_CombatAttackerEntity) {
 		if (cnt == 1) {
 			band = cnt;
-		} else {
+		}
+		else {
 			if (cnt == 2 || cnt == 3) {
 				band = 0;
 			}

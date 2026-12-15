@@ -58,7 +58,7 @@ void d2_AttemptThiefRescue(char* rec)
 		cm_AppendPacketFieldDelta(4, 1, (rec - cm_PacketDeltaBase) + 0x65, &flags);
 		cm_RequestChangeAttribute();
 		cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
-		if (ent->f_184.s32 != 0) {
+		if (ent->character_instance.s32 != 0) {
 			if (he_GetEntityHomeTarget((char*) ent, &a, &b, 0) != 0) {
 				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0, (char*) &str_Loesegeld);
 			}

@@ -141,7 +141,7 @@ void he_RunEntfuehren(char* action)
 				continue;
 			}
 			hs = gm_LookupEntityRecordById(*(int*) p);
-			if (hs->f_184.s32 == 0) {
+			if (hs->character_instance.s32 == 0) {
 				continue;
 			}
 			if (gm_IsEntityAtBuilding((char*) hs, ent2) == 0) {

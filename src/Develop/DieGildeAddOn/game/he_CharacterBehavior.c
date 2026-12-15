@@ -1,8 +1,8 @@
-#include <string.h>
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 unsigned short gm_RandomMod(int);
@@ -34,21 +34,22 @@ void he_CharacterBehavior(char* u, int where)
 			continue;
 		}
 		e = gm_LookupEntityRecordById(*p);
-		if (e == 0 || *(int*) (e->f_184.p + 0x128) != 0) {
+		if (e == 0 || *(int*) (e->character_instance.p + 0x128) != 0) {
 			continue;
 		}
 		if (gm_RandomMod(100) > 40) {
-			char g[3][0x20] = { "gestik/durch_haar_fahr", "gestik/kopf_kratzen", "gestik/mit_faust_droh" };
+			char g[3][0x20] = {"gestik/durch_haar_fahr", "gestik/kopf_kratzen", "gestik/mit_faust_droh"};
 
-			ch_QueuePlayAnimation(e->f_184.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
-			ch_QueuePlayAnimation(e->f_184.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
-		} else {
-			world = *(int*) (((char*)d3_ActiveScene) + 0xb0);
+			ch_QueuePlayAnimation(e->character_instance.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
+			ch_QueuePlayAnimation(e->character_instance.p, g[gm_RandomMod(3)], gm_RandomMod(3) + 1);
+		}
+		else {
+			world = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 			n = gm_RandomMod(3) + 1;
 			n = ch_GenerateNearbyWalkablePoints(where, n, list);
 			for (i = 0; i < n; i++) {
 				if (d3sm_3D2SuperMap(world, list[i], &b, &a, &c) != 0) {
-					r = ch_CreateAction(e->f_184.p, 0x2d, b, a, 0);
+					r = ch_CreateAction(e->character_instance.p, 0x2d, b, a, 0);
 					strcpy(r + 0x70, "he_CharacterBehavior");
 				}
 			}

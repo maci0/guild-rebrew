@@ -50,9 +50,9 @@ void he_RunBefoerdern(char* action)
 	}
 	ent = gm_LookupEntityRecordById(*(unsigned int*) (o + 0xac));
 	if (ent != 0) {
-		if (ent->f_184.s32 != 0) {
+		if (ent->character_instance.s32 != 0) {
 			p = gm_SearchTable67(*(unsigned int*) (o + 0x10));
-			if (p != 0 && *(int*) (ent->f_184.s32 + 0x2c) != *(int*) (p + 1)) {
+			if (p != 0 && *(int*) (ent->character_instance.s32 + 0x2c) != *(int*) (p + 1)) {
 				return;
 			}
 		}
@@ -76,30 +76,30 @@ void he_RunBefoerdern(char* action)
 			((HE_ACTION_RECORD*) o)->pending_command_id = cm_SendSetHE(2, o);
 			return;
 		case 2:
-			if (ent->f_184.s32 == 0) {
+			if (ent->character_instance.s32 == 0) {
 				if ((unsigned char) o[0x78] & 2) {
 					cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 				}
 				break;
 			}
-			handle = (char*) *(int*) (ent->f_184.s32 + 0x28);
+			handle = (char*) *(int*) (ent->character_instance.s32 + 0x28);
 			if (handle != (char*) -1) {
 				evt_RequestScriptExit(evt_FindScriptById((int) handle));
 			}
 			((HE_ACTION_RECORD*) o)->action_state = ((HE_ACTION_RECORD*) o)->action_state + 1;
 			return;
 		case 3:
-			v6 = ent->f_184.s32;
+			v6 = ent->character_instance.s32;
 			if (*(int*) (v6 + 0x28) != -1) {
 				return;
 			}
-			if (ent->f_184.s32 != 0) {
+			if (ent->character_instance.s32 != 0) {
 				v15 = d3_CurrentContextIndex;
 				v7 = d3_GetContextIndex(*(unsigned int*) (v6 + 0x88));
 				name[0] = str_empty[0];
 				memset(name + 1, 0, 0x7f);
 				d3_SelectSceneContext(v7, 1);
-				v6 = ent->f_184.s32;
+				v6 = ent->character_instance.s32;
 				pos[0] = *(float*) (*(int*) (v6 + 0x34) + 0x4c);
 				pos[1] = *(float*) (*(int*) (v6 + 0x34) + 0x50);
 				pos[2] = *(float*) (*(int*) (v6 + 0x34) + 0x54);
@@ -113,15 +113,15 @@ void he_RunBefoerdern(char* action)
 				while ((*d++ = *s++) != 0)
 					;
 				ch_DestroyCharacter((char*) v6);
-				ent->f_184.u32 = 0;
+				ent->character_instance.u32 = 0;
 				ent->f_1f4.c = 0;
 				p = ch_SpawnEntityCharacter((char*) ent, v7, pos, rot, 0, 0);
-				ent->f_184.p = p;
+				ent->character_instance.p = p;
 				if (p != 0) {
 					*(unsigned int*) (p + 0x2c) = v3;
-					*(int*) (ent->f_184.s32 + 0x30) = v30;
+					*(int*) (ent->character_instance.s32 + 0x30) = v30;
 					if (name[0]) {
-						ch_SetBodyAttachment(ent->f_184.s32, 2, name);
+						ch_SetBodyAttachment(ent->character_instance.s32, 2, name);
 					}
 					p = evt_LoadGfxScript(str_Effekte_befoerdern_esc);
 					if (p != 0) {

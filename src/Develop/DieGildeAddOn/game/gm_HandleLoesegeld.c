@@ -94,7 +94,7 @@ void gm_HandleLoesegeld(char* action)
 					gm_ActiveTownIndex,
 					((HE_ACTION_RECORD*) action)->f_b4.s32
 				);
-				if (v3->f_184.s32 != 0 && he_GetEntityHomeTarget((char*) v3, &v[1], &v[0], 0) != 0) {
+				if (v3->character_instance.s32 != 0 && he_GetEntityHomeTarget((char*) v3, &v[1], &v[0], 0) != 0) {
 					ch_StartMovement(v3->entity_id.s32, v[1], v[0], 0, 0, "L\xf6segeld");
 				}
 				if (pkt != 0) {
@@ -147,7 +147,7 @@ void gm_HandleLoesegeld(char* action)
 					gm_ActiveTownIndex,
 					((HE_ACTION_RECORD*) action)->f_b4.s32
 				);
-				if (v3->f_184.s32 != 0 && he_GetEntityHomeTarget((char*) v3, &v[2], &v[0], 0) != 0) {
+				if (v3->character_instance.s32 != 0 && he_GetEntityHomeTarget((char*) v3, &v[2], &v[0], 0) != 0) {
 					ch_StartMovement(v3->entity_id.s32, v[2], v[0], 0, 0, "L\xf6segeld");
 				}
 				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));

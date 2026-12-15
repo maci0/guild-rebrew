@@ -156,7 +156,7 @@ void he_RunEinbruch(char* action_record)
 			for (c = 0; c < 8; c++, character_id_cursor++) {
 				if (*character_id_cursor != -1) {
 					entity = gm_LookupEntityRecordById(*character_id_cursor);
-					if (entity != 0 && entity->f_184.s32 != 0) {
+					if (entity != 0 && entity->character_instance.s32 != 0) {
 						if (gm_IsEntityAtBuilding((char*) entity, (char*) searched_building) == 0) {
 							action_record += 0x52;
 							MSG_COPY(action_record);

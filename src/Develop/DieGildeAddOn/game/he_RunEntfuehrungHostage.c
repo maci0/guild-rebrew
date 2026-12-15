@@ -67,7 +67,7 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 			if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) != 0) {
 				io_FormatTextBuffer(b.text, (char*) 0x19da);
 				he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5fb, 0);
-				if (e->f_184.s32 != 0) {
+				if (e->character_instance.s32 != 0) {
 					int x;
 					int y;
 					if (he_GetEntityHomeTarget((char*) e, &x, &y, 0) != 0) {

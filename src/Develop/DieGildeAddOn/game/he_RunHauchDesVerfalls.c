@@ -76,7 +76,7 @@ int he_RunHauchDesVerfalls(char* event)
 			((HE_ACTION_RECORD*) event)->action_state = s;
 			return;
 		}
-		r = p->f_184.p;
+		r = p->character_instance.p;
 		if (*(int*) (r + 0x128) != 0) {
 			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
@@ -122,7 +122,7 @@ int he_RunHauchDesVerfalls(char* event)
 			((HE_ACTION_RECORD*) event)->action_state = -1;
 			return;
 		}
-		r = ((ENTITY_SLOT*) m)->f_184.p;
+		r = ((ENTITY_SLOT*) m)->character_instance.p;
 		if (*(int*) (r + 0x128) != 0) {
 			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);

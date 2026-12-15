@@ -29,7 +29,7 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	q = 0;
 	old = d3_CurrentContextIndex;
 	o = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
-	if (o == 0 || o->f_184.p != 0) {
+	if (o == 0 || o->character_instance.p != 0) {
 		return 0;
 	}
 	b = gm_StartFilteredEntitySearch(1, 1, type);
@@ -67,18 +67,18 @@ char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 	else {
 		ch_SpawnEntityCharacter((char*) o, h, 0, 0, ((BUILDING_RECORD*) b)->scene_object.s32, str_dummy_TUER);
 	}
-	if (o->f_184.p != 0) {
-		ch_PreloadCharacterMotions(o->f_184.p, 1, str_bewegung_gehen);
+	if (o->character_instance.p != 0) {
+		ch_PreloadCharacterMotions(o->character_instance.p, 1, str_bewegung_gehen);
 	}
 	d3_SelectSceneContext(old, 1);
-	if (o->f_184.p == 0) {
+	if (o->character_instance.p == 0) {
 		return 0;
 	}
-	*(int*) (o->f_184.p + 0x2c) = type;
-	*(int*) (o->f_184.p + 0x30) = sub;
+	*(int*) (o->character_instance.p + 0x2c) = type;
+	*(int*) (o->character_instance.p + 0x30) = sub;
 	if ((d2_VisitedBuilding != 0 && d2_VisitedBuilding != b) ||
 		((*(char**) &d2_InteriorBuilding) != 0 && (*(char**) &d2_InteriorBuilding) != b)) {
-		ch_SetVisible(o->f_184.p, 0);
+		ch_SetVisible(o->character_instance.p, 0);
 	}
-	return o->f_184.p;
+	return o->character_instance.p;
 }

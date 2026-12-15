@@ -63,7 +63,7 @@ void he_RunHeimsuchung(char* obj)
 		return;
 	case 2:
 		((HE_ACTION_RECORD*) obj)->f_bc = -1;
-		if (*(int*) (lager->f_184.s32 + 0x128) != 0) {
+		if (*(int*) (lager->character_instance.s32 + 0x128) != 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 			gm_AddTime(obj + 0x52, 0, 4, 0);
 			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
@@ -108,7 +108,7 @@ void he_RunHeimsuchung(char* obj)
 			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(-1, obj);
 			return;
 		}
-		if (*(int*) (lager->f_184.s32 + 0x128) != 0) {
+		if (*(int*) (lager->character_instance.s32 + 0x128) != 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 			gm_AddTime(obj + 0x52, 0, 4, 0);
 			return;

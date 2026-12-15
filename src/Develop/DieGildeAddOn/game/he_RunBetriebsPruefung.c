@@ -72,7 +72,7 @@ void he_RunBetriebsPruefung(char* event)
 	case 1:
 		*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 0, 4, 0);
-		p = record->f_184.p;
+		p = record->character_instance.p;
 		if (*(int*) (p + 0x128)) {
 			((HE_ACTION_RECORD*) event)->action_state = 1;
 			return;

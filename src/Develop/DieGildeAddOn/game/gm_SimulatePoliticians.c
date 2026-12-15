@@ -98,7 +98,8 @@ void gm_SimulatePoliticians(struct job* job)
 		if (gm_IsEntityAtBuilding(entity, record) == 0) {
 			return;
 		}
-		if (entity->f_184.p && *(int*) (entity->f_184.p + 0x2c) != -1 && *(int*) (entity->f_184.p + 0x30) != -1) {
+		if (entity->character_instance.p && *(int*) (entity->character_instance.p + 0x2c) != -1 &&
+			*(int*) (entity->character_instance.p + 0x30) != -1) {
 			found = 1;
 			job->flags |= 0x40;
 			if (job->pada[2] == 0xff) { /* never true (signed char vs 0xff), as in the original; do not "fix" */
