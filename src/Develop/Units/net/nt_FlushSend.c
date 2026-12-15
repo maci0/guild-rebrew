@@ -9,8 +9,8 @@ __declspec(dllimport) int __stdcall WSAGetLastError(void);
 /* ADDRESS: GOLDDE 0x0041e160 */
 int nt_FlushSend(void)
 {
-	int n;
-	int err;
+	int bytes_sent;
+	int socket_error;
 
 	if (nt_ClientSocket == -1) {
 		return 1;
@@ -18,23 +18,23 @@ int nt_FlushSend(void)
 	if (nt_SendBuffer == 0) {
 		return 0;
 	}
-	n = send(
+	bytes_sent = send(
 		nt_ClientSocket,
 		(char*) nt_SendBuffer + nt_SendOffset,
 		*(unsigned short*) (nt_SendBuffer + 1) - nt_SendOffset,
 		0
 	);
-	if (n == -1) {
-		err = WSAGetLastError();
-		if (err == 10035) {
+	if (bytes_sent == -1) {
+		socket_error = WSAGetLastError();
+		if (socket_error == 10035) {
 			return 0;
 		}
-		nt_LogWinsockError(err);
+		nt_LogWinsockError(socket_error);
 		nt_CloseClientConnection();
 		return 1;
 	}
-	nt_SendOffset += n;
-	(*(int*) &nt_SentBytes) += n;
+	nt_SendOffset += bytes_sent;
+	(*(int*) &nt_SentBytes) += bytes_sent;
 	if (nt_SendOffset == *(unsigned short*) (nt_SendBuffer + 1)) {
 		nt_RecordPacketStats(nt_SendBuffer, nt_SendOffset, 0);
 		nt_SendBuffer = 0;

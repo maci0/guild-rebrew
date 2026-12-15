@@ -17,11 +17,11 @@ void nt_ResetPacketStats(void)
 /* ADDRESS: GOLDDE 0x0041db00 */
 void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived)
 {
-	int k;
+	int packet_count_column;
 
 	if (packetData != 0 && packetLength > *packetData && *packetData < 0x6a) {
-		k = wasReceived ? 0 : 2;
-		nt_PacketStats[*packetData][k]++;
-		nt_PacketStats[*packetData][k + 1] += packetLength;
+		packet_count_column = wasReceived ? 0 : 2;
+		nt_PacketStats[*packetData][packet_count_column]++;
+		nt_PacketStats[*packetData][packet_count_column + 1] += packetLength;
 	}
 }
