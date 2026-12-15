@@ -27,7 +27,7 @@ import sys
 import tomllib
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -147,6 +147,7 @@ class RecordSpec:
     out_params: tuple[OutParamSpec, ...]
     field_records: dict[int, str]
     name_sources: tuple[NameSourceSpec, ...]
+    field_names: dict[int, str] = field(default_factory=dict)
     seed_params: tuple[tuple[str, int], ...] = ()
     skip_files: tuple[str, ...] = ()
     targets: tuple[str, ...] = ()
@@ -232,6 +233,7 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
             for op in table.get("out_params", [])
         )
         field_records = {int(str(k), 0): str(v) for k, v in table.get("field_records", {}).items()}
+        field_names = {int(str(k), 0): str(v) for k, v in table.get("field_names", {}).items()}
         name_sources = tuple(
             NameSourceSpec(
                 header=ns.get("header"),
@@ -261,6 +263,7 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
             out_params=out_params,
             field_records=field_records,
             name_sources=name_sources,
+            field_names=field_names,
             seed_params=tuple(seed_params_list),
             skip_files=tuple(str(x) for x in table.get("skip_files", [])),
             targets=tuple(str(x) for x in table.get("targets", [])),
@@ -568,6 +571,14 @@ def harvest_field_names(spec: RecordSpec, root: Path) -> dict[int, tuple[str, bo
                     ):
                         if fname and off_int not in names and not PLACEHOLDER_FIELD_RE.match(fname):
                             names[off_int] = (fname, is_arr)
+    for offset, field_name in spec.field_names.items():
+        if offset < 0 or offset >= spec.stride:
+            message = f"{spec.record_id}: field offset {offset:#x} outside stride {spec.stride:#x}"
+            raise ValueError(message)
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field_name) is None:
+            message = f"{spec.record_id}: invalid C field name {field_name!r}"
+            raise ValueError(message)
+        names[offset] = (field_name, False)
     return names
 
 
@@ -3724,7 +3735,12 @@ def run_tool(
             tp not in existing.get(off, set()) for (off, tp) in layout.access_map
         )
         existing_text = hpath.read_text(encoding="latin-1") if hpath.is_file() else ""
-        if (not hpath.is_file() or has_new_accepted_access) and existing_text != layout.header_text:
+        names_changed = (
+            bool(spec.field_names) and existing_text.split() != layout.header_text.split()
+        )
+        if (
+            not hpath.is_file() or has_new_accepted_access or names_changed
+        ) and existing_text != layout.header_text:
             headers_changed += 1
             action = "WRITE" if apply else "WOULD WRITE"
             print(

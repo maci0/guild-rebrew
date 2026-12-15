@@ -8,15 +8,15 @@ typedef struct Rec24 {
 /* SIZE 0x18 */
 
 typedef struct Rec64 {
-	int id;
-	int kind;
+	int owner_entity_id;
+	int target_table_id;
 	Rec24 a;
 	Rec24 b;
 	int pad[2];
 } Rec64;
 /* SIZE 0x40 */
 
-int ls_ReadVfsDataChecked(void* dst, int size, int count, int handle);
+int ls_ReadVfsDataChecked(void* dst, int size, int count, int fileHandle);
 void* m_alloc(int size, char* file);
 void m_FreeTracked(void* p);
 OBJECT_INSTANCE* gm_FindRecordById(int id);
@@ -33,57 +33,58 @@ char* rt_AllocRoutePoint(int head);
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */
 /* ADDRESS: GOLDTL 0x004c0840 */
 /* ADDRESS: GOLDDE 0x004ae3c0 */
-int ls_LoadRoutePoints(int n)
+int ls_LoadRoutePoints(int streamHandle)
 {
-	Rec64* rec;
-	Rec64* buf;
-	OBJECT_INSTANCE* x;
-	char* dst;
-	int handle;
-	int i;
+	Rec64* routeRecord;
+	Rec64* savedRouteRecords;
+	OBJECT_INSTANCE* ownerEntity;
+	char* routePointNode;
+	int fileHandle;
+	int recordIndex;
+	int recordCount;
 
-	handle = n;
-	if (ls_ReadVfsDataChecked(&n, 4, 1, handle) == 0) {
+	fileHandle = streamHandle;
+	if (ls_ReadVfsDataChecked(&recordCount, 4, 1, fileHandle) == 0) {
 		return 0;
 	}
-	buf = m_alloc(n * sizeof(Rec64), LS_ROUTE_ALLOC_TAG);
-	for (i = 0; i < n; i++) {
-		if (ls_ReadVfsDataChecked(&buf[i].id, 4, 1, handle) == 0) {
+	savedRouteRecords = m_alloc(recordCount * sizeof(Rec64), LS_ROUTE_ALLOC_TAG);
+	for (recordIndex = 0; recordIndex < recordCount; recordIndex++) {
+		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].owner_entity_id, 4, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&buf[i].kind, 4, 1, handle) == 0) {
+		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].target_table_id, 4, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&buf[i].a, 0x18, 1, handle) == 0) {
+		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].a, 0x18, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&buf[i].b, 0x18, 1, handle) == 0) {
+		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].b, 0x18, 1, fileHandle) == 0) {
 			return 0;
 		}
 	}
-	i = 0;
-	while (i < n) {
-		rec = &buf[i];
-		x = gm_FindRecordById(rec->id);
-		x->f_29.s32 = 0;
+	recordIndex = 0;
+	while (recordIndex < recordCount) {
+		routeRecord = &savedRouteRecords[recordIndex];
+		ownerEntity = gm_FindRecordById(routeRecord->owner_entity_id);
+		ownerEntity->f_29.s32 = 0;
 		do {
-			dst = rt_AllocRoutePoint(x->f_29.s32);
-			if (x->f_29.s32 == 0) {
-				x->f_29.s32 = (int) dst;
+			routePointNode = rt_AllocRoutePoint(ownerEntity->f_29.s32);
+			if (ownerEntity->f_29.s32 == 0) {
+				ownerEntity->f_29.s32 = (int) routePointNode;
 			}
-			*(int*) (dst + 4) = rec->kind;
-			*(int*) dst = rec->id;
-			*(Rec24*) (dst + 8) = rec->a;
-			*(Rec24*) (dst + 0x20) = rec->b;
-			i++;
-			if (i < n) {
-				rec = &buf[i];
+			*(int*) (routePointNode + 4) = routeRecord->target_table_id;
+			*(int*) routePointNode = routeRecord->owner_entity_id;
+			*(Rec24*) (routePointNode + 8) = routeRecord->a;
+			*(Rec24*) (routePointNode + 0x20) = routeRecord->b;
+			recordIndex++;
+			if (recordIndex < recordCount) {
+				routeRecord = &savedRouteRecords[recordIndex];
 			}
 			else {
-				rec = 0;
+				routeRecord = 0;
 			}
-		} while (rec != 0 && x->entity_id.s32 == rec->id);
+		} while (routeRecord != 0 && ownerEntity->entity_id.s32 == routeRecord->owner_entity_id);
 	}
-	m_FreeTracked(buf);
+	m_FreeTracked(savedRouteRecords);
 	return 1;
 }

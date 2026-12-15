@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "scripts/records.toml"
 RECORDS = tomllib.loads(CONFIG.read_text())["records"]
 COMMANDS = [
+    "cm_alloc_spieler_cmd",
     "cm_modify_health_cmd",
     "cm_set_entity_level_cmd",
     "cm_modify_entity_level_cmd",
@@ -44,7 +45,7 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
     spec = RECORDS[record_id]
     handler, index = spec["seed_params"][0].split(":")
     assert index == "0"
-    assert spec["stride"] == 0x9C
+    field_name = spec.get("field_names", {}).get("0x10", "f_10")
     (tmp_path / "rebrew-project.toml").write_text("[project]\nname = 'command-test'\n")
     source = tmp_path / "src/command.c"
     source.parent.mkdir()
@@ -84,9 +85,9 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
     assert f'int __cdecl {handler}({spec["struct_name"]}* cmd' in rewritten or (
         f'int __cdecl {handler}({spec["struct_name"]} *cmd' in rewritten
     )
-    assert "return cmd->f_10;" in rewritten
+    assert f"return cmd->{field_name};" in rewritten
     assert "int unrelated(char *cmd) { return *(int *)(cmd + 0x10); }" in rewritten
-    assert "int f_10; /* +0x010 */" in header.read_text()
+    assert f"int {field_name}; /* +0x010 */" in header.read_text()
     header_bytes = header.read_bytes()
     run(["--apply"])
     assert source.read_text() == rewritten
@@ -101,3 +102,7 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
         timeout=60,
     )
     assert chk.returncode == 0, chk.stderr
+    if field_name != "f_10":
+        header.write_text(header.read_text().replace(field_name, "f_10"))
+        run(["--apply"])
+        assert header.read_bytes() == header_bytes

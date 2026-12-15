@@ -1,13 +1,7 @@
 #include "Develop/Units/Msx/msx.h"
-
-/* SIZE 0x30 */
-typedef struct {
-	int a;
-	int key;
-	char pad[0x28];
-} VOICE_ENTRY;
-
 #include "Develop/client_types.h"
+typedef SOUND_VOICE VOICE_ENTRY;
+
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -28,7 +22,7 @@ VOICE_ENTRY* sb_FindVoiceBySample(int key, int* idx)
 	if (voices != 0) {
 		count = sb_VoiceCount;
 		for (i = *idx; i < count; i++) {
-			if (voices[i].key == key) {
+			if ((int) voices[i].sample == key) {
 				*idx = i;
 				result = &voices[i];
 				break;

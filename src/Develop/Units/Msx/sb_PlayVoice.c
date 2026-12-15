@@ -21,7 +21,7 @@ Voice* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, in
 	if (v != 0) {
 		v->sample = sb_FindSampleByName(bank, name);
 		if (v->sample != 0) {
-			v->loop = loop;
+			v->loop_count = loop;
 			v->pan = pan;
 			v->vol = vol;
 			sb_StartVoice(v, a, b);

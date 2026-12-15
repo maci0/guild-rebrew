@@ -51,8 +51,8 @@ int ls_LoadNetworkSaveHeader(void)
 	char saveHeader[0xfc];
 	char networkSavePath[0x104];
 	void* saveStream;
-	unsigned int nameOffset;
-	char currentCharacter;
+	unsigned int stringIndex;
+	char copiedCharacter;
 
 	if (d2_RunLoadNetworkGameDialog()) {
 		sprintf(networkSavePath, str_gamedata_network_s_SAV, ls_NetworkSavePath);
@@ -67,37 +67,37 @@ int ls_LoadNetworkSaveHeader(void)
 			nt_LocalSessionInfo.a = 1;
 			nt_LocalSessionInfo.b = 4;
 			nt_LocalSessionInfo.port = nt_ServerPort;
-			nameOffset = 0;
+			stringIndex = 0;
 			do {
-				currentCharacter = saveHeader[5 + nameOffset];
-				nt_LocalSessionInfo.name[nameOffset] = currentCharacter;
-				nameOffset++;
-			} while (currentCharacter != 0);
-			nameOffset = 0;
+				copiedCharacter = saveHeader[5 + stringIndex];
+				nt_LocalSessionInfo.name[stringIndex] = copiedCharacter;
+				stringIndex++;
+			} while (copiedCharacter != 0);
+			stringIndex = 0;
 			do {
-				currentCharacter = ls_NetworkSavePath[nameOffset];
-				nt_LocalSessionInfo.rest[nameOffset] = currentCharacter;
-				nameOffset++;
-			} while (currentCharacter != 0);
+				copiedCharacter = ls_NetworkSavePath[stringIndex];
+				nt_LocalSessionInfo.rest[stringIndex] = copiedCharacter;
+				stringIndex++;
+			} while (copiedCharacter != 0);
 			memcpy(nt_LocalSessionInfo.rest + 0x20, saveHeader + 0x78, 0x20);
 			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
 			memset(lb_SavedPlayerFirstName, 0, 0x30);
 			nt_PublishedSessionSlot.x = 0x7f;
 			lb_NetSessionFlags = *(int*) (saveHeader + 0x60) & 0xff;
 			lb_NetSessionDifficulty = *(int*) (saveHeader + 0x6c) & 0xff;
-			nameOffset = 0;
+			stringIndex = 0;
 			do {
-				currentCharacter = saveHeader[0x40 + nameOffset];
-				lb_SavedPlayerFirstName[nameOffset] = currentCharacter;
-				nameOffset++;
-			} while (currentCharacter != 0);
+				copiedCharacter = saveHeader[0x40 + stringIndex];
+				lb_SavedPlayerFirstName[stringIndex] = copiedCharacter;
+				stringIndex++;
+			} while (copiedCharacter != 0);
 			if (*(int*) saveHeader >= 0x10054) {
-				nameOffset = 0;
+				stringIndex = 0;
 				do {
-					currentCharacter = saveHeader[0x50 + nameOffset];
-					lb_SavedPlayerLastName[nameOffset] = currentCharacter;
-					nameOffset++;
-				} while (currentCharacter != 0);
+					copiedCharacter = saveHeader[0x50 + stringIndex];
+					lb_SavedPlayerLastName[stringIndex] = copiedCharacter;
+					stringIndex++;
+				} while (copiedCharacter != 0);
 				lb_NetSessionMapOrSpeed = *(int*) (saveHeader + 0x63) & 0xff;
 				lb_NetSessionStartYear = *(int*) (saveHeader + 0x64);
 			}

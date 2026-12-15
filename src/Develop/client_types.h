@@ -155,18 +155,18 @@ typedef struct {
 
 /* g_14cbbe0 */
 typedef struct {
-	int h;
+	int sample_handle;
 	char* sample;
-	int prio;
-	int loop;
-	int time;
-	int flags;
-	int f18;
-	int f1c;
-	int f20;
+	int last_start_tick;
+	int loop_count;
+	int fade_start_tick;
+	int playback_flags;
+	int repeat_interval;
+	int repeat_start_tick;
+	int priority;
 	int vol;
 	int pan;
-	int f2c;
+	void (*callback)(void* self);
 } SOUND_VOICE;
 
 /* g_14cc460 */
@@ -245,7 +245,6 @@ typedef struct {
 	char* item;
 } D2_ITEM_BUTTON;
 
-
 /* g_778da0, g_7796e0 */
 typedef struct {
 	int x0;
@@ -277,7 +276,6 @@ typedef struct {
 	int h;
 	int x8;
 } D2_ACTION_POPUP_SLOT;
-
 
 /* g_7e2ac0 */
 typedef struct {

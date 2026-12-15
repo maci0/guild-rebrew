@@ -29,11 +29,11 @@ Voice* sb_PreparePrioritizedVoice(char* bank, const char* name, int prio)
 					sb_LoadEntry(bank, v->sample);
 				}
 				if (*(int**) (v->sample + 0x38) != 0 && prio < **(int**) (v->sample + 0x38)) {
-					v->loop = 1;
-					v->flags |= 4;
+					v->loop_count = 1;
+					v->playback_flags |= 4;
 					v->pan = 0x3f;
 					v->vol = 0x7f;
-					v->f20 = prio;
+					v->priority = prio;
 					return v;
 				}
 			}

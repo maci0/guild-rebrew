@@ -23,13 +23,13 @@ Voice* sb_PrepareVoice(int bank, int name)
 		if (v != 0) {
 			v->sample = sb_FindSampleByName(bank, name);
 			if (v->sample != 0) {
-				v->f2c = 0;
-				v->loop = 1;
+				v->callback = 0;
+				v->loop_count = 1;
 				v->pan = abs(0x7f) / 2;
 				v->vol = 0x7f;
-				msx_SetSampleVolume(v->h, 0x7f);
-				msx_SetSamplePan(v->h, v->pan);
-				msx_SetSampleLoopCount(v->h, v->loop);
+				msx_SetSampleVolume(v->sample_handle, 0x7f);
+				msx_SetSamplePan(v->sample_handle, v->pan);
+				msx_SetSampleLoopCount(v->sample_handle, v->loop_count);
 			}
 			else {
 				v = 0;

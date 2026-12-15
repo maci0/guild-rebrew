@@ -15,33 +15,33 @@ int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 	int arg;
 
 	if (nt_ClientSocket != -1) {
-		gm_NextEntityId = packet->f_10;
+		gm_NextEntityId = packet->entity_id;
 	}
 	else {
-		packet->f_26 = rand();
+		packet->random_seed = rand();
 	}
-	srv_SeedRandom(packet->f_26);
-	v = packet->f_1f;
+	srv_SeedRandom(packet->random_seed);
+	v = packet->location_id;
 	if (v == -1) {
 		arg = 0;
 	}
 	else {
 		v = cm_ResolveSpecialEntityId(packet, v);
-		packet->f_1f = v;
+		packet->location_id = v;
 		arg = (int) gm_StartFilteredEntitySearch(1, 1, v);
 		if (arg == 0) {
 			return 1;
 		}
 	}
 	r = (unsigned short) gm_AllocClientSpieler(
-		packet->f_14,
-		packet->f_15,
-		packet->f_19,
-		packet->f_1d,
+		packet->player_type,
+		packet->mother_id,
+		packet->father_id,
+		packet->parent_id,
 		arg,
-		packet->f_23,
-		packet->f_24,
-		packet->f_25
+		packet->stat_a,
+		packet->stat_b,
+		packet->flags
 	);
 	if (r == 0xffff) {
 		return 1;

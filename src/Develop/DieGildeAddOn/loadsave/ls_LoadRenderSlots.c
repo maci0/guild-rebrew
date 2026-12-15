@@ -23,154 +23,154 @@ void gm_NotifyDomizilCallback(void);
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDE 0x004dbae0 */
-int ls_LoadRenderSlots(void* file, int version)
+int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 {
-	int i;
+	int towerIndex;
 
-	if (!ls_ReadVfsDataChecked(gm_CannonLastUpdateTime, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked(gm_CannonLastUpdateTime, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x4), 2, 1, file)) {
+	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x4), 2, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x6), 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0x6), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0xa), 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0xa), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9200, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9200, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9204, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9204, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9208, 0xc, 1, file)) {
+	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9208, 0xc, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9214, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9214, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9218, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9218, 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A921C, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked((void*) ADDR_9A921C, 4, 1, saveStream)) {
 		return 0;
 	}
-	for (i = 0; i < 8; i++) {
-		char* p = (char*) ADDR_7731B8 + i * 0x170;
-		char* q = (char*) ADDR_772FF8 + i * 0x38;
+	for (towerIndex = 0; towerIndex < 8; towerIndex++) {
+		char* renderObjectRecord = (char*) ADDR_7731B8 + towerIndex * 0x170;
+		char* towerSlotState = (char*) ADDR_772FF8 + towerIndex * 0x38;
 
-		if (!ls_ReadVfsDataChecked(p, 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(renderObjectRecord, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 8), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 8), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (version >= 0x10055) {
-			if (!ls_ReadVfsDataChecked((p + 0xc), 4, 1, file)) {
+		if (saveVersion >= 0x10055) {
+			if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xc), 4, 1, saveStream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((p + 0x10), 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x10), 4, 1, saveStream)) {
 				return 0;
 			}
 		}
 		else {
-			*(unsigned int*) (p + 0x10) = 0x3f800000;
-			*(unsigned int*) (p + 0xc) = 0x3f800000;
+			*(unsigned int*) (renderObjectRecord + 0x10) = 0x3f800000;
+			*(unsigned int*) (renderObjectRecord + 0xc) = 0x3f800000;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x14), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x14), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x18), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x18), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x28), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x28), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x38), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x38), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x58), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x58), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x68), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x68), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x6c), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x6c), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x70), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x70), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x74), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x74), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x7c), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x7c), 4, 1, saveStream)) {
 			return 0;
 		}
-		*(unsigned int*) (p + 0x78) = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked((p + 0x80), 0x10, 1, file)) {
+		*(unsigned int*) (renderObjectRecord + 0x78) = gm_GameTicks;
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x80), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x90), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x90), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xa0), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xa0), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xc0), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xc0), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xd0), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xd0), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xd4), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xd4), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xd8), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xd8), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xdc), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xdc), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xe4), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xe4), 4, 1, saveStream)) {
 			return 0;
 		}
-		*(unsigned int*) (p + 0xe0) = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked((p + 0xe8), 0x10, 1, file)) {
+		*(unsigned int*) (renderObjectRecord + 0xe0) = gm_GameTicks;
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xe8), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0xf8), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xf8), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x108), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x108), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x128), 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x128), 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x138), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x138), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x13c), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x13c), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x140), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x140), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x144), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x144), 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((p + 0x14c), 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x14c), 4, 1, saveStream)) {
 			return 0;
 		}
-		*(unsigned int*) (p + 0x148) = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked((p + 0x150), 0xc, 1, file)) {
+		*(unsigned int*) (renderObjectRecord + 0x148) = gm_GameTicks;
+		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x150), 0xc, 1, saveStream)) {
 			return 0;
 		}
-		*(int*) (p + 0x16c) = (int) q;
-		*(unsigned int*) (p + 0x168) = ADDR_4EF250;
+		*(int*) (renderObjectRecord + 0x16c) = (int) towerSlotState;
+		*(unsigned int*) (renderObjectRecord + 0x168) = ADDR_4EF250;
 	}
 	return 1;
 }

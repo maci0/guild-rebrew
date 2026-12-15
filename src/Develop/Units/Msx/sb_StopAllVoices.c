@@ -1,19 +1,7 @@
 /* SIZE 0x30 */
 #include "Develop/Units/Msx/msx.h"
-typedef struct {
-	int h;
-	char* sample;
-	int prio;
-	int loop;
-	int time;
-	int flags;
-	int f18;
-	int f1c;
-	int f20;
-	int vol;
-	int pan;
-	int f2c;
-} Voice;
+#include "Develop/client_types.h"
+typedef SOUND_VOICE Voice;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -32,7 +20,7 @@ void sb_StopAllVoices(int fade)
 	if (fade == 0) {
 		for (i = 0; i < sb_VoiceCount; i++) {
 			voice = &((Voice*) sb_Voices)[i];
-			if (voice->sample != 0 && msx_GetSampleStatus(voice->h) == 4) {
+			if (voice->sample != 0 && msx_GetSampleStatus(voice->sample_handle) == 4) {
 				sb_StopVoice(voice, 0);
 			}
 		}
@@ -43,8 +31,8 @@ void sb_StopAllVoices(int fade)
 	sb_VoicesFadingOut = 1;
 	for (i = 0; i < sb_VoiceCount; i++) {
 		voice = &((Voice*) sb_Voices)[i];
-		if (voice->sample != 0 && msx_GetSampleStatus(voice->h) == 4) {
-			voice->time = fadeStartTick;
+		if (voice->sample != 0 && msx_GetSampleStatus(voice->sample_handle) == 4) {
+			voice->fade_start_tick = fadeStartTick;
 		}
 	}
 }

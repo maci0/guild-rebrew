@@ -6,16 +6,16 @@
 /* SIZE 0x2a */
 typedef struct CM_ALLOC_SPIELER_CMD {
 	unsigned char pad_0[0x10]; /* +0x000 */
-	int f_10;                  /* +0x010 */
-	unsigned char f_14;        /* +0x014 */
-	int f_15;                  /* +0x015 */
-	int f_19;                  /* +0x019 */
-	unsigned short f_1d;       /* +0x01d */
-	int f_1f;                  /* +0x01f */
-	unsigned char f_23;        /* +0x023 */
-	unsigned char f_24;        /* +0x024 */
-	unsigned char f_25;        /* +0x025 */
-	int f_26;                  /* +0x026 */
+	int entity_id;             /* +0x010 */
+	unsigned char player_type; /* +0x014 */
+	int mother_id;             /* +0x015 */
+	int father_id;             /* +0x019 */
+	unsigned short parent_id;  /* +0x01d */
+	int location_id;           /* +0x01f */
+	unsigned char stat_a;      /* +0x023 */
+	unsigned char stat_b;      /* +0x024 */
+	unsigned char flags;       /* +0x025 */
+	int random_seed;           /* +0x026 */
 } CM_ALLOC_SPIELER_CMD;
 #pragma pack(pop)
 

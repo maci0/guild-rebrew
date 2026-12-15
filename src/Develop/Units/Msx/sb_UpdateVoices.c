@@ -1,25 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
 extern char* sb_Voices;
 
 extern void msx_SetSampleVolume(int sampleHandle, int volume);
 extern void sb_StopVoice(void* voiceState, int fade);
 extern void sb_StartVoice(void* voiceState, int fadeIn, int loopLimit);
 
-typedef struct {
-	int obj;
-	int ptr04;
-	int ptr08;
-	int count0c;
-	int start10;
-	int flags14;
-	int limit18;
-	int stamp1c;
-	int pad20;
-	int speed24;
-	int pad28;
-	void (*callback)(void* self);
-} VOICE_FADE_STATE;
+typedef SOUND_VOICE VOICE_FADE_STATE;
 
 /* ADDRESS: GOLDTL 0x00422150 */
 /* ADDRESS: GOLDDE 0x0041f010 */
@@ -46,55 +34,59 @@ void sb_UpdateVoices(void)
 		}
 		do {
 			voiceState = (VOICE_FADE_STATE*) (sb_Voices + i * 0x30);
-			if (voiceState->ptr04 != 0) {
-				if (voiceState->flags14 & 0x10) {
-					*(int*) (voiceState->ptr04 + 0x3c) = now;
-					voiceState->ptr08 = now;
+			if (voiceState->sample != 0) {
+				if (voiceState->playback_flags & 0x10) {
+					*(int*) (voiceState->sample + 0x3c) = now;
+					voiceState->last_start_tick = now;
 				}
-				if (msx_GetSampleStatus(voiceState->obj) == 4) {
-					if (voiceState->flags14 & 3) {
-						if ((unsigned int) (now - voiceState->start10) < (unsigned int) sb_SampleFadeDuration) {
-							if (voiceState->flags14 & 1) {
+				if (msx_GetSampleStatus(voiceState->sample_handle) == 4) {
+					if (voiceState->playback_flags & 3) {
+						if ((unsigned int) (now - voiceState->fade_start_tick) < (unsigned int) sb_SampleFadeDuration) {
+							if (voiceState->playback_flags & 1) {
 								msx_SetSampleVolume(
-									voiceState->obj,
-									((float) (unsigned int) (now - voiceState->start10) /
-									 (unsigned int) sb_SampleFadeDuration * (unsigned int) voiceState->speed24)
+									voiceState->sample_handle,
+									((float) (unsigned int) (now - voiceState->fade_start_tick) /
+									 (unsigned int) sb_SampleFadeDuration * (unsigned int) voiceState->vol)
 								);
 							}
 							else {
 								msx_SetSampleVolume(
-									voiceState->obj,
-									((float) (unsigned int) (voiceState->start10 - now + sb_SampleFadeDuration) /
-									 (unsigned int) sb_SampleFadeDuration * (unsigned int) voiceState->speed24)
+									voiceState->sample_handle,
+									((float) (unsigned int) (voiceState->fade_start_tick - now +
+															 sb_SampleFadeDuration) /
+									 (unsigned int) sb_SampleFadeDuration * (unsigned int) voiceState->vol)
 								);
 							}
 						}
-						else if (voiceState->flags14 & 2) {
-							msx_EndSample(voiceState->obj);
-							value = voiceState->flags14 | 8;
-							*(volatile int*) &voiceState->flags14 = value;
-							voiceState->start10 = 0;
-							voiceState->flags14 = voiceState->flags14 & ~3;
+						else if (voiceState->playback_flags & 2) {
+							msx_EndSample(voiceState->sample_handle);
+							value = voiceState->playback_flags | 8;
+							*(volatile int*) &voiceState->playback_flags = value;
+							voiceState->fade_start_tick = 0;
+							voiceState->playback_flags = voiceState->playback_flags & ~3;
 						}
 						else {
-							msx_SetSampleVolume(voiceState->obj, voiceState->speed24);
-							voiceState->flags14 = voiceState->flags14 & ~3;
-							voiceState->start10 = 0;
+							msx_SetSampleVolume(voiceState->sample_handle, voiceState->vol);
+							voiceState->playback_flags = voiceState->playback_flags & ~3;
+							voiceState->fade_start_tick = 0;
 						}
 					}
 				}
-				else if (voiceState->limit18 != 0 && voiceState->count0c != 1 && (voiceState->flags14 & 0xe) == 0) {
-					if (voiceState->stamp1c != 0) {
-						if ((unsigned int) (voiceState->stamp1c + voiceState->limit18) <
+				else if (
+					voiceState->repeat_interval != 0 && voiceState->loop_count != 1 &&
+					(voiceState->playback_flags & 0xe) == 0
+				) {
+					if (voiceState->repeat_start_tick != 0) {
+						if ((unsigned int) (voiceState->repeat_start_tick + voiceState->repeat_interval) <
 							(unsigned int) (gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks)) {
-							if (voiceState->count0c != 0) {
-								voiceState->count0c--;
+							if (voiceState->loop_count != 0) {
+								voiceState->loop_count--;
 							}
-							sb_StartVoice(voiceState, 0, voiceState->limit18);
+							sb_StartVoice(voiceState, 0, voiceState->repeat_interval);
 						}
 					}
 					else {
-						voiceState->stamp1c = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
+						voiceState->repeat_start_tick = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
 					}
 				}
 				else if (voiceState->callback != 0) {
@@ -112,14 +104,14 @@ void sb_UpdateVoices(void)
 		if (sb_VoiceCount > 0) {
 			do {
 				voiceState = (VOICE_FADE_STATE*) (sb_Voices + i * 0x30);
-				if (voiceState->ptr04 != 0 && msx_GetSampleStatus(voiceState->obj) == 4) {
+				if (voiceState->sample != 0 && msx_GetSampleStatus(voiceState->sample_handle) == 4) {
 					value = 0;
 					now = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
-					if ((unsigned int) (now - voiceState->start10) < (unsigned int) sb_StopAllFadeDuration) {
+					if ((unsigned int) (now - voiceState->fade_start_tick) < (unsigned int) sb_StopAllFadeDuration) {
 						msx_SetSampleVolume(
-							voiceState->obj,
-							((float) (unsigned int) (now - voiceState->start10) /
-							 (unsigned int) sb_StopAllFadeDuration * (unsigned int) voiceState->speed24)
+							voiceState->sample_handle,
+							((float) (unsigned int) (now - voiceState->fade_start_tick) /
+							 (unsigned int) sb_StopAllFadeDuration * (unsigned int) voiceState->vol)
 						);
 					}
 					else {

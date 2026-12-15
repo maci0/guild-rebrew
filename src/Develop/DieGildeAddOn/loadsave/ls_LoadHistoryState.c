@@ -17,36 +17,36 @@ extern char hst_HistoryTextActive;
 /* ADDRESS: GOLDDE 0x0050e490 */
 int ls_LoadHistoryState(void* file)
 {
-	int v;
-	int i;
-	int k;
+	int savedRelativeOffset;
+	int entryIndex;
+	int pairIndex;
 
 	if (!ls_ReadVfsDataChecked(&(*(unsigned char*) &hst_HistoryTextActive), 1, 1, file)) {
 		return 0;
 	}
 	hst_LoadHistoryText();
-	if (!ls_ReadVfsDataChecked(&v, 4, 1, file)) {
+	if (!ls_ReadVfsDataChecked(&savedRelativeOffset, 4, 1, file)) {
 		return 0;
 	}
-	hst_HistoryTextCursor = hst_HistoryTextBase + v;
-	if (!ls_ReadVfsDataChecked(&v, 4, 1, file)) {
+	hst_HistoryTextCursor = hst_HistoryTextBase + savedRelativeOffset;
+	if (!ls_ReadVfsDataChecked(&savedRelativeOffset, 4, 1, file)) {
 		return 0;
 	}
-	hst_DueEventReadOffset = hst_DueEventStartOffset + v;
-	for (i = 0; i < 16; i++) {
-		if (!ls_ReadVfsDataChecked(&((unsigned char*) hst_EventHistoryFlags)[i], 1, 1, file)) {
+	hst_DueEventReadOffset = hst_DueEventStartOffset + savedRelativeOffset;
+	for (entryIndex = 0; entryIndex < 16; entryIndex++) {
+		if (!ls_ReadVfsDataChecked(&((unsigned char*) hst_EventHistoryFlags)[entryIndex], 1, 1, file)) {
 			return 0;
 		}
 	}
-	for (i = 0; i < 4; i++) {
-		if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[i].count, 4, 1, file)) {
+	for (entryIndex = 0; entryIndex < 4; entryIndex++) {
+		if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].count, 4, 1, file)) {
 			return 0;
 		}
-		for (k = 0; k < 8; k++) {
-			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[i].pairs[k].a, 4, 1, file)) {
+		for (pairIndex = 0; pairIndex < 8; pairIndex++) {
+			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].a, 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[i].pairs[k].b, 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].b, 4, 1, file)) {
 				return 0;
 			}
 		}

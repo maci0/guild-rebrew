@@ -15,8 +15,8 @@ typedef struct {
 
 /* SIZE 0x7c */
 typedef struct {
-	int handle;
-	unsigned int crc;
+	int sender_entity_id;
+	unsigned int save_header_crc;
 	char pad[0x74];
 } Hello;
 
@@ -38,65 +38,65 @@ void cm_StepCommandQueue(void);
 void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDE 0x005c55c0 */
-void ls_SaveNetworkGame(char* name, char* title)
+void ls_SaveNetworkGame(char* saveName, char* saveTitle)
 {
-	unsigned int crc;
-	Hello m;
-	char path[0x104];
-	char hdr[0xfc];
-	int i;
-	void* f;
-	int n;
+	unsigned int saveHeaderCrc;
+	Hello saveHello;
+	char networkSavePath[0x104];
+	char saveHeader[0xfc];
+	int peerIndex;
+	void* saveStream;
+	int receivedPeerCount;
 
-	crc = 0;
+	saveHeaderCrc = 0;
 	main_LoopFlags |= 0x20000;
-	for (i = 0; i < 8; i++) {
-		ls_NetSavePeerChecksums[i].id = -1;
+	for (peerIndex = 0; peerIndex < 8; peerIndex++) {
+		ls_NetSavePeerChecksums[peerIndex].id = -1;
 	}
 	if (gm_ClientModeFlags & 4) {
 		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
 		gm_PlayerCount = 0;
-		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
-				(((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6 ||
-				 ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 7)) {
+		for (peerIndex = 0; peerIndex < 768; peerIndex++) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[peerIndex].entity_index != 0xffff &&
+				(((ENTITY_RECORD*) gm_EntitySlotTable)[peerIndex].entity_state == 6 ||
+				 ((ENTITY_RECORD*) gm_EntitySlotTable)[peerIndex].entity_state == 7)) {
 				gm_PlayerCount++;
 			}
 		}
-		strcpy(ls_CurrentSaveTitle, title);
+		strcpy(ls_CurrentSaveTitle, saveTitle);
 		ls_SaveSlotIndex = (*(char*) &cm_SaveRequestSlot);
 		ls_LoadSavePreview("Gamedata/cities/standard.scr");
-		sprintf(path, "Gamedata\\network\\%s.SAV", name);
-		f = vfs_Tfopen(path, "wb", vfs_RootDir);
-		if (f != 0) {
-			ls_WriteSaveHeader(f, 5);
-			CloseVfsStream(f);
+		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
+		saveStream = vfs_Tfopen(networkSavePath, "wb", vfs_RootDir);
+		if (saveStream != 0) {
+			ls_WriteSaveHeader(saveStream, 5);
+			CloseVfsStream(saveStream);
 		}
-		f = vfs_Tfopen(path, "rb", vfs_RootDir);
-		if (f != 0) {
-			ls_LoadSavegameHeader(f, hdr);
-			crc = vfs_CalcCrc32((unsigned char*) hdr, 0x78);
-			CloseVfsStream(f);
+		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
+		if (saveStream != 0) {
+			ls_LoadSavegameHeader(saveStream, saveHeader);
+			saveHeaderCrc = vfs_CalcCrc32((unsigned char*) saveHeader, 0x78);
+			CloseVfsStream(saveStream);
 		}
-		memset(&m, 0, sizeof(m));
-		m.handle = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-		m.crc = crc;
-		cm_RequestSysMessage(0x10, &m);
-		n = 0;
-		while (n < gm_PlayerCount) {
-			n = 0;
-			for (i = 0; i < 8; i++) {
-				if (ls_NetSavePeerChecksums[i].id != -1) {
-					n++;
+		memset(&saveHello, 0, sizeof(saveHello));
+		saveHello.sender_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+		saveHello.save_header_crc = saveHeaderCrc;
+		cm_RequestSysMessage(0x10, &saveHello);
+		receivedPeerCount = 0;
+		while (receivedPeerCount < gm_PlayerCount) {
+			receivedPeerCount = 0;
+			for (peerIndex = 0; peerIndex < 8; peerIndex++) {
+				if (ls_NetSavePeerChecksums[peerIndex].id != -1) {
+					receivedPeerCount++;
 				}
 			}
 			cm_StepCommandQueue();
 		}
 		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
-		sprintf(path, "Gamedata\\network\\%s.SRV", name);
-		ls_SaveGame(path, title, 6);
-		sprintf(path, "Gamedata\\network\\%s.SAV", name);
-		ls_SaveGame(path, title, 5);
+		sprintf(networkSavePath, "Gamedata\\network\\%s.SRV", saveName);
+		ls_SaveGame(networkSavePath, saveTitle, 6);
+		sprintf(networkSavePath, "Gamedata\\network\\%s.SAV", saveName);
+		ls_SaveGame(networkSavePath, saveTitle, 5);
 		d2_ShowStatusBanner(str_empty);
 	}
 }

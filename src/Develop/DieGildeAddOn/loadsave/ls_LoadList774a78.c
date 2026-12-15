@@ -11,27 +11,27 @@ char* m_alloc(int, char*);
 /* ADDRESS: GOLDDE 0x005969f0 */
 int ls_LoadList774a78(void* fh)
 {
-	int count;
-	int i;
-	char* e;
-	int k;
+	int listEntryCount;
+	int allocatedEntryIndex;
+	char* listEntry;
+	int settingIndex;
 
 	ls_FreeList774a78();
-	if (ls_ReadVfsDataChecked(&count, 4, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(&listEntryCount, 4, 1, fh) == 0) {
 		return 0;
 	}
-	for (i = 0; i < count; i++) {
-		char* p;
-		int n;
+	for (allocatedEntryIndex = 0; allocatedEntryIndex < listEntryCount; allocatedEntryIndex++) {
+		char* newEntry;
+		int blockFillByteCount;
 
-		p = m_alloc(0x4c, s_6ab408);
-		if (p == 0) {
+		newEntry = m_alloc(0x4c, s_6ab408);
+		if (newEntry == 0) {
 			goto fail;
 		}
-		n = 0x4c;
+		blockFillByteCount = 0x4c;
 		__asm {
-			mov edi, p
-			mov ebx, n
+			mov edi, newEntry
+			mov ebx, blockFillByteCount
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -46,27 +46,27 @@ int ls_LoadList774a78(void* fh)
 			add ecx, ebx
 			rep stosb
 		}
-		*(int*) p = -1;
+		*(int*) newEntry = -1;
 		if (hp_ProdEntryList != 0) {
-			*(char**) (p + 0x48) = (char*) hp_ProdEntryList;
+			*(char**) (newEntry + 0x48) = (char*) hp_ProdEntryList;
 		}
-		hp_ProdEntryList = (HP_PROD_ENTRY*) p;
+		hp_ProdEntryList = (HP_PROD_ENTRY*) newEntry;
 	}
-	for (e = (char*) hp_ProdEntryList; e != 0; e = *(char**) (e + 0x48)) {
-		if (ls_ReadVfsDataChecked(e, 4, 1, fh) == 0) {
+	for (listEntry = (char*) hp_ProdEntryList; listEntry != 0; listEntry = *(char**) (listEntry + 0x48)) {
+		if (ls_ReadVfsDataChecked(listEntry, 4, 1, fh) == 0) {
 			goto fail;
 		}
-		if (ls_ReadVfsDataChecked(e + 4, 4, 1, fh) == 0) {
+		if (ls_ReadVfsDataChecked(listEntry + 4, 4, 1, fh) == 0) {
 			goto fail;
 		}
-		if (ls_ReadVfsDataChecked(e + 0x44, 4, 1, fh) == 0) {
+		if (ls_ReadVfsDataChecked(listEntry + 0x44, 4, 1, fh) == 0) {
 			goto fail;
 		}
-		for (k = 0; k < 7; k++) {
-			if (ls_ReadVfsDataChecked(e + 0xc + k * 8, 4, 1, fh) == 0) {
+		for (settingIndex = 0; settingIndex < 7; settingIndex++) {
+			if (ls_ReadVfsDataChecked(listEntry + 0xc + settingIndex * 8, 4, 1, fh) == 0) {
 				goto fail;
 			}
-			if (ls_ReadVfsDataChecked(e + 0x10 + k * 8, 1, 1, fh) == 0) {
+			if (ls_ReadVfsDataChecked(listEntry + 0x10 + settingIndex * 8, 1, 1, fh) == 0) {
 				goto fail;
 			}
 		}

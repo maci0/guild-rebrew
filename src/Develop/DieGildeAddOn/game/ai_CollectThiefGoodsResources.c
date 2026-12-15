@@ -2,47 +2,47 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
-	int id;
+	int goods_id;
 	int f04;
-	char* ent;
-	char* obj;
+	char* building;
+	char* container;
 	int f10;
 	int f14;
 	int f18;
-	float f1c;
-	float f20;
-	int f24;
-	int f28;
-	int f2c;
-	int f30;
-	int f34;
-	int f38;
+	float unit_price;
+	float unit_margin;
+	int allocated_quantity;
+	int building_stock;
+	int building_capacity;
+	int rank_index;
+	int planned_quantity;
+	int container_stock;
 	int f3c;
 } AI_THIEF_BUY_ENTRY;
 /* SIZE 0x40 */
 
 typedef struct {
-	int id;
+	int goods_id;
 	int f04;
 	int f08;
 	int f0c;
 	int f10;
-	char* ent;
-	char* obj;
+	char* building;
+	char* container;
 	int f1c;
 	int f20;
 	int f24;
 	int f28;
 	int f2c;
 	int f30;
-	float f34;
-	int f38;
-	int f3c;
-	int f40;
+	float unit_margin;
+	int allocated_quantity;
+	int building_stock;
+	int building_capacity;
 	int f44;
-	int f48;
-	int f4c;
-	int f50;
+	int rank_index;
+	int planned_quantity;
+	int container_quantity;
 	int f54;
 } AI_THIEF_SELL_ENTRY;
 /* SIZE 0x58 */
@@ -128,8 +128,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						f0 = f0 - f1;
 						idx = 0;
 						while (idx < ai_ResourceCount) {
-							if (pa[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-								if (idx < ai_ResourceCount && f0 < pa[idx].f20) {
+							if (pa[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
+								if (idx < ai_ResourceCount && f0 < pa[idx].unit_margin) {
 									goto label_485b77;
 								}
 								break;
@@ -139,22 +139,23 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						if (idx >= 0x80) {
 							goto label_485b77;
 						}
-						pa[idx].f20 = f0;
-						pa[idx].id = ((OBJECT_INSTANCE*) slot)->type.u16;
-						pa[idx].ent = (char*) ent;
+						pa[idx].unit_margin = f0;
+						pa[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
+						pa[idx].building = (char*) ent;
 						pa[idx].f04 = -1;
-						pa[idx].obj = cont;
+						pa[idx].container = cont;
 						pa[idx].f10 = 0;
 						pa[idx].f14 = 0;
 						pa[idx].f18 = 0;
-						pa[idx].f1c = f1;
-						pa[idx].f24 = 0;
-						pa[idx].f30 = 0x81;
+						pa[idx].unit_price = f1;
+						pa[idx].allocated_quantity = 0;
+						pa[idx].rank_index = 0x81;
 						pa[idx].f3c = 0x80;
-						pa[idx].f28 = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
-						pa[idx].f2c = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
-						pa[idx].f34 = 0;
-						pa[idx].f38 = gm_GetMsgObjektField((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
+						pa[idx].building_stock = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
+						pa[idx].building_capacity =
+							gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
+						pa[idx].planned_quantity = 0;
+						pa[idx].container_stock = gm_GetMsgObjektField((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
 						if (idx == ai_ResourceCount) {
 							ai_ResourceCount++;
 						}
@@ -182,8 +183,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 							f1 = f1 - f0;
 							idx = 0;
 							while (idx < ai_ProductionGoodsCount) {
-								if (pb[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-									if (idx < ai_ProductionGoodsCount && f1 < pb[idx].f34) {
+								if (pb[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
+									if (idx < ai_ProductionGoodsCount && f1 < pb[idx].unit_margin) {
 										goto label_485d61;
 									}
 									break;
@@ -197,23 +198,25 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 								idx++;
 							}
 							if (ai_ProductionGoodsCount < 0x20) {
-								pb[idx].id = ((OBJECT_INSTANCE*) slot)->type.u16;
+								pb[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
 								pb[idx].f04 = -1;
 								pb[idx].f08 = -1;
 								pb[idx].f0c = -1;
 								pb[idx].f10 = -1;
-								pb[idx].f34 = f1;
-								pb[idx].ent = (char*) ent;
-								pb[idx].obj = cont2;
+								pb[idx].unit_margin = f1;
+								pb[idx].building = (char*) ent;
+								pb[idx].container = cont2;
 								pb[idx].f44 = 0;
 								pb[idx].f24 = 0;
-								pb[idx].f38 = 0;
-								pb[idx].f48 = 0x21;
+								pb[idx].allocated_quantity = 0;
+								pb[idx].rank_index = 0x21;
 								pb[idx].f54 = 0x100;
-								pb[idx].f3c = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
-								pb[idx].f40 = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
-								pb[idx].f4c = 0;
-								pb[idx].f50 =
+								pb[idx].building_stock =
+									gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
+								pb[idx].building_capacity =
+									gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
+								pb[idx].planned_quantity = 0;
+								pb[idx].container_quantity =
 									gm_eval_SlotVoll((int) cont2, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
 								if (idx == ai_ProductionGoodsCount) {
 									ai_ProductionGoodsCount++;
@@ -261,8 +264,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				f0 = f0 - f1;
 				idx = 0;
 				while (idx < ai_ResourceCount) {
-					if (pa[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-						if (idx < ai_ResourceCount && f0 < pa[idx].f20) {
+					if (pa[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
+						if (idx < ai_ResourceCount && f0 < pa[idx].unit_margin) {
 							goto label_485f7e;
 						}
 						break;
@@ -272,22 +275,22 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				if (idx >= 0x80) {
 					goto label_485f7e;
 				}
-				pa[idx].f20 = f0;
-				pa[idx].ent = rec;
-				pa[idx].id = ((OBJECT_INSTANCE*) slot)->type.u16;
+				pa[idx].unit_margin = f0;
+				pa[idx].building = rec;
+				pa[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
 				pa[idx].f04 = -1;
-				pa[idx].obj = cont;
+				pa[idx].container = cont;
 				pa[idx].f10 = 0;
 				pa[idx].f14 = 0;
 				pa[idx].f18 = 0;
-				pa[idx].f1c = f1;
-				pa[idx].f24 = 0;
-				pa[idx].f30 = 0x81;
+				pa[idx].unit_price = f1;
+				pa[idx].allocated_quantity = 0;
+				pa[idx].rank_index = 0x81;
 				pa[idx].f3c = 0;
-				pa[idx].f28 = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
-				pa[idx].f2c = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
-				pa[idx].f34 = 0;
-				pa[idx].f38 = gm_GetMsgObjektField((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
+				pa[idx].building_stock = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
+				pa[idx].building_capacity = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
+				pa[idx].planned_quantity = 0;
+				pa[idx].container_stock = gm_GetMsgObjektField((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
 				if (idx == ai_ResourceCount) {
 					ai_ResourceCount++;
 				}
@@ -316,38 +319,39 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	while (idx < ai_ResourceCount) {
 		k = ai_ProductionGoodsCount;
 		for (j = 0; j < k; j++) {
-			if (((AI_THIEF_BUY_ENTRY*) q)->id == pb[j].id) {
+			if (((AI_THIEF_BUY_ENTRY*) q)->goods_id == pb[j].goods_id) {
 				break;
 			}
 		}
 		if (j >= k) {
-			obj = gm_FindCityItemHolder(((AI_THIEF_BUY_ENTRY*) q)->id);
+			obj = gm_FindCityItemHolder(((AI_THIEF_BUY_ENTRY*) q)->goods_id);
 			if (obj) {
-				f0 = eval_ObjektPreis2Credits(((AI_THIEF_BUY_ENTRY*) q)->id, 100);
-				f1 = gm_GetSeasonPrice(((AI_THIEF_BUY_ENTRY*) q)->id, gm_ActiveTownIndex) - f0;
+				f0 = eval_ObjektPreis2Credits(((AI_THIEF_BUY_ENTRY*) q)->goods_id, 100);
+				f1 = gm_GetSeasonPrice(((AI_THIEF_BUY_ENTRY*) q)->goods_id, gm_ActiveTownIndex) - f0;
 				if (ai_ProductionGoodsCount < 0x20) {
-					pb[k].id = ((AI_THIEF_BUY_ENTRY*) q)->id;
+					pb[k].goods_id = ((AI_THIEF_BUY_ENTRY*) q)->goods_id;
 					pb[k].f04 = -1;
 					pb[k].f08 = -1;
 					pb[k].f0c = -1;
 					pb[k].f10 = -1;
-					pb[k].ent = (char*) gm_MarketEntity;
-					pb[k].obj = obj;
+					pb[k].building = (char*) gm_MarketEntity;
+					pb[k].container = obj;
 					pb[k].f44 = 0;
 					pb[k].f24 = 0;
-					pb[k].f34 = f1;
-					pb[k].f38 = 0;
-					pb[k].f48 = 0x21;
+					pb[k].unit_margin = f1;
+					pb[k].allocated_quantity = 0;
+					pb[k].rank_index = 0x21;
 					pb[k].f54 = 0;
-					pb[k].f3c = gm_GetMsgObjektField(building, ((AI_THIEF_BUY_ENTRY*) q)->id);
-					pb[k].f40 = gm_eval_SlotVoll(building, ((AI_THIEF_BUY_ENTRY*) q)->id, 1000000);
-					pb[k].f4c = 0;
-					pb[k].f50 = gm_eval_SlotVoll((int) obj, ((AI_THIEF_BUY_ENTRY*) q)->id, 1000000);
+					pb[k].building_stock = gm_GetMsgObjektField(building, ((AI_THIEF_BUY_ENTRY*) q)->goods_id);
+					pb[k].building_capacity = gm_eval_SlotVoll(building, ((AI_THIEF_BUY_ENTRY*) q)->goods_id, 1000000);
+					pb[k].planned_quantity = 0;
+					pb[k].container_quantity =
+						gm_eval_SlotVoll((int) obj, ((AI_THIEF_BUY_ENTRY*) q)->goods_id, 1000000);
 					ai_ProductionGoodsCount++;
 				}
 			}
 			else {
-				*(int*) &((AI_THIEF_BUY_ENTRY*) q)->f20 = 0xc9742400u;
+				*(int*) &((AI_THIEF_BUY_ENTRY*) q)->unit_margin = 0xc9742400u;
 			}
 		}
 		idx++;
@@ -381,28 +385,28 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					continue;
 				}
 				for (j = 0; j < cnt; j++) {
-					if (pb[j].id == (sid & 0xffff)) {
-						pb[j].f38 += rb.vals[i];
+					if (pb[j].goods_id == (sid & 0xffff)) {
+						pb[j].allocated_quantity += rb.vals[i];
 					}
 				}
 				k = ai_ResourceCount;
 				for (j = 0; j < k; j++) {
-					if (pa[j].id == (sid & 0xffff)) {
-						pa[j].f24 += rb.vals[i];
+					if (pa[j].goods_id == (sid & 0xffff)) {
+						pa[j].allocated_quantity += rb.vals[i];
 					}
 				}
 			}
 			for (q = rec + 0xd6, obj = rec + 0xdc, j = 3; j; j--, q += 2, obj += 4) {
 				if (*(unsigned short*) q) {
 					for (i = 0; i < cnt; i++) {
-						if (pb[i].id == *(unsigned short*) q) {
-							pb[i].f38 += *(int*) obj;
+						if (pb[i].goods_id == *(unsigned short*) q) {
+							pb[i].allocated_quantity += *(int*) obj;
 						}
 					}
 					t = ai_ResourceCount;
 					for (i = 0; i < t; i++) {
-						if (pa[i].id == *(unsigned short*) q) {
-							pa[i].f24 += *(int*) obj;
+						if (pa[i].goods_id == *(unsigned short*) q) {
+							pa[i].allocated_quantity += *(int*) obj;
 						}
 					}
 				}
@@ -414,37 +418,37 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	for (i = 0; i < cnt; i++) {
 		k = ai_ProductionGoodsCount;
 		for (j = 0; j < k; j++) {
-			if (pa[i].id != pb[j].id) {
+			if (pa[i].goods_id != pb[j].goods_id) {
 				continue;
 			}
-			t = pa[i].f2c;
-			if (!(t < pb[j].f50)) {
-				t = pb[j].f50;
+			t = pa[i].building_capacity;
+			if (!(t < pb[j].container_quantity)) {
+				t = pb[j].container_quantity;
 			}
-			pa[i].f34 = t;
+			pa[i].planned_quantity = t;
 			fa = (float) t;
-			fb = (float) (actor->f_1b8 / 4) / pa[i].f1c;
+			fb = (float) (actor->f_1b8 / 4) / pa[i].unit_price;
 			if (!(fa < fb)) {
 				fa = fb;
 			}
-			pa[i].f34 = fa;
+			pa[i].planned_quantity = fa;
 		}
 	}
 	cnt = ai_ProductionGoodsCount;
 	for (i = 0; i < cnt; i++) {
-		t = pb[i].f50;
-		if (!(t < pb[i].f3c)) {
-			t = pb[i].f3c;
+		t = pb[i].container_quantity;
+		if (!(t < pb[i].building_stock)) {
+			t = pb[i].building_stock;
 		}
-		pb[i].f4c = t;
+		pb[i].planned_quantity = t;
 	}
 	cnt = ai_ResourceCount;
 	q = (char*) pa;
 	for (i = 0; i < cnt; i++) {
 		obj = q;
 		for (j = i; j < ai_ResourceCount; j++) {
-			if ((float) ((AI_THIEF_BUY_ENTRY*) q)->f34 * ((AI_THIEF_BUY_ENTRY*) q)->f20 <
-				(float) ((AI_THIEF_BUY_ENTRY*) obj)->f34 * ((AI_THIEF_BUY_ENTRY*) obj)->f20) {
+			if ((float) ((AI_THIEF_BUY_ENTRY*) q)->planned_quantity * ((AI_THIEF_BUY_ENTRY*) q)->unit_margin <
+				(float) ((AI_THIEF_BUY_ENTRY*) obj)->planned_quantity * ((AI_THIEF_BUY_ENTRY*) obj)->unit_margin) {
 				ta = *(AI_THIEF_BUY_ENTRY*) q;
 				*(AI_THIEF_BUY_ENTRY*) q = *(AI_THIEF_BUY_ENTRY*) obj;
 				*(AI_THIEF_BUY_ENTRY*) obj = ta;
@@ -458,8 +462,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	for (i = 0; i < cnt; i++) {
 		obj = q;
 		for (j = i; j < cnt; j++) {
-			if ((float) ((AI_THIEF_SELL_ENTRY*) q)->f4c * ((AI_THIEF_SELL_ENTRY*) q)->f34 <
-				(float) ((AI_THIEF_SELL_ENTRY*) obj)->f4c * ((AI_THIEF_SELL_ENTRY*) obj)->f34) {
+			if ((float) ((AI_THIEF_SELL_ENTRY*) q)->planned_quantity * ((AI_THIEF_SELL_ENTRY*) q)->unit_margin <
+				(float) ((AI_THIEF_SELL_ENTRY*) obj)->planned_quantity * ((AI_THIEF_SELL_ENTRY*) obj)->unit_margin) {
 				tb = *(AI_THIEF_SELL_ENTRY*) q;
 				*(AI_THIEF_SELL_ENTRY*) q = *(AI_THIEF_SELL_ENTRY*) obj;
 				*(AI_THIEF_SELL_ENTRY*) obj = tb;
@@ -470,11 +474,11 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	}
 	cnt = ai_ProductionGoodsCount;
 	for (i = 0; i < cnt; i++) {
-		pb[i].f48 = i;
+		pb[i].rank_index = i;
 	}
 	cnt = ai_ResourceCount;
 	for (i = 0; i < cnt; i++) {
-		pa[i].f30 = i;
+		pa[i].rank_index = i;
 	}
 	return;
 }

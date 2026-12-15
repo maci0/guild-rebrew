@@ -1255,6 +1255,19 @@ seed_params = [
 
 [records.cm_alloc_spieler_cmd.field_records]
 
+[records.cm_alloc_spieler_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "player_type"
+"0x15" = "mother_id"
+"0x19" = "father_id"
+"0x1d" = "parent_id"
+"0x1f" = "location_id"
+"0x23" = "stat_a"
+"0x24" = "stat_b"
+"0x25" = "flags"
+"0x26" = "random_seed"
+
+
 # Inferred command view: cm_ExModifyHealth reads the payload written by cm_RequestModifyHealth.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_modify_health_cmd]
@@ -1300,6 +1313,12 @@ seed_params = ["cm_ExModifyEntityLevel:0"]
 
 [records.cm_modify_entity_level_cmd.field_records]
 
+[records.cm_modify_entity_level_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "stat_index"
+"0x18" = "stat_delta"
+
+
 # Inferred command view: cm_ExReduceLifespan reads the payload written by cm_RequestReduceLifespan.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_reduce_lifespan_cmd]
@@ -1315,6 +1334,12 @@ seed_params = ["cm_ExReduceLifespan:0"]
 
 [records.cm_reduce_lifespan_cmd.field_records]
 
+[records.cm_reduce_lifespan_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "amount"
+"0x18" = "flag"
+
+
 # Inferred command view: cm_ExUpdateResidenceDecor reads the payload written by cm_RequestUpdateResidenceDecor.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_update_residence_decor_cmd]
@@ -1329,6 +1354,10 @@ producer_functions = []
 seed_params = ["cm_ExUpdateResidenceDecor:0"]
 
 [records.cm_update_residence_decor_cmd.field_records]
+
+[records.cm_update_residence_decor_cmd.field_names]
+"0x10" = "entity_id"
+
 
 # Inferred command view: cm_ExAssignResidence reads the payload written by cm_RequestSetWohnsitz.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
@@ -1405,6 +1434,11 @@ seed_params = ["cm_ExLinkEvidence:0"]
 
 [records.cm_link_evidence_cmd.field_records]
 
+[records.cm_link_evidence_cmd.field_names]
+"0x10" = "key"
+"0x14" = "owner_id"
+
+
 # Inferred command view: cm_ExBlockCharacter reads the payload written by cm_SendBlockCharacter.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_block_character_cmd]
@@ -1420,6 +1454,12 @@ seed_params = ["cm_ExBlockCharacter:0"]
 
 [records.cm_block_character_cmd.field_records]
 
+[records.cm_block_character_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "stamina_delta"
+"0x18" = "vacate_offices"
+
+
 # Inferred command view: cm_ExCancelCharacterActions reads the payload written by cm_SendCancelCharacterActions.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_cancel_character_actions_cmd]
@@ -1434,6 +1474,10 @@ producer_functions = []
 seed_params = ["cm_ExCancelCharacterActions:0"]
 
 [records.cm_cancel_character_actions_cmd.field_records]
+
+[records.cm_cancel_character_actions_cmd.field_names]
+"0x10" = "character_id"
+
 
 # Common envelope only. Type-selected payloads at +0x58 remain separate views.
 # Send sites stamp game time at +0x28..+0x35, type at +4, entity ids at +8/+0xc.

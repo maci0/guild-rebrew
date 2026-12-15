@@ -9,14 +9,14 @@
 /* ADDRESS: GOLD 0x004c90d0 */
 /* ADDRESS: GOLDTL 0x004c9c70 */
 /* ADDRESS: GOLDDE 0x004b7450 */
-int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* cmd, char* response)
+int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* command, char* response)
 {
 	int index;
 
-	index = gs_AllocEvidenceSlot(cmd->f_14, cmd->f_10);
+	index = gs_AllocEvidenceSlot(command->owner_id, command->key);
 	if (index > -1) {
-		cm_CrimeEvidenceLinks[index].owner = cmd->f_14;
-		cm_CrimeEvidenceLinks[index].key = cmd->f_10;
+		cm_CrimeEvidenceLinks[index].owner = command->owner_id;
+		cm_CrimeEvidenceLinks[index].key = command->key;
 	}
 	if (response != 0) {
 		*response = 1;

@@ -18,13 +18,13 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x004ba690 */
 int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
 {
-	char* target;
+	char* target_entity;
 
-	target = gm_LookupEntityRecordIn32SlotTable(request->f_10);
-	if (target != 0) {
-		d3_ScheduleActionTimer(target, request->f_14, 0);
-		((ENTITY_SLOT*) target)->f_24 -= request->f_14;
-		target[8] = request->f_18;
+	target_entity = gm_LookupEntityRecordIn32SlotTable(request->entity_id);
+	if (target_entity != 0) {
+		d3_ScheduleActionTimer(target_entity, request->amount, 0);
+		((ENTITY_SLOT*) target_entity)->f_24 -= request->amount;
+		target_entity[8] = request->flag;
 	}
 	if (output != 0) {
 		((CM_COMMAND_REPLY*) output)->code = 1;

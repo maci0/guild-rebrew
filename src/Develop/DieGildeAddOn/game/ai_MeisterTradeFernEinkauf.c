@@ -11,11 +11,11 @@ extern float g_100b0e0;
 extern int g_100b0f4, ai_TradeCartCount, ai_ResourceCount, ai_ProductionGoodsCount;
 extern void* ai_TradeCartList[16];
 typedef struct {
-	int x0;
+	int goods_count;
 	int n;
 	int x8[16];
-	unsigned short x48[16];
-	int x68[16];
+	unsigned short goods_ids[16];
+	int goods_quantities[16];
 	int xa8;
 	int xac;
 	int xb0;
@@ -149,13 +149,13 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 		}
 		gm_CalcEntityInventoryStats(ent, &st);
 		cargo = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
-		for (i = 0, pPtr = (char*) st.x48; i < st.x0; i++, pPtr += 2) {
+		for (i = 0, pPtr = (char*) st.goods_ids; i < st.goods_count; i++, pPtr += 2) {
 			if (*(unsigned short*) pPtr != 0) {
 				sprintf(
 					line,
 					(char*) FERN_STOCK_FORMAT,
 					meister->home_building.s32 + 5,
-					st.x68[i],
+					st.goods_quantities[i],
 					*(unsigned short*) pPtr * 0x41 + 1 + lpObjektePROT
 				);
 				tmp = 0;
@@ -164,12 +164,12 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 						tmp = currency;
 					}
 				}
-				if (st.x68[i] != 0) {
+				if (st.goods_quantities[i] != 0) {
 					sprintf(
 						line,
 						(char*) FERN_SELL_FORMAT,
 						meister->home_building.s32 + 5,
-						st.x68[i],
+						st.goods_quantities[i],
 						*(unsigned short*) pPtr * 0x41 + 1 + lpObjektePROT
 					);
 					tmp = gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex);
@@ -179,7 +179,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 						-1,
 						cargo->entity_id.s32,
 						*(unsigned short*) pPtr,
-						st.x68[i],
+						st.goods_quantities[i],
 						gm_ActiveTownIndex,
 						(double) tmp
 					);
@@ -187,13 +187,13 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 						-1,
 						cargo->entity_id.s32,
 						*(unsigned short*) pPtr,
-						st.x68[i],
+						st.goods_quantities[i],
 						gm_ActiveTownIndex,
 						gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex)
 					);
 					meister->f_1b8 = (gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex) + meister->f_1b8);
 					*(unsigned short*) pPtr = 0;
-					st.x68[i] = 0;
+					st.goods_quantities[i] = 0;
 				}
 			}
 		}
@@ -299,8 +299,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 				}
 				if (m.slots[3] == *(int*) (*(int*) (pPtr - 0x38) + 1) && *(int*) pPtr != 0) {
 					tmp = gm_GetStorageSlotCapacity((char*) cargo, *(int*) (pPtr - 0x4c));
-					for (j = 0; j < st.x0; j++) {
-						if (st.x48[j] != 0) {
+					for (j = 0; j < st.goods_count; j++) {
+						if (st.goods_ids[j] != 0) {
 							continue;
 						}
 						sprintf(
@@ -325,7 +325,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 						m.ids[k] = (unsigned short) currency;
 						m.slots[k] = *(int*) (*(int*) (pPtr - 0x38) + 1);
 						k++;
-						st.x48[j] = (unsigned short) currency;
+						st.goods_ids[j] = (unsigned short) currency;
 					}
 				}
 				i++;

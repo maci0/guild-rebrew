@@ -3,29 +3,29 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x0050d8e0 */
-int ls_LoadGameMatrices(void* x)
+int ls_LoadGameMatrices(void* stream)
 {
-	int n;
-	int i;
-	int j;
+	int matrixExtent;
+	int columnIndex;
+	int rowIndex;
 
 	if (ls_SaveVersion < 0x1003a) {
-		n = 0x100;
+		matrixExtent = 0x100;
 	}
 	else {
-		n = ls_SaveVersion < 0x10042 ? 0x200 : 0x300;
+		matrixExtent = ls_SaveVersion < 0x10042 ? 0x200 : 0x300;
 	}
-	for (j = 0; j < n; j++) {
-		for (i = 0; i < n; i++) {
-			if (ls_ReadVfsDataChecked(&gm_EntityRelationMatrix[j][i], 1, 1, x) == 0) {
+	for (rowIndex = 0; rowIndex < matrixExtent; rowIndex++) {
+		for (columnIndex = 0; columnIndex < matrixExtent; columnIndex++) {
+			if (ls_ReadVfsDataChecked(&gm_EntityRelationMatrix[rowIndex][columnIndex], 1, 1, stream) == 0) {
 				return 0;
 			}
 		}
 	}
 	if (ls_SaveVersion >= 0x10036) {
-		for (j = 0; j < n; j++) {
-			for (i = 0; i < n; i++) {
-				if (ls_ReadVfsDataChecked(&gm_RelationDeltaMatrix[j][i], 1, 1, x) == 0) {
+		for (rowIndex = 0; rowIndex < matrixExtent; rowIndex++) {
+			for (columnIndex = 0; columnIndex < matrixExtent; columnIndex++) {
+				if (ls_ReadVfsDataChecked(&gm_RelationDeltaMatrix[rowIndex][columnIndex], 1, 1, stream) == 0) {
 					return 0;
 				}
 			}

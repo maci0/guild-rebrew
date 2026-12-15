@@ -21,22 +21,24 @@ Voice* sb_AllocVoice(void)
 	}
 	if (((Voice*) sb_Voices) != 0) {
 		for (i = 0; i < sb_VoiceCount; i++) {
-			if (msx_GetSampleStatus(((Voice*) sb_Voices)[i].h) != 4 && (((Voice*) sb_Voices)[i].flags & 0x10) == 0) {
+			if (msx_GetSampleStatus(((Voice*) sb_Voices)[i].sample_handle) != 4 &&
+				(((Voice*) sb_Voices)[i].playback_flags & 0x10) == 0) {
 				best = &((Voice*) sb_Voices)[i++];
 				break;
 			}
 		}
 		if (best != 0) {
 			for (; i < sb_VoiceCount; i++) {
-				if (((Voice*) sb_Voices)[i].prio < best->prio && msx_GetSampleStatus(((Voice*) sb_Voices)[i].h) != 4 &&
-					(((Voice*) sb_Voices)[i].flags & 0x10) == 0) {
+				if (((Voice*) sb_Voices)[i].last_start_tick < best->last_start_tick &&
+					msx_GetSampleStatus(((Voice*) sb_Voices)[i].sample_handle) != 4 &&
+					(((Voice*) sb_Voices)[i].playback_flags & 0x10) == 0) {
 					best = &((Voice*) sb_Voices)[i];
 				}
 			}
-			msx_InitSample(best->h);
-			best->flags = 0;
-			best->f18 = 0;
-			best->loop = 1;
+			msx_InitSample(best->sample_handle);
+			best->playback_flags = 0;
+			best->repeat_interval = 0;
+			best->loop_count = 1;
 		}
 	}
 	return best;
