@@ -1,6 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-__declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char *, const char *, int, const char *);
-__declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(const char *, const char *, const char *, char *, unsigned int, const char *);
+__declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char*, const char*, int, const char*);
+__declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(
+	const char*,
+	const char*,
+	const char*,
+	char*,
+	unsigned int,
+	const char*
+);
 
 extern char str_Augsburg[9];
 extern char str_Game[5];
@@ -8,76 +15,76 @@ extern char str_Gfx[4];
 extern char str_Sound[6];
 extern char str_cur_res[8];
 #if defined(REBREW_GOLDDE)
-#define INI_CFG(off)  (0x71f780 + (off))
-#define INI_KEY(off)  ((char *)(0x656b34 + (off)))
+#define INI_CFG(off) (0x71f780 + (off))
+#define INI_KEY(off) ((char*) (0x656b34 + (off)))
 #define INI_PATH io_GameIniPath
-#define INI_ARR(off)  (0x78a320 + (off))
+#define INI_ARR(off) (0x78a320 + (off))
 #define INI_SEC_GFX str_Gfx
 #define INI_SEC_SND str_Sound
 #define INI_SEC_GAME str_Game
 #define INI_KEY_RES str_cur_res
 #define INI_DEF_STR str_Augsburg
 #else
-#define INI_CFG(off)  (0x776660 + (off))
-#define INI_KEY(off)  ((char *)(0x6ad02c + (off)))
-#define INI_PATH      g_7e22c0
-#define INI_ARR(off)  (0x7e1fa0 + (off))
-#define INI_SEC_GFX   g_6a471c
-#define INI_SEC_SND   g_6a4710
+#define INI_CFG(off) (0x776660 + (off))
+#define INI_KEY(off) ((char*) (0x6ad02c + (off)))
+#define INI_PATH g_7e22c0
+#define INI_ARR(off) (0x7e1fa0 + (off))
+#define INI_SEC_GFX g_6a471c
+#define INI_SEC_SND g_6a4710
 #define INI_SEC_GAME g_6a81bc
-#define INI_KEY_RES   g_6a4654
-#define INI_DEF_STR   g_6a463c
+#define INI_KEY_RES g_6a4654
+#define INI_DEF_STR g_6a463c
 #endif
 
 #if defined(REBREW_GOLDDE)
-#define g_776665 (*(unsigned char *)INI_CFG(0x05))
-#define g_776664 (*(unsigned char *)INI_CFG(0x04))
-#define g_776666 (*(unsigned char *)INI_CFG(0x06))
-#define g_776667 (*(unsigned char *)INI_CFG(0x07))
-#define g_776668 (*(unsigned char *)INI_CFG(0x08))
-#define g_776669 (*(unsigned char *)INI_CFG(0x09))
-#define g_77666a (*(unsigned char *)INI_CFG(0x0a))
-#define g_77666b (*(unsigned char *)INI_CFG(0x0b))
-#define g_77666c (*(unsigned char *)INI_CFG(0x0c))
-#define g_776670 (*(float *)INI_CFG(0x10))
-#define g_776674 (*(float *)INI_CFG(0x14))
-#define g_776678 (*(float *)INI_CFG(0x18))
-#define g_77667c (*(float *)INI_CFG(0x1c))
-#define g_776680 (*(float *)INI_CFG(0x20))
-#define g_776684 (*(float *)INI_CFG(0x24))
-#define g_776688 (*(float *)INI_CFG(0x28))
-#define g_77668c (*(float *)INI_CFG(0x2c))
-#define g_776690 (*(float *)INI_CFG(0x30))
-#define g_776694 (*(float *)INI_CFG(0x34))
-#define g_776698 (*(float *)INI_CFG(0x38))
-#define g_77669c (*(float *)INI_CFG(0x3c))
-#define g_776660 (*(unsigned char *)INI_CFG(0x00))
-#define g_7766a0 (*(unsigned char *)INI_CFG(0x40))
-#define g_7766a1 (*(unsigned char *)INI_CFG(0x41))
-#define g_7766a2 (*(unsigned char *)INI_CFG(0x42))
-#define g_7766a3 (*(unsigned char *)INI_CFG(0x43))
-#define g_7766a4 (*(unsigned char *)INI_CFG(0x44))
-#define g_7766a8 (*(unsigned int *)INI_CFG(0x48))
-#define g_7766b0 (*(unsigned int *)INI_CFG(0x50))
-#define g_7766ac (*(unsigned char *)INI_CFG(0x4c))
-#define g_7766b4 (*(unsigned int *)INI_CFG(0x54))
-#define g_7766b9 (*(unsigned char *)INI_CFG(0x59))
-#define g_7766ba (*(unsigned char *)INI_CFG(0x5a))
-#define g_7766fc (*(unsigned int *)INI_CFG(0x9c))
-#define g_776700 (*(unsigned int *)INI_CFG(0xa0))
-#define g_776704 (*(unsigned int *)INI_CFG(0xa4))
-#define g_776708 (*(unsigned char *)INI_CFG(0xa8))
-#define g_776709 (*(unsigned char *)INI_CFG(0xa9))
-#define g_77670a (*(unsigned char *)INI_CFG(0xaa))
-#define g_77670b (*(unsigned char *)INI_CFG(0xab))
-#define g_77670c (*(unsigned char *)INI_CFG(0xac))
-#define g_7e1fa0 (*(unsigned int *)INI_ARR(0x00))
-#define g_7e1fa4 (*(unsigned int *)INI_ARR(0x04))
-#define g_7e1fa8 (*(unsigned int *)INI_ARR(0x08))
-#define g_7e1fac (*(unsigned int *)INI_ARR(0x0c))
-#define g_7e1fb0 (*(unsigned int *)INI_ARR(0x10))
-#define g_7e1fb4 (*(unsigned int *)INI_ARR(0x14))
-#define g_7e1fb8 (*(unsigned int *)INI_ARR(0x18))
+#define d3_OptTextureScale (*(unsigned char*) INI_CFG(0x05))
+#define g_776664 (*(unsigned char*) INI_CFG(0x04))
+#define d3_OptLodHandling (*(unsigned char*) INI_CFG(0x06))
+#define d3_OptShadowDetail (*(unsigned char*) INI_CFG(0x07))
+#define g_776668 (*(unsigned char*) INI_CFG(0x08))
+#define g_776669 (*(unsigned char*) INI_CFG(0x09))
+#define g_77666a (*(unsigned char*) INI_CFG(0x0a))
+#define g_77666b (*(unsigned char*) INI_CFG(0x0b))
+#define g_77666c (*(unsigned char*) INI_CFG(0x0c))
+#define g_776670 (*(float*) INI_CFG(0x10))
+#define g_776674 (*(float*) INI_CFG(0x14))
+#define g_776678 (*(float*) INI_CFG(0x18))
+#define g_77667c (*(float*) INI_CFG(0x1c))
+#define g_776680 (*(float*) INI_CFG(0x20))
+#define g_776684 (*(float*) INI_CFG(0x24))
+#define g_776688 (*(float*) INI_CFG(0x28))
+#define g_77668c (*(float*) INI_CFG(0x2c))
+#define g_776690 (*(float*) INI_CFG(0x30))
+#define g_776694 (*(float*) INI_CFG(0x34))
+#define g_776698 (*(float*) INI_CFG(0x38))
+#define g_77669c (*(float*) INI_CFG(0x3c))
+#define g_776660 (*(unsigned char*) INI_CFG(0x00))
+#define g_7766a0 (*(unsigned char*) INI_CFG(0x40))
+#define g_7766a1 (*(unsigned char*) INI_CFG(0x41))
+#define g_7766a2 (*(unsigned char*) INI_CFG(0x42))
+#define g_7766a3 (*(unsigned char*) INI_CFG(0x43))
+#define g_7766a4 (*(unsigned char*) INI_CFG(0x44))
+#define g_7766a8 (*(unsigned int*) INI_CFG(0x48))
+#define g_7766b0 (*(unsigned int*) INI_CFG(0x50))
+#define g_7766ac (*(unsigned char*) INI_CFG(0x4c))
+#define g_7766b4 (*(unsigned int*) INI_CFG(0x54))
+#define g_7766b9 (*(unsigned char*) INI_CFG(0x59))
+#define g_7766ba (*(unsigned char*) INI_CFG(0x5a))
+#define g_7766fc (*(unsigned int*) INI_CFG(0x9c))
+#define g_776700 (*(unsigned int*) INI_CFG(0xa0))
+#define g_776704 (*(unsigned int*) INI_CFG(0xa4))
+#define g_776708 (*(unsigned char*) INI_CFG(0xa8))
+#define g_776709 (*(unsigned char*) INI_CFG(0xa9))
+#define g_77670a (*(unsigned char*) INI_CFG(0xaa))
+#define g_77670b (*(unsigned char*) INI_CFG(0xab))
+#define g_77670c (*(unsigned char*) INI_CFG(0xac))
+#define g_7e1fa0 (*(unsigned int*) INI_ARR(0x00))
+#define g_7e1fa4 (*(unsigned int*) INI_ARR(0x04))
+#define g_7e1fa8 (*(unsigned int*) INI_ARR(0x08))
+#define g_7e1fac (*(unsigned int*) INI_ARR(0x0c))
+#define g_7e1fb0 (*(unsigned int*) INI_ARR(0x10))
+#define g_7e1fb4 (*(unsigned int*) INI_ARR(0x14))
+#define g_7e1fb8 (*(unsigned int*) INI_ARR(0x18))
 #define g_6ad298 INI_KEY(0x26c)
 #define g_6ad290 INI_KEY(0x264)
 #define g_6ad280 INI_KEY(0x254)
@@ -129,7 +136,7 @@ extern char str_cur_res[8];
 #define g_6ad044 INI_KEY(0x018)
 #define g_6ad038 INI_KEY(0x00c)
 #define g_6ad02c INI_KEY(0x000)
-#define g_7766bc ((char *)INI_CFG(0x5c))
+#define g_7766bc ((char*) INI_CFG(0x5c))
 #else
 extern char g_6a81bc[5];
 extern char g_6a463c[9];
@@ -137,10 +144,10 @@ extern char g_6a4654[8];
 extern char g_6a4710[6];
 extern char g_6a471c[4];
 extern char g_7e22c0[260];
-extern unsigned char g_776665;
+extern unsigned char d3_OptTextureScale;
 extern unsigned char g_776664;
-extern unsigned char g_776666;
-extern unsigned char g_776667;
+extern unsigned char d3_OptLodHandling;
+extern unsigned char d3_OptShadowDetail;
 extern unsigned char g_776668;
 extern unsigned char g_776669;
 extern unsigned char g_77666a;
@@ -250,71 +257,71 @@ extern unsigned int g_6acf84;
 /* ADDRESS: GOLD 0x005d5790 */
 void io_LoadIniSettings(void)
 {
-    unsigned char resIndex;
-    unsigned int off;
-    unsigned int percentage;
-    g_776665 = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad298,0,INI_PATH);
-    g_776664 = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad290,0,INI_PATH);
-    g_776666 = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad280,0,INI_PATH);
-    g_776667 = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad270,0,INI_PATH);
-    g_776668 = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad25c,0,INI_PATH);
-    g_776669 = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad244,0,INI_PATH);
-    g_77666a = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad238,0,INI_PATH);
-    g_77666b = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad224,1,INI_PATH);
-    g_77666c = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad218,0,INI_PATH);
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad208,0,INI_PATH);
-    g_776674 = GetPrivateProfileIntA(INI_SEC_GFX,(g_776670 = percentage * 0.01f, g_6ad1f8),0,INI_PATH) * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1e8,0,INI_PATH);
-    g_776678 = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1d8,0x32,INI_PATH);
-    g_77667c = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1cc,100,INI_PATH);
-    g_776680 = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1c0,100,INI_PATH);
-    g_776684 = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1b4,100,INI_PATH);
-    g_776688 = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1a8,100,INI_PATH);
-    g_77668c = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad1a0,100,INI_PATH);
-    g_776690 = (float)percentage * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad198,100,INI_PATH);
-    g_776698 = GetPrivateProfileIntA(INI_SEC_GFX,(g_776694 = percentage * 0.01f, g_6ad190),100,INI_PATH) * 0.01f;
-    percentage = GetPrivateProfileIntA(INI_SEC_GFX,g_6ad188,100,INI_PATH);
-    g_776660 = GetPrivateProfileIntA(INI_SEC_GFX,(g_77669c = percentage * 0.01f, g_6ad254),0,INI_PATH);
-    resIndex = GetPrivateProfileIntA(INI_SEC_GFX,INI_KEY_RES,0,INI_PATH);
-    main_ResolutionIndex = resIndex;
-    off = (*(unsigned int *)&main_ResolutionIndex & 255) * 8;
-    g_6acf80 = *(unsigned int *)((char *)g_6acf68 + off);
-    g_6acf84 = *(unsigned int *)(((char *)g_6acf68 + 4) + off);
-    g_7766a0 = GetPrivateProfileIntA(INI_SEC_SND,g_6ad17c,0,INI_PATH);
-    g_7766a1 = GetPrivateProfileIntA(INI_SEC_SND,g_6ad174,0,INI_PATH);
-    g_7766a2 = GetPrivateProfileIntA(INI_SEC_SND,g_6ad16c,0,INI_PATH);
-    g_7766a3 = GetPrivateProfileIntA(INI_SEC_SND,g_6ad160,0,INI_PATH);
-    g_7766a4 = GetPrivateProfileIntA(INI_SEC_SND,g_6ad154,0,INI_PATH);
-    g_7766a8 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad14c,0,INI_PATH);
-    g_7766b0 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad140,0,INI_PATH);
-    g_7766ac = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad120,0,INI_PATH);
-    g_7766b4 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad130,0,INI_PATH);
-    g_7766b8 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad110,0,INI_PATH);
-    g_7766b9 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad100,1,INI_PATH);
-    g_7766ba = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0c8,1,INI_PATH);
-    g_7766bb = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0b8,1,INI_PATH);
-    g_7766b8 = 0;
-    GetPrivateProfileStringA(INI_SEC_GAME,g_6ad0f8,INI_DEF_STR,g_7766bc,0x40,INI_PATH);
-    g_7766fc = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0ec,0,INI_PATH);
-    g_776700 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0e4,1,INI_PATH);
-    g_776704 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0d8,1,INI_PATH);
-    g_776708 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0ac,1,INI_PATH);
-    g_776709 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad0a0,1,INI_PATH);
-    g_77670a = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad094,1,INI_PATH);
-    g_77670b = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad08c,1,INI_PATH);
-    g_77670c = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad080,1,INI_PATH);
-    g_7e1fa0 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad074,2,INI_PATH);
-    g_7e1fa4 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad068,2,INI_PATH);
-    g_7e1fa8 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad05c,2,INI_PATH);
-    g_7e1fac = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad050,2,INI_PATH);
-    g_7e1fb0 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad044,2,INI_PATH);
-    g_7e1fb4 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad038,2,INI_PATH);
-    g_7e1fb8 = GetPrivateProfileIntA(INI_SEC_GAME,g_6ad02c,2,INI_PATH);
+	unsigned char resIndex;
+	unsigned int off;
+	unsigned int percentage;
+	d3_OptTextureScale = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad298, 0, INI_PATH);
+	g_776664 = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad290, 0, INI_PATH);
+	d3_OptLodHandling = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad280, 0, INI_PATH);
+	d3_OptShadowDetail = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad270, 0, INI_PATH);
+	g_776668 = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad25c, 0, INI_PATH);
+	g_776669 = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad244, 0, INI_PATH);
+	g_77666a = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad238, 0, INI_PATH);
+	g_77666b = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad224, 1, INI_PATH);
+	g_77666c = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad218, 0, INI_PATH);
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad208, 0, INI_PATH);
+	g_776674 = GetPrivateProfileIntA(INI_SEC_GFX, (g_776670 = percentage * 0.01f, g_6ad1f8), 0, INI_PATH) * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1e8, 0, INI_PATH);
+	g_776678 = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1d8, 0x32, INI_PATH);
+	g_77667c = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1cc, 100, INI_PATH);
+	g_776680 = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1c0, 100, INI_PATH);
+	g_776684 = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1b4, 100, INI_PATH);
+	g_776688 = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1a8, 100, INI_PATH);
+	g_77668c = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad1a0, 100, INI_PATH);
+	g_776690 = (float) percentage * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad198, 100, INI_PATH);
+	g_776698 = GetPrivateProfileIntA(INI_SEC_GFX, (g_776694 = percentage * 0.01f, g_6ad190), 100, INI_PATH) * 0.01f;
+	percentage = GetPrivateProfileIntA(INI_SEC_GFX, g_6ad188, 100, INI_PATH);
+	g_776660 = GetPrivateProfileIntA(INI_SEC_GFX, (g_77669c = percentage * 0.01f, g_6ad254), 0, INI_PATH);
+	resIndex = GetPrivateProfileIntA(INI_SEC_GFX, INI_KEY_RES, 0, INI_PATH);
+	main_ResolutionIndex = resIndex;
+	off = (*(unsigned int*) &main_ResolutionIndex & 255) * 8;
+	g_6acf80 = *(unsigned int*) ((char*) g_6acf68 + off);
+	g_6acf84 = *(unsigned int*) (((char*) g_6acf68 + 4) + off);
+	g_7766a0 = GetPrivateProfileIntA(INI_SEC_SND, g_6ad17c, 0, INI_PATH);
+	g_7766a1 = GetPrivateProfileIntA(INI_SEC_SND, g_6ad174, 0, INI_PATH);
+	g_7766a2 = GetPrivateProfileIntA(INI_SEC_SND, g_6ad16c, 0, INI_PATH);
+	g_7766a3 = GetPrivateProfileIntA(INI_SEC_SND, g_6ad160, 0, INI_PATH);
+	g_7766a4 = GetPrivateProfileIntA(INI_SEC_SND, g_6ad154, 0, INI_PATH);
+	g_7766a8 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad14c, 0, INI_PATH);
+	g_7766b0 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad140, 0, INI_PATH);
+	g_7766ac = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad120, 0, INI_PATH);
+	g_7766b4 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad130, 0, INI_PATH);
+	g_7766b8 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad110, 0, INI_PATH);
+	g_7766b9 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad100, 1, INI_PATH);
+	g_7766ba = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0c8, 1, INI_PATH);
+	g_7766bb = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0b8, 1, INI_PATH);
+	g_7766b8 = 0;
+	GetPrivateProfileStringA(INI_SEC_GAME, g_6ad0f8, INI_DEF_STR, g_7766bc, 0x40, INI_PATH);
+	g_7766fc = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0ec, 0, INI_PATH);
+	g_776700 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0e4, 1, INI_PATH);
+	g_776704 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0d8, 1, INI_PATH);
+	g_776708 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0ac, 1, INI_PATH);
+	g_776709 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad0a0, 1, INI_PATH);
+	g_77670a = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad094, 1, INI_PATH);
+	g_77670b = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad08c, 1, INI_PATH);
+	g_77670c = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad080, 1, INI_PATH);
+	g_7e1fa0 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad074, 2, INI_PATH);
+	g_7e1fa4 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad068, 2, INI_PATH);
+	g_7e1fa8 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad05c, 2, INI_PATH);
+	g_7e1fac = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad050, 2, INI_PATH);
+	g_7e1fb0 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad044, 2, INI_PATH);
+	g_7e1fb4 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad038, 2, INI_PATH);
+	g_7e1fb8 = GetPrivateProfileIntA(INI_SEC_GAME, g_6ad02c, 2, INI_PATH);
 }

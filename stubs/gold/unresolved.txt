@@ -9416,13 +9416,13 @@ io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_776669
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad238
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_776668
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad244
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_776667
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _d3_OptShadowDetail
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad25c
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_776666
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _d3_OptLodHandling
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad270
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_776664
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad280
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_776665
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _d3_OptTextureScale
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad290
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6a471c
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6ad298

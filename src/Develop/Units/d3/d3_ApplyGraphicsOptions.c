@@ -1,6 +1,5 @@
 #include "../../DieGildeAddOn/game/client_game_tables.h"
 
-
 typedef struct Flags215 {
 	char pad0[0x215];
 	unsigned char lit : 1;
@@ -17,9 +16,9 @@ typedef struct Node {
 /* SIZE 0x8c */
 
 extern int d3_GfxDetails;
-extern unsigned char g_776665;
-extern unsigned char g_776666;
-extern unsigned char g_776667;
+extern unsigned char d3_OptTextureScale;
+extern unsigned char d3_OptLodHandling;
+extern unsigned char d3_OptShadowDetail;
 extern unsigned char d3_OptFloorMipmapping;
 extern unsigned char d3_OptCameraLimits;
 extern unsigned char d3_OptCharacterDetail;
@@ -61,25 +60,28 @@ void d3_ApplyGraphicsOptions(void)
 	float s;
 
 	depth = 0;
-	width = (*(int*)&d3_ShadowTextureSize);
+	width = (*(int*) &d3_ShadowTextureSize);
 	hi = 0;
-	if (g_776667 == 0) {
-		hi = g_776667;
+	if (d3_OptShadowDetail == 0) {
+		hi = d3_OptShadowDetail;
 		ch_DefaultMirrorFlag = 1;
 		width = 0x20;
-	} else if (g_776667 == 1) {
-		ch_DefaultMirrorFlag = g_776667;
+	}
+	else if (d3_OptShadowDetail == 1) {
+		ch_DefaultMirrorFlag = d3_OptShadowDetail;
 		width = 0x20;
 		hi = 1;
-	} else if (g_776667 == 2) {
+	}
+	else if (d3_OptShadowDetail == 2) {
 		ch_DefaultMirrorFlag = 0;
 		width = 0x40;
 		hi = 1;
 	}
 	d3_UpdateSceneDetailLevel(rd_SupermapSceneSource, 0);
-	if (g_776666 == 0) {
+	if (d3_OptLodHandling == 0) {
 		depth = 2;
-	} else if (g_776666 == 1) {
+	}
+	else if (d3_OptLodHandling == 1) {
 		depth = 4;
 	}
 	if (depth != d3_LODMode) {
@@ -89,20 +91,20 @@ void d3_ApplyGraphicsOptions(void)
 		d3_ReloadSceneResources(0x40, 3, 0);
 		d3_SelectSceneContext(saved, 0);
 	}
-	d3_ConfigureSceneRenderQuality(d3_OptFloorMipmapping, 0, 2 - g_776665, hi * width, 0);
-	if ((*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
+	d3_ConfigureSceneRenderQuality(d3_OptFloorMipmapping, 0, 2 - d3_OptTextureScale, hi * width, 0);
+	if ((*(int*) &d2_VisitedBuilding) == 0 && (*(int*) &d2_InteriorBuilding) == 0) {
 		d3_FogDistanceScale = (1.0 - (d3_FogDensitySetting & 0xff) * 0.01);
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Node**)ch_CharacterSlots)[i] != 0 && ((Node**)ch_CharacterSlots)[i]->owner == &(*d3_Universes)) {
-			((Node**)ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
+		if (((Node**) ch_CharacterSlots)[i] != 0 && ((Node**) ch_CharacterSlots)[i]->owner == &(*d3_Universes)) {
+			((Node**) ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}
 	ch_SetLowPolyMode(d3_OptCharacterDetail);
-	(*(CameraPreset*)&d3_CameraMinHeight) = d3_CameraPosPresets[d3_OptCameraLimits];
-	(*(CameraPreset*)&d3_CameraMaxHeight) = d3_CameraDirPresets[d3_OptCameraLimits];
-	if ((*(unsigned char*)&gm_InWorldHud)) {
-		d3_SetCameraHeightFraction((*(int*)&d3_CameraPitchFraction));
+	(*(CameraPreset*) &d3_CameraMinHeight) = d3_CameraPosPresets[d3_OptCameraLimits];
+	(*(CameraPreset*) &d3_CameraMaxHeight) = d3_CameraDirPresets[d3_OptCameraLimits];
+	if ((*(unsigned char*) &gm_InWorldHud)) {
+		d3_SetCameraHeightFraction((*(int*) &d3_CameraPitchFraction));
 	}
 	if (d3_FloorMipmapEnabled != d3_OptFloorMipmapping) {
 		d3_SetFloorMipmapping(d3_OptFloorMipmapping);
@@ -110,9 +112,10 @@ void d3_ApplyGraphicsOptions(void)
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	d3_ReleaseUnusedSceneObjects();
-	if ((*(unsigned char*)&d3_GfxDetails) == 0) {
+	if ((*(unsigned char*) &d3_GfxDetails) == 0) {
 		d3_SetHighlightMode(0);
-	} else {
+	}
+	else {
 		d3_SetHighlightMode(1);
 	}
 	d3_SelectSceneContext(saved, 1);
