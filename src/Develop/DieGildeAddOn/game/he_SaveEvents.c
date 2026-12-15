@@ -45,13 +45,13 @@ int he_SaveEvents(void* stream)
 			if (vfs_fwrite(&action->unk_10, 4, 1, stream) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(action->unk_14, 0x30, 1, stream) <= 0) {
+			if (vfs_fwrite(action->request_params, 0x30, 1, stream) <= 0) {
 				return 0;
 			}
 			if (vfs_fwrite(action->position, 0xe, 1, stream) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(action->unk_52, 0xe, 1, stream) <= 0) {
+			if (vfs_fwrite(action->due_time, 0xe, 1, stream) <= 0) {
 				return 0;
 			}
 			if (vfs_fwrite(action->unk_60, 0xe, 1, stream) <= 0) {
@@ -82,7 +82,7 @@ int he_SaveEvents(void* stream)
 					return 0;
 				}
 			}
-			if (vfs_fwrite(action->unk_ac, 0xa0, 1, stream) <= 0) {
+			if (vfs_fwrite(action->request_payload, 0xa0, 1, stream) <= 0) {
 				return 0;
 			}
 		}

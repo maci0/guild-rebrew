@@ -103,7 +103,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	u->serial = he_NextEventSerial++;
 	u->unk_10 = t->value;
 	for (k = 0; k < 12; k++) {
-		u->unk_14[k] = t->params[k];
+		u->request_params[k] = t->params[k];
 	}
 	memcpy(u->position, &t->pos, sizeof(t->pos));
 	u->flags = t->flags;
@@ -114,7 +114,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	for (k = 0; k < 8; k++) {
 		u->actor_entity_ids[k] = t->extra[k];
 	}
-	memcpy(u->unk_ac, &t->blob, sizeof(t->blob));
+	memcpy(u->request_payload, &t->blob, sizeof(t->blob));
 	he_EventCreateHandlers[t->kind](u);
 	he_ActiveActionCount++;
 	return u;

@@ -13,9 +13,9 @@ typedef struct HE_ACTION {
 	char unk_0a[2];
 	int owner;
 	int unk_10;
-	int unk_14[12];
+	int request_params[12];
 	char position[0x0e];
-	char unk_52[0x0e];
+	char due_time[0x0e];
 	char unk_60[0x0e];
 	char unk_6e[2];
 	int action_state;
@@ -27,7 +27,7 @@ typedef struct HE_ACTION {
 	int pending_command_id;
 	int event_gfx_slot;
 	int actor_entity_ids[8];
-	char unk_ac[0xa0];
+	char request_payload[0xa0];
 } HE_ACTION;
 
 extern HE_ACTION he_ActionSlots[1024];
