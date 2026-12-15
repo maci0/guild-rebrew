@@ -7,9 +7,13 @@
 extern void* m_alloc(unsigned int size, const char* tag);
 extern void m_FreeTracked(void* ptr);
 
-/* Pool Functions */
+/* Pool Functions. Native m_PoolAlloc (GOLDTL 0x41e1d0) reads/writes *head
+ * and m_pool_free (0x41e2e0) reads/writes *pool, so both take the pool-head
+ * storage address (the char[N] pool array decays to it). Prototypes stay
+ * void*: callers pass char[N] pools and void* heads interchangeably.
+ * No m_PoolFree symbol exists in any target; canonical free is m_pool_free. */
 extern void* m_PoolAlloc(void* head, int size, int max_items);
-extern void m_PoolFree(void* pool, void* item);
+extern void m_pool_free(void* pool, void* item);
 
 #ifndef REBREW_SERVER
 void ch_AssertValidCharacterSlot(char* p);
@@ -137,8 +141,9 @@ int vfs_EvictOldestCacheEntry(void);
 void vfs_ShutdownResources(void);
 #endif
 
-struct M_POOL_BLOCK;
 void m_pool_free_all(struct M_POOL_BLOCK** head);
+void* m_pool_first(struct M_POOL_BLOCK* head, int* it);
+void* m_pool_next(int* it);
 extern char str_main[5];
 
 #ifndef REBREW_SERVER
