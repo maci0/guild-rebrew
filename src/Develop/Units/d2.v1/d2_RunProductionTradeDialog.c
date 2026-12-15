@@ -62,10 +62,10 @@ typedef struct {
 	unsigned short id;
 	char pad5a[0xa];
 	int building_entity_id_copy;
-	int f6c;
-	int f70;
+	int store_slot_entity_id;
+	int craft_slot_entity_id;
 	char pad74[0x88];
-} Req_59ba40;
+} PRODUCTION_TRADE_REQUEST;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x580ce0: addresses read from its body (D18) */
 #define ADDR_10162E8 0xfbb748
@@ -82,7 +82,7 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00580ce0 */
 int d2_RunProductionTradeDialog(char* building)
 {
-	Req_59ba40 req;
+	PRODUCTION_TRADE_REQUEST req;
 	int item;
 	int v15;
 	int t;
@@ -196,8 +196,8 @@ int d2_RunProductionTradeDialog(char* building)
 							req.game_time_tail_word = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (d2_ProductionPanels + k * 0x58);
 							req.building_entity_id_copy = req.building_entity_id;
-							req.f70 = ((OBJECT_INSTANCE*) r)->entity_id.u32;
-							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
+							req.craft_slot_entity_id = ((OBJECT_INSTANCE*) r)->entity_id.u32;
+							req.store_slot_entity_id = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m)) {
 								main_RunFrameLoop(0, 0x20007);
