@@ -612,19 +612,19 @@ int ahm_ApplyColorComponent(char* color_cmd, char* target)
 	switch (*(int*) (color_cmd + 8)) {
 	case 0:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 8) = (unsigned char) (int) (val * g_color_scale);
+		*(unsigned char*) (target + 8) = (unsigned char) (int) (val * gm_CharacterStatScale);
 		return 1;
 	case 1:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 9) = (unsigned char) (int) (val * g_color_scale);
+		*(unsigned char*) (target + 9) = (unsigned char) (int) (val * gm_CharacterStatScale);
 		return 1;
 	case 2:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 0xa) = (unsigned char) (int) (val * g_color_scale);
+		*(unsigned char*) (target + 0xa) = (unsigned char) (int) (val * gm_CharacterStatScale);
 		return 1;
 	case 3:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 0xb) = (unsigned char) (int) (val * g_color_scale);
+		*(unsigned char*) (target + 0xb) = (unsigned char) (int) (val * gm_CharacterStatScale);
 		return 1;
 	default:
 		return 0;

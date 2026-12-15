@@ -249,7 +249,7 @@
 /INCLUDE:_gm_RandomQuadratic
 /INCLUDE:_srv_SeedRandomWithTime
 /INCLUDE:_srv_SeedRandom
-/INCLUDE:_g_color_scale
+/INCLUDE:_gm_CharacterStatScale
 /INCLUDE:_g_const_0_0
 /INCLUDE:_g_const_0_001
 /INCLUDE:_g_const_0_01
@@ -271,8 +271,8 @@
 /INCLUDE:_g_const_neg_1_0
 /INCLUDE:_gm_CannonShotParameters
 /INCLUDE:_g_dynasty_initial_trait_offset
-/INCLUDE:_g_field_entry_count
-/INCLUDE:_g_field_worker_count
+/INCLUDE:_gv_FieldEntryCapacity
+/INCLUDE:_gv_FieldWorkerCapacity
 /INCLUDE:_g_field_worker_count_wt0
 /INCLUDE:_g_field_worker_count_wt1
 /INCLUDE:_g_field_worker_count_wt2

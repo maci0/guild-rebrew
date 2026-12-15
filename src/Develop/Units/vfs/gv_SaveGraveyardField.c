@@ -6,14 +6,14 @@ int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
 
 /* SIZE 0x24 */
 typedef struct {
-	int id;           /* 0x00 */
-	int type;         /* 0x04 */
-	char data[0x10];  /* 0x08 */
-	char b18;         /* 0x18 */
-	char b19;         /* 0x19 */
-	char b1a;         /* 0x1a */
-	char b1b;         /* 0x1b */
-	void* worker;     /* 0x1c */
+	int id;            /* 0x00 */
+	int type;          /* 0x04 */
+	char data[0x10];   /* 0x08 */
+	char b18;          /* 0x18 */
+	char b19;          /* 0x19 */
+	char b1a;          /* 0x1a */
+	char b1b;          /* 0x1b */
+	void* worker;      /* 0x1c */
 	void* entry_table; /* 0x20 */
 } GraveyardSlot;
 
@@ -50,7 +50,7 @@ int gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
 		return 0;
 	}
 	entry = slot->entry_table;
-	for (i = 0; i < g_field_entry_count[slot->type]; i++, entry += 0x44) {
+	for (i = 0; i < gv_FieldEntryCapacity[slot->type]; i++, entry += 0x44) {
 		if (!vfs_fwrite(entry, 4, 1, stream_ctx)) {
 			return 0;
 		}
@@ -83,7 +83,7 @@ int gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
 		}
 	}
 	worker = slot->worker;
-	for (i = 0; i < g_field_worker_count[slot->type]; i++, worker += 0x14) {
+	for (i = 0; i < gv_FieldWorkerCapacity[slot->type]; i++, worker += 0x14) {
 		int sid;
 
 		if (!vfs_fwrite(worker, 4, 1, stream_ctx)) {

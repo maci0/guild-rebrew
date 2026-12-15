@@ -7502,7 +7502,7 @@ int cm_ExSimCommand(void* cmd, char* result)
  * in the head against the local in the retest breaks the identity, and the
  * `<` retest survives with `test ah,1`. A `v >= _g_stat_min` retest scores
  * 159/159 too but compares the wrong global (stores max for min < v < max);
- * the float slots here resolve to the reference's own globals, g_color_scale
+ * the float slots here resolve to the reference's own globals, gm_CharacterStatScale
  * (252.0) and 0.0f (0.0), verified against the .obj relocations.
  * Prior full dead-end log in .scratch/a0_baseline2.c. */
 /* ADDRESS: SERVERDE 0x1000eec0 */
@@ -7528,7 +7528,7 @@ int cm_ExModifyStat(int* cmd)
 	current_stat = *(unsigned char*) (stat_index + 0x80 + entity_record);
 	current_stat += (unsigned int) delta;
 #endif
-	if (!((float) (int) CM_STAT_SUM < g_color_scale)) {
+	if (!((float) (int) CM_STAT_SUM < gm_CharacterStatScale)) {
 		goto retest;
 	}
 #if defined(REBREW_SERVERDE)
@@ -7544,10 +7544,10 @@ int cm_ExModifyStat(int* cmd)
 	goto use_min;
 retest:
 	new_stat_value = (float) (int) CM_STAT_SUM;
-	if (new_stat_value < g_color_scale) {
+	if (new_stat_value < gm_CharacterStatScale) {
 		goto store;
 	}
-	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) g_color_scale;
+	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) gm_CharacterStatScale;
 	return 0;
 use_min:
 	new_stat_value = g_const_0_0;

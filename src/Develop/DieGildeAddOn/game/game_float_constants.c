@@ -10,7 +10,7 @@
 
 __declspec(selectany) const double g_const_2 = 2.0;
 
-__declspec(selectany) const float g_color_scale = 252.0f;
+__declspec(selectany) const float gm_CharacterStatScale = 252.0f;
 
 __declspec(selectany) const float g_const_neg_1_0 = -1.0f;
 
@@ -37,9 +37,9 @@ __declspec(selectany) const float gv_GravePlotProgressDecayByType[4] = {15.0f, 1
 
 __declspec(selectany) const int gv_GraveWorkerEntryCapacityByType[4] = {1, 2, 4, 8};
 
-__declspec(selectany) const int g_field_worker_count[4] = {0, 12, 20, 30};
+__declspec(selectany) const int gv_FieldWorkerCapacity[4] = {0, 12, 20, 30};
 
-__declspec(selectany) const int g_field_entry_count[4] = {0, 16, 32, 64};
+__declspec(selectany) const int gv_FieldEntryCapacity[4] = {0, 16, 32, 64};
 
 __declspec(selectany) const int g_field_worker_count_wt0[4] = {0, 8, 12, 16};
 

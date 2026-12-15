@@ -525,12 +525,14 @@ int gv_AllocGraveyardField(unsigned char* field)
 	memset(slot, 0, 0x24);
 	*(int*) slot = *(int*) (field + 1);
 	*(int*) ((char*) slot + 4) = entry[0x247];
-	*(void**) ((char*) slot + 0x1c) = (char*) m_alloc(g_field_worker_count[entry[0x247]] * 20, "gv_Alloc:_all_graves");
+	*(void**) ((char*) slot + 0x1c) =
+		(char*) m_alloc(gv_FieldWorkerCapacity[entry[0x247]] * 20, "gv_Alloc:_all_graves");
 	if (!*(void**) ((char*) slot + 0x1c)) {
 		goto cleanup;
 	}
-	memset(*(void**) ((char*) slot + 0x1c), 0, g_field_worker_count[entry[0x247]] * 20);
-	*(void**) ((char*) slot + 0x20) = (char*) m_alloc(g_field_entry_count[entry[0x247]] * 68, "gv_Alloc:_all_zombies");
+	memset(*(void**) ((char*) slot + 0x1c), 0, gv_FieldWorkerCapacity[entry[0x247]] * 20);
+	*(void**) ((char*) slot + 0x20) =
+		(char*) m_alloc(gv_FieldEntryCapacity[entry[0x247]] * 68, "gv_Alloc:_all_zombies");
 	if (*(void**) ((char*) slot + 0x20) == 0) {
 	cleanup:
 		if (*(void**) ((char*) slot + 0x1c)) {
@@ -544,8 +546,8 @@ int gv_AllocGraveyardField(unsigned char* field)
 		m_FreeTracked(slot);
 		return 0;
 	}
-	memset(*(void**) ((char*) slot + 0x20), 0, g_field_entry_count[entry[0x247]] * 68);
-	for (i = 0; i < g_field_entry_count[entry[0x247]]; i++) {
+	memset(*(void**) ((char*) slot + 0x20), 0, gv_FieldEntryCapacity[entry[0x247]] * 68);
+	for (i = 0; i < gv_FieldEntryCapacity[entry[0x247]]; i++) {
 		*(unsigned*) ((char*) *(void**) ((char*) slot + 0x20) + i * 0x44) = 0xFFFFFFFFu;
 	}
 	*(void**) ((char*) slot + 8) = *(void**) ((char*) slot + 0x1c);

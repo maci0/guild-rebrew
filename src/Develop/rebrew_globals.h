@@ -101,7 +101,8 @@ extern const unsigned long crc_table[256]; /* 0x100241A0; zlib crc32.c owns stor
 /* No g_rdata_restore: 0x100252E8 is unz_copyright (zlib), not a restore span. */
 extern double g_const_2; /* 0x10025688 */
 /* ADDRESS: SERVER 0x100256a4 */
-extern const float g_color_scale; /* 0x100256A4 */
+
+extern const float gm_CharacterStatScale; /* 0x100256A4 */
 /* 0x100256A8 is g_const_neg_1_0 (SERVER.0x100256a8, const float 4 B, defined
  * in game_float_constants.c; declared in game/entity.h). The former
  * g_const_neg_1_0f spelling here had no row and no user. */

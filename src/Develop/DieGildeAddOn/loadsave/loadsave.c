@@ -82,8 +82,8 @@ extern int g_recv_game_buffer;
 
 int gv_AllocGraveyardField(unsigned char* field);
 
-extern int g_field_worker_count[4];
-extern int g_field_entry_count[4];
+extern int gv_FieldWorkerCapacity[4];
+extern int gv_FieldEntryCapacity[4];
 
 /* SIZE 0x24 */
 typedef struct {
@@ -130,7 +130,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 		return 0;
 	}
 	entry = (char*) slot->entry_table;
-	for (i = 0; i < g_field_entry_count[slot->type]; i++, entry += 0x44) {
+	for (i = 0; i < gv_FieldEntryCapacity[slot->type]; i++, entry += 0x44) {
 		if (!vfs_fwrite(entry, 4, 1, stream_ctx)) {
 			return 0;
 		}
@@ -163,7 +163,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 		}
 	}
 	worker = (char*) slot->worker;
-	for (i = 0; i < g_field_worker_count[slot->type]; i++, worker += 0x14) {
+	for (i = 0; i < gv_FieldWorkerCapacity[slot->type]; i++, worker += 0x14) {
 		int sid;
 
 		if (!vfs_fwrite(worker, 4, 1, stream_ctx)) {
@@ -190,8 +190,8 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 }
 
 /* Loads a graveyard field's savegame data: the slot header (id + type),
- * then the slot-entry table (g_field_entry_count[type] entries of 0x44 bytes) and
- * the worker table (g_field_worker_count[type] entries of 0x14 bytes).  Each entry's
+ * then the slot-entry table (gv_FieldEntryCapacity[type] entries of 0x44 bytes) and
+ * the worker table (gv_FieldWorkerCapacity[type] entries of 0x14 bytes).  Each entry's
  * worker slot stores a pointer to its 0x44-byte entry in the entry table.
  *
  * NOTE: the stream also reads the 4-byte slot->type (0x1001203e) between
@@ -253,7 +253,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
  *
  * All 27 relocation slots resolved: 23 calls to ReadVfsDataChecked
  * (0x10012440), one to gv_AllocGraveyardField (0x100109d0), and the globals
- * g_field_entry_count (x2) and g_field_worker_count (x2), all confirmed against
+ * gv_FieldEntryCapacity (x2) and gv_FieldWorkerCapacity (x2), all confirmed against
  * db/server.dll_functions.csv and the target disassembly. */
 
 /* ADDRESS: GOLD 0x004f1aa0 */
@@ -293,7 +293,7 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 		return 0;
 	}
 	entry = (char*) slot->entry_table;
-	n = g_field_entry_count[slot->type];
+	n = gv_FieldEntryCapacity[slot->type];
 	counter = 0;
 	while (counter < n) {
 		if (!ls_ReadVfsDataChecked(entry, 4, 1, stream_ctx)) {
@@ -326,7 +326,7 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 		if (!ls_ReadVfsDataChecked(entry + 0x40, 4, 1, stream_ctx)) {
 			return 0;
 		}
-		n = g_field_entry_count[slot->type];
+		n = gv_FieldEntryCapacity[slot->type];
 		counter++;
 		entry += 0x44;
 	}
@@ -336,7 +336,7 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	 * scores 708. */
 	i = 0;
 	worker = (char*) slot->worker;
-	while (i < g_field_worker_count[slot->type]) {
+	while (i < gv_FieldWorkerCapacity[slot->type]) {
 		int sid;
 
 		if (!ls_ReadVfsDataChecked(worker, 4, 1, stream_ctx)) {
