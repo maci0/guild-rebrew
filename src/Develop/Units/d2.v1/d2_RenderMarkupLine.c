@@ -2,6 +2,11 @@
 
 #include <string.h>
 
+#define MARKUP_TOKEN_COLOR_ENABLED 0x40
+#define MARKUP_WINDOW_ALIGN_RIGHT 0x40
+#define MARKUP_WINDOW_JUSTIFY 0x80
+#define MARKUP_WINDOW_ALIGN_CENTER 0x100
+
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_GOLD D2_MARKUP_TILE;
@@ -16,12 +21,12 @@ typedef struct {
 /* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x10];
-	int x10;
-	int y14;
-	int w18;
-	int h1c;
+	int x;
+	int y;
+	int width;
+	int height;
 	char pad20[0x58];
-	int skip78;
+	int skip_draw;
 	char pad7c[0x2f4 - 0x7c];
 } D2_MARKUP_TILE;
 #endif
@@ -29,17 +34,17 @@ typedef struct {
 /* SIZE 0x10c */
 typedef struct {
 	char text[0x100];
-	unsigned char b100;
-	unsigned char b101;
-	unsigned char b102;
+	unsigned char red;
+	unsigned char green;
+	unsigned char blue;
 	char pad103;
-	unsigned char b104;
+	unsigned char color_flags;
 	char pad105[3];
 #if defined(REBREW_GOLD)
-	short f108;
+	short x_position;
 	short pad10a;
 #else
-	int f108;
+	int x_position;
 #endif
 } D2_MARKUP_TOKEN;
 
@@ -53,9 +58,9 @@ typedef struct {
 #else
 	char pad0[0x11];
 #endif
-	unsigned short w;
+	unsigned short width;
 	char pad13[2];
-	unsigned short adv;
+	unsigned short advance;
 } D2_MARKUP_GLYPH;
 #pragma pack(pop)
 
@@ -77,7 +82,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 #define MARKUP_HEIGHT(t) ((t)->height)
 #define MARKUP_COUNT (*(int*) 0x6ed954)
 #define MARKUP_TOKEN(i) (&((D2_MARKUP_TOKEN*) 0xf8abe0)[i])
-#define MARKUP_TOKEN_F108(i) (MARKUP_TOKEN(i)->f108)
+#define MARKUP_TOKEN_X_POSITION(i) (MARKUP_TOKEN(i)->x_position)
 #define MARKUP_GAP (*(int*) 0x5fe724)
 #define MARKUP_SPACING (*(int*) 0x5fe728)
 #define MARKUP_FONT_HEIGHT d2_FontHeight
@@ -114,14 +119,14 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define MARKUP_FLAGS(w) (*(int*) &(w)->pad14[0])
 #define MARKUP_CHILD_BASE(f) ((((f) & 8) >> 3) + (((f) & 0x20) ? 2 : 0))
 #define MARKUP_TILES ((D2_MARKUP_TILE*) d2_Controls)
-#define MARKUP_SKIP(t) ((t)->skip78)
-#define MARKUP_X(t) ((t)->x10)
-#define MARKUP_Y(t) ((t)->y14)
-#define MARKUP_WIDTH(t) ((t)->w18)
-#define MARKUP_HEIGHT(t) ((t)->h1c)
+#define MARKUP_SKIP(t) ((t)->skip_draw)
+#define MARKUP_X(t) ((t)->x)
+#define MARKUP_Y(t) ((t)->y)
+#define MARKUP_WIDTH(t) ((t)->width)
+#define MARKUP_HEIGHT(t) ((t)->height)
 #define MARKUP_COUNT (*(int*) 0x772530)
 #define MARKUP_TOKEN(i) ((D2_MARKUP_TOKEN*) (0x10119e0 + (i) * 0x10c))
-#define MARKUP_TOKEN_F108(i) (*(int*) (ADDR_1011AE8 + (i) * 0x10c))
+#define MARKUP_TOKEN_X_POSITION(i) (*(int*) (ADDR_1011AE8 + (i) * 0x10c))
 #define MARKUP_GAP d2_DefaultFontSpaceWidth
 #define MARKUP_SPACING d2_DefaultFontSpacing
 #define MARKUP_FONT_HEIGHT d2_FontHeight
@@ -236,10 +241,10 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 		step = n / cnt;
 		rem = n % cnt;
 	}
-	else if (MARKUP_FLAGS(w) & 0x40) {
+	else if (MARKUP_FLAGS(w) & MARKUP_WINDOW_ALIGN_RIGHT) {
 		x = (xlimit - (MARKUP_COUNT - 1) * step) - sum;
 	}
-	else if (MARKUP_FLAGS(w) & 0x100) {
+	else if (MARKUP_FLAGS(w) & MARKUP_WINDOW_ALIGN_CENTER) {
 		x = xstart + (((xlimit - (MARKUP_COUNT - 1) * step) - sum) - xstart) / 2;
 	}
 	for (i = 0, off = 0; i < MARKUP_COUNT; i++, off += 0x10c) {
@@ -261,7 +266,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				flag = 1;
 				break;
 			case 'T':
-				x = rec->f108;
+				x = rec->x_position;
 				flag = 1;
 				break;
 			case '[':
@@ -284,8 +289,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				break;
 			}
 		}
-		if (rec->b104 & 0x40) {
-			d2_SetTextColor(rec->b100, rec->b101, rec->b102);
+		if (rec->color_flags & MARKUP_TOKEN_COLOR_ENABLED) {
+			d2_SetTextColor(rec->red, rec->green, rec->blue);
 			draw = MARKUP_DRAW_COLORED;
 #if !defined(REBREW_GOLD)
 			back = d2_CurrentFont;
@@ -307,7 +312,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				do {
 					tile = &MARKUP_TILES[*kp];
 					if (MARKUP_SKIP(tile) == 0) {
-						tval = rec->f108;
+						tval = rec->x_position;
 						lim = MARKUP_X(tile);
 						for (;;) {
 							if (tval + x <= lim) {
@@ -336,7 +341,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 			if (special != -1) {
 				glyph = MARKUP_GLYPH(tex, special);
 				if (MARKUP_DRAW_PLAIN(x, y, surf, tex, special)) {
-					x += glyph->adv + MARKUP_SPACING;
+					x += glyph->advance + MARKUP_SPACING;
 				}
 			}
 			else {
@@ -348,13 +353,13 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 							if (lastc != '~') {
 								glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, (unsigned char) lastc);
 								if (j != 0) {
-									x -= glyph->w;
+									x -= glyph->width;
 								}
 								if (MARKUP_DRAW_HIGHLIGHT(x, y, surf, MARKUP_FONT_BANK, (unsigned char) lastc)) {
 #if defined(REBREW_GOLD)
 									d2_DrawShapeFrameHighlighted(x, y, surf, MARKUP_FONT_BANK, lastc);
 #endif
-									x += glyph->adv + MARKUP_SPACING;
+									x += glyph->advance + MARKUP_SPACING;
 								}
 							}
 							if (x > xlimit) {
@@ -372,10 +377,10 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 							if (lastc != '~') {
 								glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, (unsigned char) lastc);
 								if (j != 0) {
-									x -= glyph->w;
+									x -= glyph->width;
 								}
 								if (draw(x, y, surf, MARKUP_FONT_BANK, (unsigned char) lastc)) {
-									x += glyph->adv + MARKUP_SPACING;
+									x += glyph->advance + MARKUP_SPACING;
 #if !defined(REBREW_GOLD)
 									*(int*) ADDR_772608 = *(int*) ADDR_772608 - 1;
 #endif
@@ -399,7 +404,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 			}
 		}
 #if !defined(REBREW_GOLD)
-		if ((rec->b104 & 0x40) && d2_CurrentFont != back) {
+		if ((rec->color_flags & MARKUP_TOKEN_COLOR_ENABLED) && d2_CurrentFont != back) {
 			d2_SelectFont(back);
 		}
 #endif

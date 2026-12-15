@@ -8,17 +8,17 @@ typedef struct IDevVtbl {
 	long(__stdcall* Lock)(IDev*, int, int, void**, int);
 	long(__stdcall* Unlock)(IDev*);
 	void* s1[37];
-	long(__stdcall* f_c8)(IDev*, int, int);
+	long(__stdcall* SetRenderState)(IDev*, int, int);
 	void* s2[10];
-	long(__stdcall* f_f4)(IDev*, int, int);
+	long(__stdcall* SetTexture)(IDev*, int, int);
 	void* s3[9];
-	long(__stdcall* f_11c)(IDev*, int, int, int, int, int);
+	long(__stdcall* DrawIndexedPrimitive)(IDev*, int, int, int, int, int);
 	void* s4[4];
-	long(__stdcall* f_130)(IDev*, int);
+	long(__stdcall* SetVertexShader)(IDev*, int);
 	void* s5[6];
-	long(__stdcall* f_14c)(IDev*, int, void*, int);
+	long(__stdcall* SetStreamSource)(IDev*, int, void*, int);
 	void* s6[1];
-	long(__stdcall* f_154)(IDev*, void*, int);
+	long(__stdcall* SetIndices)(IDev*, void*, int);
 } IDevVtbl;
 
 struct IDev {
@@ -108,7 +108,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	float base;
 
 	m = o;
-	if (m == 0 || c == 0 || c->f_1ee == 0 || c->f_1bc == 0 || c->f_1a0 == 0 || c->f_1a4 == 0) {
+	if (m == 0 || c == 0 || c->waterSurfaceEnabled == 0 || c->waterCellEnabled == 0 || c->indexBuffer == 0 ||
+		c->vertexBuffer == 0) {
 		return;
 	}
 	v[0] = *(float*) ADDR_1042160;
@@ -119,8 +120,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	bmp = *(char**) (m + 0x18);
 	mask = *(int*) (m + 0xc);
 	d = 0.5f - (float) fabs(*(float*) ADDR_662D48 * v[2] + *(float*) ADDR_662D44 * v[1] + *(float*) ADDR_662D40 * v[0]);
-	((IDev*) c->f_1a4)->v->Lock(c->f_1a4, 0, 0, (void**) &o, 0x2000);
-	map = c->f_1b8;
+	((IDev*) c->vertexBuffer)->v->Lock(c->vertexBuffer, 0, 0, (void**) &o, 0x2000);
+	map = c->waterSpanMap;
 	e = (int*) (map + 4);
 	t = (int*) (map + 12);
 	if (*e >= 0) {
@@ -226,7 +227,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			e = (int*) ((char*) t - 8);
 		} while (*e >= 0);
 	}
-	((IDev*) c->f_1a4)->v->Unlock(c->f_1a4);
+	((IDev*) c->vertexBuffer)->v->Unlock(c->vertexBuffer);
 	row = *(volatile int*) ADDR_10432A8 + c->f_1b0;
 	*(volatile int*) ADDR_10432A8 = row;
 	idx = *(volatile int*) ADDR_1042A08 + c->f_1b0;
@@ -235,9 +236,9 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	*(volatile int*) ADDR_1042A04 = a;
 	rowbase = *(volatile int*) ADDR_1052BAC + c->f_1ac;
 	*(volatile int*) ADDR_1052BAC = rowbase;
-	((IDev*) *(void**) ADDR_6B5DE0)->v->f_130(*(void**) ADDR_6B5DE0, 0x142);
-	((IDev*) *(void**) ADDR_6B5DE0)->v->f_14c(*(void**) ADDR_6B5DE0, 0, c->f_1a4, 0x18);
-	((IDev*) *(void**) ADDR_6B5DE0)->v->f_154(*(void**) ADDR_6B5DE0, c->f_1a0, 0);
+	((IDev*) *(void**) ADDR_6B5DE0)->v->SetVertexShader(*(void**) ADDR_6B5DE0, 0x142);
+	((IDev*) *(void**) ADDR_6B5DE0)->v->SetStreamSource(*(void**) ADDR_6B5DE0, 0, c->vertexBuffer, 0x18);
+	((IDev*) *(void**) ADDR_6B5DE0)->v->SetIndices(*(void**) ADDR_6B5DE0, c->indexBuffer, 0);
 	for (i = 0; i < c->f_1a8; i++) {
 		ent = *(char**) (c->f_1b4 + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
@@ -248,10 +249,10 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			(*((unsigned char*) ent + 0xa) >> 1) & 1,
 			0
 		);
-		((IDev*) *(void**) ADDR_6B5DE0)->v->f_c8(*(void**) ADDR_6B5DE0, 0x2f, 0);
-		((IDev*) *(void**) ADDR_6B5DE0)->v->f_f4(*(void**) ADDR_6B5DE0, 0, *(int*) (obj + 0x50));
+		((IDev*) *(void**) ADDR_6B5DE0)->v->SetRenderState(*(void**) ADDR_6B5DE0, 0x2f, 0);
+		((IDev*) *(void**) ADDR_6B5DE0)->v->SetTexture(*(void**) ADDR_6B5DE0, 0, *(int*) (obj + 0x50));
 		((IDev*) *(void**) ADDR_6B5DE0)
-			->v->f_11c(
+			->v->DrawIndexedPrimitive(
 				*(void**) ADDR_6B5DE0,
 				4,
 				*(int*) (c->f_1b4 + i * 0x14),

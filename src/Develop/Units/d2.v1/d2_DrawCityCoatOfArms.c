@@ -1,25 +1,25 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <stdio.h>
 #include <string.h>
 
-#include "Develop/Units/d2.v1/d2_gui.h"
-
-struct netinfo {
+struct NT_SESSION_INFO {
 	short a;
 	short b;
-	short size;
-	char name[0x20];
-	unsigned char mode;
+	short record_size;
+	char player_name[0x20];
+	unsigned char player_count;
 	char pad;
-	short port;
+	short server_port;
 	char rest[0x40];
 };
-struct netslot {
-	struct netinfo info;
-	int x;
+struct NT_PUBLISHED_SESSION_SLOT {
+	struct NT_SESSION_INFO info;
+	int slot_state;
 };
 
 extern int d2_NetLobbyForm;
-extern struct netslot nt_PublishedSessionSlot;
+extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 extern char s_6a2e24[];
 extern char s_6a2e38[];
 
@@ -55,16 +55,17 @@ void d2_DrawCityCoatOfArms(void)
 
 	d2_SetForm(d2_NetLobbyForm, 2);
 	io_AppendText(str_dollar_C);
-	if (nt_PublishedSessionSlot.x == 0x3f) {
-		strcpy(s1, nt_PublishedSessionSlot.info.name);
-		strcpy(s2, nt_PublishedSessionSlot.info.name);
+	if (nt_PublishedSessionSlot.slot_state == 0x3f) { /* NOLINT(bugprone-branch-clone): keep native branch layout. */
+		strcpy(s1, nt_PublishedSessionSlot.info.player_name);
+		strcpy(s2, nt_PublishedSessionSlot.info.player_name);
 		strupr(s1);
-		flag = nt_PublishedSessionSlot.info.mode;
-	} else {
-		strcpy(s1, nt_PublishedSessionSlot.info.name);
-		strcpy(s2, nt_PublishedSessionSlot.info.name);
+		flag = nt_PublishedSessionSlot.info.player_count;
+	}
+	else {
+		strcpy(s1, nt_PublishedSessionSlot.info.player_name);
+		strcpy(s2, nt_PublishedSessionSlot.info.player_name);
 		strupr(s1);
-		flag = nt_PublishedSessionSlot.info.mode;
+		flag = nt_PublishedSessionSlot.info.player_count;
 	}
 	sprintf(s3, s_6a2e38, s1);
 	slot = d2_FindResourceByName(s3);

@@ -51,15 +51,15 @@ void he_RunTaschendieb(int event)
 	unsigned char* v8;
 	int v9;
 	int v11;
-	char v12[1024];
+	char message_buffer[1024];
 	int v13[5];
 	ENTITY_SLOT* v14;
 	int v15;
-	int* v16;
+	int* target_id_cursor;
 	int v17;
 	int v6;
-	int v18;
-	int* t;
+	int source_entity;
+	int* action_time_fields;
 	int i;
 
 	v5 = gm_GetElapsedMinutes((char*) event + 0xc4, (char*) ADDR_7F4C00);
@@ -68,10 +68,10 @@ void he_RunTaschendieb(int event)
 	v14 = 0;
 	v4 = (int) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_d4);
 	v6 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
-	v18 = v4;
+	source_entity = v4;
 	if (v6 != 0 && *(unsigned short*) (v6 + 0x27) != 0xffff) {
 		v4 = *(unsigned short*) (v6 + 0x27) * 0x21c + ADDR_7F4CA0;
-		v18 = v4;
+		source_entity = v4;
 	}
 	if (((HE_ACTION_RECORD*) event)->f_70 != -2 && v4 != 0) {
 		v14 = 0;
@@ -88,11 +88,11 @@ void he_RunTaschendieb(int event)
 			((HE_ACTION_RECORD*) event)->f_d0.u8[2] = ((HE_ACTION_RECORD*) event)->f_d0.u8[2] + 1;
 		}
 		((HE_ACTION_RECORD*) event)->f_70 = 0x1e0 < v5;
-		t = (int*) (event + 0x52);
-		*t = *(int*) ADDR_7F4C00;
-		t[1] = *(int*) &gm_GameTimeHour;
-		t[2] = gm_GameTimeSliceDword;
-		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
+		action_time_fields = (int*) (event + 0x52);
+		*action_time_fields = *(int*) ADDR_7F4C00;
+		action_time_fields[1] = *(int*) &gm_GameTimeHour;
+		action_time_fields[2] = gm_GameTimeSliceDword;
+		*(unsigned short*) (action_time_fields + 3) = gm_GameTimeTailWord;
 		gm_AddTime((void*) (event + 0x52), 0, 6, 0);
 		((HE_ACTION_RECORD*) event)->f_d0.u8[2] = (((HE_ACTION_RECORD*) event)->f_d0.u8[2] % 6);
 	}
@@ -128,7 +128,7 @@ void he_RunTaschendieb(int event)
 						if (*(unsigned short*) (v7 + ADDR_7F4CA0) != 0xffff &&
 							*(unsigned char*) (v7 + ADDR_7F4CA8) > 0 && *(unsigned char*) (v7 + ADDR_7F4CA2) < 10 &&
 							*(char*) (v7 + ADDR_7F4E05) != 2 && *(char*) (v7 + ADDR_7F4E05) != 1 &&
-							*(int*) (v7 + ADDR_7F4CA4) != *(int*) (v18 + 4) &&
+							*(int*) (v7 + ADDR_7F4CA4) != *(int*) (source_entity + 4) &&
 							(v15 = v7 + ADDR_7F4CA0, gm_AccumulateTyped2(v15) < v5)) {
 							v15 = 0;
 						}
@@ -142,18 +142,18 @@ void he_RunTaschendieb(int event)
 						v11 = _t_9;
 						if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
 							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
-								io_FormatTextBuffer(v12, 0x19f3);
-								he_PostEntityMessage(*(int*) (v15 + 4), *(int*) (v15 + 4), v12, 0, 0x5f0, 0);
+								io_FormatTextBuffer(message_buffer, 0x19f3);
+								he_PostEntityMessage(*(int*) (v15 + 4), *(int*) (v15 + 4), message_buffer, 0, 0x5f0, 0);
 							}
 						}
 						else {
 							cm_RequestTransferCurrencyNoKill(-1, *(int*) (v15 + 4), gm_ActiveTownIndex, v5);
 							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
-								io_FormatTextBuffer(v12, 0x19f2, v5);
+								io_FormatTextBuffer(message_buffer, 0x19f2, v5);
 								he_PostEntityMessage(
 									*(int*) (v15 + 4),
 									*(int*) (v15 + 4),
-									v12,
+									message_buffer,
 									0,
 									0x5f0,
 									str_NACHRICHTEN_HS_19
@@ -195,10 +195,10 @@ void he_RunTaschendieb(int event)
 		v15 = 0;
 		if (v9 != 0 && v4 != 0) {
 			v11 = gm_SetupEntityQuery(v9);
-			v16 = (int*) (event + 0x8c);
+			target_id_cursor = (int*) (event + 0x8c);
 			v17 = 6;
 			do {
-				v14 = gm_LookupEntityRecordById(*v16);
+				v14 = gm_LookupEntityRecordById(*target_id_cursor);
 				if (v14 != 0) {
 					v6 = (v14->slot_name.u8[2] * 0.023809524f + 1.0f);
 					v7 = (gm_RandomMod(4) & 0xffff) + 3;
@@ -216,23 +216,30 @@ void he_RunTaschendieb(int event)
 					);
 					((int (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, v14->entity_index.u16, 0);
 				}
-				v16 += 1;
+				target_id_cursor += 1;
 				v17 -= 1;
 			} while (v17);
 			v14 = (ENTITY_SLOT*) gm_ConvertUnitsToAmount(v15, gm_ActiveTownIndex);
 			v7 = gm_GetBuildingTechEffect(v9, 1, 1);
 			v5 = (((float) v7 * 0.01f + 1.0f) * (int) v14);
-			cm_RequestTransferCurrencyNoKill(*(int*) (v18 + 4), -1, gm_ActiveTownIndex, v5);
+			cm_RequestTransferCurrencyNoKill(*(int*) (source_entity + 4), -1, gm_ActiveTownIndex, v5);
 			*(int*) (v9 + 0x4d) = *(int*) (v9 + 0x4d) + v5;
-			if (*(char*) (v18 + 2) == 6) {
-				v6 = gm_GetEntityTableEntry(v18);
+			if (*(char*) (source_entity + 2) == 6) {
+				v6 = gm_GetEntityTableEntry(source_entity);
 				if (v6 != 0) {
 					*(int*) (v6 + 0x18) = *(int*) (v6 + 0x18) + v5;
 				}
 				v9 = gm_FindBuildingOwner(v9);
 				if (v9 == 0 || (*(unsigned char*) (v9 + 0x1b4) & 1) == 0) {
-					io_FormatTextBuffer(v12, 0x19f4, v5);
-					he_PostEntityMessage(*(int*) (v18 + 4), *(int*) (v18 + 4), v12, 0, 0x5f0, str_empty);
+					io_FormatTextBuffer(message_buffer, 0x19f4, v5);
+					he_PostEntityMessage(
+						*(int*) (source_entity + 4),
+						*(int*) (source_entity + 4),
+						message_buffer,
+						0,
+						0x5f0,
+						str_empty
+					);
 				}
 			}
 		}

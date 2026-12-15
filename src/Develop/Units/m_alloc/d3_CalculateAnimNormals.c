@@ -3,10 +3,10 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char s_67a1ec[];
-extern char s_67a218[];
-extern char s_67a238[];
-extern char s_67a260[];
+extern char str_d3_anim_CalculateAnimNormals_bbox_points[];
+extern char str_d3_anim_CalculateAnimNormals[];
+extern char str_d3_anim_CalculateAnimNormals_normals[];
+extern char str_d3_anim_CalculateAnimNormals_points[];
 extern double dbl_127_5;
 
 float d3_GetMaxVertexDistance(float* v, int n);
@@ -27,11 +27,11 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	int k;
 	unsigned short* tri;
 
-	points = m_alloc(mesh->f_44 << 4, s_67a260);
-	normals = m_alloc(mesh->f_4c << 4, s_67a238);
+	points = m_alloc(mesh->f_44 << 4, str_d3_anim_CalculateAnimNormals_points);
+	normals = m_alloc(mesh->f_4c << 4, str_d3_anim_CalculateAnimNormals_normals);
 	for (i = 0; i < anim->f_148; i++) {
 		frame = anim->f_15c + i * 0xc0;
-		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->f_44 * 3, s_67a218);
+		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->f_44 * 3, str_d3_anim_CalculateAnimNormals);
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (j = 0; j < anim->f_140; j++) {
 				points[j * 4 + 0] = *(float*) (mesh->f_27c + j * 12) + *(float*) (*(int*) (frame + 0xbc) + j * 12);
@@ -116,7 +116,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	}
 	m_FreeTracked(normals);
 	m_FreeTracked(points);
-	bbox = m_alloc(anim->f_148 << 5, s_67a1ec);
+	bbox = m_alloc(anim->f_148 << 5, str_d3_anim_CalculateAnimNormals_bbox_points);
 	for (i = 0; i < anim->f_148; i++) {
 		bbox[i * 8 + 0] = *(float*) (anim->f_15c + i * 0xc0 + 0x3c);
 		bbox[i * 8 + 1] = *(float*) (anim->f_15c + i * 0xc0 + 0x40);

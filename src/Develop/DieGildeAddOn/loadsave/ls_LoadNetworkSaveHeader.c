@@ -9,25 +9,25 @@ extern char str_rb[3];
 #include <string.h>
 
 /* SIZE 0x6a */
-struct netinfo {
+struct NT_SESSION_INFO {
 	short a;
 	short b;
-	short size;
-	char name[0x20];
-	char mode;
+	short record_size;
+	char player_name[0x20];
+	char player_count;
 	char pad;
-	short port;
+	short server_port;
 	char rest[0x40];
 };
 
 /* SIZE 0x70 */
-struct netslot {
-	struct netinfo info;
-	int x;
+struct NT_PUBLISHED_SESSION_SLOT {
+	struct NT_SESSION_INFO info;
+	int slot_state;
 };
 
-extern struct netinfo nt_LocalSessionInfo;
-extern struct netslot nt_PublishedSessionSlot;
+extern struct NT_SESSION_INFO nt_LocalSessionInfo;
+extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 
 extern char ls_NetworkSavePath[];
 extern char nt_IniHostName[];
@@ -62,15 +62,15 @@ int ls_LoadNetworkSaveHeader(void)
 			gm_PlayerCount = saveHeader[0x31];
 			memcpy(nt_IniHostName, str_127_0_0_1, 10);
 			gm_ClientModeFlags |= 0x50;
-			nt_LocalSessionInfo.mode = gm_PlayerCount;
-			nt_LocalSessionInfo.size = 0x6a;
+			nt_LocalSessionInfo.player_count = gm_PlayerCount;
+			nt_LocalSessionInfo.record_size = 0x6a;
 			nt_LocalSessionInfo.a = 1;
 			nt_LocalSessionInfo.b = 4;
-			nt_LocalSessionInfo.port = nt_ServerPort;
+			nt_LocalSessionInfo.server_port = nt_ServerPort;
 			stringIndex = 0;
 			do {
 				copiedCharacter = saveHeader[5 + stringIndex];
-				nt_LocalSessionInfo.name[stringIndex] = copiedCharacter;
+				nt_LocalSessionInfo.player_name[stringIndex] = copiedCharacter;
 				stringIndex++;
 			} while (copiedCharacter != 0);
 			stringIndex = 0;
@@ -82,7 +82,7 @@ int ls_LoadNetworkSaveHeader(void)
 			memcpy(nt_LocalSessionInfo.rest + 0x20, saveHeader + 0x78, 0x20);
 			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
 			memset(lb_SavedPlayerFirstName, 0, 0x30);
-			nt_PublishedSessionSlot.x = 0x7f;
+			nt_PublishedSessionSlot.slot_state = 0x7f;
 			lb_NetSessionFlags = *(int*) (saveHeader + 0x60) & 0xff;
 			lb_NetSessionDifficulty = *(int*) (saveHeader + 0x6c) & 0xff;
 			stringIndex = 0;

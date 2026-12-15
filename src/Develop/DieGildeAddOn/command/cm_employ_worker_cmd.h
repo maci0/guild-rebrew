@@ -6,17 +6,17 @@
 /* SIZE 0x27 */
 typedef struct CM_EMPLOY_WORKER_CMD {
 	unsigned char pad_0[0x10]; /* +0x000 */
-	int f_10;                  /* +0x010 */
-	int f_14;                  /* +0x014 */
+	int player_id;             /* +0x010 */
+	int residence_id;          /* +0x014 */
 	union {                    /* +0x018 */
 		char c;
 		unsigned char u8;
-	} f_18;
-	int f_19;  /* +0x019 */
-	char f_1d; /* +0x01d */
-	char f_1e; /* +0x01e */
-	int f_1f;  /* +0x01f */
-	int f_23;  /* +0x023 */
+	} assignment_flag;
+	int worker_id;     /* +0x019 */
+	char role_id;      /* +0x01d */
+	char worker_kind;  /* +0x01e */
+	int new_entity_id; /* +0x01f */
+	int random_seed;   /* +0x023 */
 } CM_EMPLOY_WORKER_CMD;
 #pragma pack(pop)
 

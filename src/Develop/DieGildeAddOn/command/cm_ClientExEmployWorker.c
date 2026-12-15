@@ -31,19 +31,19 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 
 	workplace_entity = (ushort*) 0;
 	if (nt_ClientSocket != -1) {
-		gm_NextEntityId = cmd->f_1f;
+		gm_NextEntityId = cmd->new_entity_id;
 	}
 	else {
-		cmd->f_23 = rand();
+		cmd->random_seed = rand();
 	}
-	srv_SeedRandom(cmd->f_23);
-	building_entity = gm_StartFilteredEntitySearch(1, 1, cmd->f_10);
+	srv_SeedRandom(cmd->random_seed);
+	building_entity = gm_StartFilteredEntitySearch(1, 1, cmd->player_id);
 	if (building_entity == (ushort*) 0) {
 		return 1;
 	}
-	citizen_entity = gm_LookupEntityRecordById(cmd->f_19);
-	if (cmd->f_14 != -1) {
-		workplace_entity = gm_StartFilteredEntitySearch(1, 1, cmd->f_14);
+	citizen_entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(cmd->worker_id);
+	if (cmd->residence_id != -1) {
+		workplace_entity = gm_StartFilteredEntitySearch(1, 1, cmd->residence_id);
 		if (workplace_entity == (ushort*) 0) {
 			return 1;
 		}
@@ -57,10 +57,10 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	if (citizen_entity == 0 || citizen_entity->home_building.s32 != 0) {
 		citizen_entity = (ENTITY_SLOT*) sim_CreateCitizen(
 			'\x06',
-			(uint) cmd->f_18.u8,
+			(uint) cmd->assignment_flag.u8,
 			0x12,
-			(uchar) cmd->f_1e,
-			(uchar) cmd->f_1d,
+			(uchar) cmd->worker_kind,
+			(uchar) cmd->role_id,
 			workplace_entity
 		);
 	}
@@ -73,16 +73,16 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 		}
 		return 2;
 	}
-	if (cmd->f_1d != '\0') {
-		citizen_entity->active.c = cmd->f_1d;
+	if (cmd->role_id != '\0') {
+		citizen_entity->active.c = cmd->role_id;
 	}
-	if (cmd->f_1e != '\0') {
-		citizen_entity->age.c = cmd->f_1e;
+	if (cmd->worker_kind != '\0') {
+		citizen_entity->age.c = cmd->worker_kind;
 	}
 	else {
 		citizen_entity->age.c = '\0';
 	}
-	citizen_entity->entity_state.c = cmd->f_18.c;
+	citizen_entity->entity_state.c = cmd->assignment_flag.c;
 	if (citizen_entity->f_184.p == 0) {
 		if (workplace_entity != (ushort*) 0) {
 			q = sim_StartEntityQueryByType((uchar*) workplace_entity);
@@ -109,7 +109,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 			}
 		}
 	}
-	worker_type = cmd->f_1d;
+	worker_type = cmd->role_id;
 	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' || worker_type == '\x0f' ||
 		worker_type == '\x14' || worker_type == '\x13') {
 		building_type_ptr = ahm_QueryEntityBuildingType((char*) citizen_entity);
@@ -121,7 +121,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	else {
 		building_type_ptr = ahm_QueryEntityBuildingType((char*) citizen_entity);
 		if (*building_type_ptr != 0) {
-			gm_SubObjekt(citizen_entity->entity_id.s32, (uint) *building_type_ptr, 1);
+			gm_SubObjekt((void*) citizen_entity->entity_id.s32, (uint) *building_type_ptr, 1);
 			ch_UpdateHeldObjectAttachment((char*) citizen_entity);
 		}
 	}
@@ -133,7 +133,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	citizen_entity->f_1c8.u32 = citizen_entity->f_1c8.u32 & 0xffffdfff;
 	ahm_ResetEntityState((char*) citizen_entity);
 	*(CM_WORKPLACE_COORDS*) ((char*) citizen_entity + 0x1b4) = *(CM_WORKPLACE_COORDS*) ((int) building_entity + 0x99);
-	if (cmd->f_1e != '\0') {
+	if (cmd->worker_kind != '\0') {
 		citizen_entity->f_1b8 = *(int*) ((int) building_entity + 0x39);
 	}
 	if (result != (char*) 0) {

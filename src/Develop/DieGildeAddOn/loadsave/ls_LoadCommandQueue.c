@@ -22,14 +22,14 @@ extern unsigned int cm_CommandSyncEnd;
  * absolute addresses. */
 /* ADDRESS: GOLDTL 0x005252d0 */
 /* ADDRESS: GOLDDE 0x0050e5a0 */
-int ls_LoadCommandQueue(void* fp)
+int ls_LoadCommandQueue(void* queueStream)
 {
 	char* r;
 	int n;
 	int i;
 
 	for (r = (char*) cm_CommandQueuePool + 0x91; (int) r < (int) cm_CommandQueuePool + 0x132091; r += 0x99) {
-		if (!ls_ReadVfsDataChecked(r - 0x91, 0x99, 1, fp)) {
+		if (!ls_ReadVfsDataChecked(r - 0x91, 0x99, 1, queueStream)) {
 			goto read_failed;
 		}
 		if (*(int*) r == -1) {
@@ -45,7 +45,7 @@ int ls_LoadCommandQueue(void* fp)
 			*(int*) (r + 4) = (int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) (r + 4)];
 		}
 	}
-	if (!ls_ReadVfsDataChecked(&n, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&n, 4, 1, queueStream)) {
 	read_failed:
 		return 0;
 	}
@@ -56,7 +56,7 @@ int ls_LoadCommandQueue(void* fp)
 		cm_CommandQueueHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[n];
 	}
 	i = 0;
-	if (!ls_ReadVfsDataChecked(&n, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&n, 4, 1, queueStream)) {
 		return 0;
 	}
 	if (n == -1) {
@@ -73,7 +73,7 @@ int ls_LoadCommandQueue(void* fp)
 	}
 	if (n > 0) {
 		for (; i < n; i++) {
-			if (!ls_ReadVfsDataChecked(&cm_ClientPacketPool[i], 0x99, 1, fp)) {
+			if (!ls_ReadVfsDataChecked(&cm_ClientPacketPool[i], 0x99, 1, queueStream)) {
 				return 0;
 			}
 			if ((int) cm_ClientPacketPool[i].prev == -1) {
@@ -91,7 +91,7 @@ int ls_LoadCommandQueue(void* fp)
 		}
 	}
 	i = 0;
-	if (!ls_ReadVfsDataChecked(&n, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&n, 4, 1, queueStream)) {
 		return 0;
 	}
 	if (n == -1) {
@@ -100,27 +100,27 @@ int ls_LoadCommandQueue(void* fp)
 	else {
 		cm_CommandQueueCount = &cm_ClientPacketPool[n];
 	}
-	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, queueStream)) {
 		return 0;
 	}
 	n = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
 	for (r = (char*) cm_CommandStatusQueue; i < n; i++, r += 0xa) {
-		if (!ls_ReadVfsDataChecked(r, 0xa, 1, fp)) {
+		if (!ls_ReadVfsDataChecked(r, 0xa, 1, queueStream)) {
 			return 0;
 		}
 	}
-	if (!ls_ReadVfsDataChecked(&cm_CommandSyncStart, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&cm_CommandSyncStart, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&cm_CommandSyncEnd, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&cm_CommandSyncEnd, 4, 1, queueStream)) {
 		return 0;
 	}
 	cm_LastEntityId = 0;
-	if (!ls_ReadVfsDataChecked(&cm_LastEntityId, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(&cm_LastEntityId, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 4), 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 4), 4, 1, queueStream)) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 8), 4, 1, fp) != 0;
+	return ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 8), 4, 1, queueStream) != 0;
 }

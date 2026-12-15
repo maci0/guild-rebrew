@@ -74,11 +74,11 @@ int m_FreeTracked(int param_1);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
 /* ADDRESS: GOLDDE 0x0050abf0 */
-int ls_LoadSavegame(char* cpath)
+int ls_LoadSavegame(char* savegamePath)
 {
 	void* stream;
 
-	stream = vfs_Tfopen(cpath, g_5f1084, g_6333fc);
+	stream = vfs_Tfopen(savegamePath, g_5f1084, g_6333fc);
 	if (stream == 0) {
 		return 0;
 	}

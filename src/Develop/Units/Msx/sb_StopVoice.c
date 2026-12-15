@@ -7,13 +7,15 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDTL 0x004237f0 */
 void sb_StopVoice(int* voice, int fade)
 {
+	SOUND_VOICE* voiceState;
 	if (sb_WaveDriver != 0 && voice != 0) {
+		voiceState = (SOUND_VOICE*) voice;
 		if (fade != 0) {
-			voice[5] |= 2;
-			voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+			voiceState->playback_flags |= 2;
+			voiceState->fade_start_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 			return;
 		}
-		msx_EndSample(voice[0]);
-		voice[5] |= 8;
+		msx_EndSample(voiceState->sample_handle);
+		voiceState->playback_flags |= 8;
 	}
 }

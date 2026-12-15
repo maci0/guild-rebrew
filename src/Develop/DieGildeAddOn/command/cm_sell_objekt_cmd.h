@@ -5,19 +5,19 @@
 #pragma pack(push, 1)
 /* SIZE 0x27 */
 typedef struct CM_SELL_OBJEKT_CMD {
-    unsigned char pad_0[0x8]; /* +0x000 */
-    int f_8; /* +0x008 */
-    unsigned char pad_c[0x4]; /* +0x00c */
-    int f_10; /* +0x010 */
-    int f_14; /* +0x014 */
-    unsigned short f_18; /* +0x018 */
-    int f_1a; /* +0x01a */
-    union { /* +0x01e */
-        char c;
-        unsigned char u8;
-    } f_1e;
-    int f_1f; /* +0x01f */
-    int f_23; /* +0x023 */
+	unsigned char pad_0[0x8]; /* +0x000 */
+	int f_8;                  /* +0x008 */
+	unsigned char pad_c[0x4]; /* +0x00c */
+	int target_owner_id;      /* +0x010 */
+	int source_owner_id;      /* +0x014 */
+	unsigned short item_id;   /* +0x018 */
+	int f_1a;                 /* +0x01a */
+	union {                   /* +0x01e */
+		char c;
+		unsigned char u8;
+	} market_id;
+	int amount; /* +0x01f */
+	int flags;  /* +0x023 */
 } CM_SELL_OBJEKT_CMD;
 #pragma pack(pop)
 

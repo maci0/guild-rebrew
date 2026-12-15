@@ -15,13 +15,13 @@ typedef struct Item0474cf0 {
 	int x;
 	int y;
 	char padc[0xc];
-	int x18;
-	int x1c;
+	int max;
+	int min;
 	char pad20[8];
 	unsigned char flags;
 	char pad29[3];
 	char text[0x100];
-	int x12c;
+	int value;
 	char pad130[4];
 	int slot;
 	int font;
@@ -52,6 +52,7 @@ extern int d2_HeadlineGoldBigResourceId;
 #define SELECT_TEXT_Y d2_EditCursorPosY
 #define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET (*(int*) 0x5febac)
+#define EXTRA_SYMBOL_CARET_INDEX 8
 #define SELECT_CURSOR_IMAGE d2_HeadlineGoldBigResourceId
 #define SELECT_MEASURE d2_CalcTextWidth
 #define SELECT_DESTROY d2_DestroyGuiElement
@@ -89,7 +90,8 @@ extern int d2_ExtraSymbolsResourceId;
 #define SELECT_TEXT_Y d2_EditCursorPosY
 #define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET 7
-#define SELECT_CURSOR_IMAGE (d2_ExtraSymbolsResourceId + 8)
+#define EXTRA_SYMBOL_CARET_INDEX 8
+#define SELECT_CURSOR_IMAGE (d2_ExtraSymbolsResourceId + EXTRA_SYMBOL_CARET_INDEX)
 #define SELECT_MEASURE d2_MeasureTextWidth
 #define SELECT_DESTROY d2_DestroyElement
 #define SELECT_CREATE d2_CreateElement
@@ -126,12 +128,12 @@ void d2_SelectControl(int slot)
 		}
 		i++;
 	}
-	if ((SELECT_CURRENT->flags & 0x40) && SELECT_CURRENT->x18 == 0 && SELECT_CURRENT->x1c == 0 &&
-		CountDisplayCounters() == 0 && SELECT_CURRENT->x12c == 0) {
-		SELECT_CURRENT->x12c = -1;
+	if ((SELECT_CURRENT->flags & 0x40) && SELECT_CURRENT->max == 0 && SELECT_CURRENT->min == 0 &&
+		CountDisplayCounters() == 0 && SELECT_CURRENT->value == 0) {
+		SELECT_CURRENT->value = -1;
 	}
-	if ((SELECT_CURRENT->flags & 2) && SELECT_CURRENT->x18 != 0) {
-		SELECT_CURRENT->x12c = 1;
+	if ((SELECT_CURRENT->flags & 2) && SELECT_CURRENT->max != 0) {
+		SELECT_CURRENT->value = 1;
 	}
 	if ((SELECT_CURRENT->flags & 1) != 0) {
 #ifdef REBREW_GOLD

@@ -1089,6 +1089,13 @@ seed_params = [
 
 [records.d3_floor_cell.field_records]
 
+[records.d3_floor_cell.field_names]
+"0x1a0" = "indexBuffer"
+"0x1a4" = "vertexBuffer"
+"0x1b8" = "waterSpanMap"
+"0x1bc" = "waterCellEnabled"
+"0x1ee" = "waterSurfaceEnabled"
+
 [records.d3_floor_spec]
 access_views = true
 struct_name = "D3_FLOOR_SPEC"
@@ -1224,6 +1231,15 @@ seed_params = [
 
 [records.cm_sell_objekt_cmd.field_records]
 
+[records.cm_sell_objekt_cmd.field_names]
+"0x10" = "target_owner_id"
+"0x14" = "source_owner_id"
+"0x18" = "item_id"
+"0x1e" = "market_id"
+"0x1f" = "amount"
+"0x23" = "flags"
+
+
 [records.cm_employ_worker_cmd]
 struct_name = "CM_EMPLOY_WORKER_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
@@ -1239,6 +1255,17 @@ seed_params = [
 ]
 
 [records.cm_employ_worker_cmd.field_records]
+
+[records.cm_employ_worker_cmd.field_names]
+"0x10" = "player_id"
+"0x14" = "residence_id"
+"0x18" = "assignment_flag"
+"0x19" = "worker_id"
+"0x1d" = "role_id"
+"0x1e" = "worker_kind"
+"0x1f" = "new_entity_id"
+"0x23" = "random_seed"
+
 
 [records.cm_alloc_spieler_cmd]
 struct_name = "CM_ALLOC_SPIELER_CMD"

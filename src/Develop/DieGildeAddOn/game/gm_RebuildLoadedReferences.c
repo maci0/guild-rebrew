@@ -20,7 +20,7 @@ extern char gm_InWorldHud;
 #endif
 extern int gm_LookupEntityRecordById(int);
 extern int gm_StartFilteredEntitySearch(int, int, int);
-extern int gm_ResolveEntityById(int*, int, int, int);
+extern int gm_ResolveEntityById(int*, int*, int*, int);
 extern int gm_FindRecordById(int);
 extern int he_StartHandlungSearch(int, int, int);
 extern int gm_SearchTable67(int);
@@ -46,14 +46,14 @@ unsigned int gm_RebuildLoadedReferences(void)
 	char* p;
 	char* r;
 	Ent525670* e;
-	char* obj;
+	char* object_instance;
 	char* rec;
-	int v7;
+	int existing_instance;
 	int savedContext;
 	int v5;
 	int v6;
 	int* q;
-	int v8;
+	int dynamic_entity;
 	int v9;
 	int zero;
 
@@ -99,17 +99,18 @@ unsigned int gm_RebuildLoadedReferences(void)
 		if (!(v9 < g_773d8c)) {
 			goto _end_441;
 		}
-		obj = (char*) (int) lpObjekteINST + v9 * 0x43;
-		if (*(char*) ((int) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((OBJECT_INSTANCE*) obj)->type.u16]) == 0x1d) {
-			*(unsigned int*) (obj + 0x24) = 0;
+		object_instance = (char*) (int) lpObjekteINST + v9 * 0x43;
+		if (*(char*) ((int) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((OBJECT_INSTANCE*) object_instance)->type.u16]) ==
+			0x1d) {
+			*(unsigned int*) (object_instance + 0x24) = 0;
 		}
-		v5 = ((OBJECT_INSTANCE*) obj)->f_6.s32;
+		v5 = ((OBJECT_INSTANCE*) object_instance)->f_6.s32;
 		if (v5 != -1) {
-			if (gm_ResolveEntityById(&v8, &v7, &v6, v5)) {
-				if (v8) {
-					v5 = ((BUILDING_RECORD*) v8)->f_5d.s32;
+			if (gm_ResolveEntityById(&dynamic_entity, &existing_instance, &v6, v5)) {
+				if (dynamic_entity) {
+					v5 = ((BUILDING_RECORD*) dynamic_entity)->f_5d.s32;
 					if (!v5) {
-						((BUILDING_RECORD*) v8)->f_5d.s32 = (int) obj;
+						((BUILDING_RECORD*) dynamic_entity)->f_5d.s32 = (int) object_instance;
 					}
 					else {
 						rec = (char*) v5;
@@ -120,13 +121,13 @@ unsigned int gm_RebuildLoadedReferences(void)
 								v5 = *(int*) ((int) rec + 0x3f);
 							} while (v5);
 						}
-						*(int*) ((int) rec + 0x3f) = (int) obj;
+						*(int*) ((int) rec + 0x3f) = (int) object_instance;
 					}
 				}
-				else if (v7) {
-					v5 = ((OBJECT_INSTANCE*) v7)->children;
+				else if (existing_instance) {
+					v5 = ((OBJECT_INSTANCE*) existing_instance)->children;
 					if (!v5) {
-						((OBJECT_INSTANCE*) v7)->children = (int) obj;
+						((OBJECT_INSTANCE*) existing_instance)->children = (int) object_instance;
 					}
 					else {
 						rec = (char*) v5;
@@ -137,13 +138,13 @@ unsigned int gm_RebuildLoadedReferences(void)
 								v5 = *(int*) ((int) rec + 0x3f);
 							} while (v5);
 						}
-						*(int*) ((int) rec + 0x3f) = (int) obj;
+						*(int*) ((int) rec + 0x3f) = (int) object_instance;
 					}
 				}
 				else {
 					v5 = *(int*) (v6 + 0x178);
 					if (!v5) {
-						*(int*) (v6 + 0x178) = (int) obj;
+						*(int*) (v6 + 0x178) = (int) object_instance;
 					}
 					else {
 						rec = (char*) v5;
@@ -154,7 +155,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 								v5 = *(int*) ((int) rec + 0x3f);
 							} while (v5);
 						}
-						*(int*) ((int) rec + 0x3f) = (int) obj;
+						*(int*) ((int) rec + 0x3f) = (int) object_instance;
 					}
 				}
 			}

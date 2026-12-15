@@ -7,15 +7,17 @@ int msx_SetSamplePan(int sampleHandle, int pan);
 /* ADDRESS: GOLDTL 0x00423850 */
 int sb_SetVoicePan(int* voice, int pan)
 {
+	SOUND_VOICE* voiceState;
 	int driverStatus;
 
 	driverStatus = sb_WaveDriver;
 	if (driverStatus != 0) {
 		if (voice != 0) {
+			voiceState = (SOUND_VOICE*) voice;
 			if (pan >= 0 && pan <= 0x7f) {
-				if (voice[0xa] != pan) {
-					voice[0xa] = pan;
-					return msx_SetSamplePan(voice[0], pan);
+				if (voiceState->pan != pan) {
+					voiceState->pan = pan;
+					return msx_SetSamplePan(voiceState->sample_handle, pan);
 				}
 				return pan;
 			}

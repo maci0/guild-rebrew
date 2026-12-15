@@ -33,7 +33,7 @@ void sb_UpdateVoices(void)
 			return;
 		}
 		do {
-			voiceState = (VOICE_FADE_STATE*) (sb_Voices + i * 0x30);
+			voiceState = &((VOICE_FADE_STATE*) sb_Voices)[i];
 			if (voiceState->sample != 0) {
 				if (voiceState->playback_flags & 0x10) {
 					*(int*) (voiceState->sample + 0x3c) = now;
@@ -103,7 +103,7 @@ void sb_UpdateVoices(void)
 		value = 1;
 		if (sb_VoiceCount > 0) {
 			do {
-				voiceState = (VOICE_FADE_STATE*) (sb_Voices + i * 0x30);
+				voiceState = &((VOICE_FADE_STATE*) sb_Voices)[i];
 				if (voiceState->sample != 0 && msx_GetSampleStatus(voiceState->sample_handle) == 4) {
 					value = 0;
 					now = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;

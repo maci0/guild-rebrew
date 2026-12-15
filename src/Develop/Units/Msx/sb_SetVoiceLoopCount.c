@@ -7,12 +7,14 @@ void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
 /* ADDRESS: GOLDTL 0x004238f0 */
 void sb_SetVoiceLoopCount(int* voice, int loopCount)
 {
+	SOUND_VOICE* voiceState;
 	if (*(int*) ((char*) &sb_WaveDriver) == 0) {
 		return;
 	}
 	if (voice == 0) {
 		return;
 	}
-	*(int*) ((char*) voice + 0xc) = loopCount;
-	msx_SetSampleLoopCount(*voice, loopCount);
+	voiceState = (SOUND_VOICE*) voice;
+	voiceState->loop_count = loopCount;
+	msx_SetSampleLoopCount(voiceState->sample_handle, loopCount);
 }

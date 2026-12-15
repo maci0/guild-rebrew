@@ -22,9 +22,9 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	unsigned short type;
 	char* record;
 
-	if (request->f_14 != -1) {
-		id = cm_ResolveSpecialEntityId((char*) request, request->f_14);
-		request->f_14 = id;
+	if (request->source_owner_id != -1) {
+		id = cm_ResolveSpecialEntityId((int) request, request->source_owner_id);
+		request->source_owner_id = id;
 		if (gm_ResolveEntityById((void**) &v13, (void**) &record, (void**) &v12, id) == 0) {
 			return 1;
 		}
@@ -37,17 +37,17 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 		else {
 			field = ((ENTITY_SLOT*) v12)->linked_list_head;
 		}
-		obj = gm_QueryEntities(field, 1, 0, request->f_18);
+		obj = gm_QueryEntities(field, 1, 0, request->item_id);
 		if (obj == 0) {
 			return 1;
 		}
-		if (((OBJECT_INSTANCE*) obj)->f_e < request->f_1f) {
+		if (((OBJECT_INSTANCE*) obj)->f_e < request->amount) {
 			return 1;
 		}
 	}
-	if (request->f_10 != -1) {
-		id = cm_ResolveSpecialEntityId((char*) request, request->f_10);
-		request->f_10 = id;
+	if (request->target_owner_id != -1) {
+		id = cm_ResolveSpecialEntityId((int) request, request->target_owner_id);
+		request->target_owner_id = id;
 		if (gm_ResolveEntityById((void**) &v14, (void**) &record, (void**) &v12, id) == 0) {
 			return 1;
 		}
@@ -62,20 +62,22 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 		else if (record != 0) {
 			type = ((OBJECT_INSTANCE*) record)->type.u16;
 			if ((type == 0x2a || type == 0x116 || type == 0x1dd) &&
-				gm_eval_SlotVoll(record, request->f_18, request->f_1f) < request->f_1f) {
+				gm_eval_SlotVoll(record, request->item_id, request->amount) < request->amount) {
 				return 1;
 			}
 			obj = (int) gm_ResolveParentEntity((short*) record);
 		}
 		else {
-			if (gm_CheckInventoryCapacity((char*) v12, request->f_18, request->f_1f) < request->f_1f) {
+			if (gm_CheckInventoryCapacity((char*) v12, request->item_id, request->amount) < request->amount) {
 				return 1;
 			}
 			obj = v12;
 		}
-		if (request->f_23 != 0 && obj != 0) {
-			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(((ENTITY_SLOT*) obj)->linked_list_head, request->f_1e.c) <
-				request->f_1f * request->f_23) {
+		if (request->flags != 0 && obj != 0) {
+			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(
+					((ENTITY_SLOT*) obj)->linked_list_head,
+					request->market_id.c
+				) < request->amount * request->flags) {
 				return 1;
 			}
 		}

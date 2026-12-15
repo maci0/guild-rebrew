@@ -3,16 +3,20 @@
 
 #include <stdlib.h>
 #include <string.h>
+
+#define COMBO_FLAG_TEXT_ENTRY 1
+#define COMBO_FLAG_NUMERIC_ENTRY 2
+#define EXTRA_SYMBOL_CARET_INDEX 8
 typedef struct Combo {
 	char pad0[4];
 	int caret_base_x_offset; /* +0x04 */
-	int f8;                  /* +0x08 */
+	int caret_y;             /* +0x08 */
 	char pad0c[0x18 - 0x0c];
-	int max_len;         /* +0x18 */
-	int min_len;         /* +0x1c */
-	int pos;             /* +0x20 */
-	int f24;             /* +0x24 */
-	unsigned char flags; /* +0x28 */
+	int max_len;             /* +0x18 */
+	int min_len;             /* +0x1c */
+	int pos;                 /* +0x20 */
+	int non_text_max_length; /* +0x24 */
+	unsigned char flags;     /* +0x28 */
 	char pad29[0x2c - 0x29];
 	char text[0x100]; /* +0x2c */
 	int text_len;     /* +0x12c */
@@ -114,7 +118,7 @@ void d2_HandleTextInput(void)
 		if ((*(Combo**) &tp_d2_SelectedControl) == 0) {
 			return;
 		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
 		d2_EditCursorPosX = d2_MeasureTextWidth(
@@ -170,18 +174,18 @@ void d2_HandleTextInput(void)
 			d2_DestroyElement(d2_TextCaretElementId);
 			d2_TextCaretElementId = -1;
 		}
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_TEXT_ENTRY) {
 			d2_EditCursorPosX = d2_MeasureTextWidth(
 									(*(Combo**) &tp_d2_SelectedControl)->text,
 									(*(Combo**) &tp_d2_SelectedControl)->text_px
 								) +
 								(*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset;
-			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->f8;
+			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->caret_y;
 			if (d2_TextCaretElementId == -1) {
 				d2_TextCaretElementId = d2_CreateElement(
 					(short) d2_EditCursorPosX,
 					(short) (d2_EditCursorPosY - 7),
-					d2_ExtraSymbolsResourceId + 8
+					d2_ExtraSymbolsResourceId + EXTRA_SYMBOL_CARET_INDEX
 				);
 			}
 			else {
@@ -193,7 +197,7 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	default: {
 		int len;
-		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
+		if ((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_NUMERIC_ENTRY) {
 			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
 				io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 				_itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
@@ -203,9 +207,9 @@ void d2_HandleTextInput(void)
 			}
 		}
 		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1)
+		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & COMBO_FLAG_TEXT_ENTRY)
 					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
-					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->f24)) {
+					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->non_text_max_length)) {
 			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
 				d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->caret_base_x_offset +
 										 (*(Combo**) &tp_d2_SelectedControl)->scroll) {

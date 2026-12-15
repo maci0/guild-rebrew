@@ -128388,3 +128388,289 @@ storage_kind = "object"
 moved_from = "0x9367d8"
 updated_by = "data"
 updated_at = "2026-12-14T19:07:50+00:00"
+
+["GOLDTL.0x0068dfa8"]
+storage_kind = "literal"
+type = "char[18]"
+name = "str_MAIN_PLAYER_SPECS"
+size = 18
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068dfbc"]
+storage_kind = "literal"
+type = "char[25]"
+name = "str_NUM_OF_PLAYER_PROTOTYPES"
+size = 25
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df8c"]
+storage_kind = "literal"
+type = "char[26]"
+name = "str_ahm_AllocPlayerPrototypes"
+size = 26
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df84"]
+storage_kind = "literal"
+type = "char[8]"
+name = "str_PLR_li"
+size = 8
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df78"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_ATTR0"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df70"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_ATTR1"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df68"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_ATTR2"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df60"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_ATTR3"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df54"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_ATTR4"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df5c"]
+storage_kind = "literal"
+type = "char[3]"
+name = "str_20"
+size = 3
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df44"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_ATTR5"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df4c"]
+storage_kind = "literal"
+type = "char[8]"
+name = "str_ob_NULL"
+size = 8
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df80"]
+storage_kind = "literal"
+type = "char[3]"
+name = "str_42"
+size = 3
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df14"]
+storage_kind = "literal"
+type = "char[19]"
+name = "str_MAIN_RECIPES_SPECS"
+size = 19
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068df28"]
+storage_kind = "literal"
+type = "char[26]"
+name = "str_NUM_OF_RECIPES_PROTOTYPES"
+size = 26
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068def8"]
+storage_kind = "literal"
+type = "char[26]"
+name = "str_ahm_AllocRecipePrototypes"
+size = 26
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068def0"]
+storage_kind = "literal"
+type = "char[8]"
+name = "str_RCP_li"
+size = 8
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068deec"]
+storage_kind = "literal"
+type = "char[3]"
+name = "str_50"
+size = 3
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068dee8"]
+storage_kind = "literal"
+type = "char[3]"
+name = "str_25"
+size = 3
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0068dee0"]
+storage_kind = "literal"
+type = "char[6]"
+name = "str_RCPID"
+size = 6
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0067d410"]
+storage_kind = "literal"
+type = "char[14]"
+name = "str_d2_d2_LoadObj"
+size = 14
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0067d3d4"]
+storage_kind = "literal"
+type = "char[59]"
+name = "str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s"
+size = 59
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0067a1ec"]
+storage_kind = "literal"
+type = "char[42]"
+name = "str_d3_anim_CalculateAnimNormals_bbox_points"
+size = 42
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0067a218"]
+storage_kind = "literal"
+type = "char[29]"
+name = "str_d3_anim_CalculateAnimNormals"
+size = 29
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0067a238"]
+storage_kind = "literal"
+type = "char[38]"
+name = "str_d3_anim_CalculateAnimNormals_normals"
+size = 38
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"
+
+["GOLDTL.0x0067a260"]
+storage_kind = "literal"
+type = "char[37]"
+name = "str_d3_anim_CalculateAnimNormals_points"
+size = 37
+section = ".data"
+kind = "STRING"
+note = "Original NUL-terminated string identified by its contents. No standalone source storage."
+updated_by = "data"
+updated_at = "2026-12-15T03:31:22+00:00"

@@ -133,7 +133,7 @@ void ai_RunResourceMaster(Master47de* master)
 	int i;
 	OBJECT_INSTANCE* store_slot;
 	int t;
-	int flag;
+	int trade_action_found;
 	BUILDING_RECORD* h;
 	char* q;
 	int j;
@@ -220,16 +220,16 @@ void ai_RunResourceMaster(Master47de* master)
 		q = prod_slot;
 	}
 
-	flag = 0;
+	trade_action_found = 0;
 	{
-		char* s;
-		s = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (meister->home_building.p + 1));
-		if (s != 0) {
-			if (meister->f_17c.s32 != (int) s) {
+		char* trade_action;
+		trade_action = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (meister->home_building.p + 1));
+		if (trade_action != 0) {
+			if (meister->f_17c.s32 != (int) trade_action) {
 				((void (*)(char*, int, int, int))
-					 he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
+					 he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) trade_action);
 			}
-			flag = 1;
+			trade_action_found = 1;
 		}
 	}
 	h = (BUILDING_RECORD*) meister->home_building.p;
@@ -411,16 +411,18 @@ after:
 
 	st.avail = 0;
 	{
-		Ent* e;
+		Ent* worker_entity;
 
 		v = meister->home_building.s32;
 		n = 0;
-		e = gm_EntitySlotTable;
-		for (; e < &gm_EntitySlotTable[0x300]; e++) {
-			if (e->f8 > 0 && e->id != 0xffff && e->f2 != 0xa && e->f16c == v && e->f165 != 0 && e->f184 != 0 &&
-				*(int*) (e->f184 + 0x2c) == *(int*) ((char*) v + 1) &&
-				(e->host == 0 || *(unsigned char*) e->host != 0x28) && !(flag != 0 && (char*) meister == (char*) e)) {
-				((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) v, 0, e->id, 0);
+		worker_entity = gm_EntitySlotTable;
+		for (; worker_entity < &gm_EntitySlotTable[0x300]; worker_entity++) {
+			if (worker_entity->f8 > 0 && worker_entity->id != 0xffff && worker_entity->f2 != 0xa &&
+				worker_entity->f16c == v && worker_entity->f165 != 0 && worker_entity->f184 != 0 &&
+				*(int*) (worker_entity->f184 + 0x2c) == *(int*) ((char*) v + 1) &&
+				(worker_entity->host == 0 || *(unsigned char*) worker_entity->host != 0x28) &&
+				!(trade_action_found != 0 && (char*) meister == (char*) worker_entity)) {
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) v, 0, worker_entity->id, 0);
 				n++;
 			}
 		}
@@ -431,20 +433,20 @@ after:
 	}
 	st.want = 0;
 	{
-		int* f;
+		int* plan_flags_cursor;
 
 		h = (BUILDING_RECORD*) lpGebaeudePROT;
-		f = &ai_ProductionGoodsPlans[0].flags;
+		plan_flags_cursor = &ai_ProductionGoodsPlans[0].flags;
 		for (n = ai_ProductionGoodsCount; n != 0; n--) {
-			if (*f & 8) {
+			if (*plan_flags_cursor & 8) {
 				st.want++;
 			}
-			if (*f & 0x10) {
+			if (*plan_flags_cursor & 0x10) {
 				if (((BUILDING_PROTOTYPE*) h)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
 					st.want++;
 				}
 			}
-			f = (int*) ((char*) f + 0x58);
+			plan_flags_cursor = (int*) ((char*) plan_flags_cursor + 0x58);
 		}
 	}
 	if (st.want >= st.avail) {
@@ -480,18 +482,18 @@ after:
 	}
 	n = *(int*) (meister->home_building.p + 0x71);
 	{
-		int ch;
-		unsigned short rr;
-		char* g;
+		int plantable_kind;
+		unsigned short random_plan_index;
+		char* plant_info;
 
 		for (i = 0; i < 8; i++) {
 			if (strstr((char*) p2 + 0x7e24 + i * 0x40, str_PFLANZBAR) != 0) {
-				ch = i;
+				plantable_kind = i;
 			}
 		}
 		for (i = 0; i < ai_ProductionGoodsCount * 4; i++) {
-			rr = gm_RandomMod(ai_ProductionGoodsCount);
-			t = rr;
+			random_plan_index = gm_RandomMod(ai_ProductionGoodsCount);
+			t = random_plan_index;
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[t].goods_id].kind == 0x17) {
 				break;
 			}
@@ -499,21 +501,21 @@ after:
 		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[t].goods_id].kind != 0x17) {
 			goto lflag;
 		}
-		g = plt_FindPlantInfo(ai_ProductionGoodsPlans[t].goods_id);
+		plant_info = plt_FindPlantInfo(ai_ProductionGoodsPlans[t].goods_id);
 		v = 0;
 		for (i = 0; v < 4 && i < *p2; i++) {
 			for (j = 0; v < 4 && j < *p2; j++) {
-				if ((int) *(unsigned char*) (*(int*) ((char*) p2 + 0x14) + i * *p2 + j) != ch) {
+				if ((int) *(unsigned char*) (*(int*) ((char*) p2 + 0x14) + i * *p2 + j) != plantable_kind) {
 					continue;
 				}
-				if (plt_CheckZoneAvailability(n, j, i, ((PLANT_INFO_VIEW*) g)->f_42.u8) == 0) {
+				if (plt_CheckZoneAvailability(n, j, i, ((PLANT_INFO_VIEW*) plant_info)->f_42.u8) == 0) {
 					continue;
 				}
 				cm_SendChainRecordLookup(
 					*(int*) (meister->home_building.p + 1),
 					j,
 					i,
-					((PLANT_INFO_VIEW*) g)->f_0,
+					((PLANT_INFO_VIEW*) plant_info)->f_0,
 					0,
 					-1
 				);

@@ -6,18 +6,18 @@
 #pragma pack(push, 1)
 /* SIZE 0x1f4 */
 typedef struct D3_FLOOR_CELL {
-    unsigned char pad_0[0x1a0]; /* +0x000 */
-    void *f_1a0; /* +0x1a0 */
-    void *f_1a4; /* +0x1a4 */
-    int f_1a8; /* +0x1a8 */
-    int f_1ac; /* +0x1ac */
-    int f_1b0; /* +0x1b0 */
-    char *f_1b4; /* +0x1b4 */
-    char *f_1b8; /* +0x1b8 */
-    char f_1bc; /* +0x1bc */
-    unsigned char pad_1bd[0x31]; /* +0x1bd */
-    char f_1ee; /* +0x1ee */
-    unsigned char pad_1ef[0x5]; /* +0x1ef */
+	unsigned char pad_0[0x1a0];  /* +0x000 */
+	void* indexBuffer;           /* +0x1a0 */
+	void* vertexBuffer;          /* +0x1a4 */
+	int f_1a8;                   /* +0x1a8 */
+	int f_1ac;                   /* +0x1ac */
+	int f_1b0;                   /* +0x1b0 */
+	char* f_1b4;                 /* +0x1b4 */
+	char* waterSpanMap;          /* +0x1b8 */
+	char waterCellEnabled;       /* +0x1bc */
+	unsigned char pad_1bd[0x31]; /* +0x1bd */
+	char waterSurfaceEnabled;    /* +0x1ee */
+	unsigned char pad_1ef[0x5];  /* +0x1ef */
 } D3_FLOOR_CELL;
 #pragma pack(pop)
 

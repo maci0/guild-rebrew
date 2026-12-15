@@ -3,10 +3,12 @@
 /* ADDRESS: GOLDTL 0x004224f0 */
 void sb_ResetVoice(int* voice)
 {
+	SOUND_VOICE* voiceState;
 	if (sb_WaveDriver != 0 && voice != 0) {
-		msx_StopSample(voice[0]);
-		voice[2] = 0;
-		voice[9] = 0x7f;
-		voice[10] = 0x3f;
+		voiceState = (SOUND_VOICE*) voice;
+		msx_StopSample(voiceState->sample_handle);
+		voiceState->last_start_tick = 0;
+		voiceState->vol = 0x7f;
+		voiceState->pan = 0x3f;
 	}
 }

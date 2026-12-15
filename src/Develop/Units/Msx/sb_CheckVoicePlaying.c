@@ -5,13 +5,15 @@
 /* ADDRESS: GOLDTL 0x00423460 */
 int sb_CheckVoicePlaying(int* voice)
 {
+	SOUND_VOICE* voiceState;
 	int status;
 
 	status = 0;
+	voiceState = (SOUND_VOICE*) voice;
 	if (sb_WaveDriver == 0) {
 		return 1;
 	}
-	if (voice != 0 && *voice != 0 && msx_GetSampleStatus(*voice) == 4) {
+	if (voiceState != 0 && voiceState->sample_handle != 0 && msx_GetSampleStatus(voiceState->sample_handle) == 4) {
 		status = -1;
 	}
 	return status;
