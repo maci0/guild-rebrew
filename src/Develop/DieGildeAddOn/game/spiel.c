@@ -158,10 +158,10 @@ int ahm_LookupEntityInTable(int);
 /* 0x10034678 */
 
 /* 0x10030b9c */
-extern int g_dispatch_table_b[1];
+extern int gm_ObjectQueryTraversalStack[1];
 
 /* 0x101398a0 */
-extern int g_dispatch_table_a[1];
+extern int gm_ObjectQueryTraversalStackPopBase[1];
 
 /* Round-558: same-size majority types that still emit BSS commons.
  * Incomplete [] does not emit; sized arrays broke .text layout. */
@@ -366,7 +366,7 @@ int gm_GetSeason(int* time)
  *     Volatile on the byte read un-rotates but adds `and edx,0xff` per read.
  *     That round read the peel and the register roles as coupled. They are
  *     not; see the top of this comment.
- *   - 2026-09-05 round, all 614/642 at obj 642, i.e. byte-identical output:
+ *   - 2026-09-05 round, all 614/642 at obj 642, criteria_left.e. byte-identical output:
  *     an `int*` alias carrying every `run_length` read and write (aimed at
  *     the target's [esp+0x14] reload), a `*(char*) &prev_type` narrow store
  *     before the widening one, an `int*` alias on `prev_type` used for the
@@ -1608,8 +1608,8 @@ void* gm_NextEntityQueryMatch(void)
 	}
 	if (gm_QueryActive != 0) {
 		gm_QueryActive = 0;
-		if (g_query_flag2 != 0 && *(int*) ((char*) current + 0x14) != 0) {
-			g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) current + 0x14);
+		if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) current + 0x14) != 0) {
+			gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) current + 0x14);
 			gm_ObjectQueryTraversalDepth++;
 			goto have_depth;
 		}
@@ -1627,7 +1627,7 @@ have_depth:
 			current = (unsigned short*) ((char*) current + 0x43);
 			gm_QueryCursor = current;
 		}
-		if (g_query_flag3 != 0) {
+		if (gm_ObjectQueryAllowUnfilteredMatch != 0) {
 			is_match = 1;
 		}
 		if (g_query_filter_max_id != 0x7fff) {
@@ -1671,7 +1671,7 @@ have_depth:
 	lab_nomatch:
 		is_match = 0;
 	lab_3bc:
-		if (g_query_flag1 != 0) {
+		if (gm_ObjectQueryScanArray != 0) {
 			if (is_match != 0) {
 				matched_ent = current;
 			}
@@ -1688,18 +1688,18 @@ have_depth:
 			if (current != (unsigned short*) 0) {
 				int fld;
 				fld = *(int*) ((char*) current + 0x14);
-				if (fld != 0 && g_query_flag2 != 0) {
-					g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = fld;
+				if (fld != 0 && gm_ObjectQueryIncludeChildren != 0) {
+					gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = fld;
 					goto lab_43e;
 				}
 			}
 			else {
-				if (g_query_flag2 != 0 && gm_ObjectQueryTraversalDepth != 0) {
-					current = (unsigned short*) g_dispatch_table_a[gm_ObjectQueryTraversalDepth];
+				if (gm_ObjectQueryIncludeChildren != 0 && gm_ObjectQueryTraversalDepth != 0) {
+					current = (unsigned short*) gm_ObjectQueryTraversalStackPopBase[gm_ObjectQueryTraversalDepth];
 					gm_ObjectQueryTraversalDepth--;
 					gm_QueryCursor = current;
 					if (*(int*) ((char*) current + 0x14) != 0) {
-						g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) current + 0x14);
+						gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) current + 0x14);
 					lab_43e:
 						gm_ObjectQueryTraversalDepth++;
 					}
@@ -1710,8 +1710,8 @@ have_depth:
 	return (void*) matched_ent;
 }
 /* Client-only: the item-list variant of gm_NextEntityQueryMatch.  It walks
- * the query's 0x43-byte item records (g_query_flag1) or their +0x3f links,
- * keeping the link stack in g_dispatch_table_a/b, and applies the id, owner,
+ * fixed-size query records in array mode or follows their sibling links,
+ * stacks child-list cursors, and applies the id, owner,
  * type and item-kind filters (discarded). */
 void* gm_NextQueryItemMatch(void)
 {
@@ -1735,15 +1735,15 @@ void* gm_NextQueryItemMatch(void)
 	}
 	if (gm_QueryActive != 0) {
 		gm_QueryActive = 0;
-		if (g_query_flag2 != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-			g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+		if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) cur + 0x14) != 0) {
+			gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
 			gm_ObjectQueryTraversalDepth++;
 		}
 		if (*cur != 0) {
 			gm_ObjectQueryVisitedCount = 1;
 		}
 	}
-	else if (g_query_flag1 != 0) {
+	else if (gm_ObjectQueryScanArray != 0) {
 		cur = (unsigned short*) ((char*) cur + 0x43);
 		gm_QueryCursor = cur;
 		if (*cur != 0) {
@@ -1758,20 +1758,20 @@ void* gm_NextQueryItemMatch(void)
 		cur = *(unsigned short**) ((char*) cur + 0x3f);
 		gm_QueryCursor = cur;
 		if (cur != 0) {
-			if (g_query_flag2 != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-				g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+			if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) cur + 0x14) != 0) {
+				gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
 				gm_ObjectQueryTraversalDepth++;
 			}
 		}
 		else {
-			if (g_query_flag2 == 0 || gm_ObjectQueryTraversalDepth == 0) {
+			if (gm_ObjectQueryIncludeChildren == 0 || gm_ObjectQueryTraversalDepth == 0) {
 				return 0;
 			}
-			cur = (unsigned short*) g_dispatch_table_a[gm_ObjectQueryTraversalDepth];
+			cur = (unsigned short*) gm_ObjectQueryTraversalStackPopBase[gm_ObjectQueryTraversalDepth];
 			gm_ObjectQueryTraversalDepth--;
 			gm_QueryCursor = cur;
 			if (*(int*) ((char*) cur + 0x14) != 0) {
-				g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+				gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
 				gm_ObjectQueryTraversalDepth++;
 			}
 		}
@@ -1787,7 +1787,7 @@ void* gm_NextQueryItemMatch(void)
 		return 0;
 	}
 	for (;;) {
-		match = g_query_flag3 != 0;
+		match = gm_ObjectQueryAllowUnfilteredMatch != 0;
 		if (g_query_filter_max_id != 0x7fff) {
 			if (*cur != g_query_filter_max_id) {
 				goto next;
@@ -1817,7 +1817,7 @@ void* gm_NextQueryItemMatch(void)
 		}
 	next:
 		match = 0;
-		if (g_query_flag1 != 0) {
+		if (gm_ObjectQueryScanArray != 0) {
 			cur = (unsigned short*) ((char*) cur + 0x43);
 			gm_QueryCursor = cur;
 			if (*cur != 0) {
@@ -1832,20 +1832,20 @@ void* gm_NextQueryItemMatch(void)
 			cur = *(unsigned short**) ((char*) cur + 0x3f);
 			gm_QueryCursor = cur;
 			if (cur != 0) {
-				if (g_query_flag2 != 0 && *(int*) ((char*) cur + 0x14) != 0) {
-					g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+				if (gm_ObjectQueryIncludeChildren != 0 && *(int*) ((char*) cur + 0x14) != 0) {
+					gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
 					gm_ObjectQueryTraversalDepth++;
 				}
 			}
 			else {
-				if (g_query_flag2 == 0 || gm_ObjectQueryTraversalDepth == 0) {
+				if (gm_ObjectQueryIncludeChildren == 0 || gm_ObjectQueryTraversalDepth == 0) {
 					return 0;
 				}
-				cur = (unsigned short*) g_dispatch_table_a[gm_ObjectQueryTraversalDepth];
+				cur = (unsigned short*) gm_ObjectQueryTraversalStackPopBase[gm_ObjectQueryTraversalDepth];
 				gm_ObjectQueryTraversalDepth--;
 				gm_QueryCursor = cur;
 				if (*(int*) ((char*) cur + 0x14) != 0) {
-					g_dispatch_table_b[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
+					gm_ObjectQueryTraversalStack[gm_ObjectQueryTraversalDepth] = *(int*) ((char*) cur + 0x14);
 					gm_ObjectQueryTraversalDepth++;
 				}
 			}
@@ -1878,12 +1878,12 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 	g_query_filter_owner = 0xffffffff;
 	g_query_filter_type = 0xffff;
 	gm_QueryFilterState = 0xff;
-	g_query_flag3 = 0;
+	gm_ObjectQueryAllowUnfilteredMatch = 0;
 
 	flag1 = 0;
-	g_query_flag1 = flag1;
+	gm_ObjectQueryScanArray = flag1;
 	flag2 = 0;
-	g_query_flag2 = flag2;
+	gm_ObjectQueryIncludeChildren = flag2;
 	gm_QueryActive = 1;
 	gm_ObjectQueryVisitedCount = 0;
 	gm_ObjectQueryTraversalDepth = 0;
@@ -1914,7 +1914,7 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 				arg_ptr++;
 				break;
 			case 5:
-				g_query_flag3 = 1;
+				gm_ObjectQueryAllowUnfilteredMatch = 1;
 				break;
 			case 6:
 				flag2 = 1;
@@ -1925,8 +1925,8 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 			}
 			i--;
 		} while (i != 0);
-		g_query_flag1 = flag1;
-		g_query_flag2 = flag2;
+		gm_ObjectQueryScanArray = flag1;
+		gm_ObjectQueryIncludeChildren = flag2;
 		if (flag1 != 0) {
 			if (flag2 != 0) {
 				LogMessageInternal(

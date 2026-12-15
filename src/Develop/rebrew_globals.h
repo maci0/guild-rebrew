@@ -62,14 +62,14 @@ extern int g_alloc_report_groups;     /* 0x1003463C */
 extern void* g_array_ptr;             /* 0x10034640 */
 extern int g_connection_counter;      /* 0x1003467C, connection counter */
 /* ADDRESS: SERVER 0x10034680 */
-extern int srv_ShutdownRequested;      /* 0x10034680 */
-extern char gm_QueryActive;            /* 0x10035454 */
-extern int gm_ObjectQueryVisitedCount; /* 0x10035458 */
-extern char g_query_flag1;             /* 0x1003545C */
-extern char g_query_flag2;             /* 0x1003545D */
-extern char g_query_flag3;             /* 0x1003545E */
-extern unsigned short* gm_QueryCursor; /* 0x10035468 */
-extern int gm_CurrentYear;             /* 0x10035880 */
+extern int srv_ShutdownRequested;               /* 0x10034680 */
+extern char gm_QueryActive;                     /* 0x10035454 */
+extern int gm_ObjectQueryVisitedCount;          /* 0x10035458 */
+extern char gm_ObjectQueryScanArray;            /* 0x1003545C */
+extern char gm_ObjectQueryIncludeChildren;      /* 0x1003545D */
+extern char gm_ObjectQueryAllowUnfilteredMatch; /* 0x1003545E */
+extern unsigned short* gm_QueryCursor;          /* 0x10035468 */
+extern int gm_CurrentYear;                      /* 0x10035880 */
 /* ADDRESS: SERVER 0x10035884 */
 extern unsigned short g_current_hour; /* 0x10035884 */
 /* ADDRESS: SERVER 0x10035888 */

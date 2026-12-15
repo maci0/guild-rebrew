@@ -556792,7 +556792,7 @@ updated_by = "test"
 ["SERVER.0x10016460"]
 size = 316
 status = "RELOC"
-note = "the entry allocation is order-sensitive. Each flag must be zeroed immediately before its own global store (flag1/g_query_flag1, then flag2/g_query_flag2), after the filter stores; that keeps flag1 in dl and flag2 in bl. Zeroing both flags up front commons the value into bl and costs the g_query_flag3/g_query_flag1 stores. The -1 filter values are written as unsigned literals into unsigned globals so MSVC 6.0 emits immediate stores instead of commoning -1 into a register."
+note = "Zero each flag immediately before its global store after the filter stores: gm_ObjectQueryScanArray in dl, then gm_ObjectQueryIncludeChildren in bl. Zeroing both up front reuses bl and changes the unfiltered and scan stores. Use unsigned -1 filter literals to keep immediate stores in MSVC 6."
 analysis = "Parse vararg criteria tuples for entity query filtering."
 updated_by = "test"
 updated_at = "2026-12-09T03:51:52+00:00"
