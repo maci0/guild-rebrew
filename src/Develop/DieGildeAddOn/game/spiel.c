@@ -5423,7 +5423,7 @@ unsigned short gm_AllocSpieler(
 	int location,
 	int occupation_code,
 	int worker_role_id,
-	int arg8
+	int gender_selector
 )
 {
 	char* slot;
@@ -5657,11 +5657,11 @@ unsigned short gm_AllocSpieler(
 	if (type != 6 && type != 7 && type < 0xa) {
 		slot[0x1b0] = (char) gm_RandomMod(8);
 	}
-	if (arg8 == 2) {
-		slot[9] = (char) gm_RandomMod((unsigned short) arg8);
+	if (gender_selector == 2) {
+		slot[9] = (char) gm_RandomMod((unsigned short) gender_selector);
 	}
 	else {
-		slot[9] = (char) arg8;
+		slot[9] = (char) gender_selector;
 	}
 	if (type < 4 || type == 0xb) {
 		if (worker_role_id != 0) {
