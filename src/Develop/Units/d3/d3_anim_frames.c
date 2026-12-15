@@ -3,11 +3,11 @@
  * callee is defined in the same translation unit. All three bodies live in
  * this file in ascending VA order. */
 
-#include "Develop/Units/d3/d3_animation.h"
-#include "Develop/Units/d3/client_lighting.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_anim.h"
+#include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern volatile int gm_GameTicks;
 
@@ -73,7 +73,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					base = (char*) table;
 					*(int*) (table + 0x40) = gm_GameTicks;
 					context[0x194] = 1;
-					*(char**) (entry + 0x68) = (char *) object;
+					*(char**) (entry + 0x68) = (char*) object;
 					*(float*) (entry + 0x60) = 1.0f;
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
@@ -81,7 +81,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					object->f_158 = d3_CurrentTick;
 					if (object->f_168 == 0) {
 						if (*(int*) (context + 0x10) != 0) {
-							d3_CalculateAnimNormals((char *) object, *(char**) (context + 0x10));
+							d3_CalculateAnimNormals((char*) object, *(char**) (context + 0x10));
 							object->f_168 = 1;
 						}
 					}
@@ -103,15 +103,22 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(int*) (entry + 0x10) = 0;
 					if (object->f_169 != 0) {
 						*(int*) (entry + 0xc) = 0;
-					} else {
+					}
+					else {
 						*(int*) (entry + 0xc) = object->f_150;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->f_148 - 1;
 						*(int*) (entry + 8) = *(int*) (object->f_15c + *(int*) entry * 0xc0 + 4) - 1;
-						*(int*) (entry + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (entry + 0x6c), *(int*) entry,
-							object->f_150, object->f_154, object->f_148);
-					} else {
+						*(int*) (entry + 4) = d3_StepAnimFrame(
+							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
+							*(int*) entry,
+							object->f_150,
+							object->f_154,
+							object->f_148
+						);
+					}
+					else {
 						*(int*) (entry + 8) = 0;
 						*(int*) entry = 0;
 						*(int*) (entry + 4) = 1;
@@ -127,6 +134,8 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 	return 0;
 }
 #else
+#include "Develop/Units/d3/d3_mesh.h"
+
 /* Claims the first free animation slot of the context, fills it from the
  * named animation and the 12-byte options block, and returns the slot. */
 /* ADDRESS: GOLDTL 0x00434970 */
@@ -156,7 +165,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					base = (char*) table;
 					*(int*) (table + 0x40) = gm_GameTicks;
 					context[0x4a0] = 1;
-					*(char**) (entry + 0x68) = (char *) object;
+					*(char**) (entry + 0x68) = (char*) object;
 					*(float*) (entry + 0x60) = 1.0f;
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
@@ -164,7 +173,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					object->f_158 = d3_CurrentTick;
 					if (object->f_168 == 0) {
 						if (*(int*) (context + 0x318) != 0) {
-							d3_CalculateAnimNormals((char *) object, *(char**) (context + 0x318));
+							d3_CalculateAnimNormals((char*) object, *(char**) (context + 0x318));
 							object->f_168 = 1;
 						}
 					}
@@ -186,25 +195,33 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(int*) (entry + 0x10) = 0;
 					if (object->f_169 != 0) {
 						*(int*) (entry + 0xc) = 0;
-					} else {
+					}
+					else {
 						*(int*) (entry + 0xc) = object->f_150;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->f_148 - 1;
 						*(int*) (entry + 8) = *(int*) (object->f_15c + *(int*) entry * 0xc0 + 4) - 1;
-						*(int*) (entry + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (entry + 0x6c), *(int*) entry,
-							object->f_150, object->f_154, object->f_148);
-					} else {
+						*(int*) (entry + 4) = d3_StepAnimFrame(
+							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
+							*(int*) entry,
+							object->f_150,
+							object->f_154,
+							object->f_148
+						);
+					}
+					else {
 						*(int*) (entry + 8) = 0;
 						*(int*) entry = 0;
 						*(int*) (entry + 4) = 1;
 					}
 					if (*(int*) (context + 0x318) != 0) {
 						table = *(int*) (context + 0x318);
-						if (*(int*) (table + 0x264) != 0) {
-							if (*(unsigned char*) (table + 0x2a1) & 2) {
-								if (*(int*) (table + 0x268) == 0) {
-									*(int*) (*(int*) (context + 0x318) + 0x268) = d3_CreateObjectMesh(*(char**) (context + 0x318));
+						if (((D3_MESH*) table)->originalMesh != 0) {
+							if (((D3_MESH*) table)->flags & 2) {
+								if (((D3_MESH*) table)->blendedMesh == 0) {
+									((D3_MESH*) *(int*) (context + 0x318))->blendedMesh =
+										(void*) d3_CreateObjectMesh(*(char**) (context + 0x318));
 								}
 							}
 						}
@@ -245,8 +262,13 @@ void d3_SetAnimFrame(int object, char* animState, int index)
 			*(int*) (animState + 8) = 0;
 		}
 		*(int*) animState = index;
-		*(int*) (animState + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animState + 0x6c), index,
-		    *(int*) (owner + 0x150), *(int*) (owner + 0x154), *(int*) (owner + 0x148));
+		*(int*) (animState + 4) = d3_StepAnimFrame(
+			*(D3_ANIMATION_OPTIONS*) (animState + 0x6c),
+			index,
+			*(int*) (owner + 0x150),
+			*(int*) (owner + 0x154),
+			*(int*) (owner + 0x148)
+		);
 		d3_InvalidateSubTreeFlags(object, 1);
 	}
 }
