@@ -96,14 +96,6 @@ extern short gm_GameTimeTailWord;
 #else
 #define LAGER_ADDR(tl, de) (tl)
 #endif
-#define ADDR_7F4C00 ((int) &gm_GameTime)
-#define ADDR_7F4C04 ((int) &gm_GameTimeHour)
-#define ADDR_7F4C08 ((int) &gm_GameTimeSliceDword)
-#define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_7F4CA4 ((int) (gm_EntitySlotTable + 4))
-#define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
-#define ADDR_1015EA0 ((int) &d2_Controls)
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDE 0x005a05a0 */
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
@@ -227,18 +219,19 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				}
 				v9 = d2_RunRoomSlotDialog((short*) v4, v2, v15, v8);
 				gm_SumQueryEntryValues(
-					*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18),
+					*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) (gm_EntitySlotTable + 0x178))),
 					gm_ActiveTownIndex
 				);
 				if (v9 == 1) {
 					if (gm_CheckEntityStock(
-							(unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0,
+							(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 							8000,
 							gm_ActiveTownIndex
 						)) {
 						v11 = cm_RequestMoveCredits(
 							0xffffffff,
-							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),
+							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
+											  ((int) (gm_EntitySlotTable + 4))),
 							gm_ActiveTownIndex,
 							8000
 						);
@@ -248,7 +241,9 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 							v12 = cm_GetCommandStatus(v11);
 						}
 						if (cm_GetCommandStatus(v11) == 1) {
-							v12 = gm_GetEntityTableEntry((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
+							v12 = gm_GetEntityTableEntry(
+								(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)
+							);
 							if (v12) {
 								*(int*) (v12 + 0x50) = *(int*) (v12 + 0x50) + 8000;
 							}
@@ -270,13 +265,13 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 								v32 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
 																->slot_index.u16 *
 															0x21c +
-														ADDR_7F4CA4);
+														((int) (gm_EntitySlotTable + 4)));
 								v41 = 0;
 								v33 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
-								v34 = (*(int*) ADDR_7F4C00);
-								v35 = (*(int*) ADDR_7F4C04);
-								v36 = (*(int*) ADDR_7F4C08);
-								v37 = (*(int*) ADDR_7F4C0C);
+								v34 = (*(int*) ((int) &gm_GameTime));
+								v35 = (*(int*) ((int) &gm_GameTimeHour));
+								v36 = (*(int*) ((int) &gm_GameTimeSliceDword));
+								v37 = (*(int*) ((int) &gm_GameTimeTailWord));
 								v39 = v4->entity_id.u32;
 								v14 = (unsigned int*) (frame + 0x3c);
 								goto label_5be970;
@@ -286,13 +281,14 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				}
 				if (v9 == 2) {
 					if (gm_CheckEntityStock(
-							(unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0,
+							(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 							8000,
 							gm_ActiveTownIndex
 						)) {
 						v11 = cm_RequestMoveCredits(
 							0xffffffff,
-							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),
+							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
+											  ((int) (gm_EntitySlotTable + 4))),
 							gm_ActiveTownIndex,
 							8000
 						);
@@ -302,7 +298,9 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 							v12 = cm_GetCommandStatus(v11);
 						}
 						if (cm_GetCommandStatus(v11) == 1) {
-							v12 = gm_GetEntityTableEntry((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
+							v12 = gm_GetEntityTableEntry(
+								(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)
+							);
 							if (v12) {
 								*(int*) (v12 + 0x50) = *(int*) (v12 + 0x50) + 8000;
 							}
@@ -319,18 +317,18 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 									v14 = v1;
 								}
 								v42 = 0x12;
-								v47 = (*(int*) ADDR_7F4C08);
+								v47 = (*(int*) ((int) &gm_GameTimeSliceDword));
 								v49 = 1;
 								v51 = 0;
 								v52 = 1;
 								v43 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
 																->slot_index.u16 *
 															0x21c +
-														ADDR_7F4CA4);
+														((int) (gm_EntitySlotTable + 4)));
 								v44 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
-								v45 = (*(int*) ADDR_7F4C00);
-								v46 = (*(int*) ADDR_7F4C04);
-								v48 = (*(int*) ADDR_7F4C0C);
+								v45 = (*(int*) ((int) &gm_GameTime));
+								v46 = (*(int*) ((int) &gm_GameTimeHour));
+								v48 = (*(int*) ((int) &gm_GameTimeTailWord));
 								v50 = v4->entity_id.u32;
 								v14 = (unsigned int*) (frame + 0x134);
 							label_5be96f:
@@ -345,7 +343,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				if (((v28 == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) &&
 					 ((*(signed char*) LAGER_ADDR(0x7747b0, 0x71d8d0)) >= 0)) &&
 					gm_CheckEntityStock(
-						(unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0,
+						(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 						0x3200,
 						gm_ActiveTownIndex
 					)) {
@@ -354,7 +352,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 					if (v13) {
 						v11 = cm_RequestMoveCredits(
 							0xffffffff,
-							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),
+							*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c +
+											  ((int) (gm_EntitySlotTable + 4))),
 							gm_ActiveTownIndex,
 							0x3200
 						);
@@ -364,7 +363,9 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 							v12 = cm_GetCommandStatus(v11);
 						}
 						if (cm_GetCommandStatus(v11) == 1) {
-							v12 = gm_GetEntityTableEntry((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
+							v12 = gm_GetEntityTableEntry(
+								(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)
+							);
 							if (v12) {
 								*(int*) (v12 + 0x50) = *(int*) (v12 + 0x50) + 0x3200;
 							}
@@ -386,12 +387,12 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 								v54 = *(unsigned int*) ((unsigned int) ((BUILDING_RECORD*) buildingRecord)
 																->slot_index.u16 *
 															0x21c +
-														ADDR_7F4CA4);
+														((int) (gm_EntitySlotTable + 4)));
 								v55 = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
-								v56 = (*(int*) ADDR_7F4C00);
-								v57 = (*(int*) ADDR_7F4C04);
-								v58 = (*(int*) ADDR_7F4C08);
-								v59 = (*(int*) ADDR_7F4C0C);
+								v56 = (*(int*) ((int) &gm_GameTime));
+								v57 = (*(int*) ((int) &gm_GameTimeHour));
+								v58 = (*(int*) ((int) &gm_GameTimeSliceDword));
+								v59 = (*(int*) ((int) &gm_GameTimeTailWord));
 								v61 = v4->entity_id.u32;
 								v14 = (unsigned int*) (frame + 0x22c);
 								goto label_5be96f;
@@ -414,8 +415,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				if ((int) (unsigned char) v4->f_1c.u8[1] >= (int) v15) {
 					if (v29 != -1) {
 						v11 = v29 * 0x2f4;
-						*(unsigned int*) (v11 + 0x60 + (*(int*) ADDR_1015EA0)) = 1;
-						*(unsigned int*) (v11 + 0x4c + (*(int*) ADDR_1015EA0)) = 1;
+						*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
+						*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
 					}
 				}
 			}
@@ -429,16 +430,16 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			if ((int) (unsigned char) v4->f_1c.u8[0] >= (int) v8) {
 				if (v29 != -1) {
 					v11 = v29 * 0x2f4;
-					*(unsigned int*) (v11 + 0x60 + (*(int*) ADDR_1015EA0)) = 1;
-					*(unsigned int*) (v11 + 0x4c + (*(int*) ADDR_1015EA0)) = 1;
+					*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
+					*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
 				}
 			}
 		}
 		if ((3 <= v4->quantity) || (v7)) {
 			if (v28 != -1) {
 				v11 = v28 * 0x2f4;
-				*(unsigned int*) (v11 + 0x60 + (*(int*) ADDR_1015EA0)) = 1;
-				*(unsigned int*) (v11 + 0x4c + (*(int*) ADDR_1015EA0)) = 1;
+				*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
+				*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
 				if (v7) {
 					v11 = (*(int*) LAGER_ADDR(0x14a5714, 0x144a674));
 					d2_SetControlText(v28, v11);
@@ -450,8 +451,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		}
 		else if (v28 != -1) {
 			v11 = v28 * 0x2f4;
-			*(unsigned int*) (v11 + 0x60 + (*(int*) ADDR_1015EA0)) = 0;
-			*(unsigned int*) (v11 + 0x4c + (*(int*) ADDR_1015EA0)) = 0;
+			*(unsigned int*) (v11 + 0x60 + (*(int*) ((int) &d2_Controls))) = 0;
+			*(unsigned int*) (v11 + 0x4c + (*(int*) ((int) &d2_Controls))) = 0;
 		label_5bea6c:
 			v11 = (*(int*) LAGER_ADDR(0x14a5710, 0x144a670));
 			d2_SetControlText(v28, v11);

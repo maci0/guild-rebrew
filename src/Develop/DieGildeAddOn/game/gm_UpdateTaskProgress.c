@@ -16,11 +16,13 @@
  * case-4 p->c0c == 1 CompareVector argument and the two case-2 sites below),
  * so the compiler cannot share those tails either.
  */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int cut_CombatCancelledEntity;		/* 0x00772ea4 */
-extern int d3_ActiveScene, cut_CombatActive, cut_ActivePlayerEntity; extern double dbl_0_01, dbl_0_9; extern float flt_1_25;
+extern int cut_CombatCancelledEntity; /* 0x00772ea4 */
+extern int d3_ActiveScene, cut_CombatActive, cut_ActivePlayerEntity;
+extern double dbl_0_01, dbl_0_9;
+extern float flt_1_25;
 void cm_RequestChangeBits(int, int, int, int, int);
 int cm_GetCommandStatus(int);
 int cm_SendCutCommand55(void*, int, void*);
@@ -50,20 +52,20 @@ int sprintf(char*, char*, ...);
 int __ftol(void);
 
 typedef struct TaskRec {
-	int type;		/* 0x00 */
-	int state;		/* 0x04 */
-	int timer;		/* 0x08 */
-	char c0c;		/* 0x0c */
+	int type;  /* 0x00 */
+	int state; /* 0x04 */
+	int timer; /* 0x08 */
+	char c0c;  /* 0x0c */
 	char pad0d[3];
-	int f10;		/* 0x10 */
-	int f14;		/* 0x14 */
-	int f18;		/* 0x18 */
-	char c1c;		/* 0x1c */
-	char c1d;		/* 0x1d */
+	int f10;  /* 0x10 */
+	int f14;  /* 0x14 */
+	int f18;  /* 0x18 */
+	char c1c; /* 0x1c */
+	char c1d; /* 0x1d */
 	char pad1e[2];
-	int f20;		/* 0x20 */
-	int f24;		/* 0x24 */
-	int pad28;		/* 0x28 */
+	int f20;   /* 0x20 */
+	int f24;   /* 0x24 */
+	int pad28; /* 0x28 */
 } TaskRec;
 
 typedef struct MsgRec {
@@ -72,7 +74,7 @@ typedef struct MsgRec {
 
 static int ent34(char* e)
 {
-	return *(int*)(*(int*)(e + 0x184) + 0x34);
+	return *(int*) (*(int*) (e + 0x184) + 0x34);
 }
 
 extern char str_cmb_i[7];
@@ -86,17 +88,6 @@ extern unsigned short* cut_CombatDefenderEntity;
 extern char str_dummy_sp_OFF_WARENSAVE[23];
 extern char str_dummy_sp_DEF_WARENSAVE[23];
 extern int gm_TaskProgressCounter;
-#define ADDR_68B85C ((int) str_cmb_i)
-#define ADDR_772E98 ((int) &cut_CombatAttackerEntity)
-#define ADDR_68B798 ((int) &cut_CombatDamageScale)
-#define ADDR_772EB4 ((int) &cut_ActiveBattleContext)
-#define ADDR_9B0E20 ((int) cut_ParticipantSlots)
-#define ADDR_102D020 ((int) &d2_SharedTempX)
-#define ADDR_102D024 ((int) &d2_SharedTempY)
-#define ADDR_772E9C ((int) &cut_CombatDefenderEntity)
-#define ADDR_68BF70 ((int) str_dummy_sp_OFF_WARENSAVE)
-#define ADDR_68BF58 ((int) str_dummy_sp_DEF_WARENSAVE)
-#define ADDR_9B0000 ((int) &gm_TaskProgressCounter)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c59f0: addresses read from its body (D18) */
 #define ADDR_664F20 0x617e08
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d76a0: native addresses from 0x4d7804..0x4d8864 */
@@ -172,7 +163,7 @@ void gm_UpdateTaskProgress(char* context)
 					if (!gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
 						break;
 					}
-					sprintf(b88, (char*) ADDR_68B85C, *(int*) (obj + 4));
+					sprintf(b88, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 					p->c0c = 1;
 					cm_SendCutCommand55(obj, 6, msg.f);
 					p->timer = cm_RequestChTalkAction(b88, v10, v14, 0);
@@ -281,10 +272,11 @@ void gm_UpdateTaskProgress(char* context)
 						else {
 							n = *(int*) (obj + 0x16c);
 							v24 = gm_RandomMod(0xff) & 0xffff;
-							if (n == *(int*) ADDR_772E98) {
+							if (n == *(int*) ((int) &cut_CombatAttackerEntity)) {
 								v80 =
 									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
-									 (double) *((unsigned char*) obj + 0x83) * *(float*) ADDR_68B798);
+									 (double) *((unsigned char*) obj + 0x83) *
+									 *(float*) ((int) &cut_CombatDamageScale));
 							}
 							else {
 								v80 =
@@ -317,13 +309,13 @@ void gm_UpdateTaskProgress(char* context)
 							p->f24 = (p->f24 * flt_1_25);
 						}
 						if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && ent->f_58 == 0 && tgt) {
-							v28 = *(int*) ADDR_772EB4;
+							v28 = *(int*) ((int) &cut_ActiveBattleContext);
 							n = *((unsigned char*) v28 + 0x30);
 							e = 0;
 							for (u = 0; (int) u < n; u++) {
 								if (*(int*) (v28 + 0x34 + u * 4) != -1 &&
-									context != (char*) (ADDR_9B0E20 + u * 0x35c)) {
-									e = (char*) (ADDR_9B0E20 + u * 0x35c);
+									context != (char*) (((int) cut_ParticipantSlots) + u * 0x35c)) {
+									e = (char*) (((int) cut_ParticipantSlots) + u * 0x35c);
 									break;
 								}
 							}
@@ -362,7 +354,7 @@ void gm_UpdateTaskProgress(char* context)
 					}
 					p->f14 = v10;
 					p->f18 = v14;
-					sprintf(be8, (char*) ADDR_68B85C, *(int*) (obj + 4));
+					sprintf(be8, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 					p->timer = cm_RequestChTalkAction(be8, v10, v14, (char*) (*(int*) (*(int*) (tgt + 0x184) + 0x34)));
 				}
 				if (ent->f_58 == 1 || ent->f_0 == 0x176) {
@@ -424,16 +416,16 @@ void gm_UpdateTaskProgress(char* context)
 				if (!d3sm_3D2SuperMap(
 						base,
 						(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
-						(int*) ADDR_102D020,
-						(int*) ADDR_102D024,
+						(int*) ((int) &d2_SharedTempX),
+						(int*) ((int) &d2_SharedTempY),
 						&v28
 					)) {
 					break;
 				}
 				if (gm_FindBestBalancedTile(
 						obj,
-						*(int*) ADDR_102D020,
-						*(int*) ADDR_102D024,
+						*(int*) ((int) &d2_SharedTempX),
+						*(int*) ((int) &d2_SharedTempY),
 						0xc,
 						(unsigned int*) &v10,
 						(unsigned int*) &v14
@@ -455,16 +447,16 @@ void gm_UpdateTaskProgress(char* context)
 				if (!d3sm_3D2SuperMap(
 						base,
 						(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
-						(int*) ADDR_102D020,
-						(int*) ADDR_102D024,
+						(int*) ((int) &d2_SharedTempX),
+						(int*) ((int) &d2_SharedTempY),
 						&v28
 					)) {
 					break;
 				}
 				if (gm_FindBestBalancedTile(
 						obj,
-						*(int*) ADDR_102D020,
-						*(int*) ADDR_102D024,
+						*(int*) ((int) &d2_SharedTempX),
+						*(int*) ((int) &d2_SharedTempY),
 						0xc,
 						(unsigned int*) &v10,
 						(unsigned int*) &v14
@@ -487,7 +479,7 @@ void gm_UpdateTaskProgress(char* context)
 							50.0f
 						)) {
 						if (gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
-							sprintf(bb8, (char*) ADDR_68B85C, *(int*) (obj + 4));
+							sprintf(bb8, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 							p->c0c = 1;
 							p->timer = cm_SendCutCommand55(obj, 6, msg.f);
 							p->timer = cm_RequestChTalkAction(bb8, v10, v14, 0);
@@ -556,11 +548,11 @@ void gm_UpdateTaskProgress(char* context)
 					if (n) {
 						break;
 					}
-					if (*(int*) (obj + 0x16c) == *(int*) ADDR_772E9C) {
-						e = d3_FindSceneObject(0, 0x100, 0, (char*) ADDR_68BF70);
+					if (*(int*) (obj + 0x16c) == *(int*) ((int) &cut_CombatDefenderEntity)) {
+						e = d3_FindSceneObject(0, 0x100, 0, (char*) ((int) str_dummy_sp_OFF_WARENSAVE));
 					}
 					else {
-						e = d3_FindSceneObject(0, 0x100, 0, (char*) ADDR_68BF58);
+						e = d3_FindSceneObject(0, 0x100, 0, (char*) ((int) str_dummy_sp_DEF_WARENSAVE));
 					}
 					d3_TransformPoint(e, (float*) (e + 0x4c), vec);
 					if (!d3sm_3D2SuperMap(base, vec, &v10, &v14, &v28)) {
@@ -687,7 +679,7 @@ void gm_UpdateTaskProgress(char* context)
 					if (!gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
 						break;
 					}
-					sprintf(b118, (char*) ADDR_68B85C, *(int*) (obj + 4));
+					sprintf(b118, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 					p->c0c = 1;
 					cm_SendCutCommand55(obj, 6, msg.f);
 					p->timer = cm_RequestChTalkAction(b118, v10, v14, 0);
@@ -720,7 +712,7 @@ void gm_UpdateTaskProgress(char* context)
 				break;
 			after2:;
 			}
-			*(int*) ADDR_9B0000 += 0x1f;
+			*(int*) ((int) &gm_TaskProgressCounter) += 0x1f;
 		}
 	}
 }

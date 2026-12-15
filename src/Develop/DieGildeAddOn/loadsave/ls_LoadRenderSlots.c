@@ -11,15 +11,6 @@ typedef struct {
 extern Set gm_CannonTowerSlotStates[8];
 extern char gm_CannonTowers[];
 void gm_NotifyDomizilCallback(void);
-#define ADDR_9A9200 ((int) &d2_ActiveCannonUiState[0])
-#define ADDR_9A9204 ((int) &d2_ActiveCannonUiState[1])
-#define ADDR_9A9208 ((int) &d2_ActiveCannonUiState[2])
-#define ADDR_9A9214 ((int) &d2_ActiveCannonUiState[5])
-#define ADDR_9A9218 ((int) &d2_ActiveCannonUiState[6])
-#define ADDR_9A921C ((int) &d2_ActiveCannonUiState[7])
-#define ADDR_772FF8 ((int) gm_CannonTowerSlotStates)
-#define ADDR_7731B8 ((int) gm_CannonTowers)
-#define ADDR_4EF250 ((unsigned int) gm_NotifyDomizilCallback)
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDE 0x004dbae0 */
@@ -39,27 +30,27 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 	if (!ls_ReadVfsDataChecked((gm_CannonLastUpdateTime + 0xa), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9200, 4, 1, saveStream)) {
+	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9204, 4, 1, saveStream)) {
+	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9208, 0xc, 1, saveStream)) {
+	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9214, 4, 1, saveStream)) {
+	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A9218, 4, 1, saveStream)) {
+	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, saveStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) ADDR_9A921C, 4, 1, saveStream)) {
+	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, saveStream)) {
 		return 0;
 	}
 	for (towerIndex = 0; towerIndex < 8; towerIndex++) {
-		char* renderObjectRecord = (char*) ADDR_7731B8 + towerIndex * 0x170;
-		char* towerSlotState = (char*) ADDR_772FF8 + towerIndex * 0x38;
+		char* renderObjectRecord = (char*) ((int) gm_CannonTowers) + towerIndex * 0x170;
+		char* towerSlotState = (char*) ((int) gm_CannonTowerSlotStates) + towerIndex * 0x38;
 
 		if (!ls_ReadVfsDataChecked(renderObjectRecord, 4, 1, saveStream)) {
 			return 0;
@@ -170,7 +161,7 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 			return 0;
 		}
 		*(int*) (renderObjectRecord + 0x16c) = (int) towerSlotState;
-		*(unsigned int*) (renderObjectRecord + 0x168) = ADDR_4EF250;
+		*(unsigned int*) (renderObjectRecord + 0x168) = ((unsigned int) gm_NotifyDomizilCallback);
 	}
 	return 1;
 }

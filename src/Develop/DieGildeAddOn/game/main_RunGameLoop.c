@@ -178,13 +178,6 @@ typedef struct {
 extern char gm_SlotTableKindView[];
 void main_RunGameLoop(int skipBuildingInit);
 void gm_AdvanceGameClock(void);
-#define ADDR_7F4C00 ((int) gm_GameTime)
-#define ADDR_7F4C04 ((int) (gm_GameTime + 4))
-#define ADDR_7F4C08 ((int) (gm_GameTime + 8))
-#define ADDR_7F4C0C ((int) (gm_GameTime + 12))
-#define ADDR_7F4CA2 ((int) gm_SlotTableKindView)
-#define ADDR_7F4CA4 ((int) (gm_SlotTableKindView + 2))
-#define ADDR_85A0A4 ((int) (gm_SlotTableKindView + 0x65402))
 #define LOOP_CREDIT_END ((int) (gm_SlotTableKindView + 0x65400))
 #define LOOP_FRAME_CALLBACK ((int) main_RunGameLoop)
 #define LOOP_PAUSE_CALLBACK ((int) gm_AdvanceGameClock)
@@ -420,7 +413,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			else {
 				n = (5 - gm_DifficultyLevel) * 250;
 			}
-			p = ADDR_7F4CA2;
+			p = ((int) gm_SlotTableKindView);
 			do {
 				if ((*(char*) (p + 6) != 0) && ((*(char*) p == 6) || (*(char*) p == 7))) {
 					c = ((int (*)(int, unsigned char)) &gm_ConvertUnitsToAmount)(n, gm_ActiveTownIndex);
@@ -481,7 +474,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				break;
 			}
 			else {
-				if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
+				if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ((int) gm_SlotTableKindView)) == 6) {
 					break;
 				}
 				gm_LocalPlayerSlot++;
@@ -497,7 +490,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		{
 			register int _reg_39;
 			((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_8.s32 =
-				*(int*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4);
+				*(int*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ((int) (gm_SlotTableKindView + 2)));
 			cm_SendCopyEntityData(buf + 0x6c);
 		}
 	}
@@ -521,7 +514,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		else {
 			count = *(int*) &gm_LocalPlayerSlot & 0xffff;
 			if (count > 0) {
-				p = ADDR_7F4CA2;
+				p = ((int) gm_SlotTableKindView);
 				do {
 					if (*(char*) p == 6) {
 						++c;
@@ -536,20 +529,20 @@ void main_RunGameLoop(int skipBuildingInit)
 				if (main_ExitGameLoopFlag != 0) {
 					break;
 				}
-				if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
+				if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ((int) gm_SlotTableKindView)) == 6) {
 					break;
 				}
 				gm_LocalPlayerSlot++;
 			} while (gm_LocalPlayerSlot < 0x300);
 		}
-		if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) != 6) {
+		if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ((int) gm_SlotTableKindView)) != 6) {
 			goto l_gate;
 		}
 		if (!(gm_ClientModeFlags & 0x46)) {
-			2 [r].y = *(int*) ADDR_7F4C04;
-			r[2].x = *(int*) ADDR_7F4C00;
-			r[2].w = *(int*) ADDR_7F4C08;
-			r[2].h = *(short*) ADDR_7F4C0C;
+			2 [r].y = *(int*) ((int) (gm_GameTime + 4));
+			r[2].x = *(int*) ((int) gm_GameTime);
+			r[2].w = *(int*) ((int) (gm_GameTime + 8));
+			r[2].h = *(short*) ((int) (gm_GameTime + 12));
 			sim_SetSyncParams(&r[2], 6, 0, 0);
 			x = cm_RequestSysMessage(3, &r[2]);
 		_loop_276:
@@ -637,10 +630,10 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 		if (!(gm_ClientModeFlags & 8)) {
-			r[1].x = *(int*) ADDR_7F4C00;
-			r[1].y = *(int*) ADDR_7F4C04;
-			r[1].w = *(int*) ADDR_7F4C08;
-			r[1].h = *(short*) ADDR_7F4C0C;
+			r[1].x = *(int*) ((int) gm_GameTime);
+			r[1].y = *(int*) ((int) (gm_GameTime + 4));
+			r[1].w = *(int*) ((int) (gm_GameTime + 8));
+			r[1].h = *(short*) ((int) (gm_GameTime + 12));
 			while ((unsigned short) r[1].y < 0x17) {
 				gm_AddTime(&r[1], c, 0x1e, c);
 				x = cm_RequestUpdateGameTime(&r[1]);
@@ -668,10 +661,10 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		if (nt_ClientSocket == -1) {
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
-			r[0].x = *(int*) ADDR_7F4C00;
-			r[0].w = *(int*) ADDR_7F4C08;
-			(r[0]).y = *(int*) ADDR_7F4C04;
-			r[0].h = *(short*) ADDR_7F4C0C;
+			r[0].x = *(int*) ((int) gm_GameTime);
+			r[0].w = *(int*) ((int) (gm_GameTime + 8));
+			(r[0]).y = *(int*) ((int) (gm_GameTime + 4));
+			r[0].h = *(short*) ((int) (gm_GameTime + 12));
 			while ((unsigned short) r[0].y < 0x17) {
 				gm_AddTime(&r[0], 0, 0x1e, 0);
 				x = cm_RequestUpdateGameTime(&r[0]);
@@ -689,8 +682,8 @@ void main_RunGameLoop(int skipBuildingInit)
 				_t647 = buf + 0x16c;
 				memset(_t647, 0, 0x114);
 				c = 0;
-				p = ADDR_7F4CA4;
-				if (!(p >= ADDR_85A0A4)) {
+				p = ((int) (gm_SlotTableKindView + 2));
+				if (!(p >= ((int) (gm_SlotTableKindView + 0x65402)))) {
 					do {
 						if (*(char*) (p - 2) == 6) {
 							n = *(int*) p;
@@ -703,13 +696,13 @@ void main_RunGameLoop(int skipBuildingInit)
 							c++;
 						}
 						p += 0x21c;
-					} while (p < ADDR_85A0A4);
+					} while (p < ((int) (gm_SlotTableKindView + 0x65402)));
 				}
 				(buf + _mk_99)[0x30] = c;
-				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ADDR_7F4C04;
-				*(int*) ((buf + 0x16c) + 0x18) = *(int*) ADDR_7F4C00;
-				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ADDR_7F4C08;
-				*(short*) (buf + (0x16c + _mk_20)) = *(short*) ADDR_7F4C0C;
+				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ((int) (gm_GameTime + 4));
+				*(int*) ((buf + 0x16c) + 0x18) = *(int*) ((int) gm_GameTime);
+				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ((int) (gm_GameTime + 8));
+				*(short*) (buf + (0x16c + _mk_20)) = *(short*) ((int) (gm_GameTime + 12));
 				main_LoopFlags = 0x24087;
 				(0x16c + buf)[8] = 1;
 				*(int*) ((buf + 0x16c) + 0x14) = -1;
@@ -742,7 +735,8 @@ void main_RunGameLoop(int skipBuildingInit)
 	}
 	if (!(gm_ClientModeFlags & 4)) {
 		if (!(cm_SessionQuitEntityId == -1)) {
-			if (cm_SessionQuitEntityId != *(int*) ((0xffff & (*(int*) &gm_LocalPlayerSlot)) * 0x21c + ADDR_7F4CA4)) {
+			if (cm_SessionQuitEntityId !=
+				*(int*) ((0xffff & (*(int*) &gm_LocalPlayerSlot)) * 0x21c + ((int) (gm_SlotTableKindView + 2)))) {
 				d2_ShowModalMessageBox(str_player_left_terminated, 0);
 			}
 		}
