@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/studium_method_records.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -47,6 +46,8 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 	unsigned char* best;
 	int i;
 	int k;
+	STUDIUM_REQUEST* study_request;
+	STUDIUM_DETAILS* study_details;
 
 	if (a3 != 0) {
 		return 0;
@@ -60,7 +61,7 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 			if (p->entity_state.u8 == 5 || p->entity_state.u8 == 6 || p->entity_state.u8 == 7) {
 				return 0;
 			}
-			if (p->gender.u8 == 0 && gm_IsNpcEntityState((unsigned char *) p) != 0) {
+			if (p->gender.u8 == 0 && gm_IsNpcEntityState((unsigned char*) p) != 0) {
 				return 0;
 			}
 		}
@@ -83,14 +84,16 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 		float r[3];
 
 		for (i = 0; i < 3; i++) {
-			r[i] = best[0x80 + sh[i].kind] / MAXV((float) s.c[sh[i].kind], 1.0f) + best[0x80 + sh[i].goal] / MAXV((float) s.c[sh[i].goal], 1.0f);
+			r[i] = best[0x80 + sh[i].kind] / MAXV((float) s.c[sh[i].kind], 1.0f) +
+				   best[0x80 + sh[i].goal] / MAXV((float) s.c[sh[i].goal], 1.0f);
 		}
 		if (gm_RandomMod(2) != 0) {
 			k = r[0] > r[1] ? 0 : 1;
 			if (!(r[k] > r[2])) {
 				k = 2;
 			}
-		} else {
+		}
+		else {
 			k = r[0] < r[1] ? 0 : 1;
 			if (!(r[k] < r[2])) {
 				k = 2;
@@ -100,11 +103,13 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 	if (gm_GetSeasonTreasury(actor, gm_ActiveTownIndex) < sh[k].amount * 10) {
 		return 0;
 	}
-	o1->kind = 7;
-	o1->a = ((ENTITY_SLOT*) best)->entity_id.s32;
-	o1->d = sh[k].amount;
-	o2->kind = 0xe;
-	o2->a = sh[k].kind;
-	o2->d = sh[k].goal;
+	study_request = (STUDIUM_REQUEST*) o1;
+	study_details = (STUDIUM_DETAILS*) o2;
+	study_request->kind = 7;
+	study_request->student_entity_id = ((ENTITY_SLOT*) best)->entity_id.s32;
+	study_request->amount = sh[k].amount;
+	study_details->kind = 0xe;
+	study_details->stat_id = sh[k].kind;
+	study_details->goal_stat_id = sh[k].goal;
 	return 0x3b;
 }

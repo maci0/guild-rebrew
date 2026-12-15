@@ -1220,6 +1220,10 @@ seed_params = [
 
 [records.d3_mesh.field_records]
 
+[records.d3_mesh.field_names]
+"0x44" = "vertexCount"
+"0x4c" = "triangleCount"
+
 [records.d3_anim]
 access_views = true
 seed_locals = ["d3_AdvanceSceneObjectAnimation:owner", "d3_UpdateSceneObjectAnimCallback:owner", "d3_LoadBinaryAnimStream:animation", "d3_CreateMorphAnimation:p", "d3_CreateMorphTransition:p"]
@@ -2266,3 +2270,24 @@ seed_locals = ["cm_SendSetGebBesitzer:buf"]
 "0x10" = "building_id"
 "0x14" = "new_owner_id"
 "0x18" = "previous_owner_id"
+
+
+# Inferred packet view: request and handler agree on cutscene and participant IDs.
+[records.cm_cutscene_participant_cmd]
+struct_name = "CM_CUTSCENE_PARTICIPANT_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_locals = ["cm_RequestRemoveCutsceneParticipant:buf"]
+seed_params = ["cm_ExRemoveCutsceneParticipant:0"]
+
+[records.cm_cutscene_participant_cmd.field_records]
+
+[records.cm_cutscene_participant_cmd.field_names]
+"0x0" = "command_id"
+"0x10" = "cutscene_id"
+"0x14" = "participant_id"

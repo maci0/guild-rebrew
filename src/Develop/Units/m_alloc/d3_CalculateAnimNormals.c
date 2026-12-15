@@ -28,11 +28,11 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	int k;
 	unsigned short* tri;
 
-	points = m_alloc(mesh->f_44 << 4, str_d3_anim_CalculateAnimNormals_points);
-	normals = m_alloc(mesh->f_4c << 4, str_d3_anim_CalculateAnimNormals_normals);
+	points = m_alloc(mesh->vertexCount << 4, str_d3_anim_CalculateAnimNormals_points);
+	normals = m_alloc(mesh->triangleCount << 4, str_d3_anim_CalculateAnimNormals_normals);
 	for (i = 0; i < anim->f_148; i++) {
 		frame = anim->f_15c + i * 0xc0;
-		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->f_44 * 3, str_d3_anim_CalculateAnimNormals);
+		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, str_d3_anim_CalculateAnimNormals);
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (j = 0; j < anim->f_140; j++) {
 				points[j * 4 + 0] = *(float*) (mesh->f_27c + j * 12) + *(float*) (*(int*) (frame + 0xbc) + j * 12);
@@ -55,8 +55,8 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 				points[j * 4 + 2] = sum[2] + *(float*) (mesh->f_27c + j * 12 + 8);
 			}
 		}
-		*(float*) (frame + 0x38) = mesh->f_1d4 - d3_GetMaxVertexDistance(points, mesh->f_44);
-		for (j = 0; j < mesh->f_4c; j++) {
+		*(float*) (frame + 0x38) = mesh->f_1d4 - d3_GetMaxVertexDistance(points, mesh->vertexCount);
+		for (j = 0; j < mesh->triangleCount; j++) {
 			d3_CalculateTriangleNormal(
 				points + *(unsigned short*) (mesh->f_280 + j * 6) * 4,
 				points + *(unsigned short*) (mesh->f_280 + j * 6 + 2) * 4,
@@ -92,7 +92,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 			sum[0] = 0.0f;
 			sum[1] = 0.0f;
 			sum[2] = 0.0f;
-			for (k = 0; k < mesh->f_4c; k++) {
+			for (k = 0; k < mesh->triangleCount; k++) {
 				tri = (unsigned short*) (mesh->f_280 + k * 6);
 				if (tri[0] == j || tri[1] == j || tri[2] == j) {
 					sum[0] = sum[0] + normals[k * 4 + 0];

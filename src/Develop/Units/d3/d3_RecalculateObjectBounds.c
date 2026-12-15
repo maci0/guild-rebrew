@@ -43,13 +43,14 @@ void d3_RecalculateObjectBounds(D3_MESH* object)
 	int i;
 
 	radius = 0.0f;
-	n = object->f_44;
+	n = object->vertexCount;
 	if (n > 0) {
-		p = *(float**) (((char *) object) + 0x40);
+		p = *(float**) (((char*) object) + 0x40);
 		for (i = n; i > 0; i--, p += 6) {
 			length = sqrt(p[2] * p[2] + p[0] * p[0] + p[1] * p[1]);
-			if (length > radius)
+			if (length > radius) {
 				radius = length;
+			}
 		}
 	}
 	object->f_1d8 = radius;
@@ -57,48 +58,61 @@ void d3_RecalculateObjectBounds(D3_MESH* object)
 	object->f_68 = 0.0f;
 	object->f_6c = 0.0f;
 	object->f_70 = 0.0f;
-	if (n <= 0)
+	if (n <= 0) {
 		return;
+	}
 	mx[0] = -1.0e10f;
 	mx[2] = -1.0e10f;
 	mx[1] = -1.0e10f;
 	mn[0] = 1.0e10f;
 	mn[1] = 1.0e10f;
 	mn[2] = 1.0e10f;
-	corners = *(float**) (((char *) object) + 0x40);
+	corners = *(float**) (((char*) object) + 0x40);
 	for (p = corners, i = n; i > 0; i--, p += 6) {
-		if (!(mn[0] < p[0])) mn[0] = p[0];
-		if (!(p[1] > mn[1])) mn[1] = p[1];
-		if (!(p[2] > mn[2])) mn[2] = p[2];
-		if (!(mx[0] > p[0])) mx[0] = p[0];
-		if (!(p[1] < mx[1])) mx[1] = p[1];
-		if (!(mx[2] > p[2])) mx[2] = p[2];
+		if (!(mn[0] < p[0])) {
+			mn[0] = p[0];
+		}
+		if (!(p[1] > mn[1])) {
+			mn[1] = p[1];
+		}
+		if (!(p[2] > mn[2])) {
+			mn[2] = p[2];
+		}
+		if (!(mx[0] > p[0])) {
+			mx[0] = p[0];
+		}
+		if (!(p[1] < mx[1])) {
+			mx[1] = p[1];
+		}
+		if (!(mx[2] > p[2])) {
+			mx[2] = p[2];
+		}
 	}
 	corners[n * 6] = mn[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 1] = mn[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 2] = mn[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 1) * 6] = mx[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 7] = mn[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 8] = mn[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 2) * 6] = mn[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 13] = mx[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 14] = mn[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 3) * 6] = mx[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 19] = mx[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 20] = mn[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 4) * 6] = mn[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 25] = mn[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 26] = mx[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 5) * 6] = mx[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 31] = mn[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 32] = mx[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 6) * 6] = mn[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 37] = mx[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 38] = mx[2];
-	(*(float**) (((char *) object) + 0x40))[(object->f_44 + 7) * 6] = mx[0];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 43] = mx[1];
-	(*(float**) (((char *) object) + 0x40))[object->f_44 * 6 + 44] = mx[2];
-	corners = *(float**) (((char *) object) + 0x40) + object->f_44 * 6;
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 1] = mn[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 2] = mn[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 1) * 6] = mx[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 7] = mn[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 8] = mn[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 2) * 6] = mn[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 13] = mx[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 14] = mn[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 3) * 6] = mx[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 19] = mx[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 20] = mn[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 4) * 6] = mn[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 25] = mn[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 26] = mx[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 5) * 6] = mx[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 31] = mn[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 32] = mx[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 6) * 6] = mn[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 37] = mx[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 38] = mx[2];
+	(*(float**) (((char*) object) + 0x40))[(object->vertexCount + 7) * 6] = mx[0];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 43] = mx[1];
+	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 44] = mx[2];
+	corners = *(float**) (((char*) object) + 0x40) + object->vertexCount * 6;
 	dy = mx[1] - mn[1];
 	dz = mx[2] - mn[2];
 	dx = mx[0] - mn[0];
@@ -138,8 +152,9 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 		v = m->verts;
 		for (i = n; i > 0; i--) {
 			d = v->pz * v->pz + v->px * v->px + v->py * v->py;
-			if (d > r)
+			if (d > r) {
 				r = d;
+			}
 			v++;
 		}
 	}
@@ -157,18 +172,24 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 		min_v[2] = 1e10f;
 		v = m->verts;
 		for (i = n; i > 0; i--) {
-			if (!(min_v[0] < v->px))
+			if (!(min_v[0] < v->px)) {
 				min_v[0] = v->px;
-			if (!(v->py > min_v[1]))
+			}
+			if (!(v->py > min_v[1])) {
 				min_v[1] = v->py;
-			if (!(v->pz > min_v[2]))
+			}
+			if (!(v->pz > min_v[2])) {
 				min_v[2] = v->pz;
-			if (!(max_v[0] > v->px))
+			}
+			if (!(max_v[0] > v->px)) {
 				max_v[0] = v->px;
-			if (!(v->py < max_v[1]))
+			}
+			if (!(v->py < max_v[1])) {
 				max_v[1] = v->py;
-			if (!(max_v[2] > v->pz))
+			}
+			if (!(max_v[2] > v->pz)) {
 				max_v[2] = v->pz;
+			}
 			v++;
 		}
 		m->verts[n].px = min_v[0];
@@ -222,8 +243,9 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 			dy = v->py - m->center_y;
 			dz = v->pz - m->center_z;
 			d = dz * dz + dy * dy + dx * dx;
-			if (d > r)
+			if (d > r) {
 				r = d;
+			}
 			v++;
 		}
 	}

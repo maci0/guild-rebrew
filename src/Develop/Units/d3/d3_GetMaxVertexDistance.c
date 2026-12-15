@@ -1,6 +1,7 @@
-#include <math.h>
 #include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_mesh.h"
+
+#include <math.h>
 extern float flt_1;
 
 /* SIZE 0x10 */
@@ -10,8 +11,6 @@ typedef struct {
 	float z;
 	float w;
 } V4353b0;
-
-
 
 /* ADDRESS: GOLDDE 0x0042e970 */
 float d3_GetMaxVertexDistance(V4353b0* v, int n)
@@ -49,11 +48,11 @@ void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 	int j;
 	int k;
 
-	points = m_alloc(mesh->f_44 << 4, (char*) 0x5f9404);
-	normals = m_alloc(mesh->f_4c << 4, (char*) 0x5f93dc);
+	points = m_alloc(mesh->vertexCount << 4, (char*) 0x5f9404);
+	normals = m_alloc(mesh->triangleCount << 4, (char*) 0x5f93dc);
 	for (i = 0; i < anim->f_148; i++) {
 		frame = anim->f_15c + i * 0xc0;
-		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->f_44 * 3, (char*) 0x5f93bc);
+		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, (char*) 0x5f93bc);
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (j = 0; j < anim->f_140; j++) {
 				points[j * 4 + 0] = *(float*) (mesh->f_40 + j * 0x18) + *(float*) (*(int*) (frame + 0xbc) + j * 12);
@@ -76,8 +75,8 @@ void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 				points[j * 4 + 2] = sum[2] + *(float*) (mesh->f_40 + j * 0x18 + 8);
 			}
 		}
-		*(float*) (frame + 0x38) = mesh->f_1d4 - d3_GetMaxVertexDistance((V4353b0*) points, mesh->f_44);
-		for (j = 0; j < mesh->f_4c; j++) {
+		*(float*) (frame + 0x38) = mesh->f_1d4 - d3_GetMaxVertexDistance((V4353b0*) points, mesh->vertexCount);
+		for (j = 0; j < mesh->triangleCount; j++) {
 			d3_CalculateTriangleNormal(
 				points + *(int*) (mesh->f_48 + j * 0x38 + 0x18) * 4,
 				points + *(int*) (mesh->f_48 + j * 0x38 + 0x1c) * 4,
@@ -113,7 +112,7 @@ void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 			sum[0] = 0.0f;
 			sum[1] = 0.0f;
 			sum[2] = 0.0f;
-			for (k = 0; k < mesh->f_4c; k++) {
+			for (k = 0; k < mesh->triangleCount; k++) {
 				if (*(int*) (mesh->f_48 + k * 0x38 + 0x18) == j || *(int*) (mesh->f_48 + k * 0x38 + 0x1c) == j ||
 					*(int*) (mesh->f_48 + k * 0x38 + 0x20) == j) {
 					sum[0] = sum[0] + normals[k * 4 + 0];

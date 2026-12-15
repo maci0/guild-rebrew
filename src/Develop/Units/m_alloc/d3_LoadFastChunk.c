@@ -55,26 +55,26 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 		vfs_ReadDwordTL(inputStream, ((unsigned char*) chunk) + 0x1e4);
 		vfs_ReadDwordTL(inputStream, ((unsigned char*) chunk) + 0x44);
 		vfs_ReadDwordTL(inputStream, ((unsigned char*) chunk) + 0x4c);
-		if (chunk->f_44 > 0) {
+		if (chunk->vertexCount > 0) {
 			*(unsigned int*) (((unsigned char*) chunk) + 0x40) =
-				(unsigned int) m_alloc((chunk->f_44 * 3 + 0x18) * 8, "d3_io_fl:LoadFastChunk(pol)");
+				(unsigned int) m_alloc((chunk->vertexCount * 3 + 0x18) * 8, "d3_io_fl:LoadFastChunk(pol)");
 			v28 = 0;
 			v10 = 0;
-			if (chunk->f_44 + 8 > 0) {
+			if (chunk->vertexCount + 8 > 0) {
 				do {
 					vfs_ReadVec3(inputStream, (void*) (chunk->f_40 + v10));
 					vfs_ReadVec3(inputStream, (void*) (chunk->f_40 + v10 + 0xc));
 					v28 += 1;
 					v10 += 0x18;
-				} while (v28 < chunk->f_44 + 8);
+				} while (v28 < chunk->vertexCount + 8);
 			}
 		}
 		vfs_ReadDword(inputStream, ((unsigned char*) chunk) + 0x1d4);
-		v11 = chunk->f_4c;
+		v11 = chunk->triangleCount;
 		*(unsigned int*) (((unsigned char*) chunk) + 0x48) =
 			(unsigned int) m_alloc(v11 * 0x38, "d3_io_fl:LoadFastChunk(poi)");
 		v11 = 0;
-		if (chunk->f_4c > 0) {
+		if (chunk->triangleCount > 0) {
 			do {
 				v10 = v11 * 0x38;
 				vfs_ReadDwordTL(inputStream, (void*) (v10 + 0x18 + chunk->f_48));
@@ -103,7 +103,7 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 					}
 				}
 				v11 += 1;
-			} while (v11 < chunk->f_4c);
+			} while (v11 < chunk->triangleCount);
 		}
 		v28 = 0;
 		v10 = v28;
@@ -185,7 +185,7 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 					v25 = -1;
 				}
 				v11 = 0;
-				if (chunk->f_4c > 0) {
+				if (chunk->triangleCount > 0) {
 					v34 = 0;
 					do {
 						s = (char*) (chunk->f_48 + v34);
@@ -194,7 +194,7 @@ int d3_LoadFastChunk(unsigned int chunkPath, unsigned int chunkName, int a2, int
 						}
 						v11 += 1;
 						v34 += 0x38;
-					} while (v11 < chunk->f_4c);
+					} while (v11 < chunk->triangleCount);
 				}
 				v28 += 1;
 				v10 += 0x40;

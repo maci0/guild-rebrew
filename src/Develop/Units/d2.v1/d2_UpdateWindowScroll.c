@@ -1,5 +1,5 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -21,40 +21,38 @@ void d2_MoveElement(short x, short y, int id);
 #define SCROLL_PREVIOUS_Y(w) (*(int*) ((char*) (w) + 0x25c))
 /* Native Gold reads the step byte at +0x260, before the header's +0x264 field. */
 #define SCROLL_STEP(w) ((unsigned char) (w)->scroll_state[0x14])
-#define SCROLL_FLAGS(w) ((w)->unk_00c[0])
+#define SCROLL_FLAGS(w) (*(char*) &(w)->window_flags)
 #define SCROLL_SLOT(w, i) ((w)->list[i])
 #define SCROLL_MOVE d2_MoveElement
 #define SCROLL_KIND(e) ((e)->kind)
 #define SCROLL_ANIM(e) ((e)->value_078)
 #else
-typedef struct
-{
+typedef struct {
 	char pad0[0x14];
-	int type;               /* 0x14 */
+	int type; /* 0x14 */
 	char pad18[0x28 - 0x18];
-	int* ids;               /* 0x28 */
-	int count;              /* 0x2c */
+	int* ids;  /* 0x28 */
+	int count; /* 0x2c */
 	char pad30[0x254 - 0x30];
-	int limit;              /* 0x254 */
-	int x;                  /* 0x258 */
-	int prevx;              /* 0x25c */
-	int vx;                 /* 0x260 */
-	int vy;                 /* 0x264 */
-	int y;                  /* 0x268 */
-	int prevy;              /* 0x26c */
-	unsigned char step;     /* 0x270 */
+	int limit;          /* 0x254 */
+	int x;              /* 0x258 */
+	int prevx;          /* 0x25c */
+	int vx;             /* 0x260 */
+	int vy;             /* 0x264 */
+	int y;              /* 0x268 */
+	int prevy;          /* 0x26c */
+	unsigned char step; /* 0x270 */
 	char pad271[0x3cc - 0x271];
 } D2_SCROLL_STEP_WIN;
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x10];
-	int x;                  /* 0x10 */
-	int y;                  /* 0x14 */
+	int x; /* 0x10 */
+	int y; /* 0x14 */
 	char pad18[0x20 - 0x18];
-	int kind;               /* 0x20 */
+	int kind; /* 0x20 */
 	char pad24[0x88 - 0x24];
-	int anim;               /* 0x88 */
+	int anim; /* 0x88 */
 	char pad8c[0x2f4 - 0x8c];
 } D2_SCROLL_STEP_ENT;
 
@@ -106,7 +104,8 @@ void d2_UpdateWindowScroll(int win)
 			goto y_axis;
 		}
 		SCROLL_X(w) = 0;
-	} else {
+	}
+	else {
 		if (v <= 0) {
 			goto y_axis;
 		}
@@ -131,7 +130,8 @@ y_axis:
 			SCROLL_Y(w) += SCROLL_VY(w);
 			SCROLL_VY(w) = 0;
 		}
-	} else if (v > 0) {
+	}
+	else if (v > 0) {
 		SCROLL_Y(w) = SCROLL_Y(w) + SCROLL_STEP(w);
 		SCROLL_VY(w) = v - SCROLL_STEP(w);
 	}
@@ -144,7 +144,8 @@ y_axis:
 		}
 		if (w->limit < w->height) {
 			d2_ApplyElementEnabled(slot, 0);
-		} else if (SCROLL_ELEMENTS[w->id].value_038 == 0) {
+		}
+		else if (SCROLL_ELEMENTS[w->id].value_038 == 0) {
 			d2_ApplyElementEnabled(slot, 1);
 		}
 		if (SCROLL_X(w) < 0) {
@@ -160,8 +161,11 @@ y_axis:
 		while (i < w->count) {
 			slot = SCROLL_SLOT(w, i);
 			ent = &SCROLL_ELEMENTS[slot];
-			SCROLL_MOVE((ent->x - SCROLL_Y(w)) + SCROLL_PREVIOUS_Y(w),
-				(ent->y - SCROLL_X(w)) + SCROLL_PREVIOUS_X(w), slot);
+			SCROLL_MOVE(
+				(ent->x - SCROLL_Y(w)) + SCROLL_PREVIOUS_Y(w),
+				(ent->y - SCROLL_X(w)) + SCROLL_PREVIOUS_X(w),
+				slot
+			);
 			if (SCROLL_KIND(ent) == 0x11) {
 				SCROLL_ANIM(ent) = 2;
 			}

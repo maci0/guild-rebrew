@@ -794,7 +794,7 @@ extent = "allocation"
 evidence = "GoldTL d2_ShowTxt at 0x46fac0 indexes window table at 0x1015f40 with 0x3cc-byte stride; children 0x28, count 0x2c, active 0x290. Rebound after reviewed header/source drift; definition in d2_ShowTxt.c non-GOLD branch, size 972 and offsets unchanged (list 40, count 44, active 656)."
 cflags = "/O2 /Gd"
 source_hash = "6ba31ea6c241ffa94c69ae3aef33766d9f401799ab405b2c65348988fb5f7204"
-headers_hash = "b8be9fb8bdcd4799cf05d236046d895e616e4ddabbe1474468ab6426becde65a"
+headers_hash = "cb2dd8b6ce7f490b95a5b8bf0a060c6e3069655184ea8b01e967cd4e4cacfbca"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 

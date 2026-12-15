@@ -2,7 +2,7 @@
 typedef struct {
 	int id;
 	char pad_004[8];
-	int style;
+	int window_flags;
 	char pad_010[0x250 - 0x10];
 	int scroll;
 	char pad_254[0x260 - 0x254];
@@ -99,7 +99,7 @@ done:
 		sel = g_5fe718;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((d2_Windows[i].style & 0x200) != 0 && d2_Windows[i].active == 1 && d2_Windows[i].font != 0) {
+		if ((d2_Windows[i].window_flags & 0x200) != 0 && d2_Windows[i].active == 1 && d2_Windows[i].font != 0) {
 			d2_SetCurrentFont(d2_Windows[i].font);
 		}
 	}
@@ -146,7 +146,7 @@ int d2_SetCurrentFont(int idx);
 #define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputAxes
 #define HOVER_SELECT_FONT d2_SetCurrentFont
-#define HOVER_WINDOW_STYLE(w) (*(int*) ((char*) (w) + 0xc))
+#define HOVER_WINDOW_STYLE(w) ((w)->window_flags)
 #define HOVER_WINDOW_TIP(w) ((w)->font)
 #define HOVER_WINDOW_ACTIVE(w) ((w)->active)
 #define HOVER_UP(w) ((w)->child[1])

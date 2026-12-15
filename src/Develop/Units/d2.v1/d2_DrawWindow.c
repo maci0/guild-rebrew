@@ -5,7 +5,7 @@
 #define DRAW_WINDOW_COUNT(p) (((GOLD_GUI_WINDOW*) (p))->count)
 #define DRAW_WINDOW_ACTIVE 0x280
 #define DRAW_WINDOW_CHILDREN 0x18
-#define DRAW_WINDOW_FLAGS 0x0c
+#define DRAW_WINDOW_FLAGS(p) (((GOLD_GUI_WINDOW*) (p))->window_flags)
 #define DRAW_CONTROL_STRIDE 0x2ec
 #define DRAW_CONTROL_KIND 0x18
 #define DRAW_CONTROL_WINDOW 0x78
@@ -14,7 +14,7 @@
 #define DRAW_WINDOW_COUNT(p) (*(int*) ((p) + 0x2c))
 #define DRAW_WINDOW_ACTIVE 0x290
 #define DRAW_WINDOW_CHILDREN 0x28
-#define DRAW_WINDOW_FLAGS 0x14
+#define DRAW_WINDOW_FLAGS(p) (*(unsigned int*) ((p) + 0x14))
 #define DRAW_CONTROL_STRIDE 0x2f4
 #define DRAW_CONTROL_KIND 0x20
 #define DRAW_CONTROL_WINDOW 0x88
@@ -80,14 +80,14 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 			id = *(int*) (*(int*) (b + DRAW_WINDOW_CHILDREN) + i * 4);
 			if (*(int*) (d2_Controls + DRAW_CONTROL_KIND + id * DRAW_CONTROL_STRIDE) == 0x40) {
 				rec = *(int*) (d2_Controls + id * DRAW_CONTROL_STRIDE + DRAW_CONTROL_WINDOW);
-				if (*(unsigned int*) (DRAW_WINDOW_AT(rec) + DRAW_WINDOW_FLAGS) & 0x4000) {
+				if (DRAW_WINDOW_FLAGS(DRAW_WINDOW_AT(rec)) & 0x4000) {
 					d2_RenderMarkupText(0, rec);
 				}
 			}
 			i++;
 		} while (i < DRAW_WINDOW_COUNT(b));
 	}
-	if (*(unsigned int*) (b + DRAW_WINDOW_FLAGS) & 0x4000) {
+	if (DRAW_WINDOW_FLAGS(b) & 0x4000) {
 		d2_RenderMarkupText(0, windowIndex);
 	}
 	rec = *(int*) (b + 0x274);

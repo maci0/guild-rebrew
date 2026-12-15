@@ -1,6 +1,7 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+
+#include <string.h>
 
 extern char* g_6ed92c;
 extern int d2_OpenWindowCount;
@@ -29,7 +30,7 @@ int d2_DestroyElementWindow(int win)
 		m_FreeTracked(w->list);
 		w->list = 0;
 	}
-	if (*(int*) &w->unk_00c[0] & 0x1000) {
+	if (w->window_flags & 0x1000) {
 		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, *(int*) &w->unk_01e[2], 0, 0, (int) g_6ed92c);
 	}
 	if (*(int*) &w->unk_01e[2] != 0) {
