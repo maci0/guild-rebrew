@@ -1,6 +1,3 @@
-
-
-
 /* m_UnlinkAndFreeNode -- unlink a from 0x38/0x3c chain; free; return 1. */
 
 #include "Develop/Units/m_alloc/m_alloc.h"
