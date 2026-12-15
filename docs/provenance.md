@@ -40286,3 +40286,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Remove the Gold comparison stub superseded by the DirectDraw callback in c8e381b5a. The Gold link map selects dd_Dd_vesa.c.obj as the sole callback provider. Both English clients link and both server DLLs match their references. Strict lint, 280 tests, and the checkpoint show no new findings.
 
 - 2026-12-15. Name server command queue locals and UI hover values from their reads and writes. Name the generated window index from its use in the texture setter and retain the packed layout. Both English clients link, both server DLLs match their references, and 14,083 client measurements and 73 server.c checks are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
+
+- 2026-12-15. Name particle emitter slots, fade ages, and fade reciprocals from the update loops. Keep the shared tick or color field named for both uses and retain the edition layouts. Both English clients link, both server DLLs match their references, and all 14,083 client measurements are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.

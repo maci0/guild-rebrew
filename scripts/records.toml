@@ -1051,6 +1051,16 @@ seed_params = [
 
 [records.d3_particle_emitter.field_records]
 
+[records.d3_particle_emitter.field_names]
+"0x24" = "tickOrColor"
+"0x28" = "particles"
+"0x38" = "fadeInReciprocal"
+"0x3c" = "fadeOutReciprocal"
+"0xc4" = "fadeInEndAge"
+"0xc8" = "fadeOutStartAge"
+"0xcc" = "lifetimeEndAge"
+"0xd8" = "particleCapacity"
+
 [records.video_list_node]
 struct_name = "VIDEO_LIST_NODE"
 header = "src/Develop/Unassigned/video_list_node.h"

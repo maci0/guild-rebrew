@@ -6,79 +6,79 @@
 #pragma pack(push, 1)
 /* SIZE 0xe8 */
 typedef struct D3_PARTICLE_EMITTER {
-    float f_0; /* +0x000 */
-    float f_4; /* +0x004 */
-    float f_8; /* +0x008 */
-    float f_c; /* +0x00c */
-    float f_10; /* +0x010 */
-    float f_14; /* +0x014 */
-    float f_18; /* +0x018 */
-    float f_1c; /* +0x01c */
-    union { /* +0x020 */
-        int s32;
-        unsigned int u32;
-    } f_20;
-    union { /* +0x024 */
-        int s32;
-        unsigned int u32;
-    } f_24;
-    char *f_28; /* +0x028 */
-    unsigned char pad_2c[0xc]; /* +0x02c */
-    float f_38; /* +0x038 */
-    float f_3c; /* +0x03c */
-    float f_40; /* +0x040 */
-    float f_44; /* +0x044 */
-    float f_48; /* +0x048 */
-    float f_4c; /* +0x04c */
-    float f_50; /* +0x050 */
-    float f_54; /* +0x054 */
-    float f_58; /* +0x058 */
-    float f_5c; /* +0x05c */
-    float f_60; /* +0x060 */
-    float f_64; /* +0x064 */
-    float f_68; /* +0x068 */
-    float f_6c; /* +0x06c */
-    float f_70; /* +0x070 */
-    float f_74; /* +0x074 */
-    float f_78; /* +0x078 */
-    float f_7c; /* +0x07c */
-    float f_80; /* +0x080 */
-    float f_84; /* +0x084 */
-    float f_88; /* +0x088 */
-    float f_8c; /* +0x08c */
-    float f_90; /* +0x090 */
-    float f_94; /* +0x094 */
-    float f_98; /* +0x098 */
-    float f_9c; /* +0x09c */
-    float f_a0; /* +0x0a0 */
-    float f_a4; /* +0x0a4 */
-    float f_a8; /* +0x0a8 */
-    float f_ac; /* +0x0ac */
-    union { /* +0x0b0 */
-        float f32;
-        int s32;
-    } f_b0;
-    float f_b4; /* +0x0b4 */
-    float f_b8; /* +0x0b8 */
-    float f_bc; /* +0x0bc */
-    float f_c0; /* +0x0c0 */
-    int f_c4; /* +0x0c4 */
-    int f_c8; /* +0x0c8 */
-    int f_cc; /* +0x0cc */
-    union { /* +0x0d0..+0x0d3 */
-        int s32;
-        unsigned char u8[4];
-    } f_d0;
-    unsigned char f_d4; /* +0x0d4 */
-    unsigned char f_d5; /* +0x0d5 */
-    unsigned char pad_d6[0x2]; /* +0x0d6 */
-    int f_d8; /* +0x0d8 */
-    unsigned char *f_dc; /* +0x0dc */
-    unsigned char pad_e0[0x4]; /* +0x0e0 */
-    union { /* +0x0e4 */
-        float f32;
-        int s32;
-    } f_e4;
+	float f_0;  /* +0x000 */
+	float f_4;  /* +0x004 */
+	float f_8;  /* +0x008 */
+	float f_c;  /* +0x00c */
+	float f_10; /* +0x010 */
+	float f_14; /* +0x014 */
+	float f_18; /* +0x018 */
+	float f_1c; /* +0x01c */
+	union {     /* +0x020 */
+		int s32;
+		unsigned int u32;
+	} f_20;
+	union { /* +0x024 */
+		int s32;
+		unsigned int u32;
+	} tickOrColor;
+	char* particles;           /* +0x028 */
+	unsigned char pad_2c[0xc]; /* +0x02c */
+	float fadeInReciprocal;    /* +0x038 */
+	float fadeOutReciprocal;   /* +0x03c */
+	float f_40;                /* +0x040 */
+	float f_44;                /* +0x044 */
+	float f_48;                /* +0x048 */
+	float f_4c;                /* +0x04c */
+	float f_50;                /* +0x050 */
+	float f_54;                /* +0x054 */
+	float f_58;                /* +0x058 */
+	float f_5c;                /* +0x05c */
+	float f_60;                /* +0x060 */
+	float f_64;                /* +0x064 */
+	float f_68;                /* +0x068 */
+	float f_6c;                /* +0x06c */
+	float f_70;                /* +0x070 */
+	float f_74;                /* +0x074 */
+	float f_78;                /* +0x078 */
+	float f_7c;                /* +0x07c */
+	float f_80;                /* +0x080 */
+	float f_84;                /* +0x084 */
+	float f_88;                /* +0x088 */
+	float f_8c;                /* +0x08c */
+	float f_90;                /* +0x090 */
+	float f_94;                /* +0x094 */
+	float f_98;                /* +0x098 */
+	float f_9c;                /* +0x09c */
+	float f_a0;                /* +0x0a0 */
+	float f_a4;                /* +0x0a4 */
+	float f_a8;                /* +0x0a8 */
+	float f_ac;                /* +0x0ac */
+	union {                    /* +0x0b0 */
+		float f32;
+		int s32;
+	} f_b0;
+	float f_b4;          /* +0x0b4 */
+	float f_b8;          /* +0x0b8 */
+	float f_bc;          /* +0x0bc */
+	float f_c0;          /* +0x0c0 */
+	int fadeInEndAge;    /* +0x0c4 */
+	int fadeOutStartAge; /* +0x0c8 */
+	int lifetimeEndAge;  /* +0x0cc */
+	union {              /* +0x0d0..+0x0d3 */
+		int s32;
+		unsigned char u8[4];
+	} f_d0;
+	unsigned char f_d4;        /* +0x0d4 */
+	unsigned char f_d5;        /* +0x0d5 */
+	unsigned char pad_d6[0x2]; /* +0x0d6 */
+	int particleCapacity;      /* +0x0d8 */
+	unsigned char* f_dc;       /* +0x0dc */
+	unsigned char pad_e0[0x4]; /* +0x0e0 */
+	union {                    /* +0x0e4 */
+		float f32;
+		int s32;
+	} f_e4;
 } D3_PARTICLE_EMITTER;
 #pragma pack(pop)
 
