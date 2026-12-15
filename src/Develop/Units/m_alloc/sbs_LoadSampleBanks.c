@@ -137,7 +137,7 @@ after_banks:
 		}
 		node = m_alloc(0x40, "sbs_Load");
 		if (prev != 0) {
-			prev->f_3c.vp = node;
+			prev->next_set.vp = node;
 		}
 		else {
 			*(void**) (sbs_BankManager + 0x3c) = node;

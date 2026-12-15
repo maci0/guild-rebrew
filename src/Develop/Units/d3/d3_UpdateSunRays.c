@@ -1,9 +1,9 @@
 #include <math.h>
 #include <string.h>
 /* Scene camera; inferred owner in d3_camera.h. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 /* Sun-ray state shared with sonnenstrahlen.c. */
 extern char* SonnenstrahlenObjekt;
 extern volatile int gm_GameTicks;
@@ -53,7 +53,7 @@ void d3_UpdateSunRays(char* object)
 
 		light = d3_FindSceneObjectGold(0, 8, 0, "pLicht");
 		if (light != 0) {
-			a = light->f_88.f32 - *(float*) (object + 0x88);
+			a = light->rotationY.f32 - *(float*) (object + 0x88);
 			if (fabs(a) >= 0.009999999776482582) {
 				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (object + 0x88);
 				rotation[0] = 0.0f;
@@ -82,7 +82,8 @@ void d3_UpdateSunRays(char* object)
 		if (a >= 1.0) {
 			SonnenstrahlenAktiv = 0;
 		}
-	} else if (SonnenstrahlenAktiv == -1) {
+	}
+	else if (SonnenstrahlenAktiv == -1) {
 		a = 1.0f - (float) ((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * 0.002f;
 		if (a <= 0.0f) {
 			SonnenstrahlenAktiv = 0;
@@ -90,7 +91,8 @@ void d3_UpdateSunRays(char* object)
 			SonnenstrahlenObjekt = 0;
 			return;
 		}
-	} else {
+	}
+	else {
 		a = 1.0f;
 	}
 	{
@@ -141,7 +143,7 @@ void d3_UpdateSunRays(char* obj)
 
 		light = d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
-			a = light->f_88.f32 - *(float*) (obj + 0x88);
+			a = light->rotationY.f32 - *(float*) (obj + 0x88);
 			if (fabs(a) >= 0.01) {
 				pos[0] = 0.0f;
 				pos[1] = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);

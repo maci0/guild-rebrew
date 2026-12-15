@@ -1,5 +1,5 @@
-#include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
 void d3_ComposeNodeMatrix(int, int, float*, float*);
 float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
 
@@ -7,22 +7,23 @@ float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
 /* ADDRESS: GOLD 0x00458d90 */
 void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 {
-    float identity[16];
-    float transform[16];
+	float identity[16];
+	float transform[16];
 
-    d3_SetIdentityMatrix4x4(identity);
-    if (view != 0) {
-        d3_ComposeNodeMatrix(source, flags, identity, transform);
-        transform[12] -= *(float*) (view + 0x4c);
-        transform[13] -= *(float*) (view + 0x50);
-        transform[14] -= *(float*) (view + 0x54);
-        transform[12] -= *(float*) (view + 0x78);
-        transform[13] -= *(float*) (view + 0x7c);
-        transform[14] -= *(float*) (view + 0x80);
-        d3_MultiplyAffineMatrices(transform, (float*) (view + 0x18c), out);
-    } else {
-        d3_ComposeNodeMatrix(source, flags, identity, out);
-    }
+	d3_SetIdentityMatrix4x4(identity);
+	if (view != 0) {
+		d3_ComposeNodeMatrix(source, flags, identity, transform);
+		transform[12] -= *(float*) (view + 0x4c);
+		transform[13] -= *(float*) (view + 0x50);
+		transform[14] -= *(float*) (view + 0x54);
+		transform[12] -= *(float*) (view + 0x78);
+		transform[13] -= *(float*) (view + 0x7c);
+		transform[14] -= *(float*) (view + 0x80);
+		d3_MultiplyAffineMatrices(transform, (float*) (view + 0x18c), out);
+	}
+	else {
+		d3_ComposeNodeMatrix(source, flags, identity, out);
+	}
 }
 #else
 /* ADDRESS: GOLDTL 0x00455700 */
@@ -37,19 +38,21 @@ void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* o
 		node->f_1bc = 0.0f;
 		node->f_1c0 = 0.0f;
 		node->f_1c4 = 0.0f;
-	} else {
-		mat[12] += node->f_6c.f32;
-		mat[13] += node->f_70.f32;
-		mat[14] += node->f_74.f32;
-		node->f_1bc = node->f_4c.f32 - node->f_6c.f32 + node->f_78.f32;
-		node->f_1c0 = node->f_50.f32 - node->f_70.f32 + node->f_7c.f32;
-		node->f_1c4 = node->f_54.f32 - node->f_74.f32 + node->f_80.f32;
+	}
+	else {
+		mat[12] += node->transformOffsetX.f32;
+		mat[13] += node->transformOffsetY.f32;
+		mat[14] += node->transformOffsetZ.f32;
+		node->f_1bc = node->positionX.f32 - node->transformOffsetX.f32 + node->positionOffsetX.f32;
+		node->f_1c0 = node->positionY.f32 - node->transformOffsetY.f32 + node->positionOffsetY.f32;
+		node->f_1c4 = node->positionZ.f32 - node->transformOffsetZ.f32 + node->positionOffsetZ.f32;
 	}
 	if (parent != 0) {
-		D3DXMatrixMultiplyDispatch(tmp, mat, (float*) (((char *) node) + 0x18c));
+		D3DXMatrixMultiplyDispatch(tmp, mat, (float*) (((char*) node) + 0x18c));
 		d3_BuildViewMatrix(parent, flag, tmp, out);
-	} else {
-		D3DXMatrixMultiplyDispatch(out, mat, (float*) (((char *) node) + 0x18c));
+	}
+	else {
+		D3DXMatrixMultiplyDispatch(out, mat, (float*) (((char*) node) + 0x18c));
 	}
 }
 #endif

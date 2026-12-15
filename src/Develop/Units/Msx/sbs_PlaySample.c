@@ -1,7 +1,8 @@
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <string.h>
-#include "Develop/Units/Msx/msx.h"
 extern char str_pct_lang[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -93,9 +94,9 @@ int sbs_PlaySample(char* name, char* ext)
 		index = rand() % size;
 		data = sbs_FindSet(name);
 		if (data != 0) {
-			found = data->f_38.p;
+			found = data->first_sample.p;
 			while (found != 0 && index-- != 0) {
-				found = *(char**) (found + 0x104);
+				found = ((SBS_SAMPLE_ENTRY*) found)->next_sample;
 			}
 			if (found != 0) {
 				result = sbs_PlaySample(found, ext);

@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
-	unsigned short* s;
-	int id;
-	int arg;
-	int dir;
-	int pad;
+	unsigned short* special_object_slot;
+	int callback_arg0;
+	int callback_arg1;
+	int effect_direction;
+	int callback_done;
 } Req;
 /* SIZE 0x14 */
 
@@ -29,18 +29,18 @@ int ai_RunUseTrank(char* entity, int* args, int* ctx)
 	}
 	d = gm_LookupSpecialObject(*s);
 	if (d) {
-		r.s = s;
-		r.id = ctx[1];
-		r.arg = ctx[2];
+		r.special_object_slot = s;
+		r.callback_arg0 = ctx[1];
+		r.callback_arg1 = ctx[2];
 		if (gm_UseSpecialObject(entity, &r) == 1) {
-			if (r.dir == 1) {
+			if (r.effect_direction == 1) {
 				g_1009a64[0] = am_MethodEffectValues[ctx[4] * 37 + 0] * d[3];
 				g_1009a64[2] = am_MethodEffectValues[ctx[4] * 37 + 2] * d[3];
 				g_1009a64[4] = am_MethodEffectValues[ctx[4] * 37 + 4] * d[3];
 				g_1009a64[6] = am_MethodEffectValues[ctx[4] * 37 + 6] * d[3];
 				return 0x24;
 			}
-			if (r.dir == -1) {
+			if (r.effect_direction == -1) {
 				g_1009a64[0] = -(am_MethodEffectValues[ctx[4] * 37 + 0] * d[3] * 0.5f);
 				g_1009a64[2] = -(am_MethodEffectValues[ctx[4] * 37 + 2] * d[3] * 0.5f);
 				g_1009a64[4] = -(am_MethodEffectValues[ctx[4] * 37 + 4] * d[3] * 0.5f);

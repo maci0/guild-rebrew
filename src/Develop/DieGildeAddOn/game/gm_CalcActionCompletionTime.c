@@ -1,7 +1,7 @@
-#include <math.h>
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
+#include <math.h>
+#include <string.h>
 
 typedef struct {
 	char pad0[0x164];
@@ -22,72 +22,72 @@ void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x00507540 */
 /* ADDRESS: GOLDDE 0x004f26e0 */
-float gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
+float gm_CalcActionCompletionTime(int entity_slot_index, GAME_TIMESTAMP* completion_time)
 {
-	int r;
-	int k;
+	int opposite_stat_index;
+	int mapped_stat_range;
 	int n;
 	int d;
-	unsigned short h;
-	float v;
+	unsigned short current_hour;
+	float skill_value;
 	float f;
-	float num;
+	float base_effort;
 
-	r = gm_GetOppositeStatIndex(gm_EntitySlotTable[idx].stat);
-	if (r == 0 || r >= 6) {
+	opposite_stat_index = gm_GetOppositeStatIndex(gm_EntitySlotTable[entity_slot_index].stat);
+	if (opposite_stat_index == 0 || opposite_stat_index >= 6) {
 		return 0.0f;
 	}
-	k = gm_MapEntityStatRange(gm_EntitySlotTable[idx].stat);
-	if (k == 0xb) {
-		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 2);
+	mapped_stat_range = gm_MapEntityStatRange(gm_EntitySlotTable[entity_slot_index].stat);
+	if (mapped_stat_range == 0xb) {
+		skill_value = gm_GetEntitySkill(&gm_EntitySlotTable[entity_slot_index], 2);
 	}
-	else if (k == 0xc) {
-		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 3);
+	else if (mapped_stat_range == 0xc) { /* NOLINT(bugprone-branch-clone): keep native branches. */
+		skill_value = gm_GetEntitySkill(&gm_EntitySlotTable[entity_slot_index], 3);
 	}
-	else if (k == 0xa) {
-		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 3);
+	else if (mapped_stat_range == 0xa) {
+		skill_value = gm_GetEntitySkill(&gm_EntitySlotTable[entity_slot_index], 3);
 	}
-	else if (k == 8) {
-		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 0);
+	else if (mapped_stat_range == 8) {
+		skill_value = gm_GetEntitySkill(&gm_EntitySlotTable[entity_slot_index], 0);
 	}
-	else if (k == 9) {
-		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 4);
+	else if (mapped_stat_range == 9) {
+		skill_value = gm_GetEntitySkill(&gm_EntitySlotTable[entity_slot_index], 4);
 	}
 	else {
-		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 1);
+		skill_value = gm_GetEntitySkill(&gm_EntitySlotTable[entity_slot_index], 1);
 	}
-	if (!(v > 0.25f)) {
-		v = 0.25f;
+	if (!(skill_value > 0.25f)) {
+		skill_value = 0.25f;
 	}
-	num = (float) r * 16.0f + 72.0f;
-	n = (num / (v + 1.0f));
+	base_effort = (float) opposite_stat_index * 16.0f + 72.0f;
+	n = (base_effort / (skill_value + 1.0f));
 	{
-		GAME_TIMESTAMP a;
-		GAME_TIMESTAMP b;
-		GAME_TIMESTAMP z;
-		memset(&a, 0, sizeof(a));
-		memset(&b, 0, sizeof(b));
-		memset(&z, 0, sizeof(z));
+		GAME_TIMESTAMP duration_time;
+		GAME_TIMESTAMP current_time;
+		GAME_TIMESTAMP zero_time;
+		memset(&duration_time, 0, sizeof(duration_time));
+		memset(&current_time, 0, sizeof(current_time));
+		memset(&zero_time, 0, sizeof(zero_time));
 
-		a.unit_0 = ((double) n * 0.041666666666666664);
-		a.hour = (int) fmod(n, 24.0);
-		if ((float) a.hour > 21.0f) {
-			a.unit_0++;
-			a.hour = (int) ((float) a.hour - 21.0f + 7.0f);
+		duration_time.unit_0 = ((double) n * 0.041666666666666664);
+		duration_time.hour = (int) fmod(n, 24.0);
+		if ((float) duration_time.hour > 21.0f) {
+			duration_time.unit_0++;
+			duration_time.hour = (int) ((float) duration_time.hour - 21.0f + 7.0f);
 		}
-		else if ((float) a.hour < 7.0f) {
-			a.hour += 6;
+		else if ((float) duration_time.hour < 7.0f) {
+			duration_time.hour += 6;
 		}
-		d = gm_EntitySlotTable[idx].day;
-		h = gm_GameTime.b;
-		b.unit_0 = d;
-		b.hour = h;
-		if (gm_CompareGameTime(&b, &a) < 0) {
-			n = gm_GetElapsedMinutes(&z, &b);
-			d = gm_GetElapsedMinutes(&z, &a);
-			gm_AddTime(&a, gm_GameTime.a * 24 + h, 0, 0);
-			gm_AddTime(&a, -h - d * 24, 0, 0);
-			*out = a;
+		d = gm_EntitySlotTable[entity_slot_index].day;
+		current_hour = gm_GameTime.b;
+		current_time.unit_0 = d;
+		current_time.hour = current_hour;
+		if (gm_CompareGameTime(&current_time, &duration_time) < 0) {
+			n = gm_GetElapsedMinutes(&zero_time, &current_time);
+			d = gm_GetElapsedMinutes(&zero_time, &duration_time);
+			gm_AddTime(&duration_time, gm_GameTime.a * 24 + current_hour, 0, 0);
+			gm_AddTime(&duration_time, -current_hour - d * 24, 0, 0);
+			*completion_time = duration_time;
 			return (float) n / (float) d;
 		}
 	}

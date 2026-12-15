@@ -1,6 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-
-
 #include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct {
 	char pad[0x40];
@@ -25,7 +23,6 @@ char* d3_CreateSceneModelObject(int, float*, char*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);
 int main_RunFrameLoop(void*, int);
 
-
 void d3_ShowMapTableTowerMarkers(void)
 {
 	float dx;
@@ -47,19 +44,19 @@ void d3_ShowMapTableTowerMarkers(void)
 	if (a == 0 || b == 0) {
 		return;
 	}
-	dx = b->f_4c.f32 - a->f_4c.f32;
-	dz = b->f_54.f32 - a->f_54.f32;
+	dx = b->positionX.f32 - a->positionX.f32;
+	dz = b->positionZ.f32 - a->positionZ.f32;
 	for (i = 0; i < 4; i++) {
 		pos[0] = 0.0f;
 		pos[1] = 0.0f;
 		pos[2] = 0.0f;
 		pos[3] = 0.0f;
-		pos[0] = a->f_4c.f32;
-		pos[1] = a->f_50.f32;
-		z = a->f_54.f32;
-		pos[0] += ((MAP_TABLE_MARKER*)gm_TownTable)[i].a * flt_inv_700 * dx;
-		pos[2] = ((MAP_TABLE_MARKER*)gm_TownTable)[i].b * flt_inv_750 * dz + z;
-		o = d3_CreateSceneModelObject(0, pos, ((char *) a) + 0x84, str_sp_STADTTURM);
+		pos[0] = a->positionX.f32;
+		pos[1] = a->positionY.f32;
+		z = a->positionZ.f32;
+		pos[0] += ((MAP_TABLE_MARKER*) gm_TownTable)[i].a * flt_inv_700 * dx;
+		pos[2] = ((MAP_TABLE_MARKER*) gm_TownTable)[i].b * flt_inv_750 * dz + z;
+		o = d3_CreateSceneModelObject(0, pos, ((char*) a) + 0x84, str_sp_STADTTURM);
 		o[0x215] |= 1;
 		o[0x216] = (o[0x216] & ~2) | 1;
 		objs[i] = o;

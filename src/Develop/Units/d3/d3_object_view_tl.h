@@ -27,15 +27,15 @@ typedef struct D3_OBJECT_VIEW_TL {
 	union { /* +0x04c */
 		float f32;
 		int s32;
-	} f_4c;
+	} positionX;
 	union { /* +0x050 */
 		float f32;
 		int s32;
-	} f_50;
+	} positionY;
 	union { /* +0x054 */
 		float f32;
 		int s32;
-	} f_54;
+	} positionZ;
 	unsigned char pad_58[0x4]; /* +0x058 */
 	union {                    /* +0x05c */
 		float f32;
@@ -53,39 +53,39 @@ typedef struct D3_OBJECT_VIEW_TL {
 	union {                    /* +0x06c */
 		float f32;
 		int s32;
-	} f_6c;
+	} transformOffsetX;
 	union { /* +0x070 */
 		float f32;
 		int s32;
-	} f_70;
+	} transformOffsetY;
 	union { /* +0x074 */
 		float f32;
 		int s32;
-	} f_74;
+	} transformOffsetZ;
 	union { /* +0x078 */
 		float f32;
 		int s32;
-	} f_78;
+	} positionOffsetX;
 	union { /* +0x07c */
 		float f32;
 		int s32;
-	} f_7c;
+	} positionOffsetY;
 	union { /* +0x080 */
 		float f32;
 		int s32;
-	} f_80;
+	} positionOffsetZ;
 	union { /* +0x084 */
 		float f32;
 		int s32;
-	} f_84;
+	} rotationX;
 	union { /* +0x088 */
 		float f32;
 		int s32;
-	} f_88;
+	} rotationY;
 	union { /* +0x08c */
 		float f32;
 		int s32;
-	} f_8c;
+	} rotationZ;
 	union { /* +0x090 */
 		float f32;
 		int s32;
@@ -129,11 +129,11 @@ typedef struct D3_OBJECT_VIEW_TL {
 		int s32;
 		void* vp;
 	} f_1d4;
-	float f_1d8; /* +0x1d8 */
-	float f_1dc; /* +0x1dc */
-	float f_1e0; /* +0x1e0 */
-	float f_1e4; /* +0x1e4 */
-	union {      /* +0x1e8 */
+	float lightVectorX; /* +0x1d8 */
+	float lightVectorY; /* +0x1dc */
+	float lightVectorZ; /* +0x1e0 */
+	float f_1e4;        /* +0x1e4 */
+	union {             /* +0x1e8 */
 		char* p;
 		int s32;
 		void* vp;

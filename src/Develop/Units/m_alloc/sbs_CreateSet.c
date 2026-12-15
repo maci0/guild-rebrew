@@ -22,7 +22,7 @@ int sbs_CreateSet(char* setName)
 	list = sbs_GetLastSet();
 	buf = m_alloc(0x40, str_sbs_AddVar);
 	if (list != 0) {
-		list->f_3c.p = buf;
+		list->next_set.p = buf;
 		if (buf == 0) {
 			return -1;
 		}
@@ -45,7 +45,7 @@ int sbs_CreateSet(char* setName)
 			add ecx, ebx
 			rep stosb
 		}
-		strncpy(list->f_3c.p, setName, 0x32);
+		strncpy(list->next_set.p, setName, 0x32);
 		sbs_BankCount++;
 		return 0;
 	}

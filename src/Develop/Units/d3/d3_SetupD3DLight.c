@@ -62,9 +62,9 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 	light.Ambient.a = 1.0f;
 	if (((D3_OBJECT_VIEW_TL*) e)->flags2.s32 == 7) {
 		light.Type = 3;
-		light.Direction.x = ((D3_OBJECT_VIEW_TL*) e)->f_1d8;
-		light.Direction.y = ((D3_OBJECT_VIEW_TL*) e)->f_1dc;
-		light.Direction.z = ((D3_OBJECT_VIEW_TL*) e)->f_1e0;
+		light.Direction.x = ((D3_OBJECT_VIEW_TL*) e)->lightVectorX;
+		light.Direction.y = ((D3_OBJECT_VIEW_TL*) e)->lightVectorY;
+		light.Direction.z = ((D3_OBJECT_VIEW_TL*) e)->lightVectorZ;
 		if (m7 != 0) {
 			D3DXVec3TransformNormalDispatch(&light.Direction, &light.Direction, m7);
 		}
@@ -79,9 +79,9 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 	}
 	else {
 		light.Type = 1;
-		light.Position.x = ((D3_OBJECT_VIEW_TL*) e)->f_1d8;
-		light.Position.y = ((D3_OBJECT_VIEW_TL*) e)->f_1dc;
-		light.Position.z = ((D3_OBJECT_VIEW_TL*) e)->f_1e0;
+		light.Position.x = ((D3_OBJECT_VIEW_TL*) e)->lightVectorX;
+		light.Position.y = ((D3_OBJECT_VIEW_TL*) e)->lightVectorY;
+		light.Position.z = ((D3_OBJECT_VIEW_TL*) e)->lightVectorZ;
 		if (m4 != 0) {
 			D3DXVec3TransformCoordDispatch(&light.Position, &light.Position, m4);
 		}

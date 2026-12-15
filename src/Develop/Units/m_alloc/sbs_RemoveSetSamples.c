@@ -1,10 +1,9 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-
 #include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
 SBS_SET_RECORD* sbs_FindSet(char* name);
 
 /* ADDRESS: GOLDTL 0x00424130 */
@@ -21,34 +20,37 @@ int sbs_RemoveSetSamples(char* set, char* name)
 	scope = sbs_FindSet(set);
 	if (scope != 0) {
 		if (name != 0) {
-			for (e = (SBS_SAMPLE_ENTRY*) scope->f_38.p; e != 0; e = (SBS_SAMPLE_ENTRY*) e->f_104) {
-				if (strcmp((char *) e, name) == 0) {
+			for (e = (SBS_SAMPLE_ENTRY*) scope->first_sample.p; e != 0; e = (SBS_SAMPLE_ENTRY*) e->next_sample) {
+				if (strcmp((char*) e, name) == 0) {
 					if (prev != 0) {
-						prev->f_104 = e->f_104;
-					} else {
-						scope->f_38.p = e->f_104;
+						prev->next_sample = e->next_sample;
 					}
-					scope->f_34 -= e->f_100;
-					*(int*) (sbs_BankManager + 0x34) -= e->f_100;
+					else {
+						scope->first_sample.p = e->next_sample;
+					}
+					scope->total_sample_file_bytes -= e->file_size_bytes;
+					*(int*) (sbs_BankManager + 0x34) -= e->file_size_bytes;
 					m_FreeTracked(e);
 					sbs_BankCount++;
 					break;
 				}
 				prev = e;
 			}
-		} else {
-			e = (SBS_SAMPLE_ENTRY*) scope->f_38.p;
+		}
+		else {
+			e = (SBS_SAMPLE_ENTRY*) scope->first_sample.p;
 			while (e != 0) {
-				next = e->f_104;
-				scope->f_34 -= e->f_100;
-				*(int*) (sbs_BankManager + 0x34) -= e->f_100;
+				next = e->next_sample;
+				scope->total_sample_file_bytes -= e->file_size_bytes;
+				*(int*) (sbs_BankManager + 0x34) -= e->file_size_bytes;
 				m_FreeTracked(e);
 				sbs_BankCount++;
 				e = next;
 			}
-			scope->f_38.p = 0;
+			scope->first_sample.p = 0;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

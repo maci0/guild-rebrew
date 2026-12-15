@@ -280,14 +280,15 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						vfs_ReadDword(stream, object + 0x8c);
 					}
 					else {
-						((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0x3f800000;
+						((D3_OBJECT_VIEW_TL*) object)->rotationZ.s32 = 0x3f800000;
 					}
-					((D3_OBJECT_VIEW_TL*) object)->lightRange.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_84.s32;
-					((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_88.s32;
-					((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_8c.s32;
-					((D3_OBJECT_VIEW_TL*) object)->f_84.s32 = 0;
-					((D3_OBJECT_VIEW_TL*) object)->f_88.s32 = 0;
-					((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0;
+					((D3_OBJECT_VIEW_TL*) object)->lightRange.s32 = ((D3_OBJECT_VIEW_TL*) object)->rotationX.s32;
+					((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32 = ((D3_OBJECT_VIEW_TL*) object)->rotationY.s32;
+					((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32 =
+						((D3_OBJECT_VIEW_TL*) object)->rotationZ.s32;
+					((D3_OBJECT_VIEW_TL*) object)->rotationX.s32 = 0;
+					((D3_OBJECT_VIEW_TL*) object)->rotationY.s32 = 0;
+					((D3_OBJECT_VIEW_TL*) object)->rotationZ.s32 = 0;
 					vfs_ReadVec3(stream, object + 0x5c);
 					vfs_ReadVec3(stream, object + 0x4c);
 					if (version >= 0x3a6c00a1u) {
@@ -315,9 +316,12 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 								((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) =
 								((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) = ((D3_OBJECT_VIEW_TL*) object)->f_4c.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) = ((D3_OBJECT_VIEW_TL*) object)->f_50.s32;
-							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) = ((D3_OBJECT_VIEW_TL*) object)->f_54.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) =
+								((D3_OBJECT_VIEW_TL*) object)->positionX.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) =
+								((D3_OBJECT_VIEW_TL*) object)->positionY.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) =
+								((D3_OBJECT_VIEW_TL*) object)->positionZ.s32;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) =
 								((D3_OBJECT_VIEW_TL*) object)->lightColorRed.s32;
 							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) =

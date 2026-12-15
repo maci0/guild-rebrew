@@ -32,19 +32,19 @@ char* d3_CreateMapTableTowerMarker(float tx, float tz)
 		double dz;
 		double pz;
 
-		dx = q->f_4c.f32 - p->f_4c.f32;
-		dz = q->f_54.f32 - p->f_54.f32;
+		dx = q->positionX.f32 - p->positionX.f32;
+		dz = q->positionZ.f32 - p->positionZ.f32;
 		v.x = 0.0f;
 		v.y = 0.0f;
 		v.z = 0.0f;
 		v.w = 0.0f;
-		v.x = p->f_4c.f32;
-		v.y = p->f_50.f32;
-		pz = p->f_54.f32;
+		v.x = p->positionX.f32;
+		v.y = p->positionY.f32;
+		pz = p->positionZ.f32;
 		v.x = (v.x + tx * (1.0f / 700.0f) * dx);
 		v.z = (tz * (1.0f / 750.0f) * dz + pz);
 	}
-	r = d3_CreateSceneModelObject(0, &v, ((char *) p) + 0x84, "sp_STADTTURM");
+	r = d3_CreateSceneModelObject(0, &v, ((char*) p) + 0x84, "sp_STADTTURM");
 	r[0x215] |= 1;
 	((D3_OBJECT_VIEW_TL*) r)->art_kopie = 4;
 	r[0x216] = (r[0x216] & 0xfd) | 1;

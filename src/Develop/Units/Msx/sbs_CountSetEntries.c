@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
 SBS_SET_RECORD* sbs_FindSet(char*);
 
@@ -13,7 +14,8 @@ int sbs_CountSetEntries(char* setName)
 	if (setName != 0) {
 		setRecord = sbs_FindSet(setName);
 		if (setRecord != 0) {
-			for (currentNode = setRecord->f_38.p; currentNode != 0; currentNode = *(char**) (currentNode + 0x104)) {
+			for (currentNode = setRecord->first_sample.p; currentNode != 0;
+				 currentNode = ((SBS_SAMPLE_ENTRY*) currentNode)->next_sample) {
 				entryCount++;
 			}
 		}

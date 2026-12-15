@@ -5,9 +5,9 @@
 #pragma pack(push, 1)
 /* SIZE 0x108 */
 typedef struct SBS_SAMPLE_ENTRY {
-    unsigned char pad_0[0x100]; /* +0x000 */
-    int f_100; /* +0x100 */
-    char *f_104; /* +0x104 */
+	unsigned char pad_0[0x100]; /* +0x000 */
+	int file_size_bytes;        /* +0x100 */
+	char* next_sample;          /* +0x104 */
 } SBS_SAMPLE_ENTRY;
 #pragma pack(pop)
 

@@ -5,16 +5,16 @@
 #pragma pack(push, 1)
 /* SIZE 0x40 */
 typedef struct SBS_SET_RECORD {
-    unsigned char pad_0[0x34]; /* +0x000 */
-    int f_34; /* +0x034 */
-    union { /* +0x038 */
-        char *p;
-        void *vp;
-    } f_38;
-    union { /* +0x03c */
-        char *p;
-        void *vp;
-    } f_3c;
+	unsigned char pad_0[0x34];   /* +0x000 */
+	int total_sample_file_bytes; /* +0x034 */
+	union {                      /* +0x038 */
+		char* p;
+		void* vp;
+	} first_sample;
+	union { /* +0x03c */
+		char* p;
+		void* vp;
+	} next_set;
 } SBS_SET_RECORD;
 #pragma pack(pop)
 

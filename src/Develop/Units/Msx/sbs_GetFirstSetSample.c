@@ -14,7 +14,7 @@ char* sbs_GetFirstSetSample(char* setName, char* outputBuffer, int bufferSize)
 	if (sbs_BankManager != 0) {
 		setRecord = sbs_FindSet(setName);
 		if (setRecord != 0) {
-			sampleEntry = setRecord->f_38.p;
+			sampleEntry = setRecord->first_sample.p;
 			if (sampleEntry != 0) {
 				strncpy(outputBuffer, sampleEntry, bufferSize);
 				firstSample = sampleEntry;

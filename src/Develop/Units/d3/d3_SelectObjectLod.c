@@ -1,12 +1,12 @@
-#include <math.h>
-#include <stdlib.h>
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_camera.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/client_types.h"
+
+#include <math.h>
+#include <stdlib.h>
 extern float flt_0_0;
 extern float d3_InvViewportZFar;
 
@@ -14,59 +14,62 @@ extern float d3_InvViewportZFar;
 /* ADDRESS: GOLD 0x0043a000 */
 char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 {
-    int count;
-    char* page;
-    char* model;
+	int count;
+	char* page;
+	char* model;
 
-    page = 0;
-    model = object->f_1ec.p;
-    if (model != 0 && *(unsigned char*) (model + 0x96c) > 0) {
-        if ((object->f_213.u8 & 0x30) == 0 && d3_ActiveCamera != 0) {
-            struct {
-                float x;
-                float y;
-                float z;
-                float w;
-            } delta;
-            float fn;
-            float level;
-            int index;
+	page = 0;
+	model = object->f_1ec.p;
+	if (model != 0 && *(unsigned char*) (model + 0x96c) > 0) {
+		if ((object->f_213.u8 & 0x30) == 0 && d3_ActiveCamera != 0) {
+			struct {
+				float x;
+				float y;
+				float z;
+				float w;
+			} delta;
+			float fn;
+			float level;
+			int index;
 
-            delta.x = *(float*) (((char*) object) + 0x4c);
-            delta.y = *(float*) (((char*) object) + 0x50);
-            delta.z = *(float*) (((char*) object) + 0x54);
-            delta.x -= *(float*) (d3_ActiveCamera + 0x4c);
-            delta.y -= *(float*) (d3_ActiveCamera + 0x50);
-            delta.z -= *(float*) (d3_ActiveCamera + 0x54);
-            count = *(unsigned char*) (object->f_1ec.p + 0x96c);
-            fn = (float) count;
-            level = (float) sqrt(delta.z * delta.z + delta.y * delta.y + delta.x * delta.x);
-            level *= fn;
-            level *= d3_InvViewportZFar;
-            index = (int) level;
-            if (index >= count) {
-                level = fn - 1.0f;
-            } else if (level < flt_0_0) {
-                level = flt_0_0;
-            }
-            index = (int) level;
-            page = model + 0xf4 + index * 0x198;
-        } else {
-            int selected;
-            int index;
+			delta.x = *(float*) (((char*) object) + 0x4c);
+			delta.y = *(float*) (((char*) object) + 0x50);
+			delta.z = *(float*) (((char*) object) + 0x54);
+			delta.x -= *(float*) (d3_ActiveCamera + 0x4c);
+			delta.y -= *(float*) (d3_ActiveCamera + 0x50);
+			delta.z -= *(float*) (d3_ActiveCamera + 0x54);
+			count = *(unsigned char*) (object->f_1ec.p + 0x96c);
+			fn = (float) count;
+			level = (float) sqrt(delta.z * delta.z + delta.y * delta.y + delta.x * delta.x);
+			level *= fn;
+			level *= d3_InvViewportZFar;
+			index = (int) level;
+			if (index >= count) {
+				level = fn - 1.0f;
+			}
+			else if (level < flt_0_0) {
+				level = flt_0_0;
+			}
+			index = (int) level;
+			page = model + 0xf4 + index * 0x198;
+		}
+		else {
+			int selected;
+			int index;
 
-            selected = ((object->f_213.u8 >> 4) & 3) - 1;
-            index = __max(0, __min(*(unsigned char*) (model + 0x96c) - 1, selected));
-            page = model + 0xf4 + index * 0x198;
-        }
-        if (*(int*) (page + 8) == 0 || *(int*) (page + 0xc) == 0) {
-            page = 0;
-        } else if (page != object->f_1cc.p || d3_LightingUpdatePending) {
-            object->f_210.c |= 0x40;
-            return page;
-        }
-    }
-    return page;
+			selected = ((object->f_213.u8 >> 4) & 3) - 1;
+			index = __max(0, __min(*(unsigned char*) (model + 0x96c) - 1, selected));
+			page = model + 0xf4 + index * 0x198;
+		}
+		if (*(int*) (page + 8) == 0 || *(int*) (page + 0xc) == 0) {
+			page = 0;
+		}
+		else if (page != object->f_1cc.p || d3_LightingUpdatePending) {
+			object->f_210.c |= 0x40;
+			return page;
+		}
+	}
+	return page;
 }
 #else
 /* ADDRESS: GOLDTL 0x004382e0 */
@@ -94,9 +97,9 @@ int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 			float dist;
 			int idx;
 
-			vec.x = obj->f_4c.f32;
-			vec.y = obj->f_50.f32;
-			vec.z = obj->f_54.f32;
+			vec.x = obj->positionX.f32;
+			vec.y = obj->positionY.f32;
+			vec.z = obj->positionZ.f32;
 			vec.x -= *(float*) (d3_ActiveCamera + 0x4c);
 			vec.y -= *(float*) (d3_ActiveCamera + 0x50);
 			vec.z -= *(float*) (d3_ActiveCamera + 0x54);

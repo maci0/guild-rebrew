@@ -906,6 +906,21 @@ seed_params = [
 "0x90" = "lightRange"
 "0x94" = "lightIntensity"
 "0x98" = "lightAttenuationScale"
+"0x4c" = "positionX"
+"0x50" = "positionY"
+"0x54" = "positionZ"
+"0x6c" = "transformOffsetX"
+"0x70" = "transformOffsetY"
+"0x74" = "transformOffsetZ"
+"0x78" = "positionOffsetX"
+"0x7c" = "positionOffsetY"
+"0x80" = "positionOffsetZ"
+"0x84" = "rotationX"
+"0x88" = "rotationY"
+"0x8c" = "rotationZ"
+"0x1d8" = "lightVectorX"
+"0x1dc" = "lightVectorY"
+"0x1e0" = "lightVectorZ"
 
 [[records.d3_object_tl.name_sources]]
 header = "src/Develop/Units/d3/d3_object.h"
@@ -953,6 +968,9 @@ seed_params = [
 "0x1f4" = "d3_object_gold"
 "0x1f8" = "d3_object_gold"
 "0x1fc" = "d3_object_gold"
+
+[records.d3_object_gold.field_names]
+"0x88" = "rotationY"
 
 [records.d3_projectile_entry]
 access_views = true
@@ -1828,6 +1846,11 @@ seed_locals = ["sbs_LoadSampleBanks:node", "sbs_CreateSet:buf"]
 "0x3c" = "sbs_set_record"
 "0x38" = "sbs_sample_entry"
 
+[records.sbs_set_record.field_names]
+"0x34" = "total_sample_file_bytes"
+"0x38" = "first_sample"
+"0x3c" = "next_set"
+
 [records.sbs_sample_entry]
 struct_name = "SBS_SAMPLE_ENTRY"
 header = "src/Develop/Units/Msx/sbs_sample_entry.h"
@@ -1837,6 +1860,10 @@ producer_functions = ["sbs_FindSetSample", "sbs_GetFirstSetSample", "sbs_GetLast
 seed_locals = ["sbs_AddSampleToSet:p"]
 [records.sbs_sample_entry.field_records]
 "0x104" = "sbs_sample_entry"
+
+[records.sbs_sample_entry.field_names]
+"0x100" = "file_size_bytes"
+"0x104" = "next_sample"
 
 [records.ch_character_record]
 access_views = true
