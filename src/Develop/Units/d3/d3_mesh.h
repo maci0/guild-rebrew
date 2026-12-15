@@ -32,8 +32,8 @@ typedef struct D3_MESH {
 	char* f_264;                 /* +0x264 */
 	char* f_268;                 /* +0x268 */
 	unsigned char pad_26c[0x10]; /* +0x26c */
-	char* f_27c;                 /* +0x27c */
-	char* f_280;                 /* +0x280 */
+	char* vertexPositions;       /* +0x27c */
+	char* triangleIndices;       /* +0x280 */
 	void* f_284;                 /* +0x284 */
 	void* f_288;                 /* +0x288 */
 	void* f_28c;                 /* +0x28c */
@@ -42,7 +42,7 @@ typedef struct D3_MESH {
 	void* f_298;                 /* +0x298 */
 	void* f_29c;                 /* +0x29c */
 	char f_2a0;                  /* +0x2a0 */
-	unsigned char f_2a1;         /* +0x2a1 */
+	unsigned char flags;         /* +0x2a1 */
 	unsigned char pad_2a2[0x2];  /* +0x2a2 */
 } D3_MESH;
 #pragma pack(pop)

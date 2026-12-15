@@ -2331,249 +2331,250 @@ int ls_LoadTownData(void* file)
 {
 	int count;
 	extern unsigned char g_city_records[];
-	int ptr;
-	int ptr2;
-	void* ctx;
+	int building_slot_cursor;
+	int town_record_cursor;
+	void* stream_context;
 #if defined(REBREW_SERVERDE)
-	char* inner;
-	int i;
+	char* record_cursor;
+	int record_index;
 #endif
 
-	ctx = (void*) file;
+	stream_context = (void*) file;
 	count = 0x3e;
 	if (ls_FileVersion >= 0x10048) {
-		if (!ls_ReadVfsDataChecked(&count, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(&count, 4, 1, stream_context)) {
 			return 0;
 		}
 	}
 
-	for (ptr = (int) g_entity_end + 8; ptr < (int) g_entity_end + 0xd4d8; ptr += 0x2a90) {
+	for (building_slot_cursor = (int) g_entity_end + 8; building_slot_cursor < (int) g_entity_end + 0xd4d8;
+		 building_slot_cursor += 0x2a90) {
 #if !defined(REBREW_SERVERDE)
-		char* inner;
-		int i;
+		char* record_cursor;
+		int record_index;
 #endif
-		char* hdr = (char*) (ptr - 8);
-		if (!ls_ReadVfsDataChecked(hdr, 4, 1, ctx)) {
+		char* building_slot_header = (char*) (building_slot_cursor - 8);
+		if (!ls_ReadVfsDataChecked(building_slot_header, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(hdr + 4, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(building_slot_header + 4, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(hdr + 8, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(building_slot_header + 8, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(hdr + 0xc, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(building_slot_header + 0xc, 4, 1, stream_context)) {
 			return 0;
 		}
 
-		i = 0;
+		record_index = 0;
 		if (count > 0) {
-			inner = (char*) (ptr + 0x10);
+			record_cursor = (char*) (building_slot_cursor + 0x10);
 			do {
-				char* r = inner - 8;
-				if (!ls_ReadVfsDataChecked(r, 2, 1, ctx)) {
+				char* building_record = record_cursor - 8;
+				if (!ls_ReadVfsDataChecked(building_record, 2, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 4, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 4, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 8, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 8, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0xc, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0xc, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x20, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x20, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x24, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x24, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x30, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x30, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x34, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x34, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x38, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x38, 4, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x3c, 2, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x3c, 2, 1, stream_context)) {
 					return 0;
 				}
-				if (!ls_ReadVfsDataChecked(r + 0x2c, 4, 1, ctx)) {
+				if (!ls_ReadVfsDataChecked(building_record + 0x2c, 4, 1, stream_context)) {
 					return 0;
 				}
-				i++;
-				inner += 0x80;
-			} while (i < count);
+				record_index++;
+				record_cursor += 0x80;
+			} while (record_index < count);
 		}
 	}
 
-	ptr2 = (int) g_city_records + 0x48;
-	while (ptr2 < (int) g_city_records + 0xc18) {
+	town_record_cursor = (int) g_city_records + 0x48;
+	while (town_record_cursor < (int) g_city_records + 0xc18) {
 #if defined(REBREW_SERVERDE)
-		char* q = (char*) (ptr2 - 8);
-		char* b = (char*) (ptr2 - 0x48);
+		char* town_record_prefix = (char*) (town_record_cursor - 8);
+		char* town_record_base = (char*) (town_record_cursor - 0x48);
 #else
-		char* q = (char*) (ptr2 - 8);
-		char* b = (char*) (ptr2 - 0x48);
-		char* inner;
-		int i;
+		char* town_record_prefix = (char*) (town_record_cursor - 8);
+		char* town_record_base = (char*) (town_record_cursor - 0x48);
+		char* record_cursor;
+		int record_index;
 #endif
 
-		if (!ls_ReadVfsDataChecked(q - 0x40, 0x20, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix - 0x40, 0x20, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q, 8, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix, 8, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 8, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 8, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 0xc, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 0xc, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 0x10, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x10, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 0x14, 2, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x14, 2, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 0x18, 8, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x18, 8, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 0x20, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x20, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(q + 0x21, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_prefix + 0x21, 1, 1, stream_context)) {
 			return 0;
 		}
 
 #if defined(REBREW_SERVERDE)
-		i = 0;
-		inner = (char*) (ptr2 + 0x1c);
+		record_index = 0;
+		record_cursor = (char*) (town_record_cursor + 0x1c);
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 8, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 8, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner += 8;
-		} while (i < 10);
+			record_index++;
+			record_cursor += 8;
+		} while (record_index < 10);
 #else
-		inner = (char*) (ptr2 + 0x1c);
-		for (i = 0; i < 10; i++, inner += 8) {
-			if (!ls_ReadVfsDataChecked(inner, 8, 1, ctx)) {
+		record_cursor = (char*) (town_record_cursor + 0x1c);
+		for (record_index = 0; record_index < 10; record_index++, record_cursor += 8) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 8, 1, stream_context)) {
 				return 0;
 			}
 		}
 #endif
 
-		i = 0;
-		inner = b + 0xb4;
+		record_index = 0;
+		record_cursor = town_record_base + 0xb4;
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 8, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 8, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner += 8;
-		} while (i < 10);
+			record_index++;
+			record_cursor += 8;
+		} while (record_index < 10);
 
-		if (!ls_ReadVfsDataChecked(b + 0x104, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x104, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(b + 0x105, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x105, 1, 1, stream_context)) {
 			return 0;
 		}
 
-		i = 0;
-		inner = b + 0x108;
+		record_index = 0;
+		record_cursor = town_record_base + 0x108;
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 4, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 4, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner += 4;
-		} while (i < 4);
+			record_index++;
+			record_cursor += 4;
+		} while (record_index < 4);
 
-		i = 0;
-		inner = b + 0x118;
+		record_index = 0;
+		record_cursor = town_record_base + 0x118;
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 4, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 4, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner += 4;
-		} while (i < 4);
+			record_index++;
+			record_cursor += 4;
+		} while (record_index < 4);
 
-		if (!ls_ReadVfsDataChecked(b + 0x128, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x128, 4, 1, stream_context)) {
 			return 0;
 		}
 
-		i = 0;
-		inner = b + 0x12c;
+		record_index = 0;
+		record_cursor = town_record_base + 0x12c;
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 1, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 1, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner++;
-		} while (i < 0xb);
+			record_index++;
+			record_cursor++;
+		} while (record_index < 0xb);
 
-		if (!ls_ReadVfsDataChecked(b + 0x137, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x137, 1, 1, stream_context)) {
 			return 0;
 		}
 
-		i = 0;
-		inner = b + 0x138;
+		record_index = 0;
+		record_cursor = town_record_base + 0x138;
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 1, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 1, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner++;
-		} while (i < 7);
+			record_index++;
+			record_cursor++;
+		} while (record_index < 7);
 
-		if (!ls_ReadVfsDataChecked(b + 0x13f, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x13f, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(b + 0x140, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x140, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(b + 0x141, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x141, 1, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(b + 0x142, 1, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x142, 1, 1, stream_context)) {
 			return 0;
 		}
 
-		i = 0;
-		inner = b + 0x144;
+		record_index = 0;
+		record_cursor = town_record_base + 0x144;
 		do {
-			if (!ls_ReadVfsDataChecked(inner, 0x12, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 0x12, 1, stream_context)) {
 				return 0;
 			}
-			i++;
-			inner += 0x12;
-		} while (i < 8);
+			record_index++;
+			record_cursor += 0x12;
+		} while (record_index < 8);
 
-		if (!ls_ReadVfsDataChecked(b + 0x1d4, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x1d4, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(b + 0x1d8, 4, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x1d8, 4, 1, stream_context)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(b + 0x1dc, 0xd0, 1, ctx)) {
+		if (!ls_ReadVfsDataChecked(town_record_base + 0x1dc, 0xd0, 1, stream_context)) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10037) {
-			if (!ls_ReadVfsDataChecked(b + 0x2ec, 8, 1, ctx)) {
+			if (!ls_ReadVfsDataChecked(town_record_base + 0x2ec, 8, 1, stream_context)) {
 				return 0;
 			}
 		}
 
-		ptr2 += 0x2f4;
+		town_record_cursor += 0x2f4;
 	}
 
 	return 1;

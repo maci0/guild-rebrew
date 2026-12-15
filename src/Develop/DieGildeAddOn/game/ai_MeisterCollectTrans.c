@@ -59,7 +59,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 	int type;
 	int id;
 	int t;
-	unsigned short v3;
+	unsigned short object_type_id;
 	int flags;
 	unsigned short tailWord;
 	int missing;
@@ -76,11 +76,12 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 		slot = (char*) lpObjekteINST;
 		iter = 0x5008;
 		do {
-			v3 = *(unsigned short*) slot;
-			if (v3 != 0 && *(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) v3])) == 0x1d &&
+			object_type_id = *(unsigned short*) slot;
+			if (object_type_id != 0 &&
+				*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) object_type_id])) == 0x1d &&
 				*(int*) (slot + 0x1c) == *(int*) (e->home_building.p + 1)) {
 				count++;
-				if (v3 == 0x136) {
+				if (object_type_id == 0x136) {
 					n136++;
 				}
 				u = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (e->home_building.p + 1));

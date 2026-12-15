@@ -44,7 +44,7 @@ void ai_ScheduleLevelTraining(void)
 	int candidateCount;
 	ENTITY_SLOT* e0;
 	int i;
-	int v28;
+	int raw_wealth;
 	int v29;
 	unsigned char* rec;
 	unsigned char* e1;
@@ -52,11 +52,11 @@ void ai_ScheduleLevelTraining(void)
 	unsigned char* best;
 	int* slot;
 	int* ap;
-	int v6;
-	int v7;
-	int v8;
-	int stat;
-	int arg;
+	int record_range_stat_id;
+	int related_entity_wealth_score;
+	int related_entity_range_stat_id;
+	int selected_wealth_score;
+	int selected_range_stat_id;
 	int fn;
 	char* fp;
 
@@ -111,39 +111,42 @@ void ai_ScheduleLevelTraining(void)
 				}
 				if (!v29 && candidateCount) {
 					rec -= 2;
-					v6 = gm_MapEntityStatRange(rec[0x164]);
-					v28 = gm_CalcPersonWealth(*(unsigned short*) rec);
-					v29 = ((float) v28 * flt_0_015);
-					v8 = gm_MapEntityStatRange(e0->age.u8);
-					v28 = gm_CalcPersonWealth(e0->entity_index.u16);
-					v7 = ((float) v28 * flt_0_015);
-					if (v6 && !v8) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
+					record_range_stat_id = gm_MapEntityStatRange(rec[0x164]);
+					raw_wealth = gm_CalcPersonWealth(*(unsigned short*) rec);
+					v29 = ((float) raw_wealth * flt_0_015);
+					related_entity_range_stat_id = gm_MapEntityStatRange(e0->age.u8);
+					raw_wealth = gm_CalcPersonWealth(e0->entity_index.u16);
+					related_entity_wealth_score = ((float) raw_wealth * flt_0_015);
+					if (record_range_stat_id &&
+						!related_entity_range_stat_id) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
 						chosen = rec;
-						stat = v29;
-						arg = v6;
+						selected_wealth_score = v29;
+						selected_range_stat_id = record_range_stat_id;
 					}
-					else if (!v6 && v8) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
+					else if (
+						!record_range_stat_id && related_entity_range_stat_id
+					) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
 						chosen = (unsigned char*) e0;
-						stat = v7;
-						arg = v8;
+						selected_wealth_score = related_entity_wealth_score;
+						selected_range_stat_id = related_entity_range_stat_id;
 					}
 					else if (rec[2] == 5) {
 						chosen = rec;
-						stat = v29;
-						arg = v6;
+						selected_wealth_score = v29;
+						selected_range_stat_id = record_range_stat_id;
 					}
 					else if (e0->entity_state.u8 != 5 && !rec[9]) {
 						chosen = rec;
-						stat = v29;
-						arg = v6;
+						selected_wealth_score = v29;
+						selected_range_stat_id = record_range_stat_id;
 					}
 					else {
 						chosen = (unsigned char*) e0;
-						stat = v7;
-						arg = v8;
+						selected_wealth_score = related_entity_wealth_score;
+						selected_range_stat_id = related_entity_range_stat_id;
 					}
-					if (stat <= 0x320) {
-						stat = 0x320;
+					if (selected_wealth_score <= 0x320) {
+						selected_wealth_score = 0x320;
 					}
 					best = cand[0];
 					flags[*(unsigned short*) best] = 1;
@@ -163,8 +166,8 @@ void ai_ScheduleLevelTraining(void)
 					msg.candidate_entity_id = *(int*) (best + 4);
 					msg.fc = -1;
 					msg.selected_entity_id = *(int*) (chosen + 4);
-					msg.range_stat_id = gm_GetRangeStatId(arg, 1);
-					msg.wealth_score = stat;
+					msg.range_stat_id = gm_GetRangeStatId(selected_range_stat_id, 1);
+					msg.wealth_score = selected_wealth_score;
 					cm_SendCopyEntityData(&msg);
 					rec += 2;
 				}
