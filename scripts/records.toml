@@ -1258,7 +1258,11 @@ seed_params = [
 
 [records.d3_floor_spec.field_names]
 "0x40" = "height_map_data"
+"0x44" = "water_height_map_data"
 "0x88" = "texture_map_data"
+"0x8c" = "light_offset_data"
+"0x90" = "horizontal_cell_size"
+"0x94" = "height_unit_scale"
 "0x98" = "water_record_count"
 "0x9c" = "grid_size"
 "0xa0" = "water_records"
@@ -1850,6 +1854,14 @@ header = "src/Develop/Units/m_alloc/d2_bmp_info_header.h"
 include = "Develop/Units/m_alloc/d2_bmp_info_header.h"
 stride = 0x28
 seed_locals = ["d2_ReadBmp24Pixels:hdr"]
+
+[records.d2_bmp_info_header.field_names]
+"0x4" = "width"
+"0x8" = "height"
+"0xc" = "planes"
+"0xe" = "bits_per_pixel"
+"0x10" = "compression"
+"0x20" = "colors_used"
 
 [records.cm_cutscene_header]
 struct_name = "CM_CUTSCENE_HEADER"

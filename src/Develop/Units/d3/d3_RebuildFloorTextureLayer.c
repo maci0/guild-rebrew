@@ -70,8 +70,8 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	char* dst;
 	char* name;
 	int count;
-	char* p48;
-	int* v6;
+	char* texture_basename_or_layer_cursor;
+	int* floor_patch;
 	char* raw;
 	char path[256];
 	char msg[256];
@@ -80,19 +80,19 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	int maxv;
 	int value;
 
-	v6 = m_alloc(0x1c78, (char*) 0x5fbcf0);
-	raw = (char*) v6;
+	floor_patch = m_alloc(0x1c78, (char*) 0x5fbcf0);
+	raw = (char*) floor_patch;
 	strcpy(raw + 0x19e4, (char*) floorSpec);
-	p48 = ((char*) floorSpec) + 0x48;
-	strcpy(raw + 0x1a24, p48);
+	texture_basename_or_layer_cursor = ((char*) floorSpec) + 0x48;
+	strcpy(raw + 0x1a24, texture_basename_or_layer_cursor);
 	*(unsigned char*) (raw + 0x1c71) =
 		(*(unsigned char*) (raw + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^ *(unsigned char*) (raw + 0x1c71);
 	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
-		*v6 = floorSpec->grid_size;
-		dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fbce0);
-		v6[4] = (int) dst;
+		*floor_patch = floorSpec->grid_size;
+		dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbce0);
+		floor_patch[4] = (int) dst;
 		name = (char*) floorSpec->height_map_data;
-		count = *v6 * *v6;
+		count = *floor_patch * *floor_patch;
 		memcpy(dst, name, count);
 	}
 	else {
@@ -107,23 +107,23 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		strcat(path, (char*) floorSpec);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
-			*v6 = width;
+			*floor_patch = width;
 			dst = (char*) m_alloc(width * width, (char*) 0x5fbce0);
-			v6[4] = (int) dst;
+			floor_patch[4] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
 		else {
 			sprintf(msg, (char*) 0x5fbc90, path);
 		}
 	}
-	v6[2] = (*v6 * *v6 - 1) | (*v6 - 1);
-	v6[3] = *v6 - 1;
+	floor_patch[2] = (*floor_patch * *floor_patch - 1) | (*floor_patch - 1);
+	floor_patch[3] = *floor_patch - 1;
 	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
-		if (floorSpec->f_44 && floorSpec->grid_size > 0) {
-			dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fba70);
-			v6[6] = (int) dst;
-			name = (char*) floorSpec->f_44;
-			count = *v6 * *v6;
+		if (floorSpec->water_height_map_data && floorSpec->grid_size > 0) {
+			dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fba70);
+			floor_patch[6] = (int) dst;
+			name = (char*) floorSpec->water_height_map_data;
+			count = *floor_patch * *floor_patch;
 			memcpy(dst, name, count);
 		}
 		else {
@@ -135,9 +135,9 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			}
 			strcat(path, (char*) floorSpec);
 			strcat(path, "_h.bmp");
-			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
-				dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fba70);
-				v6[6] = (int) dst;
+			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
+				dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fba70);
+				floor_patch[6] = (int) dst;
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			}
 			else {
@@ -147,16 +147,16 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		*(unsigned char*) (raw + 0x1c6d) = floorSpec->water_record_count.u8;
 		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158;
 		dst = (char*) m_alloc(count, (char*) 0x5fbc2c);
-		v6[0x678] = (int) dst;
+		floor_patch[0x678] = (int) dst;
 		name = (char*) floorSpec->water_records;
 		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158;
 		memcpy(dst, name, count);
 	}
 	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
-		dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
-		v6[5] = (int) dst;
+		dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbc1c);
+		floor_patch[5] = (int) dst;
 		name = (char*) floorSpec->texture_map_data;
-		count = *v6 * *v6;
+		count = *floor_patch * *floor_patch;
 		memcpy(dst, name, count);
 	}
 	else {
@@ -166,11 +166,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 				path[j] = prefix[j];
 			} while (prefix[j++]);
 		}
-		strcat(path, p48);
+		strcat(path, texture_basename_or_layer_cursor);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
-			dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
-			v6[5] = (int) dst;
+		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
+			dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbc1c);
+			floor_patch[5] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
 		else {
@@ -179,51 +179,51 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	}
 
 	width = 0;
-	if (floorSpec->f_8c != width && floorSpec->grid_size > width) {
-		dst = (char*) m_alloc(*v6 * *v6 * 4, (char*) 0x5fbb24);
-		v6[8] = (int) dst;
-		name = (char*) floorSpec->f_8c;
-		count = *v6 * *v6 * 4;
+	if (floorSpec->light_offset_data != width && floorSpec->grid_size > width) {
+		dst = (char*) m_alloc(*floor_patch * *floor_patch * 4, (char*) 0x5fbb24);
+		floor_patch[8] = (int) dst;
+		name = (char*) floorSpec->light_offset_data;
+		count = *floor_patch * *floor_patch * 4;
 		memcpy(dst, name, count);
 	}
-	if (v6[5] == width || v6[4] == width) {
-		d3_DestroyFloor((char*) v6);
+	if (floor_patch[5] == width || floor_patch[4] == width) {
+		d3_DestroyFloor((char*) floor_patch);
 		return 0;
 	}
-	*(float*) (raw + 0x90) = (float) (-*v6) * floorSpec->f_90 * 0.5f;
-	v6[1] = *v6 / 8;
-	*(float*) (raw + 0x94) = floorSpec->f_94 * *(float*) 0x5ebae4;
-	*(float*) (raw + 0x98) = (float) *v6 * floorSpec->f_90 * 0.5f;
-	*(float*) (raw + 0xa0) = floorSpec->f_90;
+	*(float*) (raw + 0x90) = (float) (-*floor_patch) * floorSpec->horizontal_cell_size * 0.5f;
+	floor_patch[1] = *floor_patch / 8;
+	*(float*) (raw + 0x94) = floorSpec->height_unit_scale * *(float*) 0x5ebae4;
+	*(float*) (raw + 0x98) = (float) *floor_patch * floorSpec->horizontal_cell_size * 0.5f;
+	*(float*) (raw + 0xa0) = floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0xa4) = width;
 	*(int*) (raw + 0xa8) = width;
 	*(int*) (raw + 0xb0) = width;
 	*(int*) (raw + 0xb4) = width;
-	*(float*) (raw + 0xb8) = -floorSpec->f_90;
+	*(float*) (raw + 0xb8) = -floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0xc0) = width;
 	*(unsigned char*) (raw + 0x1c70) &= 0xe1;
 	*(int*) (raw + 0xc8) = width;
-	*(float*) (raw + 0xc4) = floorSpec->f_94;
+	*(float*) (raw + 0xc4) = floorSpec->height_unit_scale;
 	*(float*) (raw + 0x1c64) = 20.0f;
 	*(float*) (raw + 0x1c68) = 40.0f;
-	p48 = raw + 0x1a64;
+	texture_basename_or_layer_cursor = raw + 0x1a64;
 	name = ((char*) floorSpec) + 0xa4;
 	count = 8;
 	do {
-		*p48 = *(char*) 0x631090;
+		*texture_basename_or_layer_cursor = *(char*) 0x631090;
 		if (name && *name) {
-			d3_LoadFloorTextureMipmaps((char*) v6, name, -1);
+			d3_LoadFloorTextureMipmaps((char*) floor_patch, name, -1);
 		}
-		p48 += 0x40;
+		texture_basename_or_layer_cursor += 0x40;
 		name += 0x40;
 	} while (--count);
-	count = *v6 * *v6;
+	count = *floor_patch * *floor_patch;
 	width = 0;
 	minv = 0xff;
 	maxv = 0;
 	if (count > 0) {
 		do {
-			value = *(unsigned char*) (v6[5] + width);
+			value = *(unsigned char*) (floor_patch[5] + width);
 			if (maxv <= value) {
 				maxv = value;
 			}
@@ -236,12 +236,12 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	value = 0;
 	if (count > 0) {
 		do {
-			*(char*) (v6[5] + value) = *(char*) (v6[5] + value) - (char) minv;
+			*(char*) (floor_patch[5] + value) = *(char*) (floor_patch[5] + value) - (char) minv;
 			value++;
-		} while (value < *v6 * *v6);
+		} while (value < *floor_patch * *floor_patch);
 	}
-	d3_InitializeFloorGrid((char*) v6);
-	return v6;
+	d3_InitializeFloorGrid((char*) floor_patch);
+	return floor_patch;
 }
 
 /* Inferred Gold layout: eight projected floor-chunk box corners. */

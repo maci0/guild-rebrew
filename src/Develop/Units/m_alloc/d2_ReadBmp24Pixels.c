@@ -1,12 +1,13 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/d2_bmp_info_header.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+
 #if defined(REBREW_GOLD)
-#define BMP_OPEN fopen
+#define BMP_OPEN(path, mode) fopen(path, mode)
 #else
-#define BMP_OPEN _wfopen
+#define BMP_OPEN(path, mode) _wfopen((const wchar_t*) (path), (const wchar_t*) (mode))
 #endif
 #define BMP_SEEK fseek
 #define BMP_READ fread
@@ -15,54 +16,62 @@
 
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */
-int d2_ReadBmp24Pixels(char* name, unsigned char* pix)
+int d2_ReadBmp24Pixels(char* name, unsigned char* rgb_pixels)
 {
-	D2_BMP_INFO_HEADER hdr;
-	unsigned char* p;
-	unsigned char t;
-	void* f;
-	int i;
-	int n;
-	int rowbytes;
-	int rev;
+	D2_BMP_INFO_HEADER bitmap_info;
+	unsigned char* third_channel_cursor;
+	unsigned char saved_blue_channel;
+	void* bitmap_stream;
+	int row_or_remaining_pixels;
+	int signed_height_or_pixel_count;
+	int row_bytes;
+	int bottom_up;
 
-	f = BMP_OPEN(name, BMP_READ_MODE);
-	if (f != 0) {
-		BMP_SEEK(f, 0xe, 0);
-		BMP_READ(((unsigned char*) &hdr), 1, 0x28, f);
-		BMP_SEEK(f, hdr.f_20 * 4 + 0x36, 0);
-		if (hdr.f_10 != 0 || hdr.f_c != 1
-		    || hdr.f_e != 0x18) {
-			BMP_CLOSE(f);
+	bitmap_stream = BMP_OPEN(name, BMP_READ_MODE);
+	if (bitmap_stream != 0) {
+		BMP_SEEK(bitmap_stream, 0xe, 0);
+		BMP_READ(((unsigned char*) &bitmap_info), 1, 0x28, bitmap_stream);
+		BMP_SEEK(bitmap_stream, bitmap_info.colors_used * 4 + 0x36, 0);
+		if (bitmap_info.compression != 0 || bitmap_info.planes != 1 || bitmap_info.bits_per_pixel != 0x18) {
+			BMP_CLOSE(bitmap_stream);
 			goto fail_1;
 		}
-		n = hdr.f_8;
-		rev = n >= 0;
-		hdr.f_8 = abs(n);
-		rowbytes = hdr.f_4 * 3;
-		for (i = 0; i < hdr.f_8; i++) {
-			if (!rev) {
-				BMP_READ(pix + i * hdr.f_4 * 3, 1,
-					hdr.f_4 * 3, f);
-			} else {
-				BMP_READ(pix + (hdr.f_8 - i - 1) * hdr.f_4 * 3, 1,
-					hdr.f_4 * 3, f);
+		signed_height_or_pixel_count = bitmap_info.height;
+		bottom_up = signed_height_or_pixel_count >= 0;
+		bitmap_info.height = abs(signed_height_or_pixel_count);
+		row_bytes = bitmap_info.width * 3;
+		for (row_or_remaining_pixels = 0; row_or_remaining_pixels < bitmap_info.height; row_or_remaining_pixels++) {
+			if (!bottom_up) {
+				BMP_READ(
+					rgb_pixels + row_or_remaining_pixels * bitmap_info.width * 3,
+					1,
+					bitmap_info.width * 3,
+					bitmap_stream
+				);
 			}
-			if (rowbytes & 3) {
-				BMP_SEEK(f, 4 - (rowbytes & 3), 1);
+			else {
+				BMP_READ(
+					rgb_pixels + (bitmap_info.height - row_or_remaining_pixels - 1) * bitmap_info.width * 3,
+					1,
+					bitmap_info.width * 3,
+					bitmap_stream
+				);
+			}
+			if (row_bytes & 3) {
+				BMP_SEEK(bitmap_stream, 4 - (row_bytes & 3), 1);
 			}
 		}
-		BMP_CLOSE(f);
-		n = hdr.f_4 * hdr.f_8;
-		if (n > 0) {
-			p = pix + 2;
-			i = n;
+		BMP_CLOSE(bitmap_stream);
+		signed_height_or_pixel_count = bitmap_info.width * bitmap_info.height;
+		if (signed_height_or_pixel_count > 0) {
+			third_channel_cursor = rgb_pixels + 2;
+			row_or_remaining_pixels = signed_height_or_pixel_count;
 			do {
-				t = p[-2];
-				p[-2] = p[0];
-				p[0] = t;
-				p += 3;
-			} while (--i);
+				saved_blue_channel = third_channel_cursor[-2];
+				third_channel_cursor[-2] = third_channel_cursor[0];
+				third_channel_cursor[0] = saved_blue_channel;
+				third_channel_cursor += 3;
+			} while (--row_or_remaining_pixels);
 		}
 		goto fail_1;
 	}
