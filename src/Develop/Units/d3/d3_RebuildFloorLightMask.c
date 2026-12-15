@@ -1,17 +1,23 @@
-#include <math.h>
-#include <float.h>
-#include <string.h>
-#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <float.h>
+#include <math.h>
+#include <string.h>
 extern float d3_UnitAxisVectors[3];
 extern float flt_0_0;
 extern float flt_1;
 
 void d3_TransformDirection(char* node, float* input, float* output);
 char d3_CollectFloorLightCallback(char* node, void* context);
-char d3_VisitSceneObjectsUntilStopped(char* scene, char* node,
-    unsigned int flags, char (* callback)(char*, void*), void* context);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 
 /* Inferred: Gold rebuilds the light mask and three levels of triangle flags. */
 /* ADDRESS: GOLD 0x00441860 */
@@ -40,7 +46,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		return;
 	}
 	d3_InvalidateFloorChunks((char*) self);
-	width = self->f_0.s32;
+	width = self->heightGridSide.s32;
 	mask = self->f_1c.up;
 	memset(mask, 0, width * width);
 	context[0] = (char*) self;
@@ -57,7 +63,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		gradient *= self->f_c4.f32;
 		gradient += gradient;
 		mask = self->f_1c.up;
-		heights = self->f_10.up;
+		heights = self->heightMap.up;
 		vertical = self->f_b8;
 		vertical *= self->f_a0.f32;
 		vertical *= *(float*) 0x5ebae0;
@@ -105,24 +111,25 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	steps[2] = 4;
 	for (level = 0; level < 3; ++level) {
 		step = steps[level];
-		size = self->f_0.s32 / step;
+		size = self->heightGridSide.s32 / step;
 		output = ((unsigned char**) ((char*) self + 0x24))[level];
 		for (y = 0; y < size - 1; ++y) {
 			out_cell = output;
 			for (x = 0; x < size - 1; ++x) {
-				corners = self->f_1c.up + (self->f_0.s32 * y + x) * step;
+				corners = self->f_1c.up + (self->heightGridSide.s32 * y + x) * step;
 				corner0 = corners[0] >> 7;
 				corner1 = corners[step] >> 7;
-				corner2 = corners[self->f_0.s32 * step] >> 7;
-				corner3 = corners[(self->f_0.s32 + 1) * step] >> 7;
+				corner2 = corners[self->heightGridSide.s32 * step] >> 7;
+				corner3 = corners[(self->heightGridSide.s32 + 1) * step] >> 7;
 				if ((corner0 && corner1 && corner2 && !corner3) || (corner0 && !corner1 && !corner2 && !corner3) ||
 					(!corner0 && !corner1 && !corner2 && corner3)) {
 					*out_cell |= 0x80;
 				}
-				else if ((corner0 && corner1 && !corner2 && corner3) || (corner0 && !corner1 && corner2 && corner3) ||
-						 (!corner0 && corner1 && corner2 && !corner3) ||
-						 (!corner0 && corner1 && !corner2 && !corner3) ||
-						 (!corner0 && !corner1 && corner2 && !corner3)) {
+				else if (
+					(corner0 && corner1 && !corner2 && corner3) || (corner0 && !corner1 && corner2 && corner3) ||
+					(!corner0 && corner1 && corner2 && !corner3) || (!corner0 && corner1 && !corner2 && !corner3) ||
+					(!corner0 && !corner1 && corner2 && !corner3)
+				) {
 					*out_cell &= 0x7f;
 				}
 				++out_cell;

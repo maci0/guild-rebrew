@@ -18,11 +18,11 @@ typedef struct D3_FLOOR_TL {
 	union { /* +0x014 */
 		int s32;
 		void* vp;
-	} f_14;
+	} textureMap;
 	union { /* +0x018 */
 		int s32;
 		void* vp;
-	} f_18;
+	} waterHeightMap;
 	int f_1c;                  /* +0x01c */
 	int f_20;                  /* +0x020 */
 	int f_24;                  /* +0x024 */

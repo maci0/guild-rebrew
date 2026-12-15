@@ -18,16 +18,16 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 	char* p[1];
 
 	floor->waterTextureSlot.c = 255;
-	n = floor->f_0.u32;
+	n = floor->heightGridSide.u32;
 	floor->f_24.vp = m_alloc(n * n, "d3_fl:Divide0");
-	n = floor->f_0.u32;
+	n = floor->heightGridSide.u32;
 	floor->f_28 = m_alloc((n * n) >> 2, (char*) 0x5fbb54);
-	n = floor->f_0.u32;
+	n = floor->heightGridSide.u32;
 	floor->f_2c = m_alloc((n * n) >> 4, (char*) 0x5fbb44);
-	n = floor->f_0.u32;
+	n = floor->heightGridSide.u32;
 	floor->f_1c.vp = m_alloc(n * n, (char*) 0x5fbb38);
 	if (floor->f_20.vp == 0) {
-		n = floor->f_0.u32;
+		n = floor->heightGridSide.u32;
 		floor->f_20.vp = m_alloc(n * n * 4, (char*) 0x5fbb24);
 	}
 	count = 0x64;
@@ -38,7 +38,7 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 		do {
 			p[0] = chunk[0];
 			memset(p[0], 0, count);
-			d3_InitFloorChunkGeometry(p[0], floor->f_4.u32, floor->f_1c71 & 15);
+			d3_InitFloorChunkGeometry(p[0], floor->floorCellSpan.u32, floor->f_1c71 & 15);
 			chunk[0] += 0x64;
 		} while (--j != 0);
 	} while (--i != 0);

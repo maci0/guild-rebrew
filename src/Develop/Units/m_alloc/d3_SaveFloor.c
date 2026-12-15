@@ -60,18 +60,18 @@ void d3_SaveFloor(int stream, char* model)
 	name = model + 0x19e4;
 	vfs_WriteCString(stream, name);
 	if (*name) {
-		count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
+		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
 		vfs_WriteDword(stream, count);
-		count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
-		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_10.s32);
-		count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
+		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
+		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->heightMap.s32);
+		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
 		vfs_WriteArray(stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->f_20.s32);
-		vfs_WriteByte(stream, ((D3_FLOOR_GOLD*) model)->f_18.s32 != 0);
-		if (((D3_FLOOR_GOLD*) model)->f_18.s32) {
+		vfs_WriteByte(stream, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32 != 0);
+		if (((D3_FLOOR_GOLD*) model)->waterHeightMap.s32) {
 			vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->waterRegionCount);
 			if (0 < ((D3_FLOOR_GOLD*) model)->waterRegionCount) {
-				count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
-				vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_18.s32);
+				count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
+				vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32);
 			}
 			index = 0;
 			while (index < ((D3_FLOOR_GOLD*) model)->waterRegionCount) {
@@ -123,8 +123,8 @@ void d3_SaveFloor(int stream, char* model)
 	}
 	vfs_WriteCString(stream, model + 0x1a24);
 	if (model[0x1a24]) {
-		count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
-		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_14);
+		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
+		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->textureMap);
 	}
 	name = ((D3_FLOOR_GOLD*) model)->textureNames;
 	count = 8;
@@ -160,15 +160,15 @@ void d3_SaveFloor(void* s, char* o)
 		buf = m_alloc(((D3_FLOOR_TL*) o)->heightGridSide * ((D3_FLOOR_TL*) o)->heightGridSide * 4, "!d3:LOfs");
 		vfs_WriteArray((int) s, ((D3_FLOOR_TL*) o)->heightGridSide * 4, ((D3_FLOOR_TL*) o)->heightGridSide, (int) buf);
 		m_FreeTracked(buf);
-		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->f_18.s32 != 0);
-		if (((D3_FLOOR_TL*) o)->f_18.s32 != 0) {
+		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0);
+		if (((D3_FLOOR_TL*) o)->waterHeightMap.s32 != 0) {
 			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->waterRegionCount);
 			if (((D3_FLOOR_TL*) o)->waterRegionCount > 0) {
 				vfs_WriteArray(
 					(int) s,
 					((D3_FLOOR_TL*) o)->heightGridSide,
 					((D3_FLOOR_TL*) o)->heightGridSide,
-					(int) ((D3_FLOOR_TL*) o)->f_18.vp
+					(int) ((D3_FLOOR_TL*) o)->waterHeightMap.vp
 				);
 			}
 			for (i = 0; i < ((D3_FLOOR_TL*) o)->waterRegionCount; i++) {
@@ -206,7 +206,7 @@ void d3_SaveFloor(void* s, char* o)
 			(int) s,
 			((D3_FLOOR_TL*) o)->heightGridSide,
 			((D3_FLOOR_TL*) o)->heightGridSide,
-			(int) ((D3_FLOOR_TL*) o)->f_14.vp
+			(int) ((D3_FLOOR_TL*) o)->textureMap.vp
 		);
 	}
 	for (i = 0; i < 8; i++) {

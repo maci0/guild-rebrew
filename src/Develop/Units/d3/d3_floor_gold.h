@@ -9,23 +9,23 @@ typedef struct D3_FLOOR_GOLD {
 	union { /* +0x000 */
 		int s32;
 		unsigned int u32;
-	} f_0;
+	} heightGridSide;
 	union { /* +0x004 */
 		int s32;
 		unsigned int u32;
-	} f_4;
+	} floorCellSpan;
 	unsigned char pad_8[0x4]; /* +0x008 */
 	int f_c;                  /* +0x00c */
 	union {                   /* +0x010 */
 		int s32;
 		unsigned char* up;
-	} f_10;
-	int f_14; /* +0x014 */
-	union {   /* +0x018 */
+	} heightMap;
+	int textureMap; /* +0x014 */
+	union {         /* +0x018 */
 		int s32;
 		unsigned char* up;
 		void* vp;
-	} f_18;
+	} waterHeightMap;
 	union { /* +0x01c */
 		unsigned char* up;
 		void* vp;

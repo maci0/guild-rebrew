@@ -88,13 +88,13 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		m_FreeTracked((void*) a->heightMap.s32);
 		a->heightMap.s32 = 0;
 	}
-	if (a->f_14.s32 != 0) {
-		m_FreeTracked((void*) a->f_14.s32);
-		a->f_14.s32 = 0;
+	if (a->textureMap.s32 != 0) {
+		m_FreeTracked((void*) a->textureMap.s32);
+		a->textureMap.s32 = 0;
 	}
-	if (a->f_18.s32 != 0) {
-		m_FreeTracked((void*) a->f_18.s32);
-		a->f_18.s32 = 0;
+	if (a->waterHeightMap.s32 != 0) {
+		m_FreeTracked((void*) a->waterHeightMap.s32);
+		a->waterHeightMap.s32 = 0;
 	}
 	if (a->f_1c != 0) {
 		m_FreeTracked((void*) a->f_1c);
