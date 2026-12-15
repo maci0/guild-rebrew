@@ -46,7 +46,8 @@ void he_RunCourtship(char* action_record)
 {
 	ENTITY_SLOT* courting_entity;
 	ENTITY_SLOT* courtship_target;
-	int v;
+	int eligibility_result;
+	int remaining_courtship_steps;
 	char msg[0x114];
 	char line[0xec];
 	char text[0x200];
@@ -71,8 +72,9 @@ void he_RunCourtship(char* action_record)
 	((HE_ACTION_RECORD*) action_record)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) action_record)->action_state) {
 	case 0:
-		v = gm_CanCourtEntity(((HE_ACTION_RECORD*) action_record)->f_ac.s32, ((HE_ACTION_RECORD*) action_record)->f_b0);
-		if (v == -0x405) {
+		eligibility_result =
+			gm_CanCourtEntity(((HE_ACTION_RECORD*) action_record)->f_ac.s32, ((HE_ACTION_RECORD*) action_record)->f_b0);
+		if (eligibility_result == -0x405) {
 			*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
 			((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
@@ -80,7 +82,7 @@ void he_RunCourtship(char* action_record)
 			he_PostEntityMessage(courting_entity->entity_id.s32, courting_entity->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
 		}
-		else if (v == -0x406) {
+		else if (eligibility_result == -0x406) {
 			*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
 			((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
@@ -88,10 +90,10 @@ void he_RunCourtship(char* action_record)
 			he_PostEntityMessage(courting_entity->entity_id.s32, courting_entity->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
 		}
-		if (v == -0x400 || v == -0x401 || v == -0x402) {
+		if (eligibility_result == -0x400 || eligibility_result == -0x401 || eligibility_result == -0x402) {
 			goto Lneg;
 		}
-		if (v == -0x403) {
+		if (eligibility_result == -0x403) {
 			ENTITY_SLOT* pa;
 			ENTITY_SLOT* target_spouse;
 			if (courting_entity->entity_state.u8 != 6) {
@@ -120,7 +122,7 @@ void he_RunCourtship(char* action_record)
 			}
 			goto Lpostneg;
 		}
-		if (v == 0) {
+		if (eligibility_result == 0) {
 			if (courting_entity->entity_state.u8 == 6) {
 				ENTITY_SLOT* pa2;
 				pa2 = gm_LookupEntityRecordById(courtship_target->f_60);
@@ -148,7 +150,7 @@ void he_RunCourtship(char* action_record)
 			*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 			goto Lsend;
 		}
-		if (v == 1) {
+		if (eligibility_result == 1) {
 			action_record[COURTSHIP_REQUIRED_STEPS_OFFSET] = gm_CalcWerbungSteps(
 				((HE_ACTION_RECORD*) action_record)->f_ac.s32,
 				((HE_ACTION_RECORD*) action_record)->f_b0
@@ -163,9 +165,16 @@ void he_RunCourtship(char* action_record)
 		}
 		if (courting_entity->entity_state.u8 == 6) {
 			io_FormatTextBuffer(line, 0x1cf3);
-			v = (int) action_record[COURTSHIP_REQUIRED_STEPS_OFFSET] -
-				(int) action_record[COURTSHIP_COMPLETED_STEPS_OFFSET];
-			io_FormatTextBuffer(line + strlen(line), 0x1cf4, courtship_target->entity_index.u16, 0x5d, v, 0x5d);
+			remaining_courtship_steps = (int) action_record[COURTSHIP_REQUIRED_STEPS_OFFSET] -
+										(int) action_record[COURTSHIP_COMPLETED_STEPS_OFFSET];
+			io_FormatTextBuffer(
+				line + strlen(line),
+				0x1cf4,
+				courtship_target->entity_index.u16,
+				0x5d,
+				remaining_courtship_steps,
+				0x5d
+			);
 			he_PostEntityMessage(courting_entity->entity_id.s32, courting_entity->entity_id.s32, line, 0, 0x5f4, 0);
 		}
 		else if (courting_entity->entity_state.u8 == 5) {
@@ -266,12 +275,11 @@ void he_RunCourtship(char* action_record)
 				cm_RequestChangeFloat(pb2->entity_id.s32, 0x7c, 1.1f - pb2->f_7c.f32);
 			}
 			if (gv_FindEntityGraveSlot((int) courtship_target, &rec, &hit) != 0) {
-				v = gm_GetEntitySlotIndex(*(int*) (rec + 0x65), hit);
-				gv_SendSetGraveOwner(0, (char*) rec, *(int*) hit, v);
+				int grave_slot_index = gm_GetEntitySlotIndex(*(int*) (rec + 0x65), hit);
+				gv_SendSetGraveOwner(0, (char*) rec, *(int*) hit, grave_slot_index);
 			}
 			msg_record = (CM_CUTSCENE_HEADER*) msg;
-			v = sizeof(msg);
-			memset(msg_record, 0, v);
+			memset(msg_record, 0, sizeof(msg));
 			((CM_CUTSCENE_PACKET_06*) msg)->f_38 = courtship_target->entity_id.s32;
 			((CM_CUTSCENE_PACKET_06*) msg)->f_34 = courting_entity->entity_id.s32;
 			msg_record->f_18 = gm_GameTime.a;
