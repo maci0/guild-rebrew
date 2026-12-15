@@ -11,6 +11,8 @@ extern char str_sb_Init[];
 extern char str_sblib_successfully_initialzied[];
 int msx_AllocateSampleHandle(int h, char* slot);
 
+/* ADDRESS: GOLD 0x00425bc0 */
+/* ADDRESS: GOLDTL 0x00421fe0 */
 /* ADDRESS: GOLDDE 0x0041eeb0 */
 int sb_Init(int id, int count, int channels, int bits, int rate)
 {

@@ -3,6 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);
 
+/* ADDRESS: GOLD 0x0042b970 */
 /* ADDRESS: GOLDTL 0x0042a2d0 */
 /* ADDRESS: GOLDDE 0x00424c60 */
 int msx_ReleaseWaveDriver(int* waveDriver)

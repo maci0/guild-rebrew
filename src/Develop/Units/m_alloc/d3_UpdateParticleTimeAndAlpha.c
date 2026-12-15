@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
+/* ADDRESS: GOLD 0x0040f4f0 */
 int d3_UpdateParticleTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 {
 	char* e;

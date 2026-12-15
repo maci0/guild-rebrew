@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/hp_prod_node.h"
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* ADDRESS: GOLD 0x005a8a50 */
+/* ADDRESS: GOLDTL 0x005b1ed0 */
 /* ADDRESS: GOLDDE 0x005968d0 */
 void hp_SetProdSettingScale(char* entity, int scaleBits)
 {

@@ -150,13 +150,34 @@ EXPECTED = {
     },
     "msx_ReleaseWaveDriver.c": {
         "msx_ReleaseWaveDriver": [
+            ("GOLD", "0x0042b970"),
             ("GOLDTL", "0x0042a2d0"),
             ("GOLDDE", "0x00424c60"),
         ]
     },
     "sb_Init.c": {
         "sb_Init": [
+            ("GOLD", "0x00425bc0"),
+            ("GOLDTL", "0x00421fe0"),
             ("GOLDDE", "0x0041eeb0"),
+        ]
+    },
+    "d3_UpdateParticleTimeAndAlpha.c": {
+        "d3_UpdateParticleTimeAndAlpha": [
+            ("GOLD", "0x0040f4f0"),
+        ]
+    },
+    "hp_SetProdSettingScale.c": {
+        "hp_SetProdSettingScale": [
+            ("GOLD", "0x005a8a50"),
+            ("GOLDTL", "0x005b1ed0"),
+            ("GOLDDE", "0x005968d0"),
+        ]
+    },
+    "ls_CaptureSavePreview.c": {
+        "ls_CaptureSavePreview": [
+            ("GOLDTL", "0x005e3d20"),
+            ("GOLDDE", "0x005c5270"),
         ]
     },
     "sb_LoadSampleBank.c": {
