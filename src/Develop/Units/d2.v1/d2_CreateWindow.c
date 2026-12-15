@@ -15,16 +15,16 @@ typedef struct WinRec {
 	int x24;            /* 0x024 */
 	int childStorage;   /* 0x028 */
 	char pad2c[4];
-	int backgroundSurface; /* 0x030 */
-	int overlaySurface;    /* 0x034 */
-	int effectSurface;     /* 0x038 */
-	int textStorage;       /* 0x03c */
-	char pad40[0x214];     /* 0x040..0x253 */
-	int x254;              /* 0x254 */
-	int x258;              /* 0x258 */
-	int x25c;              /* 0x25c */
-	char pad260[0x10];     /* 0x260..0x26f */
-	unsigned char x270;    /* 0x270 */
+	int backgroundSurface;        /* 0x030 */
+	int overlaySurface;           /* 0x034 */
+	int effectSurface;            /* 0x038 */
+	int textStorage;              /* 0x03c */
+	char pad40[0x214];            /* 0x040..0x253 */
+	int scroll_content_extent;    /* 0x254 */
+	int scroll_position;          /* 0x258 */
+	int previous_scroll_position; /* 0x25c */
+	char pad260[0x10];            /* 0x260..0x26f */
+	unsigned char x270;           /* 0x270 */
 	char pad271[3];
 	int scroll_seitenhoehe; /* 0x274 */
 	int x278;               /* 0x278 */
@@ -134,9 +134,9 @@ found:
 		rec->borderResourceId = h;
 	}
 	if (flags & 0x200) {
-		rec->x254 = height;
-		rec->x258 = -height;
-		rec->x25c = -height;
+		rec->scroll_content_extent = height;
+		rec->scroll_position = -height;
+		rec->previous_scroll_position = -height;
 	}
 	if (flags & 1) {
 		rec->alpha = 0.65f;

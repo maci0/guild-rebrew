@@ -12,16 +12,16 @@ typedef struct Blk24 {
 } Blk24;
 /* SIZE 0x18 */
 
-typedef struct Share {
-	int amount;
-	int kind;
-	int goal;
-} Share;
+typedef struct STUDIUM_OFFER {
+	int tuition_cost;
+	int stat_id;
+	int goal_stat_id;
+} STUDIUM_OFFER;
 /* SIZE 0xc */
 
-typedef struct Rec6 {
-	unsigned char c[6];
-} Rec6;
+typedef struct STUDIUM_STAT_VALUES {
+	unsigned char values[6];
+} STUDIUM_STAT_VALUES;
 /* SIZE 0x6 */
 
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
@@ -30,22 +30,22 @@ extern unsigned char gm_ActiveTownIndex;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_IsNpcEntityState(unsigned char* p);
-void gm_CalcStudiumOffers(char* e, Share* out);
-Rec6 gm_GetStatRecord(int idx);
+void gm_CalcStudiumOffers(char* actor_entity, STUDIUM_OFFER* offers);
+STUDIUM_STAT_VALUES gm_GetStatRecord(int idx);
 unsigned short gm_RandomMod(int n);
 int gm_GetSeasonTreasury(char* e, unsigned char b);
 
-/* r[] is block-scoped so it shares the slot of the Rec6 return temporary.
- * `p[8] > 0` on the unsigned byte gives the reference's jbe. */
+/* The block-scoped r shares the stat-record return slot. The unsigned p[8]
+ * test matches the reference's jbe. */
 /* ADDRESS: GOLDDE 0x0048f850 */
-int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
+int ai_StartStudium(int a1, char* actor, int a3, Blk24* study_request_buffer, Blk24* study_details_buffer)
 {
-	Share sh[3];
-	Rec6 s;
+	STUDIUM_OFFER offers[3];
+	STUDIUM_STAT_VALUES stat_values;
 	ENTITY_SLOT* p;
-	unsigned char* best;
+	unsigned char* best_student;
 	int i;
-	int k;
+	int selected_offer_index;
 	STUDIUM_REQUEST* study_request;
 	STUDIUM_DETAILS* study_details;
 
@@ -66,50 +66,51 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 			}
 		}
 	}
-	best = 0;
+	best_student = 0;
 	for (i = 0; i < 5; i++) {
 		p = gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
 		if (p != 0 && p->health.u8 > 0 && p->age.u8 != 0 && !(p->f_1c8.s32 & 0x10000)) {
-			if (best == 0 || p->profession_type > ((ENTITY_SLOT*) best)->profession_type) {
-				best = p;
+			if (best_student == 0 || p->profession_type > ((ENTITY_SLOT*) best_student)->profession_type) {
+				best_student = (unsigned char*) p;
 			}
 		}
 	}
-	if (best == 0) {
+	if (best_student == 0) {
 		return 0;
 	}
-	gm_CalcStudiumOffers(actor, sh);
-	s = gm_GetStatRecord(best[0x164]);
+	gm_CalcStudiumOffers(actor, offers);
+	stat_values = gm_GetStatRecord(best_student[0x164]);
 	{
 		float r[3];
 
 		for (i = 0; i < 3; i++) {
-			r[i] = best[0x80 + sh[i].kind] / MAXV((float) s.c[sh[i].kind], 1.0f) +
-				   best[0x80 + sh[i].goal] / MAXV((float) s.c[sh[i].goal], 1.0f);
+			r[i] = best_student[0x80 + offers[i].stat_id] / MAXV((float) stat_values.values[offers[i].stat_id], 1.0f) +
+				   best_student[0x80 + offers[i].goal_stat_id] /
+					   MAXV((float) stat_values.values[offers[i].goal_stat_id], 1.0f);
 		}
 		if (gm_RandomMod(2) != 0) {
-			k = r[0] > r[1] ? 0 : 1;
-			if (!(r[k] > r[2])) {
-				k = 2;
+			selected_offer_index = r[0] > r[1] ? 0 : 1;
+			if (!(r[selected_offer_index] > r[2])) {
+				selected_offer_index = 2;
 			}
 		}
 		else {
-			k = r[0] < r[1] ? 0 : 1;
-			if (!(r[k] < r[2])) {
-				k = 2;
+			selected_offer_index = r[0] < r[1] ? 0 : 1;
+			if (!(r[selected_offer_index] < r[2])) {
+				selected_offer_index = 2;
 			}
 		}
 	}
-	if (gm_GetSeasonTreasury(actor, gm_ActiveTownIndex) < sh[k].amount * 10) {
+	if (gm_GetSeasonTreasury(actor, gm_ActiveTownIndex) < offers[selected_offer_index].tuition_cost * 10) {
 		return 0;
 	}
-	study_request = (STUDIUM_REQUEST*) o1;
-	study_details = (STUDIUM_DETAILS*) o2;
+	study_request = (STUDIUM_REQUEST*) study_request_buffer;
+	study_details = (STUDIUM_DETAILS*) study_details_buffer;
 	study_request->kind = 7;
-	study_request->student_entity_id = ((ENTITY_SLOT*) best)->entity_id.s32;
-	study_request->amount = sh[k].amount;
+	study_request->student_entity_id = ((ENTITY_SLOT*) best_student)->entity_id.s32;
+	study_request->tuition_cost = offers[selected_offer_index].tuition_cost;
 	study_details->kind = 0xe;
-	study_details->stat_id = sh[k].kind;
-	study_details->goal_stat_id = sh[k].goal;
+	study_details->stat_id = offers[selected_offer_index].stat_id;
+	study_details->goal_stat_id = offers[selected_offer_index].goal_stat_id;
 	return 0x3b;
 }

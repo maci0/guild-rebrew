@@ -28,7 +28,7 @@ int ai_RunStudium(char* actor, char* study_request, char* study_details)
 			*(unsigned char*) (packet + 0x64) = *(unsigned char*) &details->stat_id;
 			((HE_MESSAGE_HEADER*) packet)->f_c.s32 = -1;
 			*(unsigned char*) (packet + 0x65) = *(unsigned char*) &details->goal_stat_id;
-			*(int*) (packet + 0x60) = request->amount;
+			*(int*) (packet + 0x60) = request->tuition_cost;
 			cm_SendCopyEntityData((int) packet);
 			cm_RequestChangeBits(entity->entity_id.s32, 0x1c8, 4, 0x10000, 0);
 			return 0x3b;
