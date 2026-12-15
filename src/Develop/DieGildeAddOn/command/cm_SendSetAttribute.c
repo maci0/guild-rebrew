@@ -5,6 +5,8 @@
 #include <string.h>
 #pragma intrinsic(memcpy, memset)
 
+/* ADDRESS: GOLD 0x004c49e0 */
+/* ADDRESS: GOLDTL 0x004c53a0 */
 /* ADDRESS: GOLDDE 0x004b2d60 */
 void cm_SendSetAttribute(void)
 {

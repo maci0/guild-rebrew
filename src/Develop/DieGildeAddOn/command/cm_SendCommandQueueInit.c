@@ -1,7 +1,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
-/* ADDRESS: GOLDDE 0x004b1980 */
 /* ADDRESS: GOLD 0x004c3600 */
+/* ADDRESS: GOLDTL 0x004c3f70 */
+/* ADDRESS: GOLDDE 0x004b1980 */
 void cm_SendCommandQueueInit(void)
 {
 	char buf[0x9c];

@@ -3,6 +3,8 @@
 int cm_StagedRawPacketLen;
 unsigned char cm_RawPacketPayloadBuf[0x400];
 
+/* ADDRESS: GOLD 0x004c4480 */
+/* ADDRESS: GOLDTL 0x004c4df0 */
 /* ADDRESS: GOLDDE 0x004b2800 */
 int cm_StageRawPacketPayload(unsigned short n, void* src)
 {
