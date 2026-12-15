@@ -455,3 +455,16 @@ int __cdecl strchr_64e790(char* s, int c)
 	return 0;
 }
 """
+
+# The allocator follows the link at offset 36 of this comparison record.
+[specials.m_AllocRoot]
+impl = """
+#include "Develop/Units/m_alloc/group_node.h"
+struct ALLOC_GROUP_NODE m_AllocRoot = {0};
+"""
+
+[specials.g_14cc5e4]
+impl = ""
+
+[specials.g_list_head]
+impl = ""

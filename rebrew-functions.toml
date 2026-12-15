@@ -884040,7 +884040,7 @@ source_hash = "4944e3d01aa488d6752d19922e2cf52bf45af48dd12aa79bcdcfb9cf221a2efb"
 evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_init.GOLD]
-source_hash = "436081f9df83a9bd353a31c10ce8de58918054e5ea250e1c22f280903b915a03"
+source_hash = "e66b22af80e9098feb708d296a1afcccfc78a3c111511915d38aa121f8c93ec5"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4226e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_PoolAlloc.GOLDTL]
@@ -884504,7 +884504,7 @@ source_hash = "4ad64b5ca0f9ef78982891367bf9dc723e22a6b3ed9109076841e5f644eebee7"
 evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
 
 [source.definitions."src/Develop/Units/m_alloc/evt_AllocVariable.c".evt_AllocVariable.GOLD]
-source_hash = "db80d21a55bb6fdfbd9cfbd5e3eafdeb6d14b325e179417a24bde70c1da24fa1"
+source_hash = "f3c14c502a9d675e91f935d9dc8fa90f8b5071f41bc5d62488679b565896eaf8"
 evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]

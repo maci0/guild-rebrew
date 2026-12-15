@@ -1132,6 +1132,10 @@ seed_params = [
 
 [records.d3_floor_chunk_gold.field_records]
 
+[records.d3_floor_chunk_gold.field_names]
+"0x18" = "pointBuffer"
+"0x28" = "polygonBuffer"
+
 [records.d3_floor_cell]
 access_views = true
 struct_name = "D3_FLOOR_CELL"
@@ -1172,6 +1176,13 @@ seed_params = [
 ]
 
 [records.d3_floor_spec.field_records]
+
+[records.d3_floor_spec.field_names]
+"0x40" = "height_map_data"
+"0x88" = "texture_map_data"
+"0x98" = "water_record_count"
+"0x9c" = "grid_size"
+"0xa0" = "water_records"
 
 [records.d3_mesh]
 seed_locals = ["d3_LoadFastChunk:chunk"]
@@ -1380,6 +1391,7 @@ seed_params = ["cm_ExModifyHealth:0"]
 # Inferred command view: cm_ExSetEntityLevel reads the payload written by cm_RequestSetEntityLevel.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_set_entity_level_cmd]
+seed_locals = ["cm_RequestSetEntityLevel:buf"]
 struct_name = "CM_SET_ENTITY_LEVEL_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
@@ -1393,6 +1405,7 @@ seed_params = ["cm_ExSetEntityLevel:0"]
 [records.cm_set_entity_level_cmd.field_records]
 
 [records.cm_set_entity_level_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "entity_id"
 "0x14" = "level"
 
@@ -1878,6 +1891,7 @@ access_views = true
 field_limit = 0x58
 
 [records.he_message_envelope.field_names]
+"0x10" = "target_count"
 "0x28" = "game_time"
 "0x2c" = "game_time_hour"
 "0x30" = "game_time_slice"

@@ -10,7 +10,7 @@ typedef struct HE_MESSAGE_ENVELOPE {
 	unsigned char pad_5[0x3];   /* +0x005 */
 	int f_8;                    /* +0x008 */
 	int f_c;                    /* +0x00c */
-	int f_10;                   /* +0x010 */
+	int target_count;           /* +0x010 */
 	int f_14;                   /* +0x014 */
 	unsigned char pad_18[0x10]; /* +0x018 */
 	int game_time;              /* +0x028 */

@@ -35,6 +35,7 @@ typedef enum CM_COMMAND_ID {
 	cmdt_EMPLOY_WORKER = 0x3d,
 	cmdt_ASSIGN_OFFICE = 0x44,
 	cmdt_EXECUTE_OFFICE = 0x45,
+	cmdt_SET_ENTITY_LEVEL = 0x48,
 	cmdt_ALLOC_CHARACTER = 0x49,
 	cmdt_KILL_TRANSPORTER = 0x4a,
 	cmdt_CREATE_GEB = 0x4c,

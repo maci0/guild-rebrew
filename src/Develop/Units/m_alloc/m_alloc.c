@@ -491,6 +491,11 @@ extern struct ALLOC_GROUP_NODE m_AllocRoot;
 #define g_stat1 m_AllocatedBytes
 #define g_stat4 m_PeakBlockCount
 #endif
+#ifdef REBREW_SERVER
+#define m_AllocRootNext (((struct ALLOC_GROUP_NODE*) &g_alloc_root_name)->next)
+#else
+#define m_AllocRootNext m_AllocRoot.next
+#endif
 
 /* ADDRESS: GOLD 0x004223c0 */
 /* ADDRESS: GOLDTL 0x0041db70 */
@@ -894,7 +899,7 @@ void m_init(int n)
 	g_alloc_root_count_max = 0;
 	g_alloc_root_size_max = 0;
 	g_alloc_root_spare = 0;
-	g_list_head = 0;
+	m_AllocRootNext = 0;
 }
 #pragma optimize("", on)
 
@@ -1050,13 +1055,11 @@ void m_ReportGroupInfo(const char* toggle)
 
 #ifndef REBREW_SERVER
 extern int m_ReportGroupsOnShutdown;
-extern char* g_14cc5e4;
 #include "Develop/Units/Error/error_message.h"
 #define g_stat1 m_AllocatedBytes
 #define g_stat4 m_PeakBlockCount
 #define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT
-#define g_list_head g_14cc5e4
 #define g_alloc_report_groups m_ReportGroupsOnShutdown
 #define ReportMessage ReportClientMessage
 #endif
@@ -1116,7 +1119,7 @@ cleanup:
 	m_PeakBytes = 0;
 	g_stat1 = 0;
 	m_TrackedCapacity = 0;
-	node = (char*) g_list_head;
+	node = (char*) m_AllocRootNext;
 	while (node != 0) {
 		next = *(char**) (node + 0x24);
 		free(node);
@@ -1133,7 +1136,7 @@ cleanup:
 #undef g_stat4
 #undef g_array_ptr
 #undef m_TrackedCapacity
-#undef g_list_head
+#undef m_AllocRootNext
 #undef g_alloc_report_groups
 #undef ReportMessage
 #endif

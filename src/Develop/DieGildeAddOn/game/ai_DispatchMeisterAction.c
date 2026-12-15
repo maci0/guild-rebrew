@@ -84,7 +84,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
 			((HE_MESSAGE_ENVELOPE*) m)->game_time = *(int*) &gm_GameTime;
 			((HE_MESSAGE_ENVELOPE*) m)->game_time_hour = gm_GameTimeHour;
-			((HE_MESSAGE_ENVELOPE*) m)->f_10 = 1;
+			((HE_MESSAGE_ENVELOPE*) m)->target_count = 1;
 			((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
 			((HE_MESSAGE_ENVELOPE*) m)->game_time_slice = gm_GameTimeSliceDword;
 			((HE_MESSAGE_ENVELOPE*) m)->game_time_tail = gm_GameTimeTailWord;
@@ -111,7 +111,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
 			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
-		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
+		((HE_MESSAGE_ENVELOPE*) m)->target_count = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time = *(int*) &gm_GameTime;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_hour = gm_GameTimeHour;
@@ -126,13 +126,13 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			if (*(short*) e != -1 && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
 				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
 				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) = *(int*) (e + 4);
-				((HE_MESSAGE_ENVELOPE*) m)->f_10 = ((HE_MESSAGE_ENVELOPE*) m)->f_10 + 1;
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
+				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
 		}
-		m[0x58] = ((HE_MESSAGE_ENVELOPE*) m)->f_10;
-		if (((HE_MESSAGE_ENVELOPE*) m)->f_10 == 0) {
+		m[0x58] = ((HE_MESSAGE_ENVELOPE*) m)->target_count;
+		if (((HE_MESSAGE_ENVELOPE*) m)->target_count == 0) {
 			actionCtx[7] = actionCtx[7] + 1;
 			return;
 		}
@@ -158,7 +158,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
 			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
-		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
+		((HE_MESSAGE_ENVELOPE*) m)->target_count = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time = *(int*) &gm_GameTime;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_hour = gm_GameTimeHour;
@@ -185,13 +185,13 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			if (*(unsigned short*) e != id && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
 				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
 				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) = *(int*) (e + 4);
-				((HE_MESSAGE_ENVELOPE*) m)->f_10 = ((HE_MESSAGE_ENVELOPE*) m)->f_10 + 1;
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
+				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
 		}
-		m[0x58] = ((HE_MESSAGE_ENVELOPE*) m)->f_10;
-		if (((HE_MESSAGE_ENVELOPE*) m)->f_10 == 0) {
+		m[0x58] = ((HE_MESSAGE_ENVELOPE*) m)->target_count;
+		if (((HE_MESSAGE_ENVELOPE*) m)->target_count == 0) {
 			actionCtx[7] = actionCtx[7] + 1;
 			return;
 		}
@@ -217,7 +217,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
 			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
-		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
+		((HE_MESSAGE_ENVELOPE*) m)->target_count = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time = *(int*) &gm_GameTime;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_hour = gm_GameTimeHour;
@@ -231,12 +231,12 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			if (*(short*) e != -1 && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
 				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
 				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) = *(int*) (e + 4);
-				((HE_MESSAGE_ENVELOPE*) m)->f_10 = ((HE_MESSAGE_ENVELOPE*) m)->f_10 + 1;
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
+				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
 		}
-		if (((HE_MESSAGE_ENVELOPE*) m)->f_10 == 0) {
+		if (((HE_MESSAGE_ENVELOPE*) m)->target_count == 0) {
 			actionCtx[7] = actionCtx[7] + 1;
 			return;
 		}
@@ -270,7 +270,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->game_time = *(int*) &gm_GameTime;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_hour = gm_GameTimeHour;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_slice = gm_GameTimeSliceDword;
-		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
+		((HE_MESSAGE_ENVELOPE*) m)->target_count = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_tail = gm_GameTimeTailWord;
 		m[0x36] = 1;

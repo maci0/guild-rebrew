@@ -12,7 +12,7 @@ void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, u
 
 	value = 0xffffff;
 	side = width >> lod;
-	count = chunk->f_18;
+	count = (unsigned int) chunk->pointBuffer;
 	chunk->f_5e = 255;
 	chunk->f_58 = 0;
 	chunk->f_61 = 0;
@@ -25,16 +25,16 @@ void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, u
 	count = count * count;
 	count = count * 5;
 	count = count << 4;
-	chunk->f_18 = m_alloc(count, (char*) 0x5fbae0);
+	chunk->pointBuffer = m_alloc(count, (char*) 0x5fbae0);
 L_47:
-	if (chunk->f_28 != 0) {
+	if (chunk->polygonBuffer != 0) {
 		goto L_69;
 	}
 	count = side + 1;
 	count = count * count;
 	count = count * 5;
 	count = count << 4;
-	chunk->f_28 = m_alloc(count, (char*) 0x5fbad0);
+	chunk->polygonBuffer = m_alloc(count, (char*) 0x5fbad0);
 L_69:
 	if (chunk->f_30 != 0) {
 		goto L_86;
@@ -70,15 +70,15 @@ L_cb:
 	}
 	i = 0;
 	while (1) {
-		point = chunk->f_18;
+		point = chunk->pointBuffer;
 		i = i + 0x50;
 		count = count - 1;
 		*(int*) (i + point - 8) = 0;
-		point = chunk->f_18;
+		point = chunk->pointBuffer;
 		*(char*) (i + point - 4) = 0;
-		point = chunk->f_18;
+		point = chunk->pointBuffer;
 		*(int*) (i + point - 0xc) = value;
-		point = chunk->f_18;
+		point = chunk->pointBuffer;
 		*(int*) (i + point - 0x10) = value;
 		if (count != 0) {
 			goto L_dd;
@@ -94,25 +94,25 @@ L_100:
 	}
 	i = 0;
 	while (1) {
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		i = i + 0x28;
 		count = count - 1;
 		*(float*) (polygon + i - 0x10) = 16.0f;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (polygon + i - 8) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (polygon + i - 0xc) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(char*) (polygon + i - 4) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (i + polygon - 0x28) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (polygon + i - 0x24) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (polygon + i - 0x20) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (polygon + i - 0x18) = 0;
-		polygon = chunk->f_28;
+		polygon = chunk->polygonBuffer;
 		*(int*) (polygon + i - 0x14) = 0;
 		if (count != 0) {
 			goto L_111;

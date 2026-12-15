@@ -165,12 +165,12 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	*(unsigned char*) (raw + 0x8037) =
 		(*(unsigned char*) (raw + 0x8037) ^ *(unsigned char*) FLOOR_PATCH_VALUE(0x6b8305, 0x661625)) & 0xf ^
 		*(unsigned char*) (raw + 0x8037);
-	if (floorSpec->f_40 && floorSpec->f_9c > 0) {
-		n = floorSpec->f_9c;
+	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
+		n = floorSpec->grid_size;
 		*v6 = n;
 		dst = m_alloc(n * n, str_d3_fl_Height);
 		v6[4] = (int) dst;
-		copy_43fa10(dst, floorSpec->f_40, *v6 * *v6);
+		copy_43fa10(dst, floorSpec->height_map_data, *v6 * *v6);
 	}
 	else {
 		vfs_BuildDirPath(
@@ -201,8 +201,8 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	value = n - 1;
 	v6[2] = (n * n - 1) | value;
 	v6[3] = value;
-	if (floorSpec->f_98.s32 > 0 && floorSpec->f_a0) {
-		if (floorSpec->f_44 && floorSpec->f_9c > 0) {
+	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
+		if (floorSpec->f_44 && floorSpec->grid_size > 0) {
 			dst = m_alloc(*v6 * *v6, str_d3_fl_Water_height);
 			v6[6] = (int) dst;
 			copy_43fa10(dst, floorSpec->f_44, *v6 * *v6);
@@ -225,19 +225,19 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
 			}
 		}
-		*(unsigned char*) (raw + 0x8035) = floorSpec->f_98.u8;
+		*(unsigned char*) (raw + 0x8035) = floorSpec->water_record_count.u8;
 		dst = m_alloc(
 			(unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158,
 			(char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c)
 		);
 		v6[0x1f68] = (int) dst;
-		copy_43fa10(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
+		copy_43fa10(dst, floorSpec->water_records, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
 	}
 	cell = (int*) floorSpec;
-	if (((D3_FLOOR_SPEC*) cell)->f_88 && ((D3_FLOOR_SPEC*) cell)->f_9c > 0) {
+	if (((D3_FLOOR_SPEC*) cell)->texture_map_data && ((D3_FLOOR_SPEC*) cell)->grid_size > 0) {
 		dst = m_alloc(*v6 * *v6, str_d3_fl_Texture);
 		v6[5] = (int) dst;
-		copy_43fa10(dst, ((D3_FLOOR_SPEC*) cell)->f_88, *v6 * *v6);
+		copy_43fa10(dst, ((D3_FLOOR_SPEC*) cell)->texture_map_data, *v6 * *v6);
 		i = 0;
 	}
 	else {

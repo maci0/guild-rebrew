@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 
 /* ADDRESS: GOLD 0x004c59b0 */
 /* ADDRESS: GOLDTL 0x004c6470 */
@@ -6,9 +8,11 @@
 void cm_RequestSetEntityLevel(int entityId, char level)
 {
 	char buf[0x9c];
+	CM_SET_ENTITY_LEVEL_CMD* packet;
 
-	buf[0] = 0x48;
-	*(int*) (buf + 0x10) = entityId;
-	buf[0x14] = level;
+	packet = (CM_SET_ENTITY_LEVEL_CMD*) buf;
+	packet->command_id = cmdt_SET_ENTITY_LEVEL;
+	packet->entity_id = entityId;
+	packet->level = (unsigned char) level;
 	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

@@ -87,11 +87,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	strcpy(raw + 0x1a24, p48);
 	*(unsigned char*) (raw + 0x1c71) =
 		(*(unsigned char*) (raw + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^ *(unsigned char*) (raw + 0x1c71);
-	if (floorSpec->f_40 && floorSpec->f_9c > 0) {
-		*v6 = floorSpec->f_9c;
+	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
+		*v6 = floorSpec->grid_size;
 		dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fbce0);
 		v6[4] = (int) dst;
-		name = (char*) floorSpec->f_40;
+		name = (char*) floorSpec->height_map_data;
 		count = *v6 * *v6;
 		memcpy(dst, name, count);
 	}
@@ -118,8 +118,8 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	}
 	v6[2] = (*v6 * *v6 - 1) | (*v6 - 1);
 	v6[3] = *v6 - 1;
-	if (floorSpec->f_98.s32 > 0 && floorSpec->f_a0) {
-		if (floorSpec->f_44 && floorSpec->f_9c > 0) {
+	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
+		if (floorSpec->f_44 && floorSpec->grid_size > 0) {
 			dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fba70);
 			v6[6] = (int) dst;
 			name = (char*) floorSpec->f_44;
@@ -144,18 +144,18 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 				sprintf(msg, (char*) 0x5fbc44, path);
 			}
 		}
-		*(unsigned char*) (raw + 0x1c6d) = floorSpec->f_98.u8;
+		*(unsigned char*) (raw + 0x1c6d) = floorSpec->water_record_count.u8;
 		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158;
 		dst = (char*) m_alloc(count, (char*) 0x5fbc2c);
 		v6[0x678] = (int) dst;
-		name = (char*) floorSpec->f_a0;
+		name = (char*) floorSpec->water_records;
 		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158;
 		memcpy(dst, name, count);
 	}
-	if (floorSpec->f_88 && floorSpec->f_9c > 0) {
+	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
 		dst = (char*) m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
 		v6[5] = (int) dst;
-		name = (char*) floorSpec->f_88;
+		name = (char*) floorSpec->texture_map_data;
 		count = *v6 * *v6;
 		memcpy(dst, name, count);
 	}
@@ -179,7 +179,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	}
 
 	width = 0;
-	if (floorSpec->f_8c != width && floorSpec->f_9c > width) {
+	if (floorSpec->f_8c != width && floorSpec->grid_size > width) {
 		dst = (char*) m_alloc(*v6 * *v6 * 4, (char*) 0x5fbb24);
 		v6[8] = (int) dst;
 		name = (char*) floorSpec->f_8c;

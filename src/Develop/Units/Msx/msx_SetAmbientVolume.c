@@ -1,15 +1,13 @@
 #include "Develop/Units/Msx/msx.h"
-__declspec(dllimport) void __stdcall EnterCriticalSection(int);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(int);
 
 /* ADDRESS: GOLDDE 0x0041cd40 */
 /* ADDRESS: GOLDTL 0x0041fd30 */
-void msx_SetAmbientVolume(void* a)
+void msx_SetAmbientVolume(void* ambientVolume)
 {
-	if (*(int*) &msx_AmbientDriver != 0) {
-		EnterCriticalSection((int) &msx_TrackLock);
-		msx_SetMasterVolume(*(int*) &msx_AmbientDriver, (int) a);
-		*(int*) &msx_AmbientVolume = (int) a;
-		LeaveCriticalSection((int) &msx_TrackLock);
+	if (msx_AmbientDriver != 0) {
+		EnterCriticalSection(&msx_TrackLock);
+		msx_SetMasterVolume((int*) msx_AmbientDriver, (int) ambientVolume);
+		msx_AmbientVolume = (int) ambientVolume;
+		LeaveCriticalSection(&msx_TrackLock);
 	}
 }
