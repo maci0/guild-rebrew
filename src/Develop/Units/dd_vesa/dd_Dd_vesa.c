@@ -1,5 +1,5 @@
 #include <string.h>
-#pragma intrinsic(memset)
+#pragma intrinsic(memset, memcpy, strcpy)
 #pragma optimize("y", off)
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/d3/d3_d3d.h"
@@ -8,9 +8,13 @@
 #include <windows.h>
 
 char dd_SelectDirectDrawDriver(int, int, HWND, int);
+int dd_GetBitDepthFlag(int param);
+void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device);
 
 extern char str_D_develop_Units_dd_vesa_Dd_vesa_c[];
 extern char str_dd_DD_EnumDisplayModes_bpp[];
+extern int dd_DeviceCount;
+extern unsigned char dd_Devices[];
 extern unsigned int g_1463568;
 extern unsigned int g_146357c;
 extern unsigned int g_1463588;
@@ -140,10 +144,67 @@ void dd_BuildGlyphIndexTable(unsigned char* table)
 }
 
 /* ADDRESS: GOLD 0x0041c460 */
-int dd_EnumDevicesCallback(void)
+int __stdcall dd_EnumDevicesCallback(void* guid, char* description, char* name, unsigned char* capsA, unsigned char* capsB, int depth)
 {
-	/* stub */
-	return 0;
+	unsigned int flags;
+	unsigned int kind;
+	unsigned char* caps;
+	unsigned char* device;
+	unsigned char* volatile dest[1];
+	volatile int size;
+
+	flags = dd_GetBitDepthFlag(depth);
+	kind = *(unsigned int*) (capsA + 8);
+	if (kind != 0) {
+		if ((*(unsigned int*) (capsA + 0x9c) & flags) == 0) {
+			return 1;
+		}
+		if (kind == 1) {
+			return 1;
+		}
+		if ((capsA[4] & 0x40) == 0) {
+			return 1;
+		}
+		caps = capsA;
+		device = &dd_Devices[dd_DeviceCount * 0x338];
+		depth = 0x10;
+		size = depth;
+		dest[0] = device;
+		memcpy(dest[0], guid, size);
+		strcpy((char*) (device + 0x10), description);
+		strcpy((char*) (device + 0x110), name);
+		dest[0] = device + 0x210;
+		size = 0xfc;
+		memcpy(dest[0], caps, size);
+		device[0x30d] &= 0xfb;
+		dd_ExtractDeviceCaps(device + 0x210, device);
+		dd_DeviceCount++;
+		return dd_DeviceCount != 8;
+	}
+	if ((*(unsigned int*) (capsB + 0x9c) & flags) == 0) {
+		return 1;
+	}
+	if (*(unsigned int*) (capsB + 8) == 1) {
+		return 1;
+	}
+	if ((capsB[4] & 0x40) == 0) {
+		return 1;
+	}
+	caps = capsB;
+	depth = 0x10;
+	device = &dd_Devices[dd_DeviceCount * 0x338];
+	size = depth;
+	dest[0] = device;
+	memcpy(dest[0], guid, size);
+	strcpy((char*) (device + 0x10), description);
+	strcpy((char*) (device + 0x110), name);
+	dest[0] = device + 0x210;
+	size = 0xfc;
+	memcpy(dest[0], caps, size);
+	device[0x30d] |= 4;
+	dd_ExtractDeviceCaps(device + 0x210, device);
+	dd_DeviceCount++;
+	return dd_DeviceCount != 8;
 }
 
 /* Inferred from the DirectDraw4 enumeration and resolution-flag callback. */
