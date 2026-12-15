@@ -1107,7 +1107,7 @@ seed_params = [
 "0x38" = "positionZ"
 
 [records.d3_particle_emitter]
-seed_locals = ["d3_UpdateDriftEmitter:e"]
+seed_locals = ["d3_UpdateDriftEmitter:emitter"]
 access_views = true
 struct_name = "D3_PARTICLE_EMITTER"
 header = "src/Develop/Units/d3/d3_particle_emitter.h"
@@ -2318,7 +2318,7 @@ include = "Develop/Units/d3/d3_emitter_particle.h"
 stride = 0x54
 targets = ["GOLDTL", "GOLDDE"]
 access_views = true
-seed_locals = ["d3_StepParticleEmitter:particle", "d3_UpdateDriftEmitter:p"]
+seed_locals = ["d3_StepParticleEmitter:particle", "d3_UpdateDriftEmitter:particle"]
 
 [[records.d3_emitter_particle.name_sources]]
 header = "src/Develop/Units/d3/d3_particle_emitters.c"
