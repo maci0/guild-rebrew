@@ -3,36 +3,62 @@
 
 /* Inferred declarations and field names; the native method stride is 0x94. */
 typedef struct AM_EFFECT {
- unsigned char type;
- float value;
+	unsigned char type;
+	float value;
 } AM_EFFECT;
 
 typedef struct AM_METHOD {
- unsigned char type;
- char name[0x20];
- /* Existing opaque callback address views; invocation contracts remain unresolved. */
- void* score;
- void* start;
- void* run;
- AM_EFFECT effects[4];
- AM_EFFECT saved_effects[4];
- AM_EFFECT other_effects[4];
- int flags;
+	unsigned char type;
+	char name[0x20];
+	/* Existing opaque callback address views; invocation contracts remain unresolved. */
+	void* score;
+	void* start;
+	void* run;
+	AM_EFFECT effects[4];
+	AM_EFFECT saved_effects[4];
+	AM_EFFECT other_effects[4];
+	int flags;
 } AM_METHOD;
 
 struct GM_LAW_ENTRY;
 struct Actor;
 
 int am_RegisterMethod(AM_METHOD* method, char* read_profile);
-int ai_ComputeActionScore(float* firstScore, float* secondScore, int method,
- char* actor, struct GM_LAW_ENTRY* lawEntry);
-int ai_ComputeBaseActionScore(float* firstScore, float* secondScore, int method,
- void* actor, int unused, void* firstResult, void* secondResult);
-int ai_CalculateMatchingMethodEffects(float* firstScore, float* secondScore, int method,
- void* actor, int unused, void* firstResult, void* secondResult);
+int ai_ComputeActionScore(
+	float* firstScore,
+	float* secondScore,
+	int method,
+	char* actor,
+	struct GM_LAW_ENTRY* lawEntry
+);
+int ai_ComputeBaseActionScore(
+	float* firstScore,
+	float* secondScore,
+	int method,
+	void* actor,
+	int unused,
+	void* firstResult,
+	void* secondResult
+);
+int ai_CalculateMatchingMethodEffects(
+	float* firstScore,
+	float* secondScore,
+	int method,
+	void* actor,
+	int unused,
+	void* firstResult,
+	void* secondResult
+);
 int am_StartDummySicherheit(int actorKind, int unused, int busy);
-int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, struct Actor* actor,
- int busy, char* firstResult, int* secondResult);
+int ai_ScoreBestechung(
+	float* firstScore,
+	float* secondScore,
+	int idx,
+	struct Actor* actor,
+	int busy,
+	char* firstResult,
+	int* secondResult
+);
 int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2);
 struct Msg;
 struct Blk24;
@@ -54,7 +80,7 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg);
 int ai_RunAmtsbewerbung(int entity, char* request);
 int ai_RunBaumeister(char* entity, char* a2, char* a3);
 int ai_RunBestechung(int obj, char* target_desc, int bribe_data);
-int ai_RunBildung(int *actor, int *req);
+int ai_RunBildung(int* actor, int* req);
 int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out);
 int ai_RunBuyObject(int unused, struct Msg* m, struct Msg* ev);
 int ai_RunKreditNehmen(char* actor, char* action, char* terms);
@@ -81,7 +107,7 @@ int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 int ai_StartSabotieren(int who, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartStammtisch(int busy, unsigned short* self, int pending, struct Act* out);
 int ai_StartStudium(int a1, char* actor, int a3, struct Blk24* o1, struct Blk24* o2);
-int ai_StartUseAmt(int a, int b, int c, int *o1, int *o2);
+int ai_StartUseAmt(int a, int b, int c, int* o1, int* o2);
 int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartUseObjectAps(int kind, char* actor, int busy, struct Msg* out1, struct Msg* out2);
 int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
