@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object_view_gold.h"
+typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
+#else
+#include "Develop/Units/d3/d3_object_view_tl.h"
+typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
+#endif
+
 typedef struct {
 	char c[0x19];
 } blk19;
@@ -21,7 +29,7 @@ int gm_CheckDuelKnockout(char* e)
 		ch_CancelActionQueue(*(char**) (e + 0x184));
 		o = ch_CreateQueuedAction(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
 		*(blk19*) (o + 0xf0) = str_bewegung_zu_boden_sinken;
-		*(int*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x220) = 0;
+		(*(COMBAT_OBJECT_VIEW**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		cut_DuelFinishedFlag = 1;
 		return 1;
 	}

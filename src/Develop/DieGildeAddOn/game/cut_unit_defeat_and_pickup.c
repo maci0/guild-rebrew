@@ -1,6 +1,14 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include <string.h>
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object_view_gold.h"
+typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
+#else
+#include "Develop/Units/d3/d3_object_view_tl.h"
+typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
+#endif
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 
 #if defined(REBREW_GOLD)
 #define d3_GetObjectEntity cut_GetObjectEntity
@@ -37,7 +45,6 @@ void d3_ApplyWorldTransformToObject(char*, char*, char*);
 void d3_SetObjectVisible(char*, int);
 void d2_ShowStatusBanner(char*);
 
-
 /* ADDRESS: GOLD 0x004d3390 */
 /* ADDRESS: GOLDTL 0x004d4790 */
 /* ADDRESS: GOLDDE 0x004c16e0 */
@@ -54,18 +61,23 @@ int cut_HandleUnitDefeat(char* e)
 		p = ch_CreateQueuedAction(*(char**) (e + 0x184), ch_RunDeathFallAction, 0x14, 0x36, 1);
 		strcpy(p + 0xf0, "kampf/todumfallen");
 		e[8] = 0;
-		*(int*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x220) = 0;
+		(*(COMBAT_OBJECT_VIEW**) (*(char**) (e + 0x184) + 0x34))->scene_kind = 0;
 		sb_PlayVoice(0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
 		if (cut_RandMod(100) > 50) {
 			*(int*) (e + 0x24) = (-(int) *(float*) (e + 0x1c) - 20.0);
 			io_FormatTextBuffer(buf, 0x1181, *(unsigned short*) e);
-		} else {
+		}
+		else {
 			*(int*) (e + 0x24) = (10.0 - (int) *(float*) (e + 0x1c));
 			io_FormatTextBuffer(buf, 0x1182, *(unsigned short*) e);
 		}
 		q = *(char**) (e + 0x1ac);
 		if (q != 0) {
-			d3_ApplyWorldTransformToObject(q, *(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c, *(char**) (*(char**) (e + 0x184) + 0x34) + 0x18c);
+			d3_ApplyWorldTransformToObject(
+				q,
+				*(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c,
+				*(char**) (*(char**) (e + 0x184) + 0x34) + 0x18c
+			);
 			d3_SetObjectVisible(q, 1);
 			*(char**) (e + 0x1ac) = 0;
 			*(int*) (d3_GetObjectEntity(q) + 0xa) = *cut_CombatAttackerEntity;
@@ -79,7 +91,6 @@ int cut_HandleUnitDefeat(char* e)
 extern unsigned short* cut_CombatDefenderEntity;
 
 char d3_SetSubtreeVisible(int, unsigned char);
-
 
 /* ADDRESS: GOLD 0x004d3ae0 */
 /* ADDRESS: GOLDTL 0x004d4ee0 */
