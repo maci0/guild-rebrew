@@ -27,29 +27,51 @@ void io_WriteRegistryFloat(int, char*, int);
 void io_CloseRegistryKey(int);
 
 /* ADDRESS: GOLDTL 0x0044c6f0 */
-void d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
-			  int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16,
-			  int a17, int a18, int a19, int a20, int a21, int a22, int sectionName)
+void d3_WriteRegistrySettings(
+	int screen_width,
+	int screen_height,
+	int color_depth,
+	int use_triple_buffering,
+	int windowed,
+	int max_polygons,
+	int max_textures,
+	int max_mipmaps,
+	int z_buffer_depth,
+	int static_texture_fourcc,
+	int unused_config_word_11,
+	int floor_texture_divider,
+	int unused_config_word_13,
+	int unused_config_word_14,
+	int unused_config_word_15,
+	int window_width_bits,
+	int window_height_bits,
+	int window_x_offset_bits,
+	int window_y_offset_bits,
+	int near_z_bits,
+	int far_z_bits,
+	int view_distance_bits,
+	int registry_subkey
+)
 {
 	char* lodText;
 	char buf[0x100];
 	int sectionId;
 
-	sectionId = io_OpenRegistryKey(sectionName, 2);
+	sectionId = io_OpenRegistryKey(registry_subkey, 2);
 	if (sectionId == -1) {
 		return;
 	}
-	io_WriteRegistryDword(sectionId, str_d3_screen_res_x, a1);
-	io_WriteRegistryDword(sectionId, str_d3_screen_res_y, a2);
-	io_WriteRegistryDword(sectionId, str_d3_screen_res_depth, a3);
-	io_WriteRegistryDword(sectionId, str_d3d_use_triple, a4);
-	io_WriteRegistryDword(sectionId, str_d3_max_polys, a6);
-	io_WriteRegistryDword(sectionId, str_d3_max_textures, a7);
-	io_WriteRegistryDword(sectionId, str_d3_max_mipmaps, a8);
-	io_WriteRegistryDword(sectionId, str_d3d_floortex_divider, a12);
-	io_WriteRegistryDword(sectionId, str_d3d_z_buffer_depth, a9);
-	io_WriteRegistryDword(sectionId, str_d3d_static_texture_fourcc, a10);
-	io_WriteRegistryDword(sectionId, str_d3d_windowed, a5);
+	io_WriteRegistryDword(sectionId, str_d3_screen_res_x, screen_width);
+	io_WriteRegistryDword(sectionId, str_d3_screen_res_y, screen_height);
+	io_WriteRegistryDword(sectionId, str_d3_screen_res_depth, color_depth);
+	io_WriteRegistryDword(sectionId, str_d3d_use_triple, use_triple_buffering);
+	io_WriteRegistryDword(sectionId, str_d3_max_polys, max_polygons);
+	io_WriteRegistryDword(sectionId, str_d3_max_textures, max_textures);
+	io_WriteRegistryDword(sectionId, str_d3_max_mipmaps, max_mipmaps);
+	io_WriteRegistryDword(sectionId, str_d3d_floortex_divider, floor_texture_divider);
+	io_WriteRegistryDword(sectionId, str_d3d_z_buffer_depth, z_buffer_depth);
+	io_WriteRegistryDword(sectionId, str_d3d_static_texture_fourcc, static_texture_fourcc);
+	io_WriteRegistryDword(sectionId, str_d3d_windowed, windowed);
 	lodText = buf;
 	switch (*(int*) 0x67ac90) {
 	case 1:
@@ -66,13 +88,13 @@ void d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, int a6, in
 		break;
 	}
 	io_WriteRegistryString(sectionId, str_d3io_LODMode, lodText);
-	io_WriteRegistryFloat(sectionId, str_d3_window_width, a16);
-	io_WriteRegistryFloat(sectionId, str_d3_window_height, a17);
-	io_WriteRegistryFloat(sectionId, str_d3_window_x_offset, a18);
-	io_WriteRegistryFloat(sectionId, str_d3_window_y_offset, a19);
-	io_WriteRegistryFloat(sectionId, str_d3_window_near_z, a20);
-	io_WriteRegistryFloat(sectionId, str_d3_window_far_z, a21);
-	io_WriteRegistryFloat(sectionId, str_d3_window_viewdistance, a22);
+	io_WriteRegistryFloat(sectionId, str_d3_window_width, window_width_bits);
+	io_WriteRegistryFloat(sectionId, str_d3_window_height, window_height_bits);
+	io_WriteRegistryFloat(sectionId, str_d3_window_x_offset, window_x_offset_bits);
+	io_WriteRegistryFloat(sectionId, str_d3_window_y_offset, window_y_offset_bits);
+	io_WriteRegistryFloat(sectionId, str_d3_window_near_z, near_z_bits);
+	io_WriteRegistryFloat(sectionId, str_d3_window_far_z, far_z_bits);
+	io_WriteRegistryFloat(sectionId, str_d3_window_viewdistance, view_distance_bits);
 	io_WriteRegistryDword(sectionId, str_d3_registry_version, 3);
 	io_CloseRegistryKey(sectionId);
 }

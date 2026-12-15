@@ -23,18 +23,18 @@ void d3snd_SetVoiceFlag0x10(int*, int);
 /* ADDRESS: GOLDDE 0x00417380 */
 unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 {
-	unsigned int ambient_voice_slot;
+	unsigned int ambient_voice_cache_record;
 	int which;
 	char* name;
 	int* voice;
 
-	ambient_voice_slot = 0;
+	ambient_voice_cache_record = 0;
 	which = *cacheSlot;
 	switch (which) {
 	case 1:
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_A)) {
 			voice = (int*) d3snd_AmbientVoiceSlotA;
-			ambient_voice_slot = D3_AMBIENT_SLOT_A;
+			ambient_voice_cache_record = D3_AMBIENT_SLOT_A;
 			if (voice != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 0);
 			}
@@ -50,20 +50,20 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			*cacheSlot = 0;
 			goto done;
 		fail_a:
-			ambient_voice_slot = 0;
-			*cacheSlot = ambient_voice_slot;
+			ambient_voice_cache_record = 0;
+			*cacheSlot = ambient_voice_cache_record;
 			goto done;
 		}
 		name = str_6776b8 + sampleIndex * 0x19;
 		if (strcmp((char*) D3_AMBIENT_SLOT_A, name) != 0) {
 			goto done;
 		}
-		ambient_voice_slot = D3_AMBIENT_SLOT_A;
+		ambient_voice_cache_record = D3_AMBIENT_SLOT_A;
 		goto done;
 	case 0:
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_B)) {
 			voice = (int*) d3snd_AmbientVoiceSlotB;
-			ambient_voice_slot = D3_AMBIENT_SLOT_B;
+			ambient_voice_cache_record = D3_AMBIENT_SLOT_B;
 			if (voice != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 0);
 			}
@@ -80,20 +80,20 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			*cacheSlot = 1;
 			goto done;
 		fail_common:
-			ambient_voice_slot = 0;
-			return ambient_voice_slot;
+			ambient_voice_cache_record = 0;
+			return ambient_voice_cache_record;
 		}
 		name = str_6776b8 + sampleIndex * 0x19;
 		if (strcmp((char*) D3_AMBIENT_SLOT_B, name) != 0) {
 			goto done;
 		}
 		*cacheSlot = 1;
-		ambient_voice_slot = D3_AMBIENT_SLOT_B;
+		ambient_voice_cache_record = D3_AMBIENT_SLOT_B;
 		goto done;
 	case -1:
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_A)) {
 			voice = (int*) d3snd_AmbientVoiceSlotA;
-			ambient_voice_slot = D3_AMBIENT_SLOT_A;
+			ambient_voice_cache_record = D3_AMBIENT_SLOT_A;
 			if (voice != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 0);
 			}
@@ -113,13 +113,13 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 		}
 		name = str_6776b8 + sampleIndex * 0x19;
 		if (strcmp((char*) D3_AMBIENT_SLOT_A, name) == 0) {
-			ambient_voice_slot = D3_AMBIENT_SLOT_A;
+			ambient_voice_cache_record = D3_AMBIENT_SLOT_A;
 			*cacheSlot = 0;
 			goto done;
 		}
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_B)) {
 			voice = (int*) d3snd_AmbientVoiceSlotB;
-			ambient_voice_slot = D3_AMBIENT_SLOT_B;
+			ambient_voice_cache_record = D3_AMBIENT_SLOT_B;
 			if (voice != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 0);
 			}
@@ -140,11 +140,11 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			goto done;
 		}
 		*cacheSlot = 1;
-		ambient_voice_slot = D3_AMBIENT_SLOT_B;
+		ambient_voice_cache_record = D3_AMBIENT_SLOT_B;
 		goto done;
 	}
 done:
-	return ambient_voice_slot;
+	return ambient_voice_cache_record;
 }
 
 /* Layout scaffolding: shifts the next source object to its reference

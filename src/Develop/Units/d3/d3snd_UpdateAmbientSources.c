@@ -117,7 +117,7 @@ void d3_TransposeMatrix4x4(int* src, int* dst);
 /* ADDRESS: GOLDDE 0x004176d0 */
 void d3snd_UpdateAmbientSources(void)
 {
-	int probe_slot_index;
+	int slot_or_entry_index;
 	int slot;
 	int hint;
 	int steps;
@@ -194,14 +194,14 @@ void d3snd_UpdateAmbientSources(void)
 			 ((2000 - hint) * flt_0_0005));
 		entries[0].pan = 63;
 		count = 1;
-		for (probe_slot_index = 0; probe_slot_index < (int) d3sndw_SlotCount;) {
-			((int*) d3sndw_SlotStates)[probe_slot_index++] = 3;
+		for (slot_or_entry_index = 0; slot_or_entry_index < (int) d3sndw_SlotCount;) {
+			((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 3;
 		}
 	}
 	else {
 	fill_one:
-		for (probe_slot_index = 0; probe_slot_index < (int) d3sndw_SlotCount;) {
-			((int*) d3sndw_SlotStates)[probe_slot_index++] = 1;
+		for (slot_or_entry_index = 0; slot_or_entry_index < (int) d3sndw_SlotCount;) {
+			((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 1;
 		}
 	}
 	for (steps = 1; (float) steps < flt_677688; steps++) {
@@ -262,12 +262,12 @@ void d3snd_UpdateAmbientSources(void)
 			}
 			volume = 1;
 			sum = d3snd_ProbeSinTable[slot];
-			for (probe_slot_index = 0; probe_slot_index < d3sndw_SlotCount; probe_slot_index++) {
-				if (probe_slot_index != slot &&
-					((int*) d3sndw_SlotWaterIds)[probe_slot_index] == ((int*) d3sndw_SlotWaterIds)[slot]) {
-					((int*) d3sndw_SlotWaterIds)[probe_slot_index] = 0;
+			for (slot_or_entry_index = 0; slot_or_entry_index < d3sndw_SlotCount; slot_or_entry_index++) {
+				if (slot_or_entry_index != slot &&
+					((int*) d3sndw_SlotWaterIds)[slot_or_entry_index] == ((int*) d3sndw_SlotWaterIds)[slot]) {
+					((int*) d3sndw_SlotWaterIds)[slot_or_entry_index] = 0;
 					volume++;
-					sum += d3snd_ProbeSinTable[probe_slot_index];
+					sum += d3snd_ProbeSinTable[slot_or_entry_index];
 				}
 			}
 			id = ((int*) d3sndw_SlotWaterIds)[slot];
@@ -329,12 +329,12 @@ void d3snd_UpdateAmbientSources(void)
 		}
 	case 2:
 		state = -1;
-		for (probe_slot_index = 0; probe_slot_index < count; probe_slot_index++) {
-			voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[probe_slot_index].id, &state);
+		for (slot_or_entry_index = 0; slot_or_entry_index < count; slot_or_entry_index++) {
+			voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[slot_or_entry_index].id, &state);
 			if (voice != 0) {
 				if (voice->handle != 0) {
-					sb_SetVoiceVolume((int*) voice->handle, entries[probe_slot_index].volume);
-					sb_SetVoicePan((int*) voice->handle, entries[probe_slot_index].pan);
+					sb_SetVoiceVolume((int*) voice->handle, entries[slot_or_entry_index].volume);
+					sb_SetVoicePan((int*) voice->handle, entries[slot_or_entry_index].pan);
 				}
 				if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
 					d3snd_PlaySource((char*) voice, 0, 0, 0);
