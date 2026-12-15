@@ -1204,6 +1204,7 @@ seed_params = [
 "0x140" = "direct_draw_surface"
 
 [records.d3_floor_tl]
+existing_header = true
 access_views = true
 struct_name = "D3_FLOOR_TL"
 header = "src/Develop/Units/d3/d3_floor_tl.h"
@@ -1226,32 +1227,13 @@ seed_params = [
 
 [records.d3_floor_tl.field_records]
 
-[records.d3_floor_tl.field_names]
-"0x0" = "heightGridSide"
-"0x4" = "floorCellSpan"
-"0x10" = "heightMap"
-"0x50" = "floorOriginX"
-"0x54" = "floorOriginY"
-"0x58" = "floorOriginZ"
-"0x60" = "cellXAxisX"
-"0x64" = "cellXAxisY"
-"0x68" = "cellXAxisZ"
-"0x70" = "cellYAxisX"
-"0x74" = "cellYAxisY"
-"0x78" = "cellYAxisZ"
-"0x80" = "cellZAxisX"
-"0x84" = "cellZAxisY"
-"0x88" = "cellZAxisZ"
-"0x7da0" = "waterRegions"
-"0x8034" = "waterTextureSlot"
-"0x8035" = "waterRegionCount"
-
 [records.d3_floor_tl.byte_span_names]
 "0x30" = "textureHandles"
 "0x7e24" = "textureNames"
 
 
 [records.d3_floor_gold]
+existing_header = true
 access_views = true
 struct_name = "D3_FLOOR_GOLD"
 header = "src/Develop/Units/d3/d3_floor_gold.h"
@@ -1274,11 +1256,6 @@ seed_params = [
 ]
 
 [records.d3_floor_gold.field_records]
-
-[records.d3_floor_gold.field_names]
-"0x19e0" = "waterRegions"
-"0x1c6c" = "waterTextureSlot"
-"0x1c6d" = "waterRegionCount"
 
 [records.d3_floor_gold.byte_span_names]
 "0x1a64" = "textureNames"
@@ -1930,6 +1907,7 @@ tables = []
 seed_locals = []
 
 [records.d3_texture_tl]
+existing_header = true
 access_views = true
 struct_name = "D3_TEXTURE_TL"
 header = "src/Develop/Units/d3/d3_texture_tl.h"
@@ -1939,24 +1917,6 @@ producer_functions = ["d3_FindTextureByName"]
 tables = ["d3_TextureBank"]
 seed_locals = []
 targets = ["GOLDTL", "GOLDDE"]
-
-[records.d3_texture_tl.field_names]
-"0x0" = "name_first_char"
-"0x40" = "reference_count"
-"0x44" = "alias_texture_index"
-"0x48" = "animation_group_id"
-"0x50" = "texture_handle"
-"0x54" = "texture_flags"
-"0x55" = "high_control_bits"
-"0x56" = "frame_delay_control"
-"0x58" = "style_key"
-"0x5c" = "animation_frame_count"
-"0x5d" = "animation_frame_index"
-"0x5e" = "animation_rate_flags"
-"0x60" = "format"
-"0x64" = "width"
-"0x68" = "source_width"
-"0x6c" = "repeated_color_byte"
 
 [records.d3_texture_tl.byte_span_names]
 "0x1" = "name_tail"
