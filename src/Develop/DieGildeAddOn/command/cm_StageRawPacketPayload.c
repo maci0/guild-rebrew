@@ -6,16 +6,16 @@ unsigned char cm_RawPacketPayloadBuf[0x400];
 /* ADDRESS: GOLD 0x004c4480 */
 /* ADDRESS: GOLDTL 0x004c4df0 */
 /* ADDRESS: GOLDDE 0x004b2800 */
-int cm_StageRawPacketPayload(unsigned short n, void* src)
+int cm_StageRawPacketPayload(unsigned short payload_size, void* payload)
 {
 	if (cm_StagedRawPacketLen != 0) {
 		return 0;
 	}
-	if (n > 0x3fe) {
+	if (payload_size > 0x3fe) {
 		return 0;
 	}
-	*(unsigned short*) cm_RawPacketPayloadBuf = n;
-	memcpy(cm_RawPacketPayloadBuf + sizeof(n), src, n);
-	cm_StagedRawPacketLen = n + 2;
+	*(unsigned short*) cm_RawPacketPayloadBuf = payload_size;
+	memcpy(cm_RawPacketPayloadBuf + sizeof(payload_size), payload, payload_size);
+	cm_StagedRawPacketLen = payload_size + 2;
 	return 1;
 }
