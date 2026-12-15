@@ -1,28 +1,28 @@
 /* ADDRESS: GOLDTL 0x004a7710 */
-int gm_CountMatchingCardSuits(int* indices, int a1)
+int gm_CountMatchingCardSuits(int* card_indices, int skip_first_two)
 {
-	int i;
-	int key;
-	int hits;
+	int card_index;
+	int reference_suit;
+	int matching_count;
 
-	hits = 1;
-	i = a1 ? 2 : 0;
-	if (indices[i] < 0) {
+	matching_count = 1;
+	card_index = skip_first_two ? 2 : 0;
+	if (card_indices[card_index] < 0) {
 		return 0;
 	}
-	if (indices[i + 1] < 0) {
+	if (card_indices[card_index + 1] < 0) {
 		return 0;
 	}
-	key = *(int*) (0x1007ce4 + indices[i] * 16);
-	i++;
-	while (i < 5) {
-		if (indices[i] < 0) {
+	reference_suit = *(int*) (0x1007ce4 + card_indices[card_index] * 16);
+	card_index++;
+	while (card_index < 5) {
+		if (card_indices[card_index] < 0) {
 			break;
 		}
-		if (key == *(int*) (0x1007ce4 + indices[i] * 16)) {
-			hits++;
+		if (reference_suit == *(int*) (0x1007ce4 + card_indices[card_index] * 16)) {
+			matching_count++;
 		}
-		i++;
+		card_index++;
 	}
-	return hits;
+	return matching_count;
 }
