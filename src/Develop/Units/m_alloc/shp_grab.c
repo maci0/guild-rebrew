@@ -178,11 +178,12 @@ unsigned int* shp_GrabBit24(
 /* ADDRESS: GOLDTL 0x00477ae0 */
 unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixels, char spriteMode, int stride)
 {
-	unsigned int* v6;
-	unsigned int* v8;
+	unsigned int* working_shape;
+	unsigned int* output_cursor;
+	unsigned int* result;
 	int col;
 	int row;
-	char* v20;
+	char* source_pixel;
 	char black[3];
 	unsigned short xmin;
 	unsigned short ymin;
@@ -196,20 +197,20 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 	xmin = width;
 	ymax = 0;
 	ymin = height;
-	v6 = m_alloc((width * 0xc + 4) * height + 0x32, str_shp_t_GrabBit24NoRS_ShapeHeader);
+	working_shape = m_alloc((width * 0xc + 4) * height + 0x32, str_shp_t_GrabBit24NoRS_ShapeHeader);
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
-			v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
-			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col > (int) xmax) {
+			source_pixel = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
+			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_RGB) && col > (int) xmax) {
 				xmax = col;
 			}
-			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col < (int) xmin) {
+			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_RGB) && col < (int) xmin) {
 				xmin = col;
 			}
-			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && row > (int) ymax) {
+			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_RGB) && row > (int) ymax) {
 				ymax = row;
 			}
-			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && row < (int) ymin) {
+			if (d2_CompareRgb(source_pixel, (char*) &SHP_KEY_RGB) && row < (int) ymin) {
 				ymin = row;
 			}
 		}
@@ -220,50 +221,54 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 		ymax = 0;
 		ymin = 0;
 	}
-	((SHP_SHAPE_HEADER*) v6)->f_4.u16 = xmin;
-	((SHP_SHAPE_HEADER*) v6)->f_6.u16 = (xmax + 1);
-	((SHP_SHAPE_HEADER*) v6)->f_8.u16 = ymin;
-	((SHP_SHAPE_HEADER*) v6)->f_a.u16 = (ymax + 1);
-	((SHP_SHAPE_HEADER*) v6)->f_e.u16 = xmin;
-	((SHP_SHAPE_HEADER*) v6)->f_10.u16 = ymin;
-	((SHP_SHAPE_HEADER*) v6)->f_12.u16 = (xmax + 1);
-	((SHP_SHAPE_HEADER*) v6)->f_14.u16 = (ymax + 1);
+	((SHP_SHAPE_HEADER*) working_shape)->f_4.u16 = xmin;
+	((SHP_SHAPE_HEADER*) working_shape)->f_6.u16 = (xmax + 1);
+	((SHP_SHAPE_HEADER*) working_shape)->f_8.u16 = ymin;
+	((SHP_SHAPE_HEADER*) working_shape)->f_a.u16 = (ymax + 1);
+	((SHP_SHAPE_HEADER*) working_shape)->f_e.u16 = xmin;
+	((SHP_SHAPE_HEADER*) working_shape)->f_10.u16 = ymin;
+	((SHP_SHAPE_HEADER*) working_shape)->f_12.u16 = (xmax + 1);
+	((SHP_SHAPE_HEADER*) working_shape)->f_14.u16 = (ymax + 1);
 	if (d2_CompareRgb((char*) &shp_KeyColorRedMask, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
-				v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
-				if (!d2_CompareRgb(v20, (char*) shp_KeyColorBlue)) {
+				source_pixel = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
+				if (!d2_CompareRgb(source_pixel, (char*) shp_KeyColorBlue)) {
 					xmin = col;
 					ymin = row;
-					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
+					d2_WritePixelRgb(source_pixel, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
-				if (!d2_CompareRgb(v20, (char*) &shp_KeyColorRedMask)) {
+				if (!d2_CompareRgb(source_pixel, (char*) &shp_KeyColorRedMask)) {
 					xmax = col;
 					ymax = row;
-					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
+					d2_WritePixelRgb(source_pixel, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
 			}
 		}
 	}
-	((SHP_SHAPE_HEADER*) v6)->f_16.u16 = xmin;
-	((SHP_SHAPE_HEADER*) v6)->f_18.u16 = ymin;
-	((SHP_SHAPE_HEADER*) v6)->f_1a.u16 = xmax;
-	((SHP_SHAPE_HEADER*) v6)->f_1c.u16 = ymax;
-	*v6 = 0x32;
-	v8 = (unsigned int*) ((char*) v6 + 0x32);
-	for (row = 0; row < (int) ((SHP_SHAPE_HEADER*) v6)->f_a.u16; row++) {
-		memcpy(v8, &pixels[((y + row) * SHP_PITCH(stride) + x) * 3], ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3);
-		v8 = (unsigned int*) ((char*) v8 + ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3);
-		((SHP_SHAPE_HEADER*) v6)->f_2e.u32 += ((SHP_SHAPE_HEADER*) v6)->f_6.u16;
-		*v6 += ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3;
+	((SHP_SHAPE_HEADER*) working_shape)->f_16.u16 = xmin;
+	((SHP_SHAPE_HEADER*) working_shape)->f_18.u16 = ymin;
+	((SHP_SHAPE_HEADER*) working_shape)->f_1a.u16 = xmax;
+	((SHP_SHAPE_HEADER*) working_shape)->f_1c.u16 = ymax;
+	*working_shape = 0x32;
+	output_cursor = (unsigned int*) ((char*) working_shape + 0x32);
+	for (row = 0; row < (int) ((SHP_SHAPE_HEADER*) working_shape)->f_a.u16; row++) {
+		memcpy(
+			output_cursor,
+			&pixels[((y + row) * SHP_PITCH(stride) + x) * 3],
+			((SHP_SHAPE_HEADER*) working_shape)->f_6.u16 * 3
+		);
+		output_cursor = (unsigned int*) ((char*) output_cursor + ((SHP_SHAPE_HEADER*) working_shape)->f_6.u16 * 3);
+		((SHP_SHAPE_HEADER*) working_shape)->f_2e.u32 += ((SHP_SHAPE_HEADER*) working_shape)->f_6.u16;
+		*working_shape += ((SHP_SHAPE_HEADER*) working_shape)->f_6.u16 * 3;
 	}
-	((SHP_SHAPE_HEADER*) v6)->f_2a.u32 = 0;
-	*((char*) v6 + 0xd) = spriteMode;
-	((SHP_SHAPE_HEADER*) v6)->f_26.u32 = 0xffffffff;
-	v8 = m_alloc(*v6, str_shp_t_ShapeHeader);
-	memcpy(v8, v6, *v6);
-	m_FreeTracked(v6);
-	return v8;
+	((SHP_SHAPE_HEADER*) working_shape)->f_2a.u32 = 0;
+	*((char*) working_shape + 0xd) = spriteMode;
+	((SHP_SHAPE_HEADER*) working_shape)->f_26.u32 = 0xffffffff;
+	result = m_alloc(*working_shape, str_shp_t_ShapeHeader);
+	memcpy(result, working_shape, *working_shape);
+	m_FreeTracked(working_shape);
+	return result;
 }
 
 /* ADDRESS: GOLD 0x0047ab20 */
