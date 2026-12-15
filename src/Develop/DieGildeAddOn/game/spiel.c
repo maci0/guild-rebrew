@@ -21,8 +21,8 @@ typedef int (*ALLOCFN)(int, int, int);
 
 void gm_InitObjektHersteller(void);
 void gm_KillAllSpieler(void);
-extern unsigned int g_player_record_src;
-extern unsigned int g_player_record_dst;
+extern unsigned int gm_MarketSeedSrc;
+extern unsigned int gm_MarketSeedDst;
 
 extern int g_dynasty_name;
 extern char g_dynasty_name_ready;
@@ -838,7 +838,7 @@ void gm_InitObjektHersteller(void)
  * Dead ends measured on the way: routing all four stores through `copy_dst`
  * (843), only the first store through it (846), `copy_dst` assigned after
  * the first store (SIZE_MISMATCH, 211), a `char*` typed `copy_dst` with byte
- * displacements (SIZE_MISMATCH, 786), and biasing `dst_player_ptr` itself by
+ * displacements (SIZE_MISMATCH, 786), and biasing `market_seed` itself by
  * +2 (849, same as no bias) or +1/-1/-2 (worse).
  *
  * The producible-count loop's SIB base/index roles (`[esi+eax+0x21]`, counter
@@ -861,10 +861,10 @@ void gm_InitObjektHersteller(void)
 /* ADDRESS: SERVERDE 0x100142f0 */
 int gm_Open(char* map_id)
 {
-	unsigned int* src_player_ptr;
+	unsigned int* city_seed;
 	extern char s_gzip_mode_rb[];
-	unsigned int* dst_player_ptr;
-	unsigned int player_field;
+	unsigned int* market_seed;
+	unsigned int city_seed_word;
 	FILE* file_handle;
 	unsigned short slot_entry;
 	char item_category;
@@ -882,35 +882,35 @@ int gm_Open(char* map_id)
 	   text sits in a relocation slot, so a wrong string still scores RELOC;
 	   see archived docs/msvc6-c-shapes.md section 36. */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4d6, "gm_Open(): St\344dte", 1);
-	src_player_ptr = (unsigned int*) &g_player_record_src;
-	dst_player_ptr = (unsigned int*) &g_player_record_dst;
+	city_seed = (unsigned int*) &gm_MarketSeedSrc;
+	market_seed = (unsigned int*) &gm_MarketSeedDst;
 	do {
 #if defined(REBREW_SERVERDE)
-		unsigned int* copy_dst;
-		unsigned int* base;
-		base = dst_player_ptr + 2;
-		copy_dst = dst_player_ptr + 3;
-		base[-3] = src_player_ptr[-0x14];
-		player_field = *src_player_ptr;
-		base[-2] = 1000;
-		base[-1] = player_field;
-		copy_dst[-1] = 1000;
-		memcpy((void*) copy_dst, (void*) &g_producer_id_table, 0x2a80);
+		unsigned int* first_slot;
+		unsigned int* header_tail;
+		header_tail = market_seed + 2;
+		first_slot = market_seed + 3;
+		header_tail[-3] = city_seed[-0x14];
+		city_seed_word = *city_seed;
+		header_tail[-2] = 1000;
+		header_tail[-1] = city_seed_word;
+		first_slot[-1] = 1000;
+		memcpy((void*) first_slot, (void*) &g_producer_id_table, 0x2a80);
 #else
-		unsigned int* copy_dst;
-		unsigned int* base;
-		base = dst_player_ptr + 2;
-		copy_dst = dst_player_ptr + 3;
-		copy_dst[-4] = src_player_ptr[-0x14];
-		player_field = *src_player_ptr;
-		base[-2] = 1000;
-		base[-1] = player_field;
-		copy_dst[-1] = 1000;
-		memcpy((void*) copy_dst, (void*) &g_producer_id_table, 0x2a80);
+		unsigned int* first_slot;
+		unsigned int* header_tail;
+		header_tail = market_seed + 2;
+		first_slot = market_seed + 3;
+		first_slot[-4] = city_seed[-0x14];
+		city_seed_word = *city_seed;
+		header_tail[-2] = 1000;
+		header_tail[-1] = city_seed_word;
+		first_slot[-1] = 1000;
+		memcpy((void*) first_slot, (void*) &g_producer_id_table, 0x2a80);
 #endif
-		src_player_ptr = src_player_ptr + 0xbd;
-		dst_player_ptr = dst_player_ptr + 0xaa4;
-	} while ((int) src_player_ptr < (int) ((char*) &g_player_record_src + 0xec4));
+		city_seed = city_seed + 0xbd;
+		market_seed = market_seed + 0xaa4;
+	} while ((int) city_seed < (int) ((char*) &gm_MarketSeedSrc + 0xec4));
 	/* 0x100311f0 is "gm_Open(): Geb\344ude" (Latin-1 a-umlaut, byte 0xe4). */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4e3, "gm_Open(): Geb\344ude", 1);
 	g_entity_type_table = (char*) m_alloc(0xca78, "f3_gm:lpGebaeudePROT");

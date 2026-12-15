@@ -42,7 +42,7 @@ char g_gap_100978e8[2648] = {0};
 char g_entity_base_layout_at_96[2656] = {0};
 #endif
 char g_entity_end[4] = {0};
-unsigned int g_player_record_dst = 0;
+unsigned int gm_MarketSeedDst = 0;
 char g_town_records_layout_at_8[8] = {0};
 char* gm_MarketSlots = 0;
 #if defined(REBREW_SERVERDE)
@@ -57,9 +57,10 @@ char g_gap_100a8c3c[4] = {0};
 unsigned char g_city_records[84] = {0};
 unsigned int g_entity_slot_table[1] = {0};
 char g_city_records_layout_at_88[96] = {0};
-unsigned int g_player_record_src = 0;
+unsigned int gm_MarketSeedSrc = 0;
 #if defined(REBREW_SERVERDE)
-char g_gap_100a58e0[2832] = {0};
+char g_city_records_alignment_at_188[4] = {0};
+char g_city_records_layout_at_192[2832] = {0};
 #else
 char g_city_records_layout_at_188[2836] = {0};
 #endif
