@@ -14581,14 +14581,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10029594"]
 file = "src/Develop/DieGildeAddOnServer/server.c"
-name = "g_game_path"
+name = "srv_GameDataPath"
 kind = "DATA"
 type = "char[260]"
 size = 260
 section = ".data"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T07:41:47+00:00"
+status = "EXACT"
 
 ["SERVER.0x10029594".verification]
 status = "EXACT"
@@ -21417,23 +21417,24 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x101de9a0"]
 file = "src/bss_layout/bss_late.c"
-name = "g_module_path"
+name = "srv_ConfigPathBuffer"
 kind = "GLOBAL"
 type = "char[260]"
 size = 260
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:41:47+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x101de9a0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "9b6dd6203bb6d5c2b302f2e155641fb1334b046c9183a7f24dc8af1301f3690b"
-definition_hash = "8766fefb394f3f33ba521f6f0332c77d4fe4f2ac16c8629e451887550d944cb1"
+input_hash = "5c35b3c020de36be51fb38c26da3153b867653283131c6a2063561c3ec7c3d23"
+definition_hash = "b1e1a8dc0568b11ac7a641f3a92096abe2ad65127aed7d0386021ef9bc1b9e55"
 built_va = "0x101de9a0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-15T07:41:47+00:00"
 
 ["SERVER.0x101deaa4"]
 file = "src/bss_layout/bss_late.c"
@@ -123469,26 +123470,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x10027ad8"]
 storage_kind = "object"
-link_symbol = "_g_game_path"
+link_symbol = "_srv_GameDataPath"
 type = "char[260]"
-name = "g_game_path"
+name = "srv_GameDataPath"
 size = 260
 section = ".data"
 file = "src/Develop/DieGildeAddOnServer/server.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOnServer/server.c (obj:server.c.obj .data, _g_game_path, 260 B). Referenced by 2 German reloc(s) (first 0x10008d91)."
+note = "Storage in server.c.obj .data, _srv_GameDataPath, 260 bytes. Two German relocations, first at 0x10008d91."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T07:41:47+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10027ad8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "8c4c5413d075e4f96002398553cb9d8dc52b79f770f393bb61a542a088efcf72"
-definition_hash = "be25887b5645a949aa92e679b14338ae9e642d6284b2256a03c5c1e6f49bf081"
+input_hash = "618cb10484c80335fa923cc91ae335f5140af646df195230e1be3e150082744a"
+definition_hash = "fb54ba0e38672fadd9c65ad1ea34f2836e2eac80305320028df8752cd7ebbc46"
 built_va = "0x10027ad8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-15T07:41:47+00:00"
 ["SERVERDE.0x10027bdc"]
 storage_kind = "span"
 type = "unsigned char[4]"

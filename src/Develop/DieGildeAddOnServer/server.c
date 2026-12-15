@@ -39,7 +39,7 @@ char s_This_is_Gilde_talking__can_you_h[] = "This is Gilde talking, can you hear
 #else
 #define SERVER_GAME_PATH "\\project\\DieGilde\\game\\"
 #endif
-char g_game_path[0x104] = SERVER_GAME_PATH;
+char srv_GameDataPath[0x104] = SERVER_GAME_PATH;
 
 char g_game_path_default[0x104] = SERVER_GAME_PATH;
 
@@ -50,7 +50,7 @@ int g_server_flag = 1;
 
 extern int cm_SimulationTickIntervalMs; /* 0x1002c3f0 */
 
-extern char g_module_path[0x104]; /* 0x101de9a0 */
+extern char srv_ConfigPathBuffer[0x104]; /* 0x101de9a0 */
 
 /* srv_LoadBuf: drains the receive buffers of all connected
  * player slots. For each connected slot, loops calling
@@ -234,8 +234,8 @@ void Exit(void)
 /* ADDRESS: SERVERDE 0x10008d20 */
 SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 {
-	char* module_path;
-	char* ini_tail;
+	char* config_path;
+	char* config_filename_start;
 	unsigned int* player_slot;
 	unsigned int* transfer_progress;
 	unsigned int* payload_src;
@@ -265,22 +265,22 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	sleep_count = 0;
 #endif
 
-	module_path = (char*) g_module_path;
-	GetModuleFileNameA(0, module_path, 0x104);
-	ini_tail = strrchr(module_path, 0x5c);
-	*(unsigned int*) (ini_tail + 0) = *(unsigned int*) "\\game.ini";
-	*(unsigned int*) (ini_tail + 4) = *(unsigned int*) ("\\game.ini" + 4);
-	*(unsigned short*) (ini_tail + 8) = *(unsigned short*) ("\\game.ini" + 8);
+	config_path = (char*) srv_ConfigPathBuffer;
+	GetModuleFileNameA(0, config_path, 0x104);
+	config_filename_start = strrchr(config_path, 0x5c);
+	*(unsigned int*) (config_filename_start + 0) = *(unsigned int*) "\\game.ini";
+	*(unsigned int*) (config_filename_start + 4) = *(unsigned int*) ("\\game.ini" + 4);
+	*(unsigned short*) (config_filename_start + 8) = *(unsigned short*) ("\\game.ini" + 8);
 
-	srv_ListenPort = (int) GetPrivateProfileIntA("Config", "Port", 0x1d6b, module_path);
+	srv_ListenPort = (int) GetPrivateProfileIntA("Config", "Port", 0x1d6b, config_path);
 	srv_MaxPlayers = 2;
 	GetPrivateProfileStringA(
 		"General",
 		"GamePath",
 		"\\project\\diegildeaddon\\game\\",
-		(char*) &g_game_path,
+		(char*) &srv_GameDataPath,
 		0x104,
-		module_path
+		config_path
 	);
 
 	memcpy(startup_cfg_words, lpThreadParameter, 0x6a);
@@ -834,7 +834,7 @@ int srv_Init(void)
 	SetThreadPriority(hThread, 2);
 	((int (*)(void*, int, int, int)) InitializeLogAndErrorHandler)((void*) srv_CleanupSockets, 0, 0, 3);
 	m_init(0x7fa6);
-	strcpy(path, (char*) &g_game_path);
+	strcpy(path, (char*) &srv_GameDataPath);
 	strcat(path, "data\\");
 	if (gm_Open(path) < 0) {
 		sprintf(msg, "Could not open gamefiles path:%s", path);
