@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Ent {
 	unsigned short id;
@@ -15,15 +16,6 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
-typedef struct Rec18 {
-	char pad0[8];
-	unsigned char x8;
-	char pad9[3];
-	int xc;
-	char pad10[8];
-} Rec18;
-/* SIZE 0x18 */
-
 typedef struct PRIVILEGE_INCOME_INFO {
 	unsigned char a;
 	unsigned char b;
@@ -40,7 +32,7 @@ typedef struct PRIVILEGE_INCOME_INFO {
 extern const float amt_OfficePayLawMultipliers[];
 extern int gm_QueuedCommandCount;
 
-int amt_GetRoleTemplate(int idx, Rec18* out);
+int amt_GetRoleTemplate(int idx, OFFICE_ROLE_TEMPLATE* out);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_GetGuildHall(int n);
@@ -53,33 +45,33 @@ unsigned short gm_RandomMod(unsigned short);
 int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 {
 	PRIVILEGE_INCOME_INFO* out = out_ptr;
-	Rec18 q;
-	GM_LAW_ENTRY info;
-	float mult;
-	char* w;
-	int r;
-	int c;
+	OFFICE_ROLE_TEMPLATE role_template;
+	GM_LAW_ENTRY pay_law;
+	float pay_multiplier;
+	char* guild_hall;
+	int eligible;
+	int title_code;
 	int amount;
 
-	r = 0;
+	eligible = 0;
 	out->a = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166);
 	out->b = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade);
 	if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x1000) {
-		c = 0x26;
+		title_code = 0x26;
 	}
 	else if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x2000) {
-		c = 0x27;
+		title_code = 0x27;
 	}
 	else if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x800) {
-		c = 0x25;
+		title_code = 0x25;
 	}
 	else if ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x400) {
-		c = 0x24;
+		title_code = 0x24;
 	}
 	else {
-		c = ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x200) ? 0x23 : 0;
+		title_code = ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0x200) ? 0x23 : 0;
 	}
-	out->c = c;
+	out->c = title_code;
 	out->va = 0;
 	out->vb = 0;
 	out->vc = 0;
@@ -89,21 +81,21 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 		((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166) != 0 ||
 		 (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade) != 0 ||
 		 ((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].flags_1cc) & 0xe00) != 0)) {
-		gm_GetLawEntry(0xf, &info);
-		mult = amt_OfficePayLawMultipliers[info.value];
-		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade), &q);
-		out->vb = ((q.xc << 5) * mult);
-		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166), &q);
-		out->va = ((q.xc << 5) * mult);
-		amt_GetRoleTemplate(out->c, &q);
-		out->vc = ((q.xc << 5) * mult);
-		r = 1;
+		gm_GetLawEntry(0xf, &pay_law);
+		pay_multiplier = amt_OfficePayLawMultipliers[pay_law.value];
+		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].grade), &role_template);
+		out->vb = ((role_template.base_pay_units << 5) * pay_multiplier);
+		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].class_166), &role_template);
+		out->va = ((role_template.base_pay_units << 5) * pay_multiplier);
+		amt_GetRoleTemplate(out->c, &role_template);
+		out->vc = ((role_template.base_pay_units << 5) * pay_multiplier);
+		eligible = 1;
 		if (pay != 0) {
-			w = gm_GetGuildHall(1);
-			if (w == 0) {
+			guild_hall = gm_GetGuildHall(1);
+			if (guild_hall == 0) {
 				return 0;
 			}
-			if (gm_QueryEntities(((BUILDING_RECORD*) w)->f_5d.s32, 2, 6, 0, 0x115) == 0) {
+			if (gm_QueryEntities(((BUILDING_RECORD*) guild_hall)->f_5d.s32, 2, 6, 0, 0x115) == 0) {
 				return 0;
 			}
 			if (out->va != 0) {
@@ -134,17 +126,21 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 				gm_QueuedCommandCount++;
 			}
 			if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_type) == 3) {
-				amount = (gm_RandomMod((q.x8 + 2)) + q.x8) * 6400;
+				amount =
+					(gm_RandomMod(((unsigned char) role_template.f8 + 2)) + (unsigned char) role_template.f8) * 6400;
 				cm_RequestTransferCurrencyNoKill(
 					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
 					-1,
 					0,
 					amount
 				);
-				cm_RequestModifyHealth((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id), q.x8);
+				cm_RequestModifyHealth(
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+					(unsigned char) role_template.f8
+				);
 				gm_QueuedCommandCount += 2;
 			}
 		}
 	}
-	return r;
+	return eligible;
 }
