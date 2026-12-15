@@ -79,12 +79,6 @@ extern short gm_GameTimeTailWord;
 extern char gm_SlotTableKindView[];
 extern char gm_EntityNameField[];
 extern char g_entity_base[];
-#define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_7F4CA2 ((int) gm_SlotTableKindView)
-#define ADDR_7F4CA4 ((int) gm_EntityIdField)
-#define ADDR_7F4CD0 ((int) gm_EntityNameField)
-#define ADDR_85A0A0 ((int) g_entity_base)
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x470360: paired native operands (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5
@@ -184,8 +178,8 @@ common:
 	total = 0;
 	match = 0;
 	{
-		int ea = ADDR_7F4CA0;
-		while (ea < ADDR_85A0A0) {
+		int ea = ((int) gm_EntitySlotTable);
+		while (ea < ((int) g_entity_base)) {
 			e = (unsigned char*) ea;
 			if (e[8] > 0 && *(unsigned short*) e != 0xffff && e[2] != 0x0a &&
 				*(int*) (e + 0x16c) == rec->home_building.s32 && e[0x165] != 0 &&
@@ -215,8 +209,9 @@ common:
 		return;
 	}
 	{
-		unsigned char type =
-			((unsigned char*) ADDR_7F4CA2)[(unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c];
+		unsigned char type = ((unsigned char*) ((
+			int
+		) gm_SlotTableKindView))[(unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c];
 		if (type == 6 || type == 7) {
 			sel = gm_RandomMod(2) & 0xffff;
 			if (sel != 0 && rec->f_1c0 != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
@@ -398,12 +393,12 @@ L176c:
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.message_type = 0x3f;
-		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 		msg.home_building_entity_id = h->entity_id.s32;
 		msg.game_time = gm_GameTime;
 		msg.game_time_hour = *(int*) &gm_GameTimeHour;
 		msg.game_time_slice = gm_GameTimeSliceDword;
-		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
+		msg.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
 		msg.f5c = h->entity_id.s32;
@@ -476,12 +471,12 @@ Lcae:
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.message_type = 0x40;
-		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 		msg.home_building_entity_id = h->entity_id.s32;
 		msg.game_time = gm_GameTime;
 		msg.game_time_hour = *(int*) &gm_GameTimeHour;
 		msg.game_time_slice = gm_GameTimeSliceDword;
-		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
+		msg.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
 		msg.f5c = h->entity_id.s32;
@@ -541,11 +536,11 @@ L1e81:
 			unsigned short hid = *(unsigned short*) (e + 0x27);
 			unsigned short hsel = *(unsigned short*) (rec->home_building.s32 + 0x27);
 			if (hid != hsel && hid != 0xffff && (e[0x5a] & 1) == 0 && cat != 3 && cat != 5 && cat != 0) {
-				unsigned char* candidate = (unsigned char*) ADDR_7F4CA0 + (unsigned int) hid * 0x21c;
-				BUILDING_RECORD* q =
-					(BUILDING_RECORD*) *(int*) ((unsigned char*) ADDR_7F4CA0 + (unsigned int) hid * 0x21c + 0x16c);
+				unsigned char* candidate = (unsigned char*) ((int) gm_EntitySlotTable) + (unsigned int) hid * 0x21c;
+				BUILDING_RECORD* q = (BUILDING_RECORD*) *(int*) ((unsigned char*) ((int) gm_EntitySlotTable) +
+																 (unsigned int) hid * 0x21c + 0x16c);
 				if ((q == 0 || q->slot_index.u16 != hsel) &&
-					((unsigned char*) ADDR_7F4CA0)[(unsigned int) hid * 0x21c + 2] <= 7) {
+					((unsigned char*) ((int) gm_EntitySlotTable))[(unsigned int) hid * 0x21c + 2] <= 7) {
 					int node = *(int*) (e + 0x61);
 					if (node == 0 || gm_PosToStatsGrid(node + 0x4c, &cx, &cy) == 0) {
 						factor = 0;
@@ -559,11 +554,13 @@ L1e81:
 					factor = (float) (gm_RandomMod(100) & 0xffff) * factor * 0.01;
 					if (best != 0) {
 						int a2 = gm_AccumulateTyped2(
-							(unsigned char*) ADDR_7F4CA0 + (unsigned int) *(unsigned short*) (e + 0x27) * 0x21c
+							(unsigned char*) ((int) gm_EntitySlotTable) +
+							(unsigned int) *(unsigned short*) (e + 0x27) * 0x21c
 						);
 						float fa = (float) a2 * factor;
 						int b2 = gm_AccumulateTyped2(
-							(unsigned char*) ADDR_7F4CA0 + (unsigned int) *(unsigned short*) (best + 0x27) * 0x21c
+							(unsigned char*) ((int) gm_EntitySlotTable) +
+							(unsigned int) *(unsigned short*) (best + 0x27) * 0x21c
 						);
 						if (!(fa > (float) b2 * best_score)) {
 							goto L1a0c;
@@ -596,20 +593,20 @@ L1e81:
 		"ai_CalcMeisterDiebe(): Meister %s entf\374hrt %s aus '%s'",
 		owner,
 		(char*) (best + 5),
-		(char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CD0)
+		(char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ((int) gm_EntityNameField))
 	);
 	memset(&msg, 0, sizeof msg);
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.message_type = 0x3c;
-		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 		msg.home_building_entity_id = h->entity_id.s32;
 		msg.game_time = gm_GameTime;
 		msg.game_time_hour = *(int*) &gm_GameTimeHour;
 		msg.game_time_slice = gm_GameTimeSliceDword;
-		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
+		msg.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
 		msg.f36 = 1;
-		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CA4);
+		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ((int) gm_EntityIdField));
 		msg.f5c = *(int*) (best + 1);
 		msg.f60 = h->entity_id.s32;
 	}
@@ -649,14 +646,14 @@ L2267:
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		unsigned int id = h->slot_index.u16;
 		msg.message_type = 0x61;
-		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 		msg.home_building_entity_id = h->entity_id.s32;
 		msg.game_time = gm_GameTime;
 		msg.game_time_hour = *(int*) &gm_GameTimeHour;
 		msg.game_time_slice = gm_GameTimeSliceDword;
-		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
+		msg.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
 		msg.f36 = 1;
-		msg.f80 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.f80 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 	}
 	n = match;
 	if (n >= 8) {

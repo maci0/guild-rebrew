@@ -1,16 +1,14 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+
 #include <stdio.h>
 #include <string.h>
 
-#include "Develop/client_types.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_GLYPH_ENT;
 
-typedef struct
-{
+typedef struct {
 	unsigned short id;
 	unsigned short w;
 	unsigned short h;
@@ -37,8 +35,7 @@ D2_GLYPH* d2_GetBankEntry(char* font, int c);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 #if defined(REBREW_GOLD)
-typedef struct
-{
+typedef struct {
 	unsigned short f0;
 	unsigned short f2;
 	unsigned short f4;
@@ -47,8 +44,7 @@ typedef struct
 	unsigned short h;
 } D2_FIELD_GLYPH_GOLD;
 
-typedef struct
-{
+typedef struct {
 	int id;
 	char pad04[0xc];
 	short x;
@@ -71,7 +67,6 @@ typedef struct
 
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-
 int d2_CalcTextWidth(char* s, int font);
 void d2_SetCurrentFont(int font);
 D2_FIELD_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
@@ -85,12 +80,6 @@ extern char str_0_ii_Stk[12];
 extern char str_1f_t[7];
 extern char str_1f_kg[8];
 extern char str_li_g[6];
-#define ADDR_67D43C ((int) str_fmt_i_pct)
-#define ADDR_67D444 ((int) str_fmt_i)
-#define ADDR_67D448 ((int) str_0_ii_Stk)
-#define ADDR_67D454 ((int) str_1f_t)
-#define ADDR_67D45C ((int) str_1f_kg)
-#define ADDR_67D464 ((int) str_li_g)
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x45a0d0: paired native operands (D18) */
 #define ADDR_6629C8 0x6158e8
 #define ADDR_662A20 0x615940
@@ -211,7 +200,8 @@ void d2_DrawField(int idx, int surf)
 			e->img_w = *(unsigned short*) (font + 6);
 			e->img_h = *(unsigned short*) (font + 8);
 			if (e->dimmed != 0 && e->progress == flt_0_0) {
-				((void (*)(int, int, int, char*, int)
+				((
+					void (*)(int, int, int, char*, int)
 				) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 			}
 			else {
@@ -223,7 +213,8 @@ void d2_DrawField(int idx, int surf)
 					y = *(int*) 0x5fed60;
 				}
 				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, y);
-				((void (*)(int, int, int, char*, int)
+				((
+					void (*)(int, int, int, char*, int)
 				) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, *(int*) 0x5fed60);
 				if (*(int*) 0x5fe710 != e->id) {
@@ -328,21 +319,21 @@ void d2_DrawField(int idx, int surf)
 		if (flags & 4) {
 			v = f->f140 * f->f12c;
 			if (v < 1000) {
-				sprintf(buf, (char*) ADDR_67D464, v);
+				sprintf(buf, (char*) ((int) str_li_g), v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, (char*) ADDR_67D45C, (double) v * *(double*) ADDR_662A20);
+				sprintf(buf, (char*) ((int) str_1f_kg), (double) v * *(double*) ADDR_662A20);
 			}
 			else {
-				sprintf(buf, (char*) ADDR_67D454, (double) v * *(double*) ADDR_664060);
+				sprintf(buf, (char*) ((int) str_1f_t), (double) v * *(double*) ADDR_664060);
 			}
 		}
 		else if (flags & 8) {
-			sprintf(buf2, (char*) ADDR_67D448, f->digits);
+			sprintf(buf2, (char*) ((int) str_0_ii_Stk), f->digits);
 			sprintf(buf, buf2, f->f140 * f->f12c);
 		}
 		else {
-			sprintf(buf, (char*) ADDR_67D444, f->f12c);
+			sprintf(buf, (char*) ((int) str_fmt_i), f->f12c);
 		}
 		if (f->def == -1) {
 			e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
@@ -417,7 +408,7 @@ void d2_DrawField(int idx, int surf)
 							  ? *(double*) ADDR_6629C8
 							  : ((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real) *
 						 *(double*) ADDR_662C38);
-					sprintf(buf3, (char*) ADDR_67D43C, width);
+					sprintf(buf3, (char*) ((int) str_fmt_i_pct), width);
 					d2_SelectFont(d2_DefaultFont + 1);
 					d2_DrawWordWrappedText(
 						f->x,

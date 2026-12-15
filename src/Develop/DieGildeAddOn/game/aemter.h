@@ -26,8 +26,8 @@ typedef struct OFFICE_SLOT {
 /* SIZE 0x18 */
 typedef struct {
 	int f0;             /* +0x00  compared against arg1_value & 0xff */
-	int f4;             /* +0x04  */
-	int f8;             /* +0x08  */
+	int office_group;   /* +0x04  */
+	int role_level;     /* +0x08  */
 	int base_pay_units; /* +0x0c */
 	int f10;            /* +0x10  zero test */
 	int f14;            /* +0x14  */

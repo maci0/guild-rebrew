@@ -1681,7 +1681,7 @@ int amt_GetRoleGroup(int role)
 	if (role >= 0x28) {
 		return 0;
 	}
-	return amt_OfficeRoleTemplates[role].f4;
+	return amt_OfficeRoleTemplates[role].office_group;
 }
 #endif
 
@@ -1790,7 +1790,7 @@ int amt_ListSlotsOfGroup(int group, int max, OFFICE_SLOT* out)
 	}
 	n = 0;
 	for (i = start - 1; i >= 0 && n < max; i--) {
-		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].f4 == group) {
+		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].office_group == group) {
 			out[n++] = ((OFFICE_SLOT*) g_office_slots)[i];
 		}
 	}
@@ -1822,7 +1822,8 @@ int amt_FindOfficeSlotsByKind(int kind, int max, OFFICE_SLOT* out)
 	}
 	n = 0;
 	for (i = start - 1; i >= 0 && n < max; i--) {
-		if (((OFFICE_ROLE_TEMPLATE*) amt_OfficeRoleTemplates)[((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt].f4 == kind) {
+		if (((OFFICE_ROLE_TEMPLATE*) amt_OfficeRoleTemplates)[((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt].office_group ==
+			kind) {
 			out[n++] = ((OFFICE_SLOT*) amt_OfficeSlots)[i];
 		}
 	}
@@ -1851,7 +1852,7 @@ int amt_ListHeldSlotsOfGroup(int group, int max, OFFICE_SLOT* out)
 	}
 	n = 0;
 	for (i = start - 1; i >= 0 && n < max; i--) {
-		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].f4 == group &&
+		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].office_group == group &&
 			gm_LookupEntityRecordById(((OFFICE_SLOT*) g_office_slots)[i].mplayerid) != 0) {
 			out[n++] = ((OFFICE_SLOT*) g_office_slots)[i];
 		}
@@ -1884,7 +1885,8 @@ int amt_CollectOfficeSlotsByGroup(int group, int max, OFFICE_SLOT* out)
 	}
 	n = 0;
 	for (i = start - 1; i >= 0 && n < max; i--) {
-		if (((OFFICE_ROLE_TEMPLATE*) amt_OfficeRoleTemplates)[((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt].f4 == group &&
+		if (((OFFICE_ROLE_TEMPLATE*) amt_OfficeRoleTemplates)[((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt].office_group ==
+				group &&
 			gm_LookupEntityRecordById(((OFFICE_SLOT*) amt_OfficeSlots)[i].mplayerid) != 0) {
 			out[n++] = ((OFFICE_SLOT*) amt_OfficeSlots)[i];
 		}
@@ -1904,7 +1906,7 @@ int amt_ListCouncilSlots(int all, int max, OFFICE_SLOT* out)
 		if (n >= max) {
 			break;
 		}
-		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].f4 == 7 &&
+		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].office_group == 7 &&
 			(all != 0 || ((OFFICE_SLOT*) g_office_slots)[i].mplayerid != -1)) {
 			*out = ((OFFICE_SLOT*) g_office_slots)[i];
 			n++;
@@ -1929,7 +1931,8 @@ int amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out)
 		if (n >= max) {
 			break;
 		}
-		if (amt_OfficeRoleTemplates[amt_OfficeSlots[i].type].f4 == 7 && (all != 0 || amt_OfficeSlots[i].x4 != -1)) {
+		if (amt_OfficeRoleTemplates[amt_OfficeSlots[i].type].office_group == 7 &&
+			(all != 0 || amt_OfficeSlots[i].x4 != -1)) {
 			*out = amt_OfficeSlots[i];
 			n++;
 			out++;
@@ -1979,18 +1982,18 @@ int amt_RankOpenOffices(unsigned char* who, int n, OFFICE_PICK* picks)
 		}
 		found = 0;
 		for (j = n - 1; j >= 0; j--) {
-			if (picks[j].rank < (unsigned char) amt_OfficeRoleTemplates[t].f8) {
+			if (picks[j].rank < (unsigned char) amt_OfficeRoleTemplates[t].role_level) {
 				continue;
 			}
-			if (picks[j].rank != (unsigned char) amt_OfficeRoleTemplates[t].f8 || !(picks[j].score <= score)) {
+			if (picks[j].rank != (unsigned char) amt_OfficeRoleTemplates[t].role_level || !(picks[j].score <= score)) {
 				found = 1;
 				break;
 			}
 		}
 		if (j == -1) {
 			j = 0;
-			if (picks[0].rank < (unsigned char) amt_OfficeRoleTemplates[t].f8 ||
-				(picks[0].rank == (unsigned char) amt_OfficeRoleTemplates[t].f8 && picks[0].score <= score)) {
+			if (picks[0].rank < (unsigned char) amt_OfficeRoleTemplates[t].role_level ||
+				(picks[0].rank == (unsigned char) amt_OfficeRoleTemplates[t].role_level && picks[0].score <= score)) {
 				found = 1;
 			}
 		}
@@ -1999,7 +2002,7 @@ int amt_RankOpenOffices(unsigned char* who, int n, OFFICE_PICK* picks)
 			for (k = n - 1; k > j; k--) {
 				picks[k] = picks[k - 1];
 			}
-			picks[j].rank = (unsigned char) amt_OfficeRoleTemplates[t].f8;
+			picks[j].rank = (unsigned char) amt_OfficeRoleTemplates[t].role_level;
 			picks[j].score = score;
 			picks[j].type = t;
 		}
@@ -2153,18 +2156,18 @@ int amt_RankAllOffices(unsigned char* who, int n, OFFICE_PICK* picks, int* full_
 		}
 		found = 0;
 		for (j = n - 1; j >= 0; j--) {
-			if (picks[j].rank < (unsigned char) amt_OfficeRoleTemplates[t].f8) {
+			if (picks[j].rank < (unsigned char) amt_OfficeRoleTemplates[t].role_level) {
 				continue;
 			}
-			if (picks[j].rank != (unsigned char) amt_OfficeRoleTemplates[t].f8 || !(picks[j].score <= score)) {
+			if (picks[j].rank != (unsigned char) amt_OfficeRoleTemplates[t].role_level || !(picks[j].score <= score)) {
 				found = 1;
 				break;
 			}
 		}
 		if (j == -1) {
 			j = 0;
-			if (picks[0].rank < (unsigned char) amt_OfficeRoleTemplates[t].f8 ||
-				(picks[0].rank == (unsigned char) amt_OfficeRoleTemplates[t].f8 && picks[0].score <= score)) {
+			if (picks[0].rank < (unsigned char) amt_OfficeRoleTemplates[t].role_level ||
+				(picks[0].rank == (unsigned char) amt_OfficeRoleTemplates[t].role_level && picks[0].score <= score)) {
 				found = 1;
 			}
 		}
@@ -2173,7 +2176,7 @@ int amt_RankAllOffices(unsigned char* who, int n, OFFICE_PICK* picks, int* full_
 			for (k = n - 1; k > j; k--) {
 				picks[k] = picks[k - 1];
 			}
-			picks[j].rank = (unsigned char) amt_OfficeRoleTemplates[t].f8;
+			picks[j].rank = (unsigned char) amt_OfficeRoleTemplates[t].role_level;
 			picks[j].score = score;
 			picks[j].type = t;
 		}
@@ -2384,11 +2387,11 @@ int amt_IsNextRoleStep(unsigned char* entity, int role)
 	if (amt_GetRoleTemplate(entity[0x166], &held) == 0) {
 		return 0;
 	}
-	if (want.f4 != held.f4) {
+	if (want.office_group != held.office_group) {
 		return 0;
 	}
-	a = (want.f8 & 0xff) % 3;
-	b = (held.f8 & 0xff) % 3;
+	a = (want.role_level & 0xff) % 3;
+	b = (held.role_level & 0xff) % 3;
 	if (a == 0 && b != 0) {
 		return 1;
 	}
@@ -2447,7 +2450,7 @@ int amt_HasIdleSuperior(int role)
 	if (amt_GetRoleTemplate(role, &tmpl) == 0) {
 		return 0;
 	}
-	n = amt_ListSlotsOfGroup(tmpl.f4, 6, list);
+	n = amt_ListSlotsOfGroup(tmpl.office_group, 6, list);
 	if (n == 0) {
 		return 0;
 	}
@@ -2501,7 +2504,7 @@ int amt_ListSuperiors(int role, int max, unsigned char** out)
 	if (amt_GetRoleTemplate(role, &tmpl) == 0) {
 		return 0;
 	}
-	n = amt_ListSlotsOfGroup(tmpl.f4, max < 6 ? max : 6, list);
+	n = amt_ListSlotsOfGroup(tmpl.office_group, max < 6 ? max : 6, list);
 	if (n == 0) {
 		return 0;
 	}
@@ -2567,17 +2570,17 @@ int amt_ListPromotionRoles(unsigned char* entity, int max, int* out)
 	if (amt_GetRoleTemplate(entity[0x166], &tmpl) == 0) {
 		return 0;
 	}
-	n = amt_ListSlotsOfGroup(tmpl.f4, 6, list);
+	n = amt_ListSlotsOfGroup(tmpl.office_group, 6, list);
 	if (n == 0) {
 		return 0;
 	}
-	want = (tmpl.f8 & 0xff) % 3 == 1 ? 0 : (tmpl.f8 & 0xff) - 1;
+	want = (tmpl.role_level & 0xff) % 3 == 1 ? 0 : (tmpl.role_level & 0xff) - 1;
 	cnt = 0;
 	for (i = 0; i < n && cnt < max; i++) {
 		if (list[i].status == 3) {
 			role = (unsigned char) list[i].mamt;
 			amt_GetRoleTemplate(role, &tmpl);
-			level = tmpl.f8 & 0xff;
+			level = tmpl.role_level & 0xff;
 			if (level % 3 == 0) {
 				out[cnt++] = role;
 			}
@@ -2729,7 +2732,7 @@ int amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out)
 	if (amt_GetRoleTemplate(role, &tmpl) == 0) {
 		return 0;
 	}
-	switch ((unsigned char) tmpl.f8) {
+	switch ((unsigned char) tmpl.role_level) {
 	case 1:
 	case 2:
 		out->lo = 0x10;
@@ -2914,7 +2917,7 @@ int amt_ListRolesOfLevel(int level, int max, int* out)
 	for (i = 0; i < 0x1c && n < max; i++) {
 		role = (unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt;
 		amt_GetRoleTemplate(role, &tmpl);
-		if ((unsigned char) tmpl.f8 == level) {
+		if ((unsigned char) tmpl.role_level == level) {
 			out[n++] = role;
 		}
 	}
@@ -2929,7 +2932,7 @@ int amt_GetRoleLevel(int role)
 	OFFICE_ROLE_TEMPLATE tmpl;
 
 	amt_GetRoleTemplate(role, &tmpl);
-	return tmpl.f8 & 0xff;
+	return tmpl.role_level & 0xff;
 }
 
 #if !defined(REBREW_SERVER)
@@ -3517,7 +3520,7 @@ int amt_HasCouncilHolder(void)
 
 	left = 7;
 	for (i = 36; i != 0 && left != 0; i--) {
-		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].f4 == 7) {
+		if (amt_OfficeRoleTemplates[(unsigned char) ((OFFICE_SLOT*) g_office_slots)[i].mamt].office_group == 7) {
 			if (((OFFICE_SLOT*) g_office_slots)[i].mplayerid != -1) {
 				if (gm_LookupEntityRecordById(((OFFICE_SLOT*) g_office_slots)[i].mplayerid) != 0) {
 					return 1;
@@ -3546,7 +3549,7 @@ int amt_HasOccupiedOfficeType7(void)
 		if (n == 0) {
 			break;
 		}
-		if (amt_OfficeRoleTemplates[amt_OfficeSlots[i].type].f4 == 7) {
+		if (amt_OfficeRoleTemplates[amt_OfficeSlots[i].type].office_group == 7) {
 			if (amt_OfficeSlots[i].x4 != -1) {
 				if (gm_LookupEntityRecordById(amt_OfficeSlots[i].x4) != 0) {
 					return 1;

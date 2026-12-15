@@ -126,8 +126,9 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 				gm_QueuedCommandCount++;
 			}
 			if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_type) == 3) {
-				amount =
-					(gm_RandomMod(((unsigned char) role_template.f8 + 2)) + (unsigned char) role_template.f8) * 6400;
+				amount = (gm_RandomMod(((unsigned char) role_template.role_level + 2)) +
+						  (unsigned char) role_template.role_level) *
+						 6400;
 				cm_RequestTransferCurrencyNoKill(
 					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
 					-1,
@@ -136,7 +137,7 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 				);
 				cm_RequestModifyHealth(
 					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
-					(unsigned char) role_template.f8
+					(unsigned char) role_template.role_level
 				);
 				gm_QueuedCommandCount += 2;
 			}

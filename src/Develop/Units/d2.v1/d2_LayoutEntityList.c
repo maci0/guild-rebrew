@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_ObjektNameTable[];
@@ -10,14 +11,6 @@ void d2_PositionControl(int, int, int);
  * xor eax on any exit); the sole observed caller at 0x005a5744 ignores
  * EAX (overwrites at 0x005a574c). Return 0 documented as scoped
  * limitation, not native-evidenced void. */
-extern char str_ZZZZZZZZZ[10];
-extern char str_AAAAAAAAA[10];
-#define ADDR_6AAC58 ((int) str_ZZZZZZZZZ)
-#define ADDR_6AAC5C ((int) (str_ZZZZZZZZZ + 4))
-#define ADDR_6AAC60 ((int) (str_ZZZZZZZZZ + 8))
-#define ADDR_6AAC64 ((int) str_AAAAAAAAA)
-#define ADDR_6AAC68 ((int) (str_AAAAAAAAA + 4))
-#define ADDR_6AAC6C ((int) (str_AAAAAAAAA + 8))
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x589ed0: paired native operands (D18) */
 #define ADDR_8680B4 0x810154
 #else

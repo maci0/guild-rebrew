@@ -2,11 +2,6 @@
 extern int d3_RasterVertexX[];
 extern int d3_RasterVertexY[];
 extern int d3_RasterVertexZ[];
-#define ARR_X d3_RasterVertexX
-#define ARR_Y d3_RasterVertexY
-#define ARR_Z d3_RasterVertexZ
-#define CUR_X d3_RasterLeftX
-#define CUR_Z d3_RasterLeftZ
 #ifdef REBREW_GOLD
 #define STEP_X (*(int*) 0xfc2de4)
 #define STEP_Z (*(int*) 0xfc2dd0)
@@ -31,30 +26,30 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	int slope;
 	int span;
 
-	dy = ARR_Y[botIdx] - ARR_Y[topIdx];
-	y0 = ARR_Y[topIdx];
-	x0 = ARR_X[topIdx];
+	dy = d3_RasterVertexY[botIdx] - d3_RasterVertexY[topIdx];
+	y0 = d3_RasterVertexY[topIdx];
+	x0 = d3_RasterVertexX[topIdx];
 
 	if (dy < 0x10000) {
-		z0 = ARR_Z[topIdx];
+		z0 = d3_RasterVertexZ[topIdx];
 		slope = 0x40000000 / dy;
-		sx = ARR_X[botIdx] - x0 * slope;
-		sz = ARR_Z[botIdx] - z0 * slope;
+		sx = d3_RasterVertexX[botIdx] - x0 * slope;
+		sz = d3_RasterVertexZ[botIdx] - z0 * slope;
 		sx >>= 14;
 		STEP_X = sx;
 		sz >>= 14;
 	}
 	else {
-		sx = (int) (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy);
-		z0 = ARR_Z[topIdx];
+		sx = (int) (((__int64) d3_RasterVertexX[botIdx] - x0) * 0x10000 / dy);
+		z0 = d3_RasterVertexZ[topIdx];
 		STEP_X = sx;
-		sz = (int) (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy);
+		sz = (int) (((__int64) d3_RasterVertexZ[botIdx] - z0) * 0x10000 / dy);
 	}
 
 	STEP_Z = sz;
 	span = ((y0 + 0xffff) & 0xffff0000) - y0;
 	sx = x0 + ((sx * span) >> 16);
-	CUR_X = sx;
+	d3_RasterLeftX = sx;
 	sz = z0 + ((sz * span) >> 16);
-	CUR_Z = sz;
+	d3_RasterLeftZ = sz;
 }
