@@ -314,7 +314,7 @@ void he_RunRaubzug(char* actionRecord)
 			cnt = 0;
 		}
 		if (he_HasNoActiveAction0x62((char*) row) == 0 || cnt == 0) {
-			goto label_fa92;
+			goto search_action_target;
 		}
 		msg[0] = str_empty[0];
 		memset(msg + 1, 0, 0x3ff);
@@ -393,7 +393,7 @@ void he_RunRaubzug(char* actionRecord)
 			return;
 		}
 		goto tail;
-	label_fa92:
+	search_action_target:
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
 		if (!rec1) {
 			goto tail;

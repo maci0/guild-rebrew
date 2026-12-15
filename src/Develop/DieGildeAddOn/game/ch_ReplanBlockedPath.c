@@ -152,7 +152,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	}
 	for (blocker_cursor_or_destination_x = blockers; (int) blocker_index_or_walkable_y < blocker_count;) {
 		if (blocker_flags_or_supermap & 1) {
-			goto label_40892d;
+			goto check_blocker_scan_result;
 		}
 		{
 			index_or_path_work = 0;
@@ -172,12 +172,12 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 			do {
 				grid_or_blocker_value = occupied_cell_or_blocker_cursor[2];
 				if (!grid_or_blocker_value) {
-					goto label_40890a;
+					goto advance_blocker;
 				}
 				if (grid_or_blocker_value & 2) {
 					if (*occupied_cell_or_blocker_cursor == path_grid_x_or_destination_y &&
 						(int*) occupied_cell_or_blocker_cursor[1] == path_grid_y_or_walkable_x) {
-						goto label_408905;
+						goto mark_matching_blocker;
 					}
 				}
 				else {
@@ -190,36 +190,36 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 								if (((!context_action_or_path_work) ||
 									 (*(char*) (context_action_or_path_work + 9) != '-')) ||
 									(*(int*) (context_action_or_path_work + 0x154) != -1)) {
-									goto label_40874a;
+									goto check_linked_grid_cell;
 								}
-								goto label_40875f;
+								goto advance_occupied_cell;
 							}
 							if (((context_action_or_path_work) &&
 								 (*(char*) (context_action_or_path_work + 9) == '-')) &&
 								(*(int*) (context_action_or_path_work + 0x154) == -1)) {
 								action_map_or_blocker_cursor = 0x90;
-								goto label_408870;
+								goto check_blocker_cache_entry;
 							}
 						}
-					label_4088fe:
+					mark_blocker_flags_five:
 						blocker_flags_or_supermap = 5;
-						goto label_40890a;
+						goto advance_blocker;
 					}
 					if (grid_or_blocker_value & 8) {
 						grid_or_blocker_value = *occupied_cell_or_blocker_cursor;
 						if ((grid_or_blocker_value != path_grid_x_or_destination_y) ||
 							((int*) occupied_cell_or_blocker_cursor[1] != path_grid_y_or_walkable_x)) {
-						label_40874a:
+						check_linked_grid_cell:
 							if (grid_or_blocker_value == linked_grid_x &&
 								linked_grid_y_or_path_count == occupied_cell_or_blocker_cursor[1]) {
-								goto label_408905;
+								goto mark_matching_blocker;
 							}
 						}
 						else {
 							if (((!context_action_or_path_work) ||
 								 (*(char*) (context_action_or_path_work + 9) != '-')) ||
 								(*(int*) (context_action_or_path_work + 0x154) != -1)) {
-								goto label_4088fe;
+								goto mark_blocker_flags_five;
 							}
 							index_or_path_work = 0x90;
 							do {
@@ -231,7 +231,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 									(*(unsigned char*) (*blocker_cursor_or_destination_x + 4 + index_or_path_work) &
 									 2)) {
 									blocker_flags_or_supermap = 1;
-									goto label_40875f;
+									goto advance_occupied_cell;
 								}
 								index_or_path_work += 8;
 							} while (index_or_path_work < 0x110);
@@ -254,23 +254,23 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 						}
 					}
 				}
-			label_40875f:
+			advance_occupied_cell:
 				cell_blocker_or_splice_index += 1;
 				occupied_cell_or_blocker_cursor = &occupied_cell_or_blocker_cursor[3];
 			} while (cell_blocker_or_splice_index < 0x20);
-			goto label_40890a;
+			goto advance_blocker;
 		}
 		while (1) {
 			if ((*(int*) (*blocker_cursor_or_destination_x + action_map_or_blocker_cursor) ==
 				 character_radius_or_path_count) &&
 				(*(unsigned char*) (*blocker_cursor_or_destination_x + 4 + action_map_or_blocker_cursor) & 2)) {
-				goto label_408905;
+				goto mark_matching_blocker;
 			}
 			action_map_or_blocker_cursor += 8;
 			if (0x110 <= action_map_or_blocker_cursor) {
 				break;
 			}
-		label_408870:
+		check_blocker_cache_entry:
 			if (!*(int*) (action_map_or_blocker_cursor + character_radius_or_path_count)) {
 				break;
 			}
@@ -291,15 +291,15 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 		}
 		*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 		blocker_flags_or_supermap = 2;
-	label_40890a:
+	advance_blocker:
 		blocker_index_or_walkable_y += 1;
 		blocker_cursor_or_destination_x = &blocker_cursor_or_destination_x[1];
 	}
-	goto label_40892d;
-label_408905:
+	goto check_blocker_scan_result;
+mark_matching_blocker:
 	blocker_flags_or_supermap = 1;
-	goto label_40890a;
-label_40892d:
+	goto advance_blocker;
+check_blocker_scan_result:
 	if (!blocker_flags_or_supermap) {
 		goto label_ret0;
 	}

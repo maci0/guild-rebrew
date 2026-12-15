@@ -129,7 +129,7 @@ void he_RunUeberfall(char* obj)
 		((HE_ACTION_RECORD*) obj)->action_state = ((HE_ACTION_RECORD*) obj)->action_state + 1;
 		return;
 	case 1:
-		goto label_56b858;
+		goto check_raid_proximity;
 	case 2:
 		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->f_dc.s32)) {
 			return;
@@ -177,7 +177,7 @@ void he_RunUeberfall(char* obj)
 	default:
 		return;
 	}
-label_56b858:
+check_raid_proximity:
 	if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
 		saved = *(int*) &d3_CurrentContextIndex;
 		nearby = 1;

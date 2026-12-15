@@ -109,7 +109,7 @@ int ai_StartBuergermeisterKerker(
 					&secondary_method_input
 				);
 				if (result != 0) {
-					goto label_49df97;
+					goto copy_selected_methods;
 				}
 			}
 		}
@@ -134,7 +134,7 @@ int ai_StartBuergermeisterKerker(
 				ai_SelectBestMethod(0x15, (unsigned short) *actor, 1, &primary_method_input, &secondary_method_input);
 		}
 		if (result != 0) {
-		label_49df97:
+		copy_selected_methods:
 			memcpy(primary_method_output, &primary_method_input, sizeof(primary_method_input));
 			memcpy(secondary_method_output, &secondary_method_input, sizeof(secondary_method_input));
 			return result;

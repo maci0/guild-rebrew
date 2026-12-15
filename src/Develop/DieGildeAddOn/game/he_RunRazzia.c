@@ -88,7 +88,7 @@ void he_RunRazzia(char* e)
 
 			own = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			if (own == 0 || ((BUILDING_RECORD*) own)->slot_index.u16 == 0xffff) {
-				goto label_54e513;
+				goto schedule_one_minute_update;
 			}
 			p = e + 0x8c;
 			i = 8;
@@ -131,7 +131,7 @@ void he_RunRazzia(char* e)
 
 			own = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 			if (own == 0) {
-				goto label_54e513;
+				goto schedule_one_minute_update;
 			}
 			slot = gm_QueryEntities(((BUILDING_RECORD*) own)->object_list_head.s32, 1, 0, 0x146);
 			p = e + 0x8c;
@@ -190,11 +190,11 @@ void he_RunRazzia(char* e)
 				i++;
 				p += 4;
 				if (i >= 8) {
-					goto label_54e6a1;
+					goto schedule_two_minute_update;
 				}
 			} while (1);
 			s = 0;
-		label_54e6a1:
+		schedule_two_minute_update:
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 			if (s) {
@@ -414,7 +414,7 @@ void he_RunRazzia(char* e)
 	}
 	he_FreeAction(e);
 	return;
-label_54e513:
+schedule_one_minute_update:
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
