@@ -1131,7 +1131,8 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 		*(unsigned int*) conn = flags | 0x80;
 	}
 	return 0;
-}/* Sends queued data to a client socket. Transmits buffered
+}
+/* Sends queued data to a client socket. Transmits buffered
  * outgoing packets with retry logic for partial sends. */
 
 

@@ -1,4 +1,3 @@
-
 /* cm_SendSlotAddNCta twin -- same shape as cm_SendSlotAddNCta (GOLDTL 0x4f08d0 / GOLD */
 /* 0x4eea70) but the leading constant is 0x6454436e instead of 0x6154436e. */
 
