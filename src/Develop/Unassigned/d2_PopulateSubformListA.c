@@ -1,53 +1,68 @@
+enum {
+	d2_NAME_PAIR_FIRST_CARD_Y = 82,
+	d2_NAME_PAIR_CARD_X = 75,
+	d2_NAME_PAIR_ROW_SPACING = 112,
+	d2_NAME_PAIR_LABEL_X = 330,
+	d2_NAME_PAIR_LABEL_Y_OFFSET = 30,
+	d2_NAME_PAIR_LABEL_WIDTH = 200
+};
+
 extern int d2_CurrentWindowId;
-extern char *g_143fc38;
-extern int g_143fc3c[];
+extern char* d2_SubformNamePairSeparatorText;
+extern int d2_SubformNamePairRightText[];
 extern short g_f8f128[];
 extern char g_f8f368[];
 extern int g_f8f384[];
 
 int d2_ClearAndScrollSubform(int, int, int);
-void d2_EnableDialogItems(unsigned int, int *);
-void io_FormatTextBuffer(char *, const char *, ...);
-void d2_ShowCenteredTxt(char *, int, int, int, int);
-int d2_DrawPersonCard(int, int, int, int, int *, int);
+void d2_EnableDialogItems(unsigned int, int*);
+void io_FormatTextBuffer(char*, const char*, ...);
+void d2_ShowCenteredTxt(char*, int, int, int, int);
+int d2_DrawPersonCard(int, int, int, int, int*, int);
 void d2_ShowRightAlignedTxt(int, int, int, int, int);
 /* ADDRESS: GOLD 0x005c0530 */
-int d2_PopulateSubformListA(int param_1, int param_2, int param_3, unsigned int param_4, int *param_5)
+int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned int itemCount, int* items)
 {
-    char buf[256];
-    int saved;
-    int half;
-    int dbl;
-    int y;
-    int *p;
-    unsigned int i;
+	char personName[256];
+	int savedScrollLimit;
+	int halfWidth;
+	int labelWidth;
+	int cardY;
+	int* itemPosition;
+	unsigned int remaining;
 
-    if (param_4 == 0) {
-        return 0;
-    }
-    saved = d2_ClearAndScrollSubform(param_1, param_2, param_3);
-    half = *(short *)((char *)g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2;
-    io_FormatTextBuffer(buf, "%1N3", (int)*(unsigned short *)*param_5);
-    dbl = half + half;
-    d2_ShowCenteredTxt(buf, half, 8, dbl, 0x55);
-    d2_ShowCenteredTxt(g_143fc38, half, 0x20, dbl, 0x55);
-    io_FormatTextBuffer(buf, "%1N3", (int)*(unsigned short *)param_5[14]);
-    d2_ShowCenteredTxt(buf, half, 0x38, dbl, 0x55);
-    if (param_4 > 0) {
-        y = 0x52;
-        p = param_5 + 5;
-        i = param_4;
-        do {
-            p[-1] = 0x4b;
-            *p = y;
-            d2_DrawPersonCard(0x4b, y, d2_CurrentWindowId, 0x56, p - 5, 1);
-            d2_ShowRightAlignedTxt(g_143fc3c[p[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
-            y += 0x70;
-            p += 14;
-        } while (--i);
-    }
-    d2_EnableDialogItems(param_4, param_5);
-    *(int *)(g_f8f368 + d2_CurrentWindowId * 0x3c4) = saved;
-    *(int *)((char*) g_f8f384 + d2_CurrentWindowId * 0x3c4) = 0x70;
-    return 1;
+	if (itemCount == 0) {
+		return 0;
+	}
+	savedScrollLimit = d2_ClearAndScrollSubform(dialog, selectedForm, textForm);
+	halfWidth = *(short*) ((char*) g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2;
+	io_FormatTextBuffer(personName, "%1N3", (int) *(unsigned short*) *items);
+	labelWidth = halfWidth + halfWidth;
+	d2_ShowCenteredTxt(personName, halfWidth, 8, labelWidth, 0x55);
+	d2_ShowCenteredTxt(d2_SubformNamePairSeparatorText, halfWidth, 0x20, labelWidth, 0x55);
+	io_FormatTextBuffer(personName, "%1N3", (int) *(unsigned short*) items[14]);
+	d2_ShowCenteredTxt(personName, halfWidth, 0x38, labelWidth, 0x55);
+	if (itemCount > 0) {
+		cardY = d2_NAME_PAIR_FIRST_CARD_Y;
+		itemPosition = items + 5;
+		remaining = itemCount;
+		do {
+			itemPosition[-1] = d2_NAME_PAIR_CARD_X;
+			*itemPosition = cardY;
+			d2_DrawPersonCard(d2_NAME_PAIR_CARD_X, cardY, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
+			d2_ShowRightAlignedTxt(
+				d2_SubformNamePairRightText[itemPosition[6]],
+				d2_NAME_PAIR_LABEL_X,
+				cardY + d2_NAME_PAIR_LABEL_Y_OFFSET,
+				d2_NAME_PAIR_LABEL_WIDTH,
+				0x55
+			);
+			cardY += d2_NAME_PAIR_ROW_SPACING;
+			itemPosition += 14;
+		} while (--remaining);
+	}
+	d2_EnableDialogItems(itemCount, items);
+	*(int*) (g_f8f368 + d2_CurrentWindowId * 0x3c4) = savedScrollLimit;
+	*(int*) ((char*) g_f8f384 + d2_CurrentWindowId * 0x3c4) = d2_NAME_PAIR_ROW_SPACING;
+	return 1;
 }

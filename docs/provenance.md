@@ -40144,3 +40144,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Name the person subform's card coordinates, row spacing, and label geometry. Retain the native address and record offsets in hex. The Gold function remains RELOC at 95.402298% similarity after replacing the UI literals with C89 enum constants.
 
 - 2026-12-15. Restore the byte-verified CRT call spellings in plant.c after `f951e4f5f` introduced unresolved server symbols. The rebuilt English server DLL matches the reference.
+
+- 2026-12-15. Continue the maintainer's naming audit in the paired person subform. Name the text pointers, parameters, locals, and visible geometry. Preserve native record offsets and verify the Gold function at its original RELOC score of 95.041322%.

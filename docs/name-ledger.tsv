@@ -5997,3 +5997,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLD.0x005c06a0	param_3	textForm	inferred	high	-	Third argument selects the optional text stage for the scroll controls.
 2026-12-15	GOLD.0x005c06a0	param_4	itemCount	inferred	high	-	Bounds the person-card loop and is passed to d2_EnableDialogItems.
 2026-12-15	GOLD.0x005c06a0	param_5	items	inferred	high	-	Base of the records passed to d2_EnableDialogItems and traversed with a 56-byte stride.
+2026-12-15	GOLD.0x0143fc38	g_143fc38	d2_SubformNamePairSeparatorText	inferred	high	-	Centered text drawn between two formatted person names in d2_PopulateSubformListA. Comparison scaffold only.
+2026-12-15	GOLD.0x0143fc3c	g_143fc3c	d2_SubformNamePairRightText	inferred	high	-	Per-item value selected for the right-aligned label in d2_PopulateSubformListA. Comparison scaffold only.
+2026-12-15	GOLD.0x005c0530	param_1 / param_2 / param_3 / param_4 / param_5	dialog / selectedForm / textForm / itemCount / items	inferred	high	-	Arguments follow the d2_ClearAndScrollSubform and d2_EnableDialogItems call roles. The paired subform implementation corroborates the roles.
