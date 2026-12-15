@@ -19,10 +19,10 @@ typedef struct Msg {
 } Msg;
 /* SIZE 0x18 */
 
-typedef struct F8 {
-	int mask;
-	int b;
-} F8;
+typedef struct SABOTAGE_TARGET_FILTER {
+	int mask_low;
+	int mask_high;
+} SABOTAGE_TARGET_FILTER;
 /* SIZE 0x8 */
 
 extern char* ai_FeudTargetEntity;
@@ -64,7 +64,7 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* out2)
 	Stat st;
 	int buf[0x88];
 	char* owner;
-	F8 ff;
+	SABOTAGE_TARGET_FILTER target_filter;
 	int r;
 
 	season_treasury = gm_GetSeasonTreasury(entity, gm_ActiveTownIndex);
@@ -110,16 +110,17 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* out2)
 		return 0;
 	}
 	if (out1->kind == 0) {
-		ff.mask = 0x344015;
-		ff.b = 1;
+		target_filter.mask_low = 0x344015;
+		target_filter.mask_high = 1;
 		id = -1;
 		if (ai_FeudTargetEntity != 0) {
-			((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-				 ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, ff, 0, 100.0f, &id);
+			((int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out))
+				 ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, target_filter, 0, 100.0f, &id);
 		}
-		if (id != -1 || ((
-							int (*)(char* p, int kind, F8 f, int c, float r, int* out)
-						) ai_FindEntityInFavorRange)(entity, 6, ff, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
+		if (id != -1 ||
+			((
+				int (*)(char* p, int kind, SABOTAGE_TARGET_FILTER f, int c, float r, int* out)
+			) ai_FindEntityInFavorRange)(entity, 6, target_filter, 0, (float) gm_RandomMod(0x20) + 19.0f, &id) != 0) {
 			gm_ResolveEntityById(&targetRec, 0, 0, id);
 			if (targetRec != 0) {
 				if (((BUILDING_RECORD*) targetRec)->slot_index.u16 != 0xffff) {

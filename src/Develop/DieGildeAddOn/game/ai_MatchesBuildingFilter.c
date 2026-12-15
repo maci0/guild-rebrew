@@ -6,12 +6,12 @@ extern short* gm_CityEntity;
 /* ADDRESS: GOLDDE 0x005b1520 */
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude)
 {
-	unsigned int lo;
-	unsigned int hi;
+	unsigned int category_bit_low;
+	unsigned int category_bit_high;
 	int match;
 	int inlist;
 	int i;
-	int f3;
+	int category_filter_high;
 	int accept;
 	unsigned char type;
 
@@ -19,7 +19,7 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 	short* q;
 	BUILDING_PROTOTYPE* proto;
 
-	hi = 0;
+	category_bit_high = 0;
 	if (!filterSpec) {
 		return 1;
 	}
@@ -33,21 +33,21 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 		return 1;
 	}
 	accept = 0;
-	lo = 0;
-	hi = 0;
+	category_bit_low = 0;
+	category_bit_high = 0;
 	type = gebaeude[0];
 	match = 0;
 	inlist = 1;
 	proto = ((BUILDING_PROTOTYPE*) lpGebaeudePROT) + type;
 	type = proto->category;
 	if (type > 0x1f) {
-		hi = 1u << (type - 0x20);
+		category_bit_high = 1u << (type - 0x20);
 	}
 	else {
-		lo = 1u << type;
+		category_bit_low = 1u << type;
 	}
-	f3 = filterSpec[3];
-	if (!(f3 < 0)) {
+	category_filter_high = filterSpec[3];
+	if (!(category_filter_high < 0)) {
 	}
 	else {
 		if (gebaeude[0x5a] & 1) {
@@ -57,7 +57,7 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 			return 0;
 		}
 	}
-	if ((lo & filterSpec[2]) || (hi & f3)) {
+	if ((category_bit_low & filterSpec[2]) || (category_bit_high & category_filter_high)) {
 		match = 1;
 	}
 
