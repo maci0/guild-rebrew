@@ -515,6 +515,8 @@ param_index = 0
 "0x39" = "ai_budget_allowance"
 "0x3d" = "wage_percent"
 "0x41" = "work_intensity_level"
+"0x5c" = "condition_percent"
+"0x95" = "smoke_script_id"
 
 [[records.building_record.name_sources]]
 header = "src/Develop/game_structs.h"
@@ -637,6 +639,7 @@ skip_files = [
 
 [records.he_action.field_names]
 "0x70" = "action_state"
+"0x88" = "event_gfx_slot"
 
 [[records.he_action.name_sources]]
 header = "src/Develop/DieGildeAddOn/game/he_action.h"

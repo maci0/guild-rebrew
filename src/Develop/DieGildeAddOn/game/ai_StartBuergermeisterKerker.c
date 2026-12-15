@@ -73,15 +73,15 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 		}
 		v7 = gm_SumQueryEntryValues(((OBJECT_INSTANCE*) v6p)->children, gm_ActiveTownIndex);
 		if ((targetEntity->f_5a.c[0] & 4) == 0) {
-			if ((int) targetEntity->f_5c.c < (gm_RandomMod(0x40) + 0x25)) {
+			if ((int) targetEntity->condition_percent.c < (gm_RandomMod(0x40) + 0x25)) {
 				v12.b = 1;
 				v12.a = targetEntity->entity_id.s32;
 				v12.type = 4;
-				if (targetEntity->f_5c.c < '!') {
+				if (targetEntity->condition_percent.c < '!') {
 					v12.d = 0x32;
 				}
 				else {
-					v12.d = ((targetEntity->f_5c.c >= 'B') - 1 & 0x14) + 10;
+					v12.d = ((targetEntity->condition_percent.c >= 'B') - 1 & 0x14) + 10;
 				}
 				v11.type = 1;
 				v11.a = ((OBJECT_INSTANCE*) v6p)->entity_id.s32;

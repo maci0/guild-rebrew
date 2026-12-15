@@ -75,8 +75,9 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		return 1;
 	}
 	upgradeBuilding->type.u8 = (upgradeBuilding->type.u8 + 1);
-	upgradeBuilding->f_5c.u8 =
-		((100 - (int) (signed char) upgradeBuilding->f_5c.u8) / 2 + (signed char) upgradeBuilding->f_5c.u8);
+	upgradeBuilding->condition_percent.u8 =
+		((100 - (int) (signed char) upgradeBuilding->condition_percent.u8) / 2 +
+		 (signed char) upgradeBuilding->condition_percent.u8);
 	gm_SetBuildingWorkerLimits((unsigned char*) upgradeBuilding);
 	gm_InitBuildingStartingGoods((unsigned char*) upgradeBuilding);
 	if (rec->kind == 0x1d) {
@@ -177,12 +178,12 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				(void*) d3_InterpolateObjectSlotCallback,
 				&f
 			);
-			if (upgradeBuilding->f_95 != -1) {
-				obj = (int) evt_FindScriptById(upgradeBuilding->f_95);
+			if (upgradeBuilding->smoke_script_id != -1) {
+				obj = (int) evt_FindScriptById(upgradeBuilding->smoke_script_id);
 				if (obj != 0) {
 					evt_RequestScriptExit(obj);
 				}
-				upgradeBuilding->f_95 = -1;
+				upgradeBuilding->smoke_script_id = -1;
 				gm_UpdateBuildingSmokeEffect((char*) upgradeBuilding);
 			}
 		}

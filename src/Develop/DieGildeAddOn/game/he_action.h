@@ -25,7 +25,7 @@ typedef struct HE_ACTION {
 	void* data;
 	int data_size;
 	int unk_84;
-	int unk_88;
+	int event_gfx_slot;
 	int unk_8c[8];
 	char unk_ac[0xa0];
 } HE_ACTION;

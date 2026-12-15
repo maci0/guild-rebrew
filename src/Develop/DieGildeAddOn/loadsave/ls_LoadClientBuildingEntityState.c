@@ -242,7 +242,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 			}
 
 			((BUILDING_RECORD*) entityRecord)->f_30 = 0x1388;
-			((BUILDING_RECORD*) entityRecord)->f_95 = invalid_value;
+			((BUILDING_RECORD*) entityRecord)->smoke_script_id = invalid_value;
 			entityIndex++;
 		}
 	}

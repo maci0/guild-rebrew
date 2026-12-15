@@ -62,7 +62,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 	}
 	dlg = d2_LoadForm(0, 0, (char*) SELL_FORM);
 	d2_CenterDialogWindows(dlg);
-	x = gm_CalculateGebaeudeValue((char*) e, e->f_5c.s8);
+	x = gm_CalculateGebaeudeValue((char*) e, e->condition_percent.s8);
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);
 	d2_SetForm(dlg, 2);
 	ctl = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x17de), e->owner_slot_index.u16, e, gm_ActiveTownIndex));

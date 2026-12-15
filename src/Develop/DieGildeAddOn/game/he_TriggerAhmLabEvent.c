@@ -1,11 +1,11 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+
+#include <string.h>
 extern float flt_0_05;
 
 unsigned short gm_RandomMod(int range);
@@ -35,20 +35,19 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 	char byte;
 
 	selected = 0;
-	record = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[((BUILDING_RECORD*) object)->type.u8];
-	if (((char)(((BUILDING_PROTOTYPE*)record)->category)) != 0x1e) {
+	record = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[((BUILDING_RECORD*) object)->type.u8];
+	if (((char) (((BUILDING_PROTOTYPE*) record)->category)) != 0x1e) {
 		return;
 	}
 	memset(flags, 0, sizeof flags);
 	flags[3] = 1;
-	if (((BUILDING_RECORD*) object)->f_5c.s8 > 0xa) {
+	if (((BUILDING_RECORD*) object)->condition_percent.s8 > 0xa) {
 		flags[2] = 1;
 	}
 	vertices = ((BUILDING_RECORD*) object)->f_65.s32;
 	if (mode != 2) {
 		for (i = 0; i < 6; i++) {
-			if (*(int*) (vertices + 0xc + i * 8) != 0
-			    && *(float*) (vertices + 0x10 + i * 8) > 0.2f) {
+			if (*(int*) (vertices + 0xc + i * 8) != 0 && *(float*) (vertices + 0x10 + i * 8) > 0.2f) {
 				flags[4] = 1;
 				break;
 			}
@@ -88,18 +87,22 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 				cm_AppendPacketFieldDelta(4, 1, 0x1c, &one);
 				cm_AppendPacketFieldDelta(4, 1, 0x20, &amount);
 				cm_RequestChangeAttribute();
-				he_NotifyAlchemistDiscovery((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
-				    city, object, found[index]);
+				he_NotifyAlchemistDiscovery(
+					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+					(void*) city,
+					object,
+					found[index]
+				);
 				break;
 			}
 			index = (index + 1) % 3;
 		}
 		break;
 	case 2:
-		if (((char)(((BUILDING_PROTOTYPE*)record)->level)) == 3) {
+		if (((char) (((BUILDING_PROTOTYPE*) record)->level)) == 3) {
 			byte = (0xfc - gm_RandomMod(3));
 		}
-		else if (((char)(((BUILDING_PROTOTYPE*)record)->level)) == 2) {
+		else if (((char) (((BUILDING_PROTOTYPE*) record)->level)) == 2) {
 			byte = (0xfa - gm_RandomMod(3));
 		}
 		else {
@@ -108,26 +111,34 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 		cm_BeginPacketFieldDelta(object, ((BUILDING_RECORD*) object)->entity_id.s32);
 		cm_AppendPacketFieldValue(1, 1, 0x5c, &byte);
 		cm_RequestChangeAttribute();
-		he_NotifyDomizilAccident((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
-		    city, object);
+		he_NotifyDomizilAccident(
+			(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+			city,
+			object
+		);
 		break;
 	case 3:
 		gm_IncreaseEntityStat(city, gm_RandomMod(3) + 1);
-		he_NotifyDomizilEvent((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
-		    city, object);
+		he_NotifyDomizilEvent(
+			(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+			city,
+			object
+		);
 		break;
 	case 4:
 		index = gm_RandomMod(6) & 0xffff;
 		for (i = 6; i != 0; i--) {
-			if (*(int*) (vertices + 0xc + index * 8) != 0
-			    && *(float*) (vertices + 0x10 + index * 8) > 0.2f) {
+			if (*(int*) (vertices + 0xc + index * 8) != 0 && *(float*) (vertices + 0x10 + index * 8) > 0.2f) {
 				float f;
 
-				f = *(float*) (vertices + 0x10 + index * 8)
-				    - (gm_RandomFloat01() * 0.1f + flt_0_05);
+				f = *(float*) (vertices + 0x10 + index * 8) - (gm_RandomFloat01() * 0.1f + flt_0_05);
 				ahm_RequestSetMatchingSlotValue(city, *(int*) (vertices + 0xc + index * 8), f);
-				he_NotifyDomizilSkillGain((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
-				    city, object, *(int*) (vertices + 0xc + index * 8));
+				he_NotifyDomizilSkillGain(
+					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
+					city,
+					object,
+					*(int*) (vertices + 0xc + index * 8)
+				);
 				break;
 			}
 			index = (index + 1) % 6;

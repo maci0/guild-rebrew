@@ -92,7 +92,7 @@ int he_RunHauchDesVerfalls(char* event)
 				tbl = (char*) &((CrimeProto*) lpGebaeudePROT)[((BUILDING_RECORD*) o)->type.u8];
 				((HE_ACTION_RECORD*) event)->f_bc = 1;
 				s = (unsigned short) gm_RandomMod(3) + ((CrimeProto*) tbl)->field247 * 2 +
-					((BUILDING_RECORD*) o)->f_5c.s8 / 50;
+					((BUILDING_RECORD*) o)->condition_percent.s8 / 50;
 				gm_IncreaseEntityStat(n, s, 3);
 				he_NotifyFriedhof12(n);
 				return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;

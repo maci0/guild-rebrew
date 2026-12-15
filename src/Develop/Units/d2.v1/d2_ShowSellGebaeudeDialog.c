@@ -61,10 +61,14 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
 	d2_CenterDialogWindows(win);
-	p = gm_CalculateGebaeudeValue(e, e->f_5c.c);
+	p = gm_CalculateGebaeudeValue(e, e->condition_percent.c);
 	v = gm_AmountToUnits(p, gm_ActiveTownIndex);
 	d2_SetForm(win, 2);
-	h = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8));
+	h = d2_GetWindowListItem(
+		win,
+		2,
+		io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8)
+	);
 	d2_CreateGuiWindow(h, (v * 0.5), (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);

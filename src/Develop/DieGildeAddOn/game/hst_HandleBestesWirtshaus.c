@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
 /* Callees of this translation unit; see src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c, the
  * sibling in the same address family. */
 
@@ -23,28 +22,33 @@ int hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_text, int 
 	int bestScore = -1;
 	BUILDING_RECORD* e;
 
-	if (mode == 2)
+	if (mode == 2) {
 		return 0;
+	}
 	if (mode == 1) {
 		gm_ResolveEntityById((void**) (&entity), 0, 0, *(int*) ((char*) tbl + idx * 8 + 4));
-		if (entity == 0)
+		if (entity == 0) {
 			return 0;
-	} else {
+		}
+	}
+	else {
 		int score;
 
 		e = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		while (e != 0) {
-			score = gm_CalculateGebaeudeValue(e, e->f_5c.s8);
+			score = gm_CalculateGebaeudeValue(e, e->condition_percent.s8);
 			if (score > bestScore) {
 				entity = e;
 				bestScore = score;
 			}
 			e = gm_FindNextFilteredEntity();
 		}
-		if (entity == 0)
+		if (entity == 0) {
 			return 0;
-		if (mode == 0)
+		}
+		if (mode == 0) {
 			*(int*) ((char*) tbl + idx * 8 + 4) = entity->entity_id.s32;
+		}
 	}
 	/* The original keeps the scratch buffer pointer and its length in the
 	 * dead a2/a3 argument homes ([ebp+0xc], [ebp+0x10]) and passes their

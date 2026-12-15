@@ -47,7 +47,7 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 	unsigned char* p = (unsigned char*) event;
 	HE_ACTION_RECORD* action = (HE_ACTION_RECORD*) event;
 
-	if (io_OptShowGebInfo == 0 || event->unk_88 != 0) {
+	if (io_OptShowGebInfo == 0 || event->event_gfx_slot != 0) {
 		return;
 	}
 	switch (action->kind.u8) {

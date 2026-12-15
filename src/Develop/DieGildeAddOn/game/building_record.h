@@ -54,7 +54,7 @@ typedef struct BUILDING_RECORD {
 		char c;
 		signed char s8;
 		unsigned char u8;
-	} f_5c;
+	} condition_percent;
 	union { /* +0x05d */
 		int s32;
 		unsigned int u32;
@@ -86,7 +86,7 @@ typedef struct BUILDING_RECORD {
 		void* vp;
 	} f_71;
 	unsigned char pad_75[0x20]; /* +0x075 */
-	int f_95;                   /* +0x095 */
+	int smoke_script_id;        /* +0x095 */
 	int f_99;                   /* +0x099 */
 	unsigned char pad_9d[0x8];  /* +0x09d */
 	int f_a5;                   /* +0x0a5 */

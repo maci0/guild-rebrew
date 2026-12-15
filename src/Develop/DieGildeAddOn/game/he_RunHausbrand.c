@@ -245,7 +245,7 @@ void he_RunHausbrand(char* action)
 				gm_AdjustGebaeudeCondition((char*) e, -i);
 				if (e->slot_index.u16 == gm_LocalPlayerSlot &&
 					((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d < (unsigned int) tb_TimerTicks) {
-					d = e->f_5c.c - i;
+					d = e->condition_percent.c - i;
 					if (d <= 0) {
 						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 2, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;

@@ -168,7 +168,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 	dlg = d2_LoadForm(0, 0, str_Panel_gebaeude_optionen_pergament);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
-	v.ptr = gm_CalculateGebaeudeValue((char*) ent, ent->f_5c.c);
+	v.ptr = gm_CalculateGebaeudeValue((char*) ent, ent->condition_percent.c);
 	gm_CanBuildBuildingType((unsigned char) ent->type.c, gm_LocalPlayerSlot);
 	if ((ent->f_5a.u8[0] & 2) != 0 && ent->owner_slot_index.u16 != gm_LocalPlayerSlot) {
 		v.other = he_StartHandlungSearch(1, 0, 0x1b);

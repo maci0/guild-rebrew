@@ -116,10 +116,10 @@ void he_RunBardeEvent(char* obj)
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->action_state = 2;
-		if (((HE_ACTION_RECORD*) obj)->f_88.s32 != 0 &&
+		if (((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 != 0 &&
 			(*(int*) (gm_LocalPlayerSlot * 0x21c + ((int) &gm_SlotTableKindView + 0x1c6)) & 0x20000) != 0) {
-			d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) obj)->f_88.s32);
-			((HE_ACTION_RECORD*) obj)->f_88.s32 = 0;
+			d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32);
+			((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 = 0;
 		}
 		return;
 	case 3:
@@ -139,9 +139,9 @@ void he_RunBardeEvent(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_56.u16 = 6;
 		((HE_ACTION_RECORD*) obj)->f_52 = id;
 		((HE_ACTION_RECORD*) obj)->f_58 = 0;
-		if (((HE_ACTION_RECORD*) obj)->f_88.s32 != 0) {
-			d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) obj)->f_88.s32);
-			((HE_ACTION_RECORD*) obj)->f_88.s32 = 0;
+		if (((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 != 0) {
+			d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32);
+			((HE_ACTION_RECORD*) obj)->event_gfx_slot.s32 = 0;
 		}
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
 			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(0, obj);

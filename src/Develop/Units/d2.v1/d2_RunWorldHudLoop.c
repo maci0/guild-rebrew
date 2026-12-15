@@ -128,12 +128,12 @@ void d2_RunWorldHudLoop(void)
 				*(float*) (v7 * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
 				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
-					if (v8->f_95 != -1) {
-						v9 = (int) evt_FindScriptById(v8->f_95);
+					if (v8->smoke_script_id != -1) {
+						v9 = (int) evt_FindScriptById(v8->smoke_script_id);
 						if (v9) {
 							evt_RequestScriptExit(v9);
 						}
-						v8->f_95 = -1;
+						v8->smoke_script_id = -1;
 					}
 					v8 = gm_FindNextFilteredEntity();
 				}
@@ -145,7 +145,7 @@ void d2_RunWorldHudLoop(void)
 				(float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingCloseHours)) {
 				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
-					if (v8->f_95 == -1) {
+					if (v8->smoke_script_id == -1) {
 						gm_UpdateBuildingSmokeEffect((int) v8);
 					}
 					v8 = gm_FindNextFilteredEntity();
@@ -158,12 +158,12 @@ void d2_RunWorldHudLoop(void)
 				*(float*) (v7 * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
 				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
-					if (v8->f_95 != -1) {
-						v9 = (int) evt_FindScriptById(v8->f_95);
+					if (v8->smoke_script_id != -1) {
+						v9 = (int) evt_FindScriptById(v8->smoke_script_id);
 						if (v9) {
 							evt_RequestScriptExit(v9);
 						}
-						v8->f_95 = -1;
+						v8->smoke_script_id = -1;
 					}
 					v8 = gm_FindNextFilteredEntity();
 				}
@@ -178,7 +178,8 @@ void d2_RunWorldHudLoop(void)
 			d2_ShowBuildingMenu();
 		}
 		if (d2_SelectedBuilding) {
-			v10 = ((int (*)(int a, int b, int c, int d)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
+			v10 = ((int (*)(int a, int b, int c, int d))
+					   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
 			v9 = d2_SelectedBuilding;
 			if (v9 && sv_HoveredBuilding == v9 &&
 				(io_LeftButtonDragLock || (io_LeftButtonClicked && d2_CursorStateId == 0xb)) && (v10 & 1) &&
@@ -187,8 +188,10 @@ void d2_RunWorldHudLoop(void)
 				if (v11 && d2_DispatchTutorialEvent(0x1b, v9, 0, 0) == 1) {
 					d2_EnterGebaeudeInterior(v9);
 				}
-				else if (!gm_IsWarehouse((void*) v9) &&
-						 d2_DispatchTutorialEvent(0x19, v9, 0, *(unsigned short*) (v9 + 0x29)) == 1) {
+				else if (
+					!gm_IsWarehouse((void*) v9) &&
+					d2_DispatchTutorialEvent(0x19, v9, 0, *(unsigned short*) (v9 + 0x29)) == 1
+				) {
 					gm_RunGebaeudeVisit(v9, *(unsigned short*) (v9 + 0x29));
 				}
 			}

@@ -210,7 +210,7 @@ void he_RunProduktion(char* e)
 							);
 						}
 					}
-					if (gebaeude != 0 && gebaeude->f_95 != -1) {
+					if (gebaeude != 0 && gebaeude->smoke_script_id != -1) {
 						cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
 					}
 					((HE_ACTION_RECORD*) e)->f_c8.s32 = 1;
@@ -225,7 +225,7 @@ void he_RunProduktion(char* e)
 				((HE_ACTION_RECORD*) e)->action_state = -1;
 				return;
 			}
-			if (gebaeude->f_95 == -1) {
+			if (gebaeude->smoke_script_id == -1) {
 				cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
 			}
 			typ = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[gebaeude->type.u8];
@@ -369,9 +369,9 @@ void he_RunProduktion(char* e)
 						he_FreeAction(nachricht);
 					}
 					((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
-					if (((HE_ACTION_RECORD*) e)->f_88.ip != 0) {
-						d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) e)->f_88.ip);
-						((HE_ACTION_RECORD*) e)->f_88.ip = 0;
+					if (((HE_ACTION_RECORD*) e)->event_gfx_slot.ip != 0) {
+						d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) e)->event_gfx_slot.ip);
+						((HE_ACTION_RECORD*) e)->event_gfx_slot.ip = 0;
 					}
 					*letzte_zeit = *(pos14_7f4c00*) (e + 0x52);
 				}
@@ -459,7 +459,7 @@ void he_RunProduktion(char* e)
 					);
 				}
 			}
-			if (gebaeude != 0 && !((HE_ACTION_RECORD*) e)->f_c8.s32 && gebaeude->f_95 != -1) {
+			if (gebaeude != 0 && !((HE_ACTION_RECORD*) e)->f_c8.s32 && gebaeude->smoke_script_id != -1) {
 				cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
 			}
 			((HE_ACTION_RECORD*) e)->f_c8.s32 = 1;

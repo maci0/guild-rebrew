@@ -117,8 +117,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		geb->work_intensity_level = 2;
 		geb->f_45 = 0x64;
 		geb->f_49.s32 = 0x3f800000;
-		geb->f_5c.c = 0x64;
-		geb->f_95 = -1;
+		geb->condition_percent.c = 0x64;
+		geb->smoke_script_id = -1;
 		if (owner != 0xffff) {
 			if (((ENTITY_RECORD*) gm_EntitySlotTable)[owner].entity_state == 6) {
 				hp_AddProdSetting((char*) geb);

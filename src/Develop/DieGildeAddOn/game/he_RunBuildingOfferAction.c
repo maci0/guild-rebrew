@@ -1,8 +1,9 @@
-#include "Develop/client_types.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 #pragma pack(push, 1)
 /* SIZE 0x24d */
 typedef struct {
@@ -14,13 +15,11 @@ typedef struct {
 #pragma pack(push, 2)
 /* SIZE 0xe */
 
-
 #pragma pack(pop)
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 
 /* SIZE 0xbc */
 typedef struct {
@@ -41,9 +40,7 @@ typedef struct {
 	int tries;
 } Order_5635b0;
 
-
 extern pos14_7f4c00 gm_GameTime;
-
 
 unsigned short gm_RandomMod(int);
 int cm_GetCommandStatus(int);
@@ -54,7 +51,6 @@ void cm_SendCopyEntityData(void*);
 int cm_SendSetHE(int, Order_5635b0*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void he_FreeAction(Order_5635b0*);
-
 
 /* Order step: from the third try on, sends message 0x6e with a chance
  * scaled by the order's value, then re-arms the order. */
@@ -84,8 +80,8 @@ void he_RunBuildingOfferAction(Order_5635b0* o)
 				he_FreeAction(o);
 				return;
 			}
-			k = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8];
-			if (((char)k->category) == 0xd || ((char)k->category) == 0xc || ((char)k->category) == 0xb) {
+			k = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8];
+			if (((char) k->category) == 0xd || ((char) k->category) == 0xc || ((char) k->category) == 0xb) {
 				he_FreeAction(o);
 				return;
 			}
@@ -94,11 +90,12 @@ void he_RunBuildingOfferAction(Order_5635b0* o)
 					if (p->slot_index.u16 == 0xffff) {
 						goto next;
 					}
-					if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[p->slot_index.u16].entity_type != 6 && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[p->slot_index.u16].entity_type != 7) {
+					if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[p->slot_index.u16].entity_type != 6 &&
+						((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[p->slot_index.u16].entity_type != 7) {
 						goto next;
 					}
 				}
-				v = gm_CalculateGebaeudeValue((char *) p, p->f_5c.c);
+				v = gm_CalculateGebaeudeValue((char*) p, p->condition_percent.c);
 				d = v + 256.0f;
 				f = o->value / d;
 				if (gm_RandomMod(100) > f * 50.0f) {
@@ -106,7 +103,7 @@ void he_RunBuildingOfferAction(Order_5635b0* o)
 					m[4] = 0x6e;
 					((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
 					m[0x36] = 1;
-					((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[o->ent].entity_id;
+					((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[o->ent].entity_id;
 					*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 					*(int*) (m + 0x60) = o->who;
 					*(int*) (m + 0x68) = o->value;
@@ -116,7 +113,7 @@ void he_RunBuildingOfferAction(Order_5635b0* o)
 				}
 			}
 		}
-next:
+	next:
 		o->tries = o->tries + 1;
 		o->stamp = (*&gm_GameTime);
 		gm_AddTime(&o->stamp, gm_RandomMod(3) + 4, 0, 0);

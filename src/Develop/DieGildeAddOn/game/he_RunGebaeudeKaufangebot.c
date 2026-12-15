@@ -78,7 +78,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
 		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8];
-		n = gm_CalculateGebaeudeValue((unsigned char*) p, (char) p->f_5c.u8);
+		n = gm_CalculateGebaeudeValue((unsigned char*) p, (char) p->condition_percent.u8);
 		if ((((BUILDING_PROTOTYPE*) rec)->category) == 2) {
 			if (OFFER_OWNER_BUILDING(p->owner_slot_index.u16) != 0 &&
 				OFFER_OWNER_BUILDING(p->owner_slot_index.u16) == (unsigned char*) p) {
