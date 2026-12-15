@@ -228,7 +228,8 @@ void snd_ReleaseAllSampleBanks(void)
 {
 	SB_SAMPLE_BANK* bank;
 	SB_BANK_SAMPLE_SLOT* sample_slot;
-	char* p;
+	VOICE_ENTRY* voice;
+	SB_SAMPLE_BANK* next_bank;
 	int sample_index;
 	int voice_index;
 
@@ -247,12 +248,12 @@ void snd_ReleaseAllSampleBanks(void)
 				sample_slot = &bank->sample_slots[sample_index];
 				if (sample_slot->loaded_payload != 0) {
 					voice_index = 0;
-					p = (char*) sb_FindVoiceBySample((int) sample_slot, &voice_index);
-					while (p != 0) {
-						sb_StopVoice(p, 0);
+					voice = sb_FindVoiceBySample((int) sample_slot, &voice_index);
+					while (voice != 0) {
+						sb_StopVoice(voice, 0);
 						voice_index++;
-						*(int*) (p + 4) = 0;
-						p = (char*) sb_FindVoiceBySample((int) &bank->sample_slots[sample_index], &voice_index);
+						voice->sample = 0;
+						voice = sb_FindVoiceBySample((int) &bank->sample_slots[sample_index], &voice_index);
 					}
 					if (bank->sample_slots[sample_index].sample_type == 1) {
 						MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
@@ -269,10 +270,10 @@ void snd_ReleaseAllSampleBanks(void)
 				sample_index++;
 			} while (sample_index < bank->sample_count);
 		}
-		p = (char*) bank->next_bank;
+		next_bank = bank->next_bank;
 		MemUsed += -(int) sizeof(SB_SAMPLE_BANK) - bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
 		m_FreeTracked((int) bank);
-		bank = (SB_SAMPLE_BANK*) p;
+		bank = next_bank;
 	}
 	sb_BankListHead = 0;
 }
