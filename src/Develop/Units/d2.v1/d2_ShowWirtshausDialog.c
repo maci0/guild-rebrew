@@ -1,6 +1,5 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void d2_ShowWirtshausDialog(int a0);
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_locations_wirtshaus_WSIntro[28];
 extern char str_locations_wirtshaus_WS[23];
 extern int d2_CurrentElementId;
@@ -24,8 +23,13 @@ extern char gm_EntitySlotTable[];
  * choice loop. Chosen action opens the guest/order subdialog, runs the Wirtshaus
  * action helpers (0x5a0cd0, 0x492d60, 0x493000) and formats the result lines.
  * Stack slots are bound to the native frame offsets (frame 0x390). */
-extern int d2_DialogCloseRequested; extern int io_RightButtonReleased; extern int d2_DialogButtonAction;
-extern int d2_CurrentWindowId; extern unsigned char gm_ActiveTownIndex; extern unsigned short gm_LocalPlayerSlot; extern unsigned short gm_GameTimeHour;
+extern int d2_DialogCloseRequested;
+extern int io_RightButtonReleased;
+extern int d2_DialogButtonAction;
+extern int d2_CurrentWindowId;
+extern unsigned char gm_ActiveTownIndex;
+extern unsigned short gm_LocalPlayerSlot;
+extern unsigned short gm_GameTimeHour;
 #include <math.h>
 #include <string.h>
 
@@ -52,7 +56,7 @@ int gm_NextEntityQueryMatch();
 int gm_QueryEntities();
 int gm_StartFilteredEntitySearch();
 int gm_GetEntityTableEntry();
-int gm_AmountToUnits(int a,unsigned char b);
+int gm_AmountToUnits(int a, unsigned char b);
 int gm_CalcPersonWealth(unsigned short a);
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
@@ -61,70 +65,66 @@ void sv_ResetSelectionState(void);
 int d2_InitWindowBounds();
 int main_RunFrameLoop();
 int d2_ShowWirtshausRules();
-void d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6);
+void d2_ShowWirtshausDiceStep(
+	unsigned char* a0,
+	unsigned char* a1,
+	int mode,
+	int windowId,
+	int formId,
+	int duration,
+	int a6
+);
 int d2_ShowWirtshausRoundResult();
 void d3_EndCameraAndUiMode(void);
 
-#define v13 ((int *)(frame + 0x04))
-#define v14 (*(unsigned int *)(frame + 0x00))
-#define v18 (*(char *)(frame + 0x64))
-#define v19 (*(char *)(frame + 0x170))
-#define v20 (*(char *)(frame + 0x27c))
-#define v21 ((int *)(frame + 0x30))
-#define v22 ((int *)(frame + 0x58))
-#define v32 (*(unsigned int *)(frame + 0x28))
-#define v33 (*(unsigned int *)(frame + 0x4c))
-#define v34 (*(unsigned int *)(frame + 0x54))
-#define v35 (*(unsigned int *)(frame + 0x164))
-#define v36 (*(unsigned int *)(frame + 0x168))
-#define v37 (*(unsigned int *)(frame + 0x16c))
-#define v38 (*(unsigned int *)(frame + 0x270))
-#define v39 (*(unsigned int *)(frame + 0x274))
-#define v40 (*(unsigned int *)(frame + 0x278))
-#define v41 (*(unsigned int *)(frame + 0x35c))
-#define v42 (*(int *)(frame + 0x360))
-#define v43 (*(int *)(frame + 0x364))
-#define v44 (*(int *)(frame + 0x368))
-#define v45 (*(int *)(frame + 0x36c))
-#define v46 (*(int *)(frame + 0x370))
-#define v47 (*(unsigned int *)(frame + 0x374))
+#define offer_fields_after_price ((int*) (frame + 0x04))
+#define offer_price (*(unsigned int*) (frame + 0x00))
+#define first_dice_option_text (*(char*) (frame + 0x64))
+#define second_dice_option_text (*(char*) (frame + 0x170))
+#define third_dice_option_text (*(char*) (frame + 0x27c))
+#define buyer_dice_player ((int*) (frame + 0x30))
+#define dice_options ((int*) (frame + 0x58))
+#define seller_dice_action (*(unsigned int*) (frame + 0x28))
+#define buyer_dice_action (*(unsigned int*) (frame + 0x4c))
+#define round_payout (*(unsigned int*) (frame + 0x54))
+#define second_dice_option_item_id (*(unsigned int*) (frame + 0x164))
+#define second_dice_option_action (*(unsigned int*) (frame + 0x168))
+#define second_dice_option_aux (*(unsigned int*) (frame + 0x16c))
+#define third_dice_option_item_id (*(unsigned int*) (frame + 0x270))
+#define third_dice_option_action (*(unsigned int*) (frame + 0x274))
+#define third_dice_option_aux (*(unsigned int*) (frame + 0x278))
 
 /* ADDRESS: GOLDTL 0x005a1430 */
 /* ADDRESS: GOLDDE 0x005862b0 */
 void d2_ShowWirtshausDialog(void)
 {
-	unsigned int* v1;
-	int* v10;
-	int v11;
-	int* v12;
-	int v15;
-	int v16;
-	int v17;
-	unsigned int* v23;
-	int* v24;
-	float v26;
-	unsigned short* v4;
+	int* dice_option_cursor;
+	int wealth_offer_item_or_dice_option;
+	int* local_dice_player;
+	int selected_item_id;
+	int* guest_dice_player;
 	unsigned int windowId;
-	int v7;
-	int v8;
-	unsigned int v9;
-	int v2;
-	int v30;
-	int v25;
-	int v28;
-	int v29;
-	int v3;
-	int v31;
+	int player_profile_or_second_offer_item;
+	int third_offer_item_id;
+	unsigned int offer_kind_dice_action_or_text_handle;
+	int offer_declined_or_refresh_needed;
+	int decline_offer_item_id;
+	int local_goes_first_or_action_complete;
+	int accept_offer_item_id;
+	int rules_item_id;
+	int local_player_entity;
+	int remaining_dice_options;
 	unsigned char frame[0x37c];
-	v14 = 0;
-	v2 = 1;
-	v3 = (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_BASE;
-	memset(v13, 0, 0x54);
-	v28 = -1;
-	v30 = -1;
-	v29 = -1;
-	v11 = gm_AmountToUnits(gm_CalcPersonWealth((unsigned short) (*&gm_LocalPlayerSlot)), (*&gm_ActiveTownIndex));
-	v7 = gm_GetEntityTableEntry(v3);
+	offer_price = 0;
+	offer_declined_or_refresh_needed = 1;
+	local_player_entity = (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_BASE;
+	memset(offer_fields_after_price, 0, 0x54);
+	accept_offer_item_id = -1;
+	decline_offer_item_id = -1;
+	rules_item_id = -1;
+	wealth_offer_item_or_dice_option =
+		gm_AmountToUnits(gm_CalcPersonWealth((unsigned short) (*&gm_LocalPlayerSlot)), (*&gm_ActiveTownIndex));
+	player_profile_or_second_offer_item = gm_GetEntityTableEntry(local_player_entity);
 	windowId = d2_LoadForm(0, 0, (char*) WIRT_INTRO_FORM);
 	d2_SetForm(windowId, 0);
 	d2_InitWindowBounds((*&d2_CurrentWindowId));
@@ -132,77 +132,81 @@ void d2_ShowWirtshausDialog(void)
 	d2_SetForm(windowId, 1);
 	d2_SetOverlayAnimation(0, 0);
 	io_AppendText((char*) (0x1874));
-	if ((gm_RandomFloat01() < *(float*) (v7 + 0x5c)) && ((*&gm_GameTimeHour) > 0xb) && (v11 >= 10000)) {
+	if ((gm_RandomFloat01() < *(float*) (player_profile_or_second_offer_item + 0x5c)) && ((*&gm_GameTimeHour) > 0xb) &&
+		(wealth_offer_item_or_dice_option >= 10000)) {
 		d2_SetForm(windowId, 2);
 		io_AppendText((char*) (0x1876));
 		d2_SetForm(windowId, 3);
-		v29 = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x1877)));
-		v28 = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x1878)));
-		v30 = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x1879)));
-		*(float*) (v7 + 0x5c) = *(float*) (v7 + 0x5c) * 0.66f - 0.1f;
+		rules_item_id = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x1877)));
+		accept_offer_item_id = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x1878)));
+		decline_offer_item_id = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x1879)));
+		*(float*) (player_profile_or_second_offer_item + 0x5c) =
+			*(float*) (player_profile_or_second_offer_item + 0x5c) * 0.66f - 0.1f;
 	}
 	else {
 		d2_SetForm(windowId, 2);
 		io_AppendText((char*) (0x1875));
-		v2 = 1;
+		offer_declined_or_refresh_needed = 1;
 		if ((*&gm_GameTimeHour) > 0xb) {
-			*(float*) (v7 + 0x5c) = *(float*) (v7 + 0x5c) * 0.66f - 0.02f;
+			*(float*) (player_profile_or_second_offer_item + 0x5c) =
+				*(float*) (player_profile_or_second_offer_item + 0x5c) * 0.66f - 0.02f;
 		}
 	}
 	(*&d2_DialogButtonAction) = -1;
 	do {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
-			v2 = 1;
+			offer_declined_or_refresh_needed = 1;
 		}
 		else if ((*&d2_DialogButtonAction) != -1) {
-			v15 = (*(int*) WIRT_CHOICE_ID);
-			if (v15 == v30) {
+			selected_item_id = (*(int*) WIRT_CHOICE_ID);
+			if (selected_item_id == decline_offer_item_id) {
 				d2_DialogCloseRequested = 1;
-				v2 = 1;
+				offer_declined_or_refresh_needed = 1;
 			}
-			else if (v15 == v28) {
+			else if (selected_item_id == accept_offer_item_id) {
 				d2_DialogCloseRequested = 1;
-				v2 = 0;
+				offer_declined_or_refresh_needed = 0;
 			}
-			else if (v15 == v29) {
+			else if (selected_item_id == rules_item_id) {
 				d2_SetFormVisibility(windowId, 0);
 				d2_ShowWirtshausRules();
 				d2_SetFormVisibility(windowId, 1);
 			}
 		}
 	} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x677c7));
-	if ((!v2) && (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE))) {
+	if ((!offer_declined_or_refresh_needed) &&
+		(*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE))) {
 		d2_SetForm(windowId, 3);
 		io_AppendText((char*) (WIRT_EMPTY_TEXT));
-		v11 = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187a)));
-		v7 = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187b)));
-		v8 = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187c)));
+		wealth_offer_item_or_dice_option = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187a)));
+		player_profile_or_second_offer_item = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187b)));
+		third_offer_item_id = d2_GetWindowListItem(windowId, 3, io_AppendText((char*) (0x187c)));
 		(*&d2_DialogButtonAction) = -1;
 		do {
 			if ((*&d2_DialogButtonAction) != -1) {
-				v15 = (*(int*) WIRT_CHOICE_ID);
-				v9 = 1;
-				if (v15 != v11) {
-					if (v15 == v7) {
-						v9 = 2;
+				selected_item_id = (*(int*) WIRT_CHOICE_ID);
+				offer_kind_dice_action_or_text_handle = 1;
+				if (selected_item_id != wealth_offer_item_or_dice_option) {
+					if (selected_item_id == player_profile_or_second_offer_item) {
+						offer_kind_dice_action_or_text_handle = 2;
 					}
-					else if (v15 == v8) {
-						v9 = 4;
+					else if (selected_item_id == third_offer_item_id) {
+						offer_kind_dice_action_or_text_handle = 4;
 					}
 				}
-				gm_ResolveWirtshausOffer(v3, &v14, v9);
+				gm_ResolveWirtshausOffer(local_player_entity, &offer_price, offer_kind_dice_action_or_text_handle);
 				d2_DialogCloseRequested = 1;
 			}
 		} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
 		if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
 			d2_SetForm(windowId, 2);
 			io_AppendText((char*) (WIRT_EMPTY_TEXT));
-			if (v13[2] == v3) {
-				io_AppendText((char*) (0x187e), v14);
+			if (offer_fields_after_price[2] == local_player_entity) {
+				io_AppendText((char*) (0x187e), offer_price);
 			}
 			else {
-				io_AppendText((char*) (0x187d), v14);
+				io_AppendText((char*) (0x187d), offer_price);
 			}
 			d2_SetForm(windowId, 3);
 			io_AppendText((char*) (WIRT_EMPTY_TEXT));
@@ -215,34 +219,34 @@ void d2_ShowWirtshausDialog(void)
 			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
 			if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
 				d2_DestroyForm(windowId);
-				v22[1] = 2;
-				v22[0] = -1;
-				v22[2] = 0;
-				v18 = 0;
-				v2 = 1;
-				memset((char*) v22 + 0xd, 0, 0xff);
-				v35 = 0xffffffff;
-				v36 = 3;
-				v37 = 0;
-				v19 = 0;
-				memset((char*) &v35 + 0xd, 0, 0xff);
-				v38 = 0xffffffff;
-				v39 = 4;
-				v40 = 0;
-				v20 = 0;
-				memset((char*) &v38 + 0xd, 0, 0xff);
-				io_FormatTextBuffer(&v18, 0x1880, v13[0]);
-				io_FormatTextBuffer(&v19, 0x1881, v13[0]);
-				io_FormatTextBuffer(&v20, 0x1882);
-				if (v3 == v13[2]) {
-					v12 = &v13[2];
-					v24 = v21;
-					v25 = 1;
+				dice_options[1] = 2;
+				dice_options[0] = -1;
+				dice_options[2] = 0;
+				first_dice_option_text = 0;
+				offer_declined_or_refresh_needed = 1;
+				memset((char*) dice_options + 0xd, 0, 0xff);
+				second_dice_option_item_id = 0xffffffff;
+				second_dice_option_action = 3;
+				second_dice_option_aux = 0;
+				second_dice_option_text = 0;
+				memset((char*) &second_dice_option_item_id + 0xd, 0, 0xff);
+				third_dice_option_item_id = 0xffffffff;
+				third_dice_option_action = 4;
+				third_dice_option_aux = 0;
+				third_dice_option_text = 0;
+				memset((char*) &third_dice_option_item_id + 0xd, 0, 0xff);
+				io_FormatTextBuffer(&first_dice_option_text, 0x1880, offer_fields_after_price[0]);
+				io_FormatTextBuffer(&second_dice_option_text, 0x1881, offer_fields_after_price[0]);
+				io_FormatTextBuffer(&third_dice_option_text, 0x1882);
+				if (local_player_entity == offer_fields_after_price[2]) {
+					local_dice_player = &offer_fields_after_price[2];
+					guest_dice_player = buyer_dice_player;
+					local_goes_first_or_action_complete = 1;
 				}
 				else {
-					v24 = &v13[2];
-					v12 = v21;
-					v25 = 0;
+					guest_dice_player = &offer_fields_after_price[2];
+					local_dice_player = buyer_dice_player;
+					local_goes_first_or_action_complete = 0;
 				}
 				windowId = d2_LoadForm(0, 0, (char*) WIRT_GAME_FORM);
 				d2_SetForm(windowId, 0);
@@ -251,49 +255,134 @@ void d2_ShowWirtshausDialog(void)
 				d2_SetForm(windowId, 1);
 				d2_SetOverlayAnimation(0, 0);
 				io_AppendText((char*) (0x1874));
-				v32 = 0;
-				v33 = 0;
-				if (v25) {
-					d2_ShowWirtshausDiceStep(&v14, v12, 1, windowId, 3, 0x96, 0);
+				seller_dice_action = 0;
+				buyer_dice_action = 0;
+				if (local_goes_first_or_action_complete) {
+					d2_ShowWirtshausDiceStep(
+						(unsigned char*) &offer_price,
+						(unsigned char*) local_dice_player,
+						1,
+						windowId,
+						3,
+						0x96,
+						0
+					);
 				}
 				else {
-					d2_ShowWirtshausDiceStep(&v14, v24, 1, windowId, 2, 0x96, 0);
+					d2_ShowWirtshausDiceStep(
+						(unsigned char*) &offer_price,
+						(unsigned char*) guest_dice_player,
+						1,
+						windowId,
+						2,
+						0x96,
+						0
+					);
 				}
 				if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-					gm_ExecuteDiceStage(&v14, v13[2], 1);
-					gm_UpdateDiceGameState(&v14);
-					if (v25) {
-						d2_ShowWirtshausDiceStep(&v14, v12, 1, windowId, 3, 0x14, 1);
+					gm_ExecuteDiceStage(&offer_price, offer_fields_after_price[2], 1);
+					gm_UpdateDiceGameState(&offer_price);
+					if (local_goes_first_or_action_complete) {
+						d2_ShowWirtshausDiceStep(
+							(unsigned char*) &offer_price,
+							(unsigned char*) local_dice_player,
+							1,
+							windowId,
+							3,
+							0x14,
+							1
+						);
 					}
 					else {
-						d2_ShowWirtshausDiceStep(&v14, v24, 1, windowId, 2, 0x14, 1);
+						d2_ShowWirtshausDiceStep(
+							(unsigned char*) &offer_price,
+							(unsigned char*) guest_dice_player,
+							1,
+							windowId,
+							2,
+							0x14,
+							1
+						);
 					}
 					if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-						if (v25) {
-							d2_ShowWirtshausDiceStep(&v14, v24, 1, windowId, 2, 0x96, 0);
+						if (local_goes_first_or_action_complete) {
+							d2_ShowWirtshausDiceStep(
+								(unsigned char*) &offer_price,
+								(unsigned char*) guest_dice_player,
+								1,
+								windowId,
+								2,
+								0x96,
+								0
+							);
 						}
 						else {
-							d2_ShowWirtshausDiceStep(&v14, v12, 1, windowId, 3, 0x96, 0);
+							d2_ShowWirtshausDiceStep(
+								(unsigned char*) &offer_price,
+								(unsigned char*) local_dice_player,
+								1,
+								windowId,
+								3,
+								0x96,
+								0
+							);
 						}
 						if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-							gm_ExecuteDiceStage(&v14, v21[0], 1);
-							gm_UpdateDiceGameState(&v14);
-							if (v25) {
-								d2_ShowWirtshausDiceStep(&v14, v24, 1, windowId, 2, 0x14, 1);
+							gm_ExecuteDiceStage(&offer_price, buyer_dice_player[0], 1);
+							gm_UpdateDiceGameState(&offer_price);
+							if (local_goes_first_or_action_complete) {
+								d2_ShowWirtshausDiceStep(
+									(unsigned char*) &offer_price,
+									(unsigned char*) guest_dice_player,
+									1,
+									windowId,
+									2,
+									0x14,
+									1
+								);
 							}
 							else {
-								d2_ShowWirtshausDiceStep(&v14, v12, 1, windowId, 3, 0x14, 1);
+								d2_ShowWirtshausDiceStep(
+									(unsigned char*) &offer_price,
+									(unsigned char*) local_dice_player,
+									1,
+									windowId,
+									3,
+									0x14,
+									1
+								);
 							}
 							if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-								if ((v13[1] != 5) && (v13[1] != 6)) {
-									if (!v25) {
-										v9 = ai_EvalBlackjackAction(&v14, *v24);
-										d2_ShowWirtshausDiceStep(&v14, v24, v9, windowId, 2, 0x96, 0);
-										if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE
-											)) {
-											gm_ExecuteDiceStage(&v14, *v24, v9);
-											gm_UpdateDiceGameState(&v14);
-											d2_ShowWirtshausDiceStep(&v14, v24, v9, windowId, 2, 0x14, 1);
+								if ((offer_fields_after_price[1] != 5) && (offer_fields_after_price[1] != 6)) {
+									if (!local_goes_first_or_action_complete) {
+										offer_kind_dice_action_or_text_handle =
+											ai_EvalBlackjackAction(&offer_price, *guest_dice_player);
+										d2_ShowWirtshausDiceStep(
+											(unsigned char*) &offer_price,
+											(unsigned char*) guest_dice_player,
+											offer_kind_dice_action_or_text_handle,
+											windowId,
+											2,
+											0x96,
+											0
+										);
+										if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c +
+													  WIRT_ENTITY_ACTIVE)) {
+											gm_ExecuteDiceStage(
+												&offer_price,
+												*guest_dice_player,
+												offer_kind_dice_action_or_text_handle
+											);
+											gm_UpdateDiceGameState(&offer_price);
+											d2_ShowWirtshausDiceStep(
+												(unsigned char*) &offer_price,
+												(unsigned char*) guest_dice_player,
+												offer_kind_dice_action_or_text_handle,
+												windowId,
+												2,
+												0x14,
+												1
+											);
 											if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c +
 														  WIRT_ENTITY_ACTIVE)) {
 												goto label_5a1b81;
@@ -302,88 +391,127 @@ void d2_ShowWirtshausDialog(void)
 										goto label_532ef0;
 									}
 								label_5a1b81:
-									v25 = 0;
+									local_goes_first_or_action_complete = 0;
 									(*&d2_DialogButtonAction) = -1;
 									do {
-										if (v25) {
+										if (local_goes_first_or_action_complete) {
 											d2_DialogCloseRequested = 1;
 										}
-										else if (v2) {
-											v2 = 0;
+										else if (offer_declined_or_refresh_needed) {
+											offer_declined_or_refresh_needed = 0;
 											d2_SetForm(windowId, 4);
 											d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
 											io_AppendText((char*) (WIRT_EMPTY_TEXT));
-											v10 = v22;
-											v31 = 3;
+											dice_option_cursor = dice_options;
+											remaining_dice_options = 3;
 											do {
-												if (gm_IsDiceStageValid(&v14, v3, v10[1])) {
-													v9 = io_AppendText(&v10[3]);
-													*v10 = d2_GetWindowListItem(windowId, 4, v9);
+												if (gm_IsDiceStageValid(
+														&offer_price,
+														local_player_entity,
+														dice_option_cursor[1]
+													)) {
+													offer_kind_dice_action_or_text_handle =
+														io_AppendText((char*) &dice_option_cursor[3]);
+													*dice_option_cursor = d2_GetWindowListItem(
+														windowId,
+														4,
+														offer_kind_dice_action_or_text_handle
+													);
 												}
 												else {
-													*v10 = -1;
+													*dice_option_cursor = -1;
 												}
-												v10 = &v10[0x43];
-												v31 -= 1;
-											} while (v31);
+												dice_option_cursor = &dice_option_cursor[0x43];
+												remaining_dice_options -= 1;
+											} while (remaining_dice_options);
 										}
 										else if ((*&d2_DialogButtonAction) != -1) {
-											v15 = (*(int*) WIRT_CHOICE_ID);
-											v11 = 0;
-											v10 = v22;
+											selected_item_id = (*(int*) WIRT_CHOICE_ID);
+											wealth_offer_item_or_dice_option = 0;
+											dice_option_cursor = dice_options;
 											do {
-												if (v15 == *v10) {
-													v2 = 1;
+												if (selected_item_id == *dice_option_cursor) {
+													offer_declined_or_refresh_needed = 1;
 													d2_SetForm(windowId, 4);
 													io_AppendText((char*) (WIRT_EMPTY_TEXT));
 													d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
 													d2_ShowWirtshausDiceStep(
-														&v14,
-														v12,
-														v22[v11 * 0x43 + 1],
+														(unsigned char*) &offer_price,
+														(unsigned char*) local_dice_player,
+														dice_options[wealth_offer_item_or_dice_option * 0x43 + 1],
 														windowId,
 														3,
 														0x96,
 														0
 													);
-													gm_ExecuteDiceStage(&v14, v3, v22[v11 * 0x43 + 1]);
-													gm_UpdateDiceGameState(&v14);
+													gm_ExecuteDiceStage(
+														&offer_price,
+														local_player_entity,
+														dice_options[wealth_offer_item_or_dice_option * 0x43 + 1]
+													);
+													gm_UpdateDiceGameState(&offer_price);
 													d2_ShowWirtshausDiceStep(
-														&v14,
-														v12,
-														v22[v11 * 0x43 + 1],
+														(unsigned char*) &offer_price,
+														(unsigned char*) local_dice_player,
+														dice_options[wealth_offer_item_or_dice_option * 0x43 + 1],
 														windowId,
 														3,
 														0x14,
 														1
 													);
-													if ((v13[1] != 5) && (v13[1] != 6)) {
-														v9 = ai_EvalBlackjackAction(&v14, *v24);
-														d2_ShowWirtshausDiceStep(&v14, v24, v9, windowId, 2, 0x96, 0);
-														gm_ExecuteDiceStage(&v14, *v24, v9);
-														gm_UpdateDiceGameState(&v14);
-														d2_ShowWirtshausDiceStep(&v14, v24, v9, windowId, 2, 0x14, 1);
-														if ((v13[1] != 5) && (v13[1] != 6)) {
+													if ((offer_fields_after_price[1] != 5) &&
+														(offer_fields_after_price[1] != 6)) {
+														offer_kind_dice_action_or_text_handle =
+															ai_EvalBlackjackAction(&offer_price, *guest_dice_player);
+														d2_ShowWirtshausDiceStep(
+															(unsigned char*) &offer_price,
+															(unsigned char*) guest_dice_player,
+															offer_kind_dice_action_or_text_handle,
+															windowId,
+															2,
+															0x96,
+															0
+														);
+														gm_ExecuteDiceStage(
+															&offer_price,
+															*guest_dice_player,
+															offer_kind_dice_action_or_text_handle
+														);
+														gm_UpdateDiceGameState(&offer_price);
+														d2_ShowWirtshausDiceStep(
+															(unsigned char*) &offer_price,
+															(unsigned char*) guest_dice_player,
+															offer_kind_dice_action_or_text_handle,
+															windowId,
+															2,
+															0x14,
+															1
+														);
+														if ((offer_fields_after_price[1] != 5) &&
+															(offer_fields_after_price[1] != 6)) {
 															break;
 														}
 													}
-													v25 = 1;
+													local_goes_first_or_action_complete = 1;
 													break;
 												}
-												v11 += 1;
-												v10 = &v10[0x43];
-											} while (v11 < 3);
+												wealth_offer_item_or_dice_option += 1;
+												dice_option_cursor = &dice_option_cursor[0x43];
+											} while (wealth_offer_item_or_dice_option < 3);
 										}
 									} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
 								}
 								if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
-									d2_ShowWirtshausRoundResult(&v14, windowId);
-									if (((v13[1] == 5 && v3 == v13[2]) || (v13[1] == 6 && v3 == v21[0]))) {
+									d2_ShowWirtshausRoundResult(&offer_price, windowId);
+									if (((offer_fields_after_price[1] == 5 &&
+										  local_player_entity == offer_fields_after_price[2]) ||
+										 (offer_fields_after_price[1] == 6 &&
+										  local_player_entity == buyer_dice_player[0]))) {
 										cm_RequestTransferCurrencyNoKill(
-											((ENTITY_SLOT*) v3)->entity_id.u32,
+											((ENTITY_SLOT*) local_player_entity)->entity_id.u32,
 											0xffffffff,
 											0,
-											v34
+											round_payout
 										);
 									}
 									do {
