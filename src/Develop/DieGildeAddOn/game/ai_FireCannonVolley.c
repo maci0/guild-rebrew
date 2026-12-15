@@ -23,7 +23,16 @@ extern float flt_neg_5_0;
 extern float flt_7874_0;
 
 int d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
-int gm_SendCannonVolleys(char* a0, char* a1, float* a2, float* a3, float* a4, float a5, int a6, unsigned int a7);
+int gm_SendCannonVolleys(
+	char* building,
+	char* payer,
+	float* firstPayload,
+	float* secondPayload,
+	float* thirdPayload,
+	float priority,
+	int healthDelta,
+	unsigned int goldCost
+);
 
 typedef struct {
 	float x;
@@ -39,8 +48,8 @@ typedef struct {
 } Vec4_4a6550;
 
 typedef struct {
-	float f00;
-	float f04;
+	float base_speed;
+	float powered_speed;
 	float f08;
 } FxRow_4a6550;
 
@@ -82,7 +91,8 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	p1 = gm_CannonShotCost;
 	entry = &((FxRow_4a6550*) ADDR_665288)[gm_CannonFxIndex];
 	bits = entry->f08;
-	speed = (factor * entry->f04 - entry->f00) * ((float) gm_CannonShotPower * 0.01f) + entry->f00;
+	speed =
+		(factor * entry->powered_speed - entry->base_speed) * ((float) gm_CannonShotPower * 0.01f) + entry->base_speed;
 	if (gm_CannonAmmoKind == 1) {
 		pos.x = flt_50_0 * gm_CannonShotVelocity[0];
 		pos.y = gm_CannonShotVelocityY * flt_50_0;

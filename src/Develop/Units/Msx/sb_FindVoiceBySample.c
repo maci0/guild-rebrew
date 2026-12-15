@@ -104,23 +104,23 @@ char* sb_FindOldestUnusedSample(void)
 }
 
 /* SIZE 0x40 */
-typedef struct Sample {
-	char pad0[0x36];
-	unsigned char kind;
+typedef struct SB_BANK_SAMPLE_SLOT {
+	char unknown0[0x36];
+	unsigned char sample_type;
 	char pad37;
-	int* ptr;
-	char pad3c[4];
-} Sample;
+	int* loaded_payload;
+	int last_play_tick;
+} SB_BANK_SAMPLE_SLOT;
 
-typedef struct Bank Bank;
+typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
 
 /* SIZE 0x144 */
-struct Bank {
+struct SB_SAMPLE_BANK {
 	char pad0[0x134];
-	int count;
-	Sample* samples;
-	Bank* next;
-	int f140;
+	int sample_count;
+	SB_BANK_SAMPLE_SLOT* sample_slots;
+	SB_SAMPLE_BANK* next_bank;
+	int reference_count;
 };
 
 void m_FreeTracked(int);
@@ -225,8 +225,8 @@ done:
 /* ADDRESS: GOLD 0x00426db0 */
 void snd_ReleaseAllSampleBanks(void)
 {
-	Bank* bank;
-	Sample* smp;
+	SB_SAMPLE_BANK* bank;
+	SB_BANK_SAMPLE_SLOT* smp;
 	char* p;
 	int i;
 	int idx;
@@ -237,39 +237,39 @@ void snd_ReleaseAllSampleBanks(void)
 	if (MemUsed == 0) {
 		return;
 	}
-	bank = (Bank*) sb_BankListHead;
+	bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	while (bank != 0) {
-		bank->f140 = 0;
+		bank->reference_count = 0;
 		i = 0;
-		if (bank->count > 0) {
+		if (bank->sample_count > 0) {
 			do {
-				smp = &bank->samples[i];
-				if (smp->ptr != 0) {
+				smp = &bank->sample_slots[i];
+				if (smp->loaded_payload != 0) {
 					idx = 0;
 					p = (char*) sb_FindVoiceBySample((int) smp, &idx);
 					while (p != 0) {
 						sb_StopVoice(p, 0);
 						idx++;
 						*(int*) (p + 4) = 0;
-						p = (char*) sb_FindVoiceBySample((int) &bank->samples[i], &idx);
+						p = (char*) sb_FindVoiceBySample((int) &bank->sample_slots[i], &idx);
 					}
-					if (bank->samples[i].kind == 1) {
-						MemUsed += -12 - *(int*) ((char*) bank->samples[i].ptr + 4);
+					if (bank->sample_slots[i].sample_type == 1) {
+						MemUsed += -12 - *(int*) ((char*) bank->sample_slots[i].loaded_payload + 4);
 					}
 					else {
-						MemUsed += -12 - *(int*) ((char*) bank->samples[i].ptr + 8);
+						MemUsed += -12 - *(int*) ((char*) bank->sample_slots[i].loaded_payload + 8);
 					}
-					m_FreeTracked((int) bank->samples[i].ptr);
-					bank->samples[i].ptr = 0;
-					bank->samples[i].ptr = 0;
+					m_FreeTracked((int) bank->sample_slots[i].loaded_payload);
+					bank->sample_slots[i].loaded_payload = 0;
+					bank->sample_slots[i].loaded_payload = 0;
 				}
 				i++;
-			} while (i < bank->count);
+			} while (i < bank->sample_count);
 		}
-		p = (char*) bank->next;
-		MemUsed += -0x144 - bank->count * 0x40;
+		p = (char*) bank->next_bank;
+		MemUsed += -0x144 - bank->sample_count * 0x40;
 		m_FreeTracked((int) bank);
-		bank = (Bank*) p;
+		bank = (SB_SAMPLE_BANK*) p;
 	}
 	sb_BankListHead = 0;
 }

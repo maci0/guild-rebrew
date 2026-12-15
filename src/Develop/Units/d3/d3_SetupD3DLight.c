@@ -1,6 +1,6 @@
-#include <math.h>
-
 #include "Develop/Units/d3/d3_object_view_tl.h"
+
+#include <math.h>
 typedef struct {
 	float r;
 	float g;
@@ -32,8 +32,7 @@ typedef struct {
 } D3_D3DLIGHT8;
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-typedef int (__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
-
+typedef int(__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
 
 extern double dbl_flt_max;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -70,14 +69,15 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 			D3DXVec3TransformNormalDispatch(&light.Direction, &light.Direction, m7);
 		}
 		light.Range = sqrt(dbl_flt_max);
-		power = d3_DirLightPowerScale * ((D3_OBJECT_VIEW_TL*) e)->f_94.f32 * scale;
+		power = d3_DirLightPowerScale * ((D3_OBJECT_VIEW_TL*) e)->lightIntensity.f32 * scale;
 		if (index & 0x80000000) {
-			light.Ambient.r = (power * ((D3_OBJECT_VIEW_TL*) e)->f_5c.f32) * flt_0_6;
-			light.Ambient.g = (power * ((D3_OBJECT_VIEW_TL*) e)->f_60.f32) * flt_0_6;
-			light.Ambient.b = (power * ((D3_OBJECT_VIEW_TL*) e)->f_64.f32) * flt_0_6;
+			light.Ambient.r = (power * ((D3_OBJECT_VIEW_TL*) e)->lightColorRed.f32) * flt_0_6;
+			light.Ambient.g = (power * ((D3_OBJECT_VIEW_TL*) e)->lightColorGreen.f32) * flt_0_6;
+			light.Ambient.b = (power * ((D3_OBJECT_VIEW_TL*) e)->lightColorBlue.f32) * flt_0_6;
 			power *= 0.4f;
 		}
-	} else {
+	}
+	else {
 		light.Type = 1;
 		light.Position.x = ((D3_OBJECT_VIEW_TL*) e)->f_1d8;
 		light.Position.y = ((D3_OBJECT_VIEW_TL*) e)->f_1dc;
@@ -85,21 +85,27 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 		if (m4 != 0) {
 			D3DXVec3TransformCoordDispatch(&light.Position, &light.Position, m4);
 		}
-		light.Range = ((D3_OBJECT_VIEW_TL*) e)->f_90.f32;
+		light.Range = ((D3_OBJECT_VIEW_TL*) e)->lightRange.f32;
 		if (((D3_OBJECT_VIEW_TL*) e)->f_1e8.vp != 0) {
-			power = *(float*) (((D3_OBJECT_VIEW_TL*) e)->f_1e8.p + 0x1a0) * ((D3_OBJECT_VIEW_TL*) e)->f_94.f32 * d3_PointLightPowerScale;
-		} else {
-			power = d3_PointLightPowerScale * ((D3_OBJECT_VIEW_TL*) e)->f_94.f32;
+			power = *(float*) (((D3_OBJECT_VIEW_TL*) e)->f_1e8.p + 0x1a0) *
+					((D3_OBJECT_VIEW_TL*) e)->lightIntensity.f32 * d3_PointLightPowerScale;
+		}
+		else {
+			power = d3_PointLightPowerScale * ((D3_OBJECT_VIEW_TL*) e)->lightIntensity.f32;
 		}
 		power *= scale;
-		light.Attenuation0 = d3_LightAtten0Scale * ((D3_OBJECT_VIEW_TL*) e)->f_98.f32 + flt_epsilon + d3_LightAtten0Base;
-		light.Attenuation1 = d3_LightAtten1Scale * ((D3_OBJECT_VIEW_TL*) e)->f_98.f32 + d3_LightAtten1Base + flt_epsilon;
-		light.Attenuation2 = d3_LightAtten2Scale * ((D3_OBJECT_VIEW_TL*) e)->f_98.f32 + d3_LightAtten2Base + flt_epsilon;
+		light.Attenuation0 = d3_LightAtten0Scale * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 + flt_epsilon +
+							 d3_LightAtten0Base;
+		light.Attenuation1 = d3_LightAtten1Scale * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
+							 d3_LightAtten1Base + flt_epsilon;
+		light.Attenuation2 = d3_LightAtten2Scale * ((D3_OBJECT_VIEW_TL*) e)->lightAttenuationScale.f32 +
+							 d3_LightAtten2Base + flt_epsilon;
 	}
-	light.Diffuse.r = power * ((D3_OBJECT_VIEW_TL*) e)->f_5c.f32;
-	light.Diffuse.g = power * ((D3_OBJECT_VIEW_TL*) e)->f_60.f32;
-	light.Diffuse.b = power * ((D3_OBJECT_VIEW_TL*) e)->f_64.f32;
+	light.Diffuse.r = power * ((D3_OBJECT_VIEW_TL*) e)->lightColorRed.f32;
+	light.Diffuse.g = power * ((D3_OBJECT_VIEW_TL*) e)->lightColorGreen.f32;
+	light.Diffuse.b = power * ((D3_OBJECT_VIEW_TL*) e)->lightColorBlue.f32;
 	light.Diffuse.a = 1.0f;
-	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[6])((d3_Direct3DDevice8), index & 0x7fffffff, &light);
+	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+		 ->vtbl->before_render_state[6])((d3_Direct3DDevice8), index & 0x7fffffff, &light);
 	return 1;
 }

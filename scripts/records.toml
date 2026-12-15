@@ -899,6 +899,14 @@ seed_params = [
 "0x1fc" = "d3_object_tl"
 "0x200" = "d3_object_tl"
 
+[records.d3_object_tl.field_names]
+"0x5c" = "lightColorRed"
+"0x60" = "lightColorGreen"
+"0x64" = "lightColorBlue"
+"0x90" = "lightRange"
+"0x94" = "lightIntensity"
+"0x98" = "lightAttenuationScale"
+
 [[records.d3_object_tl.name_sources]]
 header = "src/Develop/Units/d3/d3_object.h"
 struct = "D3_OBJECT"
@@ -1671,6 +1679,18 @@ header = "src/Develop/DieGildeAddOn/command/cm_cut_command55.h"
 include = "Develop/DieGildeAddOn/command/cm_cut_command55.h"
 stride = 0x9c
 seed_locals = ["cm_SendCutCommand55:buf"]
+
+[records.cm_cut_command55.field_names]
+"0x0" = "command_id"
+"0x10" = "cutscene_id"
+"0x14" = "event_kind"
+"0x15" = "position_x"
+"0x19" = "position_y"
+"0x1d" = "position_z"
+"0x25" = "rotation_x"
+"0x29" = "rotation_y"
+"0x2d" = "rotation_z"
+"0x45" = "target_entity_id"
 
 [[records.he_action.consumer_params]]
 function = "he_FreeAction"

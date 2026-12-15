@@ -19,6 +19,11 @@
 #define DRAW_CONTROL_KIND 0x20
 #define DRAW_CONTROL_WINDOW 0x88
 #endif
+#define DRAW_WINDOW_BORDER_RESOURCE 0x288
+#define DRAW_WINDOW_SCENE_RESOURCE 0x3a0
+#define DRAW_WINDOW_SCROLL_UP_BUTTON 0x3b8
+#define DRAW_WINDOW_SCROLL_DOWN_BUTTON 0x3bc
+#define DRAW_WINDOW_LABEL_CONTROL 0x3c0
 extern int d2_SuppressTextOutput;
 extern char* d2_Controls;
 extern char* d2_FileObjTable;
@@ -42,7 +47,7 @@ char* itoa(int, char*, int);
  * border and the hatch pattern for the selected building. */
 /* ADDRESS: GOLDTL 0x0046dff0 */
 /* ADDRESS: GOLDDE 0x00461670 */
-void d2_DrawWindow(int windowIndex, int drawMode)
+void d2_DrawWindow(int windowIndex, int destinationSurface)
 {
 	char* b;
 	char* sw;
@@ -102,8 +107,8 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 		}
 	}
 
-	if (*(int*) (b + 0x3b8) != -1 || *(int*) (b + 0x3bc) != -1) {
-		rec = *(int*) (b + 0x3bc);
+	if (*(int*) (b + DRAW_WINDOW_SCROLL_UP_BUTTON) != -1 || *(int*) (b + DRAW_WINDOW_SCROLL_DOWN_BUTTON) != -1) {
+		rec = *(int*) (b + DRAW_WINDOW_SCROLL_DOWN_BUTTON);
 		sw = DRAW_WINDOW_AT(*(int*) (d2_Controls + 0x1f0 + rec * DRAW_CONTROL_STRIDE));
 		if (rec != -1) {
 			if (*(int*) (sw + 0x254) < *(int*) (sw + 0x274) + *(int*) (sw + 0x10)) {
@@ -113,29 +118,29 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 				d2_SetElementEnabled(rec, 1);
 			}
 			if (*(int*) (sw + 0x260) + *(int*) (sw + 0x258) + *(int*) (sw + 0x10) < *(int*) (sw + 0x254)) {
-				d2_SetElementEnabled(*(int*) (b + 0x3bc), 1);
+				d2_SetElementEnabled(*(int*) (b + DRAW_WINDOW_SCROLL_DOWN_BUTTON), 1);
 			}
 			else {
-				d2_SetElementEnabled(*(int*) (b + 0x3bc), 0);
+				d2_SetElementEnabled(*(int*) (b + DRAW_WINDOW_SCROLL_DOWN_BUTTON), 0);
 			}
 		}
-		if (*(int*) (b + 0x3b8) != -1) {
+		if (*(int*) (b + DRAW_WINDOW_SCROLL_UP_BUTTON) != -1) {
 			if (*(int*) (sw + 0x258) == 0) {
-				d2_SetElementEnabled(*(int*) (b + 0x3b8), 0);
+				d2_SetElementEnabled(*(int*) (b + DRAW_WINDOW_SCROLL_UP_BUTTON), 0);
 			}
 			else {
-				d2_SetElementEnabled(*(int*) (b + 0x3b8), 1);
+				d2_SetElementEnabled(*(int*) (b + DRAW_WINDOW_SCROLL_UP_BUTTON), 1);
 			}
 		}
-		if (*(int*) (b + 0x3c0) != -1) {
+		if (*(int*) (b + DRAW_WINDOW_LABEL_CONTROL) != -1) {
 			itoa(((float) *(int*) (sw + 0x254) / (float) *(int*) (sw + 0x274) + 0.5f), buf, 10);
-			d2_SetLabelText(*(unsigned int*) (b + 0x3c0), buf);
+			d2_SetLabelText(*(unsigned int*) (b + DRAW_WINDOW_LABEL_CONTROL), buf);
 		}
 	}
 	d2_UpdateWindowScroll(windowIndex);
-	vert = drawMode;
+	vert = destinationSurface;
 	if (!d2_SuppressTextOutput) {
-		if ((*(unsigned char*) (b + 0x14) & 1) || *(int*) (b + 0x3a0)) {
+		if ((*(unsigned char*) (b + 0x14) & 1) || *(int*) (b + DRAW_WINDOW_SCENE_RESOURCE)) {
 			d2_FlushQueuedQuads(0, 0, 0);
 		}
 		d2_DrawWindowBackground((int) b, vert);
@@ -150,29 +155,35 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 		*(int*) (b + 0x10) + *(int*) (b + 8)
 	);
 	if ((*(unsigned char*) (b + 0x14) & 4) && !d2_SuppressTextOutput) {
-		surf = d2_GetResourceData(*(unsigned int*) (b + 0x288));
-		rec = *(int*) (b + 0x288);
+		surf = d2_GetResourceData(*(unsigned int*) (b + DRAW_WINDOW_BORDER_RESOURCE));
+		rec = *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE);
 		if (rec != d2_WinBorderResourceId && rec != d2_WinBorderPergaResourceId) {
 			horiz = *(short*) (d2_FileObjTable + 0x50 + rec * 0x54);
 			cornerHeight = *(short*) (d2_FileObjTable + 0x52 + rec * 0x54);
-			d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8), drawMode, surf, 0);
-			d2_DrawSpriteFromSet(*(int*) (b + 4) - horiz + *(int*) (b + 0xc), *(int*) (b + 8), drawMode, surf, 1);
+			d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8), destinationSurface, surf, 0);
+			d2_DrawSpriteFromSet(
+				*(int*) (b + 4) - horiz + *(int*) (b + 0xc),
+				*(int*) (b + 8),
+				destinationSurface,
+				surf,
+				1
+			);
 			d2_DrawSpriteFromSet(
 				*(int*) (b + 4),
 				*(int*) (b + 8) - cornerHeight + *(int*) (b + 0x10),
-				drawMode,
+				destinationSurface,
 				surf,
 				2
 			);
 			d2_DrawSpriteFromSet(
 				*(int*) (b + 4) - horiz + *(int*) (b + 0xc),
 				*(int*) (b + 8) - cornerHeight + *(int*) (b + 0x10),
-				drawMode,
+				destinationSurface,
 				surf,
 				3
 			);
-			step = *(short*) (d2_FileObjTable + 0x1a0 + *(int*) (b + 0x288) * 0x54);
-			h = *(short*) (d2_FileObjTable + 0x1a2 + *(int*) (b + 0x288) * 0x54);
+			step = *(short*) (d2_FileObjTable + 0x1a0 + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
+			h = *(short*) (d2_FileObjTable + 0x1a2 + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
 			count = (*(int*) (b + 0xc) - horiz * 2) / step;
 			i = 0;
 			if (i < count) {
@@ -181,14 +192,14 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 					d2_DrawSpriteFromSet(
 						*(int*) (b + 4) + off + horiz,
 						*(int*) (b + 8) + 10,
-						drawMode,
+						destinationSurface,
 						surf,
 						i % 4 + 4
 					);
 					d2_DrawSpriteFromSet(
 						*(int*) (b + 4) + off + horiz,
 						(*(int*) (b + 8) - h) - 0xb + *(int*) (b + 0x10),
-						drawMode,
+						destinationSurface,
 						surf,
 						i % 4 + 4
 					);
@@ -196,18 +207,24 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 					i++;
 				} while (i < count);
 			}
-			step = *(short*) (d2_FileObjTable + 0x398 + *(int*) (b + 0x288) * 0x54);
-			vert = *(short*) (d2_FileObjTable + 0x39a + *(int*) (b + 0x288) * 0x54);
+			step = *(short*) (d2_FileObjTable + 0x398 + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
+			vert = *(short*) (d2_FileObjTable + 0x39a + *(int*) (b + DRAW_WINDOW_BORDER_RESOURCE) * 0x54);
 			count = (*(int*) (b + 0x10) - cornerHeight * 2) / vert;
 			i = 0;
 			if (count > 0) {
 				do {
 					if (i == 0) {
-						d2_DrawSpriteFromSet(*(int*) (b + 4) + 10, *(int*) (b + 8) + cornerHeight, drawMode, surf, 8);
+						d2_DrawSpriteFromSet(
+							*(int*) (b + 4) + 10,
+							*(int*) (b + 8) + cornerHeight,
+							destinationSurface,
+							surf,
+							8
+						);
 						d2_DrawSpriteFromSet(
 							(*(int*) (b + 4) - step) - 10 + *(int*) (b + 0xc),
 							*(int*) (b + 8) + cornerHeight,
-							drawMode,
+							destinationSurface,
 							surf,
 							8
 						);
@@ -216,14 +233,14 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 						d2_DrawSpriteFromSet(
 							*(int*) (b + 4) + 10,
 							*(int*) (b + 8) + vert * i + cornerHeight,
-							drawMode,
+							destinationSurface,
 							surf,
 							9
 						);
 						d2_DrawSpriteFromSet(
 							(*(int*) (b + 4) - step) - 10 + *(int*) (b + 0xc),
 							*(int*) (b + 8) + vert * i + cornerHeight,
-							drawMode,
+							destinationSurface,
 							surf,
 							9
 						);
@@ -232,14 +249,14 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 						d2_DrawSpriteFromSet(
 							*(int*) (b + 4) + 10,
 							*(int*) (b + 8) + vert * i + cornerHeight,
-							drawMode,
+							destinationSurface,
 							surf,
 							i % 4 + 10
 						);
 						d2_DrawSpriteFromSet(
 							(*(int*) (b + 4) - step) - 10 + *(int*) (b + 0xc),
 							*(int*) (b + 8) + vert * i + cornerHeight,
-							drawMode,
+							destinationSurface,
 							surf,
 							(i - 1) % 4 + 10
 						);
@@ -249,13 +266,19 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 			}
 		}
 		else {
-			d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8), drawMode, surf, 0);
-			d2_DrawSpriteFromSet(*(int*) (b + 4) - 8 + *(int*) (b + 0xc), *(int*) (b + 8), drawMode, surf, 1);
-			d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8) - 8 + *(int*) (b + 0x10), drawMode, surf, 2);
+			d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8), destinationSurface, surf, 0);
+			d2_DrawSpriteFromSet(*(int*) (b + 4) - 8 + *(int*) (b + 0xc), *(int*) (b + 8), destinationSurface, surf, 1);
+			d2_DrawSpriteFromSet(
+				*(int*) (b + 4),
+				*(int*) (b + 8) - 8 + *(int*) (b + 0x10),
+				destinationSurface,
+				surf,
+				2
+			);
 			d2_DrawSpriteFromSet(
 				*(int*) (b + 4) - 8 + *(int*) (b + 0xc),
 				*(int*) (b + 8) - 8 + *(int*) (b + 0x10),
-				drawMode,
+				destinationSurface,
 				surf,
 				3
 			);
@@ -263,11 +286,11 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 			i = 0;
 			if (count > 0) {
 				do {
-					d2_DrawSpriteFromSet(*(int*) (b + 4) + 8 + i * 8, *(int*) (b + 8), drawMode, surf, 5);
+					d2_DrawSpriteFromSet(*(int*) (b + 4) + 8 + i * 8, *(int*) (b + 8), destinationSurface, surf, 5);
 					d2_DrawSpriteFromSet(
 						*(int*) (b + 4) + 8 + i * 8,
 						*(int*) (b + 8) - 8 + *(int*) (b + 0x10),
-						drawMode,
+						destinationSurface,
 						surf,
 						8
 					);
@@ -278,11 +301,11 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 			i = 0;
 			if (count > 0) {
 				do {
-					d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8) + 8 + i * 8, drawMode, surf, 0xb);
+					d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8) + 8 + i * 8, destinationSurface, surf, 0xb);
 					d2_DrawSpriteFromSet(
 						*(int*) (b + 4) - 8 + *(int*) (b + 0xc),
 						*(int*) (b + 8) + 8 + i * 8,
-						drawMode,
+						destinationSurface,
 						surf,
 						0xd
 					);
@@ -290,25 +313,25 @@ void d2_DrawWindow(int windowIndex, int drawMode)
 				} while (i < count);
 			}
 			if ((char) (*(unsigned int*) (b + 0x14) >> 8) < 0) {
-				d2_DrawSpriteFromSet(*(int*) (b + 4) - 2, *(int*) (b + 8) - 2, drawMode, surf, 0x10);
+				d2_DrawSpriteFromSet(*(int*) (b + 4) - 2, *(int*) (b + 8) - 2, destinationSurface, surf, 0x10);
 				d2_DrawSpriteFromSet(
 					*(int*) (b + 4) - 6 + *(int*) (b + 0xc),
 					*(int*) (b + 8) - 2,
-					drawMode,
+					destinationSurface,
 					surf,
 					0x10
 				);
 				d2_DrawSpriteFromSet(
 					*(int*) (b + 4) - 2,
 					*(int*) (b + 8) - 6 + *(int*) (b + 0x10),
-					drawMode,
+					destinationSurface,
 					surf,
 					0x10
 				);
 				d2_DrawSpriteFromSet(
 					*(int*) (b + 4) - 6 + *(int*) (b + 0xc),
 					*(int*) (b + 8) - 6 + *(int*) (b + 0x10),
-					drawMode,
+					destinationSurface,
 					surf,
 					0x10
 				);

@@ -141,23 +141,23 @@ int cm_SendCutCommand55(void* entity, int kind, void* data)
 	ENTITY_SLOT* target;
 
 	buf_record = (CM_CUT_COMMAND55*) buf;
-	buf_record->f_10 = *cut_ActiveCutscene;
-	buf[0] = 0x55;
-	buf[0x14] = kind;
+	buf_record->cutscene_id = *cut_ActiveCutscene;
+	buf_record->command_id = 0x55;
+	buf_record->event_kind = kind;
 	memcpy(buf + 0x35, data, 0x2c);
 	if (entity != 0) {
 		sceneObj = *(char**) ((char*) entity + 0x184);
 		if (sceneObj != 0) {
 			transform = *(char**) (sceneObj + 0x34);
-			buf_record->f_15 = *(int*) (transform + 0x4c);
-			buf_record->f_19 = *(int*) (transform + 0x50);
-			buf_record->f_1d = *(int*) (transform + 0x54);
-			buf_record->f_25 = *(int*) (transform + 0x84);
-			buf_record->f_29 = *(int*) (transform + 0x88);
-			buf_record->f_2d = *(int*) (transform + 0x8c);
+			buf_record->position_x = *(int*) (transform + 0x4c);
+			buf_record->position_y = *(int*) (transform + 0x50);
+			buf_record->position_z = *(int*) (transform + 0x54);
+			buf_record->rotation_x = *(int*) (transform + 0x84);
+			buf_record->rotation_y = *(int*) (transform + 0x88);
+			buf_record->rotation_z = *(int*) (transform + 0x8c);
 			buf_record->f_31 = *(int*) ((char*) entity + 0x24);
 			if (kind == 2) {
-				target = gm_LookupEntityRecordIn32SlotTable(buf_record->f_45);
+				target = gm_LookupEntityRecordIn32SlotTable(buf_record->target_entity_id);
 				if (target != 0) {
 					buf_record->f_5d = target->f_24;
 				}

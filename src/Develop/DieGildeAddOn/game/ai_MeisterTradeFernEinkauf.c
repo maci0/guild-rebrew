@@ -22,29 +22,29 @@ typedef struct {
 	char* xb4;
 } Stats; /* 0xb8 */
 typedef struct {
-	int f00;            /* +0x00 */
-	unsigned char type; /* +0x04 */
+	int f00;                    /* +0x00 */
+	unsigned char message_type; /* +0x04 */
 	unsigned char f05;
 	unsigned char flag; /* +0x06 */
 	unsigned char f07;
-	int state; /* +0x08 */
-	int f0c;   /* +0x0c */
+	int town_entity_id; /* +0x08 */
+	int f0c;            /* +0x0c */
 	int f10;
 	int f14;
 	int f18;
 	char pad1c[0x28 - 0x1c];
-	int p28;
-	int p2c;
-	int p30;
-	unsigned short p34;
+	int game_time;
+	int game_time_hour;
+	int game_time_slice_dword;
+	unsigned short game_time_tail_word;
 	unsigned char flag2; /* +0x36 */
 	char pad37[0x58 - 0x37];
-	int f58;
+	int trade_cart_entity_id;
 	int f5c;
-	int f60;               /* +0x60 */
-	int slots[6];          /* +0x64 */
-	unsigned short ids[6]; /* +0x7c */
-	int f88[4];            /* +0x88 */
+	int meister_entity_id;       /* +0x60 */
+	int goods_slot_ids[6];       /* +0x64 */
+	unsigned short goods_ids[6]; /* +0x7c */
+	int goods_quantities[4];     /* +0x88 */
 	char pad98[0x9d - 0x98];
 	unsigned char skip; /* +0x9d */
 	char pad9e[0xf8 - 0x9e];
@@ -97,17 +97,17 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 	int i;
 	int n;
 	int k;
-	OBJECT_INSTANCE* cargo;
+	OBJECT_INSTANCE* cart_contents;
 	int tmp;
-	int i2;
+	int trade_cart_index;
 	int j;
-	char* ent;
+	char* trade_cart;
 	int currency;
-	int sums[4];
+	int currency_stock_totals[4];
 	Msg m;
 	Stats st;
 	Stats st2;
-	char line[0x400];
+	char log_message[0x400];
 	char* pPtr;
 
 	k = 0;
@@ -116,24 +116,25 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 		return 0;
 	}
 	gm_CollectBuildingStock(meister->home_building.p, &st2, 0);
-	for (i2 = 0; i2 < ai_TradeCartCount && n <= 3; i2++) {
+	for (trade_cart_index = 0; trade_cart_index < ai_TradeCartCount && n <= 3; trade_cart_index++) {
 
-		ent = ai_TradeCartList[i2];
-		if (*(unsigned char*) (ent + 0x12) < 0x21) {
+		trade_cart = ai_TradeCartList[trade_cart_index];
+		if (*(unsigned char*) (trade_cart + 0x12) < 0x21) {
 			memset(&m, 0, 0xf8);
-			m.type = 0x10;
-			m.state = *(int*) (FERN_ENTITY_IDS + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
+			m.message_type = 0x10;
+			m.town_entity_id =
+				*(int*) (FERN_ENTITY_IDS + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
 			m.f0c = *(int*) (meister->home_building.s32 + 1);
-			m.p28 = gm_GameTime;
-			m.p2c = gm_GameTimeHour;
+			m.game_time = gm_GameTime;
+			m.game_time_hour = gm_GameTimeHour;
 			m.flag2 = 1;
-			m.p30 = gm_GameTimeSliceDword;
-			m.p34 = gm_GameTimeTailWord;
-			gm_AddTime(&m.p28, 0, 0, 10);
-			m.f58 = *(int*) (ent + 2);
-			m.slots[0] = 5;
-			*(int*) (&m.ids[4]) = 0;
-			m.f5c = 100 - (int) *(unsigned char*) (ent + 0x12);
+			m.game_time_slice_dword = gm_GameTimeSliceDword;
+			m.game_time_tail_word = gm_GameTimeTailWord;
+			gm_AddTime(&m.game_time, 0, 0, 10);
+			m.trade_cart_entity_id = *(int*) (trade_cart + 2);
+			m.goods_slot_ids[0] = 5;
+			*(int*) (&m.goods_ids[4]) = 0;
+			m.f5c = 100 - (int) *(unsigned char*) (trade_cart + 0x12);
 			cm_SendCopyEntityData(&m);
 			continue;
 		}
@@ -142,17 +143,17 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 			m.skip = 1;
 		}
 		for (i = 0; i < 3; i++) {
-			m.ids[i] = 0;
-			m.slots[i] = -1;
-			m.ids[i + 3] = 0;
-			m.slots[i + 3] = -1;
+			m.goods_ids[i] = 0;
+			m.goods_slot_ids[i] = -1;
+			m.goods_ids[i + 3] = 0;
+			m.goods_slot_ids[i + 3] = -1;
 		}
-		gm_CalcEntityInventoryStats(ent, &st);
-		cargo = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
+		gm_CalcEntityInventoryStats(trade_cart, &st);
+		cart_contents = gm_QueryEntities(*(int*) (trade_cart + 0x14), 1, 0, 0x1dd);
 		for (i = 0, pPtr = (char*) st.goods_ids; i < st.goods_count; i++, pPtr += 2) {
 			if (*(unsigned short*) pPtr != 0) {
 				sprintf(
-					line,
+					log_message,
 					(char*) FERN_STOCK_FORMAT,
 					meister->home_building.s32 + 5,
 					st.goods_quantities[i],
@@ -166,7 +167,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 				}
 				if (st.goods_quantities[i] != 0) {
 					sprintf(
-						line,
+						log_message,
 						(char*) FERN_SELL_FORMAT,
 						meister->home_building.s32 + 5,
 						st.goods_quantities[i],
@@ -174,10 +175,10 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 					);
 					tmp = gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex);
 					sprintf(
-						line,
+						log_message,
 						(char*) FERN_TRADE_FORMAT,
 						-1,
-						cargo->entity_id.s32,
+						cart_contents->entity_id.s32,
 						*(unsigned short*) pPtr,
 						st.goods_quantities[i],
 						gm_ActiveTownIndex,
@@ -185,7 +186,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 					);
 					cm_SendSellObjekt(
 						-1,
-						cargo->entity_id.s32,
+						cart_contents->entity_id.s32,
 						*(unsigned short*) pPtr,
 						st.goods_quantities[i],
 						gm_ActiveTownIndex,
@@ -197,20 +198,20 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 				}
 			}
 		}
-		sums[0] = 0;
-		sums[1] = 0;
+		currency_stock_totals[0] = 0;
+		currency_stock_totals[1] = 0;
 		n = 0;
-		sums[2] = 0;
-		sums[3] = 0;
+		currency_stock_totals[2] = 0;
+		currency_stock_totals[3] = 0;
 		i = 0;
 		if (*(int*) FERN_RESOURCE_BASE != 0) {
-			tmp = gm_GetStorageSlotCapacity((char*) cargo, *(int*) FERN_RESOURCE_BASE);
-			m.ids[3] = *(unsigned short*) FERN_RESOURCE_BASE;
-			m.slots[3] = *(int*) (*(int*) (FERN_RESOURCE_BASE + 8) + 1);
+			tmp = gm_GetStorageSlotCapacity((char*) cart_contents, *(int*) FERN_RESOURCE_BASE);
+			m.goods_ids[3] = *(unsigned short*) FERN_RESOURCE_BASE;
+			m.goods_slot_ids[3] = *(int*) (*(int*) (FERN_RESOURCE_BASE + 8) + 1);
 			if (tmp >= g_100b0f4) {
 				tmp = g_100b0f4;
 			}
-			m.f88[0] = tmp;
+			m.goods_quantities[0] = tmp;
 			n = 1;
 			i = 1;
 		}
@@ -222,19 +223,19 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 			if (!(*(float*) (pPtr - 0x14) <= 0.0f)) {
 				break;
 			}
-			if (m.slots[3] == *(int*) (*(int*) (pPtr - 0x2c) + 1) && *(int*) pPtr != 0) {
-				tmp = gm_GetStorageSlotCapacity((char*) cargo, *(int*) (pPtr - 0x34));
+			if (m.goods_slot_ids[3] == *(int*) (*(int*) (pPtr - 0x2c) + 1) && *(int*) pPtr != 0) {
+				tmp = gm_GetStorageSlotCapacity((char*) cart_contents, *(int*) (pPtr - 0x34));
 				currency = *(int*) (pPtr - 0x2c);
 				if (currency != 0) {
-					m.ids[n + 3] = *(unsigned short*) (pPtr - 0x34);
-					m.slots[n + 3] = *(int*) (currency + 1);
+					m.goods_ids[n + 3] = *(unsigned short*) (pPtr - 0x34);
+					m.goods_slot_ids[n + 3] = *(int*) (currency + 1);
 					if (tmp >= *(int*) pPtr) {
 						tmp = *(int*) pPtr;
 					}
-					m.f88[n] = tmp;
+					m.goods_quantities[n] = tmp;
 					if (*(char*) currency == 'G') {
-						sums[*(int*) (currency + 0x65)] =
-							((float) tmp * *(float*) (pPtr - 0x18) + sums[*(int*) (currency + 0x65)]);
+						currency_stock_totals[*(int*) (currency + 0x65)] =
+							((float) tmp * *(float*) (pPtr - 0x18) + currency_stock_totals[*(int*) (currency + 0x65)]);
 					}
 					n++;
 				}
@@ -251,8 +252,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 					*(int*) (FERN_ENTITY_STOCK + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					currency
 				);
-				if (tmp < sums[currency]) {
-					i = sums[currency] * 9 / 8;
+				if (tmp < currency_stock_totals[currency]) {
+					i = currency_stock_totals[currency] * 9 / 8;
 					cm_SendLogAction((char*) FERN_TRACE_TAG);
 					cm_RequestMoveCredits(
 						*(int*) (FERN_ENTITY_IDS + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
@@ -268,8 +269,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 					);
 					cm_SendTraceEnd((char*) FERN_TRACE_TAG);
 				}
-				else if (tmp > sums[currency] * 2) {
-					i = tmp - sums[currency] * 9 / 8;
+				else if (tmp > currency_stock_totals[currency] * 2) {
+					i = tmp - currency_stock_totals[currency] * 9 / 8;
 					cm_SendLogAction((char*) FERN_TRACE_TAG);
 					cm_RequestMoveCredits(
 						*(int*) (FERN_ENTITY_IDS + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
@@ -297,16 +298,16 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 				if (!(*(float*) (pPtr - 0x18) <= 0.0f)) {
 					break;
 				}
-				if (m.slots[3] == *(int*) (*(int*) (pPtr - 0x38) + 1) && *(int*) pPtr != 0) {
-					tmp = gm_GetStorageSlotCapacity((char*) cargo, *(int*) (pPtr - 0x4c));
+				if (m.goods_slot_ids[3] == *(int*) (*(int*) (pPtr - 0x38) + 1) && *(int*) pPtr != 0) {
+					tmp = gm_GetStorageSlotCapacity((char*) cart_contents, *(int*) (pPtr - 0x4c));
 					for (j = 0; j < st.goods_count; j++) {
 						if (st.goods_ids[j] != 0) {
 							continue;
 						}
 						sprintf(
-							line,
+							log_message,
 							(char*) FERN_TRADE_FORMAT,
-							cargo->entity_id.s32,
+							cart_contents->entity_id.s32,
 							warehouse->entity_id.s32,
 							*(int*) (pPtr - 0x4c),
 							tmp < *(int*) pPtr ? tmp : *(int*) pPtr,
@@ -314,7 +315,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 							0
 						);
 						cm_SendSellObjekt(
-							cargo->entity_id.s32,
+							cart_contents->entity_id.s32,
 							warehouse->entity_id.s32,
 							*(int*) (pPtr - 0x4c),
 							tmp < *(int*) pPtr ? tmp : *(int*) pPtr,
@@ -322,8 +323,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 							0
 						);
 						currency = *(int*) (pPtr - 0x4c);
-						m.ids[k] = (unsigned short) currency;
-						m.slots[k] = *(int*) (*(int*) (pPtr - 0x38) + 1);
+						m.goods_ids[k] = (unsigned short) currency;
+						m.goods_slot_ids[k] = *(int*) (*(int*) (pPtr - 0x38) + 1);
 						k++;
 						st.goods_ids[j] = (unsigned short) currency;
 					}
@@ -335,21 +336,21 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 				}
 			}
 		}
-		tmp = m.slots[0];
+		tmp = m.goods_slot_ids[0];
 		if (tmp == -1) {
-			tmp = m.slots[3];
+			tmp = m.goods_slot_ids[3];
 		}
-		m.type = 0x0b;
-		m.state = *(int*) (FERN_ENTITY_IDS + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
+		m.message_type = 0x0b;
+		m.town_entity_id = *(int*) (FERN_ENTITY_IDS + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
 		m.f0c = *(int*) (meister->home_building.s32 + 1);
-		m.p28 = gm_GameTime;
-		m.p2c = gm_GameTimeHour;
-		m.p30 = gm_GameTimeSliceDword;
-		m.p34 = gm_GameTimeTailWord;
+		m.game_time = gm_GameTime;
+		m.game_time_hour = gm_GameTimeHour;
+		m.game_time_slice_dword = gm_GameTimeSliceDword;
+		m.game_time_tail_word = gm_GameTimeTailWord;
 		m.flag2 = 1;
-		m.f58 = *(int*) (ent + 2);
+		m.trade_cart_entity_id = *(int*) (trade_cart + 2);
 		m.f5c = tmp;
-		m.f60 = meister->entity_id.s32;
+		m.meister_entity_id = meister->entity_id.s32;
 		if (*(int*) FERN_DISPATCH_FLAG == 0) {
 			cm_SendCopyEntityData(&m);
 			ai_DispatchedTradeCount++;

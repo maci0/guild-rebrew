@@ -7,12 +7,12 @@ int rd_object(void)
 }
 #else
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include <stdio.h>
-#include <string.h>
-
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/object_kinds.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdio.h>
+#include <string.h>
 int vfs_ReadByte(void* stream, void* dst);
 char* vfs_ReadCString(void* stream, char* dst);
 int vfs_ReadDword(void* stream, void* dst);
@@ -36,15 +36,15 @@ extern unsigned char d3_MissingLodFlag;
 #define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
 #define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
 
-#define RD_LIGHT_NINE(dst, src) \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x28) = *(int*) (RD_LIGHTS(object) + (src) + 0x28); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x24) = *(int*) (RD_LIGHTS(object) + (src) + 0x24); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x2c) = *(int*) (RD_LIGHTS(object) + (src) + 0x2c); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x18) = *(int*) (RD_LIGHTS(object) + (src) + 0x18); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x1c) = *(int*) (RD_LIGHTS(object) + (src) + 0x1c); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x20) = *(int*) (RD_LIGHTS(object) + (src) + 0x20); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x00) = *(int*) (RD_LIGHTS(object) + (src) + 0x00); \
-	*(int*) (RD_LIGHTS(object) + (dst) + 0x04) = *(int*) (RD_LIGHTS(object) + (src) + 0x04); \
+#define RD_LIGHT_NINE(dst, src)                                                                                        \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x28) = *(int*) (RD_LIGHTS(object) + (src) + 0x28);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x24) = *(int*) (RD_LIGHTS(object) + (src) + 0x24);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x2c) = *(int*) (RD_LIGHTS(object) + (src) + 0x2c);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x18) = *(int*) (RD_LIGHTS(object) + (src) + 0x18);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x1c) = *(int*) (RD_LIGHTS(object) + (src) + 0x1c);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x20) = *(int*) (RD_LIGHTS(object) + (src) + 0x20);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x00) = *(int*) (RD_LIGHTS(object) + (src) + 0x00);                           \
+	*(int*) (RD_LIGHTS(object) + (dst) + 0x04) = *(int*) (RD_LIGHTS(object) + (src) + 0x04);                           \
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
 
 /* ADDRESS: GOLDTL 0x00447110 */
@@ -75,217 +75,184 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	if (version >= 0x3a6c000bu) {
 		vfs_ReadByte(stream, &b);
 		if (b != 0) {
-		vfs_ReadCString(stream, name);
-		if (version >= 0x3a6c00b2u) {
-			vfs_ReadDwordTL(stream, &aux_a);
-		}
-		if (version >= 0x3a6c00abu) {
-			vfs_ReadDwordTL(stream, &aux_b);
-		}
-		vfs_ReadDwordTL(stream, &type);
-		if (version < 0x3a6c00a6u) {
-			marker = 0;
-			switch (type) {
-			case 0:
-				kind = 0;
-				break;
-			case 1:
-				kind = d3_OBJECT_HIDDEN;
-				break;
-			case 2:
-				kind = d3_OBJECT_CAMERA;
-				break;
-			case 3:
-				kind = d3_OBJECT_MODEL;
-				break;
-			case 4:
-				kind = 5;
-				break;
-			case 5:
-				kind = 6;
-				break;
-			case 6:
-				kind = 7;
-				break;
-			case 7:
-				kind = 8;
-				break;
-			case 8:
-				kind = 2;
-				break;
-			default:
-				kind = 2;
-				break;
+			vfs_ReadCString(stream, name);
+			if (version >= 0x3a6c00b2u) {
+				vfs_ReadDwordTL(stream, &aux_a);
 			}
-		} else {
-			kind = type;
-			vfs_ReadByte(stream, &marker);
-			if (name[0] == '!' && marker == 0) {
-				strcpy(tmp, name + 1);
-				strcpy(name, tmp);
+			if (version >= 0x3a6c00abu) {
+				vfs_ReadDwordTL(stream, &aux_b);
 			}
-		}
-		object = d3_SpawnObject(kind, name);
-		kind = ((D3_OBJECT_VIEW_TL*) object)->flags2.s32;
-		((D3_OBJECT_VIEW_TL*) object)->f_204.s32 = aux_a;
-		((D3_OBJECT_VIEW_TL*) object)->art_kopie = aux_b;
-		((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
-		if (parent != 0) {
-			object[0x214] = (object[0x214] & 0xfe);
-		}
-		switch (kind) {
-		case d3_OBJECT_HIDDEN:
-		case d3_OBJECT_MODEL:
-			vfs_ReadByte(stream, &b);
-			object[0x214] = ((object[0x214] & ~0x20) | ((b << 5) & 0x20));
-			vfs_ReadByte(stream, &b);
-			if (version >= 0x3a6c000du) {
+			vfs_ReadDwordTL(stream, &type);
+			if (version < 0x3a6c00a6u) {
+				marker = 0;
+				switch (type) {
+				case 0:
+					kind = 0;
+					break;
+				case 1:
+					kind = d3_OBJECT_HIDDEN;
+					break;
+				case 2:
+					kind = d3_OBJECT_CAMERA;
+					break;
+				case 3:
+					kind = d3_OBJECT_MODEL;
+					break;
+				case 4:
+					kind = 5;
+					break;
+				case 5:
+					kind = 6;
+					break;
+				case 6:
+					kind = 7;
+					break;
+				case 7:
+					kind = 8;
+					break;
+				case 8: /* NOLINT(bugprone-branch-clone): preserve the native switch layout. */
+					kind = 2;
+					break;
+				default:
+					kind = 2;
+					break;
+				}
+			}
+			else {
+				kind = type;
+				vfs_ReadByte(stream, &marker);
+				if (name[0] == '!' && marker == 0) {
+					strcpy(tmp, name + 1);
+					strcpy(name, tmp);
+				}
+			}
+			object = d3_SpawnObject(kind, name);
+			kind = ((D3_OBJECT_VIEW_TL*) object)->flags2.s32;
+			((D3_OBJECT_VIEW_TL*) object)->f_204.s32 = aux_a;
+			((D3_OBJECT_VIEW_TL*) object)->art_kopie = aux_b;
+			((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
+			if (parent != 0) {
+				object[0x214] = (object[0x214] & 0xfe);
+			}
+			switch (kind) {
+			case d3_OBJECT_HIDDEN:
+			case d3_OBJECT_MODEL:
 				vfs_ReadByte(stream, &b);
-				object[0x215] = ((object[0x215] & ~0x01) | (b & 0x01));
-				if (version >= 0x3a6c00a6u) {
+				object[0x214] = ((object[0x214] & ~0x20) | ((b << 5) & 0x20));
+				vfs_ReadByte(stream, &b);
+				if (version >= 0x3a6c000du) {
 					vfs_ReadByte(stream, &b);
-					object[0x216] = ((object[0x216] & ~0x03) | (b & 0x03));
-					if (version <= 0x3a6c00b8u) {
-						object[0x216] = (object[0x216] | ((object[0x216] & 0x01) << 1));
-					}
-					vfs_ReadByte(stream, &b);
-					object[0x216] = ((object[0x216] & ~0x04) | ((b << 2) & 0x04));
-					if (version >= 0x3a6c00b4u) {
+					object[0x215] = ((object[0x215] & ~0x01) | (b & 0x01));
+					if (version >= 0x3a6c00a6u) {
 						vfs_ReadByte(stream, &b);
-						object[0x216] = ((object[0x216] & ~0x08) | ((b << 3) & 0x08));
-					}
-					if (version >= 0x3a6c00b9u) {
+						object[0x216] = ((object[0x216] & ~0x03) | (b & 0x03));
+						if (version <= 0x3a6c00b8u) {
+							object[0x216] = (object[0x216] | ((object[0x216] & 0x01) << 1));
+						}
 						vfs_ReadByte(stream, &b);
-						object[0x216] = ((object[0x216] & ~0x10) | ((b << 4) & 0x10));
-					}
-				}
-			}
-			vfs_ReadDwordTL(stream, &type);
-			vfs_ReadDwordTL(stream, &type);
-			if (version >= 0x3a6c00a4u) {
-				if (type > 0) {
-					vfs_ReadCString(stream, name);
-					if (d3_LoadModel(name, name) != 0) {
-						d3_AttachCachedModelParts(object, 0, name);
-					} else {
-						sprintf(tmp, "Missing LOD for Object \"%s\": [\"%s.bgf\"].", object, name);
-						d3_MissingLodFlag = 1;
-					}
-				}
-			} else {
-				if (RD_DRAW(object) == 0) {
-					d3_AddObjectDrawData(object);
-				}
-				for (i = 0; i < type; i++) {
-					vfs_ReadCString(stream, name);
-					d3_LoadModel(name, name);
-					d3_AttachCachedModelParts(object, RD_DRAW(object) + i * 0x4a4 + 0xf4, name);
-				}
-				if (version >= 0x3a6c00a3u) {
-					vfs_ReadByte(stream, &b);
-					if (b != 0) {
-						vfs_ReadCString(stream, name);
-						d3_LoadModel(name, name);
-						d3_AttachCachedModelParts(object, RD_DRAW(object) + 0xee0, name);
-					}
-				} else {
-					if (*(char**) (RD_DRAW(object) + 0x40c) != 0) {
-						strcpy(name, *(char**) (RD_DRAW(object) + 0x40c));
-						strcat(name, "_s");
-						if (d3_LoadModel(name, name) != 0) {
-							d3_AttachCachedModelParts(object, RD_DRAW(object) + 0xee0, name);
+						object[0x216] = ((object[0x216] & ~0x04) | ((b << 2) & 0x04));
+						if (version >= 0x3a6c00b4u) {
+							vfs_ReadByte(stream, &b);
+							object[0x216] = ((object[0x216] & ~0x08) | ((b << 3) & 0x08));
+						}
+						if (version >= 0x3a6c00b9u) {
+							vfs_ReadByte(stream, &b);
+							object[0x216] = ((object[0x216] & ~0x10) | ((b << 4) & 0x10));
 						}
 					}
 				}
-			}
-			/* FALLTHROUGH */
-		case 2:
-		case d3_OBJECT_CAMERA:
-			vfs_ReadVec3(stream, object + 0x4c);
-			vfs_ReadVec3(stream, object + 0x84);
-			vfs_ReadByte(stream, &b);
-			object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
-			if (b != 0) {
-				vfs_ReadVec3(stream, object + 0x5c);
-				vfs_ReadVec3(stream, object + 0x90);
-			}
-			if (version >= 0x3a6c00afu) {
-				for (i = 0, lights = object + 0xa8; i < 10; i++) {
-					vfs_ReadVec3(stream, lights - 0x0c);
-					vfs_ReadVec3(stream, lights);
-					lights += 0x18;
+				vfs_ReadDwordTL(stream, &type);
+				vfs_ReadDwordTL(stream, &type);
+				if (version >= 0x3a6c00a4u) {
+					if (type > 0) {
+						vfs_ReadCString(stream, name);
+						if (d3_LoadModel(name, name) != 0) {
+							d3_AttachCachedModelParts(object, 0, name);
+						}
+						else {
+							sprintf(tmp, "Missing LOD for Object \"%s\": [\"%s.bgf\"].", object, name);
+							d3_MissingLodFlag = 1;
+						}
+					}
 				}
-			}
-			break;
-		case 0:
-			vfs_ReadByte(stream, &b);
-			object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
-			if (version < 0x3a6c00a0u) {
-				object[0x214] = (object[0x214] | 0x40);
-			}
-			vfs_ReadDword(stream, object + 0x68);
-			vfs_ReadVec3(stream, object + 0x4c);
-			vfs_ReadVec3(stream, object + 0x5c);
-			vfs_ReadVec3(stream, object + 0x90);
-			break;
-		case 5:
-		case 6:
-		case 7:
-		case 8:
-			vfs_ReadByte(stream, &b);
-			if (version >= 0x3a6c00a8u) {
-				count = d3_GetSceneVersionSlotCount(version);
-				if (version >= 0x3a6c00a9u) {
-					vfs_ReadByte(stream, &b);
-					object[0x215] = ((object[0x215] & ~0x04) | ((b << 2) & 0x04));
+				else {
+					if (RD_DRAW(object) == 0) {
+						d3_AddObjectDrawData(object);
+					}
+					for (i = 0; i < type; i++) {
+						vfs_ReadCString(stream, name);
+						d3_LoadModel(name, name);
+						d3_AttachCachedModelParts(object, RD_DRAW(object) + i * 0x4a4 + 0xf4, name);
+					}
+					if (version >= 0x3a6c00a3u) {
+						vfs_ReadByte(stream, &b);
+						if (b != 0) {
+							vfs_ReadCString(stream, name);
+							d3_LoadModel(name, name);
+							d3_AttachCachedModelParts(object, RD_DRAW(object) + 0xee0, name);
+						}
+					}
+					else {
+						if (*(char**) (RD_DRAW(object) + 0x40c) != 0) {
+							strcpy(name, *(char**) (RD_DRAW(object) + 0x40c));
+							strcat(name, "_s");
+							if (d3_LoadModel(name, name) != 0) {
+								d3_AttachCachedModelParts(object, RD_DRAW(object) + 0xee0, name);
+							}
+						}
+					}
 				}
-				vfs_ReadDword(stream, object + 0x90);
-				vfs_ReadDword(stream, object + 0x94);
-				vfs_ReadDword(stream, object + 0x98);
-				vfs_ReadVec3(stream, object + 0x5c);
+				/* FALLTHROUGH */
+			case 2:
+			case d3_OBJECT_CAMERA:
 				vfs_ReadVec3(stream, object + 0x4c);
 				vfs_ReadVec3(stream, object + 0x84);
-				if (version >= 0x3a6c00acu) {
-					vfs_ReadDword(stream, RD_LIGHTS(object) + 0x198);
-					vfs_ReadDwordTL(stream, RD_LIGHTS(object) + 0x19c);
+				vfs_ReadByte(stream, &b);
+				object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
+				if (b != 0) {
+					vfs_ReadVec3(stream, object + 0x5c);
+					vfs_ReadVec3(stream, object + 0x90);
 				}
-				off = 0;
-				for (start = 0; start < count; start++) {
-					vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
-					vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
-					vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
-					vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
-					vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
-					vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x0c);
-					if (version >= 0x3a6c00acu) {
-						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x30);
-						vfs_ReadDwordTL(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
-					}
-					off++;
-				}
-				if (start < 7) {
-					for (i = start; i < 7; i++) {
-						RD_LIGHT_NINE(i * 0x38, (count - 1) * 0x38)
+				if (version >= 0x3a6c00afu) {
+					for (i = 0, lights = object + 0xa8; i < 10; i++) {
+						vfs_ReadVec3(stream, lights - 0x0c);
+						vfs_ReadVec3(stream, lights);
+						lights += 0x18;
 					}
 				}
-			} else {
-				vfs_ReadDword(stream, object + 0x84);
-				vfs_ReadDword(stream, object + 0x88);
-				if (version >= 0x3a6c000cu) {
-					vfs_ReadDword(stream, object + 0x8c);
-				} else {
-					((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0x3f800000;
+				break;
+			case 0:
+				vfs_ReadByte(stream, &b);
+				object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
+				if (version < 0x3a6c00a0u) {
+					object[0x214] = (object[0x214] | 0x40);
 				}
-				((D3_OBJECT_VIEW_TL*) object)->f_90.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_84.s32;
-				((D3_OBJECT_VIEW_TL*) object)->f_94.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_88.s32;
-				((D3_OBJECT_VIEW_TL*) object)->f_98.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_8c.s32;
-				((D3_OBJECT_VIEW_TL*) object)->f_84.s32 = 0;
-				((D3_OBJECT_VIEW_TL*) object)->f_88.s32 = 0;
-				((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0;
-				vfs_ReadVec3(stream, object + 0x5c);
+				vfs_ReadDword(stream, object + 0x68);
 				vfs_ReadVec3(stream, object + 0x4c);
-				if (version >= 0x3a6c00a1u) {
+				vfs_ReadVec3(stream, object + 0x5c);
+				vfs_ReadVec3(stream, object + 0x90);
+				break;
+			case 5:
+			case 6:
+			case 7:
+			case 8:
+				vfs_ReadByte(stream, &b);
+				if (version >= 0x3a6c00a8u) {
 					count = d3_GetSceneVersionSlotCount(version);
+					if (version >= 0x3a6c00a9u) {
+						vfs_ReadByte(stream, &b);
+						object[0x215] = ((object[0x215] & ~0x04) | ((b << 2) & 0x04));
+					}
+					vfs_ReadDword(stream, object + 0x90);
+					vfs_ReadDword(stream, object + 0x94);
+					vfs_ReadDword(stream, object + 0x98);
+					vfs_ReadVec3(stream, object + 0x5c);
+					vfs_ReadVec3(stream, object + 0x4c);
+					vfs_ReadVec3(stream, object + 0x84);
+					if (version >= 0x3a6c00acu) {
+						vfs_ReadDword(stream, RD_LIGHTS(object) + 0x198);
+						vfs_ReadDwordTL(stream, RD_LIGHTS(object) + 0x19c);
+					}
 					off = 0;
 					for (start = 0; start < count; start++) {
 						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
@@ -293,6 +260,11 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
 						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
 						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
+						vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x0c);
+						if (version >= 0x3a6c00acu) {
+							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x30);
+							vfs_ReadDwordTL(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
+						}
 						off++;
 					}
 					if (start < 7) {
@@ -300,92 +272,139 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 							RD_LIGHT_NINE(i * 0x38, (count - 1) * 0x38)
 						}
 					}
-				} else {
-					for (i = 0; i < 7; i++) {
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) = ((D3_OBJECT_VIEW_TL*) object)->f_90.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) = ((D3_OBJECT_VIEW_TL*) object)->f_94.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) = ((D3_OBJECT_VIEW_TL*) object)->f_98.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) = ((D3_OBJECT_VIEW_TL*) object)->f_4c.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) = ((D3_OBJECT_VIEW_TL*) object)->f_50.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) = ((D3_OBJECT_VIEW_TL*) object)->f_54.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) = ((D3_OBJECT_VIEW_TL*) object)->f_5c.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) = ((D3_OBJECT_VIEW_TL*) object)->f_60.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) = ((D3_OBJECT_VIEW_TL*) object)->f_64.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) = ((D3_OBJECT_VIEW_TL*) object)->f_90.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) = ((D3_OBJECT_VIEW_TL*) object)->f_94.s32;
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) = ((D3_OBJECT_VIEW_TL*) object)->f_98.s32;
+				}
+				else {
+					vfs_ReadDword(stream, object + 0x84);
+					vfs_ReadDword(stream, object + 0x88);
+					if (version >= 0x3a6c000cu) {
+						vfs_ReadDword(stream, object + 0x8c);
+					}
+					else {
+						((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0x3f800000;
+					}
+					((D3_OBJECT_VIEW_TL*) object)->lightRange.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_84.s32;
+					((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_88.s32;
+					((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_8c.s32;
+					((D3_OBJECT_VIEW_TL*) object)->f_84.s32 = 0;
+					((D3_OBJECT_VIEW_TL*) object)->f_88.s32 = 0;
+					((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0;
+					vfs_ReadVec3(stream, object + 0x5c);
+					vfs_ReadVec3(stream, object + 0x4c);
+					if (version >= 0x3a6c00a1u) {
+						count = d3_GetSceneVersionSlotCount(version);
+						off = 0;
+						for (start = 0; start < count; start++) {
+							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x28);
+							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x24);
+							vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x2c);
+							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x18);
+							vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38);
+							off++;
+						}
+						if (start < 7) {
+							for (i = start; i < 7; i++) {
+								RD_LIGHT_NINE(i * 0x38, (count - 1) * 0x38)
+							}
+						}
+					}
+					else {
+						for (i = 0; i < 7; i++) {
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) =
+								((D3_OBJECT_VIEW_TL*) object)->lightRange.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) =
+								((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) =
+								((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) = ((D3_OBJECT_VIEW_TL*) object)->f_4c.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) = ((D3_OBJECT_VIEW_TL*) object)->f_50.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) = ((D3_OBJECT_VIEW_TL*) object)->f_54.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) =
+								((D3_OBJECT_VIEW_TL*) object)->lightColorRed.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) =
+								((D3_OBJECT_VIEW_TL*) object)->lightColorGreen.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) =
+								((D3_OBJECT_VIEW_TL*) object)->lightColorBlue.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) =
+								((D3_OBJECT_VIEW_TL*) object)->lightRange.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) =
+								((D3_OBJECT_VIEW_TL*) object)->lightIntensity.s32;
+							*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) =
+								((D3_OBJECT_VIEW_TL*) object)->lightAttenuationScale.s32;
+						}
 					}
 				}
+				break;
+			default:
+				ReportClientMessage("Unkown Object-Type in rd_object()!");
+				break;
 			}
-			break;
-		default:
-			ReportClientMessage("Unkown Object-Type in rd_object()!");
-			break;
-		}
-		d3_SetObjectRotation(object, object + 0x84);
-		d3_SetNodePosition(object, object + 0x4c);
-		object[0x214] = (object[0x214] | 0x80);
-		if (marker != 0) {
-			d3_SetObjectVisible(object, 0);
-			if (object[0] != '!') {
-				strcpy(name, object);
-				strcpy(object, "!");
-				strcat(object, name);
+			d3_SetObjectRotation(object, object + 0x84);
+			d3_SetNodePosition(object, object + 0x4c);
+			object[0x214] = (object[0x214] | 0x80);
+			if (marker != 0) {
+				d3_SetObjectVisible(object, 0);
+				if (object[0] != '!') {
+					strcpy(name, object);
+					strcpy(object, "!");
+					strcat(object, name);
+				}
 			}
 		}
-	} else {
-		object = d3_SpawnObject(1, "STRANGEFUCK");
-		((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
-		if (parent != 0) {
-			object[0x214] = (object[0x214] & 0xfe);
+		else {
+			object = d3_SpawnObject(1, "STRANGEFUCK");
+			((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
+			if (parent != 0) {
+				object[0x214] = (object[0x214] & 0xfe);
+			}
+			synthetic_parent = 1;
+			object[0x214] = (object[0x214] & 0x7f);
 		}
-		synthetic_parent = 1;
-		object[0x214] = (object[0x214] & 0x7f);
-	}
-	vfs_ReadByte(stream, &b);
-	if (b != 0) {
-		d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
-	}
-	if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && synthetic_parent == 0) {
-		d3_RegisterSceneObjectTl(object);
-	}
-	vfs_ReadByte(stream, &sibling);
-	if (sibling != 0) {
-		d3_AppendObjectSibling(object, rd_object(stream, parent, version, resources));
-	}
-	if (b == 0 && sibling == 0 && synthetic_parent == 1) {
-		m_FreeTracked(object);
-		object = 0;
-	} else if (synthetic_parent != 0) {
-		d3_RegisterSceneObjectTl(object);
-	}
-	if (version >= 0x3a6c00a7u) {
-		d3_ReadObjectEvents(stream, object);
-	}
-	if (object != 0) {
-		if (((D3_OBJECT_VIEW_TL*) object)->flags2.s32 != 0 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 4 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 3 &&
-			((D3_OBJECT_VIEW_TL*) object)->art_kopie != 2) {
-			((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = 0;
-		} else {
-			((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = -1;
+		vfs_ReadByte(stream, &b);
+		if (b != 0) {
+			d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
 		}
-		if (resources != 0 && RD_DRAW(object) != 0) {
-			for (off = 0; off < 3; off++) {
-				char* entries;
-				if (*(char**) (RD_DRAW(object) + off * 0x4a4 + 0x40c) != 0) {
-					entries = *(char**) (RD_DRAW(object) + off * 0x4a4 + 0x410);
-					if (entries != 0) {
-						count = *(int*) (*(char**) (RD_DRAW(object) + off * 0x4a4 + 0x40c) + 0x1e4);
-						for (type = 0; type < count; type++) {
-							if (*(char**) (entries + type * 4) != 0) {
-								d3_LoadTextureSurfaceTl(*(char**) (entries + type * 4));
+		if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && synthetic_parent == 0) {
+			d3_RegisterSceneObjectTl(object);
+		}
+		vfs_ReadByte(stream, &sibling);
+		if (sibling != 0) {
+			d3_AppendObjectSibling(object, rd_object(stream, parent, version, resources));
+		}
+		if (b == 0 && sibling == 0 && synthetic_parent == 1) {
+			m_FreeTracked(object);
+			object = 0;
+		}
+		else if (synthetic_parent != 0) {
+			d3_RegisterSceneObjectTl(object);
+		}
+		if (version >= 0x3a6c00a7u) {
+			d3_ReadObjectEvents(stream, object);
+		}
+		if (object != 0) {
+			if (((D3_OBJECT_VIEW_TL*) object)->flags2.s32 != 0 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 4 &&
+				((D3_OBJECT_VIEW_TL*) object)->art_kopie != 3 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 2) {
+				((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = 0;
+			}
+			else {
+				((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = -1;
+			}
+			if (resources != 0 && RD_DRAW(object) != 0) {
+				for (off = 0; off < 3; off++) {
+					char* entries;
+					if (*(char**) (RD_DRAW(object) + off * 0x4a4 + 0x40c) != 0) {
+						entries = *(char**) (RD_DRAW(object) + off * 0x4a4 + 0x410);
+						if (entries != 0) {
+							count = *(int*) (*(char**) (RD_DRAW(object) + off * 0x4a4 + 0x40c) + 0x1e4);
+							for (type = 0; type < count; type++) {
+								if (*(char**) (entries + type * 4) != 0) {
+									d3_LoadTextureSurfaceTl(*(char**) (entries + type * 4));
+								}
 							}
 						}
 					}
 				}
 			}
 		}
-	}
 	}
 	return object;
 }
