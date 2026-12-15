@@ -42,12 +42,12 @@ int d2_DestroyElementWindow(int win)
 	if (w->surface != 0) {
 		d2_DestroySurface(w->surface);
 	}
-	if (*(int*) &w->unk_284[0x10c] != 0) {
-		d3_ReleaseSceneResource(*(int*) &w->unk_284[0x10c]);
+	if ((int) w->background_texture != 0) {
+		d3_ReleaseSceneResource((int) w->background_texture);
 	}
-	if (*(int*) &w->unk_02c[0] != 0) {
-		m_FreeTracked((void*) *(int*) &w->unk_02c[0]);
-		*(int*) &w->unk_02c[0] = 0;
+	if (w->text_buffer != 0) {
+		m_FreeTracked(w->text_buffer);
+		w->text_buffer = 0;
 	}
 	if (w->control[0] != -1) {
 		d2_DestroyGuiElement(w->control[0]);

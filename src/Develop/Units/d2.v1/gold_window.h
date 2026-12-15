@@ -13,7 +13,8 @@ typedef struct {
 	short count;
 	char unk_01e[0x0a];
 	int surface;
-	char unk_02c[0x218];
+	char* text_buffer;
+	char unk_030[0x214];
 	int limit;
 	int scroll;
 	char scroll_state[0x18];
@@ -24,7 +25,9 @@ typedef struct {
 	short font;
 	char unk_27e[2];
 	int active;
-	char unk_284[0x114];
+	char unk_284[0x10c];
+	void* background_texture;
+	char unk_394[4];
 	int margin[4];
 	int child[3];
 	char unk_3b4[4];

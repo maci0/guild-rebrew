@@ -9,8 +9,8 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
-#include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/client_types.h"
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
@@ -39,17 +39,19 @@ int d2_ClearWindowChildren(int win, int keep)
 	for (i = ((GOLD_GUI_WINDOW*) d2_Windows)[win].count - 1; i >= 0; i--) {
 		if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[0]) {
 			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[0] = -1;
-		} else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[1]) {
+		}
+		else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[1]) {
 			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[1] = -1;
-		} else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2]) {
+		}
+		else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2]) {
 			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2] = -1;
 		}
 		if (d2_Controls[((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]].kind != d2_CONTROL_WINDOW || keep) {
 			d2_DestroyElement(((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]);
 		}
 	}
-	if (*(char**) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_02c[0]) {
-		(*(char**) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_02c[0])[0] = 0;
+	if (((GOLD_GUI_WINDOW*) d2_Windows)[win].text_buffer) {
+		(((GOLD_GUI_WINDOW*) d2_Windows)[win].text_buffer)[0] = 0;
 	}
 	((GOLD_GUI_WINDOW*) d2_Windows)[win].scroll = 0;
 	((GOLD_GUI_WINDOW*) d2_Windows)[win].limit = 0;
@@ -60,27 +62,29 @@ int d2_ClearWindowChildren(int win, int keep)
 	if (win > 0x60) {
 		return 0;
 	}
-	if (!((D2_WIN*)d2_Windows)[win].active) {
+	if (!((D2_WIN*) d2_Windows)[win].active) {
 		return 0;
 	}
-	for (i = ((D2_WIN*)d2_Windows)[win].count - 1; i >= 0; i--) {
-		if (((D2_WIN*)d2_Windows)[win].children[i] == ((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 0]) {
-			((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 0] = -1;
-		} else if (((D2_WIN*)d2_Windows)[win].children[i] == ((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 1]) {
-			((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 1] = -1;
-		} else if (((D2_WIN*)d2_Windows)[win].children[i] == ((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 2]) {
-			((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 2] = -1;
+	for (i = ((D2_WIN*) d2_Windows)[win].count - 1; i >= 0; i--) {
+		if (((D2_WIN*) d2_Windows)[win].children[i] == ((int*) ((D2_WIN*) d2_Windows)[win].pad3a8)[4 + 0]) {
+			((int*) ((D2_WIN*) d2_Windows)[win].pad3a8)[4 + 0] = -1;
 		}
-		if (((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*)d2_Windows)[win].children[i]].kind != d2_CONTROL_WINDOW || keep) {
-			d2_DestroyElement(((D2_WIN*)d2_Windows)[win].children[i]);
+		else if (((D2_WIN*) d2_Windows)[win].children[i] == ((int*) ((D2_WIN*) d2_Windows)[win].pad3a8)[4 + 1]) {
+			((int*) ((D2_WIN*) d2_Windows)[win].pad3a8)[4 + 1] = -1;
+		}
+		else if (((D2_WIN*) d2_Windows)[win].children[i] == ((int*) ((D2_WIN*) d2_Windows)[win].pad3a8)[4 + 2]) {
+			((int*) ((D2_WIN*) d2_Windows)[win].pad3a8)[4 + 2] = -1;
+		}
+		if (((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[win].children[i]].kind != d2_CONTROL_WINDOW || keep) {
+			d2_DestroyElement(((D2_WIN*) d2_Windows)[win].children[i]);
 		}
 	}
-	if ((*(char**) &((D2_WIN*)d2_Windows)[win].pad3c[0])) {
-		(*(char**) &((D2_WIN*)d2_Windows)[win].pad3c[0])[0] = 0;
+	if ((*(char**) &((D2_WIN*) d2_Windows)[win].pad3c[0])) {
+		(*(char**) &((D2_WIN*) d2_Windows)[win].pad3c[0])[0] = 0;
 	}
-	*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x220] = -1;
-	*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x21c] = 0;
-	*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x218] = 0;
+	*(int*) &((D2_WIN*) d2_Windows)[win].pad3c[0x220] = -1;
+	*(int*) &((D2_WIN*) d2_Windows)[win].pad3c[0x21c] = 0;
+	*(int*) &((D2_WIN*) d2_Windows)[win].pad3c[0x218] = 0;
 	return 1;
 #endif
 }

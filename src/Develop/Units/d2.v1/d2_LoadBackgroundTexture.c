@@ -1,7 +1,7 @@
-#include <stdio.h>
-#if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#else
+
+#include <stdio.h>
+#if !defined(REBREW_GOLD)
 extern char d2_Windows[];
 #endif
 
@@ -20,14 +20,14 @@ void d2_LoadBackgroundTexture(char* name, int index)
 
 	scaled = index * 0x3c4;
 	win = (char*) d2_Windows + scaled;
-	old = *(void**) (win + 0x390);
+	old = ((GOLD_GUI_WINDOW*) win)->background_texture;
 	if (old != 0) {
 		d3_ReleaseSceneResource(old);
-		*(int*) (win + 0x390) = 0;
+		((GOLD_GUI_WINDOW*) win)->background_texture = 0;
 	}
 	if (name != 0 && *name != 0) {
 		loaded = d3_CreateSceneResource(name, 1);
-		*(void**) (win + 0x390) = loaded;
+		((GOLD_GUI_WINDOW*) win)->background_texture = loaded;
 		if (loaded == 0) {
 			sprintf(text, (char*) 0x5fe90c);
 			ReportClientMessage(text);

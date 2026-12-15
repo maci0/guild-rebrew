@@ -1,17 +1,18 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/gold_gui.h"
-#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
 #ifdef REBREW_GOLD
 #endif
 int gfx_CreateSurface(int*, int);
 void d2_ClearSurface(int);
 int d2_AddElementToWindow(short, short, int, int);
-#define I32(p) (*(int*)(p))
-#define U16(p) (*(unsigned short*)(p))
-#define U8(p) (*(unsigned char*)(p))
+#define I32(p) (*(int*) (p))
+#define U16(p) (*(unsigned short*) (p))
+#define U8(p) (*(unsigned char*) (p))
 
 /* ADDRESS: GOLD 0x00472380 */
 int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
@@ -48,7 +49,7 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	U16(window + 0x12) = 4;
 	U16(window + 0x14) = 4;
 	U16(window + 0x16) = 4;
-	I32(window + 0x390) = 0;
+	((GOLD_GUI_WINDOW*) window)->background_texture = 0;
 	U8(window + 0x260) = 4;
 	I32(window + 0x264) = 0;
 	if (flags & 4) {
@@ -135,7 +136,7 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, *(short*) (window + 0xa) - 10, I32(0x5fe734) + 2, index);
 	}
 	if ((flags) & 0x10) {
-		I32(window + 0x2c) = (int) m_alloc(0x17d0, "d2_t:w->txt");
+		((GOLD_GUI_WINDOW*) window)->text_buffer = m_alloc(0x17d0, "d2_t:w->txt");
 	}
 	I32(0x6ed980) = window;
 	d2_CurrentWindowId = index;

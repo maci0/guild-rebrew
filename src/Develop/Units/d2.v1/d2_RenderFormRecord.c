@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/gold_window.h"
+
 /* ADDRESS: GOLD 0x004713b0 */
 int d2_RenderFormRecord(void)
 {
@@ -27,7 +29,8 @@ int d2_RenderFormRecord(void)
 	surf = ((int*) &stk)[22];
 	flags = *(int*) (rec + 0xc);
 	if ((flags & 0x400) != 0) {
-		((void(__cdecl*)(int, int, int, int, int)
+		((
+			void(__cdecl*)(int, int, int, int, int)
 		) 0x408410)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 	}
 	flags = *(int*) (rec + 0xc);
@@ -75,7 +78,8 @@ int d2_RenderFormRecord(void)
 			((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
 		}
 		else {
-			((void(__cdecl*)(int, int, int, int, int)
+			((
+				void(__cdecl*)(int, int, int, int, int)
 			) 0x40baa0)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 		}
 		if ((*(int*) (rec + 0xc) & 0x1000) != 0) {
@@ -106,21 +110,22 @@ int d2_RenderFormRecord(void)
 			((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
 		}
 		else {
-			((void(__cdecl*)(int, int, int, int, int)
+			((
+				void(__cdecl*)(int, int, int, int, int)
 			) 0x40baa0)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 		}
 	}
 	t = surf;
-	if (*(int*) (rec + 0x390) != 0 && t == *(int*) 0x9fe720) {
+	if ((int) ((GOLD_GUI_WINDOW*) rec)->background_texture != 0 && t == *(int*) 0x9fe720) {
 		((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
 		((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
-			*(int*) (rec + 0x390),
+			(int) ((GOLD_GUI_WINDOW*) rec)->background_texture,
 			a + c / 2,
 			b + d / 2,
 			0,
 			(float) c / (float) *(int*) (rec + 0x394),
 			(float) d / (float) *(int*) (rec + 0x394),
-			*(int*) (*(int*) (rec + 0x390) + 0x74)
+			*(int*) ((int) ((GOLD_GUI_WINDOW*) rec)->background_texture + 0x74)
 		);
 		((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
 	}
@@ -182,7 +187,8 @@ int d2_RenderFormRecord(void)
 		p = (int*) 0x6ed930;
 		w = p[2];
 		h = p[1];
-		((void(__cdecl*)(int, int, int, int, int)
+		((
+			void(__cdecl*)(int, int, int, int, int)
 		) 0x408910)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 		if (*(int*) (rec + 0x248) >= 0) {
 			a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % w;
@@ -201,7 +207,8 @@ int d2_RenderFormRecord(void)
 		while (i > 0) {
 			t = j;
 			while (t > 0) {
-				((void(__cdecl*)(int, int, int, int, int, int, int, int)
+				((
+					void(__cdecl*)(int, int, int, int, int, int, int, int)
 				) 0x4080c0)(b, a, b + h, a + w, 0, 0, *(int*) (*(int*) 0x6ed930 + 8), surf);
 				b += h;
 				t--;
