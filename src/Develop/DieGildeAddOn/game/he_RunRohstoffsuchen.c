@@ -69,7 +69,7 @@ void he_RunRohstoffsuchen(char* event)
 	int len;
 	float fvalue;
 	float increment;
-	float v23;
+	float accumulated_search_yield;
 
 	handle = gm_GetSeason(&gm_GameTime);
 	search = 0;
@@ -134,11 +134,11 @@ void he_RunRohstoffsuchen(char* event)
 			increment = (float) value * (fvalue + 1.0f) * flt_0_01667;
 			_cond_654 = (valid > 0);
 			if (_cond_654) {
-				v23 = *(float*) (event + 0xb0);
+				accumulated_search_yield = *(float*) (event + 0xb0);
 				do {
-					v23 = v23 + increment;
+					accumulated_search_yield = accumulated_search_yield + increment;
 				} while (--valid);
-				*(float*) (event + 0xb0) = v23;
+				*(float*) (event + 0xb0) = accumulated_search_yield;
 			}
 			((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
 			p8c[0] = gm_GameTime;

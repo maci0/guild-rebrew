@@ -46,7 +46,9 @@ void he_RunPredigt(int action)
 {
 	int action_id;
 	int preaching_object;
-	int v4;
+	int pending_command;
+	int preacher;
+	int collection_result;
 	int building_record;
 	PredigtCollectionResult pair;
 	char announcement_text[256];
@@ -61,8 +63,8 @@ void he_RunPredigt(int action)
 	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4) {
 		return;
 	}
-	v4 = ((HE_ACTION_RECORD*) action)->pending_command_id;
-	if (v4 != -1 && !cm_GetCommandStatus(v4)) {
+	pending_command = ((HE_ACTION_RECORD*) action)->pending_command_id;
+	if (pending_command != -1 && !cm_GetCommandStatus(pending_command)) {
 		return;
 	}
 	((HE_ACTION_RECORD*) action_id)->pending_command_id = 0xffffffff;
@@ -80,31 +82,31 @@ void he_RunPredigt(int action)
 	preaching_object = gm_QueryEntities(((BUILDING_RECORD*) building_record)->object_list_head.s32, 1, 0, 0x1b5);
 	switch (((HE_ACTION_RECORD*) action_id)->action_state) {
 	case 2: {
-		char v8;
-		char v9;
-		unsigned int v10;
+		char cleared_sermon_flag;
+		char unset_sermon_byte;
+		unsigned int unset_preacher_id;
 		if (preaching_object && ((OBJECT_INSTANCE*) preaching_object)->f_21.c[1]) {
-			v8 = 0;
-			v9 = 0xff;
-			v10 = 0xffffffff;
-			v4 = gm_LookupEntityRecordById(*(int*) (preaching_object + 0x1e));
+			cleared_sermon_flag = 0;
+			unset_sermon_byte = 0xff;
+			unset_preacher_id = 0xffffffff;
+			preacher = gm_LookupEntityRecordById(*(int*) (preaching_object + 0x1e));
 			pair.who = 0;
-			if (v4) {
-				pair.who = (char*) v4;
+			if (preacher) {
+				pair.who = (char*) preacher;
 				he_NotifyThemaPredigt(
 					(char*) &gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
-					(char*) v4,
+					(char*) preacher,
 					building_record
 				);
 			}
 			cm_BeginPacketFieldDelta(preaching_object, ((OBJECT_INSTANCE*) preaching_object)->entity_id.s32);
-			cm_AppendPacketFieldDelta(1, 1, 0x22, (int*) &v8);
-			cm_AppendPacketFieldDelta(1, 1, 0x1c, (int*) &v9);
-			cm_AppendPacketFieldDelta(1, 1, 0x1d, (int*) &v9);
-			cm_AppendPacketFieldDelta(4, 1, 0x1e, (int*) &v10);
+			cm_AppendPacketFieldDelta(1, 1, 0x22, (int*) &cleared_sermon_flag);
+			cm_AppendPacketFieldDelta(1, 1, 0x1c, (int*) &unset_sermon_byte);
+			cm_AppendPacketFieldDelta(1, 1, 0x1d, (int*) &unset_sermon_byte);
+			cm_AppendPacketFieldDelta(4, 1, 0x1e, (int*) &unset_preacher_id);
 			cm_RequestChangeAttribute();
-			v4 = gm_ApplyPredigtCollection(building_record, &pair);
-			if (v4) {
+			collection_result = gm_ApplyPredigtCollection(building_record, &pair);
+			if (collection_result) {
 				building_kind = gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].kind;
 				if (building_kind == 6 || building_kind == 7) {
 					io_FormatTextBuffer(announcement_text, 0x19a7, pair.a, pair.b);
