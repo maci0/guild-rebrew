@@ -23,25 +23,26 @@ extern char* lpObjektePROT;
 void ai_ArmMeisterWorkers(char* meister, char* building)
 {
 	char buf[0x400];
-	int m;
-	ENTITY_SLOT* p;
-	OBJECT_INSTANCE* n;
+	int worker_slot_index;
+	ENTITY_SLOT* worker;
+	OBJECT_INSTANCE* worker_item;
 	char* a;
 	char* b;
-	char* found;
-	int i;
-	int k;
+	char* weapon_request;
+	int request_index;
+	int worker_item_type;
 	int done;
 
-	for (m = 0; m < 0x300; m++) {
-		p = (ENTITY_SLOT*) (gm_EntitySlotTable + m * 0x21c);
-		if (p->entity_index.u16 == 0xffff || p->home_building.p != ((ENTITY_SLOT*) meister)->home_building.p ||
-			p->role_id.c == 0 || p->f_184.p == 0 || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {
+	for (worker_slot_index = 0; worker_slot_index < 0x300; worker_slot_index++) {
+		worker = (ENTITY_SLOT*) (gm_EntitySlotTable + worker_slot_index * 0x21c);
+		if (worker->entity_index.u16 == 0xffff ||
+			worker->home_building.p != ((ENTITY_SLOT*) meister)->home_building.p || worker->role_id.c == 0 ||
+			worker->f_184.p == 0 || *(int*) (worker->f_184.p + 0x2c) != *(int*) (worker->home_building.p + 1)) {
 			continue;
 		}
-		found = 0;
-		n = (OBJECT_INSTANCE*) gm_QueryEntities(p->linked_list_head, 1, 4, 0xc);
-		if (n == 0) {
+		weapon_request = 0;
+		worker_item = (OBJECT_INSTANCE*) gm_QueryEntities(worker->linked_list_head, 1, 4, 0xc);
+		if (worker_item == 0) {
 			return;
 		}
 		done = 0;
@@ -49,12 +50,12 @@ void ai_ArmMeisterWorkers(char* meister, char* building)
 			if (*(int*) (b - 4) == 0 || *(int*) b == 0) {
 				break;
 			}
-			k = n->type.u16;
-			*(int*) (b - 4) = k;
-			if (k != 0) {
-				for (i = 0; !done && i < ai_ResourceCount; i++) {
-					if (*(int*) ((int) &ai_ResourceRequests + i * 0x40) == *(int*) b) {
-						found = a;
+			worker_item_type = worker_item->type.u16;
+			*(int*) (b - 4) = worker_item_type;
+			if (worker_item_type != 0) {
+				for (request_index = 0; !done && request_index < ai_ResourceCount; request_index++) {
+					if (*(int*) ((int) &ai_ResourceRequests + request_index * 0x40) == *(int*) b) {
+						weapon_request = a;
 						done = 1;
 					}
 				}
@@ -65,39 +66,47 @@ void ai_ArmMeisterWorkers(char* meister, char* building)
 				if (*(int*) (b - 4) == 0 || *(int*) b == 0) {
 					break;
 				}
-				k = n->type.u16;
-				*(int*) (b - 4) = k;
-				if (k != 0) {
-					for (i = 0; !done && i < ai_ResourceCount; i++) {
-						if (*(int*) ((int) &ai_ResourceRequests + i * 0x40) == *(int*) b) {
-							found = a;
+				worker_item_type = worker_item->type.u16;
+				*(int*) (b - 4) = worker_item_type;
+				if (worker_item_type != 0) {
+					for (request_index = 0; !done && request_index < ai_ResourceCount; request_index++) {
+						if (*(int*) ((int) &ai_ResourceRequests + request_index * 0x40) == *(int*) b) {
+							weapon_request = a;
 							done = 1;
 						}
 					}
 				}
 			}
 		}
-		if (found != 0 && *(int*) (found + 0x28) != 0 && gm_LookupWeaponSpec(*(int*) found) != 0 &&
-			gm_CheckBuildingCategoryForItem(meister, *(int*) found) != 0) {
+		if (weapon_request != 0 && *(int*) (weapon_request + 0x28) != 0 &&
+			gm_LookupWeaponSpec(*(int*) weapon_request) != 0 &&
+			gm_CheckBuildingCategoryForItem(meister, *(int*) weapon_request) != 0) {
 			sprintf(
 				buf,
 				"Meister %s bewaffnet %s mit %s",
 				meister + 0x30,
-				((char*) p) + 0x30,
-				(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(int*) found] + 1
+				((char*) worker) + 0x30,
+				(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(int*) weapon_request] + 1
 			);
 			sprintf(
 				buf,
 				(char*) &str_cm_RequestSellObjekt_i_i_i_i_i_i,
-				p->entity_id.s32,
+				worker->entity_id.s32,
 				*(int*) (building + 2),
-				*(int*) found,
+				*(int*) weapon_request,
 				1,
 				gm_ActiveTownIndex,
 				0
 			);
-			cm_SendSellObjekt(p->entity_id.s32, *(int*) (building + 2), *(int*) found, 1, gm_ActiveTownIndex, 0);
-			*(int*) (found + 0x28) = *(int*) (found + 0x28) - 1;
+			cm_SendSellObjekt(
+				worker->entity_id.s32,
+				*(int*) (building + 2),
+				*(int*) weapon_request,
+				1,
+				gm_ActiveTownIndex,
+				0
+			);
+			*(int*) (weapon_request + 0x28) = *(int*) (weapon_request + 0x28) - 1;
 		}
 	}
 }
