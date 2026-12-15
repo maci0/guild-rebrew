@@ -1,16 +1,17 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int crt_MbCurMax;
 extern int crt_CtypeTablePtr;
-#include <stdio.h>
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+
+#include <stdio.h>
+#include <string.h>
 
 void d3_VisitSceneObjects(int, int, int, int, void*);
 void d3_SetSubtreeVisible(int, int);
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int, int, int, char*);
 void d3_RemoveSubTreeFromCellTree(int, int);
-void d3_DestroyObject(int);
 int gm_SearchTable67(int);
 int atoi(char*);
 int _isctype(int, int);
@@ -61,30 +62,31 @@ void d3_UpdateBuildStageMeshes(int action)
 	if (cur == -1 && obj != 0) {
 		list.count = 0;
 		list.handle = obj;
-		d3_VisitSceneObjects(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback,
-		             &list);
+		d3_VisitSceneObjects(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback, &list);
 		idx = 0;
 		while (idx < list.count) {
 			slot = (int) list.items[idx];
-			if (*(int*) (slot + 0x220) == 5
-			    && !(*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK))
+			if (*(int*) (slot + 0x220) == 5 &&
+				!(*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
 				goto next_mark;
+			}
 			*(int*) (slot + 0x220) = 5;
 			slot = (int) list.items[idx];
-			if ((*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)
-			    && d3_SceneCellTree != 0)
+			if ((*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK) && d3_SceneCellTree != 0) {
 				d3_RemoveSubTreeFromCellTree(slot, d3_SceneCellTree);
+			}
 			slot = (int) list.items[idx];
 			*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) &= BUILD_MESH_CLEAR_MASK;
-next_mark:
+		next_mark:
 			idx++;
 		}
 		d3_SetSubtreeVisible(obj, 0);
 		goto done;
 	}
 	if (cur >= *(int*) (action + 0xc4) || obj == 0) {
-		if (cur > *(int*) (action + 0xc4))
+		if (cur > *(int*) (action + 0xc4)) {
 			goto release;
+		}
 		goto done;
 	}
 	list.count = 0;
@@ -95,11 +97,10 @@ next_mark:
 		int item;
 
 		item = (int) list.items[idx];
-		if (*(int*) (item + 0x220) != 5
-		    || (*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
-			if ((*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)
-			    && d3_SceneCellTree != 0)
+		if (*(int*) (item + 0x220) != 5 || (*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
+			if ((*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK) && d3_SceneCellTree != 0) {
 				d3_RemoveSubTreeFromCellTree(item, d3_SceneCellTree);
+			}
 			item = (int) list.items[idx];
 			*(int*) (item + 0x220) = 5;
 			item = (int) list.items[idx];
@@ -107,7 +108,7 @@ next_mark:
 		}
 		item = (int) list.items[idx];
 		num = 0;
-		*(int*) (item + 0x224) = 0;
+		((D3_OBJECT*) item)->pick_mask = 0;
 		item = (int) list.items[idx];
 		{
 			char* src;
@@ -122,31 +123,39 @@ next_mark:
 		if (p != 0) {
 
 			do {
-				if (num >= 2)
+				if (num >= 2) {
 					break;
+				}
 				strncpy((char*) digits, p + 1, 2);
 				digits[2] = 0;
 				leader = 0;
-				if (crt_MbCurMax > 1)
+				if (crt_MbCurMax > 1) {
 					flag = _isctype((signed char) digits[0], 4);
-				else
-					flag = *((unsigned char*) crt_CtypeTablePtr
-					     + (signed char) digits[0] * 2) & 4;
-				if (flag)
+				}
+				else {
+					flag = *((unsigned char*) crt_CtypeTablePtr + (signed char) digits[0] * 2) & 4;
+				}
+				if (flag) {
 					range[num++] = atoi((char*) digits);
+				}
 				*p = 0;
 				p = strrchr(buf, '_');
 			} while (p != 0);
 			if (num == 1) {
-				if (*(int*) (action + 0xc8) >= range[0])
+				if (*(int*) (action + 0xc8) >= range[0]) {
 					d3_SetSubtreeVisible((int) list.items[idx], 1);
-				else
+				}
+				else {
 					d3_SetSubtreeVisible((int) list.items[idx], 0);
-			} else if (num == 2) {
-				if (*(int*) (action + 0xc8) <= range[0] && *(int*) (action + 0xc8) >= range[1])
+				}
+			}
+			else if (num == 2) {
+				if (*(int*) (action + 0xc8) <= range[0] && *(int*) (action + 0xc8) >= range[1]) {
 					d3_SetSubtreeVisible((int) list.items[idx], 1);
-				else
+				}
+				else {
 					d3_SetSubtreeVisible((int) list.items[idx], 0);
+				}
 			}
 		}
 		idx++;
@@ -154,12 +163,14 @@ next_mark:
 	goto done;
 release:
 	slot = gm_SearchTable67(*(int*) (action + 0xb8));
-	if (slot != 0 && *(int*) (slot + 0x61) != 0)
+	if (slot != 0 && *(int*) (slot + 0x61) != 0) {
 		d3_SetSubtreeVisible(*(int*) (slot + 0x61), 1);
+	}
 	if (obj != 0) {
-		if (d3_SceneCellTree != 0)
+		if (d3_SceneCellTree != 0) {
 			d3_RemoveSubTreeFromCellTree(obj, d3_SceneCellTree);
-		d3_DestroyObject(obj);
+		}
+		d3_DestroyObject((D3_OBJECT*) obj);
 	}
 done:
 	d3_SelectSceneContext(saved, 1);

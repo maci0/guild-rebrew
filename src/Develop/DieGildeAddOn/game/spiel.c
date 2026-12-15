@@ -2408,7 +2408,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 					SelectTextureSet(scene, scene->kontext, lod, 1);
 				}
 			}
-			scene->unbekannt_224 = 1;
+			scene->pick_mask = 1;
 			OBJ_BIND_SCENE((char*) scene, (unsigned char*) slot, 1);
 		}
 		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) == 0) {

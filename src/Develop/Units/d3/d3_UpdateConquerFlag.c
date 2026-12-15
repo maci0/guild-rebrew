@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_CombatFlagObjects[];
 extern char str_empty[];
 
@@ -8,7 +9,6 @@ char* d3_FindSceneObject(char*, int, char*, char*);
 char* gm_LookupEntityRecordIn32SlotTable(int);
 void io_FormatTextBuffer(char*, int, int);
 void d2_ShowStatusBanner(char*);
-void d3_DestroyObject(int);
 void d3_TransformPoint(char*, float*, float*);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);
@@ -55,7 +55,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 	}
 	if (*(char**) (info + FLAG_OWNER_OFF) != ((char*) ent)) {
 		if (*(int*) (info + FLAG_OBJ_OFF) != 0) {
-			d3_DestroyObject(*(int*) (info + FLAG_OBJ_OFF));
+			d3_DestroyObject(*(D3_OBJECT**) (info + FLAG_OBJ_OFF));
 			*(int*) (info + FLAG_OBJ_OFF) = 0;
 		}
 		if (ent != 0) {
@@ -78,7 +78,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			sprintf(obj, "CONQUER_FLAG");
 			*(int*) (obj + FLAG_OWNER_OFF) = 0;
 			*(int*) (obj + 0x220) = 4;
-			*(int*) (obj + 0x224) = 1;
+			((D3_OBJECT*) obj)->pick_mask = 1;
 			*(unsigned char*) (obj + FLAG_BITS_OFF) =
 				(*(unsigned char*) (obj + FLAG_BITS_OFF) & FLAG_BITS_MASK) | FLAG_BITS_OR;
 			*(int*) (info + FLAG_OBJ_OFF) = (int) obj;

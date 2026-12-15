@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
 /* ADDRESS: GOLD 0x005127b0 */
@@ -5,8 +7,9 @@ void d3_MarkGateNodes(char* e)
 {
 	if (strstr(e, "gate")) {
 		e[0x211] &= 0xfe;
-		*(int*) (e + 0x224) = 1;
-	} else {
-		*(int*) (e + 0x224) = 0;
+		((D3_OBJECT*) e)->pick_mask = 1;
+	}
+	else {
+		((D3_OBJECT*) e)->pick_mask = 0;
 	}
 }

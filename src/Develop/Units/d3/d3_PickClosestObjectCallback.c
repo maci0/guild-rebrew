@@ -5,7 +5,6 @@
 
 char d3_GetObjectBoundingSphere(char*, char*, float*, float*);
 
-#define D3_OBJECT_PICK_MASK_OFFSET 0x224
 #define PICK_CONTEXT_REQUIRED_MASK_OFFSET 0x4c
 
 #if defined(REBREW_GOLD)
@@ -22,8 +21,7 @@ char d3_PickClosestObjectCallback(char* scene_object, char* pick_context)
 	float* closest_hit_slot;
 
 	if (*(int*) (pick_context + PICK_CONTEXT_REQUIRED_MASK_OFFSET) != 0 &&
-		(*(int*) (scene_object + D3_OBJECT_PICK_MASK_OFFSET) &
-		 *(int*) (pick_context + PICK_CONTEXT_REQUIRED_MASK_OFFSET)) == 0) {
+		(((D3_OBJECT*) scene_object)->pick_mask & *(int*) (pick_context + PICK_CONTEXT_REQUIRED_MASK_OFFSET)) == 0) {
 		return 1;
 	}
 	draw_data = *(char**) (scene_object + 0x1ec);
@@ -62,8 +60,7 @@ char d3_PickClosestObjectCallback(char* scene_object, char* pick_context)
 	float* closest_hit_slot;
 
 	if (*(int*) (pick_context + PICK_CONTEXT_REQUIRED_MASK_OFFSET) != 0 &&
-		(*(int*) (scene_object + D3_OBJECT_PICK_MASK_OFFSET) &
-		 *(int*) (pick_context + PICK_CONTEXT_REQUIRED_MASK_OFFSET)) == 0) {
+		(((D3_OBJECT*) scene_object)->pick_mask & *(int*) (pick_context + PICK_CONTEXT_REQUIRED_MASK_OFFSET)) == 0) {
 		return 1;
 	}
 	draw_data = *(char**) (scene_object + 0x1ec);

@@ -117,7 +117,7 @@ typedef struct D3_OBJECT {
 	int art;
 	int art_kopie;
 	int unbekannt_220;
-	int unbekannt_224;
+	int pick_mask;
 } D3_OBJECT;
 
 void d3_UnlinkObject(D3_OBJECT* object);

@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,7 +43,7 @@ int d3_CountBuildStageMeshes(char* action)
 	d3_VisitSceneObjects(d3_ActiveScene, l.handle, 0x2c0, d3_CollectObjectCallback, &l);
 	for (i = 1; i < l.count; i++) {
 		n = 0;
-		*(int*) (l.e[i] + 0x224) = 0;
+		((D3_OBJECT*) l.e[i])->pick_mask = 0;
 		strcpy(name, l.e[i]);
 		p = strrchr(name, '_');
 		if (p == 0) {

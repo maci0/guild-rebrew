@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
+
 #include <stdio.h>
 #include <string.h>
-
-#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_CombatFlagObjects[];
 
 void d3_ApplyObjectAnimation(char* obj, char* name, int k);
@@ -27,12 +28,11 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 		d3_CombatFlagObjects[cut_CombatUnitCount] = obj;
 		strcpy(obj, "sp_ESCAPE");
 		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x220) = 4;
-		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x224) = 1;
+		((D3_OBJECT*) d3_CombatFlagObjects[cut_CombatUnitCount])->pick_mask = 1;
 		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) =
 			(*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) & 0xfd) | 1;
 		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) |= 0x10;
-		d3_ApplyObjectAnimation(d3_CombatFlagObjects[cut_CombatUnitCount],
-		             "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
+		d3_ApplyObjectAnimation(d3_CombatFlagObjects[cut_CombatUnitCount], "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 		cut_CombatUnitCount++;
 		return 1;
 	}
@@ -47,7 +47,7 @@ char d3_SpawnCombatFlagObjects(char* dummy)
 		sprintf(d3_CombatFlagObjects[cut_CombatUnitCount], "sp_CONQUER_%i", cut_CombatUnitCount);
 		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x204) = 0;
 		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x220) = 4;
-		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x224) = 1;
+		((D3_OBJECT*) d3_CombatFlagObjects[cut_CombatUnitCount])->pick_mask = 1;
 		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) =
 			(*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) & 0xfd) | 1;
 		cut_CombatUnitCount++;
