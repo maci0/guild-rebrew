@@ -8,7 +8,6 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
-void m_pool_free(void*, void*);
 void d3_VisitSceneObjects(int, int, int, void*, void*);
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 
