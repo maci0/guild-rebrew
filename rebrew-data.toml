@@ -66790,13 +66790,14 @@ built_va = "0x5edc70"
 placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:33+00:00"
 ["GOLD.0x005edfbc"]
-type = "const float"
-name = "flt_1_1_2"
-size = 4
+type = "const float[5]"
+name = "amt_OfficePayLawMultipliers"
+size = 20
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-15T08:45:29+00:00"
+storage_kind = "object"
+note = "Five native multipliers indexed by law 15 in office and privilege pay. Bytes match both servers. The English link uses a comparison scaffold."
 
 ["GOLD.0x005edfbc".verification]
 status = "EXACT"
@@ -87738,12 +87739,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x00665264"]
-type = "const float"
-name = "flt_1_1_2"
-size = 4
+type = "const float[5]"
+name = "amt_OfficePayLawMultipliers"
+size = 20
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-15T08:45:29+00:00"
+storage_kind = "object"
+note = "Five native multipliers indexed by law 15 in office and privilege pay. Bytes match both servers. The English link uses a comparison scaffold."
 
 ["GOLDTL.0x00665280"]
 type = "const float"
@@ -100285,12 +100288,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x0061814c"]
-type = "const float"
-name = "flt_1_1_2"
-size = 4
+type = "const float[5]"
+name = "amt_OfficePayLawMultipliers"
+size = 20
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-15T08:45:29+00:00"
+storage_kind = "object"
+note = "Five native multipliers indexed by law 15 in office and privilege pay. Bytes match both servers. The English link uses a comparison scaffold."
 
 ["GOLDDE.0x00618168"]
 type = "const float"
