@@ -22,39 +22,39 @@ typedef struct D3_PARTICLE_EMITTER {
 		int s32;
 		unsigned int u32;
 	} tickOrColor;
-	char* particles;           /* +0x028 */
-	unsigned char pad_2c[0xc]; /* +0x02c */
-	float fadeInReciprocal;    /* +0x038 */
-	float fadeOutReciprocal;   /* +0x03c */
-	float f_40;                /* +0x040 */
-	float f_44;                /* +0x044 */
-	float f_48;                /* +0x048 */
-	float f_4c;                /* +0x04c */
-	float f_50;                /* +0x050 */
-	float f_54;                /* +0x054 */
-	float f_58;                /* +0x058 */
-	float f_5c;                /* +0x05c */
-	float f_60;                /* +0x060 */
-	float f_64;                /* +0x064 */
-	float f_68;                /* +0x068 */
-	float f_6c;                /* +0x06c */
-	float f_70;                /* +0x070 */
-	float f_74;                /* +0x074 */
-	float f_78;                /* +0x078 */
-	float f_7c;                /* +0x07c */
-	float f_80;                /* +0x080 */
-	float f_84;                /* +0x084 */
-	float f_88;                /* +0x088 */
-	float f_8c;                /* +0x08c */
-	float f_90;                /* +0x090 */
-	float f_94;                /* +0x094 */
-	float f_98;                /* +0x098 */
-	float f_9c;                /* +0x09c */
-	float f_a0;                /* +0x0a0 */
-	float f_a4;                /* +0x0a4 */
-	float f_a8;                /* +0x0a8 */
-	float f_ac;                /* +0x0ac */
-	union {                    /* +0x0b0 */
+	char* particles;             /* +0x028 */
+	unsigned char pad_2c[0xc];   /* +0x02c */
+	float fadeInReciprocal;      /* +0x038 */
+	float fadeOutReciprocal;     /* +0x03c */
+	float f_40;                  /* +0x040 */
+	float f_44;                  /* +0x044 */
+	float f_48;                  /* +0x048 */
+	float f_4c;                  /* +0x04c */
+	float f_50;                  /* +0x050 */
+	float f_54;                  /* +0x054 */
+	float f_58;                  /* +0x058 */
+	float f_5c;                  /* +0x05c */
+	float f_60;                  /* +0x060 */
+	float f_64;                  /* +0x064 */
+	float f_68;                  /* +0x068 */
+	float f_6c;                  /* +0x06c */
+	float f_70;                  /* +0x070 */
+	float f_74;                  /* +0x074 */
+	float f_78;                  /* +0x078 */
+	float f_7c;                  /* +0x07c */
+	float baseVelocityX;         /* +0x080 */
+	float baseVelocityY;         /* +0x084 */
+	float baseVelocityZ;         /* +0x088 */
+	float initialVelocityRangeX; /* +0x08c */
+	float initialVelocityRangeY; /* +0x090 */
+	float initialVelocityRangeZ; /* +0x094 */
+	float accelerationX;         /* +0x098 */
+	float accelerationY;         /* +0x09c */
+	float accelerationZ;         /* +0x0a0 */
+	float limitVelocityScaleX;   /* +0x0a4 */
+	float limitVelocityScaleY;   /* +0x0a8 */
+	float limitVelocityScaleZ;   /* +0x0ac */
+	union {                      /* +0x0b0 */
 		float f32;
 		int s32;
 	} f_b0;

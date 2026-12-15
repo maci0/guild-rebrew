@@ -430,9 +430,9 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			v[0] = (float) rand() * RAND_UNIT_453470;
 			v[1] = (float) rand() * RAND_UNIT_453470;
 			v[2] = (float) rand() * RAND_UNIT_453470;
-			v[0] *= ((D3_PARTICLE_EMITTER*) e)->f_8c;
-			v[1] *= ((D3_PARTICLE_EMITTER*) e)->f_90;
-			v[2] *= ((D3_PARTICLE_EMITTER*) e)->f_94;
+			v[0] *= ((D3_PARTICLE_EMITTER*) e)->initialVelocityRangeX;
+			v[1] *= ((D3_PARTICLE_EMITTER*) e)->initialVelocityRangeY;
+			v[2] *= ((D3_PARTICLE_EMITTER*) e)->initialVelocityRangeZ;
 			((D3_EMITTER_PARTICLE*) p)->f00 += v[0];
 			((D3_EMITTER_PARTICLE*) p)->f04 += v[1];
 			((D3_EMITTER_PARTICLE*) p)->f08 += v[2];
@@ -472,12 +472,12 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			((D3_EMITTER_PARTICLE*) p)->f1c = fmod(((D3_EMITTER_PARTICLE*) p)->f1c, 6.2831854820251465);
 			((D3_EMITTER_PARTICLE*) p)->f0c =
 				fmod(((D3_EMITTER_PARTICLE*) p)->f0c + dt * ((D3_PARTICLE_EMITTER*) e)->f_bc, 6.2831854820251465);
-			((D3_EMITTER_PARTICLE*) p)->f00 += dt * ((D3_PARTICLE_EMITTER*) e)->f_98;
-			((D3_EMITTER_PARTICLE*) p)->f04 += dt * ((D3_PARTICLE_EMITTER*) e)->f_9c;
-			((D3_EMITTER_PARTICLE*) p)->f08 += dt * ((D3_PARTICLE_EMITTER*) e)->f_a0;
-			v[0] = ((D3_PARTICLE_EMITTER*) e)->f_80 + ((D3_EMITTER_PARTICLE*) p)->f00;
-			v[1] = ((D3_PARTICLE_EMITTER*) e)->f_84 + ((D3_EMITTER_PARTICLE*) p)->f04;
-			v[2] = ((D3_PARTICLE_EMITTER*) e)->f_88 + ((D3_EMITTER_PARTICLE*) p)->f08;
+			((D3_EMITTER_PARTICLE*) p)->f00 += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationX;
+			((D3_EMITTER_PARTICLE*) p)->f04 += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationY;
+			((D3_EMITTER_PARTICLE*) p)->f08 += dt * ((D3_PARTICLE_EMITTER*) e)->accelerationZ;
+			v[0] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityX + ((D3_EMITTER_PARTICLE*) p)->f00;
+			v[1] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityY + ((D3_EMITTER_PARTICLE*) p)->f04;
+			v[2] = ((D3_PARTICLE_EMITTER*) e)->baseVelocityZ + ((D3_EMITTER_PARTICLE*) p)->f08;
 			((D3_EMITTER_PARTICLE*) p)->f20 += dt * v[0];
 			((D3_EMITTER_PARTICLE*) p)->f24 += dt * v[1];
 			((D3_EMITTER_PARTICLE*) p)->f28 += dt * v[2];
@@ -499,9 +499,9 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				(((D3_PARTICLE_EMITTER*) e)->f_b0.f32 > 0.0f &&
 				 ((D3_EMITTER_PARTICLE*) p)->f40.f32 > ((D3_PARTICLE_EMITTER*) e)->f_b0.f32)) {
 				((D3_EMITTER_PARTICLE*) p)->f40.s32 = ((D3_PARTICLE_EMITTER*) e)->f_b0.s32;
-				((D3_EMITTER_PARTICLE*) p)->f00 *= ((D3_PARTICLE_EMITTER*) e)->f_a4;
-				((D3_EMITTER_PARTICLE*) p)->f04 *= ((D3_PARTICLE_EMITTER*) e)->f_a8;
-				((D3_EMITTER_PARTICLE*) p)->f08 *= ((D3_PARTICLE_EMITTER*) e)->f_ac;
+				((D3_EMITTER_PARTICLE*) p)->f00 *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleX;
+				((D3_EMITTER_PARTICLE*) p)->f04 *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleY;
+				((D3_EMITTER_PARTICLE*) p)->f08 *= ((D3_PARTICLE_EMITTER*) e)->limitVelocityScaleZ;
 			}
 			if (age < ((D3_PARTICLE_EMITTER*) e)->fadeInEndAge) {
 				p[0x4f] = (char) MAX(

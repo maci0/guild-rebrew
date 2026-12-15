@@ -1129,6 +1129,18 @@ seed_params = [
 [records.d3_particle_emitter.field_records]
 
 [records.d3_particle_emitter.field_names]
+"0x80" = "baseVelocityX"
+"0x84" = "baseVelocityY"
+"0x88" = "baseVelocityZ"
+"0x8c" = "initialVelocityRangeX"
+"0x90" = "initialVelocityRangeY"
+"0x94" = "initialVelocityRangeZ"
+"0x98" = "accelerationX"
+"0x9c" = "accelerationY"
+"0xa0" = "accelerationZ"
+"0xa4" = "limitVelocityScaleX"
+"0xa8" = "limitVelocityScaleY"
+"0xac" = "limitVelocityScaleZ"
 "0x24" = "tickOrColor"
 "0x28" = "particles"
 "0x38" = "fadeInReciprocal"
