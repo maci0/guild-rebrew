@@ -27,13 +27,13 @@ extern char str_cur_res[8];
 #else
 #define INI_CFG(off) (0x776660 + (off))
 #define INI_KEY(off) ((char*) (0x6ad02c + (off)))
-#define INI_PATH g_7e22c0
+#define INI_PATH io_IniLoadPath
 #define INI_ARR(off) (0x7e1fa0 + (off))
-#define INI_SEC_GFX g_6a471c
-#define INI_SEC_SND g_6a4710
-#define INI_SEC_GAME g_6a81bc
-#define INI_KEY_RES g_6a4654
-#define INI_DEF_STR g_6a463c
+#define INI_SEC_GFX str_ini_gfx_section
+#define INI_SEC_SND str_ini_sound_section
+#define INI_SEC_GAME str_ini_game_section
+#define INI_KEY_RES str_ini_current_resolution
+#define INI_DEF_STR str_ini_default_city
 #endif
 
 #if defined(REBREW_GOLDDE)
@@ -138,12 +138,12 @@ extern char str_cur_res[8];
 #define str_ini_opponent_g INI_KEY(0x000)
 #define io_IniCityName ((char*) INI_CFG(0x5c))
 #else
-extern char g_6a81bc[5];
-extern char g_6a463c[9];
-extern char g_6a4654[8];
-extern char g_6a4710[6];
-extern char g_6a471c[4];
-extern char g_7e22c0[260];
+extern char str_ini_game_section[5];
+extern char str_ini_default_city[9];
+extern char str_ini_current_resolution[8];
+extern char str_ini_sound_section[6];
+extern char str_ini_gfx_section[4];
+extern char io_IniLoadPath[260];
 extern unsigned char d3_OptTextureScale;
 extern unsigned char io_IniGfxDetails;
 extern unsigned char d3_OptLodHandling;
@@ -248,17 +248,17 @@ extern char io_IniCityName[64];
 /* Named in every edition: GOLDDE raw-address stores here kept loads and pushes in English order. */
 extern unsigned char io_IniInvertMouse;
 extern unsigned char io_IniShowBuildingInfo;
-extern unsigned int g_6acf68[6];
-extern unsigned int g_6acf80;
-extern unsigned int g_6acf84;
+extern unsigned int io_IniResolutionDimensions[6];
+extern unsigned int io_IniScreenWidth;
+extern unsigned int io_IniScreenHeight;
 
 /* ADDRESS: GOLDDE 0x005c3200 */
 /* ADDRESS: GOLDTL 0x005e1ca0 */
 /* ADDRESS: GOLD 0x005d5790 */
 void io_LoadIniSettings(void)
 {
-	unsigned char resIndex;
-	unsigned int off;
+	unsigned char resolution_index;
+	unsigned int resolution_pair_offset;
 	unsigned int percentage;
 	d3_OptTextureScale = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_texture_scale, 0, INI_PATH);
 	io_IniGfxDetails = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_details, 0, INI_PATH);
@@ -298,11 +298,11 @@ void io_LoadIniSettings(void)
 	percentage = GetPrivateProfileIntA(INI_SEC_GFX, str_ini_gamma_a, 100, INI_PATH);
 	io_IniGfxPreset =
 		GetPrivateProfileIntA(INI_SEC_GFX, (io_IniGammaMaster = percentage * 0.01f, str_ini_gfx_set), 0, INI_PATH);
-	resIndex = GetPrivateProfileIntA(INI_SEC_GFX, INI_KEY_RES, 0, INI_PATH);
-	main_ResolutionIndex = resIndex;
-	off = (*(unsigned int*) &main_ResolutionIndex & 255) * 8;
-	g_6acf80 = *(unsigned int*) ((char*) g_6acf68 + off);
-	g_6acf84 = *(unsigned int*) (((char*) g_6acf68 + 4) + off);
+	resolution_index = GetPrivateProfileIntA(INI_SEC_GFX, INI_KEY_RES, 0, INI_PATH);
+	main_ResolutionIndex = resolution_index;
+	resolution_pair_offset = (*(unsigned int*) &main_ResolutionIndex & 255) * 8;
+	io_IniScreenWidth = *(unsigned int*) ((char*) io_IniResolutionDimensions + resolution_pair_offset);
+	io_IniScreenHeight = *(unsigned int*) (((char*) io_IniResolutionDimensions + 4) + resolution_pair_offset);
 	io_IniMasterVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_master_vol, 0, INI_PATH);
 	io_IniEffectsVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_sfx_vol, 0, INI_PATH);
 	io_IniMusicVolume = GetPrivateProfileIntA(INI_SEC_SND, str_ini_msx_vol, 0, INI_PATH);

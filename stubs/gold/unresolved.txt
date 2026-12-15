@@ -9343,7 +9343,7 @@ io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_mi
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_historie
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniShowBuildingInfo
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_stadt
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6a463c
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_default_city
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniCityName
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniShowCursorText
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_show_geb_info
@@ -9360,7 +9360,7 @@ io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_ca
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniGameSpeed
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_mouse_speed
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniMusicFrequency
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6a81bc
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_game_section
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_speed
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniSpeechVolume
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_msx_freq
@@ -9370,10 +9370,10 @@ io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniEffe
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_msx_vol
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniMasterVolume
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_sfx_vol
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6acf84
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6acf80
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6a4710
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6acf68
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniScreenHeight
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniScreenWidth
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_sound_section
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniResolutionDimensions
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_master_vol
 main_ShutdownClientSubsystems.c.obj : error LNK2001: unresolved external symbol _main_ResolutionIndex
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _main_ResolutionIndex
@@ -9381,7 +9381,7 @@ io_SaveIniSettings.c.obj : error LNK2001: unresolved external symbol _main_Resol
 d2_OpenPlayerBar.c.obj : error LNK2001: unresolved external symbol _main_ResolutionIndex
 d2_ShowGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _main_ResolutionIndex
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniGfxPreset
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6a4654
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_current_resolution
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniGammaMaster
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_gfx_set
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniGammaBlue
@@ -9424,9 +9424,9 @@ io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniGfxD
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_lod_handling
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _d3_OptTextureScale
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_details
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_6a471c
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_gfx_section
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _str_ini_texture_scale
-io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _g_7e22c0
+io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniLoadPath
 io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_1467382
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_1467382
 io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_1467380
