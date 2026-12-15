@@ -11846,7 +11846,7 @@ d3_ApplyObjectTextureSetCallback.c.obj : error LNK2001: unresolved external symb
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_ProgressBarTotalDuration
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_ProgressBarStartTick
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_MessageBoxActiveLock
-server.c.obj : error LNK2001: unresolved external symbol _g_player_slot_overflow
+server.c.obj : error LNK2001: unresolved external symbol _srv_OverflowConnectionFlags
 server.c.obj : error LNK2001: unresolved external symbol _srv_DownloadState
 loadsave.c.obj : error LNK2001: unresolved external symbol _srv_DownloadState
 server.c.obj : error LNK2001: unresolved external symbol _s_Unknown_winsock_error_u

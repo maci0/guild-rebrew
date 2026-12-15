@@ -99,9 +99,9 @@ int srv_ListenSocket = 0;
 unsigned int srv_NextSimulationTickTime = 0;
 char g_gap_101deaf4[12] = {0};
 unsigned char srv_ConnectionSlots[20] = {0};
-unsigned int g_player_slot_field = 0;
+unsigned int srv_FirstConnectionSocket = 0;
 char g_connections_layout_at_24[20058888] = {0};
-unsigned int g_player_slot_overflow = 0;
+unsigned int srv_OverflowConnectionFlags = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_114fca08[2507356] = {0};
 #else

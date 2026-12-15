@@ -198,9 +198,9 @@ extern unsigned int srv_DownloadReceivedBytes; /* 0x101DEAC4 */
 extern unsigned int g_download_slots[8];       /* 0x101DEAC8 */
 extern unsigned int g_download_buffer;         /* 0x101DEAE8 */
 #endif
-extern unsigned int g_player_slot_field;    /* 0x101DEB14 */
-extern unsigned int g_player_slot_overflow; /* 0x114FFE20, overflow slot */
-extern int g_list_head;                     /* 0x117640C4 */
+extern unsigned int srv_FirstConnectionSocket;   /* 0x101DEB14 */
+extern unsigned int srv_OverflowConnectionFlags; /* 0x114FFE20, overflow slot */
+extern int g_list_head;                          /* 0x117640C4 */
 extern int g_alloc_root_count;
 extern int g_alloc_root_size_total;
 extern int g_alloc_root_count_max;

@@ -9950,7 +9950,7 @@ ls_StartNetworkGame.c.obj : error LNK2001: unresolved external symbol _main_Citi
 d2_AddStatusTextButton.c.obj : error LNK2001: unresolved external symbol _main_CitiesDataPath
 d2_HostNetworkGame.c.obj : error LNK2001: unresolved external symbol _main_CitiesDataPath
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _main_CitiesDataPath
-server.c.obj : error LNK2001: unresolved external symbol _g_player_slot_overflow
+server.c.obj : error LNK2001: unresolved external symbol _srv_OverflowConnectionFlags
 server.c.obj : error LNK2001: unresolved external symbol _s_Unknown_winsock_error_u
 server.c.obj : error LNK2001: unresolved external symbol _s_WSAECONNRESET
 server.c.obj : error LNK2001: unresolved external symbol _s_WSAETIMEDOUT

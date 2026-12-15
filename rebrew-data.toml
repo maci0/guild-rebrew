@@ -21701,14 +21701,14 @@ measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x101deb14"]
 file = "src/bss_layout/bss_late.c"
-name = "g_player_slot_field"
+name = "srv_FirstConnectionSocket"
 kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".bss"
 note = "Socket field at +0x14 in srv_ConnectionSlots."
 updated_by = "verify"
-updated_at = "2026-12-15T10:57:04+00:00"
+updated_at = "2026-12-15T10:59:10+00:00"
 storage_kind = "alias"
 backing = "srv_ConnectionSlots"
 status = "EXACT"
@@ -21748,14 +21748,14 @@ measured_at = "2026-12-15T10:57:04+00:00"
 
 ["SERVER.0x114ffe20"]
 file = "src/bss_layout/bss_late.c"
-name = "g_player_slot_overflow"
+name = "srv_OverflowConnectionFlags"
 kind = "DATA"
 type = "unsigned int"
 size = 4
 section = ".bss"
 note = "Overflow admin slot at index 8 in srv_ConnectionSlots."
 updated_by = "verify"
-updated_at = "2026-12-15T10:57:04+00:00"
+updated_at = "2026-12-15T10:59:10+00:00"
 storage_kind = "alias"
 backing = "srv_ConnectionSlots"
 status = "EXACT"

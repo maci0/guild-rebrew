@@ -875,12 +875,12 @@ int srv_CreateListenSocket(int port)
 
 	/* init player slot flags */
 	{
-		unsigned int* slot_walk = &g_player_slot_field;
+		unsigned int* slot_walk = &srv_FirstConnectionSocket;
 		do {
 			*(int*) ((char*) slot_walk - 0x14) = 0;
 			*slot_walk = 0xFFFFFFFF;
 			slot_walk = (unsigned int*) ((char*) slot_walk + 0x264264);
-		} while ((int) slot_walk < (int) ((char*) &g_player_slot_field + 0x1321320));
+		} while ((int) slot_walk < (int) ((char*) &srv_FirstConnectionSocket + 0x1321320));
 	}
 
 	WSAStartup(0x101, (WSADATA*) wsadata);
@@ -957,8 +957,8 @@ cleanup_wsa:
 void srv_CleanupSockets(void)
 {
 	int slot_walk;
-	slot_walk = (int) &g_player_slot_field;
-	while (slot_walk < (int) ((char*) &g_player_slot_field + 0x1321320)) {
+	slot_walk = (int) &srv_FirstConnectionSocket;
+	while (slot_walk < (int) ((char*) &srv_FirstConnectionSocket + 0x1321320)) {
 		if (*(int*) (slot_walk - 0x14)) {
 			shutdown(*(int*) slot_walk, 2);
 			closesocket(*(int*) slot_walk);
@@ -1039,7 +1039,7 @@ int srv_AcceptConnections(void)
 
 no_slots:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x495, "No more Slots for new Connections!\n", 1);
-	if (*(int*) &g_player_slot_overflow != 0) {
+	if (*(int*) &srv_OverflowConnectionFlags != 0) {
 		goto ret_neg1;
 	}
 	slot = (unsigned char*) &srv_ConnectionSlots + 8 * 0x264264;
@@ -1440,15 +1440,15 @@ int srv_LoadBuf(void)
 	 * looping back on bit 0, so the loop condition is re-tested at the bottom
 	 * off the same `mov al`. All three exits of this loop share the single
 	 * `xor eax,eax` epilogue below. */
-	while ((*(unsigned char*) &g_player_slot_overflow & 1) != 0) {
-		if (srv_ReceivePacketHeader((unsigned int*) &g_player_slot_overflow) == -1) {
+	while ((*(unsigned char*) &srv_OverflowConnectionFlags & 1) != 0) {
+		if (srv_ReceivePacketHeader((unsigned int*) &srv_OverflowConnectionFlags) == -1) {
 			goto done;
 		}
-		admin_flags = *(unsigned char*) &g_player_slot_overflow;
+		admin_flags = *(unsigned char*) &srv_OverflowConnectionFlags;
 		if ((admin_flags & 0x80) != 0) {
 			pktbuf[0] = 2;
-			srv_PutConnSCommand((unsigned int*) &g_player_slot_overflow, pktbuf);
-			cm_ClosePlayerConnection((unsigned int*) &g_player_slot_overflow);
+			srv_PutConnSCommand((unsigned int*) &srv_OverflowConnectionFlags, pktbuf);
+			cm_ClosePlayerConnection((unsigned int*) &srv_OverflowConnectionFlags);
 			goto done;
 		}
 	}
