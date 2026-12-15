@@ -1,25 +1,25 @@
-#include "../../Units/Error/error.h"
 #include "plant.h"
+
+#include "../../Units/Error/error.h"
 #include "bk_box.h"
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
  * plt_FindPlantInfo.  A struct object 8-aligns this TU's .data, which the
  * reference shows (four zero bytes at 0x1002d874). */
 /* SIZE 0x46 */
 typedef struct {
-	unsigned short id;   /* +0x00 */
-	char name[0x40];     /* +0x02 */
-	unsigned char f42;   /* +0x42 */
-	unsigned char f43;   /* +0x43 */
-	unsigned short f44;  /* +0x44 */
+	unsigned short id;  /* +0x00 */
+	char name[0x40];    /* +0x02 */
+	unsigned char f42;  /* +0x42 */
+	unsigned char f43;  /* +0x43 */
+	unsigned short f44; /* +0x44 */
 } PLANT_INFO;
 
 PLANT_INFO plt_PlantInfo[4] = {
-	{ 0x1b7, "TANNE", 3, 1, 4 },
-	{ 0x1b8, "BUCHE", 5, 1, 4 },
-	{ 0x1b9, "EICHE", 5, 2, 8 },
-	{ 0, "", 0, 1, 0 },
+	{0x1b7, "TANNE", 3, 1, 4},
+	{0x1b8, "BUCHE", 5, 1, 4},
+	{0x1b9, "EICHE", 5, 2, 8},
+	{0, "", 0, 1, 0},
 };
-
 
 /* Finds a record in a linked table by matching type fields.
  * Iterates from base pointer, comparing type1/type2 bytes.
@@ -28,7 +28,6 @@ PLANT_INFO plt_PlantInfo[4] = {
 /* Checks if a zone is available for planting. Validates
  * the zone record, checks plant capacity, and verifies
  * the zone type matches the requested plant type. */
-
 
 /* ADDRESS: SERVER 0x10014ee0 */
 /* ADDRESS: GOLD 0x004bc5a0 */
@@ -41,8 +40,9 @@ char* plt_FindPlantInfo(int key)
 
 	idx = 0;
 	while (*(unsigned short*) ((char*) &plt_PlantInfo + idx * 0x46) != 0) {
-		if ((int) *(unsigned short*) ((char*) &plt_PlantInfo + idx * 0x46) == key)
+		if ((int) *(unsigned short*) ((char*) &plt_PlantInfo + idx * 0x46) == key) {
 			return (char*) &plt_PlantInfo + idx * 0x46;
+		}
 		idx++;
 	}
 	return 0;
@@ -63,7 +63,8 @@ char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 	record_cursor = base + 9;
 	marker = 0xff;
 	while (i < 0x40) {
-		if ((unsigned char) record_cursor[-1] == type1 && (unsigned char) record_cursor[0] == type2 && record_cursor[4] != (char) marker) {
+		if ((unsigned char) record_cursor[-1] == type1 && (unsigned char) record_cursor[0] == type2 &&
+			record_cursor[4] != (char) marker) {
 			return base + i * 0x18;
 		}
 		i++;
@@ -164,18 +165,21 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, in
 	while (i < 0x40) {
 		if (*(signed char*) (zone_cursor + 5) == (char) 0xff) {
 			found_free = 1;
-		} else if ((unsigned char) *zone_cursor == x && (unsigned char) *(zone_cursor + 1) == y) {
+		}
+		else if ((unsigned char) *zone_cursor == x && (unsigned char) *(zone_cursor + 1) == y) {
 			return 0;
 		}
 		i++;
 		zone_cursor += 0x18;
 	}
-	if (found_free == 0)
+	if (found_free == 0) {
 		return 0;
+	}
 	for (j = 0; j < zone_type; j++) {
 		for (i = 0; i < zone_type; i++) {
-			if (plt_FindCoveringPlant(zone_table, x + i - zone_type / 2, y + j - zone_type / 2))
+			if (plt_FindCoveringPlant((char*) zone_table, x + i - zone_type / 2, y + j - zone_type / 2)) {
 				return 0;
+			}
 		}
 	}
 	return 1;
@@ -197,14 +201,20 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 
 	map = (char*) plt_FindPlantInfo(zone_type);
 	if (zone_table == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 0x83, "plt_SetPlantMap(): Map is not alloced or PlantInfo not found...", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
+			0x83,
+			"plt_SetPlantMap(): Map is not alloced or PlantInfo not found...",
+			1
+		);
 		return 0;
 	}
 	marker = 0xff;
 	i = 0;
 	record_cursor = (char*) zone_table + 9;
 	while (i < 0x40) {
-		if ((unsigned char) record_cursor[-1] == x && (unsigned char) record_cursor[0] == y && record_cursor[4] != (char) marker) {
+		if ((unsigned char) record_cursor[-1] == x && (unsigned char) record_cursor[0] == y &&
+			record_cursor[4] != (char) marker) {
 			goto apply;
 		}
 		i++;
@@ -214,7 +224,9 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 	i = 0;
 	record_cursor = (char*) zone_table + 0xd;
 	for (;;) {
-		if (i >= 0x40) return 0;
+		if (i >= 0x40) {
+			return 0;
+		}
 		if (record_cursor[0] == (char) marker) {
 			goto store_new;
 		}
@@ -232,7 +244,12 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 		record_cursor += 0x18;
 	}
 #endif
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 0x9b, "plt_SetPlantMap(): Could not find map-entry!", 1);
+	LogMessageInternal(
+		"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
+		0x9b,
+		"plt_SetPlantMap(): Could not find map-entry!",
+		1
+	);
 	return 0;
 store_new:
 	*(int*) ((char*) zone_table + i * 24) = g_dynamic_count;
@@ -246,7 +263,8 @@ apply:
 	*(int*) (rec + 0x10) = -1;
 	if (zone_type != 0) {
 		*(char*) (rec + 0xd) = 1;
-	} else {
+	}
+	else {
 		*(char*) (rec + 0xd) = 0xff;
 	}
 set_xy:
@@ -254,12 +272,12 @@ set_xy:
 	*(char*) (rec + 9) = (char) y;
 	if (map != 0) {
 		*(char*) (rec + 0xc) = *(char*) (map + 0x42);
-	} else {
+	}
+	else {
 		*(char*) (rec + 0xc) = 0;
 	}
 	return (int) rec;
 }
-
 
 /* Client-only building-site boxes (TL 0x4bd1e0, after plt_SetPlantMap; discarded). The
  * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into g_aux_entity_buffer, counted
@@ -272,13 +290,13 @@ typedef struct BK_VERTEX {
 	char pad[0x44];
 } BK_VERTEX;
 
-typedef BK_VERTEX* (* BK_GET_VERTICES)(char* name, char* obj, float* matrix);
+typedef BK_VERTEX* (*BK_GET_VERTICES)(char* name, char* obj, float* matrix);
 
 /* Adds the box of a building-site object (name "bk_..." or "!bk_...") to the cache once. */
 char rd_AddBKBox(char* name)
 {
-	extern int _strnicmp(const char* a, const char* b, unsigned int n);
-	extern int _strcmpi(const char* a, const char* b);
+	extern int strnicmp(const char* a, const char* b, unsigned int n);
+	extern int strcmpi(const char* a, const char* b);
 	extern void* realloc(void* p, unsigned int size);
 	float m[16];
 	BK_VERTEX* v;
@@ -287,12 +305,12 @@ char rd_AddBKBox(char* name)
 	int i;
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", __LINE__, "rd_AddBKBox(): enter", 1);
-	if (_strnicmp(name, "bk_", 3) != 0 && _strnicmp(name, "!bk_", 4) != 0) {
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
+	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (_strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -312,29 +330,29 @@ char rd_AddBKBox(char* name)
 	((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2] = v->p[2];
 	for (i = 1; i < 8; i++) {
 		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0] =
-		    v[i].p[0] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0]
-		        ? v[i].p[0]
-		        : ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0];
+			v[i].p[0] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0]
+				? v[i].p[0]
+				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[0];
 		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1] =
-		    v[i].p[1] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1]
-		        ? v[i].p[1]
-		        : ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1];
+			v[i].p[1] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1]
+				? v[i].p[1]
+				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[1];
 		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2] =
-		    v[i].p[2] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2]
-		        ? v[i].p[2]
-		        : ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2];
+			v[i].p[2] < ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2]
+				? v[i].p[2]
+				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].lo[2];
 		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0] =
-		    v[i].p[0] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0]
-		        ? v[i].p[0]
-		        : ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0];
+			v[i].p[0] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0]
+				? v[i].p[0]
+				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[0];
 		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1] =
-		    v[i].p[1] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1]
-		        ? v[i].p[1]
-		        : ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1];
+			v[i].p[1] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1]
+				? v[i].p[1]
+				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[1];
 		((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2] =
-		    v[i].p[2] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2]
-		        ? v[i].p[2]
-		        : ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2];
+			v[i].p[2] > ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2]
+				? v[i].p[2]
+				: ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].hi[2];
 	}
 	g_aux_entity_count++;
 	return 1;
@@ -343,19 +361,19 @@ char rd_AddBKBox(char* name)
 /* Returns the cached box of a building site, or 0 (TL 0x4bdf40). */
 BK_BOX* plt_LookupBauplatzBox(char* name)
 {
-	extern int _strcmpi(const char* a, const char* b);
+	extern int strcmpi(const char* a, const char* b);
 	extern int sprintf(char* buf, const char* fmt, ...);
 	char buf[0x40];
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (_strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
 			return &((BK_BOX*) g_aux_entity_buffer)[i];
 		}
 	}
 	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", __LINE__, buf, 1);
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 358, buf, 1);
 	return 0;
 }
 

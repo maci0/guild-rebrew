@@ -5,12 +5,12 @@
 /* ADDRESS: GOLD 0x004c4e90 */
 /* ADDRESS: GOLDTL 0x004c5870 */
 /* ADDRESS: GOLDDE 0x004b3210 */
-void cm_SendRemoveStraftat(int crime_id, int entity_id)
+int cm_SendRemoveStraftat(int crime_id, int entity_id)
 {
 	char buf[0x9c];
 
 	buf[0] = 0x23;
 	*(int*) (buf + 0x10) = crime_id;
 	*(int*) (buf + 0x14) = entity_id;
-	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

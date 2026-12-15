@@ -18,7 +18,7 @@ struct Bank {
 	Bank* next;
 };
 
-extern char g_14cbc20[];
+extern char sb_VoicePoolBase[];
 
 /* ADDRESS: GOLDDE 0x0041f3b0 */
 Sample* sb_FindSampleByName(Bank* bank, const char* name)
@@ -31,7 +31,7 @@ Sample* sb_FindSampleByName(Bank* bank, const char* name)
 	r = 0;
 	i = 0;
 	if (sb_WaveDriver == 0) {
-		return &(*(Sample*) g_14cbc20);
+		return &(*(Sample*) sb_VoicePoolBase);
 	}
 	if (bank != 0) {
 		n = bank->count;

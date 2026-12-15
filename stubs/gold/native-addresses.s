@@ -207,8 +207,8 @@
 .globl _str_sp_STADTTURM
 .set _str_sp_STADTTURM, 0x00625174
 
-.globl _fcn_005c1f60
-.set _fcn_005c1f60, 0x5c1f60
+.globl _d2_RunAmtChamberDialog
+.set _d2_RunAmtChamberDialog, 0x5c1f60
 .globl _str_EF_WASS_06A_2T_W_AN0
 .set _str_EF_WASS_06A_2T_W_AN0, 0x5fba24
 .globl _str_PrepareFloorWater_removed_region

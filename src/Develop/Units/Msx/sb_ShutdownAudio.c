@@ -1,13 +1,12 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 void sbs_DestroySB(void);
-void msx_ReleaseSampleHandle(void* p);
 
 void sb_ShutdownAudio(void)
 {
 	sbs_DestroySB();
 	if (sbs_ActivePreviewSample != 0) {
-		msx_ReleaseSampleHandle(sbs_ActivePreviewSample);
+		msx_ReleaseSampleHandle((int) sbs_ActivePreviewSample);
 		sbs_ActivePreviewSample = 0;
 	}
 	if (sbs_PreviewSampleData != 0) {

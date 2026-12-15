@@ -119,7 +119,7 @@ int cm_SendExecuteOffice(char* data);
 void cm_SendKillTransporter(int transporter_id);
 void cm_SendLogAction(int source);
 void cm_SendRemoveLinkedObject(int entityId, int slotKind, int nodeId);
-void cm_SendRemoveStraftat(int crime_id, int entity_id);
+int cm_SendRemoveStraftat(int crime_id, int entity_id);
 void cm_SendSetAttribute(void);
 void cm_SendSetGebUpgrade(int building_id);
 int cm_SendSetHE(char mode, unsigned char* e);

@@ -1,12 +1,12 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
-
 #include "Develop/DieGildeAddOn/game/hp_prod_node.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 /* ADDRESS: GOLDDE 0x005968d0 */
 void hp_SetProdSettingScale(char* entity, int scaleBits)
 {
 	char* setting;
 
-	setting = hp_FindProdSettingNode(*(int*) (entity + 1));
+	setting = (char*) hp_FindProdSettingNode(*(int*) (entity + 1));
 	if (setting != 0) {
 		((HP_PROD_NODE*) setting)->f_44.s32 = scaleBits;
 	}

@@ -1,8 +1,8 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include <stdlib.h>
-
-
 #include "Develop/DieGildeAddOn/game/hp_prod_node.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdlib.h>
 /* ADDRESS: GOLDTL 0x005b1ce0 */
 /* ADDRESS: GOLDDE 0x005966e0 */
 void gm_AdjustProductionShare(char* building, int entryKey, unsigned char requestedShare)
@@ -16,7 +16,7 @@ void gm_AdjustProductionShare(char* building, int entryKey, unsigned char reques
 	int delta;
 	int step;
 
-	p = hp_FindProdSettingNode(*(int*) (building + 1));
+	p = (char*) hp_FindProdSettingNode(*(int*) (building + 1));
 	avail = 100;
 	if (entryKey == 0) {
 		return;
@@ -48,7 +48,8 @@ found:
 	cur = ((HP_PROD_NODE*) p)->f_8;
 	while (delta != 0) {
 		if (idx != cur && *(int*) (p + 0xc + cur * 8) != 0 && *(unsigned char*) (p + 0x11 + cur * 8) == 0) {
-			if (*(unsigned char*) (p + 0x10 + cur * 8) + step > -1 && *(unsigned char*) (p + 0x10 + cur * 8) + step < avail + 1) {
+			if (*(unsigned char*) (p + 0x10 + cur * 8) + step > -1 &&
+				*(unsigned char*) (p + 0x10 + cur * 8) + step < avail + 1) {
 				*(unsigned char*) (p + 0x10 + cur * 8) += (unsigned char) step;
 				delta--;
 			}

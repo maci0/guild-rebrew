@@ -13,5 +13,6 @@ typedef struct HP_PROD_ENTRY {
 /* SIZE 0x4c */
 
 extern HP_PROD_ENTRY* hp_ProdEntryList;
+HP_PROD_ENTRY* hp_FindProdSettingNode(int key);
 
 #endif

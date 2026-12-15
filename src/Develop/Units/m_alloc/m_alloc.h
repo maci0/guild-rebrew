@@ -114,7 +114,6 @@ int evt_SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int*
 extern int d3_LightBufferResetSlot;
 void gm_AllocAmbientAnimals(void);
 void gm_FreeAmbientAnimalSlots(void);
-char* hp_FindProdSettingNode(int key);
 void hp_SyncProdSetting(char* p);
 void ls_CaptureSavePreview(void);
 struct HP_PROD_ENTRY;

@@ -8,10 +8,10 @@ typedef struct {
 } Peer;
 
 /* SIZE 0x21c */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+#include "Develop/Units/vfs/txt_text_entries.h"
 
 /* SIZE 0x7c */
 typedef struct {
@@ -31,8 +31,8 @@ extern char str_empty[];
 void cm_SaveGameAndWait(int, char*);
 void ls_LoadSavePreview(char*);
 int ls_WriteSaveHeader(void* stream, int flags);
-#include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/vfs/vfs.h"
 int cm_RequestSysMessage(int, void*);
 void cm_StepCommandQueue(void);
 void d2_ShowStatusBanner(char*);
@@ -57,12 +57,14 @@ void ls_SaveNetworkGame(char* name, char* title)
 		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
 		gm_PlayerCount = 0;
 		for (i = 0; i < 768; i++) {
-			if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7)) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+				(((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6 ||
+				 ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 7)) {
 				gm_PlayerCount++;
 			}
 		}
 		strcpy(ls_CurrentSaveTitle, title);
-		ls_SaveSlotIndex = (*(char *)&cm_SaveRequestSlot);
+		ls_SaveSlotIndex = (*(char*) &cm_SaveRequestSlot);
 		ls_LoadSavePreview("Gamedata/cities/standard.scr");
 		sprintf(path, "Gamedata\\network\\%s.SAV", name);
 		f = vfs_Tfopen(path, "wb", vfs_RootDir);
@@ -77,7 +79,7 @@ void ls_SaveNetworkGame(char* name, char* title)
 			CloseVfsStream(f);
 		}
 		memset(&m, 0, sizeof(m));
-		m.handle = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+		m.handle = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		m.crc = crc;
 		cm_RequestSysMessage(0x10, &m);
 		n = 0;

@@ -30,7 +30,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-extern Bank* sb_BankListHead;
 
 void sb_LoadEntry(Bank* bank, Sample* sample);
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -50,7 +49,7 @@ Bank* sb_LoadSampleBank(char* name, int init)
 	if (sb_WaveDriver == 0) {
 		return (Bank*) sb_NullSampleBank;
 	}
-	bank = sb_FindBankByPath(name);
+	bank = (Bank*) sb_FindBankByPath((int) name);
 	if (bank == 0) {
 		strcpy(path, sb_SampleBasePath);
 		strcat(path, name);
@@ -70,7 +69,7 @@ Bank* sb_LoadSampleBank(char* name, int init)
 							tail->next = bank;
 						}
 						else {
-							sb_BankListHead = bank;
+							sb_BankListHead = (char*) bank;
 						}
 						MemUsed = MemUsed + hdr.count * 0x40 + 0x144;
 						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);

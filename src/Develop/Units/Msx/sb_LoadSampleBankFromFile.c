@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+
 #include <stdio.h>
 #include <string.h>
-char* sb_FindBankByPath(char*);
 char* sb_GetLastBank(void);
 void* m_alloc(unsigned int, char*);
 void m_FreeTracked(void*);
@@ -48,7 +48,7 @@ char* sb_LoadSampleBankFromFile(char* name, int load)
 	if (sb_WaveDriver == 0) {
 		return sb_NullSampleBank;
 	}
-	bank = (Bank*) sb_FindBankByPath(name);
+	bank = (Bank*) sb_FindBankByPath((int) name);
 	if (bank == 0) {
 		strcpy(path, sb_SampleBasePath);
 		strcat(path, name);

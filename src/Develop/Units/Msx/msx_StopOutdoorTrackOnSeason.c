@@ -1,14 +1,13 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/id_group.h"
+#include "Develop/Units/Msx/msx.h"
 #include "Develop/client_types.h"
 
 #include <string.h>
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/Msx/msx.h"
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 extern float flt_240000_0;
 #ifdef REBREW_GOLD
 extern float flt_1_0;
@@ -19,7 +18,6 @@ int msx_FindGroupByKey(int);
 int gm_GetSeason(int*);
 void msx_StartLocationTrack(void);
 void msx_SelectOutdoorTrack(void);
-int msx_StopTrack(int, int);
 unsigned short gm_RandomMod(int);
 
 typedef struct {
@@ -76,7 +74,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 				msx_LocationTrackGroups[slot].score -= 0x1e;
 				msx_LocationTrackGroups[slot].active = 0;
 				if (p != 0) {
-					msx_StopTrack((int) p, 1);
+					msx_StopTrack((Chan_14cc460*) p, 1);
 					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
 					p = 0;
 					msx_PauseStartTime = 1;
