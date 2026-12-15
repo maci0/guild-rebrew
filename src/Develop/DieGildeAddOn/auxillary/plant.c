@@ -282,8 +282,7 @@ set_xy:
 /* Client-only building-site boxes (TL 0x4bd1e0, after plt_SetPlantMap; discarded). The
  * boxes are the 0x60-byte records ls_LoadBuildingEntityState reads into g_aux_entity_buffer, counted
  * by g_aux_entity_count: a site name and the bounding box of its 3D object. The client compares names
- * with __strnicmp (0x65f2f0) and __strcmpi (0x65f220), the LIBCMT symbols in
- * src/library_libcmt.h; the native body calls those directly. */
+ * with _strnicmp and _strcmpi; strnicmp and strcmpi are their old names. */
 
 /* SIZE 0x50 */
 typedef struct BK_VERTEX {
@@ -296,8 +295,8 @@ typedef BK_VERTEX* (*BK_GET_VERTICES)(char* name, char* obj, float* matrix);
 /* Adds the box of a building-site object (name "bk_..." or "!bk_...") to the cache once. */
 char rd_AddBKBox(char* name)
 {
-	extern int __strnicmp(const char* a, const char* b, unsigned int n);
-	extern int __strcmpi(const char* a, const char* b);
+	extern int strnicmp(const char* a, const char* b, unsigned int n);
+	extern int strcmpi(const char* a, const char* b);
 	extern void* realloc(void* p, unsigned int size);
 	float m[16];
 	BK_VERTEX* v;
@@ -307,11 +306,11 @@ char rd_AddBKBox(char* name)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 290, "rd_AddBKBox(): enter", 1);
-	if (__strnicmp(name, "bk_", 3) != 0 && __strnicmp(name, "!bk_", 4) != 0) {
+	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (__strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -362,13 +361,13 @@ char rd_AddBKBox(char* name)
 /* Returns the cached box of a building site, or 0 (TL 0x4bdf40). */
 BK_BOX* plt_LookupBauplatzBox(char* name)
 {
-	extern int __strcmpi(const char* a, const char* b);
+	extern int strcmpi(const char* a, const char* b);
 	extern int sprintf(char* buf, const char* fmt, ...);
 	char buf[0x40];
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (__strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
 			return &((BK_BOX*) g_aux_entity_buffer)[i];
 		}
 	}
