@@ -178,7 +178,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				hi_v = *(int*) ((char*) fs + 0x08);
 				*(int*) ((char*) fs + 0x2c) = ((D3_ANIM*) owner)->frame_count;
 				*(unsigned char*) (slot + 0x6d) = (flags & ~0x20);
-				((D3_ANIM*) owner)->f_158 = d3_CurrentTick;
+				((D3_ANIM*) owner)->last_used_tick = d3_CurrentTick;
 				d3_InvalidateSubTreeFlags(o, 1);
 
 				prev = *(int*) (slot + 0x34);

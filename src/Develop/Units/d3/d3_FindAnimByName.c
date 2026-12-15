@@ -126,8 +126,8 @@ char* d3_CreateMorphTransition(
 	}
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0xc0) = transition_ticks;
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0xc4) = transition_ticks * 3;
-	((D3_ANIM*) animation)->f_144 = *(int*) (source_attachment_animation + 0x144);
-	for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->f_144;
+	((D3_ANIM*) animation)->attachment_count = *(int*) (source_attachment_animation + 0x144);
+	for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->attachment_count;
 		 attachment_or_vertex_index++) {
 		copy_src = source_attachment_animation + 0x40 + attachment_or_vertex_index * 0x40;
 		copy_dst = animation + 0x40 + attachment_or_vertex_index * 0x40;
@@ -151,7 +151,7 @@ char* d3_CreateMorphTransition(
 			*(int*) (source_frame + 0x68 + attachment_or_vertex_index * 0x18);
 	}
 	if (target_mesh != 0) {
-		for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->f_144;
+		for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->attachment_count;
 			 attachment_or_vertex_index++) {
 			for (target_attachment_index = 0; target_attachment_index < 4; target_attachment_index++) {
 				if (strcmp(
@@ -271,7 +271,7 @@ char* d3_CreateMorphTransition(
 		}
 	}
 	else {
-		for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->f_144;
+		for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->attachment_count;
 			 attachment_or_vertex_index++) {
 			for (target_attachment_index = 0; target_attachment_index < 4; target_attachment_index++) {
 				if (strcmp(

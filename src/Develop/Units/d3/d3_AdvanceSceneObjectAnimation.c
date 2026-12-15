@@ -97,7 +97,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				}
 				max = ((D3_ANIM*) owner)->frame_count;
 				SB(slot + 0x6d) = (flags & ~0x20);
-				((D3_ANIM*) owner)->f_158 = (*(int*) 0x63343c);
+				((D3_ANIM*) owner)->last_used_tick = (*(int*) 0x63343c);
 				d3_InvalidateSubTreeFlags(o, 1);
 
 				/* interval to clock fraction */

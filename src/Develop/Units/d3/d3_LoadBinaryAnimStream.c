@@ -111,9 +111,9 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 					strncpy(animation, name, 0x3f);
 					header_or_frame_value = frameCount;
 					((D3_ANIM*) animation)->frame_count = header_or_frame_value;
-					animation[0x169] = loop;
+					((D3_ANIM*) animation)->loop = loop;
 					((D3_ANIM*) animation)->first_frame = 0;
-					animation[0x168] = 0;
+					((D3_ANIM*) animation)->normals_calculated = 0;
 					((D3_ANIM*) animation)->last_frame = header_or_frame_value - 1;
 					header_or_frame_value = (header_or_frame_value + header_or_frame_value * 2) << 6;
 					((D3_ANIM*) animation)->frame_data = m_alloc(header_or_frame_value, ANIM_FRAME_TABLE_ALLOC_TAG);
@@ -131,7 +131,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 			if (token_or_frame_value == 0x37) {
 				vfs_ReadDwordTL(stream, &attachment_count);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->f_144 = attachment_count;
+					((D3_ANIM*) animation)->attachment_count = attachment_count;
 				}
 				token_or_frame_value = vfs_ReadStreamToken(stream);
 			}
@@ -415,7 +415,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 							 header_or_frame_value * 0xc) = 0;
 				}
 				for (header_or_frame_value = 0; header_or_frame_value < frameCount; header_or_frame_value++) {
-					if (animation[0x169] != 0) {
+					if (((D3_ANIM*) animation)->loop != 0) {
 						frame_or_vertex_byte_offset = 0;
 						for (attachment_or_vertex_index = 0;
 							 attachment_or_vertex_index < ((D3_ANIM*) animation)->vertex_count;

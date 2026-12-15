@@ -78,7 +78,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
 					object->reference_count += 1;
-					object->f_158 = d3_CurrentTick;
+					object->last_used_tick = d3_CurrentTick;
 					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x10) != 0) {
 							d3_CalculateAnimNormals((char*) object, *(char**) (context + 0x10));
@@ -101,7 +101,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(float*) (entry + 0x44) = 1.0f;
 					*(float*) (entry + 0x40) = 1.0f;
 					*(int*) (entry + 0x10) = 0;
-					if (object->f_169 != 0) {
+					if (object->loop != 0) {
 						*(int*) (entry + 0xc) = 0;
 					}
 					else {
@@ -170,7 +170,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
 					object->reference_count += 1;
-					object->f_158 = d3_CurrentTick;
+					object->last_used_tick = d3_CurrentTick;
 					if (object->normals_calculated == 0) {
 						if (*(int*) (context + 0x318) != 0) {
 							d3_CalculateAnimNormals((char*) object, *(char**) (context + 0x318));
@@ -193,7 +193,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(float*) (entry + 0x44) = 1.0f;
 					*(float*) (entry + 0x40) = 1.0f;
 					*(int*) (entry + 0x10) = 0;
-					if (object->f_169 != 0) {
+					if (object->loop != 0) {
 						*(int*) (entry + 0xc) = 0;
 					}
 					else {

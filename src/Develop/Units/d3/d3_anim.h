@@ -7,17 +7,17 @@
 typedef struct D3_ANIM {
 	unsigned char pad_0[0x140]; /* +0x000 */
 	int vertex_count;           /* +0x140 */
-	int f_144;                  /* +0x144 */
+	int attachment_count;       /* +0x144 */
 	int frame_count;            /* +0x148 */
 	int reference_count;        /* +0x14c */
 	int first_frame;            /* +0x150 */
 	int last_frame;             /* +0x154 */
-	int f_158;                  /* +0x158 */
+	int last_used_tick;         /* +0x158 */
 	char* frame_data;           /* +0x15c */
 	char* next;                 /* +0x160 */
 	char* previous;             /* +0x164 */
 	char normals_calculated;    /* +0x168 */
-	char f_169;                 /* +0x169 */
+	char loop;                  /* +0x169 */
 	unsigned char pad_16a[0x2]; /* +0x16a */
 } D3_ANIM;
 #pragma pack(pop)

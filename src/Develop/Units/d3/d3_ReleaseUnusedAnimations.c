@@ -1,32 +1,33 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_anim.h"
+#include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
-#include "Develop/Units/d3/d3_animation.h"
-
 /* ADDRESS: GOLDDE 0x0042deb0 */
-char d3_ReleaseUnusedAnimations(int need, int have)
+char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
 {
-	char* p;
-	char* best;
-	unsigned int bestv;
+	char* animation;
+	char* oldest_unused;
+	unsigned int oldest_tick;
 
-	if (need < 0) {
+	if (cache_budget < 0) {
 		return 0;
 	}
-	while (have > need) {
-		best = 0;
-		bestv = (*(unsigned int*)&d3_CurrentTick);
-		for (p = d3_AnimListHead; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
-			if (*(int*) (p + 0x14c) == 0 && *(unsigned int*) (p + 0x158) <= bestv) {
-				bestv = *(unsigned int*) (p + 0x158);
-				best = p;
+	while (cached_bytes > cache_budget) {
+		oldest_unused = 0;
+		oldest_tick = (*(unsigned int*) &d3_CurrentTick);
+		for (animation = d3_AnimListHead; animation != d3_AnimListSentinel; animation = ((D3_ANIM*) animation)->next) {
+			if (((D3_ANIM*) animation)->reference_count == 0 &&
+				(unsigned int) ((D3_ANIM*) animation)->last_used_tick <= oldest_tick) {
+				oldest_tick = (unsigned int) ((D3_ANIM*) animation)->last_used_tick;
+				oldest_unused = animation;
 			}
 		}
-		if (best == 0) {
+		if (oldest_unused == 0) {
 			return 0;
 		}
-		have -= d3_GetAnimSize(best);
-		d3_ReleaseAnim(best, 1);
+		cached_bytes -= d3_GetAnimSize(oldest_unused);
+		d3_ReleaseAnim(oldest_unused, 1);
 	}
 	return 1;
 }

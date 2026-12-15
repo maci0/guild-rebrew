@@ -1403,14 +1403,17 @@ seed_params = [
 
 [records.d3_anim.field_names]
 "0x140" = "vertex_count"
+"0x144" = "attachment_count"
 "0x148" = "frame_count"
 "0x14c" = "reference_count"
 "0x150" = "first_frame"
 "0x154" = "last_frame"
+"0x158" = "last_used_tick"
 "0x15c" = "frame_data"
 "0x160" = "next"
 "0x164" = "previous"
 "0x168" = "normals_calculated"
+"0x169" = "loop"
 
 [records.d3_anim_frame]
 struct_name = "D3_ANIM_FRAME"
