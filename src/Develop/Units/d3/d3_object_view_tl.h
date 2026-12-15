@@ -201,9 +201,9 @@ typedef struct D3_OBJECT_VIEW_TL {
 		int s32;
 		unsigned char u8[4];
 	} flags2;
-	int art;       /* +0x21c */
-	int art_kopie; /* +0x220 */
-	union {        /* +0x224 */
+	int art;        /* +0x21c */
+	int scene_kind; /* +0x220 */
+	union {         /* +0x224 */
 		int s32;
 		unsigned int u32;
 	} pick_mask;

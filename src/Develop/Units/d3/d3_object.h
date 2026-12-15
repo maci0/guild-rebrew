@@ -116,7 +116,7 @@ typedef struct D3_OBJECT {
 #endif
 	int art;
 	int art_kopie;
-	int unbekannt_220;
+	int scene_kind;
 	int pick_mask;
 } D3_OBJECT;
 

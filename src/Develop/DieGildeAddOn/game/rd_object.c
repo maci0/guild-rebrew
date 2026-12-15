@@ -129,7 +129,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			object = d3_SpawnObject(kind, name);
 			kind = ((D3_OBJECT_VIEW_TL*) object)->flags2.s32;
 			((D3_OBJECT_VIEW_TL*) object)->f_204.s32 = aux_a;
-			((D3_OBJECT_VIEW_TL*) object)->art_kopie = aux_b;
+			((D3_OBJECT_VIEW_TL*) object)->scene_kind = aux_b;
 			((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
 			if (parent != 0) {
 				object[0x214] = (object[0x214] & 0xfe);
@@ -385,8 +385,8 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			d3_ReadObjectEvents(stream, object);
 		}
 		if (object != 0) {
-			if (((D3_OBJECT_VIEW_TL*) object)->flags2.s32 != 0 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 4 &&
-				((D3_OBJECT_VIEW_TL*) object)->art_kopie != 3 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 2) {
+			if (((D3_OBJECT_VIEW_TL*) object)->flags2.s32 != 0 && ((D3_OBJECT_VIEW_TL*) object)->scene_kind != 4 &&
+				((D3_OBJECT_VIEW_TL*) object)->scene_kind != 3 && ((D3_OBJECT_VIEW_TL*) object)->scene_kind != 2) {
 				((D3_OBJECT_VIEW_TL*) object)->pick_mask.s32 = 0;
 			}
 			else {

@@ -150,9 +150,9 @@ typedef struct D3_OBJECT_VIEW_GOLD {
 		int s32;
 		unsigned char u8[4];
 	} f_218;
-	int f_21c;     /* +0x21c */
-	int f_220;     /* +0x220 */
-	int pick_mask; /* +0x224 */
+	int f_21c;      /* +0x21c */
+	int scene_kind; /* +0x220 */
+	int pick_mask;  /* +0x224 */
 } D3_OBJECT_VIEW_GOLD;
 #pragma pack(pop)
 

@@ -103,7 +103,7 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 	(*(D3_OBJECT**) (model + 0x34))->flags2 |= 3;
 	(*(D3_OBJECT**) (model + 0x34))->flags0 &= ~0x80;
 #endif
-	(*(D3_OBJECT**) (model + 0x34))->unbekannt_220 = 2;
+	(*(D3_OBJECT**) (model + 0x34))->scene_kind = 2;
 	(*(D3_OBJECT**) (model + 0x34))->pick_mask = 1;
 #ifdef REBREW_GOLD
 	(*(D3_OBJECT**) (model + 0x34))->flags3 &= ~4;
