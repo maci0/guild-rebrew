@@ -21,6 +21,7 @@ void d3_RegisterSceneObjectTl(char* o);
 #define CAM_VIS_MASK 0x7f
 #endif
 
+/* ADDRESS: GOLD 0x00448910 */
 /* ADDRESS: GOLDTL 0x00444040 */
 /* ADDRESS: GOLDDE 0x0043c320 */
 void d3_CreateSceneCameras(void)

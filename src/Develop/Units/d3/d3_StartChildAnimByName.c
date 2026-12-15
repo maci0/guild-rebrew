@@ -43,6 +43,7 @@ typedef struct D3_ANIM_OBJ {
 
 void d3_UpdateObjectAnimPose(D3_ANIM_OBJ* o);
 
+/* ADDRESS: GOLD 0x0043d6c0 */
 /* ADDRESS: GOLDTL 0x0043a720 */
 /* ADDRESS: GOLDDE 0x004334e0 */
 char d3_StartChildAnimByName(D3_ANIM_OBJ* o, char* name)
