@@ -78,7 +78,7 @@ int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 		}
 		entry->f_88.f32 = -1.0f;
 	}
-	*(int*) (gm_EntitySlotTable + off + 0x54) = cmd->f_1f;
+	*(int*) (gm_EntitySlotTable + off + 0x54) = cmd->random_seed;
 	*(unsigned char*) (gm_EntitySlotTable + off + 0xc) = cmd->body.u8;
 	if (result != (char*) 0) {
 		result[0] = 1;

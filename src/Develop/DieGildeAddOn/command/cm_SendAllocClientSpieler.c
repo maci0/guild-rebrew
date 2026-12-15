@@ -27,7 +27,7 @@ int cm_SendAllocClientSpieler(
 	buf_record->father_id = fatherId;
 	buf_record->look.s16 = look;
 	buf_record->face = face;
-	buf_record->f_1f = seed;
+	buf_record->random_seed = seed;
 	buf_record->hair = hair;
 	buf_record->body.c = body;
 	strncpy(buf + 0x25, name, 0x10);

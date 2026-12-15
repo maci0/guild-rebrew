@@ -2520,5 +2520,6 @@ seed_params = ["cm_ExAllocClientSpieler:0"]
 "0x18" = "father_id"
 "0x1c" = "look"
 "0x1e" = "face"
+"0x1f" = "random_seed"
 "0x23" = "hair"
 "0x24" = "body"

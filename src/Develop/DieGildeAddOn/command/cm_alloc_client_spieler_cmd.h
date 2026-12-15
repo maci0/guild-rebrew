@@ -14,10 +14,10 @@ typedef struct CM_ALLOC_CLIENT_SPIELER_CMD {
 		short s16;
 		unsigned short u16;
 	} look;
-	char face; /* +0x01e */
-	int f_1f;  /* +0x01f */
-	char hair; /* +0x023 */
-	union {    /* +0x024 */
+	char face;       /* +0x01e */
+	int random_seed; /* +0x01f */
+	char hair;       /* +0x023 */
+	union {          /* +0x024 */
 		char c;
 		unsigned char u8;
 	} body;
