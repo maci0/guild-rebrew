@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x3d6 */
 typedef struct {
 	char pad0[0x3d5];

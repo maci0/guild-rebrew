@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x114 */
 typedef struct {
 	int id;

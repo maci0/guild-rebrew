@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int vfs_ReadData(char* buf, int size, int count, char* stream);

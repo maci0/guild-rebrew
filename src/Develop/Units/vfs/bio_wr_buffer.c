@@ -1,5 +1,3 @@
-
-
 void vfs_WriteInt(int, int);
 void vfs_fwrite(int, int, int, int);
 

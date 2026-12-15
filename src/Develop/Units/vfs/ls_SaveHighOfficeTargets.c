@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned int vfs_fwrite(void*, int, int, void*);

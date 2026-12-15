@@ -1,6 +1,3 @@
-
-
-
 extern unsigned short* lpObjekteINST;
 
 unsigned int vfs_fwrite(void* p, int size, int n, void* file);

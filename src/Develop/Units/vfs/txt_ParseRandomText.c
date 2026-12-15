@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_random_text_tag[];
 extern char str_txt_ParseRandomText_Syntax_error[];

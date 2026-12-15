@@ -1,5 +1,3 @@
-
-
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDDE 0x00443de0 */

@@ -1,5 +1,3 @@
-
-
 char* vfs_ReadCString(void* stream, char* text);
 
 /* ADDRESS: GOLDDE 0x00443d80 */

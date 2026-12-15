@@ -1,6 +1,3 @@
-
-
-
 extern int gm_WeatherWave;
 
 unsigned int vfs_fwrite(void*, int, int, int);
