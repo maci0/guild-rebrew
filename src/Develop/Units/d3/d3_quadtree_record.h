@@ -5,12 +5,12 @@
 #pragma pack(push, 1)
 /* SIZE 0x48 */
 typedef struct D3_QUADTREE_RECORD {
-    unsigned char pad_0[0x30]; /* +0x000 */
-    int f_30; /* +0x030 */
-    int f_34; /* +0x034 */
-    int f_38; /* +0x038 */
-    unsigned char pad_3c[0x8]; /* +0x03c */
-    int f_44; /* +0x044 */
+	unsigned char pad_0[0x30]; /* +0x000 */
+	int object_count;          /* +0x030 */
+	int split_limit;           /* +0x034 */
+	int max_depth;             /* +0x038 */
+	unsigned char pad_3c[0x8]; /* +0x03c */
+	int scene_object_mask;     /* +0x044 */
 } D3_QUADTREE_RECORD;
 #pragma pack(pop)
 

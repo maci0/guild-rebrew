@@ -1,8 +1,8 @@
 /* SIZE 0x8 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Units/d3/d3_quadtree_record.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_quadtree_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
@@ -20,12 +20,12 @@ char* d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
 	Link* l;
 
 	ctx = m_PoolAlloc(d3_QuadtreeNodePool, 0x48, 0x40);
-	((D3_QUADTREE_RECORD*) ctx)->f_44 = mask;
-	((D3_QUADTREE_RECORD*) ctx)->f_34 = split_limit;
-	((D3_QUADTREE_RECORD*) ctx)->f_38 = max_depth;
+	((D3_QUADTREE_RECORD*) ctx)->scene_object_mask = mask;
+	((D3_QUADTREE_RECORD*) ctx)->split_limit = split_limit;
+	((D3_QUADTREE_RECORD*) ctx)->max_depth = max_depth;
 	d3_VisitSceneObjects(d3_ActiveScene, node, mask, d3_CollectActiveMeshObjects, ctx);
 	d3_SplitQuadtreeNode((unsigned int*) ctx, split_limit, 1, max_depth);
-	if (((D3_QUADTREE_RECORD*) ctx)->f_30 == 0) {
+	if (((D3_QUADTREE_RECORD*) ctx)->object_count == 0) {
 		m_pool_free(d3_QuadtreeNodePool, ctx);
 		return 0;
 	}

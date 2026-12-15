@@ -16,7 +16,7 @@ char d3_CollectActiveMeshObjects(char* e, char* ctx)
 
 	d = *(char**) (e + 0x1ec);
 	if (d != 0 && *(int*) (d + 0x40c) != 0 && (e[0x217] & 1) != 0) {
-		(((D3_QUADTREE_RECORD*) ctx)->f_30)++;
+		(((D3_QUADTREE_RECORD*) ctx)->object_count)++;
 		n = m_PoolAlloc(d3_QuadtreeLinkPool, 8, 0x80);
 		n->e = e;
 		if (*(D3_MESH_LINK**) (ctx + 0x40) != 0) {

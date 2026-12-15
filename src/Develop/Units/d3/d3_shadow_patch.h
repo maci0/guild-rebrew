@@ -6,38 +6,38 @@
 #pragma pack(push, 1)
 /* SIZE 0x9c */
 typedef struct D3_SHADOW_PATCH {
-    char *f0; /* +0x000 */
-    unsigned long f4; /* +0x004 */
-    unsigned char *f8; /* +0x008 */
-    unsigned char pad_c[0x4]; /* +0x00c */
-    int f10; /* +0x010 */
-    int f14; /* +0x014 */
-    int f18; /* +0x018 */
-    unsigned char pad_1c[0x30]; /* +0x01c */
-    float f_4c; /* +0x04c */
-    float f_50; /* +0x050 */
-    float f_54; /* +0x054 */
-    float f_58; /* +0x058 */
-    float f_5c; /* +0x05c */
-    int f_60; /* +0x060 */
-    int f_64; /* +0x064 */
-    int f_68; /* +0x068 */
-    int f_6c; /* +0x06c */
-    unsigned char pad_70[0x10]; /* +0x070 */
-    void *f_80; /* +0x080 */
-    void *f_84; /* +0x084 */
-    int f_88; /* +0x088 */
-    int f_8c; /* +0x08c */
-    union { /* +0x090 */
-        int s32;
-        unsigned int u32;
-    } f_90;
-    union { /* +0x094 */
-        int s32;
-        unsigned int u32;
-    } f_94;
-    char f98; /* +0x098 */
-    unsigned char pad_99[0x3]; /* +0x099 */
+	char* f0;                   /* +0x000 */
+	unsigned long packed_color; /* +0x004 */
+	unsigned char* f8;          /* +0x008 */
+	unsigned char pad_c[0x4];   /* +0x00c */
+	int f10;                    /* +0x010 */
+	int f14;                    /* +0x014 */
+	int f18;                    /* +0x018 */
+	unsigned char pad_1c[0x30]; /* +0x01c */
+	float quad_x0;              /* +0x04c */
+	float quad_x1;              /* +0x050 */
+	float quad_z1;              /* +0x054 */
+	float quad_z0;              /* +0x058 */
+	float quad_y;               /* +0x05c */
+	int grid_x0;                /* +0x060 */
+	int grid_x1;                /* +0x064 */
+	int grid_z0;                /* +0x068 */
+	int grid_z1;                /* +0x06c */
+	unsigned char pad_70[0x10]; /* +0x070 */
+	void* vertex_buffer;        /* +0x080 */
+	void* index_buffer;         /* +0x084 */
+	int vertex_capacity;        /* +0x088 */
+	int triangle_capacity;      /* +0x08c */
+	union {                     /* +0x090 */
+		int s32;
+		unsigned int u32;
+	} triangle_count;
+	union { /* +0x094 */
+		int s32;
+		unsigned int u32;
+	} vertex_count;
+	char f98;                  /* +0x098 */
+	unsigned char pad_99[0x3]; /* +0x099 */
 } D3_SHADOW_PATCH;
 #pragma pack(pop)
 

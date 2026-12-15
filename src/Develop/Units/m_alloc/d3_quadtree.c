@@ -26,7 +26,7 @@ char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 			d3_CollectActiveMeshObjects(l->e, ctx);
 		}
 	}
-	if (((D3_QUADTREE_RECORD*) ctx)->f_30 == 0) {
+	if (((D3_QUADTREE_RECORD*) ctx)->object_count == 0) {
 		m_pool_free(d3_QuadtreeNodePool, ctx);
 		return 0;
 	}
