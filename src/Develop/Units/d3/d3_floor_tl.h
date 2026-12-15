@@ -23,11 +23,12 @@ typedef struct D3_FLOOR_TL {
 		int s32;
 		void* vp;
 	} f_18;
-	int f_1c;                   /* +0x01c */
-	int f_20;                   /* +0x020 */
-	int f_24;                   /* +0x024 */
-	unsigned char pad_28[0x28]; /* +0x028 */
-	union {                     /* +0x050 */
+	int f_1c;                  /* +0x01c */
+	int f_20;                  /* +0x020 */
+	int f_24;                  /* +0x024 */
+	unsigned char pad_28[0x8]; /* +0x028 */
+	int textureHandles[8];     /* +0x030 */
+	union {                    /* +0x050 */
 		float f32;
 		int s32;
 	} floorOriginX;

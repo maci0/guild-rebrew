@@ -1247,6 +1247,7 @@ seed_params = [
 "0x8035" = "waterRegionCount"
 
 [records.d3_floor_tl.byte_span_names]
+"0x30" = "textureHandles"
 "0x7e24" = "textureNames"
 
 
