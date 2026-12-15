@@ -38,9 +38,9 @@ void he_RunResourceSuchen(char* obj)
 	int n;
 	int total;
 
-	switch (((HE_ACTION_RECORD*) obj)->f_70) {
+	switch (((HE_ACTION_RECORD*) obj)->action_state) {
 	case 0:
-		((HE_ACTION_RECORD*) obj)->f_70 = ((HE_ACTION_RECORD*) obj)->f_70 + 1;
+		((HE_ACTION_RECORD*) obj)->action_state = ((HE_ACTION_RECORD*) obj)->action_state + 1;
 		return;
 	case 1:
 		if (((HE_ACTION_RECORD*) obj)->f_14 != 0 || ((HE_ACTION_RECORD*) obj)->f_18 != 0) {
@@ -49,7 +49,7 @@ void he_RunResourceSuchen(char* obj)
 			}
 			gm_ResolveEntityById((void**) &ref1, 0, 0, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 			if (ref1 == 0) {
-				((HE_ACTION_RECORD*) obj)->f_70 = -1;
+				((HE_ACTION_RECORD*) obj)->action_state = -1;
 				return;
 			}
 			gm_ResolveEntityById(0, (void**) &ref2, 0, ((HE_ACTION_RECORD*) obj)->f_b0);

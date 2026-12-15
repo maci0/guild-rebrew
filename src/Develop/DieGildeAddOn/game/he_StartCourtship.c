@@ -21,7 +21,7 @@ void he_StartCourtship(char* e)
 	ENTITY_SLOT* b;
 	HE_ACTION_RECORD* f;
 
-	((HE_ACTION_RECORD*) e)->f_70 = 0;
+	((HE_ACTION_RECORD*) e)->action_state = 0;
 	if ((e[0x78] & 2) == 0) {
 		return;
 	}
@@ -59,7 +59,7 @@ void he_StartCourtship(char* e)
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
 	((HE_ACTION_RECORD*) e)->f_58 = 0;
-	((HE_ACTION_RECORD*) e)->f_70 = 0;
+	((HE_ACTION_RECORD*) e)->action_state = 0;
 	e[0xb8] = 0;
 	((HE_ACTION_RECORD*) e)->f_56.s16 = 8;
 	e[0xb9] = gm_CalcWerbungSteps(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);

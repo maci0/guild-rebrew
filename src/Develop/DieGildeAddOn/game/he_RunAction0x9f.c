@@ -6,7 +6,7 @@ int he_RunAction0x9f(int* event)
 {
 	int state;
 
-	state = ((HE_ACTION_RECORD*) event)->f_70;
+	state = ((HE_ACTION_RECORD*) event)->action_state;
 	if (state == -1 || state == -2) {
 		return he_FreeAction(event);
 	}

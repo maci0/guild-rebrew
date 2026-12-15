@@ -2,16 +2,16 @@
 
 /* SIZE 0x7c */
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Req {
 	int id;
 	int x4;
 	char pad8[0x74];
 } Req;
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char str_NACHRICHTEN_HS_53[];
 
@@ -22,7 +22,6 @@ typedef struct Ent {
 	char pad8[0x21c - 8];
 } Ent;
 /* SIZE 0x21c */
-
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int count, ...);
 int gm_CheckEntityType(unsigned char* e);
@@ -48,32 +47,48 @@ void he_RunSellGebaeudeObjekt(char* o)
 	char buf[0x400];
 
 	kind = 0x606;
-	switch (((HE_ACTION_RECORD*) o)->f_70) {
+	switch (((HE_ACTION_RECORD*) o)->action_state) {
 	case 0:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
-			cm_SendSellObjekt(e->entity_id.s32, -1, *(unsigned short*) (o + 0xb0), 1, (*(char*)&gm_ActiveTownIndex), 0);
+			cm_SendSellObjekt(
+				e->entity_id.s32,
+				-1,
+				*(unsigned short*) (o + 0xb0),
+				1,
+				(*(char*) &gm_ActiveTownIndex),
+				0
+			);
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 0, 0x80);
 		}
-		(((HE_ACTION_RECORD*) o)->f_70)++;
+		(((HE_ACTION_RECORD*) o)->action_state)++;
 		break;
 	case 1:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
 			p = gm_QueryEntities(e->f_5d.s32, 1, 0, *(unsigned short*) (o + 0xb0));
 			if (p != 0) {
-				race = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[e->type.u8];
+				race = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8];
 				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xb0) * 2 + 0x9a8);
-				if ((((BUILDING_PROTOTYPE*)race)->category) != 6) {
-					q = gm_FindBuildingOwner((unsigned char *) e);
+				if ((((BUILDING_PROTOTYPE*) race)->category) != 6) {
+					q = gm_FindBuildingOwner((unsigned char*) e);
 					if (q != 0 && q[2] == 1 && (q[0x1b4] & 1)) {
 						kind = 0x60b;
 					}
 				}
-				he_MessageBoxQuickjump(((Ent*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle, ((Ent*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle, buf, 0, kind, e->entity_id.s32,
-					p->entity_id.s32, 0, str_NACHRICHTEN_HS_53);
+				he_MessageBoxQuickjump(
+					((Ent*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle,
+					((Ent*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle,
+					buf,
+					0,
+					kind,
+					e->entity_id.s32,
+					p->entity_id.s32,
+					0,
+					str_NACHRICHTEN_HS_53
+				);
 			}
-			if (gm_CheckEntityType((unsigned char *) e)) {
+			if (gm_CheckEntityType((unsigned char*) e)) {
 				Req m;
 
 				p = gm_QueryEntities(e->f_5d.s32, 1, 4, 2);

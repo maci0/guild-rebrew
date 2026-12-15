@@ -1,9 +1,8 @@
-#include "Develop/client_types.h"
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern int gm_GameTime;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
@@ -28,11 +27,11 @@ void he_RunGebaeudeReparieren(int a)
 	int id;
 	int ofs;
 
-	if (((HE_ACTION_RECORD*) a)->f_70 < -2) {
+	if (((HE_ACTION_RECORD*) a)->action_state < -2) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) a)->f_70 >= 0) {
-		if (((HE_ACTION_RECORD*) a)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) a)->action_state >= 0) {
+		if (((HE_ACTION_RECORD*) a)->action_state != 0) {
 			return;
 		}
 		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a)->f_ac.s32);
@@ -59,10 +58,20 @@ void he_RunGebaeudeReparieren(int a)
 		if (((HE_ACTION_RECORD*) a)->house != 0xffff) {
 			ofs = ((HE_ACTION_RECORD*) a)->house * 0x21c;
 			if (*(gm_EntitySlotTable + ofs + 2) == 6 || *(gm_EntitySlotTable + ofs + 2) == 7) {
-				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + ofs + 4), -1, buf, 0, id, r->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_68");
+				he_MessageBoxQuickjump(
+					*(int*) (gm_EntitySlotTable + ofs + 4),
+					-1,
+					buf,
+					0,
+					id,
+					r->entity_id.s32,
+					-1,
+					0,
+					"_NACHRICHTEN_HS_68"
+				);
 			}
 		}
-		((HE_ACTION_RECORD*) a)->f_70 = -1;
+		((HE_ACTION_RECORD*) a)->action_state = -1;
 		return;
 	}
 	r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a)->f_ac.s32);

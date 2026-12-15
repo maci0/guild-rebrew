@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -24,8 +23,8 @@ struct good {
 };
 #pragma pack()
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
@@ -47,37 +46,47 @@ void he_UpdateGebAbreissen(char* e)
 	BUILDING_RECORD* t;
 	int i;
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		t = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (t == 0) {
 			return;
 		}
 		for (i = 0; i < 768; i++) {
-			if (((struct house*)gm_EntitySlotTable)[i].owner == (char*) t) {
-				if (((struct house*)gm_EntitySlotTable)[i].busy != 0) {
-					cm_RequestCancelEntityEvent(((struct house*)gm_EntitySlotTable)[i].handle);
+			if (((struct house*) gm_EntitySlotTable)[i].owner == (char*) t) {
+				if (((struct house*) gm_EntitySlotTable)[i].busy != 0) {
+					cm_RequestCancelEntityEvent(((struct house*) gm_EntitySlotTable)[i].handle);
 				}
-				if (gm_FindFallbackPublicBuilding(&((struct house*)gm_EntitySlotTable)[i], &a, &b) != 0) {
+				if (gm_FindFallbackPublicBuilding(&((struct house*) gm_EntitySlotTable)[i], &a, &b) != 0) {
 					if (b != -1) {
-						ch_StartMovement(((struct house*)gm_EntitySlotTable)[i].handle, a, b, 0, 0, "GebAbreissen");
-					} else {
-						ch_StartMovement(((struct house*)gm_EntitySlotTable)[i].handle, a, -1, 0, 1, "GebAbreissen");
+						ch_StartMovement(((struct house*) gm_EntitySlotTable)[i].handle, a, b, 0, 0, "GebAbreissen");
+					}
+					else {
+						ch_StartMovement(((struct house*) gm_EntitySlotTable)[i].handle, a, -1, 0, 1, "GebAbreissen");
 					}
 				}
 			}
 		}
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 5, 0);
-		((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
+		((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 		return;
 	case 1:
 		t = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
-		if (t != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[t->type.u8].category != 0xf) {
+		if (t != 0 && ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[t->type.u8].category != 0xf) {
 			for (i = 0; i < 768; i++) {
-				if ((((struct house*)gm_EntitySlotTable)[i].type == 6 || ((struct house*)gm_EntitySlotTable)[i].type == 7) && ((struct house*)gm_EntitySlotTable)[i].id != t->slot_index.u16) {
+				if ((((struct house*) gm_EntitySlotTable)[i].type == 6 ||
+					 ((struct house*) gm_EntitySlotTable)[i].type == 7) &&
+					((struct house*) gm_EntitySlotTable)[i].id != t->slot_index.u16) {
 					io_FormatTextBuffer(buf, 0x1c52, t->slot_index.u16, t);
-					he_PostEntityMessage(((struct house*)gm_EntitySlotTable)[i].handle, -1, buf, 0, 0x5ed, "_NACHRICHTEN_HS_67");
+					he_PostEntityMessage(
+						((struct house*) gm_EntitySlotTable)[i].handle,
+						-1,
+						buf,
+						0,
+						0x5ed,
+						"_NACHRICHTEN_HS_67"
+					);
 				}
 			}
 			cm_RequestDestroyBuilding(t->entity_id.s32);

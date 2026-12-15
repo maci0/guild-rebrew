@@ -1,6 +1,6 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -38,7 +38,7 @@ void he_InitEvent0a1(char* u)
 			((HE_ACTION_RECORD*) u)->f_b4.s32 = 0xf0;
 			((HE_ACTION_RECORD*) u)->f_bc = 0;
 			((HE_ACTION_RECORD*) u)->f_d0.s32 = -1;
-			((HE_ACTION_RECORD*) u)->f_70 = 0;
+			((HE_ACTION_RECORD*) u)->action_state = 0;
 			return;
 		}
 	}

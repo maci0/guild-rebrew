@@ -138,7 +138,7 @@ void gm_HandleHausbau(char* a0)
 		return;
 	}
 	((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
-	v8 = ((HE_ACTION_RECORD*) buildAction)->f_70 + 2;
+	v8 = ((HE_ACTION_RECORD*) buildAction)->action_state + 2;
 	switch (v8) {
 	case 2:
 		if (gm_CompareGameTime((void*) (buildAction + 0x52), (void*) &gm_GameTime) > 0 ||
@@ -170,7 +170,7 @@ void gm_HandleHausbau(char* a0)
 				gm_DebitCityTreasury(((HE_ACTION_RECORD*) buildAction)->f_b4.s32);
 		}
 		((HE_ACTION_RECORD*) buildAction)->f_84 =
-			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 3:
@@ -186,7 +186,7 @@ void gm_HandleHausbau(char* a0)
 			return;
 		}
 		((HE_ACTION_RECORD*) buildAction)->f_84 =
-			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 4:
@@ -201,7 +201,7 @@ void gm_HandleHausbau(char* a0)
 		);
 		((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = v13;
 		((HE_ACTION_RECORD*) buildAction)->f_84 =
-			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 5:
@@ -225,14 +225,14 @@ void gm_HandleHausbau(char* a0)
 			return;
 		}
 		((HE_ACTION_RECORD*) buildAction)->f_84 =
-			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
 
 	case 6:
 		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
 		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!v15) {
-			((HE_ACTION_RECORD*) buildAction)->f_70 = -1;
+			((HE_ACTION_RECORD*) buildAction)->action_state = -1;
 			return;
 		}
 		v8 = he_CreateGebaeudeSceneModel(
@@ -261,7 +261,7 @@ void gm_HandleHausbau(char* a0)
 		}
 		((HE_ACTION_RECORD*) buildAction)->f_c8.s32 = 0;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 1, 0);
-		((HE_ACTION_RECORD*) buildAction)->f_70 = ((HE_ACTION_RECORD*) buildAction)->f_70 + 1;
+		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
 		return;
 
 	case 7:
@@ -319,7 +319,7 @@ void gm_HandleHausbau(char* a0)
 		}
 		*(pos14_7f4c00*) (buildAction + 0x52) = gm_GameTime;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
-		((HE_ACTION_RECORD*) buildAction)->f_70 = ((HE_ACTION_RECORD*) buildAction)->f_70 + 1;
+		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
 		d3_SelectSceneContext(savedContext, 1);
 		return;
 
@@ -350,7 +350,7 @@ void gm_HandleHausbau(char* a0)
 		*(pos14_7f4c00*) (buildAction + 0x60) = gm_GameTime;
 		*(pos14_7f4c00*) (buildAction + 0x52) = gm_GameTime;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
-		((HE_ACTION_RECORD*) buildAction)->f_70 = ((HE_ACTION_RECORD*) buildAction)->f_70 + 1;
+		((HE_ACTION_RECORD*) buildAction)->action_state = ((HE_ACTION_RECORD*) buildAction)->action_state + 1;
 		((HE_ACTION_RECORD*) buildAction)->f_b4.s32 = 0;
 		d3_SelectSceneContext(savedContext, 1);
 		return;
@@ -384,8 +384,9 @@ void gm_HandleHausbau(char* a0)
 					v17[2] = v17[2] - *(float*) (v20 + 8);
 					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 					if (v29 < v21 &&
-						(v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)
-						) != 0) {
+						(v24 =
+							 d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)) !=
+							0) {
 						v13 = v24;
 						v21 = v29;
 					}

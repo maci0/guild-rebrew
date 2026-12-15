@@ -25,9 +25,8 @@ typedef struct {
 } Player;
 /* SIZE 0x21c */
 
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -55,12 +54,17 @@ void RunSimUnfall(char* s)
 	float y;
 	Player* p;
 
-	if (((HE_ACTION_RECORD*) s)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) s)->action_state == -2) {
 		he_FreeAction(s);
 		return;
 	}
-	io_FormatTextBuffer(buf, "-------> RunSimUnfall: calculating at <Day = %i Time = %i.2:%i.2>", ((Clock*) &gm_GameTime)->day,
-		((Clock*) &gm_GameTime)->hour, ((Clock*) &gm_GameTime)->minute);
+	io_FormatTextBuffer(
+		buf,
+		"-------> RunSimUnfall: calculating at <Day = %i Time = %i.2:%i.2>",
+		((Clock*) &gm_GameTime)->day,
+		((Clock*) &gm_GameTime)->hour,
+		((Clock*) &gm_GameTime)->minute
+	);
 	if (((HE_ACTION_RECORD*) s)->f_b0 == 0) {
 		steps[0] = 1;
 		steps[1] = 3;
@@ -81,21 +85,29 @@ void RunSimUnfall(char* s)
 		((HE_ACTION_RECORD*) s)->f_b0 = steps[gm_RandomMod(16)];
 		((HE_ACTION_RECORD*) s)->f_ac.s32 = gm_RandomMod(0x300);
 	}
-	if (((HE_ACTION_RECORD*) s)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) s)->action_state != 0) {
 		return;
 	}
 	idx = ((HE_ACTION_RECORD*) s)->f_ac.s32;
 	count = 12;
 	do {
 		p = &((Player*) gm_EntitySlotTable)[idx];
-		if (he_IsEntityEligibleForAccident(p) != 0 && ((Player*) gm_EntitySlotTable)[idx].home->x27 != 0xffff) {
+		if (he_IsEntityEligibleForAccident((unsigned short*) p) != 0 &&
+			((Player*) gm_EntitySlotTable)[idx].home->x27 != 0xffff) {
 			f = gm_RandomFloat01() * 100.0f;
 			r = gm_GetBuildingTechEffect(((Player*) gm_EntitySlotTable)[idx].home, 2, 1);
 			x = r * 0.0125f;
 			if (25.0f - 20.0f * x > f) {
 				y = MINV(MAXV(2.0f - x, 0.0f), 2.0f);
 				f = gm_ApplyEntityHealthDelta(idx, -50 - gm_RandomMod((y * 255.0f + 1.0f)));
-				he_HandleAccidentOutcome(s, p, &((Player*) gm_EntitySlotTable)[((Player*) gm_EntitySlotTable)[idx].home->x27], ((Player*) gm_EntitySlotTable)[idx].home, f, 0);
+				he_HandleAccidentOutcome(
+					s,
+					p,
+					&((Player*) gm_EntitySlotTable)[((Player*) gm_EntitySlotTable)[idx].home->x27],
+					((Player*) gm_EntitySlotTable)[idx].home,
+					f,
+					0
+				);
 			}
 		}
 		idx = (((HE_ACTION_RECORD*) s)->f_b0 + idx) % 0x300;

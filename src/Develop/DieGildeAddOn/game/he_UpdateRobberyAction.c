@@ -1,12 +1,11 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern char str_Streife[8];
 extern char str_GOTO_START_i[15];
 extern char str_GOTO_TARGET_i[16];
@@ -51,12 +50,12 @@ void he_UpdateRobberyAction(char* action)
 	int kind;
 	int dmg;
 
-	if (((HE_ACTION_RECORD*) action)->f_70 == -1) {
+	if (((HE_ACTION_RECORD*) action)->action_state == -1) {
 		he_FreeAction(action);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4) {
-		if (((HE_ACTION_RECORD*) action)->f_70 != -2) {
+		if (((HE_ACTION_RECORD*) action)->action_state != -2) {
 			return;
 		}
 		he_FreeAction(action);
@@ -77,14 +76,14 @@ void he_UpdateRobberyAction(char* action)
 		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) action)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) action)->action_state == -2) {
 		flags = 1;
-		((HE_ACTION_RECORD*) action)->f_70 = 1;
+		((HE_ACTION_RECORD*) action)->action_state = 1;
 	}
 	if (((HE_ACTION_RECORD*) action)->f_d4 != -1) {
-		((HE_ACTION_RECORD*) action)->f_70 = 0x400;
+		((HE_ACTION_RECORD*) action)->action_state = 0x400;
 	}
-	idx = ((HE_ACTION_RECORD*) action)->f_70;
+	idx = ((HE_ACTION_RECORD*) action)->action_state;
 	switch (idx) {
 	case 1:
 		ent = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
@@ -99,20 +98,25 @@ void he_UpdateRobberyAction(char* action)
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
 				if (actor != 0 && actor->f_184.s32 != 0) {
-					base = ((float) actor->slot_name.u8[2] * 0.023809524f
-					    + 1.0f);
+					base = ((float) actor->slot_name.u8[2] * 0.023809524f + 1.0f);
 					kind = (gm_RandomMod(4) & 0xffff) + 3;
 					while (kind > 0) {
-						damage += (gm_RandomMod((base + 1) * base)
-						    & 0xffff) + base * 2;
+						damage += (gm_RandomMod((base + 1) * base) & 0xffff) + base * 2;
 						kind--;
 					}
 					hits++;
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
-					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, targetSlot->entity_id.s32,
-					    0, 0, str_Streife);
+					ch_StartMovement(
+						*(int*) memberPtr,
+						ent->entity_id.s32,
+						targetSlot->entity_id.s32,
+						0,
+						0,
+						str_Streife
+					);
 					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
-				} else {
+				}
+				else {
 					*(int*) memberPtr = -1;
 				}
 			}
@@ -125,10 +129,23 @@ void he_UpdateRobberyAction(char* action)
 		if (hits != 0) {
 			dmg = gm_ConvertUnitsToAmount(damage, gm_ActiveTownIndex);
 			io_FormatTextBuffer(buf, 0x1a6a, dmg);
-			he_MessageBoxQuickjump(*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) action)->house * 0x21c),
-			    -1, buf, 0, 0x5ec, ent->entity_id.s32, -1, 0, 0);
-			cm_RequestMoveCredits(*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) action)->house * 0x21c),
-			    -1, gm_ActiveTownIndex, dmg);
+			he_MessageBoxQuickjump(
+				*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) action)->house * 0x21c),
+				-1,
+				buf,
+				0,
+				0x5ec,
+				ent->entity_id.s32,
+				-1,
+				0,
+				0
+			);
+			cm_RequestMoveCredits(
+				*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) action)->house * 0x21c),
+				-1,
+				gm_ActiveTownIndex,
+				dmg
+			);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
@@ -138,7 +155,7 @@ void he_UpdateRobberyAction(char* action)
 	case 0:
 		ent = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (ent == 0) {
-ent0:
+		ent0:
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 1, 0);
 			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
@@ -151,9 +168,9 @@ ent0:
 				if (actor != 0 && actor->f_184.s32 != 0) {
 					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
-					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1,
-					    str_Streife);
-				} else {
+					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, str_Streife);
+				}
+				else {
 					*(int*) memberPtr = -1;
 				}
 			}
@@ -170,8 +187,7 @@ ent0:
 		do {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && actor->f_184.s32 != 0
-				    && *(int*) (actor->f_184.s32 + 0x128) != 0) {
+				if (actor != 0 && actor->f_184.s32 != 0 && *(int*) (actor->f_184.s32 + 0x128) != 0) {
 					return;
 				}
 			}
@@ -188,8 +204,7 @@ ent0:
 		do {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && actor->f_184.s32 != 0
-				    && *(int*) (actor->f_184.s32 + 0x128) != 0) {
+				if (actor != 0 && actor->f_184.s32 != 0 && *(int*) (actor->f_184.s32 + 0x128) != 0) {
 					gm_AddTime(action + 0x52, 0, 4, 0);
 					((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(0x400, action);
 					return;
@@ -225,20 +240,18 @@ ent0:
 				if (*(int*) memberPtr != -1) {
 					actor = gm_LookupEntityRecordById(*(int*) memberPtr);
 					if (actor != 0 && actor->f_184.s32 != 0) {
-						char gest[3][0x20] = {
-							"gestik/kopf_kratzen",
-							"gestik/durch_haar_fahr",
-							"gestik/kinn_kratzen"
-						};
+						char gest[3][0x20] = {"gestik/kopf_kratzen", "gestik/durch_haar_fahr", "gestik/kinn_kratzen"};
 
 						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 						cm_SendCancelCharacterActions(*(int*) memberPtr);
-						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32,
-						    -1, 0, 1, str_Streife);
-						cm_RequestPlayAnimation(*(int*) memberPtr,
-						    gest[gm_RandomMod(3) & 0xffff],
-						    (gm_RandomMod(2) & 0xffff) + 1);
-					} else {
+						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, str_Streife);
+						cm_RequestPlayAnimation(
+							*(int*) memberPtr,
+							gest[gm_RandomMod(3) & 0xffff],
+							(gm_RandomMod(2) & 0xffff) + 1
+						);
+					}
+					else {
 						*(int*) memberPtr = -1;
 					}
 				}

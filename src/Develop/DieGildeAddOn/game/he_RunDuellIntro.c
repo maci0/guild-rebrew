@@ -1,5 +1,5 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 #if defined(REBREW_GOLD)
 extern char gm_InWorldHud;
 #endif
@@ -44,7 +44,9 @@ void gm_AddTime(char*, int, int, int);
 int d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
 void cm_SendSetHE(int, void*);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLD) /* Gold twin GOLD 0x547680: D2_CONTROL stride 0x2ec, offsets 0x4c/0x1c0/0x2e8 at 0x54784e..0x547898 */
+#if defined(                                                                                                           \
+	REBREW_GOLD                                                                                                        \
+) /* Gold twin GOLD 0x547680: D2_CONTROL stride 0x2ec, offsets 0x4c/0x1c0/0x2e8 at 0x54784e..0x547898 */
 typedef struct {
 	unsigned char pad_000[0x4c];
 	int value_05c;
@@ -78,7 +80,7 @@ void he_RunDuellIntro(char* o)
 		v6 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_b0);
 		v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_ac.s32);
 	}
-	state = ((HE_ACTION_RECORD*) o)->f_70;
+	state = ((HE_ACTION_RECORD*) o)->action_state;
 	if (state != -1 && state != -2 && entity != 0 && v6 != 0 && v4 != 0) {
 		switch (state) {
 		case 1:
@@ -96,7 +98,8 @@ void he_RunDuellIntro(char* o)
 			}
 			if (d2_DialogButtonAction == DUELL_ACCEPT_BUTTON) {
 				he_AcceptDuell(entity, v4, v6);
-			} else if (d2_DialogButtonAction == 1) {
+			}
+			else if (d2_DialogButtonAction == 1) {
 				he_DeclineDuell(entity, v4, (unsigned char*) v6);
 			}
 			d2_CloseActionPopup(o);
@@ -119,20 +122,25 @@ void he_RunDuellIntro(char* o)
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].associated_object = s.e;
 				}
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 3);
-				io_AppendText((char*) (0x1d6b), (int) ((HE_ACTION_RECORD*) entity)->f_b4.u16,
-				    (int) ((ENTITY_SLOT*) v4)->entity_index.u16, (int) *(unsigned short*) (entity + 0xb6),
-				    (int) ((ENTITY_SLOT*) v4)->entity_index.u16);
+				io_AppendText(
+					(char*) (0x1d6b),
+					(int) ((HE_ACTION_RECORD*) entity)->f_b4.u16,
+					(int) ((ENTITY_SLOT*) v4)->entity_index.u16,
+					(int) *(unsigned short*) (entity + 0xb6),
+					(int) ((ENTITY_SLOT*) v4)->entity_index.u16
+				);
 				*(pos14_7f4c00*) (o + 0x44) = gm_GameTime;
 				*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 				gm_AddTime(o + 0x52, 2, 0, 0);
-				(((HE_ACTION_RECORD*) o)->f_70)++;
+				(((HE_ACTION_RECORD*) o)->action_state)++;
 				return;
 			}
 			break;
 		default:
 			return;
 		}
-	} else {
+	}
+	else {
 		if (*(int*) (o + 0x74) != 0) {
 			d2_CloseActionPopup(o);
 		}

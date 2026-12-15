@@ -89,7 +89,7 @@ void he_RunDailyRoutine(char* action)
 
 	v18 = 0;
 	hour = gm_GetSeason((int*) &gm_GameTime);
-	switch (((HE_ACTION_RECORD*) action)->f_70) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		for (idx = 0, p = (char*) (DAILY_7F4E0C - 0x18); (int) p < ADDR_85A20C - 0x18; p += 0x21c, idx += 1) {
 			if (1 <= v18) {
@@ -166,7 +166,7 @@ void he_RunDailyRoutine(char* action)
 			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
 			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
 			sim_SetSyncParams((int*) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
-			((HE_ACTION_RECORD*) action)->f_70 = 1;
+			((HE_ACTION_RECORD*) action)->action_state = 1;
 			((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		}
 		return;

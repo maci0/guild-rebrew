@@ -1,18 +1,21 @@
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Dark corner dialog ("Dunkle Ecke"). Resolves the current target, offers
  * the neighbouring entities as the next target and books the skill checks
  * that decide whether the corner stays dark. */
 
-#include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int gm_RandomSearchSteps[];
 extern char* cm_PacketDeltaBase;
 extern char str_empty[];
-typedef struct BuildingRow557460 { unsigned char kind; char fields[0x24c]; } BuildingRow557460;
+typedef struct BuildingRow557460 {
+	unsigned char kind;
+	char fields[0x24c];
+} BuildingRow557460;
 
 int cm_GetCommandStatus(int h);
 int* cm_GetCommandResult(int h);
@@ -43,7 +46,7 @@ void he_RunDunkleEcke(char* dlg)
 	BUILDING_RECORD* hit;
 	char text[0x400];
 
-	if (((HE_ACTION_RECORD*) dlg)->f_70 == -1 || ((HE_ACTION_RECORD*) dlg)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) dlg)->action_state == -1 || ((HE_ACTION_RECORD*) dlg)->action_state == -2) {
 		if (((HE_ACTION_RECORD*) dlg)->flags.u8 & 2) {
 			ENTITY_SLOT* e;
 
@@ -64,7 +67,7 @@ void he_RunDunkleEcke(char* dlg)
 			return;
 		}
 	}
-	switch (((HE_ACTION_RECORD*) dlg)->f_70) {
+	switch (((HE_ACTION_RECORD*) dlg)->action_state) {
 	case 0: {
 		int* p;
 		int v;
@@ -149,7 +152,7 @@ void he_RunDunkleEcke(char* dlg)
 			return;
 		}
 		if (gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
-			((HE_ACTION_RECORD*) dlg)->f_70 = 2;
+			((HE_ACTION_RECORD*) dlg)->action_state = 2;
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(2, dlg);
 			return;
@@ -209,7 +212,7 @@ void he_RunDunkleEcke(char* dlg)
 		}
 		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) dlg)->f_ac.s32);
 		if (e != 0 && gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
-			((HE_ACTION_RECORD*) dlg)->f_70 = 3;
+			((HE_ACTION_RECORD*) dlg)->action_state = 3;
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(3, dlg);
 			return;

@@ -66,7 +66,7 @@ void he_UpdateErnten(char* ev)
 				if (v5->f_10 == -1 || v5->f_10 == ((HE_ACTION_RECORD*) ev)->serial) {
 					v8 = v15->f_184.p;
 					plantInfo = plt_FindPlantInfo(v5->f_a.u16);
-					switch (((HE_ACTION_RECORD*) ev)->f_70) {
+					switch (((HE_ACTION_RECORD*) ev)->action_state) {
 					case 0:
 						if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) ev)->f_c0)) {
 							return;
@@ -107,7 +107,7 @@ void he_UpdateErnten(char* ev)
 						}
 						*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
 						gm_AddTime(ev + 0x52, 0, 0, 1);
-						((HE_ACTION_RECORD*) ev)->f_70 = ((HE_ACTION_RECORD*) ev)->f_70 + 1;
+						((HE_ACTION_RECORD*) ev)->action_state = ((HE_ACTION_RECORD*) ev)->action_state + 1;
 						return;
 					case 1:
 						((HE_ACTION_RECORD*) ev)->f_c0 = -1;
@@ -123,7 +123,7 @@ void he_UpdateErnten(char* ev)
 								0
 							);
 						}
-						((HE_ACTION_RECORD*) ev)->f_70 = ((HE_ACTION_RECORD*) ev)->f_70 + 1;
+						((HE_ACTION_RECORD*) ev)->action_state = ((HE_ACTION_RECORD*) ev)->action_state + 1;
 						return;
 					case 2:
 						if (((HE_ACTION_RECORD*) ev)->f_b4.s32 != -1) {
@@ -162,7 +162,7 @@ void he_UpdateErnten(char* ev)
 						}
 						*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
 						gm_AddTime(ev + 0x52, 0, 10, 0);
-						((HE_ACTION_RECORD*) ev)->f_70 = ((HE_ACTION_RECORD*) ev)->f_70 + 1;
+						((HE_ACTION_RECORD*) ev)->action_state = ((HE_ACTION_RECORD*) ev)->action_state + 1;
 						return;
 					case 3: {
 						OBJECT_INSTANCE* rec;

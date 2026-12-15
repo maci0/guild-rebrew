@@ -9,8 +9,8 @@ struct house {
 	char pad9[0x213];
 };
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -38,7 +38,7 @@ void he_RunAction53(char* e)
 	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_bc);
 	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->owner);
 	mult = 1;
-	if (((HE_ACTION_RECORD*) e)->f_70 == -1 || ((HE_ACTION_RECORD*) e)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
 		he_FreeAction(e);
 		return;
 	}
@@ -60,12 +60,21 @@ void he_RunAction53(char* e)
 	idx = ((HE_ACTION_RECORD*) e)->f_c4.s32;
 	i = 0;
 	while (((HE_ACTION_RECORD*) e)->f_cc.s32 != 0 && i < 16) {
-		if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_id) != ((HE_ACTION_RECORD*) e)->f_bc &&
-			(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_type) < 10
-		    && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].health) > 0) {
-			f = -gm_BlendWeights(((HE_ACTION_RECORD*) e)->f_d0.f32, gm_GetEntitySkill((char*) ((struct house*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]), 4));
+		if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx].entity_index) != 0xffff &&
+			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx].entity_id) != ((HE_ACTION_RECORD*) e)->f_bc &&
+			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx].entity_type) < 10 &&
+			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx].health) > 0) {
+			f = -gm_BlendWeights(
+				((HE_ACTION_RECORD*) e)->f_d0.f32,
+				gm_GetEntitySkill((char*) ((struct house*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]), 4)
+			);
 			v = (int) (f * 10.0f + 1.0f) * mult;
-			cm_RequestCopyEntityData(((HE_ACTION_RECORD*) e)->f_bc, (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_id), v, 1);
+			cm_RequestCopyEntityData(
+				((HE_ACTION_RECORD*) e)->f_bc,
+				(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx].entity_id),
+				v,
+				1
+			);
 		}
 		i++;
 		((HE_ACTION_RECORD*) e)->f_cc.s32 = ((HE_ACTION_RECORD*) e)->f_cc.s32 - 1;

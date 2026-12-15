@@ -12,7 +12,6 @@ struct POLITICIANS_SLOT {
 	int pad;
 };
 
-
 /* ADDRESS: GOLD 0x00551510 */
 /* ADDRESS: GOLDTL 0x005595e0 */
 /* ADDRESS: GOLDDE 0x0053f940 */
@@ -20,7 +19,7 @@ void he_InitPoliticians(char* o)
 {
 	int i;
 
-	((HE_ACTION_RECORD*) o)->f_70 = 0;
+	((HE_ACTION_RECORD*) o)->action_state = 0;
 	if ((o[0x78] & 4) == 0) {
 		for (i = 0; i < 10; i++) {
 			((struct POLITICIANS_SLOT*) (o + 0xac))[i].a = -1;

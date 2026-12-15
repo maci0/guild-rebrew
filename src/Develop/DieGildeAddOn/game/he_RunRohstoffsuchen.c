@@ -81,7 +81,7 @@ void he_RunRohstoffsuchen(char* event)
 	valid = 0;
 	row = 0;
 	if ((gm_BuildingCloseHours[handle] <= (float) value || (float) value < gm_BuildingOpenHours[handle]) &&
-		((HE_ACTION_RECORD*) event)->f_70 != -1 && ((HE_ACTION_RECORD*) event)->f_70 != -2) {
+		((HE_ACTION_RECORD*) event)->action_state != -1 && ((HE_ACTION_RECORD*) event)->action_state != -2) {
 		gm_AddTime(event + 0x52, 0, 5, 0);
 		return;
 	}
@@ -119,7 +119,7 @@ void he_RunRohstoffsuchen(char* event)
 		else {
 			*(unsigned int*) (event + 0x70) = 0xffffffff;
 		}
-		if (((HE_ACTION_RECORD*) event)->f_70 == 0) {
+		if (((HE_ACTION_RECORD*) event)->action_state == 0) {
 			p8c = (unsigned int*) (event + 0xb8);
 			value = gm_GetElapsedMinutes((char*) p8c, (int) &gm_GameTime);
 			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1d) {
@@ -155,7 +155,7 @@ void he_RunRohstoffsuchen(char* event)
 				*(unsigned int*) (event + 0x70) = 0xffffffff;
 			}
 		}
-		count = ((HE_ACTION_RECORD*) event)->f_70;
+		count = ((HE_ACTION_RECORD*) event)->action_state;
 		if (count != -2 && count != -1) {
 			return;
 		}

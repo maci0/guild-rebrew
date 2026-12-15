@@ -42,11 +42,12 @@ void he_RunOfficeAudit(char* action)
 	unsigned char* r;
 	ENTITY_SLOT* v3;
 
-	idx = ((HE_ACTION_RECORD*) action)->f_70;
+	idx = ((HE_ACTION_RECORD*) action)->action_state;
 	if (idx == 0xc) {
 		if (((HE_ACTION_RECORD*) action)->f_ac.s32 == 0) {
 			io_FormatTextBuffer(buf, 0x10bc, (unsigned char*) gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
-		} else {
+		}
+		else {
 			io_FormatTextBuffer(buf, 0x10be, (unsigned char*) gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
 		}
 		p = (unsigned char*) gm_SlotTableKindView;
@@ -56,52 +57,57 @@ void he_RunOfficeAudit(char* action)
 			}
 			p += 0x21c;
 		} while ((int) p < ((int) g_entity_base + 0x2));
-		((HE_ACTION_RECORD*) action)->f_70 = 0;
+		((HE_ACTION_RECORD*) action)->action_state = 0;
 		gm_AddTime((unsigned char*) action + 0x52, 1, 0, 0);
 		return;
-	} else {
+	}
+	else {
 		if (idx >= 0 && idx < 6) {
 			cnt = amt_FindOfficeSlotsByKind(*(int*) (action + 0xb0 + idx * 4), 6, arr);
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
-					office_id = *(int*) (r + 4);
-					v3 = gm_LookupEntityRecordById(office_id);
-					if (v3 != 0 && amt_GetRoleTemplate(r[8], tmp)) {
-						if (((HE_ACTION_RECORD*) action)->f_ac.s32 == 1
-						    && ((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {
-							if ((short) gm_RandomMod(3) != 0) {
-								amt_SendOfficeCommand(*r, 0, 0, 4, 0xff);
-							}
+				office_id = *(int*) (r + 4);
+				v3 = gm_LookupEntityRecordById(office_id);
+				if (v3 != 0 && amt_GetRoleTemplate(r[8], tmp)) {
+					if (((HE_ACTION_RECORD*) action)->f_ac.s32 == 1 &&
+						((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {
+						if ((short) gm_RandomMod(3) != 0) {
+							amt_SendOfficeCommand(*r, 0, 0, 4, 0xff);
 						}
-						if (v3->entity_state.u8 != 3) {
-							n = 0;
-							p = (unsigned char*) gm_EntityIdField;
-							do {
-								if (*(unsigned int*) (p + 0x168) != 0
-								    && *(unsigned int*) p != v3->entity_id.u32
-								    && *(unsigned short*) (*(unsigned int*) (p + 0x168) + 0x27) == v3->entity_index.u16) {
-									++n;
-									b = (unsigned char) tmp[2] * 3;
-									cm_RequestCopyEntityData(v3->entity_id.s32, *(int*) p,
-									             -(gm_RandomMod(b) + (tmp[2] & 0xff) * 3), 1);
+					}
+					if (v3->entity_state.u8 != 3) {
+						n = 0;
+						p = (unsigned char*) gm_EntityIdField;
+						do {
+							if (*(unsigned int*) (p + 0x168) != 0 && *(unsigned int*) p != v3->entity_id.u32 &&
+								*(unsigned short*) (*(unsigned int*) (p + 0x168) + 0x27) == v3->entity_index.u16) {
+								++n;
+								b = (unsigned char) tmp[2] * 3;
+								cm_RequestCopyEntityData(
+									v3->entity_id.s32,
+									*(int*) p,
+									-(gm_RandomMod(b) + (tmp[2] & 0xff) * 3),
+									1
+								);
+							}
+							p += 0x21c;
+						} while ((int) p < ((int) g_entity_base + 0x4));
+						if (n != 0) {
+							if ((v3->entity_state.u8 == 6 || v3->entity_state.u8 == 7)) {
+								if (!(((HE_ACTION_RECORD*) action)->f_ac.s32 != 0)) {
+									io_FormatTextBuffer(buf, 0x10bd, v3->entity_index.u16);
+									he_PostEntityMessage(v3->entity_id.s32, -1, buf, 1, 0x5fd, str_empty);
 								}
-								p += 0x21c;
-							} while ((int) p < ((int) g_entity_base + 0x4));
-							if (n != 0) {
-								if ((v3->entity_state.u8 == 6 || v3->entity_state.u8 == 7)) {
-									if (!(((HE_ACTION_RECORD*) action)->f_ac.s32 != 0)) {
-										io_FormatTextBuffer(buf, 0x10bd, v3->entity_index.u16);
-										he_PostEntityMessage(v3->entity_id.s32, -1, buf, 1, 0x5fd, str_empty);
-									} else {
-										io_FormatTextBuffer(buf, 0x10bf, v3->entity_index.u16);
-										he_PostEntityMessage(v3->entity_id.s32, -1, (buf), 1, 0x5fd, str_empty);
-									}
+								else {
+									io_FormatTextBuffer(buf, 0x10bf, v3->entity_index.u16);
+									he_PostEntityMessage(v3->entity_id.s32, -1, (buf), 1, 0x5fd, str_empty);
 								}
 							}
 						}
 					}
-					r = r + 0x18;
+				}
+				r = r + 0x18;
 			}
-			(((HE_ACTION_RECORD*) action)->f_70)++;
+			(((HE_ACTION_RECORD*) action)->action_state)++;
 			gm_AddTime((unsigned char*) action + 0x52, 1, 0, 0);
 			return;
 		}

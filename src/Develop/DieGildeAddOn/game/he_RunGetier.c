@@ -42,7 +42,7 @@ void he_RunGetier(char* jobState)
 	int v19;
 	int len;
 
-	switch (((HE_ACTION_RECORD*) jobState)->f_70) {
+	switch (((HE_ACTION_RECORD*) jobState)->action_state) {
 	case 0:
 		i = 0;
 		if (((HE_ACTION_RECORD*) jobState)->f_ac.u8[0] != 0) {
@@ -50,16 +50,21 @@ void he_RunGetier(char* jobState)
 				ent = gm_LookupEntityRecordById(*(int*) (jobState + 0x8c + i * 4));
 				if (ent != 0 && *(int*) (ent + 0x16c) != 0) {
 					cm_SendCancelCharacterActions(*(int*) (jobState + 0x8c + i * 4));
-					ch_StartMovement(*(int*) (jobState + 0x8c + i * 4),
+					ch_StartMovement(
+						*(int*) (jobState + 0x8c + i * 4),
 						*(int*) (*(int*) (ent + 0x16c) + 1),
-						((HE_ACTION_RECORD*) jobState)->f_b4.s32, 0, 0, (char*) &str_Getier);
+						((HE_ACTION_RECORD*) jobState)->f_b4.s32,
+						0,
+						0,
+						(char*) &str_Getier
+					);
 				}
 				i += 1;
 			}
 		}
 		*(pos14_7f4c00*) (jobState + 0x52) = gm_GameTime;
 		gm_AddTime((unsigned int*) (jobState + 0x52), 2, gm_RandomMod(0x1e), 0);
-		((HE_ACTION_RECORD*) jobState)->f_70 = ((HE_ACTION_RECORD*) jobState)->f_70 + 1;
+		((HE_ACTION_RECORD*) jobState)->action_state = ((HE_ACTION_RECORD*) jobState)->action_state + 1;
 		return;
 	case 1:
 		break;
@@ -70,8 +75,8 @@ void he_RunGetier(char* jobState)
 			while (i < ((HE_ACTION_RECORD*) jobState)->f_ac.u8[0]) {
 				ent = gm_LookupEntityRecordById(*(int*) (jobState + 0x8c + i * 4));
 				if (ent != 0) {
-					((void (*)(int, int, int, int)) he_AssignActionSlot)(*(int*) ((unsigned short*) ent + 0xb6), 0,
-						*(unsigned short*) ent, 0);
+					((void (*)(int, int, int, int))
+						 he_AssignActionSlot)(*(int*) ((unsigned short*) ent + 0xb6), 0, *(unsigned short*) ent, 0);
 				}
 				i += 1;
 			}
@@ -87,7 +92,7 @@ void he_RunGetier(char* jobState)
 	}
 	rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) jobState)->f_10);
 	if (rec == 0) {
-		((HE_ACTION_RECORD*) jobState)->f_70 = -1;
+		((HE_ACTION_RECORD*) jobState)->action_state = -1;
 		return;
 	}
 	v19 = gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 1, 0, 0xdd);
@@ -99,26 +104,49 @@ void he_RunGetier(char* jobState)
 		tmp = gm_FindBuildingOwner(rec);
 		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + dbl_1_0_alt;
 		len = ((gm_RandomMod(5) + 5) * f);
-		cm_SendSellObjekt(*(int*) (ent + 2), -1, *(unsigned short*) (jobState + 0xae),
-			len, *(unsigned char*) &gm_ActiveTownIndex, 0);
+		cm_SendSellObjekt(
+			*(int*) (ent + 2),
+			-1,
+			*(unsigned short*) (jobState + 0xae),
+			len,
+			*(unsigned char*) &gm_ActiveTownIndex,
+			0
+		);
 		io_FormatTextBuffer(text, 0x1809, 0x1805, rec);
-		io_FormatTextBuffer(name, 0x180a, len,
-			*(unsigned short*) (jobState + 0xae) * 2 + 0x9a8);
+		io_FormatTextBuffer(name, 0x180a, len, *(unsigned short*) (jobState + 0xae) * 2 + 0x9a8);
 		strcat(text, name);
 		slot = ((HE_ACTION_RECORD*) jobState)->house * 0x21c;
-		if ((*(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 6
-				|| *(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 7)
-			&& (tmp == 0 || (((ENTITY_SLOT*) tmp)->f_1b4.u8 & 1) == 0)) {
+		if ((*(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 6 ||
+			 *(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 7) &&
+			(tmp == 0 || (((ENTITY_SLOT*) tmp)->f_1b4.u8 & 1) == 0)) {
 			if (v19 != 0) {
-				he_MessageBoxQuickjump(*(int*) (slot + ((int) &gm_GameTime + 0xa4)), -1, text, 0, 0x5ec,
-					((BUILDING_RECORD*) rec)->entity_id.s32, -1, 0, 0);
-				((HE_ACTION_RECORD*) jobState)->f_70 = -1;
+				he_MessageBoxQuickjump(
+					*(int*) (slot + ((int) &gm_GameTime + 0xa4)),
+					-1,
+					text,
+					0,
+					0x5ec,
+					((BUILDING_RECORD*) rec)->entity_id.s32,
+					-1,
+					0,
+					0
+				);
+				((HE_ACTION_RECORD*) jobState)->action_state = -1;
 				return;
 			}
 			/* native reads *(int*) (v19 + 2) with v19 == 0 here (0x560c80) */
-			he_MessageBoxQuickjump(*(int*) (slot + ((int) &gm_GameTime + 0xa4)), -1, text, 0, 0x5ec,
-				((BUILDING_RECORD*) rec)->entity_id.s32, ((OBJECT_INSTANCE*) v19)->entity_id.s32, 0, 0);
+			he_MessageBoxQuickjump(
+				*(int*) (slot + ((int) &gm_GameTime + 0xa4)),
+				-1,
+				text,
+				0,
+				0x5ec,
+				((BUILDING_RECORD*) rec)->entity_id.s32,
+				((OBJECT_INSTANCE*) v19)->entity_id.s32,
+				0,
+				0
+			);
 		}
 	}
-	((HE_ACTION_RECORD*) jobState)->f_70 = -1;
+	((HE_ACTION_RECORD*) jobState)->action_state = -1;
 }

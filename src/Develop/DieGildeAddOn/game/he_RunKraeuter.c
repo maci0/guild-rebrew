@@ -62,12 +62,12 @@ void he_RunKraeuter(char* action)
 	value = gm_GameTimeHour & 0xffff;
 	nearest = 0;
 	if ((gm_BuildingCloseHours[win] <= (float) value || (float) value < gm_BuildingOpenHours[win]) &&
-		((HE_ACTION_RECORD*) action)->f_70 != -1 && ((HE_ACTION_RECORD*) action)->f_70 != -2) {
+		((HE_ACTION_RECORD*) action)->action_state != -1 && ((HE_ACTION_RECORD*) action)->action_state != -2) {
 		gm_AddTime((int) (action + 0x52), 0, 5, 0);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) action)->house != 0xffff && ((HE_ACTION_RECORD*) action)->owner != -1) {
-		switch (((HE_ACTION_RECORD*) action)->f_70) {
+		switch (((HE_ACTION_RECORD*) action)->action_state) {
 		case 1: {
 			float here[4];
 			float nextp[4];
@@ -103,7 +103,7 @@ void he_RunKraeuter(char* action)
 			} while (e);
 			if (!nearest) {
 			nearest_failed:
-				((HE_ACTION_RECORD*) action)->f_70 = -1;
+				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
 			((HE_ACTION_RECORD*) action)->f_b4.s32 = nearest->entity_id.s32;
@@ -113,7 +113,7 @@ void he_RunKraeuter(char* action)
 					ch_StartMovement(((int*) (action + 0x8c))[idx], nearest->entity_id.s32, -1, 0, 0, str_Kraeuter);
 				}
 			}
-			((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
+			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 			return;
 		}
 		case 2: {
@@ -122,18 +122,18 @@ void he_RunKraeuter(char* action)
 
 			v9 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.u32);
 			if (!v9) {
-				((HE_ACTION_RECORD*) action)->f_70 = -1;
+				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
 			for (idx = 0; idx < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; idx++) {
 				rec = gm_LookupEntityRecordById(((int*) (action + 0x8c))[idx]);
 				if (rec && !gm_IsEntityAtBuilding(rec, (int) v9)) {
-					((HE_ACTION_RECORD*) action)->f_70 = 2;
+					((HE_ACTION_RECORD*) action)->action_state = 2;
 					gm_AddTime((int) (action + 0x52), 0, 5, 0);
 					return;
 				}
 			}
-			((HE_ACTION_RECORD*) action)->f_70 = 3;
+			((HE_ACTION_RECORD*) action)->action_state = 3;
 			gm_AddTime((int) (action + 0x52), 0, 10, 0);
 			return;
 		}
@@ -145,7 +145,7 @@ void he_RunKraeuter(char* action)
 			found = 0;
 			ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!ent) {
-				((HE_ACTION_RECORD*) action)->f_70 = -1;
+				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
 			for (idx = 0; idx < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; idx++) {
@@ -163,7 +163,7 @@ void he_RunKraeuter(char* action)
 				}
 			}
 			if (found) {
-				((HE_ACTION_RECORD*) action)->f_70 = 4;
+				((HE_ACTION_RECORD*) action)->action_state = 4;
 				gm_AddTime((int) (action + 0x52), 0, 5, 0);
 				return;
 			}
@@ -185,7 +185,7 @@ void he_RunKraeuter(char* action)
 			for (idx = 0; idx < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; idx++) {
 				rec = gm_LookupEntityRecordById(((int*) (action + 0x8c))[idx]);
 				if (rec && !gm_IsEntityAtBuilding(rec, (int) v9)) {
-					((HE_ACTION_RECORD*) action)->f_70 = 4;
+					((HE_ACTION_RECORD*) action)->action_state = 4;
 					gm_AddTime((int) (action + 0x52), 0, 5, 0);
 					return;
 				}

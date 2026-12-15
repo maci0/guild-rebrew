@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_GameTime[];
@@ -24,7 +24,6 @@ void he_RunCaptiveReleaseOffer(int action)
 	ENTITY_SLOT* b;
 	int entityId;
 
-
 	int state;
 	int selection;
 
@@ -38,16 +37,16 @@ void he_RunCaptiveReleaseOffer(int action)
 		if (gm_CompareGameTime((char*) action + 0x52, (int) &gm_GameTime) > 0) {
 			return;
 		}
-		((HE_ACTION_RECORD*) action)->f_70 = 2;
+		((HE_ACTION_RECORD*) action)->action_state = 2;
 	}
-	state = ((HE_ACTION_RECORD*) action)->f_70;
+	state = ((HE_ACTION_RECORD*) action)->action_state;
 	switch (state) {
 	case 0:
 		d2_CreateActionPopupSlot(action, 0, 0, (int) &str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = a->entity_index.u16;
 		io_AppendText((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);
-		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
+		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 		return;
 	case 1:
 		if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8)) {
@@ -61,7 +60,8 @@ void he_RunCaptiveReleaseOffer(int action)
 			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
-		} else if (selection == 1) {
+		}
+		else if (selection == 1) {
 			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 		}
@@ -75,12 +75,17 @@ void he_RunCaptiveReleaseOffer(int action)
 		return;
 	case 2:
 
-
-		if (gm_RollFavorRatioCheck(a->entity_index.u16, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32, a->f_1b1.u8 * 16000)) {
+		if (gm_RollFavorRatioCheck(
+				a->entity_index.u16,
+				b->entity_index.u16,
+				((HE_ACTION_RECORD*) action)->f_b4.s32,
+				a->f_1b1.u8 * 16000
+			)) {
 			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
-		} else {
+		}
+		else {
 			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(a->entity_id.s32, b->entity_id.s32, 10, 1);

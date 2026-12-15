@@ -46,7 +46,7 @@ int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 	res = 0;
 	for (e = he_StartHandlungSearch(2, 3, *(int*) (cart + 2), 0, 0x11); e != 0; e = he_fn_Handlung()) {
 		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
-		((HE_ACTION_RECORD*) e)->f_70 = -1;
+		((HE_ACTION_RECORD*) e)->action_state = -1;
 	}
 	if (d2_DispatchTutorialEvent(0x24, (int) dest, 0, 0) == 1) {
 		memset(msg, 0, sizeof(msg));

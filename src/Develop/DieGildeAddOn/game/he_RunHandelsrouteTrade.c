@@ -88,8 +88,8 @@ void he_RunHandelsrouteTrade(char* a)
 	int lim;
 	int cand;
 
-	if (((HE_ACTION_RECORD*) a)->f_70 == -2) {
-		((HE_ACTION_RECORD*) a)->f_70 = 0;
+	if (((HE_ACTION_RECORD*) a)->action_state == -2) {
+		((HE_ACTION_RECORD*) a)->action_state = 0;
 		he_SetActionSubject(a, *(unsigned short*) gm_CityEntity);
 	}
 	if (((HE_ACTION_RECORD*) a)->f_e8 != -1) {

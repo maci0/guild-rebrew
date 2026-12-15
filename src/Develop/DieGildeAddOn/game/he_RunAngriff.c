@@ -7,9 +7,9 @@
 #define he_MessageBoxQuickjump he_MessageBoxQuickjump
 #define gm_SetupEntityQuery gm_SetupEntityQuery
 #endif
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
 extern int gm_AllEntitiesControllable;
 char* gm_StartFilteredEntitySearch(int a, int b, int c);
@@ -22,8 +22,7 @@ char* gm_QueryEntities(int a, int b, int c, int d);
 char* gm_NextEntityQueryMatch(void);
 int gm_RandomMod(int code);
 int io_FormatTextBuffer(char* buf, int fmt, ...);
-int he_MessageBoxQuickjump(int a, int b, char* s, int c, int d, int e, int f,
-    int g, int h);
+int he_MessageBoxQuickjump(int a, int b, char* s, int c, int d, int e, int f, int g, int h);
 int cm_EnqueueStagedPacket(void* p);
 int* cm_GetCommandResult(int h);
 CUTSCENE_RECORD* cut_FindCutsceneById(int h);
@@ -70,7 +69,7 @@ void he_RunAngriff(char* ent)
 	count = 0;
 	value = 1.0f;
 	i = count;
-	switch (((HE_ACTION_RECORD*) ent)->f_70) {
+	switch (((HE_ACTION_RECORD*) ent)->action_state) {
 	case 0:
 		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
 		target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
@@ -83,8 +82,8 @@ void he_RunAngriff(char* ent)
 					slot = (int) gm_LookupEntityRecordById(j);
 					cm_SendCancelCharacterActions(*ids);
 					ch_StartMovement(*ids, *(int*) (e2 + 1), -1, 0, 0, (char*) ANGRIFF_VA_6A6AAC);
-					((int (*)(int a, int b, int c, int d)
-					) he_AssignActionSlot)((int) e2, 0, *(unsigned short*) slot, (int) ent);
+					((int (*)(int a, int b, int c, int d))
+						 he_AssignActionSlot)((int) e2, 0, *(unsigned short*) slot, (int) ent);
 				}
 				ids++;
 				count--;
@@ -92,7 +91,7 @@ void he_RunAngriff(char* ent)
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 			gm_AddTime(ent + 0x52, 0, 10, 0);
-			((HE_ACTION_RECORD*) ent)->f_70 = 1;
+			((HE_ACTION_RECORD*) ent)->action_state = 1;
 			return;
 		}
 		he_FreeAction(ent);
@@ -113,12 +112,12 @@ void he_RunAngriff(char* ent)
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) ent)->f_70 = 2;
+		((HE_ACTION_RECORD*) ent)->action_state = 2;
 		return;
 	case 2:
 		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 		if (e2 == 0) {
-			((HE_ACTION_RECORD*) ent)->f_70 = -1;
+			((HE_ACTION_RECORD*) ent)->action_state = -1;
 			return;
 		}
 		j = (ANGRIFF_VA_7F4CA0 + *(unsigned short*) (e2 + 0x27) * 0x21c);
@@ -192,7 +191,7 @@ void he_RunAngriff(char* ent)
 				*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 				gm_AddTime(ent + 0x52, 0, 0, 1);
-				((HE_ACTION_RECORD*) ent)->f_70 = 3;
+				((HE_ACTION_RECORD*) ent)->action_state = 3;
 				goto tail;
 			}
 			e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
@@ -233,7 +232,7 @@ void he_RunAngriff(char* ent)
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 			gm_AddTime(ent + 0x52, 0, 0, 1);
-			((HE_ACTION_RECORD*) ent)->f_70 = 5;
+			((HE_ACTION_RECORD*) ent)->action_state = 5;
 		tail:
 			if (count != 0) {
 				e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
@@ -273,7 +272,7 @@ void he_RunAngriff(char* ent)
 				0
 			);
 		}
-		((HE_ACTION_RECORD*) ent)->f_70 = 5;
+		((HE_ACTION_RECORD*) ent)->action_state = 5;
 		return;
 	case 3:
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) ent)->f_b4.s32) == 0) {
@@ -284,7 +283,7 @@ void he_RunAngriff(char* ent)
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 		gm_AddTime(ent + 0x52, count, 1, count);
-		((HE_ACTION_RECORD*) ent)->f_70 = 4;
+		((HE_ACTION_RECORD*) ent)->action_state = 4;
 		return;
 	case 4:
 		if (cut_FindCutsceneById(((HE_ACTION_RECORD*) ent)->f_b8) != 0) {
@@ -296,7 +295,7 @@ void he_RunAngriff(char* ent)
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 		gm_AddTime(ent + 0x52, count, count, 1);
-		((HE_ACTION_RECORD*) ent)->f_70 = 5;
+		((HE_ACTION_RECORD*) ent)->action_state = 5;
 		return;
 	case -2:
 	case -1:

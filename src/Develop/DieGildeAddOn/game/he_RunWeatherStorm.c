@@ -15,7 +15,7 @@ void he_RunWeatherStorm(char* p)
 	char* e;
 	int d;
 
-	switch (((HE_ACTION_RECORD*) p)->f_70) {
+	switch (((HE_ACTION_RECORD*) p)->action_state) {
 	case 0:
 		for (i = ((*(int*) &gm_GameTimeHour) & 0xffff) + 1; i < ((*(int*) &gm_GameTimeHour) & 0xffff) + 4; i++) {
 			gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour[i] = 1000;
@@ -23,7 +23,7 @@ void he_RunWeatherStorm(char* p)
 		}
 		((HE_ACTION_RECORD*) p)->f_56.s16 = ((*(int*) &gm_GameTimeHour) + 2);
 		((HE_ACTION_RECORD*) p)->f_58 = 0;
-		((HE_ACTION_RECORD*) p)->f_70 += 1;
+		((HE_ACTION_RECORD*) p)->action_state += 1;
 		return;
 	case 1:
 		if ((p[0x78] & 2) != 0 && p[0xec] != 0) {

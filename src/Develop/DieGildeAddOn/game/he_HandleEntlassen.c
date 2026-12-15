@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntityIdField[];
 extern char str_Entlassen[];
@@ -27,20 +27,22 @@ void he_HandleEntlassen(int event)
 	unsigned short v2;
 
 	v6 = 0;
-	switch (((HE_ACTION_RECORD*) event)->f_70) {
+	switch (((HE_ACTION_RECORD*) event)->action_state) {
 	case 0:
 		ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_ac.s32);
 		if (ent == 0 || ent->health.c == 0) {
-			((HE_ACTION_RECORD*) event)->f_70 = -1;
+			((HE_ACTION_RECORD*) event)->action_state = -1;
 			return;
 		}
 		v6 = 0;
 		if (ent->home_building.s32 != 0) {
-			cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
+			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, (int) ent - (int) cm_PacketDeltaBase + 0x16c, &v6);
 			cm_SendSetAttribute();
-			if (gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16) > -0x1e) {
-				v6 = -0x1e - gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16);
+			if (gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16) >
+				-0x1e) {
+				v6 = -0x1e -
+					 gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16);
 			}
 			v2 = *(unsigned short*) (ent->home_building.s32 + 0x27);
 			v5 = v6;
@@ -48,10 +50,11 @@ void he_HandleEntlassen(int event)
 		}
 		cm_RequestChangePlayerHe(ent->entity_id.s32, 0, 0);
 		cm_RequestCancelEntityEvent(ent->entity_id.s32);
-		if (gm_FindFallbackPublicBuilding((char *) ent, &v8, &v7) != 0) {
+		if (gm_FindFallbackPublicBuilding((char*) ent, &v8, &v7) != 0) {
 			if (v7 != -1) {
 				ch_StartMovement(ent->entity_id.s32, v8, v7, 0, 0, (char*) &str_Entlassen);
-			} else {
+			}
+			else {
 				ch_StartMovement(ent->entity_id.s32, v8, -1, 0, 1, (char*) &str_Entlassen);
 			}
 		}

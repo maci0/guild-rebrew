@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/bard_event.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_SlotTableKindView[];
 extern char str_empty[];
@@ -44,7 +44,7 @@ void he_RunBardeEvent(char* obj)
 	int* base;
 	int j;
 
-	if (((HE_ACTION_RECORD*) obj)->f_70 == -1 || ((HE_ACTION_RECORD*) obj)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) obj)->action_state == -1 || ((HE_ACTION_RECORD*) obj)->action_state == -2) {
 		he_FreeAction(obj);
 		return;
 	}
@@ -52,7 +52,7 @@ void he_RunBardeEvent(char* obj)
 		return;
 	}
 	((HE_ACTION_RECORD*) obj)->f_84 = -1;
-	switch (((HE_ACTION_RECORD*) obj)->f_70) {
+	switch (((HE_ACTION_RECORD*) obj)->action_state) {
 	case 0:
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
 			return;
@@ -80,8 +80,7 @@ void he_RunBardeEvent(char* obj)
 			if (*(char*) j != 6 && *(char*) j != 7) {
 				continue;
 			}
-			he_PostEntityMessage(*(int*) (j + 2), ((HE_ACTION_RECORD*) obj)->serial, buf, 0,
-				     0x601, (void*) &str_empty);
+			he_PostEntityMessage(*(int*) (j + 2), ((HE_ACTION_RECORD*) obj)->serial, buf, 0, 0x601, (void*) &str_empty);
 		}
 		gm_AddTime(obj + 0x52, 0, 5, 0);
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
@@ -102,22 +101,23 @@ void he_RunBardeEvent(char* obj)
 				if (q != 0) {
 					q->f_0 = 0x68427244;
 					((HE_ACTION_RECORD*) obj)->f_b4.s32 = q->f_100;
-					evt_CallScriptFunction((char *) q, 1, x->f_8);
+					evt_CallScriptFunction((char*) q, 1, x->f_8);
 					q->f_104 = 0;
 				}
 				d3_SelectSceneContext(t, 1);
 			}
-		} else {
+		}
+		else {
 			if (e != 0 && e->f_0 == 0x68427244) {
-				evt_RequestScriptExit((char *) e);
+				evt_RequestScriptExit((char*) e);
 			}
 			gm_AddTime((char*) base, 0, 5, 0);
-			((HE_ACTION_RECORD*) obj)->f_70 = 3;
+			((HE_ACTION_RECORD*) obj)->action_state = 3;
 			return;
 		}
-		((HE_ACTION_RECORD*) obj)->f_70 = 2;
+		((HE_ACTION_RECORD*) obj)->action_state = 2;
 		if (((HE_ACTION_RECORD*) obj)->f_88.s32 != 0 &&
-		    (*(int*) (gm_LocalPlayerSlot * 0x21c + ((int) &gm_SlotTableKindView + 0x1c6)) & 0x20000) != 0) {
+			(*(int*) (gm_LocalPlayerSlot * 0x21c + ((int) &gm_SlotTableKindView + 0x1c6)) & 0x20000) != 0) {
 			d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) obj)->f_88.s32);
 			((HE_ACTION_RECORD*) obj)->f_88.s32 = 0;
 		}

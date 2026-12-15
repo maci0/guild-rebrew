@@ -54,7 +54,7 @@ void he_RunPredigt(int action)
 
 	action_id = action;
 	building_record = 0;
-	if (((HE_ACTION_RECORD*) action)->f_70 == -1 || ((HE_ACTION_RECORD*) action)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) action)->action_state == -1 || ((HE_ACTION_RECORD*) action)->action_state == -2) {
 		he_FreeAction(action);
 		return;
 	}
@@ -78,7 +78,7 @@ void he_RunPredigt(int action)
 		return;
 	}
 	preaching_object = gm_QueryEntities(((BUILDING_RECORD*) building_record)->f_5d.s32, 1, 0, 0x1b5);
-	switch (((HE_ACTION_RECORD*) action_id)->f_70) {
+	switch (((HE_ACTION_RECORD*) action_id)->action_state) {
 	case 2: {
 		char v8;
 		char v9;

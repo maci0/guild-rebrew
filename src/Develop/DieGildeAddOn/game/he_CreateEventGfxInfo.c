@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char io_OptShowGebInfo;
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern int g_7f4e68[];
 extern char str_he_muenze[];
 extern char str_he_hammer_gold[];
@@ -22,17 +22,17 @@ int d3_FindSceneObject(int a, int b, int c, char* name);
 void he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 
 #if defined(REBREW_GOLD)
-#define io_OptShowGebInfo (*(unsigned char*)0x006f361b)
+#define io_OptShowGebInfo (*(unsigned char*) 0x006f361b)
 #define g_7f4e68 ((int*) (g_slot_table + 0x1c8))
-#define str_he_muenze ((char*)0x0062680c)
-#define str_he_hammer_gold ((char*)0x006267fc)
-#define str_he_saege_hammer_gold ((char*)0x006267e4)
-#define str_he_plus_hammer ((char*)0x006267d4)
-#define str_he_fernglas ((char*)0x006267c8)
-#define str_ob_SCHWARZES_BRETT ((char*)0x006267b4)
-#define str_ob_TRIBUENE ((char*)0x006267a8)
-#define str_he_schlaege ((char*)0x0062679c)
-#define str_he_ausrufezeichen ((char*)0x00626788)
+#define str_he_muenze ((char*) 0x0062680c)
+#define str_he_hammer_gold ((char*) 0x006267fc)
+#define str_he_saege_hammer_gold ((char*) 0x006267e4)
+#define str_he_plus_hammer ((char*) 0x006267d4)
+#define str_he_fernglas ((char*) 0x006267c8)
+#define str_ob_SCHWARZES_BRETT ((char*) 0x006267b4)
+#define str_ob_TRIBUENE ((char*) 0x006267a8)
+#define str_he_schlaege ((char*) 0x0062679c)
+#define str_he_ausrufezeichen ((char*) 0x00626788)
 char* d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
@@ -97,7 +97,8 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 		}
 		break;
 	case 0x6b:
-		if (action->f_70 == 2 && d3_CurrentContextIndex == 0 && (g_7f4e68[gm_LocalPlayerSlot * 135] & 0x20000) == 0) {
+		if (action->action_state == 2 && d3_CurrentContextIndex == 0 &&
+			(g_7f4e68[gm_LocalPlayerSlot * 135] & 0x20000) == 0) {
 			v = (int) d3_FindSceneObject(0, 0x40, 0, str_ob_TRIBUENE);
 			if (v != 0) {
 				he_CreateGfxInfo(p, str_he_ausrufezeichen, v);

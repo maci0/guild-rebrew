@@ -45,8 +45,8 @@ void cm_RequestSellObjekt(char* e)
 
 	n = 0;
 	amt = 0;
-	if (((HE_ACTION_RECORD*) e)->f_70 != -2) {
-		if (((HE_ACTION_RECORD*) e)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) e)->action_state != -2) {
+		if (((HE_ACTION_RECORD*) e)->action_state != 0) {
 			return;
 		}
 		c = gm_StartFilteredEntitySearch(1, 4, ((HE_ACTION_RECORD*) e)->house);

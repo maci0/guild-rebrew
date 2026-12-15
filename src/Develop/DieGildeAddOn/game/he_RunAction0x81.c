@@ -1,11 +1,10 @@
-#include <math.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/client_types.h"
 
+#include <math.h>
+extern pos14_7f4c00 gm_GameTime;
 
 int gm_RandomMod(int);
 void he_FreeAction(char*);
@@ -33,7 +32,7 @@ void he_RunAction0x81(char* rec)
 	flag = 1 - ((HE_ACTION_RECORD*) rec)->f_b4.s32;
 	n = ((HE_ACTION_RECORD*) rec)->f_b0;
 	r = ((HE_ACTION_RECORD*) rec)->f_ac.s32;
-	if (((HE_ACTION_RECORD*) rec)->f_70 < 0 || n <= 0 || r <= 0) {
+	if (((HE_ACTION_RECORD*) rec)->action_state < 0 || n <= 0 || r <= 0) {
 		he_FreeAction(rec);
 		return;
 	}

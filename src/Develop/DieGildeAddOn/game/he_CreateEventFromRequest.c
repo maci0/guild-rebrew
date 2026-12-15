@@ -15,10 +15,10 @@ struct blob160 {
 };
 
 /* SIZE 0x14c */
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
+#include <string.h>
 
 /* SIZE 0xf8 */
 struct spawn {
@@ -35,7 +35,7 @@ struct spawn {
 	struct blob160 blob;
 };
 
-extern void (* he_EventCreateHandlers[])(HE_ACTION*);
+extern void (*he_EventCreateHandlers[])(HE_ACTION*);
 extern char he_EventDispatchHandlers[];
 #include "Develop/client_types.h"
 
@@ -56,7 +56,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	HE_ACTION* u;
 
 	e = 0;
-	if (t->kind >= 0xa7 || he_EventCreateHandlers[t->kind] == 0 || ((int*)he_EventDispatchHandlers)[t->kind] == 0) {
+	if (t->kind >= 0xa7 || he_EventCreateHandlers[t->kind] == 0 || ((int*) he_EventDispatchHandlers)[t->kind] == 0) {
 		return 0;
 	}
 	if (t->owner != -1) {
@@ -80,20 +80,21 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	if (t->owner == -1) {
 		u->owner = -1;
 		u->house = 0xffff;
-	} else {
+	}
+	else {
 		u->owner = e->entity_id.s32;
 		u->house = e->entity_index.u16;
 	}
 	if (t->flags & 8) {
 		for (j = 0; j < 256; j++) {
-			if (((HE_ACTION**)he_ActiveActions)[j] == 0) {
+			if (((HE_ACTION**) he_ActiveActions)[j] == 0) {
 				break;
 			}
 		}
 		if (j == 256) {
 			return 0;
 		}
-		((HE_ACTION**)he_ActiveActions)[j] = u;
+		((HE_ACTION**) he_ActiveActions)[j] = u;
 		if (j > he_MaxActiveEventIndex) {
 			he_MaxActiveEventIndex = j;
 		}
@@ -106,7 +107,7 @@ HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 	}
 	memcpy(u->position, &t->pos, sizeof(t->pos));
 	u->flags = t->flags;
-	u->unk_70 = 0;
+	u->action_state = 0;
 	u->slot = 0;
 	u->data = 0;
 	u->unk_84 = -1;

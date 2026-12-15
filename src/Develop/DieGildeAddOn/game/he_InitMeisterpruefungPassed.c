@@ -1,7 +1,7 @@
 /* SIZE 0xe */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* gm_LookupEntityRecordById(int);
@@ -15,7 +15,7 @@ void he_InitMeisterpruefungPassed(char* action)
 	gm_LookupEntityRecordById(*(int*) (action + 0xac));
 	found = he_StartHandlungSearch(2, 2, *(unsigned short*) (action + 8), 0, 0x25);
 	if (found != 0) {
-		found->f_70 = -1;
+		found->action_state = -1;
 	}
 	*(pos14_7f4c00*) (action + 0x52) = (*&gm_GameTime);
 }

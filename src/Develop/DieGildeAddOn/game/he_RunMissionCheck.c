@@ -10,9 +10,8 @@ typedef struct {
 } rec24;
 
 /* SIZE 0x21c */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 
 /* SIZE 0x7c */
 struct req {
@@ -39,12 +38,14 @@ void he_RunMissionCheck(char* u)
 	int i;
 	int r;
 
-	if ((*(char*)&gm_SelectedMissionIndex) <= -1) {
+	if ((*(char*) &gm_SelectedMissionIndex) <= -1) {
 		he_FreeAction(u);
 		return;
 	}
 	for (i = 0; i < 128; i++) {
-		if (((rec24*)gm_MissionJobs)[i].f0 != 0 && ((rec24*)gm_MissionJobs)[i].f4 == ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id) {
+		if (((rec24*) gm_MissionJobs)[i].f0 != 0 &&
+			((rec24*) gm_MissionJobs)[i].f4 ==
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id) {
 			break;
 		}
 	}
@@ -52,26 +53,28 @@ void he_RunMissionCheck(char* u)
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0x1e, 0);
 		return;
 	}
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
-		if (((rec24*)gm_MissionJobs)[i].f20 == 0 && (unsigned short) gm_GameTime.b < 0x16 && gm_CheckMissionCondition(&((rec24*)gm_MissionJobs)[i]) != 0) {
-			((rec24*)gm_MissionJobs)[i].f20 = 1;
+		if (((rec24*) gm_MissionJobs)[i].f20 == 0 && (unsigned short) gm_GameTime.b < 0x16 &&
+			gm_CheckMissionCondition((struct Cmd*) &((rec24*) gm_MissionJobs)[i]) != 0) {
+			((rec24*) gm_MissionJobs)[i].f20 = 1;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-			((HE_ACTION_RECORD*) u)->f_70 = 1;
+			((HE_ACTION_RECORD*) u)->action_state = 1;
 			return;
 		}
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 10, 0);
 		return;
 	case 1:
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-		if (((rec24*)gm_MissionJobs)[i].f20 == 1 && (unsigned short) gm_GameTime.b < 0x16 && gm_ActiveMissionEntityId == -1) {
-			q.who = ((rec24*)gm_MissionJobs)[i].f4;
+		if (((rec24*) gm_MissionJobs)[i].f20 == 1 && (unsigned short) gm_GameTime.b < 0x16 &&
+			gm_ActiveMissionEntityId == -1) {
+			q.who = ((rec24*) gm_MissionJobs)[i].f4;
 			((HE_ACTION_RECORD*) u)->f_ac.s32 = cm_RequestSysMessage(8, &q);
-			((HE_ACTION_RECORD*) u)->f_70 = 2;
+			((HE_ACTION_RECORD*) u)->action_state = 2;
 			return;
 		}
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
-		((HE_ACTION_RECORD*) u)->f_70 = 1;
+		((HE_ACTION_RECORD*) u)->action_state = 1;
 		return;
 	case 2:
 		r = cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_ac.s32);
@@ -80,11 +83,11 @@ void he_RunMissionCheck(char* u)
 			return;
 		}
 		if (r == 1) {
-			((HE_ACTION_RECORD*) u)->f_70 = 0;
+			((HE_ACTION_RECORD*) u)->action_state = 0;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 			return;
 		}
-		((HE_ACTION_RECORD*) u)->f_70 = 1;
+		((HE_ACTION_RECORD*) u)->action_state = 1;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0x1e, 0);
 		return;
 	case -2:

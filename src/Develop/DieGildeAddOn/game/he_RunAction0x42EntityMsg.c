@@ -7,7 +7,7 @@ int he_FreeAction(int);
 /* ADDRESS: GOLDDE 0x00533cb0 */
 void he_RunAction0x42EntityMsg(char* action)
 {
-	if (((HE_ACTION_RECORD*) action)->f_70 != -2) {
+	if (((HE_ACTION_RECORD*) action)->action_state != -2) {
 		gm_DispatchEntityMessage(action + 0xac);
 	}
 	he_FreeAction((int) action);

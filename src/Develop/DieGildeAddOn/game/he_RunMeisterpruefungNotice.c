@@ -38,7 +38,7 @@ void he_RunMeisterpruefungNotice(char* u)
 	if (gm_CompareGameTime(&gm_GameTime, u + 0x52) < 0) {
 		return;
 	}
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5fd);
 		if (*(char**) (u + 0x74) == 0) {
@@ -70,7 +70,7 @@ void he_RunMeisterpruefungNotice(char* u)
 			}
 			io_AppendText((char*) (0x159a), h->entity_index.u16, lvl + 0x1556, n + text, 4);
 		}
-		(((HE_ACTION_RECORD*) u)->f_70)++;
+		(((HE_ACTION_RECORD*) u)->action_state)++;
 		break;
 	case 1:
 		if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {

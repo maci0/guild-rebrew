@@ -1,8 +1,8 @@
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* Plague event ("Sensenmann") state step: plays the plague track, then walks */
 /* the event state at +0x70 (0 = pick the next target building, 2 = act on */
@@ -60,7 +60,7 @@ void EvtSensenmann(char* e)
 	Bld* p;
 	BUILDING_PROTOTYPE* q;
 
-	if (((HE_ACTION_RECORD*) e)->f_70 == -2 || ((HE_ACTION_RECORD*) e)->f_70 == -1) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -2 || ((HE_ACTION_RECORD*) e)->action_state == -1) {
 		if (((HE_ACTION_RECORD*) e)->f_c8.s32 != 0) {
 			d3_DestroyObject((D3_OBJECT*) (((HE_ACTION_RECORD*) e)->f_c8.s32));
 		}
@@ -86,11 +86,11 @@ void EvtSensenmann(char* e)
 		}
 	}
 	*(struct pos14*) (e + 0x52) = gm_GameTime;
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		r = he_StepSensenmannMove(e);
 		if (r == 1) {
-			((HE_ACTION_RECORD*) e)->f_70 = 0;
+			((HE_ACTION_RECORD*) e)->action_state = 0;
 			gm_AddTime(e + 0x52, 0, 2, 0);
 			return;
 		}
@@ -101,15 +101,15 @@ void EvtSensenmann(char* e)
 					((HE_ACTION_RECORD*) e)->f_b4.s32 = ((HE_ACTION_RECORD*) e)->f_ac.s32;
 					if (he_PlaceSensenmannCamera(e)) {
 						gm_AddTime(e + 0x52, 0, 0xf, 0);
-						((HE_ACTION_RECORD*) e)->f_70 = 2;
+						((HE_ACTION_RECORD*) e)->action_state = 2;
 						((HE_ACTION_RECORD*) e)->f_c0 = ((HE_ACTION_RECORD*) e)->f_c0 - 1;
 						return;
 					}
 					gm_AddTime(e + 0x52, 0, 2, 0);
-					((HE_ACTION_RECORD*) e)->f_70 = -1;
+					((HE_ACTION_RECORD*) e)->action_state = -1;
 					return;
 				}
-				((HE_ACTION_RECORD*) e)->f_70 = -1;
+				((HE_ACTION_RECORD*) e)->action_state = -1;
 				return;
 			}
 			n = 0x100;
@@ -121,7 +121,8 @@ void EvtSensenmann(char* e)
 				hi = 0;
 				if (q->category > 0x1f) {
 					hi = 1 << (q->category - 0x20);
-				} else {
+				}
+				else {
 					lo = 1 << q->category;
 				}
 				if (p->x27 != 0xffff && ((lo & 0x807c4110) || (hi & 1))) {
@@ -133,7 +134,7 @@ void EvtSensenmann(char* e)
 			} while (n != 0);
 			((HE_ACTION_RECORD*) e)->f_b8 = (((HE_ACTION_RECORD*) e)->f_bc + idx) % 256;
 			if (p == 0) {
-				((HE_ACTION_RECORD*) e)->f_70 = -1;
+				((HE_ACTION_RECORD*) e)->action_state = -1;
 				return;
 			}
 			io_FormatTextBuffer(buf, "EvtSensenmann: next target = %G", p);
@@ -141,24 +142,24 @@ void EvtSensenmann(char* e)
 			((HE_ACTION_RECORD*) e)->f_c0 = ((HE_ACTION_RECORD*) e)->f_c0 - 1;
 			if (he_PlaceSensenmannCamera(e)) {
 				gm_AddTime(e + 0x52, 0, 0xf, 0);
-				((HE_ACTION_RECORD*) e)->f_70 = 2;
+				((HE_ACTION_RECORD*) e)->action_state = 2;
 				return;
 			}
 			gm_AddTime(e + 0x52, 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->f_70 = -1;
+			((HE_ACTION_RECORD*) e)->action_state = -1;
 			return;
 		}
 		gm_AddTime(e + 0x52, 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->f_70 = -1;
+		((HE_ACTION_RECORD*) e)->action_state = -1;
 		return;
 	case 2:
 		gm_AddTime(e + 0x52, 0, 2, 0);
 		if (he_AimSensenmann(e)) {
-			((HE_ACTION_RECORD*) e)->f_70 = 0;
+			((HE_ACTION_RECORD*) e)->action_state = 0;
 			return;
 		}
 		he_BroadcastReaperEvent();
-		((HE_ACTION_RECORD*) e)->f_70 = -1;
+		((HE_ACTION_RECORD*) e)->action_state = -1;
 		return;
 	}
 }

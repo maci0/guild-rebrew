@@ -61,7 +61,7 @@ void he_RunPacht(char* e)
 	_dummy_reg_57 = 0;
 	_dummy_reg_72 = 0;
 
-	_cond_204 = (((HE_ACTION_RECORD*) e)->f_70 == -1);
+	_cond_204 = (((HE_ACTION_RECORD*) e)->action_state == -1);
 	if (_cond_204) {
 		he_FreeAction(e);
 		return;
@@ -69,7 +69,7 @@ void he_RunPacht(char* e)
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (!r) {

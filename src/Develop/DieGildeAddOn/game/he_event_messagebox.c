@@ -44,7 +44,7 @@ void io_ClearInputState(void);
 /* ADDRESS: GOLDDE 0x005457a0 */
 void he_StartEventMessagebox(char* e)
 {
-	((HE_ACTION_RECORD*) e)->f_70 = 0;
+	((HE_ACTION_RECORD*) e)->action_state = 0;
 	((HE_ACTION_RECORD*) e)->f_ec = 0;
 	if (gm_SlotTableKindView[((HE_ACTION_RECORD*) e)->house].kind == 6) {
 		return;
@@ -71,7 +71,7 @@ void he_RunEventMessagebox(char* e)
 		return;
 	}
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) {
 			win = 0;
@@ -163,14 +163,14 @@ void he_RunEventMessagebox(char* e)
 				gm_AddTime(e + 0x52, 8, 0, 0);
 			}
 		}
-		((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
+		((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 		return;
 	case 1:
 		state = -1;
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
 			rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
 			if (rec == 0) {
-				((HE_ACTION_RECORD*) e)->f_70 = state;
+				((HE_ACTION_RECORD*) e)->action_state = state;
 				goto tail;
 			}
 			if (gm_CompareGameTime(&gm_GameTime, rec + 0x18) <= 0) {
@@ -195,7 +195,7 @@ void he_RunEventMessagebox(char* e)
 					*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField)
 				);
 			}
-			((HE_ACTION_RECORD*) e)->f_70 = state;
+			((HE_ACTION_RECORD*) e)->action_state = state;
 			goto tail;
 		}
 		else if (gm_CompareGameTime(&gm_GameTime, e + 0x52) > 0) {
@@ -230,41 +230,42 @@ void he_RunEventMessagebox(char* e)
 			if (!d2_UiActionModalActive) {
 				goto exit_a;
 			}
-		body1: {
-			mask10 = 0x10;
-			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
-				rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
-				if (rec != 0) {
-					if (*(unsigned char*) (rec + 0x26) & 0x80) {
-						if (!((((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) && ((HE_ACTION_RECORD*) e)->f_b0 != -1 &&
-							  (*(unsigned char*) (rec + 0x26) & 0x10))) {
-							*(int*) (rec + 4) = 1;
+		body1:
+			{
+				mask10 = 0x10;
+				if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
+					rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
+					if (rec != 0) {
+						if (*(unsigned char*) (rec + 0x26) & 0x80) {
+							if (!((((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) && ((HE_ACTION_RECORD*) e)->f_b0 != -1 &&
+								  (*(unsigned char*) (rec + 0x26) & 0x10))) {
+								*(int*) (rec + 4) = 1;
+							}
+						}
+						else if (gm_ClientModeFlags & 8) {
+							cut_RemoveParticipant(
+								((HE_ACTION_RECORD*) e)->f_b8,
+								*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField)
+							);
+						}
+						else if (gm_ClientModeFlags & 4) {
+							cm_RequestRemoveCutsceneParticipant(
+								((HE_ACTION_RECORD*) e)->f_b8,
+								*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField)
+							);
 						}
 					}
-					else if (gm_ClientModeFlags & 8) {
-						cut_RemoveParticipant(
-							((HE_ACTION_RECORD*) e)->f_b8,
-							*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField)
-						);
-					}
-					else if (gm_ClientModeFlags & 4) {
-						cm_RequestRemoveCutsceneParticipant(
-							((HE_ACTION_RECORD*) e)->f_b8,
-							*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField)
-						);
+				}
+				if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
+					sb_StopVoice(*(void**) (e + 0xec), 0);
+					((HE_ACTION_RECORD*) e)->f_ec = 0;
+				}
+				if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
+					if (!(*&gm_ClientModeFlags & 4)) {
+						*(int*) &tb_TimerPaused = 0;
 					}
 				}
 			}
-			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
-				sb_StopVoice(*(void**) (e + 0xec), 0);
-				((HE_ACTION_RECORD*) e)->f_ec = 0;
-			}
-			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
-				if (!(*&gm_ClientModeFlags & 4)) {
-					*(int*) &tb_TimerPaused = 0;
-				}
-			}
-		}
 			if (io_LeftButtonPressed != 0) {
 				io_MessageBoxClickPending = 1;
 				io_ClearInputState();

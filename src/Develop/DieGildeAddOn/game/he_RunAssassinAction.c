@@ -1,9 +1,8 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/client_types.h"
 extern char str_NACHRICHTEN_DOMIZIL_06[24];
 extern char str_NACHRICHTEN_DOMIZIL_09[24];
 extern char str_NACHRICHTEN_DOMIZIL_07[24];
@@ -35,7 +34,15 @@ typedef struct F8 {
 	int b;
 } F8;
 
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
@@ -56,7 +63,7 @@ void he_RunAssassinAction(char* e)
 	int c;
 	F8 f;
 
-	if (((HE_ACTION_RECORD*) e)->f_70 == -1 || ((HE_ACTION_RECORD*) e)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
 		goto state_minus;
 	}
 	if (((HE_ACTION_RECORD*) e)->flags.u8 & 4) {
@@ -66,8 +73,8 @@ void he_RunAssassinAction(char* e)
 		return;
 	}
 	((HE_ACTION_RECORD*) e)->f_84 = -1;
-	h = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house]);
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	h = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house]);
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_cc.s32) == 1) {
 			p = cm_GetCommandResult(((HE_ACTION_RECORD*) e)->f_cc.s32);
@@ -84,7 +91,8 @@ void he_RunAssassinAction(char* e)
 					((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 					break;
 				}
-				((HE_ACTION_RECORD*) e)->f_cc.s32 = ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, str_ASSASSIN);
+				((HE_ACTION_RECORD*) e)->f_cc.s32 =
+					ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, str_ASSASSIN);
 				cm_SendSetHE(1, e);
 				break;
 			}
@@ -125,12 +133,13 @@ void he_RunAssassinAction(char* e)
 		if (h != 0 && q != 0 && r != 0) {
 			switch (((HE_ACTION_RECORD*) e)->f_bc) {
 			case 1:
-				if (gm_ApplyAssassinDamage((char *) h, (char *) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
+				if (gm_ApplyAssassinDamage((char*) h, (char*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
 					io_FormatTextBuffer(text, (char*) 0x4004, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_06);
 					io_FormatTextBuffer(text, (char*) 0x4006, ((HE_ACTION_RECORD*) e)->f_c0 + 0x4007);
 					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, str_NACHRICHTEN_DOMIZIL_09);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(text, (char*) 0x4005, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_07);
 					io_FormatTextBuffer(text, (char*) 0x400a);
@@ -138,10 +147,11 @@ void he_RunAssassinAction(char* e)
 				}
 				break;
 			case 2:
-				if (gm_RecordAssassinEvidence((char *) h, (char *) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
+				if (gm_RecordAssassinEvidence((char*) h, (char*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
 					io_FormatTextBuffer(text, (char*) 0x4019, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(text, (char*) 0x401a, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
 					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				}
@@ -153,7 +163,7 @@ void he_RunAssassinAction(char* e)
 				((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(6, e);
 				break;
 			case 4:
-				he_TryTriggerAction0x9b(*(int*) (r + 1), (char *) q);
+				he_TryTriggerAction0x9b(*(int*) (r + 1), (char*) q);
 				break;
 			}
 		}
@@ -166,7 +176,8 @@ void he_RunAssassinAction(char* e)
 			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			break;
 		}
-		((HE_ACTION_RECORD*) e)->f_cc.s32 = ch_StartMovement(((HE_ACTION_RECORD*) e)->f_b8, ((HE_ACTION_RECORD*) e)->f_b0, -1, 0, 0, str_ASSASSIN);
+		((HE_ACTION_RECORD*) e)->f_cc.s32 =
+			ch_StartMovement(((HE_ACTION_RECORD*) e)->f_b8, ((HE_ACTION_RECORD*) e)->f_b0, -1, 0, 0, str_ASSASSIN);
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(5, e);
 		break;
 	case 5:
@@ -219,7 +230,7 @@ void he_RunAssassinAction(char* e)
 			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			break;
 		}
-		r = he_FindNearestAction0x18((char *) h, (char *) q, ((HE_ACTION_RECORD*) e)->f_c4.s32);
+		r = he_FindNearestAction0x18((char*) h, (char*) q, ((HE_ACTION_RECORD*) e)->f_c4.s32);
 		if (r != 0) {
 			((HE_ACTION_RECORD*) e)->f_ac.s32 = *(int*) (r + 0xb4);
 			((HE_ACTION_RECORD*) e)->f_c4.s32 = *(int*) (r + 4);
@@ -233,7 +244,8 @@ void he_RunAssassinAction(char* e)
 		}
 		f.mask = 0xa7f4c7a0;
 		f.b = 1;
-		((int (*)(unsigned short*, int, F8, float, float, int*)) ai_FindEntityInFavorRange)((unsigned short*) h, 0, f, 0.0f, 100.0f, (int*) (e + 0xac));
+		((int (*)(unsigned short*, int, F8, float, float, int*))
+			 ai_FindEntityInFavorRange)((unsigned short*) h, 0, f, 0.0f, 100.0f, (int*) (e + 0xac));
 		((HE_ACTION_RECORD*) e)->f_c4.s32 = -1;
 		((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
 		cm_SendCancelCharacterActions(q->entity_id.s32);
@@ -256,7 +268,7 @@ void he_RunAssassinAction(char* e)
 			break;
 		}
 		r = he_StartHandlungSearch(2, 0, 0x18, 1, ((HE_ACTION_RECORD*) e)->f_c4.s32);
-		c = he_RunSpyKillerCheck((char *) q, e, r);
+		c = he_RunSpyKillerCheck((char*) q, e, r);
 		if (c == 0) {
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 6, 0);
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
@@ -278,8 +290,15 @@ state_minus:
 		if (gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b8) != 0) {
 			cm_RequestKillSpieler(((HE_ACTION_RECORD*) e)->f_b8, 1);
 		}
-		if (((HE_ACTION_RECORD*) e)->f_70 == -1) {
-			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, -1, g_14b5304, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_08);
+		if (((HE_ACTION_RECORD*) e)->action_state == -1) {
+			he_PostEntityMessage(
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
+				-1,
+				g_14b5304,
+				1,
+				0x5fa,
+				str_NACHRICHTEN_DOMIZIL_08
+			);
 		}
 	}
 	he_FreeAction(e);

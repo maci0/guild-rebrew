@@ -1,10 +1,10 @@
 /* SIZE 0x21c */
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
 extern char str_Entlassen[10];
 
 char* gm_LookupEntityRecordById(int);
@@ -56,11 +56,11 @@ void he_RunWorkerQuitAction(char* u)
 	char* q;
 
 	v = 0;
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
-		if (h == 0 || *(char**) (h + 0x16c) == 0
-		    || gm_GetEntityRelation(*(unsigned short*) (*(char**) (h + 0x16c) + 0x27), *(unsigned short*) h) > -0x1a) {
+		if (h == 0 || *(char**) (h + 0x16c) == 0 ||
+			gm_GetEntityRelation(*(unsigned short*) (*(char**) (h + 0x16c) + 0x27), *(unsigned short*) h) > -0x1a) {
 			goto kill;
 		}
 		cm_RequestChangePlayerHe(*(int*) (h + 4), 0, 0);
@@ -71,32 +71,65 @@ void he_RunWorkerQuitAction(char* u)
 		if (gm_FindFallbackPublicBuilding(h, &a, &b) != 0) {
 			if (b != -1) {
 				ch_StartMovement(*(int*) (h + 4), a, b, 0, 0, QUIT_MOVE_TAG);
-			} else {
+			}
+			else {
 				ch_StartMovement(*(int*) (h + 4), a, -1, 0, 1, QUIT_MOVE_TAG);
 			}
 		}
 		v = -5;
-		cm_RequestCopyEntityData((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id, *(int*) (h + 4), v, 1);
+		cm_RequestCopyEntityData(
+			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id,
+			*(int*) (h + 4),
+			v,
+			1
+		);
 		q = gm_FindBuildingPrimarySlot(*(char**) (h + 0x16c));
 		io_FormatTextBuffer(text, 0x1bac, *(unsigned short*) h, *(char**) (h + 0x16c));
 #if defined(REBREW_GOLDDE)
 		h = *(char**) (h + 0x16c);
-		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), ((OBJECT_INSTANCE*) q)->entity_id.s32, 0,
-		    QUIT_MESSAGE_TAG);
+		he_MessageBoxQuickjump(
+			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id,
+			-1,
+			text,
+			0,
+			0x5f2,
+			*(int*) (h + 1),
+			((OBJECT_INSTANCE*) q)->entity_id.s32,
+			0,
+			QUIT_MESSAGE_TAG
+		);
 #else
 		if (q != 0) {
 			h = *(char**) (h + 0x16c);
-			he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), ((OBJECT_INSTANCE*) q)->entity_id.s32, 0,
-			    QUIT_MESSAGE_TAG);
-		} else {
-			he_PostEntityMessage((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id, -1, text, 0, 0x5f2, QUIT_MESSAGE_TAG);
+			he_MessageBoxQuickjump(
+				(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id,
+				-1,
+				text,
+				0,
+				0x5f2,
+				*(int*) (h + 1),
+				((OBJECT_INSTANCE*) q)->entity_id.s32,
+				0,
+				QUIT_MESSAGE_TAG
+			);
+		}
+		else {
+			he_PostEntityMessage(
+				(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])
+					->entity_id,
+				-1,
+				text,
+				0,
+				0x5f2,
+				QUIT_MESSAGE_TAG
+			);
 		}
 #endif
 		he_FreeAction(u);
 		return;
 	case -2:
 	case -1:
-kill:
+	kill:
 		he_FreeAction(u);
 		break;
 	}

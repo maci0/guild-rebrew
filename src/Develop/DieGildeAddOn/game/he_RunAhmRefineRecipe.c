@@ -1,7 +1,7 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float gm_BuildingCloseHours[];
 extern float gm_BuildingOpenHours[];
@@ -32,9 +32,9 @@ void he_RunAhmRefineRecipe(char* u)
 	s = 0;
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0 || (s = ahm_FindRecipeSlot(h, ((HE_ACTION_RECORD*) u)->f_b0)) == 0) {
-		((HE_ACTION_RECORD*) u)->f_70 = -2;
+		((HE_ACTION_RECORD*) u)->action_state = -2;
 	}
-	if (((HE_ACTION_RECORD*) u)->f_70 != -2) {
+	if (((HE_ACTION_RECORD*) u)->action_state != -2) {
 		t = (unsigned short) gm_GameTime.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
@@ -42,18 +42,22 @@ void he_RunAhmRefineRecipe(char* u)
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
-			if (((HE_ACTION_RECORD*) u)->f_70 == 1) {
+			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
 				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
 				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
 					he_NotifyDomizil03(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
 				}
-				ahm_RequestSetMatchingSlotValue(h, ((HE_ACTION_RECORD*) u)->f_b0, ((HE_ACTION_RECORD*) u)->f_b4.f32 + *(float*) (s + 4));
+				ahm_RequestSetMatchingSlotValue(
+					h,
+					((HE_ACTION_RECORD*) u)->f_b0,
+					((HE_ACTION_RECORD*) u)->f_b4.f32 + *(float*) (s + 4)
+				);
 				((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
 				he_FreeAction(u);
 				return;
 			}
-			if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
+			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
 			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_GameTime);
@@ -61,7 +65,7 @@ void he_RunAhmRefineRecipe(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
 			if (((HE_ACTION_RECORD*) u)->f_b8 <= 0) {
-				((HE_ACTION_RECORD*) u)->f_70 = 1;
+				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}

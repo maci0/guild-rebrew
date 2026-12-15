@@ -4,7 +4,6 @@ int cm_SendSetHE(int, char*);
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-
 char* he_StartHandlungSearch(int, int, int, ...);
 char* he_fn_Handlung(void);
 
@@ -23,7 +22,7 @@ void he_AllocPlagueEvent(char* o)
 			return;
 		}
 	}
-	((HE_ACTION_RECORD*) o)->f_70 = 5;
+	((HE_ACTION_RECORD*) o)->action_state = 5;
 	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);
 	((HE_ACTION_RECORD*) o)->f_84 = -1;
 	cm_SendSetHE(5, o);

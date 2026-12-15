@@ -1,9 +1,9 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float flt_0_0;
 
@@ -19,15 +19,20 @@ void he_StartAhmBoostEssence(char* u)
 
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h != 0) {
-		((HE_ACTION_RECORD*) u)->f_b4.f32 = ahm_ConsumeEssenceCapacity((char *) h, ((HE_ACTION_RECORD*) u)->f_b0, (int*) (u + 0xbc));
+		((HE_ACTION_RECORD*) u)->f_b4.f32 =
+			ahm_ConsumeEssenceCapacity((char*) h, ((HE_ACTION_RECORD*) u)->f_b0, (int*) (u + 0xbc));
 		if (!(((HE_ACTION_RECORD*) u)->f_b4.f32 <= flt_0_0)) {
 			((HE_ACTION_RECORD*) u)->f_b8 = ((HE_ACTION_RECORD*) u)->f_bc;
 			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
-			((HE_ACTION_RECORD*) u)->f_70 = 0;
-			he_AssignActionSlot((struct BUILDING_RECORD*) h->home_building.p, (char*) gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
-			    h->entity_index.u16, (unsigned char*) u);
+			((HE_ACTION_RECORD*) u)->action_state = 0;
+			he_AssignActionSlot(
+				(struct BUILDING_RECORD*) h->home_building.p,
+				(char*) gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
+				h->entity_index.u16,
+				(unsigned char*) u
+			);
 			d3snd_PlayWorkerOrderVoice();
 			return;
 		}

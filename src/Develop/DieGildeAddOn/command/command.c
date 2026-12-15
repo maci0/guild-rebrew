@@ -5559,7 +5559,7 @@ int cm_ExSetHE(char* cmd, char* result)
 	*(HE_HDR14*) (p + 0x44) = *(HE_HDR14*) (cmd + 0x14);
 	*(HE_HDR14*) (p + 0x52) = *(HE_HDR14*) (cmd + 0x22);
 	*(HE_HDR14*) (p + 0x60) = *(HE_HDR14*) (cmd + 0x30);
-	((HE_ACTION_RECORD*) p)->f_70 = *(signed char*) (cmd + 0x3e);
+	((HE_ACTION_RECORD*) p)->action_state = *(signed char*) (cmd + 0x3e);
 	memcpy(p + 0xac, (void*) &cm_IncomingPacketData, 0xa0);
 	if (result != 0) {
 		result[0] = 1;

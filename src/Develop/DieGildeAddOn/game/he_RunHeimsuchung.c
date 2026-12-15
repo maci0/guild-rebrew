@@ -1,9 +1,9 @@
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int cm_GetCommandStatus(int);
@@ -13,7 +13,6 @@ void gm_AddTime(char*, int, int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
-
 
 /* Runs the plague-heimsuchung action message through its states and updates
  * the action duration it reports back to the caller. */
@@ -31,7 +30,7 @@ void he_RunHeimsuchung(char* obj)
 		he_FreeAction(obj);
 		return;
 	}
-	state = ((HE_ACTION_RECORD*) obj)->f_70;
+	state = ((HE_ACTION_RECORD*) obj)->action_state;
 	if (state == -1 || state == -2) {
 		he_AssignActionSlot(0, 0, lager->entity_index.u16, (unsigned char*) obj);
 		he_FreeAction(obj);
@@ -44,7 +43,7 @@ void he_RunHeimsuchung(char* obj)
 	if (h != -1 && cm_GetCommandStatus(h) == 0) {
 		return;
 	}
-	state = ((HE_ACTION_RECORD*) obj)->f_70;
+	state = ((HE_ACTION_RECORD*) obj)->action_state;
 	((HE_ACTION_RECORD*) obj)->f_84 = -1;
 	switch (state) {
 	case 0:
@@ -58,8 +57,8 @@ void he_RunHeimsuchung(char* obj)
 			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
 			return;
 		}
-		((HE_ACTION_RECORD*) obj)->f_bc = ch_StartMovement(lager->entity_id.u32,
-			res->entity_id.u32, -1, 0, 1, "HEIMSUCHUNG");
+		((HE_ACTION_RECORD*) obj)->f_bc =
+			ch_StartMovement(lager->entity_id.u32, res->entity_id.u32, -1, 0, 1, "HEIMSUCHUNG");
 		cm_SendSetHE(2, obj);
 		return;
 	case 2:
@@ -75,8 +74,11 @@ void he_RunHeimsuchung(char* obj)
 			h = (int) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
 			if (h != 0) {
 				gm_AddTime(obj + 0x52, 0x18, 0, 0);
-				he_NotifyHeimsuchung(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) obj)->house]),
-					(char*) h, obj + 0x52);
+				he_NotifyHeimsuchung(
+					((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) obj)->house]),
+					(char*) h,
+					obj + 0x52
+				);
 			}
 			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(3, obj);
 			return;
@@ -90,8 +92,14 @@ void he_RunHeimsuchung(char* obj)
 			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
 			return;
 		}
-		((HE_ACTION_RECORD*) obj)->f_bc = ch_StartMovement(lager->entity_id.u32,
-			*(unsigned int*) (lager->home_building.s32 + 1), -1, 0, 0, "HEIMSUCHUNG");
+		((HE_ACTION_RECORD*) obj)->f_bc = ch_StartMovement(
+			lager->entity_id.u32,
+			*(unsigned int*) (lager->home_building.s32 + 1),
+			-1,
+			0,
+			0,
+			"HEIMSUCHUNG"
+		);
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(4, obj);
 		return;
 	case 4:

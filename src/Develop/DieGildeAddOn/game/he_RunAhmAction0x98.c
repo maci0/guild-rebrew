@@ -1,7 +1,7 @@
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float gm_BuildingCloseHours[];
 extern float gm_BuildingOpenHours[];
@@ -29,21 +29,23 @@ void he_RunAhmAction0x98(char* e)
 
 	k = (gm_GetSeason(&gm_GameTime) + 1) % 4;
 	o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->owner);
-	if (((HE_ACTION_RECORD*) e)->f_70 == -1 || ((HE_ACTION_RECORD*) e)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
 		he_FreeAction(e);
 		return;
 	}
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	if (o == 0 || ahm_CheckFlag(o) == 0 || ((HE_ACTION_RECORD*) e)->f_70 == -2 || ((HE_ACTION_RECORD*) e)->f_70 == -1) {
+	if (o == 0 || ahm_CheckFlag(o) == 0 || ((HE_ACTION_RECORD*) e)->action_state == -2 ||
+		((HE_ACTION_RECORD*) e)->action_state == -1) {
 		cm_SendSetHE(-1, e);
 		return;
 	}
 	sp = *(char**) (((ENTITY_SLOT*) o)->home_building.p + 0x65);
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	((pos14_7f4c00*) (e + 0x52))->a++;
-	((HE_ACTION_RECORD*) e)->f_56.s16 = gm_RandomMod((gm_BuildingCloseHours[k] - gm_BuildingOpenHours[k])) + (int) gm_BuildingOpenHours[k];
+	((HE_ACTION_RECORD*) e)->f_56.s16 =
+		gm_RandomMod((gm_BuildingCloseHours[k] - gm_BuildingOpenHours[k])) + (int) gm_BuildingOpenHours[k];
 	((HE_ACTION_RECORD*) e)->f_58 = gm_RandomMod(4) * 15;
 	if (((HE_ACTION_RECORD*) e)->f_ac.s32 != 0) {
 		ahm_SendSetFloatValue(o, (gm_RandomFloat01() + 1.0f) * 0.25f);

@@ -8,9 +8,9 @@ struct job {
 	char pada[6];
 };
 
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int cm_GetCommandStatus(int);
@@ -25,7 +25,7 @@ void he_RunPoliticians(char* u)
 	int n;
 	int i;
 
-	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
+	if (((HE_ACTION_RECORD*) u)->action_state != -1 && ((HE_ACTION_RECORD*) u)->action_state != -2) {
 		if (u[0x78] & 4) {
 			return;
 		}
@@ -52,7 +52,8 @@ void he_RunPoliticians(char* u)
 		for (i = 0; i < 10; i++) {
 			if (((struct job*) (u + 0xac))[i].flags & 4) {
 				he_ReturnPoliticianFromJob(&((struct job*) (u + 0xac))[i]);
-			} else {
+			}
+			else {
 				gm_SimulatePoliticians(&((struct job*) (u + 0xac))[i]);
 			}
 			if (((struct job*) (u + 0xac))[i].flags & 1) {
@@ -68,7 +69,8 @@ void he_RunPoliticians(char* u)
 			}
 		}
 		cm_SendSetHE(0, u);
-	} else {
+	}
+	else {
 		he_FreeAction(u);
 	}
 }

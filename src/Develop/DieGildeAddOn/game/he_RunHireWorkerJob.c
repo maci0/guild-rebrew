@@ -1,13 +1,12 @@
 /* Resident-capacity message job.  A four-state machine: wait for the clock,
    book the move-in, wait for the booking to be accepted, then take one
    resident out of the house counters and report the result. */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
 extern char s_675908[];
@@ -50,10 +49,10 @@ void he_RunHireWorkerJob(char* ctx)
 	int tmp;
 	pos14_7f4c00* tp;
 
-	state = ((HE_ACTION_RECORD*) ctx)->f_70;
+	state = ((HE_ACTION_RECORD*) ctx)->action_state;
 	switch (state) {
 	case 0:
-		((HE_ACTION_RECORD*) ctx)->f_70 = state + 1;
+		((HE_ACTION_RECORD*) ctx)->action_state = state + 1;
 		return;
 	case 1:
 		if (gm_CompareGameTime(ctx + 0x52, &gm_GameTime) >= 0) {
@@ -95,7 +94,7 @@ void he_RunHireWorkerJob(char* ctx)
 		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
 
 		gm_AddTime(ctx + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) ctx)->f_70 = ((HE_ACTION_RECORD*) ctx)->f_70 + 1;
+		((HE_ACTION_RECORD*) ctx)->action_state = ((HE_ACTION_RECORD*) ctx)->action_state + 1;
 		return;
 	case 2:
 		ver = ((HE_ACTION_RECORD*) ctx)->f_e4;
@@ -135,7 +134,7 @@ void he_RunHireWorkerJob(char* ctx)
 			((HE_ACTION_RECORD*) ctx)->f_e0,
 			s_675908
 		);
-		((HE_ACTION_RECORD*) ctx)->f_70 = 3;
+		((HE_ACTION_RECORD*) ctx)->action_state = 3;
 		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
 
 		gm_AddTime(ctx + 0x52, 0, 0, 1);
@@ -194,8 +193,9 @@ void he_RunHireWorkerJob(char* ctx)
 				gm_ActiveTownIndex,
 				ver
 			);
-			h = gm_GetEntityTableEntry(((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) ctx)->house]
-			));
+			h = gm_GetEntityTableEntry(
+				((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) ctx)->house])
+			);
 			if (h != 0) {
 				*(int*) (h + 0x4c) = *(int*) (h + 0x4c) + ver;
 			}
@@ -213,7 +213,7 @@ void he_RunHireWorkerJob(char* ctx)
 		tp = (pos14_7f4c00*) (ctx + 0x52);
 		*tp = gm_GameTime;
 		gm_AddTime(tp, 0, (gm_RandomMod(10) & 0xffff) + 0x1e, 0);
-		((HE_ACTION_RECORD*) ctx)->f_70 = 1;
+		((HE_ACTION_RECORD*) ctx)->action_state = 1;
 		return;
 	case -2:
 	case -1:

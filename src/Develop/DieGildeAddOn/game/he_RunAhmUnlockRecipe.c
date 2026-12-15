@@ -1,9 +1,9 @@
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float gm_BuildingCloseHours[];
 extern float gm_BuildingOpenHours[];
@@ -28,12 +28,12 @@ void he_RunAhmUnlockRecipe(char* u)
 	k = gm_GetSeason(&gm_GameTime);
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0) {
-		((HE_ACTION_RECORD*) u)->f_70 = -2;
+		((HE_ACTION_RECORD*) u)->action_state = -2;
 	}
-	if (((HE_ACTION_RECORD*) u)->f_70 != -2 && ((HE_ACTION_RECORD*) u)->f_70 != -1) {
+	if (((HE_ACTION_RECORD*) u)->action_state != -2 && ((HE_ACTION_RECORD*) u)->action_state != -1) {
 		t = (unsigned short) gm_GameTime.b;
 		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
-			if (((HE_ACTION_RECORD*) u)->f_70 == 1) {
+			if (((HE_ACTION_RECORD*) u)->action_state == 1) {
 				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
 				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
@@ -49,7 +49,7 @@ void he_RunAhmUnlockRecipe(char* u)
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
-			if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
+			if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 				return;
 			}
 			((HE_ACTION_RECORD*) u)->f_b4.s32 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_GameTime);
@@ -57,7 +57,7 @@ void he_RunAhmUnlockRecipe(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
 			if (((HE_ACTION_RECORD*) u)->f_b4.s32 <= 0) {
-				((HE_ACTION_RECORD*) u)->f_70 = 1;
+				((HE_ACTION_RECORD*) u)->action_state = 1;
 			}
 			return;
 		}

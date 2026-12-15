@@ -3,10 +3,9 @@
 extern char str_NACHRICHTEN_DOMIZIL_11[];
 
 void* gm_LookupEntityRecordById(int);
-void  io_FormatTextBuffer(void*, int, ...);
-void  he_PostEntityMessage(int, int, void*, int, int, void*);
-void  he_FreeAction(void*);
-
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
+void he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x00577790 */
 /* ADDRESS: GOLDDE 0x0055d6b0 */
@@ -16,7 +15,7 @@ void he_RunAction0x9b(void* action)
 	ENTITY_SLOT* p1;
 	void* p2;
 
-	if (((HE_ACTION_RECORD*) action)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) action)->action_state != 0) {
 		goto done;
 	}
 	p1 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_Ueberfall[9];
 #if defined(REBREW_GOLDDE)
 #define UEBERFALL_DOOR_TAG (0x64c290)
@@ -11,11 +11,11 @@ extern char str_Ueberfall[9];
 #define UEBERFALL_DOOR_TAG (0x6a1d10)
 #endif
 
-#include <string.h>
 #include "Develop/client_types.h"
 
-typedef struct
-{
+#include <string.h>
+
+typedef struct {
 	int x0;
 	int n;
 	int x8[16];
@@ -28,8 +28,7 @@ typedef struct
 } Stats;
 
 /* The decoded record and the wire packet share one stack buffer. */
-typedef union
-{
+typedef union {
 	Stats stats;
 	unsigned char msg[0x114];
 } MsgBuf;
@@ -98,7 +97,7 @@ void he_RunUeberfall(char* obj)
 		return;
 	}
 	((HE_ACTION_RECORD*) obj)->f_84 = -1;
-	switch (((HE_ACTION_RECORD*) obj)->f_70) {
+	switch (((HE_ACTION_RECORD*) obj)->action_state) {
 	case 0:
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
 			count = 0;
@@ -127,7 +126,7 @@ void he_RunUeberfall(char* obj)
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 0x1e, 0);
-		((HE_ACTION_RECORD*) obj)->f_70 = ((HE_ACTION_RECORD*) obj)->f_70 + 1;
+		((HE_ACTION_RECORD*) obj)->action_state = ((HE_ACTION_RECORD*) obj)->action_state + 1;
 		return;
 	case 1:
 		goto label_56b858;
@@ -143,7 +142,7 @@ void he_RunUeberfall(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_e0 = *(int*) cur;
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 1, 0);
-		((HE_ACTION_RECORD*) obj)->f_70 = 3;
+		((HE_ACTION_RECORD*) obj)->action_state = 3;
 		return;
 	case 3:
 		if (cut_FindCutsceneById(((HE_ACTION_RECORD*) obj)->f_e0)) {
@@ -153,7 +152,7 @@ void he_RunUeberfall(char* obj)
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 0, 1);
-		((HE_ACTION_RECORD*) obj)->f_70 = -1;
+		((HE_ACTION_RECORD*) obj)->action_state = -1;
 		return;
 	case -2:
 	case -1:
@@ -352,7 +351,7 @@ label_56b858:
 				gm_AddTime((pos14_7f4c00*) (buf.msg + 0x18), 0xf, 0, 0);
 				((HE_ACTION_RECORD*) obj)->f_dc.s32 = cm_EnqueueStagedPacket(buf.msg);
 				*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-				((HE_ACTION_RECORD*) obj)->f_70 = 2;
+				((HE_ACTION_RECORD*) obj)->action_state = 2;
 				return;
 			}
 			he_FreeAction(obj);

@@ -2,8 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma pack(push, 1)
-typedef struct
-{
+typedef struct {
 	int f00;
 	int f04;
 	int f08;
@@ -26,7 +25,7 @@ void he_StartFest(char* e)
 	ENTITY_SLOT* found;
 	int i;
 
-	((HE_ACTION_RECORD*) e)->f_70 = 0;
+	((HE_ACTION_RECORD*) e)->action_state = 0;
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}

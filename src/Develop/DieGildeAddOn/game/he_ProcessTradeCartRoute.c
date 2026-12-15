@@ -170,7 +170,7 @@ void he_RunRouteSupervisor(char* h)
 	if (((HE_ACTION_RECORD*) h)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) h)->f_84)) {
 		return;
 	}
-	phase = ((HE_ACTION_RECORD*) h)->f_70;
+	phase = ((HE_ACTION_RECORD*) h)->action_state;
 	((HE_ACTION_RECORD*) h)->f_84 = -1;
 	if (phase >= -2) {
 		if (phase >= 0) {

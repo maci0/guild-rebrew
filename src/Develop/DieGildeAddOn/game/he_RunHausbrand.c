@@ -1,8 +1,8 @@
 /* Gold scan/time operands and cleanup field verified at 0x00564c50. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
@@ -13,8 +13,8 @@ extern unsigned char g_entity_base[];
 #define HAUSBRAND_VOICE_FIELD (0x210)
 #endif
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/client_types.h"
 extern int d3_CurrentContextIndex;
 extern int d3_RainEffect;
 extern int gm_GameTime;
@@ -32,35 +32,35 @@ extern char str_Stichflamme_s[];
 extern char str_Brand_l[];
 
 int cm_GetCommandStatus(int);
-BUILDING_RECORD*gm_StartFilteredEntitySearch(int, ...);
-int gm_CalcWorkMinutesBetween(int *, int *);
-void gm_AdjustGebaeudeCondition(char *, int);
-int d3snd_QueueSound(int, int, char *, int, int);
-void gm_AddTime(char *, int, int, int);
-char *gm_LookupEntityRecordById(int);
-char *d3_FindSceneObject(char *, int, int, char *);
-void d3_TransformPoint(char *, char *, float *);
-int ch_StartMovement(int, int, int, char *, int, char *);
-int cm_SendSetHE(int, char *);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+int gm_CalcWorkMinutesBetween(int*, int*);
+void gm_AdjustGebaeudeCondition(char*, int);
+int d3snd_QueueSound(int, int, char*, int, int);
+void gm_AddTime(char*, int, int, int);
+char* gm_LookupEntityRecordById(int);
+char* d3_FindSceneObject(char*, int, int, char*);
+void d3_TransformPoint(char*, char*, float*);
+int ch_StartMovement(int, int, int, char*, int, char*);
+int cm_SendSetHE(int, char*);
 void cm_SendCancelCharacterActions(int);
-int sprintf(char *, char *, ...);
-int evt_FindScriptByName(char *);
-int evt_RequestScriptExit(char *);
+int sprintf(char*, char*, ...);
+int evt_FindScriptByName(char*);
+int evt_RequestScriptExit(char*);
 void d3snd_StopSourceVoiceSafe(int);
-void he_FreeAction(char *);
+void he_FreeAction(char*);
 void d3_SelectSceneContext(int, int);
-char *sb_PrepareVoice(int, char *);
+char* sb_PrepareVoice(int, char*);
 int d3snd_AttachSoundSource(int, int, int, float);
 void d3snd_PlaySource(int, int, int, int);
 void d3snd_PlayObjectSound(int, int, int, float);
-void io_FormatTextBuffer(char *, int, ...);
-int he_MessageBoxQuickjump(int, int, char *, unsigned char, int, int, int, char *, char *);
+void io_FormatTextBuffer(char*, int, ...);
+int he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
 int gm_RandomMod(unsigned short);
-char *evt_LoadGfxScript(char *);
+char* evt_LoadGfxScript(char*);
 int evt_CallScriptFunction(int, int, int, int, int);
-char *gm_FindNearestBuildingByKind(char *, int);
+char* gm_FindNearestBuildingByKind(char*, int);
 void cm_RequestChangePlayerHe(int, int, int);
-void cm_RequestPlayAnimation(int, char *, int);
+void cm_RequestPlayAnimation(int, char*, int);
 
 /* Gold native pushes name these existing string views and lookup callee. */
 #if defined(REBREW_GOLD)
@@ -98,12 +98,12 @@ void he_RunHausbrand(char* action)
 		}
 		((HE_ACTION_RECORD*) action)->f_84 = -1;
 	}
-	switch (((HE_ACTION_RECORD*) action)->f_70) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (e != 0) {
 			if (e->f_5a.u8[0] & 1) {
-				((HE_ACTION_RECORD*) action)->f_70 = -1;
+				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
 			if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3) {
@@ -190,7 +190,7 @@ void he_RunHausbrand(char* action)
 		}
 		else {
 		inc_step:
-			(((HE_ACTION_RECORD*) action)->f_70)++;
+			(((HE_ACTION_RECORD*) action)->action_state)++;
 		}
 		if (e == 0) {
 			*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -266,7 +266,7 @@ void he_RunHausbrand(char* action)
 				e = 0;
 				gm_AddTime(action + 0x52, 0, 4, 0);
 				if (((HE_ACTION_RECORD*) action)->f_b4.u8 < 3) {
-					((HE_ACTION_RECORD*) action)->f_70 = 0;
+					((HE_ACTION_RECORD*) action)->action_state = 0;
 				}
 				n = 0;
 				p = (int*) (action + 0xb8);

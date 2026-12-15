@@ -1,6 +1,6 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 typedef struct {
 	int day;
 	unsigned short hour;
@@ -65,12 +65,17 @@ void RunSimKrankheiten(char* s)
 	char* home2;
 	unsigned char* q;
 
-	if (((HE_ACTION_RECORD*) s)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) s)->action_state == -2) {
 		he_FreeAction(s);
 		return;
 	}
-	io_FormatTextBuffer(buf, "-------> RunSimKrankheiten: calculating at <Day = %i Time = %i.2:%i.2>",
-	    ((Clock*) &gm_GameTime)->day, (*(int*) &((Clock*) &gm_GameTime)->hour) & 0xffff, *(int*) ((Clock*) &gm_GameTime)->minute);
+	io_FormatTextBuffer(
+		buf,
+		"-------> RunSimKrankheiten: calculating at <Day = %i Time = %i.2:%i.2>",
+		((Clock*) &gm_GameTime)->day,
+		(*(int*) &((Clock*) &gm_GameTime)->hour) & 0xffff,
+		*(int*) ((Clock*) &gm_GameTime)->minute
+	);
 	if (((HE_ACTION_RECORD*) s)->f_b0 == 0) {
 		steps[0] = 1;
 		steps[1] = 3;
@@ -91,7 +96,7 @@ void RunSimKrankheiten(char* s)
 		((HE_ACTION_RECORD*) s)->f_b0 = steps[gm_RandomMod(16) & 0xffff];
 		((HE_ACTION_RECORD*) s)->f_ac.s32 = gm_RandomMod(0x300) & 0xffff;
 	}
-	if (((HE_ACTION_RECORD*) s)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) s)->action_state != 0) {
 		return;
 	}
 	idx = ((HE_ACTION_RECORD*) s)->f_ac.s32;
@@ -104,24 +109,27 @@ void RunSimKrankheiten(char* s)
 			y = 0.0f;
 			x = 0.0f;
 			if (home != 0) {
-				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) home].category == 2) {
+				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) home].category == 2) {
 					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_665370 * g_66430c;
-				} else {
+				}
+				else {
 					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_6628ac * g_66430c;
 				}
-			} else {
+			}
+			else {
 				y = dbl_25_0 - gm_RandomFloat01() * g_66430c * 0.5;
 			}
 			m = gm_HasActiveSpecialObject((char*) p, 0x2b3) != 0 ? y * 0.75f : y;
 			if (f < m - x) {
 				if (gm_ApplyRandomDisease((char*) p, &r, &g) != 0) {
 					home2 = gm_EntitySlotTable[idx].home2;
-					if (home2 != 0 && *(unsigned short*) (home2 + 0x27) != 0xffff
-					    && (q = (unsigned char*) &gm_EntitySlotTable[*(unsigned short*) (home2 + 0x27)]) != 0) {
+					if (home2 != 0 && *(unsigned short*) (home2 + 0x27) != 0xffff &&
+						(q = (unsigned char*) &gm_EntitySlotTable[*(unsigned short*) (home2 + 0x27)]) != 0) {
 						he_ResolveAccidentOutcome(s, (char*) p, (char*) q, home2, r, g);
-					} else {
-						if (g < gm_GetEntityHealth((char*) p)
-						    && (gm_EntitySlotTable[idx].type == 6 || gm_EntitySlotTable[idx].type == 7)) {
+					}
+					else {
+						if (g < gm_GetEntityHealth((char*) p) &&
+							(gm_EntitySlotTable[idx].type == 6 || gm_EntitySlotTable[idx].type == 7)) {
 							io_FormatTextBuffer(buf, (char*) 0x163c, (char*) (r + 0x1632));
 							he_PostEntityMessage(gm_EntitySlotTable[idx].handle, -1, buf, 0, 0x5f7, str_empty);
 						}

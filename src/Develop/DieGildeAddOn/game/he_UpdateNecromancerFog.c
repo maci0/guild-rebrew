@@ -1,7 +1,7 @@
 /* 'sPgf': tag the effect object with its owner id */
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #define FX_MAGIC 0x66675073
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -27,12 +27,12 @@ void he_UpdateNecromancerFog(char* u)
 
 	q = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
-	if (e == 0 || e->f_61.p == 0 || q == 0 || q->f_70 == -2 || q->f_70 == -1) {
+	if (e == 0 || e->f_61.p == 0 || q == 0 || q->action_state == -2 || q->action_state == -1) {
 		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0 && o->f_0 == FX_MAGIC && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 			saved = d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
-			evt_RequestScriptExit((char *) o);
+			evt_RequestScriptExit((char*) o);
 			d3_SelectSceneContext(saved, 1);
 		}
 		he_FreeAction(u);
@@ -49,9 +49,11 @@ void he_UpdateNecromancerFog(char* u)
 	}
 	if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 2) {
 		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_GROSS.esc");
-	} else if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 1) {
+	}
+	else if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 1) {
 		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_MITTEL.esc");
-	} else {
+	}
+	else {
 		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_KLEIN.esc");
 	}
 	if (o == 0) {
@@ -63,7 +65,7 @@ void he_UpdateNecromancerFog(char* u)
 	d3_SelectSceneContext(0, 1);
 	d3_TransformPoint(e->f_61.p, e->f_61.p + 0x4c, pos);
 	pos[1] += 500.0f;
-	evt_CallScriptFunction((char *) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
+	evt_CallScriptFunction((char*) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 	o->f_104 = 0;
 	d3_SelectSceneContext(saved, 1);
 	((HE_ACTION_RECORD*) u)->f_b0 = o->f_100;

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/client_types.h"
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -60,7 +60,7 @@ void he_RunTrainierenSkill(char* e)
 	double months;
 	char buf[0x200];
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
 		if (who != 0 && (unsigned char) who[((unsigned char*) e)[0xac] + 0x80] < 252.0f) {
@@ -69,10 +69,13 @@ void he_RunTrainierenSkill(char* e)
 				break;
 			}
 			if (gm_CompareGameTime(&gm_GameTime, (pos14_7f4c00*) (e + 0xb8)) < 0) {
-				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*)) gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q);
-			} else {
-				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*)) gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), (pos14_7f4c00*) (e + 0xb8), q);
-				((HE_ACTION_RECORD*) e)->f_70 = 1;
+				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*))
+						 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q);
+			}
+			else {
+				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*))
+						 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), (pos14_7f4c00*) (e + 0xb8), q);
+				((HE_ACTION_RECORD*) e)->action_state = 1;
 			}
 			skill = gm_GetBuildingTechEffect(q, 0xc, 1);
 			months = n * (1.0 / 30.0);
@@ -90,7 +93,7 @@ void he_RunTrainierenSkill(char* e)
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0x1e, 0);
 			return;
 		}
-		((HE_ACTION_RECORD*) e)->f_70 = 1;
+		((HE_ACTION_RECORD*) e)->action_state = 1;
 		return;
 	case 1:
 		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
@@ -106,7 +109,8 @@ void he_RunTrainierenSkill(char* e)
 		s = 0;
 		if (row->category == 4) {
 			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 0, 0x60);
-		} else if (row->category == 0x13) {
+		}
+		else if (row->category == 0x13) {
 			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 0, 0x145);
 		}
 		if (s == 0) {
@@ -114,9 +118,17 @@ void he_RunTrainierenSkill(char* e)
 		}
 		if (s != 0) {
 			io_FormatTextBuffer(buf, 0x1bc8, ((ENTITY_SLOT*) who)->entity_index.u16, q);
-			he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].handle,
-			    ((HE_ACTION_RECORD*) e)->f_10, buf, 0, 0x5f2, ((BUILDING_RECORD*) q)->entity_id.s32, *(int*) (s + 2),
-			    str_empty, "_NACHRICHTEN_HS_81");
+			he_MessageBoxQuickjump(
+				gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].handle,
+				((HE_ACTION_RECORD*) e)->f_10,
+				buf,
+				0,
+				0x5f2,
+				((BUILDING_RECORD*) q)->entity_id.s32,
+				*(int*) (s + 2),
+				str_empty,
+				"_NACHRICHTEN_HS_81"
+			);
 		}
 	tail:
 		((void (*)(char*, int, int, int)) he_AssignActionSlot)(q, 0, ((ENTITY_SLOT*) who)->entity_index.u16, 0);

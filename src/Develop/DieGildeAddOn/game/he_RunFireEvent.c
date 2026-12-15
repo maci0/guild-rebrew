@@ -51,10 +51,10 @@ void he_RunFireEvent(char* a0)
 	found = (BUILDING_RECORD*) zero;
 	best = 1.0e8f;
 	n = 0;
-	switch (((HE_ACTION_RECORD*) a0)->f_70) {
+	switch (((HE_ACTION_RECORD*) a0)->action_state) {
 	case 0:
 		d3snd_QueueSound(-8, zero, str_Brand_Beginn, -1, 100);
-		((HE_ACTION_RECORD*) a0)->f_70 += 1;
+		((HE_ACTION_RECORD*) a0)->action_state += 1;
 		return;
 	case 1:
 		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a0)->f_ec);
@@ -90,7 +90,7 @@ void he_RunFireEvent(char* a0)
 			((HE_ACTION_RECORD*) a0)->f_ec = -1;
 		}
 		*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-		((HE_ACTION_RECORD*) a0)->f_70 += 1;
+		((HE_ACTION_RECORD*) a0)->action_state += 1;
 		return;
 	case 2:
 		if (((HE_ACTION_RECORD*) a0)->f_ec != -1) {
@@ -126,10 +126,10 @@ void he_RunFireEvent(char* a0)
 			}
 			*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (a0 + 0x52), zero, 10, zero);
-			((HE_ACTION_RECORD*) a0)->f_70 = 1;
+			((HE_ACTION_RECORD*) a0)->action_state = 1;
 			return;
 		}
-		((HE_ACTION_RECORD*) a0)->f_70 += 1;
+		((HE_ACTION_RECORD*) a0)->action_state += 1;
 		return;
 	case 3:
 		rec = he_StartHandlungSearch(1, zero, 0x4f);

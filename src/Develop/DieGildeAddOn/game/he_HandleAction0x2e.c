@@ -1,6 +1,6 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int cm_GetCommandStatus(int);
@@ -18,7 +18,7 @@ void he_HandleAction0x2e(char* u)
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;
 
-	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
+	if (((HE_ACTION_RECORD*) u)->action_state != -1 && ((HE_ACTION_RECORD*) u)->action_state != -2) {
 		if (u[0x78] & 4) {
 			return;
 		}
@@ -33,7 +33,7 @@ void he_HandleAction0x2e(char* u)
 			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			return;
 		}
-		if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
+		if (((HE_ACTION_RECORD*) u)->action_state != 0) {
 			return;
 		}
 		if (u[0x78] & 2) {
@@ -43,7 +43,8 @@ void he_HandleAction0x2e(char* u)
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
-	} else {
+	}
+	else {
 		he_FreeAction(u);
 	}
 }

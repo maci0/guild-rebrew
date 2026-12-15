@@ -3,8 +3,6 @@ int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 
-
-
 void amt_RetireExpiredRulers(void);
 void amt_SpawnHistoricalOfficeHolders(void);
 void amt_NominateSpecialOfficeCandidates(void);
@@ -19,7 +17,7 @@ void he_RunSpecialOffices(char* o)
 	if (o[0x78] & 4) {
 		return;
 	}
-	switch (((HE_ACTION_RECORD*) o)->f_70) {
+	switch (((HE_ACTION_RECORD*) o)->action_state) {
 	case 0:
 		amt_RetireExpiredRulers();
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 2, 0, 0);

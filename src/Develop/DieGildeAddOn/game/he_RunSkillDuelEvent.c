@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_NACHRICHTEN_HS_20[];
 #include "Develop/client_types.h"
 
@@ -34,16 +34,17 @@ void he_RunSkillDuelEvent(char* a0)
 	entityA = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_ac.s32);
 	v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_b0);
 	entityC = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_b4.s32);
-	if (((HE_ACTION_RECORD*) a)->f_70 == -2 || entityA == 0 || v4 == 0 || entityC == 0) {
+	if (((HE_ACTION_RECORD*) a)->action_state == -2 || entityA == 0 || v4 == 0 || entityC == 0) {
 		he_FreeAction(a);
-		if (*(int*) (a + 0x74) != 0)
+		if (*(int*) (a + 0x74) != 0) {
 			d2_CloseActionPopup(a);
+		}
 		return;
 	}
-	if (((HE_ACTION_RECORD*) a)->f_70 == -1 ||
-	    (entityC->entity_state.c != 6 && entityC->entity_state.c != 7))
-		((HE_ACTION_RECORD*) a)->f_70 = 2;
-	switch (((HE_ACTION_RECORD*) a)->f_70) {
+	if (((HE_ACTION_RECORD*) a)->action_state == -1 || (entityC->entity_state.c != 6 && entityC->entity_state.c != 7)) {
+		((HE_ACTION_RECORD*) a)->action_state = 2;
+	}
+	switch (((HE_ACTION_RECORD*) a)->action_state) {
 	case 0:
 		d2_CreateActionPopupSlot(a, 0, 0, (char*) ((int) &str_NACHRICHTEN_HS_20 + 0x14), 0x5ec);
 		if (*(int*) (a + 0x74) == 0) {
@@ -56,24 +57,22 @@ void he_RunSkillDuelEvent(char* a0)
 		*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 		gm_AddTime(a + 0x52, 0x18, 0, 0);
 		d3snd_PlaySoundEffect(-7, 0, (char*) &str_NACHRICHTEN_HS_20, 0);
-		(((HE_ACTION_RECORD*) a)->f_70)++;
+		(((HE_ACTION_RECORD*) a)->action_state)++;
 		return;
 	case 1:
 		if (gm_CompareGameTime((void*) &gm_GameTime, a0 + 0x52) > 0) {
 			d2_CloseActionPopup(a);
-			((HE_ACTION_RECORD*) a)->f_70 = 2;
+			((HE_ACTION_RECORD*) a)->action_state = 2;
 			return;
 		}
-		if (he_ActivePromptActorId == *(int*) (*(int*) (a + 0x74) + 8) &&
-		    *&d2_DialogButtonAction != -1) {
+		if (he_ActivePromptActorId == *(int*) (*(int*) (a + 0x74) + 8) && *&d2_DialogButtonAction != -1) {
 			if (*&d2_DialogButtonAction == 2) {
-				io_FormatTextBuffer((int) buf, 0x1764, entityC->entity_index.u16,
-				             entityA->entity_index.u16);
+				io_FormatTextBuffer((int) buf, 0x1764, entityC->entity_index.u16, entityA->entity_index.u16);
 				he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
 				cm_RequestCopyEntityData(entityA->entity_id.s32, entityC->entity_id.s32, -0x14, 1);
-			} else if (*&d2_DialogButtonAction == 1) {
-				io_FormatTextBuffer((int) buf, 0x1765, entityC->entity_index.u16,
-				             entityA->entity_index.u16);
+			}
+			else if (*&d2_DialogButtonAction == 1) {
+				io_FormatTextBuffer((int) buf, 0x1765, entityC->entity_index.u16, entityA->entity_index.u16);
 				he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
 				cm_RequestCopyEntityData(*(int*) (v4 + 2), entityC->entity_id.s32, -0xf, 1);
 				cm_RequestCopyEntityData(entityC->entity_id.s32, *(int*) (v4 + 2), -0xf, 1);
@@ -90,7 +89,8 @@ void he_RunSkillDuelEvent(char* a0)
 			v4 = (unsigned short*) *(int*) (v4 + 2);
 			he_PostEntityMessage((int) v4, (int) v4, buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(entityA->entity_id.s32, entityC->entity_id.s32, -0x14, 1);
-		} else {
+		}
+		else {
 			io_FormatTextBuffer((int) buf, 0x1765, entityC->entity_index.u16, entityA->entity_index.u16);
 			he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(*(int*) (v4 + 2), entityC->entity_id.s32, -0xf, 1);

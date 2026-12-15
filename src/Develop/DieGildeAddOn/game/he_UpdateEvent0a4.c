@@ -13,13 +13,15 @@ void he_UpdateEvent0a4(char* o)
 	float r;
 
 	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->owner);
-	if (((HE_ACTION_RECORD*) o)->f_70 != -1 && ((HE_ACTION_RECORD*) o)->f_70 != -2 && x != 0) {
+	if (((HE_ACTION_RECORD*) o)->action_state != -1 && ((HE_ACTION_RECORD*) o)->action_state != -2 && x != 0) {
 		r = gm_RandomFloat01();
 		if (r > 0.8f) {
 			he_RewardRandomItemOrGold0a4(x);
-		} else if (r > 0.4f) {
+		}
+		else if (r > 0.4f) {
 			he_GrantSmallSkillOrFavor0a4(x);
-		} else {
+		}
+		else {
 			he_GrantScaledGold0a4(x);
 		}
 	}

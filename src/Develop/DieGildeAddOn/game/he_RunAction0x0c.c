@@ -1,10 +1,8 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
@@ -20,13 +18,20 @@ void he_RunAction0x0c(char* u)
 {
 	char* x;
 
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) > 0) {
 			break;
 		}
-		((HE_ACTION_RECORD*) u)->f_c8.s32 = cm_SendSellObjekt(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, ((HE_ACTION_RECORD*) u)->f_b4.s32, 1, gm_ActiveTownIndex, 0);
-		(((HE_ACTION_RECORD*) u)->f_70)++;
+		((HE_ACTION_RECORD*) u)->f_c8.s32 = cm_SendSellObjekt(
+			((HE_ACTION_RECORD*) u)->f_ac.s32,
+			-1,
+			((HE_ACTION_RECORD*) u)->f_b4.s32,
+			1,
+			gm_ActiveTownIndex,
+			0
+		);
+		(((HE_ACTION_RECORD*) u)->action_state)++;
 		break;
 	case 1:
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_c8.s32) == 0) {
@@ -40,7 +45,7 @@ void he_RunAction0x0c(char* u)
 		((HE_ACTION_RECORD*) u)->f_c0 = 0x20;
 		((HE_ACTION_RECORD*) u)->f_c4.s32 = 0;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-		(((HE_ACTION_RECORD*) u)->f_70)++;
+		(((HE_ACTION_RECORD*) u)->action_state)++;
 		break;
 	case 2:
 		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) >= 0) {
@@ -58,7 +63,7 @@ void he_RunAction0x0c(char* u)
 		break;
 	case -2:
 	case -1:
-kill:
+	kill:
 		he_FreeAction(u);
 		break;
 	}

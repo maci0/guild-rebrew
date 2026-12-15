@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_CityDisplayNames[];
 extern char gm_GameTime[];
 extern char str_SPECIAL_TITEL[];
@@ -57,15 +57,15 @@ void he_RunTitleGrantEvent(char* obj)
 		return;
 	}
 	p = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
-	if (((HE_ACTION_RECORD*) obj)->f_70 == -2 || ((HE_ACTION_RECORD*) obj)->f_70 == -1 || rec->entity_index == 0xffff ||
-		p == 0) {
+	if (((HE_ACTION_RECORD*) obj)->action_state == -2 || ((HE_ACTION_RECORD*) obj)->action_state == -1 ||
+		rec->entity_index == 0xffff || p == 0) {
 		if (*(int*) (obj + 0x74) != 0) {
 			d2_CloseActionPopup(obj);
 		}
 		he_FreeAction(obj);
 		return;
 	}
-	switch (((HE_ACTION_RECORD*) obj)->f_70) {
+	switch (((HE_ACTION_RECORD*) obj)->action_state) {
 	case 0:
 		if (*(char**) (obj + 0x74) == 0) {
 			if (p == rec) {
@@ -211,12 +211,12 @@ void he_RunTitleGrantEvent(char* obj)
 
 		d2_SetForm(*(int*) (*(char**) (obj + 0x74) + 8), 2);
 		io_AppendText((char*) (0x161c));
-		((HE_ACTION_RECORD*) obj)->f_70 = 1;
+		((HE_ACTION_RECORD*) obj)->action_state = 1;
 		break;
 	case 1:
 		h = *(char**) (obj + 0x74);
 		if (h == 0) {
-			((HE_ACTION_RECORD*) obj)->f_70 = 0;
+			((HE_ACTION_RECORD*) obj)->action_state = 0;
 			return;
 		}
 		if (he_ActivePromptActorId != *(int*) (h + 8) && d2_UiActionModalActive == 0) {

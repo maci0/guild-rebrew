@@ -1,7 +1,6 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -26,11 +25,11 @@ void he_RunAction0x6f(char* e)
 
 	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
 	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-	if (((HE_ACTION_RECORD*) e)->f_70 == -1) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -1) {
 		he_FreeAction(e);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) e)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -2) {
 		if ((e[0x78] & 4) != 0) {
 			he_FreeAction(e);
 			return;
@@ -38,7 +37,12 @@ void he_RunAction0x6f(char* e)
 		if (a != 0) {
 			cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x800000);
 			if (b != 0) {
-				cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, (-8 - ((HE_ACTION_RECORD*) e)->f_b4.s32) * 5, 1);
+				cm_RequestCopyEntityData(
+					b->entity_id.s32,
+					a->entity_id.s32,
+					(-8 - ((HE_ACTION_RECORD*) e)->f_b4.s32) * 5,
+					1
+				);
 			}
 		}
 		he_FreeAction(e);
@@ -52,7 +56,7 @@ void he_RunAction0x6f(char* e)
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) e)->f_70 == 2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == 2) {
 		r = cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84);
 		if (r == 0) {
 			return;
@@ -69,21 +73,27 @@ void he_RunAction0x6f(char* e)
 		return;
 	}
 	if (b != 0 && b->health.c != 0) {
-		if (((HE_ACTION_RECORD*) e)->f_70 == 1) {
+		if (((HE_ACTION_RECORD*) e)->action_state == 1) {
 			cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x800000);
-			cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, (-2 - ((HE_ACTION_RECORD*) e)->f_b4.s32) * 5, 1);
+			cm_RequestCopyEntityData(
+				b->entity_id.s32,
+				a->entity_id.s32,
+				(-2 - ((HE_ACTION_RECORD*) e)->f_b4.s32) * 5,
+				1
+			);
 			gm_AddTime(e + 0x52, 0, 2, 0);
 			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			return;
 		}
-		if (((HE_ACTION_RECORD*) e)->f_70 == 3) {
+		if (((HE_ACTION_RECORD*) e)->action_state == 3) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			cm_SendSetHE(0, e);
 			return;
 		}
 		if (a->gender.c == 1) {
 			io_FormatTextBuffer(buf, 0xb4, a->entity_index.u16);
-		} else {
+		}
+		else {
 			io_FormatTextBuffer(buf, 0xb5, a->entity_index.u16);
 		}
 		he_RegisterApEvent(((HE_ACTION_RECORD*) e)->house, buf, -((HE_ACTION_RECORD*) e)->f_b8, 0);

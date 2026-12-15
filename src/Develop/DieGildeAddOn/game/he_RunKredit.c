@@ -37,7 +37,7 @@ void he_RunKredit(int loanEvent)
 	if (((HE_ACTION_RECORD*) loanEvent)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) loanEvent)->f_84)) {
 		return;
 	}
-	n = ((HE_ACTION_RECORD*) loanEvent)->f_70;
+	n = ((HE_ACTION_RECORD*) loanEvent)->action_state;
 	((HE_ACTION_RECORD*) loanEvent)->f_84 = -1;
 	if (n < -2) {
 		return;
@@ -49,34 +49,41 @@ void he_RunKredit(int loanEvent)
 		if (((HE_ACTION_RECORD*) loanEvent)->flags.u8 & 2) {
 			obj = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) loanEvent)->f_ac.s32);
 			if (obj) {
-			n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) loanEvent)->f_b0);
-			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
-			       obj->slot_index.u16 * 0x21c);
-			if (!n) {
-				io_FormatTextBuffer(buf, 0x18e7, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
-				he_PostEntityMessage(slot->entity_id.s32, -1, buf, 0, 0x5ff, 0);
-				((HE_ACTION_RECORD*) loanEvent)->f_84 = cm_SendSetHE(-1, loanEvent);
-				return;
-			}
-			f = (((HE_ACTION_RECORD*) loanEvent)->f_b4.s32 *
-			             (((HE_ACTION_RECORD*) loanEvent)->f_c0 * dbl_0_01));
-			time = gm_AccumulateTyped2(n);
-			if ((float) time < f) {
-				time = f;
-				io_FormatTextBuffer(msg, 0x18e8, time);
-				n = gm_CollectPaymentOrLiquidate(obj->entity_id.s32, (char*) n, time, msg);
-				obj->f_55 += n;
-				if (slot->entity_state.u8 == 6 ||
-				    slot->entity_state.u8 == 7) {
-					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, msg, 0, 0x5ff, 0);
+				n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) loanEvent)->f_b0);
+				slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + obj->slot_index.u16 * 0x21c);
+				if (!n) {
+					io_FormatTextBuffer(buf, 0x18e7, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
+					he_PostEntityMessage(slot->entity_id.s32, -1, buf, 0, 0x5ff, 0);
+					((HE_ACTION_RECORD*) loanEvent)->f_84 = cm_SendSetHE(-1, loanEvent);
+					return;
 				}
-			} else {
-				cm_RequestTransferCurrencyNoKill(obj->entity_id.s32, ((HE_ACTION_RECORD*) loanEvent)->f_b0,
-				           gm_ActiveTownIndex, f);
-				obj->f_55 = (obj->f_55 + f);
+				f = (((HE_ACTION_RECORD*) loanEvent)->f_b4.s32 * (((HE_ACTION_RECORD*) loanEvent)->f_c0 * dbl_0_01));
+				time = gm_AccumulateTyped2(n);
+				if ((float) time < f) {
+					time = f;
+					io_FormatTextBuffer(msg, 0x18e8, time);
+					n = gm_CollectPaymentOrLiquidate(obj->entity_id.s32, (char*) n, time, msg);
+					obj->f_55 += n;
+					if (slot->entity_state.u8 == 6 || slot->entity_state.u8 == 7) {
+						he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, msg, 0, 0x5ff, 0);
+					}
+				}
+				else {
+					cm_RequestTransferCurrencyNoKill(
+						obj->entity_id.s32,
+						((HE_ACTION_RECORD*) loanEvent)->f_b0,
+						gm_ActiveTownIndex,
+						f
+					);
+					obj->f_55 = (obj->f_55 + f);
+				}
 			}
-			} else {
-				sprintf(info, (char*) &str_he_RunKredit_Could_not_find_GebaeudeId_i, ((HE_ACTION_RECORD*) loanEvent)->f_ac.s32);
+			else {
+				sprintf(
+					info,
+					(char*) &str_he_RunKredit_Could_not_find_GebaeudeId_i,
+					((HE_ACTION_RECORD*) loanEvent)->f_ac.s32
+				);
 				he_FreeAction(loanEvent);
 				return;
 			}
@@ -88,35 +95,53 @@ void he_RunKredit(int loanEvent)
 		}
 		obj = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) loanEvent)->f_ac.s32);
 		if (obj) {
-			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
-			       obj->slot_index.u16 * 0x21c);
+			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + obj->slot_index.u16 * 0x21c);
 			n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) loanEvent)->f_b0);
 			if (((HE_ACTION_RECORD*) loanEvent)->flags.u8 & 2) {
 				time = gm_AccumulateTyped2(n);
-				if (time < ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32)
+				if (time < ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32) {
 					io_FormatTextBuffer(buf, 0x18ea, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
-				else
+				}
+				else {
 					io_FormatTextBuffer(buf, 0x18e9, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
-				gm_CollectPaymentOrLiquidate(obj->entity_id.s32, (char*) n,
-				           ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32, buf);
-				if (time < ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32)
-					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &str_NACHRICHTEN_HS_69);
-				else
+				}
+				gm_CollectPaymentOrLiquidate(
+					obj->entity_id.s32,
+					(char*) n,
+					((HE_ACTION_RECORD*) loanEvent)->f_b4.s32,
+					buf
+				);
+				if (time < ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32) {
+					he_PostEntityMessage(
+						((HE_ACTION_RECORD*) loanEvent)->f_b0,
+						-1,
+						buf,
+						0,
+						0x5ff,
+						(char*) &str_NACHRICHTEN_HS_69
+					);
+				}
+				else {
 					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &str_empty);
-				if (slot->entity_state.u8 == 6 ||
-				    slot->entity_state.u8 == 7) {
-					io_FormatTextBuffer(msg, 0x18d8, *(unsigned short*) n, obj,
-					           ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
+				}
+				if (slot->entity_state.u8 == 6 || slot->entity_state.u8 == 7) {
+					io_FormatTextBuffer(
+						msg,
+						0x18d8,
+						*(unsigned short*) n,
+						obj,
+						((HE_ACTION_RECORD*) loanEvent)->f_b4.s32
+					);
 					he_PostEntityMessage(slot->entity_id.s32, -1, msg, 0, 0x5ff, 0);
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		obj = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) loanEvent)->f_ac.s32);
 		if (obj) {
 			n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) loanEvent)->f_b0);
-			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
-			       obj->slot_index.u16 * 0x21c);
+			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + obj->slot_index.u16 * 0x21c);
 			if (!n) {
 				io_FormatTextBuffer(msg, 0x18e7, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
 				he_PostEntityMessage(slot->entity_id.s32, -1, msg, 0, 0x5ff, 0);

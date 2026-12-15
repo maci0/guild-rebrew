@@ -54,22 +54,22 @@ void he_RunUmlandPatrol(char* obj)
 	found = 0;
 	added = 0;
 
-	if (((HE_ACTION_RECORD*) obj)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) obj)->action_state == -2) {
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
 			he_FreeAction(obj);
 			return;
 		}
-		((HE_ACTION_RECORD*) obj)->f_70 = 5;
+		((HE_ACTION_RECORD*) obj)->action_state = 5;
 		added = 1;
 	}
-	if (((HE_ACTION_RECORD*) obj)->f_70 == -1) {
+	if (((HE_ACTION_RECORD*) obj)->action_state == -1) {
 		he_FreeAction(obj);
 		return;
 	}
 	if (!(((HE_ACTION_RECORD*) obj)->flags.u8 & 4)) {
 		time = (pos14_7f4c00*) (obj + 0x52);
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-		switch (((HE_ACTION_RECORD*) obj)->f_70) {
+		switch (((HE_ACTION_RECORD*) obj)->action_state) {
 		default:
 			return;
 		case 0:
@@ -171,7 +171,7 @@ void he_RunUmlandPatrol(char* obj)
 					((CM_CUTSCENE_PACKET_03*) msg)->f_104 = -1;
 					gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0x1e, 0, 0);
 					((HE_ACTION_RECORD*) obj)->f_d8 = cm_EnqueueStagedPacket(msg);
-					((HE_ACTION_RECORD*) obj)->f_70 = 3;
+					((HE_ACTION_RECORD*) obj)->action_state = 3;
 					gm_AddTime(time, 0, 0xa, 0);
 					((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(3, obj);
 					return;

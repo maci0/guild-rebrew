@@ -2,15 +2,13 @@
 /* SIZE 0xe */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* SIZE 0x21c */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
@@ -43,9 +41,9 @@ void he_RunBuildingExpansion(char* u)
 	int off;
 	int msg;
 
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
-		((HE_ACTION_RECORD*) u)->f_70 += 1;
+		((HE_ACTION_RECORD*) u)->action_state += 1;
 		return;
 	case 1:
 		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) >= 0) {
@@ -60,26 +58,28 @@ void he_RunBuildingExpansion(char* u)
 		if (p == 0) {
 			goto kill;
 		}
-		t = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p];
+		t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p];
 		if (h->type.s16 != 0x116) {
 			a = t->dimension_240;
 			b = t->dimension_241;
-		} else {
+		}
+		else {
 			a = b = t->dimension_242;
 		}
 		if (((HE_ACTION_RECORD*) u)->f_b0 > 0) {
 			((HE_ACTION_RECORD*) u)->f_b0 -= 1;
 			if (h->f_1c.u8[0] < a) {
-				cm_BeginPacketFieldDelta((char *) h, h->entity_id.s32);
-				off = ((char *) h) - cm_PacketDeltaBase + 0x1c;
+				cm_BeginPacketFieldDelta((char*) h, h->entity_id.s32);
+				off = ((char*) h) - cm_PacketDeltaBase + 0x1c;
 				cm_AppendPacketFieldValue(1, 1, off, &v);
 				cm_RequestChangeAttribute();
 			}
-		} else if (((HE_ACTION_RECORD*) u)->f_b4.s32 > 0) {
+		}
+		else if (((HE_ACTION_RECORD*) u)->f_b4.s32 > 0) {
 			((HE_ACTION_RECORD*) u)->f_b4.s32 -= 1;
 			if (h->f_1c.u8[1] < b) {
-				cm_BeginPacketFieldDelta((char *) h, h->entity_id.s32);
-				off = ((char *) h) - cm_PacketDeltaBase + 0x1d;
+				cm_BeginPacketFieldDelta((char*) h, h->entity_id.s32);
+				off = ((char*) h) - cm_PacketDeltaBase + 0x1d;
 				cm_AppendPacketFieldValue(1, 1, off, &v);
 				cm_RequestChangeAttribute();
 			}
@@ -101,10 +101,30 @@ void he_RunBuildingExpansion(char* u)
 		w = gm_FindBuildingPrimarySlot(p);
 		io_FormatTextBuffer(text, 0x1bba, p);
 		if (w != 0) {
-			he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, -1, text, 0, msg, ((BUILDING_RECORD*)
-				p)->entity_id.s32, ((OBJECT_INSTANCE*) w)->entity_id.s32, 0, 0);
-		} else {
-			he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, -1, text, 0, msg, ((BUILDING_RECORD*) p)->entity_id.s32, -1, 0, 0);
+			he_MessageBoxQuickjump(
+				((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
+				-1,
+				text,
+				0,
+				msg,
+				((BUILDING_RECORD*) p)->entity_id.s32,
+				((OBJECT_INSTANCE*) w)->entity_id.s32,
+				0,
+				0
+			);
+		}
+		else {
+			he_MessageBoxQuickjump(
+				((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
+				-1,
+				text,
+				0,
+				msg,
+				((BUILDING_RECORD*) p)->entity_id.s32,
+				-1,
+				0,
+				0
+			);
 		}
 		he_FreeAction(u);
 		break;

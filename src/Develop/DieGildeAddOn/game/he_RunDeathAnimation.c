@@ -1,15 +1,15 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 
 char* gm_LookupEntityRecordById(int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 char* ch_CreateAction(char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void he_FreeAction(char*);
@@ -19,7 +19,7 @@ void he_RunDeathAnimation(char* u)
 {
 	char* h;
 
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
@@ -29,7 +29,7 @@ void he_RunDeathAnimation(char* u)
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (h + 0x184) + 0x28)));
 		}
 		((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) h, 0);
-		(((HE_ACTION_RECORD*) u)->f_70)++;
+		(((HE_ACTION_RECORD*) u)->action_state)++;
 		break;
 	case 1:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
@@ -37,7 +37,7 @@ void he_RunDeathAnimation(char* u)
 			goto kill;
 		}
 		if (*(char**) (h + 0x184) == 0 || *(int*) (*(char**) (h + 0x184) + 0x28) == -1) {
-			(((HE_ACTION_RECORD*) u)->f_70)++;
+			(((HE_ACTION_RECORD*) u)->action_state)++;
 		}
 		break;
 	case 2:
@@ -55,7 +55,7 @@ void he_RunDeathAnimation(char* u)
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
-		(((HE_ACTION_RECORD*) u)->f_70)++;
+		(((HE_ACTION_RECORD*) u)->action_state)++;
 		break;
 	case 3:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
@@ -64,7 +64,7 @@ void he_RunDeathAnimation(char* u)
 		}
 	case -2:
 	case -1:
-kill:
+	kill:
 		he_FreeAction(u);
 		break;
 	}

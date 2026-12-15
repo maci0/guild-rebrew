@@ -56,7 +56,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 	int k;
 	int c;
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
 		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
@@ -68,7 +68,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
 			io_AppendText((char*) (0x17e8), q->entity_index.u16, p, ((HE_ACTION_RECORD*) e)->f_b0);
-			((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
+			((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 			return;
 		}
 		if (gm_CompareGameTime((int*) (e + 0x52), (int) &gm_GameTime) >= 0) {

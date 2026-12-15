@@ -79,13 +79,13 @@ void he_RunAbbau(char* self)
 		map = (ENTITY_SLOT*) ((char*) gm_EntitySlotTable +
 							  ((BUILDING_RECORD*) node)->slot_index.u16 * sizeof(ENTITY_RECORD));
 	}
-	switch (((HE_ACTION_RECORD*) self)->f_70) {
+	switch (((HE_ACTION_RECORD*) self)->action_state) {
 	case 0:
-		((HE_ACTION_RECORD*) self)->f_70 += 1;
+		((HE_ACTION_RECORD*) self)->action_state += 1;
 		return;
 	case 1:
 		if (((HE_ACTION_RECORD*) self)->f_14 == 0 && ((HE_ACTION_RECORD*) self)->f_18 == 0) {
-			((HE_ACTION_RECORD*) self)->f_70 = 2;
+			((HE_ACTION_RECORD*) self)->action_state = 2;
 			return;
 		}
 		gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
@@ -173,12 +173,12 @@ void he_RunAbbau(char* self)
 		return;
 	case 2:
 		if (((HE_ACTION_RECORD*) self)->f_14 > 0 || ((HE_ACTION_RECORD*) self)->f_18 > 0) {
-			((HE_ACTION_RECORD*) self)->f_70 = 1;
+			((HE_ACTION_RECORD*) self)->action_state = 1;
 			return;
 		}
 		gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
 		if (node == 0) {
-			((HE_ACTION_RECORD*) self)->f_70 = -1;
+			((HE_ACTION_RECORD*) self)->action_state = -1;
 			return;
 		}
 		for (i = 0; i < 768; i++) {

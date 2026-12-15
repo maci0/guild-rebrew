@@ -1,6 +1,5 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -54,12 +53,13 @@ void he_AllocTalentBoost(char* obj)
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);
 		((HE_ACTION_RECORD*) obj)->f_ac.u8[0] = 0x15;
-		((HE_ACTION_RECORD*) obj)->f_70 = 0;
+		((HE_ACTION_RECORD*) obj)->action_state = 0;
 		((HE_ACTION_RECORD*) obj)->f_ac.u8[1] = tilt;
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		if (gm_AllEntitiesControllable != 0) {
 			gm_AddTime(obj + 0x52, 0, 0, 1);
-		} else {
+		}
+		else {
 			gm_AddTime(obj + 0x52, 5, 0, 0);
 		}
 		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;

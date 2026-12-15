@@ -1,8 +1,8 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/plant_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/plant_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(char* dst, int a, int b, int c);
@@ -25,7 +25,7 @@ void he_StartErnten(char* obj)
 
 	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 	gm_AddTime(obj + 0x52, 0, 0, 1);
-	((HE_ACTION_RECORD*) obj)->f_70 = 0;
+	((HE_ACTION_RECORD*) obj)->action_state = 0;
 	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 	if (e != 0) {
 		recordKey = e->f_71.s32;
@@ -35,11 +35,16 @@ void he_StartErnten(char* obj)
 			if (pal != 0) {
 				if (pal->task_state != 0x28) {
 					v = gm_QueryEntities(e->f_5d.s32, 1, 0, 0xfd);
-					((void (*)(char* obj, int a, int id, int b)) he_AssignActionSlot)((char *) e, v, pal->entity_index.u16, (int) obj);
-					((HE_ACTION_RECORD*) obj)->f_c0 = cm_SendChainRecordLookup(((HE_ACTION_RECORD*) obj)->f_ac.s32,
+					((void (*)(char* obj, int a, int id, int b))
+						 he_AssignActionSlot)((char*) e, v, pal->entity_index.u16, (int) obj);
+					((HE_ACTION_RECORD*) obj)->f_c0 = cm_SendChainRecordLookup(
+						((HE_ACTION_RECORD*) obj)->f_ac.s32,
 						t->f_8.c,
 						t->f_9.c,
-						t->f_a.u16, 1, ((HE_ACTION_RECORD*) obj)->serial);
+						t->f_a.u16,
+						1,
+						((HE_ACTION_RECORD*) obj)->serial
+					);
 					*(unsigned short*) (obj + 0xbc) = t->f_a.u16;
 					((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 					return;
@@ -47,7 +52,7 @@ void he_StartErnten(char* obj)
 			}
 		}
 		else if (pal != 0) {
-			((void (*)(char* obj, int a, int id, int b)) he_AssignActionSlot)((char *) e, 0, pal->entity_index.u16, 0);
+			((void (*)(char* obj, int a, int id, int b)) he_AssignActionSlot)((char*) e, 0, pal->entity_index.u16, 0);
 		}
 	}
 	he_FreeAction(obj);

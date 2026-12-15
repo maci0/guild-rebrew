@@ -1,10 +1,11 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern void gm_ResolveEntityById(char**, int, int, int); extern char* gm_QueryEntities(int, ...);
+#include "Develop/Units/d2.v1/d2_gui.h"
+extern void gm_ResolveEntityById(char**, int, int, int);
+extern char* gm_QueryEntities(int, ...);
 extern void he_FreeAction(char*);
 extern char* he_StartHandlungSearch(int, int, int, ...);
 extern int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
@@ -41,7 +42,7 @@ void he_RunInvitation(char* action)
 	v10 = 0;
 	v13 = 0;
 	v15 = 0;
-	if (((HE_ACTION_RECORD*) action)->f_70 == -1 || ((HE_ACTION_RECORD*) action)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) action)->action_state == -1 || ((HE_ACTION_RECORD*) action)->action_state == -2) {
 		if (*(int*) (action + 0x74)) {
 			d2_CloseActionPopup(action);
 		}
@@ -108,9 +109,9 @@ void he_RunInvitation(char* action)
 	v3 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) idx * 0x21c);
 	v6 = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) idx * 0x21c);
 	if (v6 != 6 && v6 != 7) {
-		((HE_ACTION_RECORD*) action)->f_70 = 2;
+		((HE_ACTION_RECORD*) action)->action_state = 2;
 	}
-	switch (((HE_ACTION_RECORD*) action)->f_70) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 2:
 		if (ai_CheckFavorRankAcceptance((unsigned short*) v7, (unsigned short*) v3) == 1) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
@@ -169,7 +170,7 @@ void he_RunInvitation(char* action)
 	case 1:
 		if (gm_CompareGameTime((char*) &gm_GameTime, action + 0x52) > 0) {
 			d2_CloseActionPopup(action);
-			((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
+			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 			return;
 		}
 		if (*(int*) (*(int*) (action + 0x74) + 8) != he_ActivePromptActorId) {
@@ -262,7 +263,7 @@ void he_RunInvitation(char* action)
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
 		d3snd_PlaySoundEffect(-7, 0, str_NACHRICHTEN_HS_28, 0);
-		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
+		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 		return;
 	}
 }

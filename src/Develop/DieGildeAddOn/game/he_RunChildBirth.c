@@ -47,7 +47,7 @@ void he_RunChildBirth(char* action)
 	else if (entry->health.c == 0) {
 		goto tail;
 	}
-	state = ((HE_ACTION_RECORD*) action)->f_70;
+	state = ((HE_ACTION_RECORD*) action)->action_state;
 	if (state == -2) {
 		goto tail;
 	}
@@ -89,7 +89,7 @@ void he_RunChildBirth(char* action)
 				}
 				cm_RequestAllocSpieler(8, rec->entity_id.s32, entry->entity_id.s32, 0, v20, 0, 0, 2);
 			}
-			((HE_ACTION_RECORD*) action)->f_70 = 0;
+			((HE_ACTION_RECORD*) action)->action_state = 0;
 			((HE_ACTION_RECORD*) action)->f_52 += (gm_RandomMod(8) & 0xffff) + 1;
 			return;
 		}
@@ -109,7 +109,7 @@ void he_RunChildBirth(char* action)
 		f = (factor * factor);
 		threshold = (f * *(float*) (action + 0xac));
 		if ((1.0f - f) + gm_RandomFloat01() < threshold) {
-			((HE_ACTION_RECORD*) action)->f_70 = 1;
+			((HE_ACTION_RECORD*) action)->action_state = 1;
 			((HE_ACTION_RECORD*) action)->f_52 += 1;
 			*(float*) (action + 0xac) = 0;
 			return;

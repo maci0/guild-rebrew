@@ -13,7 +13,6 @@ struct house {
 #include "Develop/client_types.h"
 /* SIZE 0xe */
 
-
 extern pos14_7f4c00 gm_GameTime;
 extern struct house gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -48,11 +47,11 @@ void he_RunUpgraden(char* e)
 	unsigned char* p;
 	char buf[0x200];
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-		if (who != 0 && (unsigned char) who[((HE_ACTION_RECORD*) e)->f_b0 + 0x80] < 252.0f
-		    && gm_CompareGameTime(&gm_GameTime, (pos14_7f4c00*) (e + 0xb8)) < 0) {
+		if (who != 0 && (unsigned char) who[((HE_ACTION_RECORD*) e)->f_b0 + 0x80] < 252.0f &&
+			gm_CompareGameTime(&gm_GameTime, (pos14_7f4c00*) (e + 0xb8)) < 0) {
 			unsigned char add;
 			float skill;
 			double months;
@@ -61,7 +60,9 @@ void he_RunUpgraden(char* e)
 				break;
 			}
 			skill = gm_GetBuildingTechEffect(q, 0xc, 1);
-			months = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*)) gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q) * (1.0 / 30.0);
+			months = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*))
+						  gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q) *
+					 (1.0 / 30.0);
 			add = ((months * 8.0) * (skill * 0.01 + 1.0));
 			p = (unsigned char*) &who[((HE_ACTION_RECORD*) e)->f_b0 + 0x80];
 			add = (add / (*p * (1.0f / 252.0f) + 1.0));
@@ -89,8 +90,17 @@ void he_RunUpgraden(char* e)
 			}
 			if (s != 0) {
 				io_FormatTextBuffer(buf, 0x1bc8, ((ENTITY_SLOT*) who)->entity_index.u16, q);
-				he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].handle, ((HE_ACTION_RECORD*) e)->f_10, buf, 0, 0x5f2,
-				    ((BUILDING_RECORD*) q)->entity_id.s32, *(int*) (s + 2), str_empty, "_NACHRICHTEN_HS_81");
+				he_MessageBoxQuickjump(
+					gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].handle,
+					((HE_ACTION_RECORD*) e)->f_10,
+					buf,
+					0,
+					0x5f2,
+					((BUILDING_RECORD*) q)->entity_id.s32,
+					*(int*) (s + 2),
+					str_empty,
+					"_NACHRICHTEN_HS_81"
+				);
 			}
 		}
 		((void (*)(char*, int, int, int)) he_AssignActionSlot)(q, 0, ((ENTITY_SLOT*) who)->entity_index.u16, 0);

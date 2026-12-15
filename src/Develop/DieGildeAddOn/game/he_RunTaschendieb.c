@@ -73,7 +73,7 @@ void he_RunTaschendieb(int event)
 		v4 = *(unsigned short*) (v6 + 0x27) * 0x21c + ADDR_7F4CA0;
 		source_entity = v4;
 	}
-	if (((HE_ACTION_RECORD*) event)->f_70 != -2 && v4 != 0) {
+	if (((HE_ACTION_RECORD*) event)->action_state != -2 && v4 != 0) {
 		v14 = 0;
 		while (v14 == 0) {
 			if (6 <= ((HE_ACTION_RECORD*) event)->f_d0.u8[2]) {
@@ -87,7 +87,7 @@ void he_RunTaschendieb(int event)
 			v17 = ((HE_ACTION_RECORD*) event)->f_d0.u8[2];
 			((HE_ACTION_RECORD*) event)->f_d0.u8[2] = ((HE_ACTION_RECORD*) event)->f_d0.u8[2] + 1;
 		}
-		((HE_ACTION_RECORD*) event)->f_70 = 0x1e0 < v5;
+		((HE_ACTION_RECORD*) event)->action_state = 0x1e0 < v5;
 		action_time_fields = (int*) (event + 0x52);
 		*action_time_fields = *(int*) ADDR_7F4C00;
 		action_time_fields[1] = *(int*) &gm_GameTimeHour;
@@ -97,9 +97,9 @@ void he_RunTaschendieb(int event)
 		((HE_ACTION_RECORD*) event)->f_d0.u8[2] = (((HE_ACTION_RECORD*) event)->f_d0.u8[2] % 6);
 	}
 	else {
-		((HE_ACTION_RECORD*) event)->f_70 = 1;
+		((HE_ACTION_RECORD*) event)->action_state = 1;
 	}
-	switch (((HE_ACTION_RECORD*) event)->f_70) {
+	switch (((HE_ACTION_RECORD*) event)->action_state) {
 	case 0:
 		if (v14 != 0 && *(int*) (*(int*) ((char*) v14 + 0x184) + 0x128) == 0) {
 			{

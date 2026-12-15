@@ -4,7 +4,6 @@ void he_FreeAction(char*);
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-
 char* gm_StartFilteredEntitySearch(int, int, int);
 int cm_SendSetHE(int, char*);
 typedef struct Bld57aa Bld57aa;
@@ -17,7 +16,7 @@ void he_RunAction0x90(char* o)
 	pos14_7f4c00* p;
 	char* e;
 
-	if (((HE_ACTION_RECORD*) o)->f_70 == -2 || ((HE_ACTION_RECORD*) o)->f_70 == -1) {
+	if (((HE_ACTION_RECORD*) o)->action_state == -2 || ((HE_ACTION_RECORD*) o)->action_state == -1) {
 		he_FreeAction(o);
 	}
 	if (o[0x78] & 4) {
@@ -30,16 +29,22 @@ void he_RunAction0x90(char* o)
 		cm_SendSetHE(-1, o);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) o)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) o)->action_state != 0) {
 		return;
 	}
 	if (((HE_ACTION_RECORD*) o)->f_b8 < 4) {
-		he_ApplyBuildingAura((Bld57aa*) e, ((HE_ACTION_RECORD*) o)->f_b0, ((HE_ACTION_RECORD*) o)->f_b4.s32, ((HE_ACTION_RECORD*) o)->f_b8);
+		he_ApplyBuildingAura(
+			(Bld57aa*) e,
+			((HE_ACTION_RECORD*) o)->f_b0,
+			((HE_ACTION_RECORD*) o)->f_b4.s32,
+			((HE_ACTION_RECORD*) o)->f_b8
+		);
 		gm_AddTime(p, 0, 0x1e, 0);
 		(((HE_ACTION_RECORD*) o)->f_b8)++;
 		cm_SendSetHE(0, o);
-	} else {
-		((HE_ACTION_RECORD*) o)->f_70 = -1;
+	}
+	else {
+		((HE_ACTION_RECORD*) o)->action_state = -1;
 		gm_AddTime(p, 0x16, 0, 0);
 		cm_SendSetHE(-1, o);
 	}

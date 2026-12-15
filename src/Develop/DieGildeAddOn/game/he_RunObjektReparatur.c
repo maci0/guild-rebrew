@@ -1,8 +1,7 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
 int gm_ResolveEntityById();
 int gm_GetElapsedMinutes(void*, void*);
 void gm_AddTime(void*, int, int, int);
@@ -31,7 +30,7 @@ void he_RunObjektReparatur(char* e)
 	int i;
 
 	item = 0;
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		msg = (int*) (e + 0x60);
 		i = gm_GetElapsedMinutes(msg, &gm_GameTime);
@@ -45,8 +44,9 @@ void he_RunObjektReparatur(char* e)
 			gm_ChangeObjektZustand(((HE_ACTION_RECORD*) e)->f_ac.s32, i / ((HE_ACTION_RECORD*) e)->f_b8);
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((e + 0x52), 0, ((HE_ACTION_RECORD*) e)->f_b8 * 2, 0);
-		} else {
-			((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
+		}
+		else {
+			((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 		}
 		msg[0] = ((int*) &gm_GameTime)[0];
 		msg[1] = ((int*) &gm_GameTime)[1];
@@ -59,10 +59,30 @@ void he_RunObjektReparatur(char* e)
 			io_FormatTextBuffer(buf, 0x1c49, (((OBJECT_INSTANCE*) item)->type.u16) * 2 + 0x9a8);
 			p = (int*) gm_FindBuildingPrimarySlot((unsigned char*) gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_10));
 			if (p != 0) {
-				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 4), -1, buf, 0, 0x5ec, ((HE_ACTION_RECORD*) e)->f_10,
-					((OBJECT_INSTANCE*) p)->entity_id.s32, 0, "_NACHRICHTEN_HS_55");
-			} else {
-				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 4), -1, buf, 0, 0x5ec, ((HE_ACTION_RECORD*) e)->f_10, -1, 0, "_NACHRICHTEN_HS_55");
+				he_MessageBoxQuickjump(
+					*(int*) (gm_EntitySlotTable + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 4),
+					-1,
+					buf,
+					0,
+					0x5ec,
+					((HE_ACTION_RECORD*) e)->f_10,
+					((OBJECT_INSTANCE*) p)->entity_id.s32,
+					0,
+					"_NACHRICHTEN_HS_55"
+				);
+			}
+			else {
+				he_MessageBoxQuickjump(
+					*(int*) (gm_EntitySlotTable + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 4),
+					-1,
+					buf,
+					0,
+					0x5ec,
+					((HE_ACTION_RECORD*) e)->f_10,
+					-1,
+					0,
+					"_NACHRICHTEN_HS_55"
+				);
 			}
 		}
 		cm_RequestChangeBits(((OBJECT_INSTANCE*) item)->entity_id.s32, 0x13, 1, 0, 0x20);

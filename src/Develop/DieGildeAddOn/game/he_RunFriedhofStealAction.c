@@ -1,13 +1,10 @@
 #include <string.h>
 
 /* SIZE 0x21c */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 char* gm_LookupEntityRecordById(int);
@@ -35,7 +32,7 @@ void he_RunFriedhofStealAction(char* e)
 	char* sel;
 	int n;
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case -2:
 	case -1:
 		he_FreeAction(e);
@@ -46,8 +43,8 @@ void he_RunFriedhofStealAction(char* e)
 		return;
 	}
 	o = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-	if (o == 0 || (p = (BUILDING_RECORD*) o->home_building.p) == 0
-	    || gm_GetEntityRelation(p->slot_index.u16, o->entity_index.u16) > -26) {
+	if (o == 0 || (p = (BUILDING_RECORD*) o->home_building.p) == 0 ||
+		gm_GetEntityRelation(p->slot_index.u16, o->entity_index.u16) > -26) {
 		he_FreeAction(e);
 		return;
 	}
@@ -55,7 +52,7 @@ void he_RunFriedhofStealAction(char* e)
 	if (r == 0) {
 		r = gm_QueryEntities(p->f_5d.s32, 2, 6, r, 0x116);
 	}
-	q = gm_FindBuildingPrimarySlot((char *) p);
+	q = gm_FindBuildingPrimarySlot((char*) p);
 	if (r != 0) {
 		n = 0;
 		memset(list, 0, sizeof(list));
@@ -66,7 +63,14 @@ void he_RunFriedhofStealAction(char* e)
 			sel = list[gm_RandomMod(n)];
 			if (sel != 0) {
 				gm_GetSeasonPrice(*(unsigned short*) sel, gm_ActiveTownIndex);
-				cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) r)->entity_id.s32, *(unsigned short*) sel, 1, gm_ActiveTownIndex, 0);
+				cm_SendSellObjekt(
+					-1,
+					((OBJECT_INSTANCE*) r)->entity_id.s32,
+					*(unsigned short*) sel,
+					1,
+					gm_ActiveTownIndex,
+					0
+				);
 				switch (main_GetLanguage()) {
 				case 0:
 				case 2:
@@ -76,8 +80,17 @@ void he_RunFriedhofStealAction(char* e)
 					io_FormatTextBuffer(buf, 0x414b, 0x229, *(unsigned short*) sel * 2 + 0x9a8, o->home_building.s32);
 					break;
 				}
-				he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, -1, buf, 0, 0x5f2, p->entity_id.s32,
-				    ((OBJECT_INSTANCE*) q)->entity_id.s32, 0, "_NACHRICHTEN_FRIEDHOF_06");
+				he_MessageBoxQuickjump(
+					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
+					-1,
+					buf,
+					0,
+					0x5f2,
+					p->entity_id.s32,
+					((OBJECT_INSTANCE*) q)->entity_id.s32,
+					0,
+					"_NACHRICHTEN_FRIEDHOF_06"
+				);
 			}
 		}
 	}

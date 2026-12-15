@@ -5,7 +5,6 @@ void he_FreeAction(char*);
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-
 unsigned short* gm_LookupEntityRecordById(int);
 char* gm_SearchTable67(int);
 char* gm_QueryEntities(int, int, int, int);
@@ -29,7 +28,7 @@ void he_StartGrabpflege(char* o)
 			((HE_ACTION_RECORD*) o)->f_b8 = 0x1fe;
 			*(pos14_7f4c00*) (o + 0xbc) = gm_GameTime;
 			*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-			((HE_ACTION_RECORD*) o)->f_70 = 0;
+			((HE_ACTION_RECORD*) o)->action_state = 0;
 			gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 			return;
 		}

@@ -1,8 +1,7 @@
-#include "Develop/client_types.h"
-
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 int gm_StartFilteredEntitySearch(int a, int b, int c);
 void* gm_QueryEntities(int a, int b, int c, int d, int e);
 void* gm_LookupEntityRecordById(int id);
@@ -43,6 +42,6 @@ void he_StartRohstoffsuchen(char* event)
 	*(pos14_7f4c00*) (event + 0xb8) = gm_GameTime;
 	((HE_ACTION_RECORD*) event)->f_b4.s32 = 0x168;
 	*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
-	((HE_ACTION_RECORD*) event)->f_70 = 0;
+	((HE_ACTION_RECORD*) event)->action_state = 0;
 	gm_AddTime(event + 0x52, 0, 5, 0);
 }

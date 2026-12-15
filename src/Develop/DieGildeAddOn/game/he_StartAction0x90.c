@@ -1,8 +1,8 @@
 #include <string.h>
 
 /* SIZE 0xf8 */
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -22,9 +22,7 @@ struct msg {
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-
 extern pos14_7f4c00 gm_GameTime;
-
 
 char* he_StartHandlungSearch(int, ...);
 char* he_fn_Handlung(void);
@@ -39,7 +37,7 @@ void he_StartAction0x90(char* u)
 	struct msg m;
 	char* o;
 
-	((HE_ACTION_RECORD*) u)->f_70 = 0;
+	((HE_ACTION_RECORD*) u)->action_state = 0;
 	if (u[0x78] & 4) {
 		return;
 	}
@@ -67,7 +65,10 @@ void he_StartAction0x90(char* u)
 	if (((HE_ACTION_RECORD*) u)->f_b0 > 2) {
 		((HE_ACTION_RECORD*) u)->f_b0 = 2;
 	}
-	gm_ModifyHealth(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, -((((HE_ACTION_RECORD*) u)->f_b4.s32 + 2) * (((HE_ACTION_RECORD*) u)->f_b0 + 2)));
+	gm_ModifyHealth(
+		((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
+		-((((HE_ACTION_RECORD*) u)->f_b4.s32 + 2) * (((HE_ACTION_RECORD*) u)->f_b0 + 2))
+	);
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 	cm_SendSetHE(0, u);
 }

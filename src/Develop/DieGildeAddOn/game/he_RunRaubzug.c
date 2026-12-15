@@ -1,10 +1,11 @@
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <string.h>
 #pragma intrinsic(memcpy, memset, strcpy, strlen, strcat)
 
 #include "Develop/client_types.h"
@@ -19,12 +20,11 @@ extern char s_6a6a60[];
 extern char s_6a6a40[];
 
 extern char s_68be9c[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_NACHRICHTEN_HS_77[19];
 extern char str_Z_T_A[7];
 extern int d2_ObjektNameTable[];
-
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -88,7 +88,7 @@ void he_RunRaubzug(char* actionRecord)
 	memcpy(gestik[2], str_spezial_meckern, 0x10);
 	memset(gestik[2] + 0x10, 0, 0x30);
 
-	switch (((HE_ACTION_RECORD*) actionRecord)->f_70) {
+	switch (((HE_ACTION_RECORD*) actionRecord)->action_state) {
 	case 0: {
 		ENTITY_SLOT* e;
 
@@ -100,8 +100,8 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e) {
-					((void (*)(int, int, int, int)
-					) he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
+					((void (*)(int, int, int, int))
+						 he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + cnt * 4));
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + cnt * 4), rec1->entity_id.s32, -1, 0, 1, s_6a6dc4);
 				}
@@ -109,7 +109,7 @@ void he_RunRaubzug(char* actionRecord)
 		}
 		*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
 		gm_AddTime(actionRecord + 0x52, 0, 4, 0);
-		((HE_ACTION_RECORD*) actionRecord)->f_70 = 1;
+		((HE_ACTION_RECORD*) actionRecord)->action_state = 1;
 		return;
 	}
 	case 1: {
@@ -128,7 +128,7 @@ void he_RunRaubzug(char* actionRecord)
 		}
 		*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
 		gm_AddTime(actionRecord + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) actionRecord)->f_70 = 2;
+		((HE_ACTION_RECORD*) actionRecord)->action_state = 2;
 		return;
 	}
 	case 2: {
@@ -154,7 +154,7 @@ void he_RunRaubzug(char* actionRecord)
 				);
 				((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (h + 4);
 				((HE_ACTION_RECORD*) actionRecord)->f_bc = *(int*) (h + 0xb0);
-				((HE_ACTION_RECORD*) actionRecord)->f_70 = 3;
+				((HE_ACTION_RECORD*) actionRecord)->action_state = 3;
 				*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
 				return;
 			}
@@ -163,15 +163,15 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e != 0) {
-					((void (*)(int, int, int, int)
-					) he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
+					((void (*)(int, int, int, int))
+						 he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + cnt * 4));
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + cnt * 4), rec1->entity_id.s32, -1, 0, 0, s_6a6dc4);
 					cm_RequestPlayAnimation(*(int*) (actionRecord + 0x8c + cnt * 4), gestik[gm_RandomMod(3)], 1);
 				}
 			}
 		}
-		((HE_ACTION_RECORD*) actionRecord)->f_70 = 5;
+		((HE_ACTION_RECORD*) actionRecord)->action_state = 5;
 		*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
 		gm_AddTime(actionRecord + 0x52, 0, 0xf, 0);
 		return;
@@ -192,11 +192,11 @@ void he_RunRaubzug(char* actionRecord)
 			if (e != 0 && h != 0) {
 				cm_RequestLinkEvidence(*(int*) h, e->entity_id.s32);
 			}
-			((HE_ACTION_RECORD*) actionRecord)->f_70 = 4;
+			((HE_ACTION_RECORD*) actionRecord)->action_state = 4;
 			gm_AddTime(actionRecord + 0x52, 0, 10, 0);
 			return;
 		}
-		((HE_ACTION_RECORD*) actionRecord)->f_70 = -1;
+		((HE_ACTION_RECORD*) actionRecord)->action_state = -1;
 		return;
 	}
 	case 4: {
@@ -204,7 +204,7 @@ void he_RunRaubzug(char* actionRecord)
 
 		q = (int) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
 		if (!q) {
-			((HE_ACTION_RECORD*) actionRecord)->f_70 = -1;
+			((HE_ACTION_RECORD*) actionRecord)->action_state = -1;
 			return;
 		}
 		if (*(int*) (q + 0xd4) == ((HE_ACTION_RECORD*) actionRecord)->serial) {
@@ -237,8 +237,8 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e != 0) {
-					((float (*)(unsigned short, int)
-					) gm_ApplyEntityHealthDelta)(*(unsigned short*) e, 0xffffff9c - gm_RandomMod(100));
+					((float (*)(unsigned short, int))
+						 gm_ApplyEntityHealthDelta)(*(unsigned short*) e, 0xffffff9c - gm_RandomMod(100));
 				}
 			}
 		}
@@ -271,7 +271,7 @@ void he_RunRaubzug(char* actionRecord)
 			*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4)
 		);
 		if (!rec1 || !ent) {
-			((HE_ACTION_RECORD*) actionRecord)->f_70 = 0xfffffffe;
+			((HE_ACTION_RECORD*) actionRecord)->action_state = 0xfffffffe;
 			return;
 		}
 		row = rec1->slot_index.u16;

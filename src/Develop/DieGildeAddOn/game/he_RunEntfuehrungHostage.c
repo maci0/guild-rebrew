@@ -43,18 +43,18 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 		char text[0x200];
 	} b;
 
-	if (((HE_ACTION_RECORD*) eventTrack)->f_70 < -2) {
+	if (((HE_ACTION_RECORD*) eventTrack)->action_state < -2) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) eventTrack)->f_70 >= 0) {
-		if (((HE_ACTION_RECORD*) eventTrack)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) eventTrack)->action_state >= 0) {
+		if (((HE_ACTION_RECORD*) eventTrack)->action_state != 0) {
 			return;
 		}
 
 		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
 		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) eventTrack)->f_b0);
 		if (rec == 0 || e == 0) {
-			((HE_ACTION_RECORD*) eventTrack)->f_70 = -1;
+			((HE_ACTION_RECORD*) eventTrack)->action_state = -1;
 			return;
 		}
 		p = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16];
@@ -70,13 +70,12 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 				if (e->f_184.s32 != 0) {
 					int x;
 					int y;
-					if (he_GetEntityHomeTarget((char *) e, &x, &y, 0) != 0) {
+					if (he_GetEntityHomeTarget((char*) e, &x, &y, 0) != 0) {
 						ch_StartMovement(e->entity_id.s32, x, y, 0, 0, (int) str_Loesegeld);
 					}
 				}
-				cm_BeginPacketFieldDelta((char *) rec, rec->entity_id.s32);
-				cm_AppendPacketFieldDelta(4, 1, ((int) rec - (int) cm_PacketDeltaBase + 0x65),
-				             (char*) &idx);
+				cm_BeginPacketFieldDelta((char*) rec, rec->entity_id.s32);
+				cm_AppendPacketFieldDelta(4, 1, ((int) rec - (int) cm_PacketDeltaBase + 0x65), (char*) &idx);
 				cm_RequestChangeAttribute();
 			}
 			he_FreeAction(eventTrack);
@@ -98,11 +97,14 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 		}
 		if (e->f_1b1.u8 >= 4) {
 			f = 0.1f;
-		} else if (e->f_1b1.u8 == 3) {
+		}
+		else if (e->f_1b1.u8 == 3) {
 			f = 0.06f;
-		} else if (e->f_1b1.u8 == 2) {
+		}
+		else if (e->f_1b1.u8 == 2) {
 			f = 0.04f;
-		} else if (e->f_1b1.u8 == 1) {
+		}
+		else if (e->f_1b1.u8 == 1) {
 			f = 0.02f;
 		}
 		n = gm_CalcPersonWealth(e->entity_index.u16);
@@ -114,10 +116,11 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 		*(unsigned char*) (b.msg + 0x36) = 9;
 		*(int*) (b.msg + 0x58) = eid;
 		*(int*) (b.msg + 0x60) = award;
-		*(int*) (b.msg + 0x5c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[
-		                                  ((HE_ACTION_RECORD*) eventTrack)->house].entity_id;
+		*(int*) (b.msg + 0x5c) =
+			((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) eventTrack)->house].entity_id;
 		cm_SendCopyEntityData((int) b.msg);
-	} else {
+	}
+	else {
 		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
 		if (e != 0) {
 			e->f_1b1.c = 0;

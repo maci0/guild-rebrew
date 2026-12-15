@@ -18,7 +18,7 @@ typedef struct HE_ACTION {
 	char unk_52[0x0e];
 	char unk_60[0x0e];
 	char unk_6e[2];
-	int unk_70;
+	int action_state;
 	void* slot;
 	unsigned char flags;
 	char unk_79[3];
@@ -61,7 +61,7 @@ void he_RunElectionCampaign(char* action);
 void he_RunEvent0x83TextQueue(char* u);
 void he_RunFireEvent(char* a0);
 void he_RunGebaeudeKaufangebot(char* e);
-void he_RunHausbrand(char *action);
+void he_RunHausbrand(char* action);
 void he_RunHireMasterJob(char* self);
 void he_RunObjektReparatur(char* e);
 void he_RunPeriodicStipend(char* u);
@@ -97,7 +97,7 @@ void he_AllocBuildingDamageEvent(char* u);
 void he_InitAction0x69(char* e);
 void he_InitEvent0a1(char* u);
 int he_InitEventSystem(void);
-void he_InitSpecialOffices(void *self);
+void he_InitSpecialOffices(void* self);
 void he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void* record);
 void he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId);
 void he_RunAction0x5a(char* a0);
@@ -129,7 +129,14 @@ void he_NotifyDomizilStatus(void* recipient, void* subject, int variant);
 #endif
 
 #ifndef REBREW_SERVER
-void he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr, int actionKind, int amount, int bonus);
+void he_NotifyFriedhofEvent0x414f(
+	void* entity,
+	void* otherEntity,
+	int targetPtr,
+	int actionKind,
+	int amount,
+	int bonus
+);
 #endif
 
 #ifndef REBREW_SERVER

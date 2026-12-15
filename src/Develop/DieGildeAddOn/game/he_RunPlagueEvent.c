@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char s_6a5b84[];
 extern char s_6a5b8c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -27,7 +27,10 @@ int gm_IsEntityAtBuilding(char* a, char* b);
 void he_FreeAction(void* ev);
 void he_RunPlagueSpread(void* ev);
 void he_NotifyPlagueInfection(char* a1, char* a2);
-typedef struct { unsigned char kind; char unknown[0x24c]; } BUILDING_PROT_5522;
+typedef struct {
+	unsigned char kind;
+	char unknown[0x24c];
+} BUILDING_PROT_5522;
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDE 0x00538680 */
 void he_RunPlagueEvent(char* ev)
@@ -54,7 +57,7 @@ void he_RunPlagueEvent(char* ev)
 	float best;
 	float f;
 
-	if (((HE_ACTION_RECORD*) ev)->f_70 == -1 || ((HE_ACTION_RECORD*) ev)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) ev)->action_state == -1 || ((HE_ACTION_RECORD*) ev)->action_state == -2) {
 		if (((HE_ACTION_RECORD*) ev)->flags.u8 & 2) {
 			for (i = 0; i < 4; i++) {
 				p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
@@ -73,7 +76,7 @@ void he_RunPlagueEvent(char* ev)
 	if (((HE_ACTION_RECORD*) ev)->f_84 != -1 && !cm_GetCommandStatus(*(unsigned int*) (ev + 0x84))) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) ev)->f_70 == 5) {
+	if (((HE_ACTION_RECORD*) ev)->action_state == 5) {
 		he_RunPlagueSpread(ev);
 	}
 	switch (*(unsigned int*) (ev + 0x70)) {

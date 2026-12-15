@@ -3,11 +3,8 @@ unsigned int vfs_fwrite(void* data, int size, int count, void* stream);
 
 #pragma pack(1)
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
-
 #include "Develop/DieGildeAddOn/game/he_ap_event.h"
 #pragma pack()
-
 
 /* ADDRESS: GOLDTL 0x00520d90 */
 /* ADDRESS: GOLDDE 0x0050a060 */
@@ -19,103 +16,140 @@ int he_SaveEvents(void* stream)
 
 	count = 0;
 	for (i = 0; i < 1024; i++) {
-		if (he_ActionSlots[i].kind != 0)
+		if (he_ActionSlots[i].kind != 0) {
 			count++;
+		}
 	}
-	if (vfs_fwrite(&count, 4, 1, stream) <= 0)
+	if (vfs_fwrite(&count, 4, 1, stream) <= 0) {
 		return 0;
+	}
 	i = 0xa0;
-	if (vfs_fwrite(&i, 4, 1, stream) <= 0)
+	if (vfs_fwrite(&i, 4, 1, stream) <= 0) {
 		return 0;
+	}
 	for (i = 0; i < 1024; i++) {
 		if (he_ActionSlots[i].kind != 0) {
 			HE_ACTION* u = &he_ActionSlots[i];
-			if (vfs_fwrite(&u->kind, 1, 1, stream) <= 0)
+			if (vfs_fwrite(&u->kind, 1, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(&u->serial, 4, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(&u->serial, 4, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(&u->house, 2, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(&u->house, 2, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(&u->owner, 4, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(&u->owner, 4, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(&u->unk_10, 4, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(&u->unk_10, 4, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(u->unk_14, 0x30, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(u->unk_14, 0x30, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(u->position, 0xe, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(u->position, 0xe, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(u->unk_52, 0xe, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(u->unk_52, 0xe, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(u->unk_60, 0xe, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(u->unk_60, 0xe, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(&u->unk_70, 4, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(&u->action_state, 4, 1, stream) <= 0) {
 				return 0;
-			if (vfs_fwrite(&u->flags, 1, 1, stream) <= 0)
+			}
+			if (vfs_fwrite(&u->flags, 1, 1, stream) <= 0) {
 				return 0;
+			}
 			for (k = 0; k < 8; k++) {
-				if (vfs_fwrite(&u->unk_8c[k], 4, 1, stream) <= 0)
+				if (vfs_fwrite(&u->unk_8c[k], 4, 1, stream) <= 0) {
 					return 0;
+				}
 			}
 			if (u->data != 0 && u->data_size != 0) {
-				if (vfs_fwrite(&u->data_size, 4, 1, stream) <= 0)
+				if (vfs_fwrite(&u->data_size, 4, 1, stream) <= 0) {
 					return 0;
-				if (vfs_fwrite(u->data, u->data_size, 1, stream) <= 0)
+				}
+				if (vfs_fwrite(u->data, u->data_size, 1, stream) <= 0) {
 					return 0;
+				}
 			}
 			else {
 				int zero = 0;
-				if (vfs_fwrite(&zero, 4, 1, stream) <= 0)
+				if (vfs_fwrite(&zero, 4, 1, stream) <= 0) {
 					return 0;
+				}
 			}
-			if (vfs_fwrite(u->unk_ac, 0xa0, 1, stream) <= 0)
+			if (vfs_fwrite(u->unk_ac, 0xa0, 1, stream) <= 0) {
 				return 0;
+			}
 		}
 	}
 	count = 0;
 	for (i = 0; i < 256; i++) {
-		if (he_EventDeals[i].id != 0)
+		if (he_EventDeals[i].id != 0) {
 			count++;
+		}
 	}
-	if (vfs_fwrite(&count, 4, 1, stream) <= 0)
+	if (vfs_fwrite(&count, 4, 1, stream) <= 0) {
 		return 0;
+	}
 	for (i = 0; i < 256; i++) {
-		if (he_EventDeals[i].id == 0)
+		if (he_EventDeals[i].id == 0) {
 			continue;
-		if (vfs_fwrite((void*) (he_EventDeals[i].id + 4), 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite((void*) (he_EventDeals[i].id + 4), 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_EventDeals[i].state, 1, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_EventDeals[i].state, 1, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_EventDeals[i].has_amount, 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_EventDeals[i].has_amount, 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_EventDeals[i].owner, 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_EventDeals[i].owner, 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_EventDeals[i].amount, 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_EventDeals[i].amount, 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_EventDeals[i].pos, 0xe, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_EventDeals[i].pos, 0xe, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(he_EventDeals[i].name, 0x80, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(he_EventDeals[i].name, 0x80, 1, stream) <= 0) {
 			return 0;
+		}
 	}
 	count = 0;
 	for (i = 0; i < 256; i++) {
-		if (he_ApEvents[i].value_08 != 0 || he_ApEvents[i].value_0c != 0 || he_ApEvents[i].name[0] != 0)
+		if (he_ApEvents[i].value_08 != 0 || he_ApEvents[i].value_0c != 0 || he_ApEvents[i].name[0] != 0) {
 			count++;
+		}
 	}
-	if (vfs_fwrite(&count, 4, 1, stream) <= 0)
+	if (vfs_fwrite(&count, 4, 1, stream) <= 0) {
 		return 0;
+	}
 	for (i = 0; i < 256; i++) {
-		if (he_ApEvents[i].value_08 == 0 && he_ApEvents[i].value_0c == 0 && he_ApEvents[i].name[0] == 0)
+		if (he_ApEvents[i].value_08 == 0 && he_ApEvents[i].value_0c == 0 && he_ApEvents[i].name[0] == 0) {
 			continue;
-		if (vfs_fwrite(&he_ApEvents[i].lifetime, 1, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_ApEvents[i].lifetime, 1, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_ApEvents[i].subject_id, 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_ApEvents[i].subject_id, 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_ApEvents[i].value_08, 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_ApEvents[i].value_08, 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(&he_ApEvents[i].value_0c, 4, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(&he_ApEvents[i].value_0c, 4, 1, stream) <= 0) {
 			return 0;
-		if (vfs_fwrite(he_ApEvents[i].name, 0x40, 1, stream) <= 0)
+		}
+		if (vfs_fwrite(he_ApEvents[i].name, 0x40, 1, stream) <= 0) {
 			return 0;
+		}
 	}
 	return 1;
 }

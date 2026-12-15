@@ -884710,7 +884710,7 @@ source_hash = "4cd95b01933199d8dc080979ce4a7035c9a19c2b348889468cc06ecb467f5d0c"
 evidence = "native Gold 0x004afa89..0x004afaa1 holds the lea ecx,[edi+edi*2] / rep stosb / rep stosd / rep stosb fill sequence that MSVC6 C codegen does not emit for a memset; same block as the GOLDTL twin"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c".gm_SimulateWirtshaus.GOLD]
-source_hash = "1399bbb2ca944e249551a3d2089836a25bc3f4dccfec86ce45b250ac2b11ac58"
+source_hash = "db2d71bea7085a4b40bff271ab38fb34d178e379d0e2b6c995a2309bbf417c84"
 evidence = "The reviewed native Gold fill at 0x0054d4ed..0x0054d506 uses the fixed EBX count, LEA(3*EDI)&3 alignment, and three REP passes documented for the fill family in docs/msvc6-allocator.md. The recorded fill block is unchanged after the C loop bound was moved into count."
 
 [source.definitions."src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c".tr_AllocTraceBuffer.GOLD]

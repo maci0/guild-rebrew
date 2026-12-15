@@ -1,13 +1,10 @@
-#include "Develop/client_types.h"
-
-
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 #pragma pack(push, 2)
 /* SIZE 0xe */
-
 
 #pragma pack(pop)
 
@@ -54,8 +51,8 @@ void he_RunAction0x7f(char* u)
 	char* h;
 	int d;
 
-	if (((HE_ACTION_RECORD*) u)->f_70 >= 0 && ((HE_ACTION_RECORD*) u)->f_70 <= 1) {
-		if (((HE_ACTION_RECORD*) u)->f_70 == 0) {
+	if (((HE_ACTION_RECORD*) u)->action_state >= 0 && ((HE_ACTION_RECORD*) u)->action_state <= 1) {
+		if (((HE_ACTION_RECORD*) u)->action_state == 0) {
 			memset(&m, 0, sizeof(m));
 			m.kind = 0x7e;
 			m.owner = ((HE_ACTION_RECORD*) u)->f_ac.s32;
@@ -67,19 +64,22 @@ void he_RunAction0x7f(char* u)
 			m.due = (*&gm_GameTime);
 			gm_AddTime(&m.due, 2, 0, 0);
 			cm_SendCopyEntityData(&m);
-			((HE_ACTION_RECORD*) u)->f_70 = 1;
+			((HE_ACTION_RECORD*) u)->action_state = 1;
 			*(pos14_7f4c00*) (u + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 8, 0, 0);
 			return;
 		}
-		if (((HE_ACTION_RECORD*) u)->f_70 != 1) {
+		if (((HE_ACTION_RECORD*) u)->action_state != 1) {
 			return;
 		}
 		if (((HE_ACTION_RECORD*) u)->f_b0 != 0) {
-			h = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house]);
+			h = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house]);
 			f = gm_GetEntitySkill(h, 3) > 0.1f ? gm_GetEntitySkill(h, 3) : 0.1f;
 			a = gm_CalcPersonWealth(((ENTITY_SLOT*) h)->entity_index.u16);
-			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) h)->entity_index.u16, -(int) ((int) gm_GetEntityHealth(h) * ((1.0f - f) * 0.5f)));
+			gm_ApplyEntityHealthDelta(
+				((ENTITY_SLOT*) h)->entity_index.u16,
+				-(int) ((int) gm_GetEntityHealth(h) * ((1.0f - f) * 0.5f))
+			);
 			d = (a * f * 0.06f);
 			cm_RequestTransferCurrencyNoKill(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, gm_ActiveTownIndex, d);
 			io_FormatTextBuffer(buf, 0x10ba, d);

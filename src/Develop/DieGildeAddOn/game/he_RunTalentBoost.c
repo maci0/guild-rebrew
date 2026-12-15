@@ -40,8 +40,8 @@ void he_RunTalentBoost(char* actionRecord)
 	char* fp;
 
 	row = 0;
-	if (((HE_ACTION_RECORD*) actionRecord)->f_70 != -2) {
-		if (((HE_ACTION_RECORD*) actionRecord)->f_70 != 0) {
+	if (((HE_ACTION_RECORD*) actionRecord)->action_state != -2) {
+		if (((HE_ACTION_RECORD*) actionRecord)->action_state != 0) {
 			return;
 		}
 		delay = ((HE_ACTION_RECORD*) actionRecord)->f_ac.u8[0] -

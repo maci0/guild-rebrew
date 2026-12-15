@@ -1,8 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 /* SIZE 0xe */
-
 
 /* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -23,7 +22,6 @@ typedef struct {
 	int other;
 	char pad60[0x98];
 } Msg5;
-
 
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
@@ -60,7 +58,7 @@ void he_RunAction0x93(char* e)
 	int d;
 	float r;
 
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		u = gm_StartFilteredEntitySearch(1, 5, 0x1d);
 		while (u != 0) {
@@ -77,12 +75,12 @@ void he_RunAction0x93(char* e)
 					if (r > lim + 0.75f) {
 						s = list[k];
 						if (!(*(unsigned char*) (s + 0x1b4) & 1) &&
-						    (*(unsigned char*) (s + 0x180) == 4 ||
-						     *(unsigned char*) (s + 0x180) == 0x8c ||
-						     *(unsigned char*) (s + 0x180) == 0x8d)) {
+							(*(unsigned char*) (s + 0x180) == 4 || *(unsigned char*) (s + 0x180) == 0x8c ||
+							 *(unsigned char*) (s + 0x180) == 0x8d)) {
 							he_SetEntityScriptFlag(s, 1);
 						}
-					} else if (r > 0.5) {
+					}
+					else if (r > 0.5) {
 						s = list[k];
 						if (*(int*) (s + 0x17c) == 0) {
 							d = gm_GetEntityRelation(((BUILDING_RECORD*) u)->slot_index.u16, *(unsigned short*) s);
@@ -117,15 +115,11 @@ void he_RunAction0x93(char* e)
 			for (k = 0; k < count; k++) {
 				s = list[k];
 				if ((*(unsigned char*) (s + 0x1b4) & 1) &&
-				    (*(unsigned char*) (s + 0x180) == 4 ||
-				     *(unsigned char*) (s + 0x180) == 0x8c ||
-				     *(unsigned char*) (s + 0x180) == 0x8d ||
-				     *(unsigned char*) (s + 0x180) == 0) &&
-				    (cur == 0 || cur != s)) {
-					if (gm_RandomFloat01() > 0.75f) {
-						he_SetEntityScriptFlag(s, 0);
-					} else if (cur != 0 && (((ENTITY_SLOT*) cur)->f_1b4.u8 & 1) &&
-						   *(int*) (s + 0x184) != 0) {
+					(*(unsigned char*) (s + 0x180) == 4 || *(unsigned char*) (s + 0x180) == 0x8c ||
+					 *(unsigned char*) (s + 0x180) == 0x8d || *(unsigned char*) (s + 0x180) == 0) &&
+					(cur == 0 || cur != s)) {
+					if (gm_RandomFloat01() > 0.75f ||
+						(cur != 0 && (((ENTITY_SLOT*) cur)->f_1b4.u8 & 1) && *(int*) (s + 0x184) != 0)) {
 						he_SetEntityScriptFlag(s, 0);
 					}
 				}
@@ -136,12 +130,12 @@ void he_RunAction0x93(char* e)
 	case 2:
 		*(GAME_TIMESTAMP*) (e + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 		gm_AddTime((GAME_TIMESTAMP*) (e + 0x52), 0, 0x1e, 0);
-		((HE_ACTION_RECORD*) e)->f_70 += 1;
+		((HE_ACTION_RECORD*) e)->action_state += 1;
 		return;
 	case 3:
 		*(GAME_TIMESTAMP*) (e + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 		gm_AddTime((GAME_TIMESTAMP*) (e + 0x52), 0, 0x1e, 0);
-		((HE_ACTION_RECORD*) e)->f_70 = 0;
+		((HE_ACTION_RECORD*) e)->action_state = 0;
 		return;
 	case -1:
 	case -2:
@@ -152,5 +146,5 @@ void he_RunAction0x93(char* e)
 	}
 	*(GAME_TIMESTAMP*) (e + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 	gm_AddTime((GAME_TIMESTAMP*) (e + 0x52), 0, gm_RandomMod(0x14) + 0x14, 0);
-	((HE_ACTION_RECORD*) e)->f_70 += 1;
+	((HE_ACTION_RECORD*) e)->action_state += 1;
 }

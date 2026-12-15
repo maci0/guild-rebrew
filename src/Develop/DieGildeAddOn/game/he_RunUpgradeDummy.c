@@ -1,19 +1,23 @@
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char str_NACHRICHTEN_HS_54[];
 extern char str_ob_s[];
 extern char str_NACHRICHTEN_HS_53[];
-#include <string.h>
-#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
+
+#include <stdio.h>
+#include <string.h>
 
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_data.h"
-typedef struct StateProto { unsigned char kind; unsigned char rest[0x24c]; } StateProto;
+typedef struct StateProto {
+	unsigned char kind;
+	unsigned char rest[0x24c];
+} StateProto;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -66,9 +70,9 @@ void he_RunUpgradeDummy(char* o)
 	int fill_count;
 	char buf[0x400];
 
-	switch (((HE_ACTION_RECORD*) o)->f_70) {
+	switch (((HE_ACTION_RECORD*) o)->action_state) {
 	case 0:
-		((HE_ACTION_RECORD*) o)->f_70 = 1;
+		((HE_ACTION_RECORD*) o)->action_state = 1;
 		break;
 	case 1:
 		if (gm_CompareGameTime(o + 0x52, (char*) ((int) &gm_GameTime)) < 0) {
@@ -78,14 +82,21 @@ void he_RunUpgradeDummy(char* o)
 				return;
 			}
 			h = gm_QueryEntities(e->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
-			((HE_ACTION_RECORD*) o)->f_b4.s32 = cm_SendSellObjekt(((HE_ACTION_RECORD*) o)->f_b0, -1,
-				((HE_ACTION_RECORD*) o)->f_ac.u16, 1, *(char*) &gm_ActiveTownIndex, 0);
-			(((HE_ACTION_RECORD*) o)->f_70)++;
+			((HE_ACTION_RECORD*) o)->f_b4.s32 = cm_SendSellObjekt(
+				((HE_ACTION_RECORD*) o)->f_b0,
+				-1,
+				((HE_ACTION_RECORD*) o)->f_ac.u16,
+				1,
+				*(char*) &gm_ActiveTownIndex,
+				0
+			);
+			(((HE_ACTION_RECORD*) o)->action_state)++;
 		}
 		break;
 	case 2:
-		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) o)->f_b4.s32) == 0)
+		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) o)->f_b4.s32) == 0) {
 			break;
+		}
 		rec = (unsigned char*) cm_GetCommandResult(((HE_ACTION_RECORD*) o)->f_b4.s32);
 		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_10);
 		if (e == 0 || rec == 0) {
@@ -93,19 +104,19 @@ void he_RunUpgradeDummy(char* o)
 			return;
 		}
 		if (*(unsigned short*) rec == 0x1f9) {
-			gv_RequestActivateSection((char*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16],
-				(char*) e, 1);
-		} else if (*(unsigned short*) rec == 0x1fd) {
-			gv_RequestActivateSection((char*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16],
-				(char*) e, 2);
-		} else if (*(unsigned short*) rec == 0x201) {
-			gv_RequestActivateSection((char*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16],
-				(char*) e, 3);
-		} else if (*(unsigned short*) rec == 0x12d) {
+			gv_RequestActivateSection((char*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16], (char*) e, 1);
+		}
+		else if (*(unsigned short*) rec == 0x1fd) {
+			gv_RequestActivateSection((char*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16], (char*) e, 2);
+		}
+		else if (*(unsigned short*) rec == 0x201) {
+			gv_RequestActivateSection((char*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16], (char*) e, 3);
+		}
+		else if (*(unsigned short*) rec == 0x12d) {
 			Msg55c270 msg;
 			fill_dst = &msg;
-            fill_count = sizeof(msg);
-            __asm {
+			fill_count = sizeof(msg);
+			__asm {
                 mov edi, fill_dst
                 mov ebx, fill_count
                 xor eax, eax
@@ -121,7 +132,7 @@ void he_RunUpgradeDummy(char* o)
             L_fill_tail:
                 add ecx, ebx
                 rep stosb
-            }
+			}
 			msg.kind = 0x2a;
 			msg.x8 = *(int*) (gm_CityEntity + 4);
 			msg.xc = e->entity_id.s32;
@@ -134,37 +145,51 @@ void he_RunUpgradeDummy(char* o)
 			char name[0x80];
 
 			h = gm_QueryEntities(e->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
-			src = (unsigned char*) (g_item_def_table +
-				((HE_ACTION_RECORD*) o)->f_ac.u16 * 0x41);
+			src = (unsigned char*) (g_item_def_table + ((HE_ACTION_RECORD*) o)->f_ac.u16 * 0x41);
 			if (h != 0 && ((OBJECT_INSTANCE*) h)->type.u16 != 0xfd) {
 				kind = 0x606;
-				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[e->type.u8].category != 6) {
+				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8].category != 6) {
 					p = (unsigned char*) gm_FindBuildingOwner((char*) e);
-					if (p != 0 && p[2] == 1 && (p[0x1b4] & 1) != 0 &&
-					    ((HE_ACTION_RECORD*) o)->f_b8 != 0)
+					if (p != 0 && p[2] == 1 && (p[0x1b4] & 1) != 0 && ((HE_ACTION_RECORD*) o)->f_b8 != 0) {
 						kind = 0x60b;
+					}
 				}
 				strcpy(tmp, (char*) src + 1);
 				_strupr(tmp);
 				sprintf(name, (char*) &str_ob_s, tmp);
 				io_FormatTextBuffer(buf, 0x1c2b, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + 0x9a8);
-				he_MessageBoxQuickjump(*&((ENTITY_RECORD*) &gm_EntitySlotTable)[
-						e->slot_index.u16].entity_id,
-					((HE_ACTION_RECORD*) o)->f_10, buf, 0, kind, e->entity_id.s32,
-					((HE_ACTION_RECORD*) o)->f_b0, name, (char*) &str_NACHRICHTEN_HS_53);
-			} else {
+				he_MessageBoxQuickjump(
+					*&((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16].entity_id,
+					((HE_ACTION_RECORD*) o)->f_10,
+					buf,
+					0,
+					kind,
+					e->entity_id.s32,
+					((HE_ACTION_RECORD*) o)->f_b0,
+					name,
+					(char*) &str_NACHRICHTEN_HS_53
+				);
+			}
+			else {
 				kind = 0x606;
-				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[e->type.u8].category != 6) {
+				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e->type.u8].category != 6) {
 					p = (unsigned char*) gm_FindBuildingOwner((char*) e);
-					if (p != 0 && p[2] == 1 && (p[0x1b4] & 1) != 0 &&
-					    ((HE_ACTION_RECORD*) o)->f_b8 != 0)
+					if (p != 0 && p[2] == 1 && (p[0x1b4] & 1) != 0 && ((HE_ACTION_RECORD*) o)->f_b8 != 0) {
 						kind = 0x60b;
+					}
 				}
 				io_FormatTextBuffer(buf, 0x1c2d, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + 0x9a8);
-				he_MessageBoxQuickjump(*&((ENTITY_RECORD*) &gm_EntitySlotTable)[
-						e->slot_index.u16].entity_id,
-					((HE_ACTION_RECORD*) o)->f_10, buf, 0, kind, e->entity_id.s32,
-					-1, 0, (char*) &str_NACHRICHTEN_HS_54);
+				he_MessageBoxQuickjump(
+					*&((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16].entity_id,
+					((HE_ACTION_RECORD*) o)->f_10,
+					buf,
+					0,
+					kind,
+					e->entity_id.s32,
+					-1,
+					0,
+					(char*) &str_NACHRICHTEN_HS_54
+				);
 			}
 			rec[0x13] |= 0xa0;
 		}

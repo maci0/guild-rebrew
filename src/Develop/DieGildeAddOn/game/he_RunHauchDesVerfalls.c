@@ -1,15 +1,17 @@
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
 #include "game_data.h"
 extern char str_HAUCH_DES_VERFALLS[19];
-typedef struct CrimeProto { char pad0[0x247]; unsigned char field247; char tail[5]; } CrimeProto;
+typedef struct CrimeProto {
+	char pad0[0x247];
+	unsigned char field247;
+	char tail[5];
+} CrimeProto;
 char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 int he_FreeAction(char*);
@@ -41,21 +43,21 @@ int he_RunHauchDesVerfalls(char* event)
 
 	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 	s = -1;
-	if (((HE_ACTION_RECORD*) event)->f_70 == s || ((HE_ACTION_RECORD*) event)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) event)->action_state == s || ((HE_ACTION_RECORD*) event)->action_state == -2) {
 		goto tail1;
 	}
 	if (p == 0) {
 		goto tail2;
 	}
-	switch (((HE_ACTION_RECORD*) event)->f_70) {
+	switch (((HE_ACTION_RECORD*) event)->action_state) {
 	case 0:
 		((void (*)(int, int, unsigned int, int)) he_AssignActionSlot)(0, 0, p->entity_index.u16, (int) event);
 		((HE_ACTION_RECORD*) event)->f_84 = s;
-		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
+		return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 	case 1:
 		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		if (q == 0) {
-			((HE_ACTION_RECORD*) event)->f_70 = s;
+			((HE_ACTION_RECORD*) event)->action_state = s;
 			return;
 		}
 		ch_StartMovement(
@@ -66,12 +68,12 @@ int he_RunHauchDesVerfalls(char* event)
 			1,
 			(int) str_HAUCH_DES_VERFALLS
 		);
-		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
+		return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 	case 2:
 		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (p == 0) {
-			((HE_ACTION_RECORD*) event)->f_70 = s;
+			((HE_ACTION_RECORD*) event)->action_state = s;
 			return;
 		}
 		r = p->f_184.p;
@@ -93,16 +95,16 @@ int he_RunHauchDesVerfalls(char* event)
 					((BUILDING_RECORD*) o)->f_5c.s8 / 50;
 				gm_IncreaseEntityStat(n, s, 3);
 				he_NotifyFriedhof12(n);
-				return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
+				return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 			}
 			he_NotifyFriedhof13(n);
 			((HE_ACTION_RECORD*) event)->f_bc = 0;
 		}
-		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
+		return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 	case 3:
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (m == 0 || (o = ((ENTITY_SLOT*) m)->home_building.p) == 0) {
-			((HE_ACTION_RECORD*) event)->f_70 = s;
+			((HE_ACTION_RECORD*) event)->action_state = s;
 			return;
 		}
 		ch_StartMovement(
@@ -113,11 +115,11 @@ int he_RunHauchDesVerfalls(char* event)
 			0,
 			(int) str_HAUCH_DES_VERFALLS
 		);
-		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
+		return ((HE_ACTION_RECORD*) event)->action_state = ((HE_ACTION_RECORD*) event)->action_state + 1;
 	case 4:
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (m == 0 || (o = ((ENTITY_SLOT*) m)->home_building.p) == 0) {
-			((HE_ACTION_RECORD*) event)->f_70 = -1;
+			((HE_ACTION_RECORD*) event)->action_state = -1;
 			return;
 		}
 		r = ((ENTITY_SLOT*) m)->f_184.p;
@@ -130,22 +132,22 @@ int he_RunHauchDesVerfalls(char* event)
 		tbl = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house];
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (n == 0 || tbl == 0 || m == 0) {
-			((HE_ACTION_RECORD*) event)->f_70 = -1;
+			((HE_ACTION_RECORD*) event)->action_state = -1;
 			return;
 		}
 		if (((HE_ACTION_RECORD*) event)->f_bc != 0) {
 			t = 1.0f - gm_GetEntitySkill(m, 1);
 			if (!(t + gm_RandomFloat01() > dbl_1_0_alt)) {
 				he_NotifyHauchDesVerfalls(tbl, m, n, 1);
-				((HE_ACTION_RECORD*) event)->f_70 = -1;
+				((HE_ACTION_RECORD*) event)->action_state = -1;
 				return;
 			}
 			he_NotifyHauchDesVerfalls(tbl, m, n, 0);
-			((HE_ACTION_RECORD*) event)->f_70 = -1;
+			((HE_ACTION_RECORD*) event)->action_state = -1;
 			return;
 		}
 		he_ShowFriedhofMessage(tbl, m, n);
-		((HE_ACTION_RECORD*) event)->f_70 = -1;
+		((HE_ACTION_RECORD*) event)->action_state = -1;
 		return;
 	}
 	return;

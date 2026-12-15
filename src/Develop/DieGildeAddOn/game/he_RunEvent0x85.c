@@ -1,9 +1,7 @@
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
@@ -31,29 +29,32 @@ void he_RunEvent0x85(char* u)
 
 	n = 0;
 	if (he_Event0x85Enabled == 0) {
-		((HE_ACTION_RECORD*) u)->f_70 = -1;
+		((HE_ACTION_RECORD*) u)->action_state = -1;
 	}
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		if (gm_InWorldHud != 0) {
-			((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 5;
-			(((HE_ACTION_RECORD*) u)->f_70)++;
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 5;
+			(((HE_ACTION_RECORD*) u)->action_state)++;
 		}
 		break;
 	case 1:
 		if (gm_GameTimeHour >= 0x16) {
-			(((HE_ACTION_RECORD*) u)->f_70)++;
+			(((HE_ACTION_RECORD*) u)->action_state)++;
 			break;
 		}
-		for (e = gm_StartFilteredEntitySearch(1, 4, ((HE_ACTION_RECORD*) u)->house); e != 0 && n < 0x40; e = gm_FindNextFilteredEntity()) {
+		for (e = gm_StartFilteredEntitySearch(1, 4, ((HE_ACTION_RECORD*) u)->house); e != 0 && n < 0x40;
+			 e = gm_FindNextFilteredEntity()) {
 			list[n++] = e;
 		}
 		list[n++] = gm_MarketEntity;
 		if (n != 0) {
 			p = list[gm_RandomMod(n)];
-			if (gm_RandomMod(4) != 0 && p != gm_MarketEntity && ((e = gm_FindBuildingPrimarySlot(p)) != 0 || (e = gm_SetupEntityQuery(p)) != 0)) {
+			if (gm_RandomMod(4) != 0 && p != gm_MarketEntity &&
+				((e = gm_FindBuildingPrimarySlot(p)) != 0 || (e = gm_SetupEntityQuery(p)) != 0)) {
 				d2_EnterBuildingObjekt(p, *(int*) (e + 2), str_empty);
-			} else {
+			}
+			else {
 				d2_EnterBuildingObjekt(p, -1, str_empty);
 			}
 		}
@@ -62,7 +63,7 @@ void he_RunEvent0x85(char* u)
 		((HE_ACTION_RECORD*) u)->f_58 = gm_RandomMod(0x3c);
 		break;
 	case 2:
-		((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 6;
+		((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 6;
 	case -2:
 	case -1:
 		he_FreeAction(u);

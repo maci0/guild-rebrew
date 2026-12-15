@@ -1,7 +1,8 @@
-#include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+
+#include <math.h>
 #if defined(REBREW_GOLDDE)
 #define CITY_EVENT_SLOT_008 0x79cd48
 #define CITY_EVENT_SLOT_16C 0x79ceac
@@ -45,8 +46,7 @@ extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
 extern int gm_SlotTableKindView[768];
 
-#define COPY_UI(q) \
-	*(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
+#define COPY_UI(q) *(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
 
 /* ADDRESS: GOLDTL 0x00556170 */
 /* ADDRESS: GOLDDE 0x0053c520 */
@@ -69,7 +69,7 @@ void he_RunCityPopulationEvent(char* p)
 	float f;
 
 	idx = -1;
-	state = ((HE_ACTION_RECORD*) p)->f_70;
+	state = ((HE_ACTION_RECORD*) p)->action_state;
 	if (state == -1 || state == -2) {
 		he_FreeAction(p);
 		return;
@@ -297,7 +297,7 @@ void he_RunCityPopulationEvent(char* p)
 	}
 }
 
-static int filler_556170(char *e)
+static int filler_556170(char* e)
 {
-	return *(int *)(e + 4);
+	return *(int*) (e + 4);
 }

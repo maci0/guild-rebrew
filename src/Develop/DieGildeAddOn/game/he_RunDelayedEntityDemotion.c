@@ -31,7 +31,7 @@ void he_RunMeisterpruefungFinish(char* action)
 	struct msg msg;
 	ENTITY_SLOT* entity;
 
-	switch (((HE_ACTION_RECORD*) action)->f_70) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case -2:
 	case -1:
 		he_FreeAction(action);

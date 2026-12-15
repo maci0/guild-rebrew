@@ -1,6 +1,5 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_14ad660;
 
@@ -13,7 +12,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 /* ADDRESS: GOLDDE 0x005376e0 */
 void he_RunPeriodicApDrain(char* e)
 {
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case -2:
 	case -1:
 		he_FreeAction(e);

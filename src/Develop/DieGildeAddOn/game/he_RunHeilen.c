@@ -1,11 +1,9 @@
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -26,7 +24,7 @@ void he_RunHeilen(char* u)
 	char* b;
 	float r;
 
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
@@ -34,14 +32,15 @@ void he_RunHeilen(char* u)
 		}
 		x = gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0x60), &gm_GameTime) * 0.1f;
 		x *= 5.0f;
-		r = gm_GetEntityHealthRatio((char *) h) * 100.0;
+		r = gm_GetEntityHealthRatio((char*) h) * 100.0;
 		if (*(unsigned int*) (u + 0xb0) > 0 && x + r < 100.0f) {
 			gm_ApplyEntityHealthDelta(h->entity_index.u16, x);
 			*(unsigned int*) (u + 0xb0) = (*(unsigned int*) (u + 0xb0) - x);
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 10, 0);
-		} else {
-			(((HE_ACTION_RECORD*) u)->f_70)++;
+		}
+		else {
+			(((HE_ACTION_RECORD*) u)->action_state)++;
 		}
 		*(pos14_7f4c00*) (u + 0x60) = gm_GameTime;
 		return;
@@ -53,8 +52,17 @@ void he_RunHeilen(char* u)
 		}
 		((void (*)(char*, int, int, char*)) he_AssignActionSlot)(b, 0, h->entity_index.u16, 0);
 		io_FormatTextBuffer(text, 0x1a18, b, h->entity_index.u16);
-		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id, -1, text, 0, 0x5f2, ((HE_ACTION_RECORD*) u)->f_10, -1, 0,
-		    "_NACHRICHTEN_HS_80");
+		he_MessageBoxQuickjump(
+			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id,
+			-1,
+			text,
+			0,
+			0x5f2,
+			((HE_ACTION_RECORD*) u)->f_10,
+			-1,
+			0,
+			"_NACHRICHTEN_HS_80"
+		);
 		he_FreeAction(u);
 		return;
 	case -2:

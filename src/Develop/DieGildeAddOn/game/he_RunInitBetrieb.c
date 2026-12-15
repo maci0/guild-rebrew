@@ -27,7 +27,7 @@ void he_RunInitBetrieb(char* u)
 	BUILDING_RECORD* t;
 	ENTITY_RECORD* h;
 
-	switch (((HE_ACTION_RECORD*) u)->f_70) {
+	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_ac.s32) == 0) {
 			break;

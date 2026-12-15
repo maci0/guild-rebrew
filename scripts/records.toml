@@ -628,6 +628,9 @@ skip_files = [
 
 [records.he_action.field_records]
 
+[records.he_action.field_names]
+"0x70" = "action_state"
+
 [[records.he_action.name_sources]]
 header = "src/Develop/DieGildeAddOn/game/he_action.h"
 struct = "HE_ACTION"

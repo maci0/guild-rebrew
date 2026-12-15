@@ -1,10 +1,9 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 
@@ -37,9 +36,9 @@ void he_RunLagerErweitern(char* action)
 	int entityId;
 	int categoryId;
 
-	switch (((HE_ACTION_RECORD*) action)->f_70) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
-		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
+		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 		return;
 	case 1:
 		q = action + 0x52;

@@ -7,11 +7,11 @@
  * slots are reused with different meanings in the three passes, so they are
  * named after the pass that owns them. */
 #include "Develop/DieGildeAddOn/game/season_slots.h"
+
 #include <string.h>
 
 /* g_7f4c00: 14-byte market stamp, word view of the second field is compared. */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
 
 /* one market slot record, 0x80 bytes */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -43,7 +43,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern float flt_0_0;
 extern float flt_0_8;
-
 
 extern double dbl_1_0_alt;
 extern double dbl_0_75;
@@ -120,10 +119,10 @@ void he_RunMarktSupervisor(char* action)
 		return;
 	}
 	*(GAME_TIMESTAMP*) (action + 0x60) = *(GAME_TIMESTAMP*) &gm_GameTime;
-	if (((HE_ACTION_RECORD*) action)->f_70 < -2) {
+	if (((HE_ACTION_RECORD*) action)->action_state < -2) {
 		return;
 	}
-	if (((HE_ACTION_RECORD*) action)->f_70 == 0) {
+	if (((HE_ACTION_RECORD*) action)->action_state == 0) {
 		if (gm_GetSeasonTreasury((int) gm_CityEntity, gm_ActiveTownIndex) < 0x4e2000) {
 			cm_RequestMoveCredits(*(int*) (gm_CityEntity + 4), -1, gm_ActiveTownIndex, 0x4e2000);
 		}
@@ -425,11 +424,11 @@ void he_RunMarktSupervisor(char* action)
 		else {
 			*(GAME_TIMESTAMP*) (action + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 			gm_AddTime(action + 0x52, 1, 0, 0);
-			((HE_ACTION_RECORD*) action)->f_70 = 0;
+			((HE_ACTION_RECORD*) action)->action_state = 0;
 		}
 	}
-	else if (((HE_ACTION_RECORD*) action)->f_70 < 0) {
+	else if (((HE_ACTION_RECORD*) action)->action_state < 0) {
 		he_SetActionSubject(action, *(unsigned short*) gm_CityEntity);
-		((HE_ACTION_RECORD*) action)->f_70 = 0;
+		((HE_ACTION_RECORD*) action)->action_state = 0;
 	}
 }

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #define TRANSPORT_GAME_TIME (gm_GameTime)
 #if defined(REBREW_GOLDDE)
 #define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
@@ -46,47 +46,47 @@ typedef struct Slot21c {
 extern pos14_7f4c00 gm_GameTime;
 extern Slot21c gm_EntitySlotTable[];
 extern int d3snd_CartSampleBank;
-extern char *d2_VisitedBuilding;
-extern char *d2_InteriorBuilding;
+extern char* d2_VisitedBuilding;
+extern char* d2_InteriorBuilding;
 extern unsigned char gm_ActiveTownIndex;
-extern unsigned short *gm_CityEntity;
-extern int *d3_SnowEffect;
-extern int *d3_RainEffect;
+extern unsigned short* gm_CityEntity;
+extern int* d3_SnowEffect;
+extern int* d3_RainEffect;
 extern float flt_100_0;
 extern float flt_15_0_alt;
 extern float flt_10_0;
 extern char str_he_RunTransport_invalid_type[];
 extern char str_Karrenrumpeln_r[];
 
-char *gm_StartFilteredEntitySearch(int, ...);
-OBJECT_INSTANCE*gm_FindRecordById(int);
-char *gm_SearchTable67(int);
-void gm_ResolveEntityById(int, void *, int, int);
+char* gm_StartFilteredEntitySearch(int, ...);
+OBJECT_INSTANCE* gm_FindRecordById(int);
+char* gm_SearchTable67(int);
+void gm_ResolveEntityById(int, void*, int, int);
 unsigned short gm_RandomMod(int);
 int cm_GetCommandStatus(int);
-int cm_SendSetHE(int, char *);
-char *gm_GetChainNodeAtIndex(int, int);
-int he_UnloadTransportCargoAtStop(void *, char);
-int he_BuyTransportCargoAtStop(void *, char);
-void cm_RequestSysMessage(int, void *);
+int cm_SendSetHE(int, char*);
+char* gm_GetChainNodeAtIndex(int, int);
+int he_UnloadTransportCargoAtStop(void*, char);
+int he_BuyTransportCargoAtStop(void*, char);
+void cm_RequestSysMessage(int, void*);
 void cm_SendKillTransporter(int);
-int gm_AddTime(char *, int, int, int);
-int gm_CompareGameTime(char *, int);
-OBJECT_INSTANCE*gm_QueryEntities(int, int, int, int, int);
-int gm_GetBuildingTechEffect(char *, int, int);
-void gm_ChangeObjektZustand(char *, int);
-void io_FormatTextBuffer(char *, int, ...);
-void he_PostEntityMessage(int, int, char *, int, int, int);
-void he_FreeAction(char *);
-void he_SetActionSubject(char *, int);
-void he_StepTransportCart(char *);
-void he_StepTransportCarrier(char *);
-void he_StepTransportEntry(char *);
-void he_TransportStadtStadt(char *);
-void ReportClientMessage(char *);
-void sb_PlayVoice(int, char *, int, int, int, int, int);
+int gm_AddTime(char*, int, int, int);
+int gm_CompareGameTime(char*, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_GetBuildingTechEffect(char*, int, int);
+void gm_ChangeObjektZustand(char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void he_FreeAction(char*);
+void he_SetActionSubject(char*, int);
+void he_StepTransportCart(char*);
+void he_StepTransportCarrier(char*);
+void he_StepTransportEntry(char*);
+void he_TransportStadtStadt(char*);
+void ReportClientMessage(char*);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
 void d2_CloseWindow(int);
-int gm_IsGebaeudeOpen(char *, int, int);
+int gm_IsGebaeudeOpen(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x0055ea30 */
 /* ADDRESS: GOLDDE 0x00544c40 */
@@ -116,20 +116,20 @@ void he_RunTransport(char* e)
 	q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 	pB4 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
 	if (p44 == 0 || q == 0 || pB4 == 0 || p45 == 0) {
-		((HE_ACTION_RECORD*) e)->f_70 = -1;
+		((HE_ACTION_RECORD*) e)->action_state = -1;
 	}
 	pB0 = gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 	if (pB0 == 0) {
 		goto ret190;
 	}
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
 			break;
 		}
 		((HE_ACTION_RECORD*) e)->f_e8 = -1;
 		gm_AddTime(e + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) e)->f_70 + 1, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) e)->action_state + 1, e);
 		return;
 	case 1:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {

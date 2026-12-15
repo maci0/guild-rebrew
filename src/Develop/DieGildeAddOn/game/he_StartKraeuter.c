@@ -4,7 +4,6 @@ void he_FreeAction(char*);
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-
 unsigned short* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -29,6 +28,6 @@ void he_StartKraeuter(char* o)
 		return;
 	}
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-	((HE_ACTION_RECORD*) o)->f_70 = 1;
+	((HE_ACTION_RECORD*) o)->action_state = 1;
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 }

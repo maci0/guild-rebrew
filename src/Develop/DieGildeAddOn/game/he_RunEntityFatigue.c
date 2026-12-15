@@ -1,9 +1,8 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[];
 
@@ -23,7 +22,7 @@ void he_RunEntityFatigue(char* e)
 	char msg[0xf8];
 	int state;
 
-	state = ((HE_ACTION_RECORD*) e)->f_70;
+	state = ((HE_ACTION_RECORD*) e)->action_state;
 	if (state < -2) {
 		return;
 	}
@@ -52,7 +51,8 @@ void he_RunEntityFatigue(char* e)
 		}
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime(e + 0x52, 0, 0x14, 0);
-	} else {
+	}
+	else {
 		he_FreeAction(e);
 	}
 }

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Berufe_Messagebox_Meisterpruefung[];
 #include "Develop/client_types.h"
 
@@ -20,50 +20,56 @@ void he_RunMeisterpruefung(char* a)
 {
 	int state;
 
-	state = ((HE_ACTION_RECORD*) a)->f_70;
+	state = ((HE_ACTION_RECORD*) a)->action_state;
 	if (state == -2) {
-		if (*(int*) (a + 0x74) != 0)
+		if (*(int*) (a + 0x74) != 0) {
 			d2_CloseActionPopup(a);
+		}
 		he_FreeAction(a);
 		return;
 	}
 	switch (state) {
 	case 1:
-		if (gm_CompareGameTime((void*) &gm_GameTime, a + 0x52) > 0)
+		if (gm_CompareGameTime((void*) &gm_GameTime, a + 0x52) > 0) {
 			goto activate;
+		}
 		if (*(int*) (a + 0x74) == 0) {
-			((HE_ACTION_RECORD*) a)->f_70 = 0;
+			((HE_ACTION_RECORD*) a)->action_state = 0;
 			return;
 		}
-		if (*&he_ActivePromptActorId != *(int*) (*(int*) (a + 0x74) + 8))
+		if (*&he_ActivePromptActorId != *(int*) (*(int*) (a + 0x74) + 8)) {
 			return;
-		if (*&d2_DialogButtonAction == -1)
+		}
+		if (*&d2_DialogButtonAction == -1) {
 			return;
+		}
 		if (*&d2_DialogButtonAction == 2) {
 			he_ApplyAction0x92Favor(a);
 			d2_CloseActionPopup(a);
 			he_FreeAction(a);
 			return;
 		}
-		if (*&d2_DialogButtonAction != 1)
+		if (*&d2_DialogButtonAction != 1) {
 			return;
+		}
 	activate:
 		he_RemoveAction0x92Favor(a);
 		d2_CloseActionPopup(a);
 		he_FreeAction(a);
 		return;
 	case 0:
-		if (*(int*) (a + 0x74) == 0)
+		if (*(int*) (a + 0x74) == 0) {
 			d2_CreateActionPopupSlot(a, 0, 0, (char*) &str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
-	if (*(int*) (a + 0x74) == 0) {
-		he_FreeAction(a);
-		return;
-	}
-	d2_CenterDialogWindows(*(int*) (*(int*) (a + 0x74) + 8));
-	d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
-	io_AppendText((char*) ((int) &str_dollar_C));
-	io_AppendText((char*) (0x411c), ((HE_ACTION_RECORD*) a)->f_b8);
-	d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
-	((HE_ACTION_RECORD*) a)->f_70 = 1;
+		}
+		if (*(int*) (a + 0x74) == 0) {
+			he_FreeAction(a);
+			return;
+		}
+		d2_CenterDialogWindows(*(int*) (*(int*) (a + 0x74) + 8));
+		d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
+		io_AppendText((char*) ((int) &str_dollar_C));
+		io_AppendText((char*) (0x411c), ((HE_ACTION_RECORD*) a)->f_b8);
+		d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
+		((HE_ACTION_RECORD*) a)->action_state = 1;
 	}
 }

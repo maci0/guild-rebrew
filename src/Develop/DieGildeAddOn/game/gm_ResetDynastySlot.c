@@ -28,15 +28,15 @@ struct building {
 	char pad31[0xe3];
 };
 
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/client_types.h"
 extern int g_773d68;
 
 void he_FreeAction(HE_ACTION*);
 unsigned short gm_RandomMod(int);
-#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/cutscene.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 /* ADDRESS: GOLDDE 0x00527c60 */
 void gm_ResetDynastySlot(int idx)
@@ -69,7 +69,7 @@ void gm_ResetDynastySlot(int idx)
 	keep[2] = 0;
 	found = 0xffff;
 	for (i = 0; i < 768; i++) {
-		if (((struct house*)gm_EntitySlotTable)[i].type == 6 && ((struct house*)gm_EntitySlotTable)[i].active != 0) {
+		if (((struct house*) gm_EntitySlotTable)[i].type == 6 && ((struct house*) gm_EntitySlotTable)[i].active != 0) {
 			found = i;
 			break;
 		}
@@ -78,8 +78,8 @@ void gm_ResetDynastySlot(int idx)
 		main_ExitGameLoopFlag = 1;
 		return;
 	}
-	if (((struct house*)gm_EntitySlotTable)[idx].type == 6 && ((struct house*)gm_EntitySlotTable)[idx].active == 0) {
-		h = &((struct house*)gm_EntitySlotTable)[idx];
+	if (((struct house*) gm_EntitySlotTable)[idx].type == 6 && ((struct house*) gm_EntitySlotTable)[idx].active == 0) {
+		h = &((struct house*) gm_EntitySlotTable)[idx];
 		for (j = 0; j < 1024; j++) {
 			u = &he_ActionSlots[j];
 			if (u->kind != 0 && u->house == idx) {
@@ -91,7 +91,7 @@ void gm_ResetDynastySlot(int idx)
 				}
 				for (i = 0; keep[i] != 0; i++) {
 					if (kill[i] == u->kind) {
-						u->unk_70 = -1;
+						u->action_state = -1;
 						break;
 					}
 				}
@@ -100,17 +100,23 @@ void gm_ResetDynastySlot(int idx)
 		h->type = 5;
 		if (h->female == 0) {
 			strcpy(h->name, g_14a5dbc[gm_RandomMod(0xbf)]);
-		} else {
+		}
+		else {
 			strcpy(h->name, gm_FemaleNames[gm_RandomMod(0x70)]);
 		}
 		h->serial = g_773d68;
 		memset(h->slots, 0xff, sizeof(h->slots));
 		g_773d68++;
 		for (j = 0; j < 96; j++) {
-			if (((struct building*)cut_Cutscenes)[j].used != 0 && cut_IsParticipant(h->owner, (unsigned char*) &((struct building*)cut_Cutscenes)[j]) != 0) {
-				if (((struct building*)cut_Cutscenes)[j].kind == 3 || ((struct building*)cut_Cutscenes)[j].kind == 5 || ((struct building*)cut_Cutscenes)[j].kind == 4
-				    || ((struct building*)cut_Cutscenes)[j].kind == 6 || ((struct building*)cut_Cutscenes)[j].kind == 9 || ((struct building*)cut_Cutscenes)[j].kind == 7) {
-					cut_FreeCutscene(((struct building*)cut_Cutscenes)[j].handle);
+			if (((struct building*) cut_Cutscenes)[j].used != 0 &&
+				cut_IsParticipant(h->owner, (unsigned char*) &((struct building*) cut_Cutscenes)[j]) != 0) {
+				if (((struct building*) cut_Cutscenes)[j].kind == 3 ||
+					((struct building*) cut_Cutscenes)[j].kind == 5 ||
+					((struct building*) cut_Cutscenes)[j].kind == 4 ||
+					((struct building*) cut_Cutscenes)[j].kind == 6 ||
+					((struct building*) cut_Cutscenes)[j].kind == 9 ||
+					((struct building*) cut_Cutscenes)[j].kind == 7) {
+					cut_FreeCutscene(((struct building*) cut_Cutscenes)[j].handle);
 				}
 			}
 		}

@@ -1,12 +1,11 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
@@ -41,7 +40,9 @@ void he_FreeAction(char*);
 #define ADDR_6A5AD8 0x64fd48
 #define ADDR_7F4E0C 0x79ceac
 #define ADDR_85A20C 0x8022ac
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x546410: pushes at 0x5464fd/0x546636/0x546e1b, mov 0x54691b, cmp 0x54694b */
+#elif defined(                                                                                                         \
+	REBREW_GOLD                                                                                                        \
+) /* Gold twin GOLD 0x546410: pushes at 0x5464fd/0x546636/0x546e1b, mov 0x54691b, cmp 0x54694b */
 #define ADDR_6A5AD8 0x626a88
 #define ADDR_7F4E0C 0x770cec
 #define ADDR_85A20C 0x7d60ec
@@ -61,19 +62,19 @@ void he_RunRazzia(char* e)
 	char text[0x800];
 
 	n = 0;
-	if (((HE_ACTION_RECORD*) e)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -2) {
 		if (!(e[0x78] & 2)) {
 			he_FreeAction(e);
 			return;
 		}
 		n = 1;
-		((HE_ACTION_RECORD*) e)->f_70 = 1;
+		((HE_ACTION_RECORD*) e)->action_state = 1;
 	}
 	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84)) {
 		return;
 	}
 	((HE_ACTION_RECORD*) e)->f_84 = -1;
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		if (!e[0x78] & 2) {
 			return;
@@ -96,9 +97,16 @@ void he_RunRazzia(char* e)
 					if (u != 0) {
 						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, e);
 						cm_SendCancelCharacterActions(*(int*) p);
-						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, -1, 0, 0,
-						             (char*) ADDR_6A5AD8);
-					} else {
+						ch_StartMovement(
+							*(int*) p,
+							((BUILDING_RECORD*) own)->entity_id.s32,
+							-1,
+							0,
+							0,
+							(char*) ADDR_6A5AD8
+						);
+					}
+					else {
 						*(int*) p = -1;
 					}
 				}
@@ -132,10 +140,17 @@ void he_RunRazzia(char* e)
 					u = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) p);
 					if (u != 0 && u->health.u8 > 0) {
 						cm_SendCancelCharacterActions(*(int*) p);
-						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, *(int*) (slot + 2), 0, 0,
-						             (char*) ADDR_6A5AD8);
+						ch_StartMovement(
+							*(int*) p,
+							((BUILDING_RECORD*) own)->entity_id.s32,
+							*(int*) (slot + 2),
+							0,
+							0,
+							(char*) ADDR_6A5AD8
+						);
 						he_AssignActionSlot(own, 0, u->entity_index.u16, e);
-					} else {
+					}
+					else {
 						*(int*) p = -1;
 					}
 				}
@@ -178,7 +193,7 @@ void he_RunRazzia(char* e)
 				}
 			} while (1);
 			s = 0;
-label_54e6a1:
+		label_54e6a1:
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 			if (s) {
@@ -206,7 +221,7 @@ label_54e6a1:
 			own = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			ownrow = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16];
 			p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house];
-			limit = (gm_GetBuildingTechEffect((char *) own, 5, 1) * 0.01 + dbl_1_0_alt);
+			limit = (gm_GetBuildingTechEffect((char*) own, 5, 1) * 0.01 + dbl_1_0_alt);
 			other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 			rec = gm_QueryEntities(((BUILDING_RECORD*) other)->f_5d.s32, 1, 0, 0xca);
 			while (rec != 0) {
@@ -240,7 +255,7 @@ label_54e6a1:
 					if (i >= 0x10 || i >= 6) {
 						break;
 					}
-					if (*(p - 0x164) != 0 && *(char**) p == ((char *) own)) {
+					if (*(p - 0x164) != 0 && *(char**) p == ((char*) own)) {
 						*(int*) (pkt + 0x80 + i * 4) = *(int*) (p - 0x168);
 						i++;
 					}
@@ -268,40 +283,76 @@ label_54e6a1:
 					((HE_ACTION_RECORD*) e)->f_b4.s32 = cm_EnqueueStagedPacket(pkt);
 					*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 					gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0, 1);
-					((HE_ACTION_RECORD*) e)->f_70 = 4;
+					((HE_ACTION_RECORD*) e)->action_state = 4;
 					return;
 				}
 				other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 				own = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
-				m = gm_TransferAndSellAssets((char *) own, other, (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house],
-				                 (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16]);
+				m = gm_TransferAndSellAssets(
+					(char*) own,
+					other,
+					(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house],
+					(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16]
+				);
 				if (((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 6 ||
-				    ((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
+					((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
 					io_FormatTextBuffer(text, 0x1c54, own, m);
-					he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id, -1, text, 0,
-					             0x5f0, own->entity_id.s32, -1, 0, 0);
+					he_MessageBoxQuickjump(
+						((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id,
+						-1,
+						text,
+						0,
+						0x5f0,
+						own->entity_id.s32,
+						-1,
+						0,
+						0
+					);
 				}
 				if (((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 6 ||
-				    ((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 7) {
+					((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 7) {
 					io_FormatTextBuffer(text, 0x1c55, own->slot_index.u16, own, m);
-					he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, -1, text, 0, 0x5f0, 0);
+					he_PostEntityMessage(
+						((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
+						-1,
+						text,
+						0,
+						0x5f0,
+						0
+					);
 				}
 				*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0, 1);
-				((HE_ACTION_RECORD*) e)->f_70 = 1;
+				((HE_ACTION_RECORD*) e)->action_state = 1;
 				return;
 			}
 			other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 			m = cut_GetBuildingCombatType(other) + 0x1125;
 			io_FormatTextBuffer(text, 0x114b, m, own->slot_index.u16, own, m);
-			he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, -1, text, 0, 0x5f0, 0);
+			he_PostEntityMessage(
+				((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
+				-1,
+				text,
+				0,
+				0x5f0,
+				0
+			);
 			if (((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 6 ||
-			    ((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
+				((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
 				io_FormatTextBuffer(text, 0x1c56, own);
-				he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id, -1, text, 0,
-				             0x5f0, own->entity_id.s32, -1, 0, 0);
+				he_MessageBoxQuickjump(
+					((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id,
+					-1,
+					text,
+					0,
+					0x5f0,
+					own->entity_id.s32,
+					-1,
+					0,
+					0
+				);
 			}
-			((HE_ACTION_RECORD*) e)->f_70 = -1;
+			((HE_ACTION_RECORD*) e)->action_state = -1;
 			return;
 		}
 	case 4:
@@ -309,7 +360,7 @@ label_54e6a1:
 			((HE_ACTION_RECORD*) e)->f_b8 = *(int*) cm_GetCommandResult(((HE_ACTION_RECORD*) e)->f_b4.s32);
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-			((HE_ACTION_RECORD*) e)->f_70 = 5;
+			((HE_ACTION_RECORD*) e)->action_state = 5;
 		}
 		return;
 	case 5:
@@ -320,7 +371,7 @@ label_54e6a1:
 		}
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0, 1);
-		((HE_ACTION_RECORD*) e)->f_70 = 1;
+		((HE_ACTION_RECORD*) e)->action_state = 1;
 		return;
 	case -1:
 		if (!(e[0x78] & 2)) {
@@ -341,8 +392,14 @@ label_54e6a1:
 					u = gm_LookupEntityRecordById(*(int*) p);
 					if (u != 0) {
 						cm_SendCancelCharacterActions(*(int*) p);
-						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, *(int*) (slot + 2), 0, 0,
-						             (char*) ADDR_6A5AD8);
+						ch_StartMovement(
+							*(int*) p,
+							((BUILDING_RECORD*) own)->entity_id.s32,
+							*(int*) (slot + 2),
+							0,
+							0,
+							(char*) ADDR_6A5AD8
+						);
 						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, 0);
 					}
 				}

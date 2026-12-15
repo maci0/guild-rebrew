@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+
+#include <string.h>
 #pragma pack(2)
 /* SIZE 0xe */
 struct pos14 {
@@ -34,7 +34,7 @@ void he_AllocGebaeudeBauen(char* u)
 	int i;
 
 	for (e = he_StartHandlungSearch(1, 0, 0xd); e != 0; e = he_fn_Handlung()) {
-		if (e != u && ((HE_ACTION_RECORD*) e)->f_70 < 5) {
+		if (e != u && ((HE_ACTION_RECORD*) e)->action_state < 5) {
 			he_FreeAction(u);
 			return;
 		}

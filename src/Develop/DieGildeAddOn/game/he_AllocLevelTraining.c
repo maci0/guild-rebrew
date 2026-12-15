@@ -1,7 +1,6 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int he_fn_Handlung(void);
@@ -22,7 +21,7 @@ void he_AllocLevelTraining(char* e)
 		}
 		entry = he_fn_Handlung();
 	}
-	((HE_ACTION_RECORD*) e)->f_70 = 0;
+	((HE_ACTION_RECORD*) e)->action_state = 0;
 	e[0xb8] = 0;
 	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, (unsigned char*) e);
 }

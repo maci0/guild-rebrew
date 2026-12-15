@@ -56,7 +56,7 @@ void he_StepCourtshipAction(char* e)
 
 	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
-	if (((HE_ACTION_RECORD*) e)->f_70 == -1 || ((HE_ACTION_RECORD*) e)->f_70 == -2) {
+	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
 		goto tail;
 	}
 	if ((e[0x78] & 4) != 0) {
@@ -72,7 +72,7 @@ void he_StepCourtshipAction(char* e)
 		return;
 	}
 	((HE_ACTION_RECORD*) e)->f_84 = -1;
-	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:
 		v = gm_CanCourtEntity(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 		if (v == -0x405) {
