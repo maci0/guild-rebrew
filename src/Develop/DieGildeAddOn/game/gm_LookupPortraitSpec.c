@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-extern unsigned char g_entity_type_bytes[];
+extern unsigned char gm_EntityOccupationCode[];
 extern char gm_WorkerMaleHeadSets[];
 extern char gm_WorkerFemaleHeadSets[];
 extern char gm_SpyHeadSets[];
@@ -32,7 +32,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 	table = 0;
 	i = 0;
 	off = player * 0x21c;
-	if (!g_entity_type_bytes[off] &&
+	if (!gm_EntityOccupationCode[off] &&
 		(float) *(unsigned short*) (gm_EntityAgeField + off) < *(float*) (gm_EntityAgeLimitField + off)) {
 		result = (CHARACTER_PORTRAIT_SPEC*) 0x611888;
 		if (gm_EntitySlotTable[off + 9]) {
@@ -59,7 +59,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 	if ((gm_EntitySlotTable[off + 2] - 0x11) == 0) {
 		return &((CHARACTER_PORTRAIT_SPEC*) gm_SpyHeadSets)[(unsigned short) gm_RandomMod(3)];
 	}
-	if (g_entity_type_bytes[off]) {
+	if (gm_EntityOccupationCode[off]) {
 		if (gm_EntitySlotTable[off + 9] == 0) {
 			table = (CHARACTER_PORTRAIT_SPEC*) gm_MaleHeadSets;
 		}
@@ -71,7 +71,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 			if (!current->id) {
 				return table + i;
 			}
-			if (current->id == g_entity_type_bytes[off]) {
+			if (current->id == gm_EntityOccupationCode[off]) {
 				current = table + i;
 				gm_ResolveHeadIconSlots(current);
 				return current;

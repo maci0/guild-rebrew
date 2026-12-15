@@ -3642,17 +3642,16 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLD.0x00770ce4"]
 file = "src/Develop/DieGildeAddOn/game/entity.h"
-name = "g_entity_type_bytes"
+name = "gm_EntityOccupationCode"
 kind = "GLOBAL"
 type = "unsigned char[1]"
 size = 1
 section = ".data"
 storage_kind = "alias"
 backing = "g_slot_table"
-note = "Declaration-only byte view of g_slot_table+0x164, native record stride540 (0x21c). Canonical inherited inferred name. No additional allocation; backing storage owner remains unresolved. Full caller operands verified in .scratch/goal20/stat-level-extent/proof-complete.json."
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+note = "Occupation code at byte 0x164 of the first entity slot. gm_CheckStatLevel maps it to its occupation group; portrait selection uses the same code."
+updated_by = "data"
+updated_at = "2026-12-15T09:28:43+00:00"
 
 ["GOLD.0x00770ce4".verification]
 status = "EXACT"
@@ -20242,26 +20241,26 @@ measured_at = "2026-12-08T03:22:56+00:00"
 
 ["SERVER.0x10035a04"]
 file = "src/bss_layout/bss_late.c"
-name = "g_entity_type_bytes"
+name = "gm_EntityOccupationCode"
 kind = "DATA"
 type = "unsigned char[1]"
 size = 1
 section = ".bss"
-status = "EXACT"
-note = "Legacy extern retained for VC6 symbol order; byte view of g_slot_table + 0x164, no separate allocation."
+note = "Occupation code at byte 0x164 of the first entity slot. gm_CheckStatLevel maps it to its occupation group; portrait selection uses the same code."
 updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_at = "2026-12-15T09:30:11+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
+link_symbol = "_gm_EntityOccupationCode"
+status = "EXACT"
 
 ["SERVER.0x10035a04".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "b9897ec0cb0b5d1509079412dd268dd77d244f5238a941b70e7b31c8b1f28a80"
-definition_hash = "1dc052ce9320e04f180a4c605a62a975440ae7316a19b78974b0eef19d411323"
+definition_hash = "adcc58d78f663614e4192e71246e238665ea6e42f2f24bf097408d0e638f7cb5"
+input_hash = "e0b15e9d2c2972d6cbc5bf069ab10a7d4a03513142a5ae2f3e25b8df58ab1e37"
 built_va = "0x10035a04"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10035a05"]
 file = "src/bss_layout/bss_late.c"
@@ -42572,14 +42571,14 @@ updated_at = "2026-12-03T15:56:28+00:00"
 
 ["GOLDTL.0x007f4e04"]
 type = "unsigned char[1]"
-name = "g_entity_type_bytes"
+name = "gm_EntityOccupationCode"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T22:36:02+00:00"
+updated_at = "2026-12-15T09:28:43+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
-note = "Interior view of gm_EntitySlotTable (0x007f4ca0) at offset 356; unsigned char[1], 1 bytes; no separate allocation."
+note = "Occupation code at byte 0x164 of the first entity slot. gm_CheckStatLevel maps it to its occupation group; portrait selection uses the same code."
 
 ["GOLDTL.0x009b0000"]
 type = "int"
@@ -62941,14 +62940,14 @@ updated_at = "2026-12-03T15:56:49+00:00"
 
 ["GOLDDE.0x0079cea4"]
 type = "unsigned char[1]"
-name = "g_entity_type_bytes"
+name = "gm_EntityOccupationCode"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T22:36:13+00:00"
+updated_at = "2026-12-15T09:28:43+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
-note = "Interior view of gm_EntitySlotTable (0x0079cd40) at offset 356; unsigned char[1], 1 bytes; no separate allocation."
+note = "Occupation code at byte 0x164 of the first entity slot. gm_CheckStatLevel maps it to its occupation group; portrait selection uses the same code."
 
 ["GOLDDE.0x00958080"]
 type = "int"
@@ -136353,5 +136352,28 @@ status = "EXACT"
 definition_hash = "d43c1c6ec9819e6d05d523c5331b89be501b889cc43d9c7a381e0b7d3738e09d"
 input_hash = "fb0b0e7222690c24adefd0586f13e15d0738d16062f1c814ddcbac884574710a"
 built_va = "0x10098358"
+placement_method = "link-symbol"
+writer = "verify"
+
+["SERVERDE.0x100325e4"]
+name = "gm_EntityOccupationCode"
+note = "Occupation code at byte 0x164 of the first entity slot. gm_CheckStatLevel maps it to its occupation group; portrait selection uses the same code."
+link_symbol = "_gm_EntityOccupationCode"
+kind = "DATA"
+type = "unsigned char[1]"
+size = 1
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+storage_kind = "alias"
+backing = "g_slot_table"
+updated_by = "verify"
+updated_at = "2026-12-15T09:30:11+00:00"
+status = "EXACT"
+
+["SERVERDE.0x100325e4".verification]
+status = "EXACT"
+definition_hash = "4781e178663bf1498a08deadb8ee17217238f54b7467e858b6e248a34fedcb11"
+input_hash = "52b02c61bd740795b1319915ffd03152386d9270c65184d0606a291e287cdd1a"
+built_va = "0x100325e4"
 placement_method = "link-symbol"
 writer = "verify"

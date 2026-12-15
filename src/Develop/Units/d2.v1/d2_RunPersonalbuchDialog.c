@@ -108,7 +108,7 @@ extern int d2_DialogCloseRequested;
 extern int gm_GameTime;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern unsigned char g_entity_type_bytes[];
+extern unsigned char gm_EntityOccupationCode[];
 extern char d2_WindowMetricsView[];
 extern char d2_WindowVerticalMetricsView[];
 extern char* txt_FireWorkerConfirmMsg;
@@ -134,7 +134,6 @@ extern int io_RightButtonReleased;
 #define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_7F4CA4 ((int) gm_EntityIdField)
-#define ADDR_7F4E04 ((int) g_entity_type_bytes)
 #define ADDR_1015F4C ((int) d2_WindowMetricsView)
 #define ADDR_1015F50 ((int) d2_WindowVerticalMetricsView)
 #define ADDR_14ABBF8 ((int) &txt_FireWorkerConfirmMsg)
@@ -500,7 +499,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 				continue;
 			}
 			r = (Row*) (ADDR_7F4CA0 + slots[0xd + i] * 0x21c);
-			if (*(char*) (ADDR_7F4E04 + slots[0xd + i] * 0x21c) != 0) {
+			if (*(char*) ((int) gm_EntityOccupationCode + slots[0xd + i] * 0x21c) != 0) {
 				continue;
 			}
 			for (tv = 0; tv < tv2; tv++) {

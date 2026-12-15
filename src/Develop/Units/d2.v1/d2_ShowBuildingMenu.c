@@ -33,7 +33,7 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int d2_BuildMenuSelectedCategory;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned char g_entity_type_bytes[1];
+extern unsigned char gm_EntityOccupationCode[1];
 extern int io_RightButtonReleased;
 extern int d2_HudTreasuryCitySlot;
 extern unsigned char gm_ActiveTownIndex;
@@ -217,7 +217,7 @@ void d2_ShowBuildingMenu(void)
 		}
 		else {
 			if (i == 7) {
-				v = g_entity_type_bytes[gm_LocalPlayerSlot * 0x21c];
+				v = gm_EntityOccupationCode[gm_LocalPlayerSlot * 0x21c];
 				if (v >= 0x34 && v <= 0x39) {
 				}
 				else {

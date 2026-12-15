@@ -14,7 +14,7 @@
 #include <string.h>
 #endif
 
-extern unsigned char g_entity_type_bytes[1];
+extern unsigned char gm_EntityOccupationCode[1];
 extern int gm_RandomMod(unsigned short range);
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
 void plt_TableLookup(unsigned int a, unsigned short* b);
@@ -715,7 +715,7 @@ char* sim_CreateCitizen(
 	char flags,
 	unsigned int citizen_type,
 	int parent_id,
-	unsigned char stat_a,
+	unsigned char occupation_code,
 	unsigned char stat_b,
 	unsigned short* workplace
 )
@@ -731,13 +731,21 @@ char* sim_CreateCitizen(
 		}
 		if ((flags & 2) != 0) {
 			g_stat_b_array[new_entity_slot * 0x21c] = stat_b;
-			g_entity_type_bytes[new_entity_slot * 0x21c] = stat_a;
+			gm_EntityOccupationCode[new_entity_slot * 0x21c] = occupation_code;
 		}
 	}
 	else {
-		new_entity_slot =
-			gm_AllocSpieler(citizen_type, -1, -1, parent_id, 0, (unsigned int) stat_a, (unsigned int) stat_b, 2) &
-			0xffff;
+		new_entity_slot = gm_AllocSpieler(
+							  citizen_type,
+							  -1,
+							  -1,
+							  parent_id,
+							  0,
+							  (unsigned int) occupation_code,
+							  (unsigned int) stat_b,
+							  2
+						  ) &
+						  0xffff;
 	}
 	if (new_entity_slot == 0xffff) {
 		goto error;

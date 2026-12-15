@@ -169,7 +169,7 @@ extern int gm_ObjectQueryTraversalStackPopBase[1];
 /* Indexed as `char gm_EntitySlotKind[]` by cm_ExAllocCharacter.c and
    gm_Open.c; metadata records a 2-byte object at 0x100358a2 (round 925). */
 
-/* Indexed as `unsigned char g_entity_type_bytes[]` by sim.c, spiel62.c and
+/* Indexed as `unsigned char gm_EntityOccupationCode[]` by sim.c, spiel62.c and
    gm_Open.c; metadata: 1-byte object at 0x10035a04 (round 925). */
 
 /* 0x1003542c */
@@ -4530,9 +4530,9 @@ int gm_CheckStatLevel(int entity_idx, int stat_id)
 	int result;
 
 	idx = entity_idx * 0x21c;
-	val = gm_MapEntityStatRange((int) g_entity_type_bytes[idx]);
+	val = gm_MapEntityStatRange((int) gm_EntityOccupationCode[idx]);
 	if (val == stat_id) {
-		return (unsigned int) g_entity_type_bytes[idx];
+		return (unsigned int) gm_EntityOccupationCode[idx];
 	}
 	result = (int) gm_GetEntityTableEntry((char*) &g_slot_table + idx);
 	if (result == 0) {
