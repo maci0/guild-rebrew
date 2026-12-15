@@ -1700,7 +1700,7 @@ io_PollDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_14c
 io_PollDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_14ce8d0
 io_PollDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_14ce8a0
 io_PollKeyboardInput.c.obj : error LNK2001: unresolved external symbol _io_RepeatKeyTick
-io_PollKeyboardInput.c.obj : error LNK2001: unresolved external symbol _g_6b5cb0
+io_PollKeyboardInput.c.obj : error LNK2001: unresolved external symbol _io_RepeatKeyScancode
 io_PollKeyboardInput.c.obj : error LNK2001: unresolved external symbol _io_InputSuspended
 main_PlayOutroMovie.c.obj : error LNK2001: unresolved external symbol _io_InputSuspended
 d2_ShowCreditsScreen.c.obj : error LNK2001: unresolved external symbol _io_LastKeyScancode
@@ -3616,9 +3616,9 @@ d3_StepObjectBasisTransform.c.obj : error LNK2001: unresolved external symbol _f
 cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _flt_0_1
 d3_UpdateCannonProjectiles.c.obj : error LNK2001: unresolved external symbol _flt_0_1
 gm_ApplyCannonImpact.c.obj : error LNK2001: unresolved external symbol _flt_0_1
-d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _g_14cf70f
-d3_UpdateMouseDragCamera.c.obj : error LNK2001: unresolved external symbol _g_14cf70f
-d3_UpdateCameraController.c.obj : error LNK2001: unresolved external symbol _g_14cf70f
+d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _io_TabKeyDown
+d3_UpdateMouseDragCamera.c.obj : error LNK2001: unresolved external symbol _io_TabKeyDown
+d3_UpdateCameraController.c.obj : error LNK2001: unresolved external symbol _io_TabKeyDown
 d2_RunAmtCandidatesDialog.c.obj : error LNK2001: unresolved external symbol _flt_100_0
 d2_InitProdSettingControls.c.obj : error LNK2001: unresolved external symbol _flt_100_0
 d3_StepProjectilePhysics.c.obj : error LNK2001: unresolved external symbol _flt_100_0
@@ -3649,9 +3649,9 @@ d3_UpdateMouseDragCamera.c.obj : error LNK2001: unresolved external symbol _io_P
 d3_UpdateCameraFromMouse.c.obj : error LNK2001: unresolved external symbol _io_PolledCursorY
 d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _d3_FreeCamLastMouseY
 d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _d3_FreeCamLastMouseX
-d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _g_14cf71d
-d3_debug_object_input.c.obj : error LNK2001: unresolved external symbol _g_14cf71d
-main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _g_14cf71d
+d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _io_LeftControlKeyDown
+d3_debug_object_input.c.obj : error LNK2001: unresolved external symbol _io_LeftControlKeyDown
+main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _io_LeftControlKeyDown
 main_ProcessGameHotkeys.c.obj : error LNK2001: unresolved external symbol _io_ShiftKeyDown
 d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _io_ShiftKeyDown
 d3_debug_object_input.c.obj : error LNK2001: unresolved external symbol _io_ShiftKeyDown

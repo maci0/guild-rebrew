@@ -52,7 +52,7 @@ extern int d2_SceneTooltipFormId;
 extern int d2_HudThemeResourceId;
 extern int main_RenderHudLayerFlag;
 extern int cut_StartTick;
-extern char g_14cf71d;
+extern char io_LeftControlKeyDown;
 extern char main_DemoRecordTriggerFlag;
 extern int sv_SelectedBuilding;
 extern int d3_Direct3DDevice8;
@@ -438,7 +438,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 		}
 		if (f != 0 && main_FrameLoopDepth == main_BaseFrameLoopDepth && tp_d2_ActiveHudSlot == 0) {
 			d2_RenderHoverTooltips();
-			if (g_14cf71d != 0) {
+			if (io_LeftControlKeyDown != 0) {
 				d2_DrawBuildingUpgradeLabels();
 			}
 			else if (main_DemoRecordTriggerFlag != 0) {

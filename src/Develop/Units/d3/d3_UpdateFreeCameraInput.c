@@ -21,8 +21,8 @@ extern int d3_ScreenHeight;
 extern short io_ActiveCursorX;
 extern short io_PolledCursorState;
 extern char io_ShiftKeyDown;
-extern char g_14cf71d;
-extern char g_14cf70f;
+extern char io_LeftControlKeyDown;
+extern char io_TabKeyDown;
 extern char d3_DebugMouseAxisXEnabled;
 extern char d3_DebugMouseAxisYEnabled;
 extern int CursorOsBypass;
@@ -71,7 +71,7 @@ int d3_UpdateFreeCameraInput(void)
 	rotate[0] = 0.0f;
 	rotate[1] = 0.0f;
 	rotate[2] = 0.0f;
-	alternate_axis_modifier = g_14cf71d;
+	alternate_axis_modifier = io_LeftControlKeyDown;
 	vertical_drag_delta = 0.0f;
 	horizontal_drag_delta = 0.0f;
 	vertical_orbit_delta = 0.0f;
@@ -156,7 +156,7 @@ int d3_UpdateFreeCameraInput(void)
 		rotate[2] = rotate[2] - flt_100_0;
 		position_or_input_changed = 1;
 	}
-	if (g_14cf70f != 0) {
+	if (io_TabKeyDown != 0) {
 		position_or_input_changed = 1;
 	}
 	else if (position_or_input_changed == 0 && rotation_changed == 0) {
@@ -174,7 +174,7 @@ int d3_UpdateFreeCameraInput(void)
 	}
 	else {
 		rotate[0] = horizontal_drag_delta;
-		rotate[1] = (float) ((unsigned char) g_14cf70f * 0x28) + vertical_drag_delta;
+		rotate[1] = (float) ((unsigned char) io_TabKeyDown * 0x28) + vertical_drag_delta;
 	}
 	if (position_or_input_changed != 0 || rotation_changed != 0) {
 		char transform_change_flags = d3_StepObjectBasisTransform(

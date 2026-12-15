@@ -1,4 +1,4 @@
-extern int g_6b5cb0;
+extern int io_RepeatKeyScancode;
 extern volatile int tb_TimerTicks;
 extern char io_LastKeyScancode;
 
@@ -43,7 +43,6 @@ extern int io_RepeatKeyTick;
 #define IO_REPEAT_KEY_ADDRESS 0x6b5cb0
 #endif
 
-
 /* Drain the keyboard device. The loop is a do/while on the HRESULT so
  * the failure path is a jl to the tail and GetDeviceData is emitted
  * once. */
@@ -79,7 +78,8 @@ void io_PollKeyboardInput(void)
 				io_LastKeyScancode = ofs;
 				((unsigned char*) IO_KEY_DOWN_ADDRESS)[(unsigned char) ofs] = one;
 			}
-		} else if (io_InputSuspended == 0) {
+		}
+		else if (io_InputSuspended == 0) {
 			ofs = ev.ofs;
 			((unsigned char*) IO_KEY_DOWN_ADDRESS)[ofs] = 0;
 			((unsigned char*) IO_KEY_UP_ADDRESS)[ofs] = one;
@@ -89,19 +89,21 @@ void io_PollKeyboardInput(void)
 		stamp = tb_TimerTicks;
 		key = io_LastKeyScancode;
 		stamp = stamp + 9;
-		*(unsigned char*) &g_6b5cb0 = key;
+		*(unsigned char*) &io_RepeatKeyScancode = key;
 		io_RepeatKeyTick = stamp;
-	} else {
+	}
+	else {
 		stamp = io_RepeatKeyTick;
-		key = *(unsigned char*) &g_6b5cb0;
+		key = *(unsigned char*) &io_RepeatKeyScancode;
 	}
 	if (key != 0) {
-		if (io_LastKeyScancode == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[g_6b5cb0 & 0xff] != 0 && (unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
+		if (io_LastKeyScancode == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[io_RepeatKeyScancode & 0xff] != 0 &&
+			(unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
 			io_LastKeyScancode = key;
 			io_RepeatKeyTick = tb_TimerTicks;
 		}
-		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[g_6b5cb0 & 0xff] == 0) {
-			*(unsigned char*) &g_6b5cb0 = 0;
+		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[io_RepeatKeyScancode & 0xff] == 0) {
+			*(unsigned char*) &io_RepeatKeyScancode = 0;
 			io_RepeatKeyTick = 0x4e729fff;
 		}
 	}

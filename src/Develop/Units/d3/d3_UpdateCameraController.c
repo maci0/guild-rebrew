@@ -18,13 +18,12 @@ typedef struct {
 	char pad0[0x21c];
 } Rec;
 
-#include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SceneTooltipFormId;
 extern int d3_CameraPanActive;
 extern char cut_CameraUpdateEnabled[4];
-extern char g_14cf70f;
+extern char io_TabKeyDown;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_object.h"
 extern float d3_CameraPitchFraction;
@@ -41,7 +40,7 @@ int d3_UpdateCameraController(void)
 {
 	ENTITY_TABLE_ENTRY* p;
 
-	if (((View*)d3_ActiveCamera) != 0 && tb_TimerPaused == 0) {
+	if (((View*) d3_ActiveCamera) != 0 && tb_TimerPaused == 0) {
 		if (d3_SelectionBoxActive == 0 && d2_SceneTooltipFormId == -1) {
 			if (io_MiddleButtonHeld == 0) {
 				d3_CameraPanActive = d3_PanCameraFromInput();
@@ -49,27 +48,30 @@ int d3_UpdateCameraController(void)
 			if (!(main_LoopFlags & 0x8000)) {
 				d3_UpdateCameraFromMouse();
 			}
-			if (cut_CameraUpdateEnabled[0] != 0 && g_14cf70f == 0) {
+			if (cut_CameraUpdateEnabled[0] != 0 && io_TabKeyDown == 0) {
 				d3_AdjustCameraHeight();
 			}
-			if (d3_CameraPanActive != 0 && main_FrameLoopDepth == main_BaseFrameLoopDepth && (*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
-				p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (((Rec *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
+			if (d3_CameraPanActive != 0 && main_FrameLoopDepth == main_BaseFrameLoopDepth &&
+				(*(int*) &d2_VisitedBuilding) == 0 && (*(int*) &d2_InteriorBuilding) == 0) {
+				p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(
+					(char*) (((Rec*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
+				);
 				if (p != 0) {
-					p->f_8c.s32 = ((View*)d3_ActiveCamera)->x;
-					p->f_90 = ((View*)d3_ActiveCamera)->y;
-					p->f_94.s32 = ((View*)d3_ActiveCamera)->z;
-					p->f_9c = ((View*)d3_ActiveCamera)->rx;
-					p->f_a0 = ((View*)d3_ActiveCamera)->ry;
-					p->f_a4 = ((View*)d3_ActiveCamera)->rz;
-					p->f_88.s32 = (*(int*)&d3_CameraPitchFraction);
+					p->f_8c.s32 = ((View*) d3_ActiveCamera)->x;
+					p->f_90 = ((View*) d3_ActiveCamera)->y;
+					p->f_94.s32 = ((View*) d3_ActiveCamera)->z;
+					p->f_9c = ((View*) d3_ActiveCamera)->rx;
+					p->f_a0 = ((View*) d3_ActiveCamera)->ry;
+					p->f_a4 = ((View*) d3_ActiveCamera)->rz;
+					p->f_88.s32 = (*(int*) &d3_CameraPitchFraction);
 				}
 			}
-			(*(int*)d3_CameraTargetRotation) = ((View*)d3_ActiveCamera)->rx;
-			(*(int*)&d3_CameraTargetRotY) = ((View*)d3_ActiveCamera)->ry;
-			(*(int*)&d3_CameraTargetRotZ) = ((View*)d3_ActiveCamera)->rz;
-			(*(int*)d3_SavedCameraPos) = ((View*)d3_ActiveCamera)->x;
-			(*(int*)&d3_SavedCameraPosY) = ((View*)d3_ActiveCamera)->y;
-			(*(int*)&d3_SavedCameraPosZ) = ((View*)d3_ActiveCamera)->z;
+			(*(int*) d3_CameraTargetRotation) = ((View*) d3_ActiveCamera)->rx;
+			(*(int*) &d3_CameraTargetRotY) = ((View*) d3_ActiveCamera)->ry;
+			(*(int*) &d3_CameraTargetRotZ) = ((View*) d3_ActiveCamera)->rz;
+			(*(int*) d3_SavedCameraPos) = ((View*) d3_ActiveCamera)->x;
+			(*(int*) &d3_SavedCameraPosY) = ((View*) d3_ActiveCamera)->y;
+			(*(int*) &d3_SavedCameraPosZ) = ((View*) d3_ActiveCamera)->z;
 		}
 		return d3_CameraPanActive;
 	}

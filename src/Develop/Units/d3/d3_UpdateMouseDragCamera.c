@@ -1,15 +1,16 @@
 extern int d3_CameraDragLastX;
 extern int d3_CameraDragLastY;
 extern int d3_CameraDragActive;
-#include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <math.h>
 /* Scene camera; inferred owner in d3_camera.h. */
 
 extern double dbl_2_5;
 extern double dbl_neg_1_0;
 extern float flt_0_0;
-extern char g_14cf70f;
+extern char io_TabKeyDown;
 extern float flt_0_0025;
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
@@ -43,7 +44,7 @@ int d3_UpdateMouseDragCamera(void)
 	if (io_LeftButtonHeld != 0) {
 		p = d3_ActiveCamera;
 		if (p != 0 && i != 0) {
-			if (g_14cf70f != 0) {
+			if (io_TabKeyDown != 0) {
 				d[0] = (float) ((int) my - d3_CameraDragLastY) * flt_0_0025 + *(float*) (p + 0x84);
 				*(float*) 0x7e26f0 = d[0];
 				sc = (double) *(float*) (p + 0x88);
@@ -92,7 +93,7 @@ int d3_UpdateMouseDragCamera(void)
 		v[0] = m[8] * d[2] + m[4] * d[1] + m[0] * d[0];
 		v[1] = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
 		v[2] = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
-		if (g_14cf70f != 0) {
+		if (io_TabKeyDown != 0) {
 			sc = ((double) (d3_CameraDragLastY - (int) io_PolledCursorY) * dbl_2_5);
 			b[0] = ((double) sc * 0.0);
 			b[1] = (float) sc;

@@ -1,7 +1,7 @@
 # Absolute COFF bindings for storage accessed by Gold's native addresses.
 # These symbols allocate no bytes. Verified at 0x4112e0, 0x46e180 and 0x476ff0.
-.globl _g_6b5cb0
-.set _g_6b5cb0, 0x6310e0
+.globl _io_RepeatKeyScancode
+.set _io_RepeatKeyScancode, 0x6310e0
 .globl _io_InputSuspended
 .set _io_InputSuspended, 0x6310c0
 .globl _io_RepeatKeyTick

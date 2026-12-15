@@ -8,7 +8,7 @@ extern int d3_DebugLightAxisMode;
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
 extern char io_ShiftKeyDown;
-extern char g_14cf71d;
+extern char io_LeftControlKeyDown;
 extern char d3_DebugMouseAxisXEnabled;
 extern char d3_DebugMouseAxisYEnabled;
 extern int d3_DebugObjLastMouseX;
@@ -162,13 +162,13 @@ check:
 	}
 transform:
 	if (h == d3_MegaCamera) {
-		if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
+		if (io_ShiftKeyDown == 0 && io_LeftControlKeyDown == 0) {
 			p28[1] = f14;
 			p28[0] = f10;
 			goto both;
 		}
 		p28[2] = f14;
-		if (io_ShiftKeyDown != 0 || g_14cf71d != 0) {
+		if (io_ShiftKeyDown != 0 || io_LeftControlKeyDown != 0) {
 			p34[2] = f04;
 			goto call;
 		}
@@ -179,7 +179,7 @@ transform:
 		p34[2] = f04;
 		goto call;
 	}
-	if (g_14cf71d != 0) {
+	if (io_LeftControlKeyDown != 0) {
 		p28[0] = f14;
 		p34[2] = f04;
 		goto call;

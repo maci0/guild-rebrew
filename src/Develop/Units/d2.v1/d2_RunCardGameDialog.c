@@ -8,8 +8,8 @@
 #define CARDGAME_TIME (0x79cca4)
 #define CARDGAME_CONTROL_TABLE (0xfbb300)
 #define CARDGAME_TEXT (0x145abbc)
-#define CARDGAME_CLOSE_INPUT (0x1474601)
-#define CARDGAME_RESET_INPUT (0x147461e)
+#define CARDGAME_ESCAPE_KEY_DOWN (0x1474601)
+#define CARDGAME_A_KEY_DOWN (0x147461e)
 #else
 #define CARDGAME_CHANCE_SCALE (0x664178)
 #define CARDGAME_SELECTED_ACTION (0x67d370)
@@ -19,8 +19,8 @@
 #define CARDGAME_TIME (0x7f4c04)
 #define CARDGAME_CONTROL_TABLE (0x1015ea0)
 #define CARDGAME_TEXT (0x14b5c5c)
-#define CARDGAME_CLOSE_INPUT (0x14cf701)
-#define CARDGAME_RESET_INPUT (0x14cf71e)
+#define CARDGAME_ESCAPE_KEY_DOWN (0x14cf701)
+#define CARDGAME_A_KEY_DOWN (0x14cf71e)
 #endif
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -73,7 +73,7 @@ int d2_RunCardGameDialog(void)
 	money = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
 	if (gm_RandomFloat01() < entry->f_60 && W(CARDGAME_TIME) > 11 && money >= 10000) {
 		entry->f_60 = entry->f_60 * F(CARDGAME_CHANCE_SCALE) - flt_0_1;
-		B(CARDGAME_RESET_INPUT) = 0;
+		B(CARDGAME_A_KEY_DOWN) = 0;
 		if (!d2_OpenPokerDialog()) {
 			return 0;
 		}
@@ -385,7 +385,7 @@ int d2_RunCardGameDialog(void)
 	io_FormatTextBuffer(text, 0x4239, 0x4238);
 	io_AppendText(text);
 	while (main_RunFrameLoop((void*) d2_RunCardGameDialog, 0x777c7)) {
-		if (io_RightButtonReleased || B(CARDGAME_CLOSE_INPUT)) {
+		if (io_RightButtonReleased || B(CARDGAME_ESCAPE_KEY_DOWN)) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
