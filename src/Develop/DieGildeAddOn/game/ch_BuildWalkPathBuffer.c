@@ -50,14 +50,14 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 #endif
 	char height_buffer[4];
 	register int walking_character;
-	int v10;
-	int a0;
-	int v11;
-	unsigned int v12;
-	int v14;
-	int v13;
+	int start_column;
+	int origin_row;
+	int end_x;
+	unsigned int end_y;
+	int nearest_column_or_walkable_row;
+	int nearest_row_or_goal_column;
 	register char* supermap;
-	int v6;
+	int path_buffer_or_destination;
 	register int terrain_kind;
 	short path_endpoint;
 
@@ -66,8 +66,8 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	if (!d3sm_3D2SuperMap(
 			(float*) supermap,
 			(float*) (*(int*) (*(int*) (walk_action + 0x14) + 0x34) + 0x4c),
-			&v10,
-			&a0,
+			&start_column,
+			&origin_row,
 			(float*) height_buffer
 		)) {
 		return 0;
@@ -75,34 +75,45 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	if (!d3sm_3D2SuperMap(
 			(float*) supermap,
 			(float*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c),
-			&v11,
-			(int*) &v12,
+			&end_x,
+			(int*) &end_y,
 			(float*) height_buffer
 		)) {
 		return 0;
 	}
-	v10 = 1 > v10 ? 1 : (v10 > *(int*) (supermap + 0x20) + -2 ? *(int*) (supermap + 0x20) + -2 : v10);
-	a0 = 1 > a0 ? 1 : (a0 > *(int*) (supermap + 0x20) + -2 ? *(int*) (supermap + 0x20) + -2 : a0);
-	d3sm_FindNearestValidCell((int) supermap, v10, a0, &v14, &v13);
-	v10 = v13;
-	a0 = v14;
+	start_column = 1 > start_column ? 1
+									: (start_column > *(int*) (supermap + 0x20) + -2 ? *(int*) (supermap + 0x20) + -2
+																					 : start_column);
+	origin_row = 1 > origin_row
+					 ? 1
+					 : (origin_row > *(int*) (supermap + 0x20) + -2 ? *(int*) (supermap + 0x20) + -2 : origin_row);
+	d3sm_FindNearestValidCell(
+		(int) supermap,
+		start_column,
+		origin_row,
+		&nearest_column_or_walkable_row,
+		&nearest_row_or_goal_column
+	);
+	start_column = nearest_row_or_goal_column;
+	origin_row = nearest_column_or_walkable_row;
 	ch_FindWalkableCell(
 		supermap,
 		(float*) (*(int*) (walking_character + 0x34) + 0x4c),
 		(float*) (walk_action + 0x144),
-		v11,
-		v12,
-		&v13,
-		&v14,
+		end_x,
+		end_y,
+		&nearest_row_or_goal_column,
+		&nearest_column_or_walkable_row,
 		4,
 		0
 	);
-	v11 = v13;
+	end_x = nearest_row_or_goal_column;
 	terrain_kind = *(unsigned char*) (walking_character + 0x240);
-	v12 = v14;
+	end_y = nearest_column_or_walkable_row;
 	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
 	*(int*) WALK_PATH_CAPACITY = 0x200;
-	path_endpoint = FindPath((struct path_421350*) WALK_PATH_COUNT, supermap, a0, v10, v12, v11, terrain_kind);
+	path_endpoint =
+		FindPath((struct path_421350*) WALK_PATH_COUNT, supermap, origin_row, start_column, end_y, end_x, terrain_kind);
 	if (path_endpoint == -1) {
 		return 0;
 	}
@@ -110,9 +121,9 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 		m_FreeTracked(*(int*) (walk_action + 0xf4));
 		*(int*) (walk_action + 0xf4) = 0;
 	}
-	v6 = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
-	*(int*) (walk_action + 0xf4) = v6;
-	if (v6 == 0) {
+	path_buffer_or_destination = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
+	*(int*) (walk_action + 0xf4) = path_buffer_or_destination;
+	if (path_buffer_or_destination == 0) {
 		__asm { int 3 }
 	}
 	*(int*) (walk_action + 0xf0) = ch_DownsamplePath(
@@ -121,12 +132,12 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 		(char*) *(int*) (walk_action + 0xf4),
 		supermap
 	);
-	v6 = *(int*) (walk_action + 0x110);
+	path_buffer_or_destination = *(int*) (walk_action + 0x110);
 	*(int*) (walk_action + 0xf8) = 0;
 	*(int*) (walk_action + 0xfc) = 0xffffffff;
-	*(int*) (walk_action + 0x134) = *(int*) (*(int*) (v6 + 0x34) + 0x4c);
-	*(int*) (walk_action + 0x138) = *(int*) (*(int*) (v6 + 0x34) + 0x50);
-	*(int*) (walk_action + 0x13c) = *(int*) (*(int*) (v6 + 0x34) + 0x54);
+	*(int*) (walk_action + 0x134) = *(int*) (*(int*) (path_buffer_or_destination + 0x34) + 0x4c);
+	*(int*) (walk_action + 0x138) = *(int*) (*(int*) (path_buffer_or_destination + 0x34) + 0x50);
+	*(int*) (walk_action + 0x13c) = *(int*) (*(int*) (path_buffer_or_destination + 0x34) + 0x54);
 	return 1;
 #undef WALK_PATH_COUNT
 #undef WALK_PATH_CAPACITY
