@@ -128341,36 +128341,6 @@ note = "g_00f8f3a0: interior int view at GOLD d2_Windows+0x280 (GUI_WINDOW used 
 updated_by = "rename"
 updated_at = "2026-12-15T03:13:07+00:00"
 
-["SERVER.0x000272f8"]
-storage_kind = "span"
-link_symbol = ""
-updated_by = "data"
-updated_at = "2026-12-08T11:10:18+00:00"
-
-["SERVER.0x00027490"]
-storage_kind = "span"
-link_symbol = ""
-updated_by = "data"
-updated_at = "2026-12-08T11:10:27+00:00"
-
-["SERVER.0x000297a0"]
-storage_kind = "span"
-link_symbol = ""
-updated_by = "data"
-updated_at = "2026-12-08T11:10:34+00:00"
-
-["SERVER.0x0002dcf4"]
-storage_kind = "span"
-link_symbol = ""
-updated_by = "data"
-updated_at = "2026-12-08T11:10:41+00:00"
-
-["SERVER.0x00030eec"]
-storage_kind = "span"
-link_symbol = ""
-updated_by = "data"
-updated_at = "2026-12-08T11:10:48+00:00"
-
 ["GOLDDE.0x00fbb61c"]
 storage_kind = "alias"
 backing = "d2_Windows"
