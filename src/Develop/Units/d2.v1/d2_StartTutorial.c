@@ -1,4 +1,4 @@
-typedef char* (* pagefn)(void);
+typedef char* (*pagefn)(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -17,7 +17,7 @@ void d2_CenterForm(int, int);
 /* ADDRESS: GOLDDE 0x005667a0 */
 int d2_StartTutorial(void)
 {
-	char* p;
+	char* last_tutorial_node;
 	int n;
 	int i;
 
@@ -37,24 +37,24 @@ int d2_StartTutorial(void)
 	if (d2_TutorialNodeList == 0) {
 		goto fail;
 	}
-	p = d2_TutorialNodeList;
-	while (*(char**) (p + 0x70) != 0) {
-		p = *(char**) (p + 0x70);
+	last_tutorial_node = d2_TutorialNodeList;
+	while (*(char**) (last_tutorial_node + 0x70) != 0) {
+		last_tutorial_node = *(char**) (last_tutorial_node + 0x70);
 	}
 	for (i = 0; i < 5; i++) {
 		if (d2_CompletedTutorialFlags[i] == 1) {
-			*(char**) (p + 0x70) = d2_TutorialChapterInitFns[i]();
-			if (*(char**) (p + 0x70) == 0) {
+			*(char**) (last_tutorial_node + 0x70) = d2_TutorialChapterInitFns[i]();
+			if (*(char**) (last_tutorial_node + 0x70) == 0) {
 				goto fail;
 			}
-			while (*(char**) (p + 0x70) != 0) {
-				p = *(char**) (p + 0x70);
+			while (*(char**) (last_tutorial_node + 0x70) != 0) {
+				last_tutorial_node = *(char**) (last_tutorial_node + 0x70);
 			}
 		}
 	}
-	*(char**) (p + 0x70) = d2_InitTutorialMainOutro();
-	if (*(char**) (p + 0x70) == 0) {
-fail:
+	*(char**) (last_tutorial_node + 0x70) = d2_InitTutorialMainOutro();
+	if (*(char**) (last_tutorial_node + 0x70) == 0) {
+	fail:
 		d2_ShutdownTutorial();
 		return -1;
 	}

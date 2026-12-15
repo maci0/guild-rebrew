@@ -42671,11 +42671,11 @@ updated_at = "2026-12-03T15:56:28+00:00"
 
 ["GOLDTL.0x01005760"]
 type = "int"
-name = "cm_CommandQueueCount"
+name = "cm_ClientPacketQueueHead"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-11T16:00:32+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T12:17:10+00:00"
 storage_kind = "object"
 
 ["GOLDTL.0x0100eb64"]
@@ -53499,11 +53499,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:33+00:00"
 ["GOLD.0x00f81160"]
 type = "int"
-name = "cm_CommandQueueCount"
+name = "cm_ClientPacketQueueHead"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-11T16:01:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T12:17:10+00:00"
 storage_kind = "object"
 
 ["GOLD.0x00f81160".verification]
@@ -63039,11 +63039,11 @@ updated_at = "2026-12-03T15:56:49+00:00"
 
 ["GOLDDE.0x00fad320"]
 type = "int"
-name = "cm_CommandQueueCount"
+name = "cm_ClientPacketQueueHead"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-11T16:02:36+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T12:17:10+00:00"
 storage_kind = "object"
 
 ["GOLDDE.0x00fe5a38"]

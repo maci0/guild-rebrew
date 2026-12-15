@@ -705367,12 +705367,12 @@ symbol = "_fcn_0041e8f0"
 kind = "FUNCTION"
 ["GOLD.0x00575900"]
 size = 196
-file = "src/Develop/Units/d2.v1/d2_TestTutorialFlag0x6f263c.c"
-symbol = "_d2_TestTutorialFlag0x6f263c"
-name = "d2_TestTutorialFlag0x6f263c"
+file = "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c"
+symbol = "_d2_TestTutorialFlag"
+name = "d2_TestTutorialFlag"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-06T17:04:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T12:17:28+00:00"
 status = "RELOC"
 source = "naked"
 similarity = 71.428571

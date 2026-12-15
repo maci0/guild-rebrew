@@ -4,15 +4,16 @@ extern int* d2_TutorialState;
 /* ADDRESS: GOLDDE 0x00566700 */
 int d2_CheckTutorialCueClicked(void)
 {
-	int r;
+	int cue_clicked;
 
-	if (*(int*) ((char*)&d2_TutorialActive) == 0) {
+	if (*(int*) ((char*) &d2_TutorialActive) == 0) {
 		return -4;
 	}
-	if (*(int*) ((char*)&d2_DialogButtonAction) != -1 && d2_CurrentElementId == d2_TutorialState[19]) {
-		r = 1;
-	} else {
-		r = 0;
+	if (*(int*) ((char*) &d2_DialogButtonAction) != -1 && d2_CurrentElementId == d2_TutorialState[19]) {
+		cue_clicked = 1;
 	}
-	return r;
+	else {
+		cue_clicked = 0;
+	}
+	return cue_clicked;
 }

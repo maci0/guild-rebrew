@@ -62,7 +62,7 @@ int ls_SendGame(char* path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	while (cm_CommandQueueCount != 0) {
+	while (cm_ClientPacketQueueHead != 0) {
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}

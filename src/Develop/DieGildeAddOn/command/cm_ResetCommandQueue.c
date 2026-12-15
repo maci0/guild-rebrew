@@ -50,7 +50,7 @@ void cm_ResetCommandQueue(void)
 	cm_CommandQueueHead = 0;
 	cm_RecvCommandSlot.type = 0;
 	cm_CommandTick = 0;
-	cm_CommandQueueCount = 0;
+	cm_ClientPacketQueueHead = 0;
 	for (i = 0; i < 0x8000; i++) {
 		cm_CommandStatusQueue[i].sequence_id = -1;
 		cm_CommandStatusQueue[i].status = 1;

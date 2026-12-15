@@ -16,7 +16,7 @@ int cm_FlushPendingDataPackets(void);
 CLIENT_QUEUED_PACKET cm_ClientPacketPool[0x8000];
 CM_COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 unsigned int cm_CommandTick;
-CLIENT_QUEUED_PACKET* cm_CommandQueueCount;
+CLIENT_QUEUED_PACKET* cm_ClientPacketQueueHead;
 
 /* ADDRESS: GOLD 0x004c39c0 */
 /* ADDRESS: GOLDTL 0x004c4330 */
@@ -38,7 +38,7 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	if (nt_ClientSocket != -1 && (*(CLIENT_QUEUED_PACKET**) &nt_SendBuffer) == p) {
 		return -1;
 	}
-	for (q = cm_CommandQueueCount; q != 0; q = q->next) {
+	for (q = cm_ClientPacketQueueHead; q != 0; q = q->next) {
 		if (q == p) {
 			return -1;
 		}
@@ -55,7 +55,7 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	}
 	cm_CommandStatusQueue[seq].status = 0;
 	cm_CommandStatusQueue[seq].sequence_id = seq;
-	last = cm_CommandQueueCount;
+	last = cm_ClientPacketQueueHead;
 	if (last != 0) {
 		while (last->next != 0) {
 			last = last->next;
@@ -64,7 +64,7 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 		last->next = p;
 	}
 	else {
-		cm_CommandQueueCount = p;
+		cm_ClientPacketQueueHead = p;
 		p->prev = 0;
 	}
 	p->next = 0;

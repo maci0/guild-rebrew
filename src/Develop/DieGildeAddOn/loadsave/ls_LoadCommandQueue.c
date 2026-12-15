@@ -96,10 +96,10 @@ int ls_LoadCommandQueue(void* queueStream)
 		return 0;
 	}
 	if (n == -1) {
-		cm_CommandQueueCount = 0;
+		cm_ClientPacketQueueHead = 0;
 	}
 	else {
-		cm_CommandQueueCount = &cm_ClientPacketPool[n];
+		cm_ClientPacketQueueHead = &cm_ClientPacketPool[n];
 	}
 	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, queueStream)) {
 		return 0;

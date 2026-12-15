@@ -52,7 +52,7 @@ int cm_FlushPendingDataPackets(void)
 		state.voriges = p;
 		cm_CommandStatusQueue[seq].status = 0;
 		cm_CommandStatusQueue[seq].sequence_id = seq;
-		last = cm_CommandQueueCount;
+		last = cm_ClientPacketQueueHead;
 		if (last != 0) {
 			while (last->next != 0) {
 				last = last->next;
@@ -61,7 +61,7 @@ int cm_FlushPendingDataPackets(void)
 			last->next = p;
 		}
 		else {
-			cm_CommandQueueCount = p;
+			cm_ClientPacketQueueHead = p;
 			p->prev = 0;
 		}
 		p->next = 0;

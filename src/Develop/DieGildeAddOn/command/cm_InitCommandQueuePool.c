@@ -32,7 +32,7 @@ void cm_InitCommandQueuePool(void)
 	*(int*) &cm_CommandQueueHead = z;
 	cm_RecvCommandSlot.type = z;
 	cm_CommandTick = z;
-	*(int*) &cm_CommandQueueCount = z;
+	*(int*) &cm_ClientPacketQueueHead = z;
 	one = -1;
 	for (e = (char*) cm_CommandStatusQueue; (int) e < ((int) cm_CommandStatusQueue + 0x50000); e += 0xa) {
 		*(int*) (e + 2) = one;

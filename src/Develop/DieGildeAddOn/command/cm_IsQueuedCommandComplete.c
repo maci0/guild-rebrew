@@ -94,7 +94,7 @@ int cm_ExecCommand(void)
 		do {
 			*p = 2;
 			p += 10;
-		} while ((int) p < (int) &cm_CommandQueueCount);
+		} while ((int) p < (int) &cm_ClientPacketQueueHead);
 		if (!main_ExitGameLoopFlag) {
 			main_ExitGameLoopFlag = 1;
 			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);

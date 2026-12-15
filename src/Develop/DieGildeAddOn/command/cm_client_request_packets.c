@@ -1,9 +1,10 @@
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/Units/net/net.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/net.h"
+
+#include <string.h>
 
 typedef struct {
 	int v[12];
@@ -35,31 +36,36 @@ void cm_RequestSysMessage(char kind, char* data);
 /* ADDRESS: GOLDDE 0x004b1a00 */
 int cm_FlushCommandQueue(void)
 {
-	if (cm_CommandQueueCount == 0)
+	if (cm_ClientPacketQueueHead == 0) {
 		return 0;
+	}
 	if (nt_ClientSocket == -1) {
 		while (1) {
-			if (cm_EnqueueCommand((char*)cm_CommandQueueCount) != 0)
+			if (cm_EnqueueCommand((char*) cm_ClientPacketQueueHead) != 0) {
 				break;
-			cm_CommandQueueCount = cm_CommandQueueCount->next;
-			if (cm_CommandQueueCount == 0)
+			}
+			cm_ClientPacketQueueHead = cm_ClientPacketQueueHead->next;
+			if (cm_ClientPacketQueueHead == 0) {
 				return 0;
-			cm_CommandQueueCount->prev = 0;
+			}
+			cm_ClientPacketQueueHead->prev = 0;
 		}
 		return 1;
 	}
 	do {
 		if (nt_SendBuffer != 0) {
 			nt_FlushSend();
-			if (nt_SendBuffer != 0)
+			if (nt_SendBuffer != 0) {
 				return 0;
+			}
 		}
-		nt_SendBuffer = (unsigned char*)cm_CommandQueueCount;
-		cm_CommandQueueCount = cm_CommandQueueCount->next;
-		if (cm_CommandQueueCount != 0)
-			cm_CommandQueueCount->prev = 0;
+		nt_SendBuffer = (unsigned char*) cm_ClientPacketQueueHead;
+		cm_ClientPacketQueueHead = cm_ClientPacketQueueHead->next;
+		if (cm_ClientPacketQueueHead != 0) {
+			cm_ClientPacketQueueHead->prev = 0;
+		}
 		nt_FlushSend();
-	} while (cm_CommandQueueCount != 0);
+	} while (cm_ClientPacketQueueHead != 0);
 	return 0;
 }
 
@@ -73,7 +79,7 @@ void cm_SetGameSpeedSetting(unsigned int speed)
 	if (speed >= 4) {
 		speed = 4;
 	}
-	if (speed != (*(unsigned int*)cm_GameSpeedSetting)) {
+	if (speed != (*(unsigned int*) cm_GameSpeedSetting)) {
 		*(unsigned int*) buf = speed;
 		cm_RequestSysMessage(0x12, buf);
 	}
@@ -97,7 +103,8 @@ int cm_RequestAllocRaum(unsigned char id, int value, ALLOC_RAUM_BLK* block, unsi
 	if (block != 0) {
 		msg.blk = *block;
 		msg.has_blk = 1;
-	} else {
+	}
+	else {
 		memset(&msg.blk, 0, sizeof(msg.blk));
 		msg.has_blk = 0;
 	}

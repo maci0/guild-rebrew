@@ -67,8 +67,8 @@ int ls_SaveNodePools(void* fp)
 			return 0;
 		}
 	}
-	if ((unsigned int) cm_CommandQueueCount) {
-		index = ((unsigned int) cm_CommandQueueCount - (unsigned int) cm_ClientPacketPool) / 0x99;
+	if ((unsigned int) cm_ClientPacketQueueHead) {
+		index = ((unsigned int) cm_ClientPacketQueueHead - (unsigned int) cm_ClientPacketPool) / 0x99;
 	}
 	else {
 		index = 0xffffffff;
