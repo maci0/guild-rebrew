@@ -40136,3 +40136,5 @@ The maintainer requested `make onboarding-check` to pass with `--registry-image`
 ## 2026-12-15 Release 1.52.0
 
 The maintainer requested a minor release and branch cleanup. Merged the reviewed Fleet 100f work and archived the superseded Rebrew pin history. Restored source bindings for the consolidated emitter and production files. Both English clients linked, strict lint passed on all five targets, and 275 tests passed.
+
+- 2026-12-15. Keep the new trace declarations client-only after `bcae1db8b` changed the English server's MSVC register reload order in `gm_AllocSpieler`. The server compiles without the client declarations and again matches the reference byte for byte.

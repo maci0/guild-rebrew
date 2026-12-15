@@ -23,10 +23,12 @@ void DumpErrorContext(void);
 
 extern char str_Error[6];
 
-/* Error-context trace stack (storage in tr_AllocTraceBuffer.c). */
+#if !defined(REBREW_SERVER)
+/* Client trace stack. Server declaration order affects gm_AllocSpieler. */
 extern char* err_TraceStackBase;
 extern char* err_TraceStackEnd;
 void PushErrorContext(char* msg, char* module, int line);
 void PopErrorContext(void);
+#endif
 
 #endif /* ERROR_H */
