@@ -51,7 +51,7 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* texture, unsigned int style, u
 			out = *(D3StyleVal*) &style;
 			out.fl |= 4;
 			texture->id = d3_NextTextureId;
-			texture->byte71 = frame_index;
+			texture->animation_frame_index = frame_index;
 			frame_name_prefix[suffix_boundary + 1] = 0;
 			resolved_path = (char*) d3_ResolveTexturePath(texture_name);
 			if (resolved_path != 0) {
@@ -70,7 +70,7 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* texture, unsigned int style, u
 					while (texture_index < d3_TextureBankCount) {
 						if (candidate->level > 0 && candidate->id == d3_NextTextureId) {
 							if (strstr(candidate->name, frame_name_prefix) != 0) {
-								candidate->byte70 = frame_index + 1;
+								candidate->animation_frame_count = frame_index + 1;
 							}
 						}
 						texture_index++;
@@ -115,9 +115,9 @@ typedef struct D3_ANIMATED_TEXTURE_RECORD {
 	unsigned char field5e : 4;           /* 0x5e */
 	unsigned char x5e : 4;
 	char pad5f;             /* 0x5f */
-	unsigned int format60;  /* 0x60 */
-	int field64;            /* 0x64 */
-	int field68;            /* 0x68 */
+	unsigned int format;    /* 0x60 */
+	int width;              /* 0x64 */
+	int source_width;       /* 0x68 */
 	unsigned int pattern6c; /* 0x6c */
 } D3_ANIMATED_TEXTURE_RECORD;
 

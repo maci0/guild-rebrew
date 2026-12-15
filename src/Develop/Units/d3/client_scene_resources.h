@@ -5,21 +5,21 @@
 typedef struct SCENE_RESOURCE {
 	char name[0x40];
 	int level;
-	void *tracked;
+	void* tracked;
 	char pad48[4];
 	int alias;
 	int id;
 	char pad54[0x0c];
-	void *com60;
-	void *com64;
+	void* com60;
+	void* com64;
 	unsigned char flags;
 	char pad69[3];
 	unsigned char alpha;
 	char pad6d;
 	unsigned char color_flags;
 	char pad6f;
-	unsigned char byte70;
-	unsigned char byte71;
+	unsigned char animation_frame_count;
+	unsigned char animation_frame_index;
 	char pad72[2];
 	unsigned int shifted;
 	unsigned int value;
@@ -27,7 +27,6 @@ typedef struct SCENE_RESOURCE {
 	unsigned char extra;
 	char pad7e[2];
 } SCENE_RESOURCE;
-
 
 /* Declaration views; allocation and storage owners are unknown. */
 /* ADDRESS: GOLD 0x00fb9074 */
@@ -38,8 +37,7 @@ extern unsigned int d3_TextureBankCount;
 extern int d3_TextureReloadResetState;
 
 void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource);
-SCENE_RESOURCE* d3_LoadTexture(const char* name, unsigned int style,
-    unsigned char flags, unsigned char control);
+SCENE_RESOURCE* d3_LoadTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
 void d3_ReplaceOwnerTexture(char* owner, const char* name);
 void d3_LoadTexturePaletteBmp(const char* name, void* tex);
