@@ -121,7 +121,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 			strcpy(((char*) geb) + 5, BUILDING_NAMES[type].name);
 		}
 		else {
-			geb->f_5.c = str_empty[0];
+			geb->name_first_byte.c = str_empty[0];
 		}
 		for (; i < 12; i++, alias++) {
 			int j;

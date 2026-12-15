@@ -7,7 +7,7 @@ int SetVideoUserData(int id, int data)
 
 	node = FindVideoById(id);
 	if (node != 0) {
-		node->f_118 = data;
+		node->user_data = data;
 		return 1;
 	}
 	return 0;

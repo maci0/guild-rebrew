@@ -17,7 +17,7 @@ typedef struct BUILDING_RECORD {
 	union { /* +0x005 */
 		char c;
 		unsigned char u8;
-	} f_5;
+	} name_first_byte;
 	unsigned char pad_6[0x1f]; /* +0x006 */
 	union {                    /* +0x025 */
 		short s16;

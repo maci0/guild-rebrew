@@ -158,7 +158,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			i = 0;
 		}
 		else {
-			geb->f_5.c = str_empty;
+			geb->name_first_byte.c = str_empty;
 			i = 0;
 		}
 		for (; i < 12; i++, alias++) {

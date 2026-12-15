@@ -35,12 +35,12 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	char b2;
 	char b3;
 	unsigned int v11;
-	unsigned int pair[2];
+	unsigned int town_map_coordinates[2];
 
 	unsigned int v22;
 	unsigned int tmp;
-	char v14;
-	char v15;
+	char town_max_players;
+	char player_count;
 	char* buf;
 	char* base;
 	char* t;
@@ -80,21 +80,21 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 		*p = *t;
 		p++;
 	} while (*t++ != 0);
-	pair[0] = *(unsigned int*) (base + 0x40);
+	town_map_coordinates[0] = *(unsigned int*) (base + 0x40);
 	tmp = *(unsigned int*) (base + 0x44);
-	v14 = base[0x48];
-	v15 = gm_PlayerCount;
-	pair[1] = tmp;
+	town_max_players = base[0x48];
+	player_count = gm_PlayerCount;
+	town_map_coordinates[1] = tmp;
 	if (vfs_fwrite(name, 0x20, 1, outputStream) <= 0) {
 		goto fail;
 	}
-	if (vfs_fwrite(pair, 8, 1, outputStream) <= 0) {
+	if (vfs_fwrite(town_map_coordinates, 8, 1, outputStream) <= 0) {
 		goto fail;
 	}
-	if (vfs_fwrite(&v14, 1, 1, outputStream) <= 0) {
+	if (vfs_fwrite(&town_max_players, 1, 1, outputStream) <= 0) {
 		goto fail;
 	}
-	if (vfs_fwrite(&v15, 1, 1, outputStream) <= 0) {
+	if (vfs_fwrite(&player_count, 1, 1, outputStream) <= 0) {
 		goto fail;
 	}
 	if (vfs_fwrite(gm_GameTime, 0xe, 1, outputStream) <= 0) {

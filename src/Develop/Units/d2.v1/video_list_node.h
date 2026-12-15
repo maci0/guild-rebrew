@@ -10,13 +10,13 @@ typedef struct VIDEO_LIST_NODE {
 	int video_flags;             /* +0x00c */
 	unsigned char pad_10[0x104]; /* +0x010 */
 	void* window_handle;         /* +0x114 */
-	int f_118;                   /* +0x118 */
+	int user_data;               /* +0x118 */
 	unsigned char pad_11c[0x4];  /* +0x11c */
-	void* f_120;                 /* +0x120 */
+	void* media_control;         /* +0x120 */
 	unsigned char pad_124[0x14]; /* +0x124 */
-	void* f_138;                 /* +0x138 */
+	void* direct_draw;           /* +0x138 */
 	unsigned char pad_13c[0x4];  /* +0x13c */
-	void* f_140;                 /* +0x140 */
+	void* direct_draw_surface;   /* +0x140 */
 	unsigned char pad_144[0x4];  /* +0x144 */
 } VIDEO_LIST_NODE;
 #pragma pack(pop)

@@ -511,6 +511,7 @@ param_index = 0
 [records.building_record.field_records]
 
 [records.building_record.field_names]
+"0x05" = "name_first_byte"
 "0x29" = "interior_object_id"
 "0x39" = "ai_budget_allowance"
 "0x3d" = "wage_percent"
@@ -1114,6 +1115,10 @@ seed_params = [
 "0x8" = "video_id"
 "0xc" = "video_flags"
 "0x114" = "window_handle"
+"0x118" = "user_data"
+"0x120" = "media_control"
+"0x138" = "direct_draw"
+"0x140" = "direct_draw_surface"
 
 [records.d3_floor_tl]
 access_views = true
