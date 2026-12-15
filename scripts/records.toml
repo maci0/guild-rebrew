@@ -422,6 +422,7 @@ struct = "ENTITY_RECORD_VIEW"
 "0x164" = "occupation_code"
 "0x165" = "role_id"
 "0x1b8" = "ai_spending_budget"
+"0x1c0" = "ai_target_entity_id"
 "0x218" = "method_eligibility_mask"
 
 [records.building_record]

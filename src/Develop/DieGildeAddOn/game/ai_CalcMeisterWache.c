@@ -129,8 +129,8 @@ void ai_CalcMeisterWache(Master47de* master)
 	}
 	if (ai_MeisterDebugState.owner == meister->home_building.s32) {
 		ai_MeisterHelperCount = count;
-		if (meister->f_1c0 != -1) {
-			ai_MeisterAssignedEntityId = (int) gm_SearchTable67(meister->f_1c0);
+		if (meister->ai_target_entity_id != -1) {
+			ai_MeisterAssignedEntityId = (int) gm_SearchTable67(meister->ai_target_entity_id);
 		}
 	}
 	i = seen >> 1;
@@ -147,7 +147,7 @@ void ai_CalcMeisterWache(Master47de* master)
 	kind = *(unsigned char*) (n + (ENTITY_TABLE_BASE + 2));
 	if (kind == 6 || kind == 7) {
 		action = gm_RandomMod(3);
-		if (action != 0 && meister->f_1c0 != -1 && gm_RandomMod(2) != 0) {
+		if (action != 0 && meister->ai_target_entity_id != -1 && gm_RandomMod(2) != 0) {
 			goto city;
 		}
 	}

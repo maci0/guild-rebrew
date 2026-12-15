@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/client_types.h"
+
 #include <stdio.h>
 #include <string.h>
-
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_entity_base[];
 
 typedef struct {
@@ -83,16 +83,16 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 		"chte angreifen",
 		attackerName
 	);
-	if (attackerRec->f_1c0 != -1) {
-		cand = gm_SearchTable67(attackerRec->f_1c0);
+	if (attackerRec->ai_target_entity_id != -1) {
+		cand = gm_SearchTable67(attackerRec->ai_target_entity_id);
 		if (cand == 0) {
-			attackerRec->f_1c0 = -1;
+			attackerRec->ai_target_entity_id = -1;
 		}
 		else if (*(unsigned short*) (cand + 0x27) == *(unsigned short*) (attackerRec->home_building.p + 0x27)) {
-			attackerRec->f_1c0 = -1;
+			attackerRec->ai_target_entity_id = -1;
 		}
 	}
-	if (attackerRec->f_1c0 == -1) {
+	if (attackerRec->ai_target_entity_id == -1) {
 		fmax = 0.0f;
 		a = 8;
 		row = (unsigned short*) AI_ATTACK_GRID_BEGIN;
@@ -164,7 +164,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			}
 			cand = p;
 		}
-		attackerRec->f_1c0 = *(int*) (cand + 1);
+		attackerRec->ai_target_entity_id = *(int*) (cand + 1);
 	}
 	if (cand != 0) {
 		kind = (unsigned char*) g_entity_type_table + *(unsigned char*) cand + *(unsigned char*) cand * 0x24c;
@@ -172,36 +172,103 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			goto candMain;
 		}
 		return 0;
-	candMain: {
-		for (q = gm_QueryEntities(*(int*) (attackerRec->home_building.p + 0x5d), 1, 0, 0xca); q != 0;
-			 q = gm_NextEntityQueryMatch()) {
-			if (*(int*) (q + 0x2a) == *(int*) (cand + 1)) {
-				break;
+	candMain:
+		{
+			for (q = gm_QueryEntities(*(int*) (attackerRec->home_building.p + 0x5d), 1, 0, 0xca); q != 0;
+				 q = gm_NextEntityQueryMatch()) {
+				if (*(int*) (q + 0x2a) == *(int*) (cand + 1)) {
+					break;
+				}
 			}
-		}
-		if (q == 0) {
-		spy:
+			if (q == 0) {
+			spy:
+				for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+					 t = he_fn_Handlung()) {
+					if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+						goto log1;
+					}
+				}
+				for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+					 t = he_fn_Handlung()) {
+					if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+						goto log1;
+					}
+				}
+				for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
+					 t = he_fn_Handlung()) {
+					if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+						goto log1;
+					}
+				}
+				sprintf(buf, "ai_CalcAngriff(): Meister %s spioniert bei '%s'", attackerName, cand + 5);
+				memset(msg, 0, sizeof(msg));
+				msg[4] = 0x40;
+				*(int*) (msg + 8) =
+					*(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
+				*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
+				*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
+				*(int*) (msg + 0x2c) = gm_GameTime.b;
+				*(int*) (msg + 0x30) = gm_GameTime.c;
+				*(short*) (msg + 0x34) = gm_GameTime.d;
+				msg[0x36] = 1;
+				*(int*) (msg + 0x58) = *(int*) (cand + 1);
+				*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
+				n = a2;
+				if (n >= 8) {
+					n = 8;
+				}
+				i = 0;
+				if (n > 0) {
+					rec = gm_EntitySlotTable;
+					do {
+						if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
+							break;
+						}
+						if (*(short*) rec != -1 && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
+							*(unsigned char*) (rec + 0x165) != 0 && *(int*) (rec + 0x17c) == 0 &&
+							*(int*) (rec + 0x184) != 0 &&
+							*(int*) (*(int*) (rec + 0x184) + 0x2c) == *(int*) (*(int*) (rec + 0x16c) + 1)) {
+							*(int*) (msg + 0x38 + i * 4) = *(int*) (rec + 4);
+							i++;
+						}
+						rec += 0x21c;
+					} while (i < n);
+				}
+				if (i < 8) {
+					for (n = i; n < 8; n++) {
+						*(int*) (msg + 0x38 + n * 4) = -1;
+					}
+				}
+				cm_SendCopyEntityData(msg);
+				return 1;
+			}
+			if (*(unsigned char*) (q + 0x37) < (gm_RandomMod(0x32) & 0xffff) + 0x32) {
+				goto spy;
+			}
+			if (a2 < 3) {
+				return 0;
+			}
 			for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 				 t = he_fn_Handlung()) {
 				if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
-					goto log1;
+					goto log2;
 				}
 			}
 			for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 				 t = he_fn_Handlung()) {
 				if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
-					goto log1;
+					goto log2;
 				}
 			}
 			for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 				 t = he_fn_Handlung()) {
 				if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
-					goto log1;
+					goto log2;
 				}
 			}
-			sprintf(buf, "ai_CalcAngriff(): Meister %s spioniert bei '%s'", attackerName, cand + 5);
+			sprintf(buf, "ai_CalcAngriff(): Meister %s greift an '%s' ", attackerName, cand + 5);
 			memset(msg, 0, sizeof(msg));
-			msg[4] = 0x40;
+			msg[4] = 0x49;
 			*(int*) (msg + 8) =
 				*(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
 			*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
@@ -238,77 +305,12 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 					*(int*) (msg + 0x38 + n * 4) = -1;
 				}
 			}
-			cm_SendCopyEntityData(msg);
+			if (*(int*) (msg + 0x38) != -1) {
+				cm_SendCopyEntityData(msg);
+				attackerRec->ai_target_entity_id = -1;
+			}
 			return 1;
 		}
-		if (*(unsigned char*) (q + 0x37) < (gm_RandomMod(0x32) & 0xffff) + 0x32) {
-			goto spy;
-		}
-		if (a2 < 3) {
-			return 0;
-		}
-		for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
-			 t = he_fn_Handlung()) {
-			if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
-				goto log2;
-			}
-		}
-		for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
-			 t = he_fn_Handlung()) {
-			if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
-				goto log2;
-			}
-		}
-		for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
-			 t = he_fn_Handlung()) {
-			if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
-				goto log2;
-			}
-		}
-		sprintf(buf, "ai_CalcAngriff(): Meister %s greift an '%s' ", attackerName, cand + 5);
-		memset(msg, 0, sizeof(msg));
-		msg[4] = 0x49;
-		*(int*) (msg + 8) =
-			*(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
-		*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
-		*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-		*(int*) (msg + 0x2c) = gm_GameTime.b;
-		*(int*) (msg + 0x30) = gm_GameTime.c;
-		*(short*) (msg + 0x34) = gm_GameTime.d;
-		msg[0x36] = 1;
-		*(int*) (msg + 0x58) = *(int*) (cand + 1);
-		*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
-		n = a2;
-		if (n >= 8) {
-			n = 8;
-		}
-		i = 0;
-		if (n > 0) {
-			rec = gm_EntitySlotTable;
-			do {
-				if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
-					break;
-				}
-				if (*(short*) rec != -1 && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
-					*(unsigned char*) (rec + 0x165) != 0 && *(int*) (rec + 0x17c) == 0 && *(int*) (rec + 0x184) != 0 &&
-					*(int*) (*(int*) (rec + 0x184) + 0x2c) == *(int*) (*(int*) (rec + 0x16c) + 1)) {
-					*(int*) (msg + 0x38 + i * 4) = *(int*) (rec + 4);
-					i++;
-				}
-				rec += 0x21c;
-			} while (i < n);
-		}
-		if (i < 8) {
-			for (n = i; n < 8; n++) {
-				*(int*) (msg + 0x38 + n * 4) = -1;
-			}
-		}
-		if (*(int*) (msg + 0x38) != -1) {
-			cm_SendCopyEntityData(msg);
-			attackerRec->f_1c0 = -1;
-		}
-		return 1;
-	}
 	}
 	return 0;
 log2:

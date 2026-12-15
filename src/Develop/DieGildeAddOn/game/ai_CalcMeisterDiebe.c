@@ -195,8 +195,8 @@ common:
 	}
 	if (rec->home_building.s32 == ai_MeisterDebugState.owner) {
 		ai_MeisterHelperCount = match;
-		if (rec->f_1c0 != -1) {
-			ai_MeisterAssignedEntityId = gm_SearchTable67(rec->f_1c0);
+		if (rec->ai_target_entity_id != -1) {
+			ai_MeisterAssignedEntityId = gm_SearchTable67(rec->ai_target_entity_id);
 		}
 	}
 	j = total >> 1;
@@ -214,7 +214,7 @@ common:
 		) gm_SlotTableKindView))[(unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c];
 		if (type == 6 || type == 7) {
 			sel = gm_RandomMod(2) & 0xffff;
-			if (sel != 0 && rec->f_1c0 != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
+			if (sel != 0 && rec->ai_target_entity_id != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
 				goto L176c;
 			}
 		}
@@ -265,16 +265,16 @@ common:
 L176c:
 	owner = (char*) (((unsigned char*) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s m\366chte einbrechen", owner);
-	if (rec->f_1c0 != -1) {
-		best = e = (unsigned char*) gm_SearchTable67(rec->f_1c0);
+	if (rec->ai_target_entity_id != -1) {
+		best = e = (unsigned char*) gm_SearchTable67(rec->ai_target_entity_id);
 		if (e == 0) {
-			rec->f_1c0 = -1;
+			rec->ai_target_entity_id = -1;
 		}
 		else if (*(unsigned short*) (e + 0x27) == *(unsigned short*) (rec->home_building.s32 + 0x27)) {
-			rec->f_1c0 = -1;
+			rec->ai_target_entity_id = -1;
 		}
 	}
-	if (rec->f_1c0 == -1) {
+	if (rec->ai_target_entity_id == -1) {
 		maxfactor = 0;
 		cx = 8;
 		cy = 8;
@@ -341,10 +341,10 @@ L176c:
 			}
 		}
 		if (best == 0) {
-			rec->f_1c0 = -1;
+			rec->ai_target_entity_id = -1;
 			goto L2267;
 		}
-		rec->f_1c0 = *(int*) (best + 1);
+		rec->ai_target_entity_id = *(int*) (best + 1);
 	}
 	if (best == 0) {
 		goto L2267;
@@ -431,7 +431,7 @@ L176c:
 	if (msg.candidate_entity_ids[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
-	rec->f_1c0 = -1;
+	rec->ai_target_entity_id = -1;
 	return;
 
 Lc7e:
@@ -635,7 +635,7 @@ L1e81:
 	if (msg.candidate_entity_ids[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
-	rec->f_1c0 = -1;
+	rec->ai_target_entity_id = -1;
 	return;
 
 L2267:

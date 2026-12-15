@@ -139,8 +139,8 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		} while ((int) (p += sizeof(ENTITY_RECORD)) < ENTITY_SCAN_END);
 		if (ai_MeisterDebugState.owner == meister->home_building.s32) {
 			ai_MeisterHelperCount = freehits;
-			if (meister->f_1c0 + 1 != 0) {
-				ai_MeisterAssignedEntityId = gm_AccumulateTyped2((char*) meister->f_1c0);
+			if (meister->ai_target_entity_id + 1 != 0) {
+				ai_MeisterAssignedEntityId = gm_AccumulateTyped2((char*) meister->ai_target_entity_id);
 			}
 		}
 		half = hits >> 1;
@@ -163,7 +163,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		}
 		else {
 			action = (unsigned short) gm_RandomMod(2);
-			if (action != 0 && meister->f_1c0 + 1 != 0 && gm_RandomMod(2) != 0) {
+			if (action != 0 && meister->ai_target_entity_id + 1 != 0 && gm_RandomMod(2) != 0) {
 				goto send48;
 			}
 		}
@@ -256,7 +256,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 				}
 				cand = p;
 			}
-			meister->f_1c0 = *(int*) (cand + 1);
+			meister->ai_target_entity_id = *(int*) (cand + 1);
 			sprintf(
 				buf,
 				"ai_CalcMeisterR\xe4uber(): Meister %s sch\xfctzt Geld bei '%s'",
