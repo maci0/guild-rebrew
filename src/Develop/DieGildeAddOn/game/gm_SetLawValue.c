@@ -1,23 +1,13 @@
-#pragma pack(push, 1)
-typedef struct
-{
-	int id;
-	unsigned char k;
-	int v;
-	char pad[3];
-} Msg0c;
-/* SIZE 0xc */
-#pragma pack(pop)
-
+#include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 int gm_GetLawEntry(unsigned char k, GM_LAW_ENTRY* info);
-int cm_RequestSetLaw(Msg0c* m);
+int cm_RequestSetLaw(CM_SET_LAW_BODY* body);
 
 /* ADDRESS: GOLDDE 0x004e0920 */
 int gm_SetLawValue(unsigned short* entity, unsigned char lawId, int value)
 {
-	Msg0c m;
+	CM_SET_LAW_REQUEST request;
 	GM_LAW_ENTRY info;
 	int id;
 
@@ -26,7 +16,8 @@ int gm_SetLawValue(unsigned short* entity, unsigned char lawId, int value)
 	}
 	if (entity == 0) {
 		id = -1;
-	} else {
+	}
+	else {
 		if (*entity == 0xffff) {
 			return -1;
 		}
@@ -34,11 +25,12 @@ int gm_SetLawValue(unsigned short* entity, unsigned char lawId, int value)
 	}
 	if (value < info.minimum) {
 		value = info.minimum;
-	} else if (value > info.maximum) {
+	}
+	else if (value > info.maximum) {
 		value = info.maximum;
 	}
-	m.id = id;
-	m.k = lawId;
-	m.v = value;
-	return cm_RequestSetLaw(&m);
+	request.body.entity_id = id;
+	request.body.law_id = lawId;
+	request.body.law_value = value;
+	return cm_RequestSetLaw(&request.body);
 }

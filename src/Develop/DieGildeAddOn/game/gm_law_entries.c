@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
-
 
 #include <string.h>
 
@@ -14,12 +14,12 @@ int gm_GetLawEntry(int idx, void* dst)
 	if (idx >= 0x1d) {
 		return 0;
 	}
-	memcpy(dst, &((GM_LAW_ENTRY*)gm_LawEntries)[idx], sizeof(GM_LAW_ENTRY));
+	memcpy(dst, &((GM_LAW_ENTRY*) gm_LawEntries)[idx], sizeof(GM_LAW_ENTRY));
 	return 1;
 }
 
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 
 char* gm_LookupEntityRecordById(int id);
 void gm_FormatLawName(char* buf, int k);
@@ -30,18 +30,20 @@ void he_NotifyLawChange(char* o, char* buf);
 /* ADDRESS: GOLDDE 0x004e09a0 */
 int gm_ApplyLawChange(char* msg)
 {
+	CM_SET_LAW_BODY* body;
 	int rec[9];
 	char buf[0x100];
 	char* entity;
 
-	if (gm_GetLawEntry(*(unsigned char*) (msg + 4), rec) == 0) {
+	body = (CM_SET_LAW_BODY*) msg;
+	if (gm_GetLawEntry(body->law_id, rec) == 0) {
 		return 0;
 	}
-	((GM_LAW_ENTRY*)gm_LawEntries)[*(unsigned char*) (msg + 4)].value = *(int*) (msg + 5);
-	if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id != *(int*) msg) {
-		entity = gm_LookupEntityRecordById(*(int*) msg);
+	((GM_LAW_ENTRY*) gm_LawEntries)[body->law_id].value = body->law_value;
+	if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id != body->entity_id) {
+		entity = gm_LookupEntityRecordById(body->entity_id);
 		if (entity != 0) {
-			gm_FormatLawName(buf, *(unsigned char*) (msg + 4));
+			gm_FormatLawName(buf, body->law_id);
 			he_NotifyLawChange(entity, buf);
 		}
 	}
@@ -49,7 +51,6 @@ int gm_ApplyLawChange(char* msg)
 }
 
 extern char g_9a3825[];
-
 
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
@@ -105,13 +106,19 @@ int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outE
 						f = gm_CalcEntityFavor(o->entity_index.u16, *(unsigned short*) referenceId, 1);
 						*a2 = ((f * 0.005f + 0.5f) * (extra + sum) * 1600.0f);
 						*outCode = rec.id;
-						{ _sr_ret = (1); goto _sr_done; }
+						{
+							_sr_ret = (1);
+							goto _sr_done;
+						}
 					}
 				}
 			}
 		}
 	}
-	{ _sr_ret = (0); goto _sr_done; }
+	{
+		_sr_ret = (0);
+		goto _sr_done;
+	}
 _sr_done:
 	return _sr_ret;
 }

@@ -6,10 +6,10 @@
 
 #pragma pack(push, 1)
 typedef struct CMD_QUEUE_NODE_99 {
-	char used;
-	char pad[0x90];
-	int prev;
-	int next;
+	unsigned char type;
+	char packet_fields[0x90];
+	struct CMD_QUEUE_NODE_99* prev;
+	struct CMD_QUEUE_NODE_99* next;
 } CMD_QUEUE_NODE_99;
 #pragma pack(pop)
 /* SIZE 0x99 */
