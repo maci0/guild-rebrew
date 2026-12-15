@@ -1,61 +1,69 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 /* SIZE 0x70 */
-typedef struct Tex {
+typedef struct D3_TEXTURE_LOAD_RECORD {
 	char name[0x40];
-	int refs;
-	int parent;
-	int id;
+	int reference_count;
+	int alias_texture_index;
+	int texture_id;
 	int pad4c;
-	int x50;
-	unsigned char flags;
+	int texture_handle;
+	unsigned char texture_flags;
 	char pad55[0x5c - 0x55];
 	unsigned char x5c;
 	unsigned char x5d;
 	char pad5e[2];
-	int x60;
-	int x64;
-	int x68;
+	int format;
+	int width;
+	int source_width;
 	int pad6c;
-} Tex;
+} D3_TEXTURE_LOAD_RECORD;
 
 extern unsigned char d3_TextureMipSkip;
 extern char* d3_TextureBank;
 extern int d3_DefaultMipLevels;
 
 int d3_ResolveTexturePath(char* name);
-void d3_SyncClonedTextureHandles(Tex* a0);
+void d3_SyncClonedTextureHandles(D3_TEXTURE_LOAD_RECORD* texture);
 
 /* ADDRESS: GOLDTL 0x0045ce90 */
 /* ADDRESS: GOLDDE 0x00451e40 */
-void d3_LoadTextureSurfaceTl(Tex* texture)
+void d3_LoadTextureSurfaceTl(D3_TEXTURE_LOAD_RECORD* texture)
 {
-	Tex* p;
-	int obj;
-	unsigned int i;
-	unsigned char saved;
+	D3_TEXTURE_LOAD_RECORD* candidate;
+	int resolved_path;
+	unsigned int texture_index;
+	unsigned char saved_mip_skip;
 
-	if (texture != 0 && texture->refs > 0) {
-		if (texture->flags & 2) {
-			texture = (Tex*) d3_TextureBank + texture->parent;
+	if (texture != 0 && texture->reference_count > 0) {
+		if (texture->texture_flags & 2) {
+			texture = (D3_TEXTURE_LOAD_RECORD*) d3_TextureBank + texture->alias_texture_index;
 		}
-		saved = d3_TextureMipSkip;
-		if (texture->x50 == 0 && texture->parent != 0 && texture->name[0] != '*') {
-			obj = d3_ResolveTexturePath(texture->name);
-			if (obj != 0) {
-				int val = d3_DefaultMipLevels;
-				d3_TextureMipSkip = (texture->flags & 0x20) ? 0 : saved;
-				d3_LoadTextureFromFile(obj, texture->x60, &texture->x50, val, texture->x68, texture->x68);
-				texture->x64 = (unsigned int) texture->x68 >> d3_TextureMipSkip;
+		saved_mip_skip = d3_TextureMipSkip;
+		if (texture->texture_handle == 0 && texture->alias_texture_index != 0 && texture->name[0] != '*') {
+			resolved_path = d3_ResolveTexturePath(texture->name);
+			if (resolved_path != 0) {
+				int mip_levels = d3_DefaultMipLevels;
+				d3_TextureMipSkip = (texture->texture_flags & 0x20) ? 0 : saved_mip_skip;
+				d3_LoadTextureFromFile(
+					(char*) resolved_path,
+					texture->format,
+					(struct D3DTexture8Com**) &texture->texture_handle,
+					mip_levels,
+					texture->source_width,
+					texture->source_width
+				);
+				texture->width = (unsigned int) texture->source_width >> d3_TextureMipSkip;
 			}
 		}
 		d3_SyncClonedTextureHandles(texture);
-		d3_TextureMipSkip = saved;
+		d3_TextureMipSkip = saved_mip_skip;
 		if (texture->x5c > 1 && texture->x5d == 0) {
-			p = (Tex*) d3_TextureBank;
-			for (i = 0; i < d3_TextureBankCount; i++, p++) {
-				if (p->refs > 0 && p->id == texture->id && p->x5d > 0) {
-					d3_LoadTextureSurfaceTl(p);
+			candidate = (D3_TEXTURE_LOAD_RECORD*) d3_TextureBank;
+			for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++, candidate++) {
+				if (candidate->reference_count > 0 && candidate->texture_id == texture->texture_id &&
+					candidate->x5d > 0) {
+					d3_LoadTextureSurfaceTl(candidate);
 				}
 			}
 		}

@@ -1,36 +1,38 @@
 /* SIZE 0x70 */
 #include "Develop/Units/d3/d3_object.h"
-typedef struct Tex {
+typedef struct D3_TEXTURE_CLONE_RECORD {
 	char name[0x40];
-	int refs;
-	int parent;
+	int reference_count;
+	int alias_texture_index;
 	int id;
 	int pad4c;
-	int x50;
-	unsigned char flags;
+	int texture_handle;
+	unsigned char texture_flags;
 	char pad55[0xf];
-	int x64;
-	int x68;
+	int width;
+	int source_width;
 	int pad6c;
-} Tex;
+} D3_TEXTURE_CLONE_RECORD;
 
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDDE 0x00451dd0 */
-void d3_SyncClonedTextureHandles(Tex* t)
+void d3_SyncClonedTextureHandles(D3_TEXTURE_CLONE_RECORD* texture)
 {
-	Tex* list;
-	int idx;
-	unsigned int i;
+	D3_TEXTURE_CLONE_RECORD* texture_bank;
+	int source_index;
+	unsigned int texture_index;
 
-	if ((t->flags & 2) == 0 && t->name[0] != '*') {
-		idx = t - ((Tex*)d3_TextureBank);
-		list = ((Tex*)d3_TextureBank);
-		for (i = 0; i < d3_TextureBankCount; i++) {
-			if (list[i].refs > 0 && (list[i].flags & 2) != 0 && list[i].parent == idx) {
-				list[i].x50 = t->x50;
-				list[i].x64 = t->x64;
-				list[i].x68 = t->x68;
+	if ((texture->texture_flags & 2) == 0 && texture->name[0] != '*') {
+		source_index = texture - ((D3_TEXTURE_CLONE_RECORD*) d3_TextureBank);
+		texture_bank = ((D3_TEXTURE_CLONE_RECORD*) d3_TextureBank);
+		for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++) {
+			if (texture_bank[texture_index].reference_count > 0 &&
+				(texture_bank[texture_index].texture_flags & 2) != 0 &&
+				texture_bank[texture_index].alias_texture_index == source_index) {
+				texture_bank[texture_index].texture_handle = texture->texture_handle;
+				texture_bank[texture_index].width = texture->width;
+				texture_bank[texture_index].source_width = texture->source_width;
 			}
 		}
 	}

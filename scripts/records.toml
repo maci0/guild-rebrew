@@ -1922,6 +1922,7 @@ seed_locals = []
 targets = ["GOLDTL", "GOLDDE"]
 
 [records.d3_texture_tl.field_names]
+"0x0" = "name_first_char"
 "0x44" = "alias_texture_index"
 "0x50" = "texture_handle"
 "0x54" = "texture_flags"

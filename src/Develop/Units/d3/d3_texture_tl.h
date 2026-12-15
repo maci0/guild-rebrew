@@ -6,7 +6,7 @@
 #pragma pack(push, 1)
 /* SIZE 0x70 */
 typedef struct D3_TEXTURE_TL {
-	char f_0;                  /* +0x000 */
+	char name_first_char;      /* +0x000 */
 	unsigned char pad_1[0x43]; /* +0x001 */
 	int alias_texture_index;   /* +0x044 */
 	unsigned char pad_48[0x8]; /* +0x048 */

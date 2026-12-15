@@ -17,7 +17,7 @@ char d3_ReloadTexture(char* a)
 			(*(int*) &d3_LastReleaseRefCount) = ((Fn1) ((void**) *t)[2])(t);
 			((D3_TEXTURE_TL*) a)->texture_handle.vp = 0;
 		}
-		if (((D3_TEXTURE_TL*) a)->alias_texture_index != 0 && *a != '*') {
+		if (((D3_TEXTURE_TL*) a)->alias_texture_index != 0 && ((D3_TEXTURE_TL*) a)->name_first_char != '*') {
 			d3_LoadTextureSurfaceTl(a);
 		}
 	}
