@@ -10,7 +10,7 @@
 extern char str_Effekte_geb_upgrade_esc[24];
 extern char str_sgebaeude_s_c_ogr[22];
 extern void* vfs_RootDir;
-extern unsigned char d3_CurrentSeason;
+extern char d3_CurrentSeason;
 extern float d3_UnitAxisVectors[3];
 extern char str_sgebaeude_s_ogr[19];
 typedef struct {

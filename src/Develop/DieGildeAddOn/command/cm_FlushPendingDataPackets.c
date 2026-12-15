@@ -8,6 +8,7 @@ typedef struct PKT99_PAYLOAD {
 /* SIZE 0x80 */
 
 extern int cm_StagedRawPacketLen;
+extern unsigned char cm_RawPacketPayloadBuf[1024];
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
