@@ -30,9 +30,16 @@ extern char str_Pruegel[7];
 void he_RunPruegel(int eventCursor)
 {
 	int eventBase;
-	int v6;
-	int v4;
-	int v7;
+	int pending_command_id;
+	int command_result;
+	int house_entity_entry;
+	int destination_building;
+	int hired_fighter;
+	int target_entity;
+	int target_building;
+	int patrol_action;
+	int patrol_entity;
+	int privilege_result;
 	int state;
 	char targetType;
 	char buf[1024];
@@ -48,24 +55,25 @@ void he_RunPruegel(int eventCursor)
 	}
 	switch (*(int*) (eventCursor + 0x70)) {
 	case 0:
-		v6 = *(int*) (eventBase + 0xcc);
-		if (v6 != -1 && cm_GetCommandStatus(v6) == 0) {
+		pending_command_id = *(int*) (eventBase + 0xcc);
+		if (pending_command_id != -1 && cm_GetCommandStatus(pending_command_id) == 0) {
 			return;
 		}
-		v7 = cm_GetCommandResult(*(int*) (eventBase + 0xcc));
-		if (v7 != 0) {
-			v4 = gm_GetEntityTableEntry(*(unsigned short*) (eventBase + 8) * 0x21c + (int) &gm_EntitySlotTable);
-			if (v4 != 0) {
-				*(int*) (v4 + 0x28) = *(int*) (v4 + 0x28) + *(int*) (eventBase + 0xd8);
+		command_result = cm_GetCommandResult(*(int*) (eventBase + 0xcc));
+		if (command_result != 0) {
+			house_entity_entry =
+				gm_GetEntityTableEntry(*(unsigned short*) (eventBase + 8) * 0x21c + (int) &gm_EntitySlotTable);
+			if (house_entity_entry != 0) {
+				*(int*) (house_entity_entry + 0x28) = *(int*) (house_entity_entry + 0x28) + *(int*) (eventBase + 0xd8);
 			}
-			*(int*) (eventBase + 0xc8) = *(int*) (v7 + 4);
+			*(int*) (eventBase + 0xc8) = *(int*) (command_result + 4);
 			cm_RequestTransferCurrencyNoKill(
 				-1,
 				*(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long) &gm_EntityIdField),
 				*&gm_ActiveTownIndex,
 				*(int*) (eventBase + 0xd8)
 			);
-			he_AssignActionSlot(0, 0, *(unsigned short*) v7, (unsigned char*) eventBase);
+			he_AssignActionSlot(0, 0, *(unsigned short*) command_result, (unsigned char*) eventBase);
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			*(int*) (eventBase + 0xcc) = -1;
 			return;
@@ -74,22 +82,28 @@ void he_RunPruegel(int eventCursor)
 		*(int*) (eventBase + 0xcc) = -1;
 		return;
 	case 1:
-		v6 = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xd0));
-		if (v6 != 0) {
-			*(int*) (eventBase + 0xcc) =
-				ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (v6 + 1), -1, 0, 1, (int) str_Pruegel);
+		destination_building = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xd0));
+		if (destination_building != 0) {
+			*(int*) (eventBase + 0xcc) = ch_StartMovement(
+				*(int*) (eventBase + 0xc8),
+				*(int*) (destination_building + 1),
+				-1,
+				0,
+				1,
+				(int) str_Pruegel
+			);
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
 		}
-		goto label_562e74;
+		goto resolve_brawl;
 	case 2:
 		*(int*) (eventBase + 0xcc) = -1;
-		v6 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xc8));
-		if (v6 == 0) {
+		hired_fighter = gm_LookupEntityRecordById(*(int*) (eventBase + 0xc8));
+		if (hired_fighter == 0) {
 			*(int*) (eventBase + 0x70) = -1;
 			return;
 		}
-		if (*(int*) (*(int*) (v6 + 0x184) + 0x128) != 0) {
+		if (*(int*) (*(int*) (hired_fighter + 0x184) + 0x128) != 0) {
 			actionTime = (char*) (eventBase + 0x52);
 			*(pos14_7f4c00*) actionTime = *&gm_GameTime;
 			gm_AddTime((int*) actionTime, 0, 4, 0);
@@ -99,10 +113,10 @@ void he_RunPruegel(int eventCursor)
 		*(int*) (eventBase + 0x70) = 7;
 		return;
 	case 7:
-		v6 = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xd0));
-		v4 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xb4));
-		if (v6 != 0 && v4 != 0) {
-			patrolSearch[0] = v6;
+		destination_building = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xd0));
+		target_entity = gm_LookupEntityRecordById(*(int*) (eventBase + 0xb4));
+		if (destination_building != 0 && target_entity != 0) {
+			patrolSearch[0] = destination_building;
 			patrolSearch[1] = 0x457a0000;
 			patrolSearch[2] = eventBase;
 			patrolSearch[3] = 0;
@@ -111,8 +125,8 @@ void he_RunPruegel(int eventCursor)
 					0x15,
 					1,
 					*(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long) &gm_EntityIdField),
-					*(int*) (v4 + 4),
-					*(int*) (v6 + 1)
+					*(int*) (target_entity + 4),
+					*(int*) (destination_building + 1)
 				);
 				*(int*) (eventCursor + 0xd4) = *(int*) (patrolSearch[3] + 4);
 				*(int*) (eventCursor + 0x70) = 8;
@@ -121,21 +135,22 @@ void he_RunPruegel(int eventCursor)
 				return;
 			}
 		}
-	label_562e74:
+	resolve_brawl:
 		*(int*) (eventBase + 0x70) = 4;
 		return;
 	case 8:
-		v6 = *(int*) (eventBase + 0xcc);
-		if (v6 != -1 && cm_GetCommandStatus(v6) == 0) {
+		pending_command_id = *(int*) (eventBase + 0xcc);
+		if (pending_command_id != -1 && cm_GetCommandStatus(pending_command_id) == 0) {
 			return;
 		}
-		v6 = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xac));
-		v4 = he_StartHandlungSearch(1, 1, *(int*) (eventBase + 0xd4));
-		if (v6 != 0 && v4 != 0 && *(int*) (v4 + 0xd4) == *(int*) (eventBase + 4) && *(int*) (eventBase + 0xcc) != -1) {
-			v6 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xd4));
-			v7 = cm_GetCommandResult(*(int*) (eventBase + 0xcc));
-			if (v7 != 0 && v6 != 0) {
-				cm_RequestLinkEvidence(*(int*) v7, *(int*) (v6 + 4));
+		target_building = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xac));
+		patrol_action = he_StartHandlungSearch(1, 1, *(int*) (eventBase + 0xd4));
+		if (target_building != 0 && patrol_action != 0 && *(int*) (patrol_action + 0xd4) == *(int*) (eventBase + 4) &&
+			*(int*) (eventBase + 0xcc) != -1) {
+			patrol_entity = gm_LookupEntityRecordById(*(int*) (eventBase + 0xd4));
+			command_result = cm_GetCommandResult(*(int*) (eventBase + 0xcc));
+			if (command_result != 0 && patrol_entity != 0) {
+				cm_RequestLinkEvidence(*(int*) command_result, *(int*) (patrol_entity + 4));
 			}
 			*(int*) (eventBase + 0x70) = 9;
 			gm_AddTime((int*) (eventBase + 0x52), 0, 10, 0);
@@ -144,12 +159,12 @@ void he_RunPruegel(int eventCursor)
 		*(int*) (eventBase + 0x70) = -1;
 		return;
 	case 9:
-		v6 = he_StartHandlungSearch(1, 1, *(int*) (eventBase + 0xd4));
-		if (v6 == 0) {
+		patrol_action = he_StartHandlungSearch(1, 1, *(int*) (eventBase + 0xd4));
+		if (patrol_action == 0) {
 			*(int*) (eventBase + 0x70) = -1;
 			return;
 		}
-		if (*(int*) (v6 + 0xd4) == *(int*) (eventBase + 4)) {
+		if (*(int*) (patrol_action + 0xd4) == *(int*) (eventBase + 4)) {
 			gm_AddTime((int*) (eventBase + 0x52), 0, 6, 0);
 			return;
 		}
@@ -168,26 +183,26 @@ void he_RunPruegel(int eventCursor)
 		}
 		actionHouseEntity =
 			(ENTITY_SLOT*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long) &gm_EntitySlotTable);
-		v7 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xb4));
-		if (v7 == 0) {
+		target_entity = gm_LookupEntityRecordById(*(int*) (eventBase + 0xb4));
+		if (target_entity == 0) {
 			*(int*) (eventBase + 0x70) = -1;
 			return;
 		}
-		v4 = gm_EvalSkill3PrivilegeCheck((int) actionHouseEntity, v7, (int) privilegeLevel);
-		if (gm_HasActiveSpecialObject(v7, 0x2c0)) {
+		privilege_result = gm_EvalSkill3PrivilegeCheck((int) actionHouseEntity, target_entity, (int) privilegeLevel);
+		if (gm_HasActiveSpecialObject(target_entity, 0x2c0)) {
 			gm_ModifyHealth(actionHouseEntity->entity_id.s32, -1);
 			if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
-				io_FormatTextBuffer(buf, 0x1012, *(unsigned short*) v7, 2);
+				io_FormatTextBuffer(buf, 0x1012, *(unsigned short*) target_entity, 2);
 				he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 			}
-			if (*(char*) (v7 + 2) == 6 || *(char*) (v7 + 2) == 7) {
+			if (*(char*) (target_entity + 2) == 6 || *(char*) (target_entity + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x1010);
-				he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
+				he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
 			}
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
 		}
-		else if (gm_HasActiveSpecialObject(v7, 0x17c) != 0) {
+		else if (gm_HasActiveSpecialObject(target_entity, 0x17c) != 0) {
 			if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
 				io_FormatTextBuffer(buf, 0xff3);
 				he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
@@ -196,17 +211,17 @@ void he_RunPruegel(int eventCursor)
 			return;
 		}
 		else {
-			targetType = *(char*) (v7 + 2);
-			if (v4 != 0) {
+			targetType = *(char*) (target_entity + 2);
+			if (privilege_result != 0) {
 				if (targetType == 6 || targetType == 7) {
 					io_FormatTextBuffer(buf, 0x173b, 2);
-					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
+					he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
 				}
 				if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
-					io_FormatTextBuffer(buf, 0x173a, *(unsigned short*) v7);
+					io_FormatTextBuffer(buf, 0x173a, *(unsigned short*) target_entity);
 					he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 				}
-				if (gm_HasActiveSpecialObject(v7, 0x2b4)) {
+				if (gm_HasActiveSpecialObject(target_entity, 0x2b4)) {
 					gm_ModifyHealth(*(int*) (eventBase + 0xb4), -1);
 				}
 				else {
@@ -216,10 +231,10 @@ void he_RunPruegel(int eventCursor)
 			else {
 				if (targetType == 6 || targetType == 7) {
 					io_FormatTextBuffer(buf, 0x173d);
-					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, 0);
+					he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, 0);
 				}
 				if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
-					io_FormatTextBuffer(buf, 0x173c, *(unsigned short*) v7);
+					io_FormatTextBuffer(buf, 0x173c, *(unsigned short*) target_entity);
 					he_PostEntityMessage(actionHouseEntity->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 				}
 			}
@@ -230,20 +245,20 @@ void he_RunPruegel(int eventCursor)
 				*(int*) (eventBase + 0xb4),
 				*(int*) (eventBase + 0xac)
 			);
-			targetType = *(char*) (v7 + 2);
+			targetType = *(char*) (target_entity + 2);
 			if (targetType != 6 && targetType != 7) {
-				cm_RequestCopyEntityData(actionHouseEntity->entity_id.s32, *(int*) (v7 + 4), -0x19, 1);
+				cm_RequestCopyEntityData(actionHouseEntity->entity_id.s32, *(int*) (target_entity + 4), -0x19, 1);
 			}
 		}
 		*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 		return;
 	case 5: /* refresh */
-		v6 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xc8));
-		if (v6 == 0) {
+		hired_fighter = gm_LookupEntityRecordById(*(int*) (eventBase + 0xc8));
+		if (hired_fighter == 0) {
 			*(int*) (eventBase + 0x70) = -1;
 			return;
 		}
-		if (*(int*) (*(int*) (v6 + 0x184) + 0x128) != 0) {
+		if (*(int*) (*(int*) (hired_fighter + 0x184) + 0x128) != 0) {
 			*(pos14_7f4c00*) (eventBase + 0x52) = *&gm_GameTime;
 			gm_AddTime((int*) (eventBase + 0x52), 0, 4, 0);
 			return;
