@@ -322,14 +322,14 @@ int ai_MeisterTrade(char* o, char* bld)
 
 			{
 				/* 0x0198-0x02a5: fill the own market stall to 32000 */
-				if (oc->f_1b8 >= 0xc80) {
+				if (oc->ai_spending_budget >= 0xc80) {
 					if (gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
 													 *(unsigned short*) (oc->home_building.p + 0x27) * 0x21c)) >=
 						0x1f40) {
 						goto dump_stock;
 					}
 				}
-				tmp = oc->f_1b8;
+				tmp = oc->ai_spending_budget;
 				if (tmp >= gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
 														*(unsigned short*) (oc->home_building.p + 0x27) * 0x21c))) {
 					tmp = gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
@@ -636,8 +636,8 @@ next_request:
 			);
 			tmp = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			cm_SendSellObjekt(-1, *(int*) (bld + 2), id, v.s1.vals[j], gm_ActiveTownIndex, tmp);
-			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) + ((ENTITY_SLOT*) o)->f_1b8;
-			((ENTITY_SLOT*) o)->f_1b8 = price;
+			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) + ((ENTITY_SLOT*) o)->ai_spending_budget;
+			((ENTITY_SLOT*) o)->ai_spending_budget = price;
 			v.s1.ids[j] = 0;
 			v.s1.vals[j] = 0;
 			tmp = gm_GetStorageSlotCapacity(bld, id);
@@ -686,8 +686,8 @@ next_request:
 			);
 			tmp = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			cm_SendSellObjekt(-1, *(int*) (bld + 2), id, v.s2.vals[i], gm_ActiveTownIndex, tmp);
-			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) + ((ENTITY_SLOT*) o)->f_1b8;
-			((ENTITY_SLOT*) o)->f_1b8 = price;
+			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) + ((ENTITY_SLOT*) o)->ai_spending_budget;
+			((ENTITY_SLOT*) o)->ai_spending_budget = price;
 			v.s2.ids[i] = 0;
 			v.s2.vals[i] = 0;
 		}

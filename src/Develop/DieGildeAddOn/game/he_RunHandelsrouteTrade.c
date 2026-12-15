@@ -248,7 +248,7 @@ scan2:
 				d
 			);
 			if (itm != 0) {
-				itm->f_1b8 = itm->f_1b8 + d * m;
+				itm->ai_spending_budget = itm->ai_spending_budget + d * m;
 			}
 			t -= m;
 			if (t != 0) {
@@ -270,8 +270,8 @@ scan2:
 			gm_EntitySlotTable + *(unsigned short*) (itm->home_building.s32 + 0x27) * 0x21c,
 			gm_ActiveTownIndex
 		);
-		if (left >= itm->f_1b8) {
-			left = itm->f_1b8;
+		if (left >= itm->ai_spending_budget) {
+			left = itm->ai_spending_budget;
 		}
 	}
 	if (n <= 0) {
@@ -342,7 +342,7 @@ scan2:
 			t = amt * m;
 			left -= t;
 			if (itm != 0) {
-				itm->f_1b8 = itm->f_1b8 - t;
+				itm->ai_spending_budget = itm->ai_spending_budget - t;
 			}
 		i2next:
 			if (m != 0 || a[0xf0] == 0) {

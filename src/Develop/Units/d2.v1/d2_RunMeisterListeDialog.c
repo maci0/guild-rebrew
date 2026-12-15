@@ -1,6 +1,6 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int btn;
 	int bar;
@@ -69,7 +69,16 @@ int d2_RunMeisterListeDialog(void)
 		d2_MeisterListeRows[k].value = 0;
 	}
 	d2_SetForm(h, 0);
-	d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId, d2_GetFormWindow(h, 2), 0x3e, &d2_ScrollbarDownButtonId, &d2_ScrollbarUpButtonId, &d2_ScrollbarCountLabelId);
+	d2_CreateWindowScrollbar(
+		0x206,
+		0x167,
+		d2_CurrentWindowId,
+		d2_GetFormWindow(h, 2),
+		0x3e,
+		&d2_ScrollbarDownButtonId,
+		&d2_ScrollbarUpButtonId,
+		&d2_ScrollbarCountLabelId
+	);
 	*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc + 0x160) = -1;
 	*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc + 0x164) = -1;
 	d2_SetForm(h, 3);
@@ -86,12 +95,18 @@ int d2_RunMeisterListeDialog(void)
 				d2_MeisterListeRows[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
 				io_FormatTextBuffer(buf, str_s_tilde_s, *e * 14 + 0x48e, e + 5);
 				d2_MeisterListeRows[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
-				(*&((D2_CONTROL_TL*)d2_Controls)[d2_MeisterListeRows[n].name_text].width) = 0xa0;
+				(*&((D2_CONTROL_TL*) d2_Controls)[d2_MeisterListeRows[n].name_text].width) = 0xa0;
 				d2_SetElementFont(d2_MeisterListeRows[n].name_text, 0x54);
-				io_FormatTextBuffer(buf, str_pct_T, ((ENTITY_SLOT*) m)->f_1b8);
+				io_FormatTextBuffer(buf, str_pct_T, ((ENTITY_SLOT*) m)->ai_spending_budget);
 				d2_MeisterListeRows[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
-				d2_MeisterListeRows[n].bar = d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);
-				d2_SetElementValue(d2_MeisterListeRows[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(((BUILDING_RECORD*) e)->f_39, gm_ActiveTownIndex));
+				d2_MeisterListeRows[n].bar =
+					d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);
+				d2_SetElementValue(
+					d2_MeisterListeRows[n].bar,
+					0x3e8,
+					0x2328,
+					gm_AmountToUnits(((BUILDING_RECORD*) e)->ai_budget_allowance, gm_ActiveTownIndex)
+				);
 				d2_MeisterListeRows[n].value = d2_GetControlValue(d2_MeisterListeRows[n].bar);
 				d2_MeisterListeRows[n].e = e;
 				n++;

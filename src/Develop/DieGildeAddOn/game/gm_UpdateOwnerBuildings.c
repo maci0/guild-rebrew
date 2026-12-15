@@ -251,7 +251,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					for (a = 0; a < 2; a++) {
 						for (j = 0; j < 12; j++) {
 							f = gm_GetTypeWageBase((unsigned char*) tile, (unsigned char) p->type.u8, -1, a);
-							v = (((double) p->f_3d * 0.01) * f);
+							v = (((double) p->wage_percent * 0.01) * f);
 							id2 = ((int*) msg)[1 + a * 12 + j];
 							if (id2 == 0xffff) {
 								continue;
@@ -299,30 +299,34 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 								);
 							}
 							count++;
-							if (p->f_3d < 100 &&
+							if (p->wage_percent < 100 &&
 								gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
-								b1 = (100 - p->f_3d) / 3;
+								b1 = (100 - p->wage_percent) / 3;
 								if (b1 < 1) {
 									b1 = 1;
 								}
 								delta = -b1;
 							}
-							else if (p->f_3d > 100 &&
-									 gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
-								b1 = (p->f_3d - 100) / 3;
+							else if (
+								p->wage_percent > 100 &&
+								gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100
+							) {
+								b1 = (p->wage_percent - 100) / 3;
 								delta = b1 < 1 ? 1 : b1;
 							}
-							if (p->f_41 < 100 &&
+							if (p->work_intensity_level < 100 &&
 								gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
-								b1 = (p->f_41 - 100) / 5;
+								b1 = (p->work_intensity_level - 100) / 5;
 								if (b1 < 1) {
 									b1 = 1;
 								}
 								delta = (delta + b1);
 							}
-							else if (p->f_41 > 100 &&
-									 gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
-								b1 = (100 - p->f_41) / 5;
+							else if (
+								p->work_intensity_level > 100 &&
+								gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100
+							) {
+								b1 = (100 - p->work_intensity_level) / 5;
 								if (b1 < 1) {
 									b1 = 1;
 								}
@@ -407,7 +411,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 							-1,
 							0
 						);
-						v = (((double) p->f_3d * 0.01) * f);
+						v = (((double) p->wage_percent * 0.01) * f);
 						id2 = ((int*) msg)[0x19 + j];
 						if (id2 != 0xffff) {
 							tile2 = ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id2]);

@@ -1,7 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <string.h>
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* SIZE 0x54 */
@@ -50,14 +51,13 @@ int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 	var = 0;
 	sum = 0;
 	memset(out, 0, 0x54);
-	row = (unsigned char*)
-	    ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) bld->type.u8]);
+	row = (unsigned char*) ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) bld->type.u8]);
 	if (ownerIdx != bld->slot_index.u16) {
 		goto tail;
 	}
 	slot = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[ownerIdx];
 	if (*row == 0x1e) {
-		if (ahm_GetWorkshopOwner((unsigned char *) bld) != 0) {
+		if (ahm_GetWorkshopOwner((unsigned char*) bld) != 0) {
 			val = ahm_CalcWorkshopOutputScore((char*) bld);
 			*(int*) (out + 0x18) = val;
 			total = val;
@@ -71,28 +71,28 @@ int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 		}
 		found = 0;
 		for (i = 0; i < 6; i++) {
-			if (row[i + 0x223] != 0 && row[i + 0x223] == ent->stat_category &&
-			    ent->entity_state != 0x14) {
-				val = (gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, i, -1) *
-					     ((double) bld->f_3d * 0.01));
+			if (row[i + 0x223] != 0 && row[i + 0x223] == ent->stat_category && ent->entity_state != 0x14) {
+				val =
+					(gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, i, -1) *
+					 ((double) bld->wage_percent * 0.01));
 				*(int*) (out + 0x18 + i * 4) += val;
 				total += val;
 				found = 1;
 			}
 		}
 		for (i = 0; i < 2; i++) {
-			if (row[i + 0x22f] != 0 && row[i + 0x22f] == ent->role_flags[0] &&
-			    ent->entity_state != 0x14) {
-				val = (gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, i) *
-					     ((double) bld->f_3d * 0.01));
+			if (row[i + 0x22f] != 0 && row[i + 0x22f] == ent->role_flags[0] && ent->entity_state != 0x14) {
+				val =
+					(gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, i) *
+					 ((double) bld->wage_percent * 0.01));
 				*(int*) (out + 0x10 + i * 4) += val;
 				total += val;
 				found = 1;
 			}
 		}
 		if (found == 0 && ent->entity_state != 0x14) {
-			val = (gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, 0) *
-				     ((double) bld->f_3d * 0.01));
+			val =
+				(gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, 0) * ((double) bld->wage_percent * 0.01));
 			*(int*) (out + 0x10) += val;
 			total += val;
 		}
@@ -121,7 +121,8 @@ finalize:
 		*(int*) (out + 0x34) += bld->f_65.s32;
 		*(int*) (out + 0x38) += bld->f_69.s32;
 		var += *(int*) (out + 0x34) + *(int*) (out + 0x38);
-	} else if (*row == 0x16) {
+	}
+	else if (*row == 0x16) {
 		val = bld->f_6d;
 		*(int*) (out + 0x4c) = val;
 		var += val;

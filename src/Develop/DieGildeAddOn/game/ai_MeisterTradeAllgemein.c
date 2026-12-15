@@ -6,12 +6,12 @@
  * frame 0x694). Block boundaries in comments are offsets into that range.
  */
 
-#include <stdio.h>
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <stdio.h>
+#include <string.h>
 extern char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54];
 extern char str_Notverkauf_von_li_Einheiten_s[32];
 extern char str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte[56];
@@ -37,13 +37,13 @@ typedef struct {
 } Stats; /* 0xb8 */
 
 typedef struct {
-	int f00;              /* +0x00 */
-	unsigned char type;   /* +0x04 */
+	int f00;            /* +0x00 */
+	unsigned char type; /* +0x04 */
 	unsigned char f05;
-	unsigned char flag;   /* +0x06 */
+	unsigned char flag; /* +0x06 */
 	unsigned char f07;
-	int state;            /* +0x08 */
-	int f0c;              /* +0x0c */
+	int state; /* +0x08 */
+	int f0c;   /* +0x0c */
 	int f10;
 	int f14;
 	int f18;
@@ -52,40 +52,40 @@ typedef struct {
 	int p2c;
 	int p30;
 	unsigned short p34;
-	unsigned char flag2;  /* +0x36 */
+	unsigned char flag2; /* +0x36 */
 	char pad37[0x58 - 0x37];
 	int f58;
 	int f5c;
-	int f60;              /* +0x60 */
-	int slots[6];         /* +0x64 */
-	unsigned short ids[6];/* +0x7c */
-	int f88[4];           /* +0x88 */
+	int f60;               /* +0x60 */
+	int slots[6];          /* +0x64 */
+	unsigned short ids[6]; /* +0x7c */
+	int f88[4];            /* +0x88 */
 	char pad98[0x9d - 0x98];
-	unsigned char skip;   /* +0x9d */
+	unsigned char skip; /* +0x9d */
 	char pad9e[0xf8 - 0x9e];
 } Msg; /* 0xf8 */
 
-typedef struct {          /* producer record, 0x40 bytes */
-	int id;               /* +0x00 */
+typedef struct { /* producer record, 0x40 bytes */
+	int id;      /* +0x00 */
 	int f04;
-	int f08;              /* +0x08 */
+	int f08; /* +0x08 */
 	int f0c;
 	int f10;
-	int f14;              /* +0x14 */
-	int qty18;            /* +0x18 */
+	int f14;   /* +0x14 */
+	int qty18; /* +0x18 */
 	int f1c;
 	int f20;
 	int f24;
-	int qty28;            /* +0x28 */
+	int qty28; /* +0x28 */
 	int f2c;
-	int f30;              /* +0x30 */
+	int f30; /* +0x30 */
 	int f34;
 	int f38;
-	int flags;            /* +0x3c */
+	int flags; /* +0x3c */
 } Prod;
 
-typedef struct {          /* town record, 0x58 bytes */
-	int id;               /* +0x00 */
+typedef struct { /* town record, 0x58 bytes */
+	int id;      /* +0x00 */
 	int f04;
 	int f08;
 	int f0c;
@@ -99,14 +99,14 @@ typedef struct {          /* town record, 0x58 bytes */
 	int f2c;
 	int f30;
 	int f34;
-	int f38;              /* +0x38 */
-	int qty3c;            /* +0x3c */
-	int f40;              /* +0x40 */
-	int qty44;            /* +0x44 */
+	int f38;   /* +0x38 */
+	int qty3c; /* +0x3c */
+	int f40;   /* +0x40 */
+	int qty44; /* +0x44 */
 	int f48;
 	int f4c;
 	int f50;
-	int flags54;          /* +0x54 */
+	int flags54; /* +0x54 */
 } Town;
 
 extern unsigned char gm_ActiveTownIndex;
@@ -259,18 +259,18 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 
 			/* 0x198-0x2a5: market stock of the own slot */
 			{
-				if (o->f_1b8 >= 0xc80) {
+				if (o->ai_spending_budget >= 0xc80) {
 					if (gm_AccumulateTyped2(
 							(char*) TRADE_ENTITIES + ((BUILDING_RECORD*) o->home_building.p)->slot_index.u16 * 0x21c
 						) >= 0x1f40) {
 						goto clear_stack;
 					}
 				}
-				acc = o->f_1b8 < gm_AccumulateTyped2(
-									 (char*) TRADE_ENTITIES +
-									 ((BUILDING_RECORD*) o->home_building.p)->slot_index.u16 * 0x21c
-								 )
-						  ? o->f_1b8
+				acc = o->ai_spending_budget < gm_AccumulateTyped2(
+												  (char*) TRADE_ENTITIES +
+												  ((BUILDING_RECORD*) o->home_building.p)->slot_index.u16 * 0x21c
+											  )
+						  ? o->ai_spending_budget
 						  : gm_AccumulateTyped2(
 								(char*) TRADE_ENTITIES + ((BUILDING_RECORD*) o->home_building.p)->slot_index.u16 * 0x21c
 							);
@@ -564,8 +564,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					);
 					tmp = gm_GetSeasonPrice(v.ids[j], gm_ActiveTownIndex);
 					cm_SendSellObjekt(-1, *(int*) (bld + 2), v.ids[j], v.a2[j], gm_ActiveTownIndex, tmp);
-					price = (gm_GetSeasonPrice(v.ids[j], gm_ActiveTownIndex) + o->f_1b8);
-					o->f_1b8 = price;
+					price = (gm_GetSeasonPrice(v.ids[j], gm_ActiveTownIndex) + o->ai_spending_budget);
+					o->ai_spending_budget = price;
 					v.ids[j] = 0;
 					v.a2[j] = 0;
 					tmp = gm_GetStorageSlotCapacity(bld, *ip);
@@ -617,10 +617,10 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				);
 				tmp = gm_GetSeasonPrice(*ip, gm_ActiveTownIndex);
 				cm_SendSellObjekt(-1, *(int*) (bld + 2), *ip, *p, gm_ActiveTownIndex, tmp);
-				price = (gm_GetSeasonPrice(*ip, gm_ActiveTownIndex) + o->f_1b8);
+				price = (gm_GetSeasonPrice(*ip, gm_ActiveTownIndex) + o->ai_spending_budget);
 				*ip = 0;
 				*p = 0;
-				o->f_1b8 = price;
+				o->ai_spending_budget = price;
 			}
 		next_slot:;
 		} while (++i, ip++, p++, i < v.st.x0);

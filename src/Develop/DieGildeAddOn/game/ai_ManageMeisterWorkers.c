@@ -151,7 +151,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		if (meister->f_1c8.u32 & 8) {
 			return;
 		}
-		if (meister->f_1b8 < tick) {
+		if (meister->ai_spending_budget < tick) {
 			return;
 		}
 		if ((gm_RandomMod(0x48) & 0xffff) < (0x12 - n) * 2) {
@@ -177,5 +177,5 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	msg[0x59] = 1;
 	msg[0x58] = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].role_230;
 	cm_SendCopyEntityData(msg);
-	meister->f_1b8 -= tick;
+	meister->ai_spending_budget -= tick;
 }

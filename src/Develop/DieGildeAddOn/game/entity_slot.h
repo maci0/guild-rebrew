@@ -174,7 +174,7 @@ typedef struct ENTITY_SLOT {
 		char c;
 		unsigned char u8;
 	} f_1b4;
-	int f_1b8;                  /* +0x1b8 */
+	int ai_spending_budget;     /* +0x1b8 */
 	unsigned short f_1bc;       /* +0x1bc */
 	unsigned char pad_1be[0x2]; /* +0x1be */
 	int f_1c0;                  /* +0x1c0 */

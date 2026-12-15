@@ -134,7 +134,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	ahm_ResetEntityState((char*) citizen_entity);
 	*(CM_WORKPLACE_COORDS*) ((char*) citizen_entity + 0x1b4) = *(CM_WORKPLACE_COORDS*) ((int) building_entity + 0x99);
 	if (cmd->worker_kind != '\0') {
-		citizen_entity->f_1b8 = *(int*) ((int) building_entity + 0x39);
+		citizen_entity->ai_spending_budget = *(int*) ((int) building_entity + 0x39);
 	}
 	if (result != (char*) 0) {
 		*result = '\x01';

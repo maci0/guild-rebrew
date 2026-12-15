@@ -192,7 +192,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 						gm_ActiveTownIndex,
 						gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex)
 					);
-					meister->f_1b8 = (gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex) + meister->f_1b8);
+					meister->ai_spending_budget =
+						(gm_GetSeasonPrice(*(unsigned short*) pPtr, gm_ActiveTownIndex) + meister->ai_spending_budget);
 					*(unsigned short*) pPtr = 0;
 					st.goods_quantities[i] = 0;
 				}

@@ -96,7 +96,7 @@ void he_RunAbbau(char* self)
 					goto skip_map;
 				}
 				if (((int*) (self + 0x8c))[i] != -1) {
-					n = ((BUILDING_RECORD*) node)->f_41;
+					n = ((BUILDING_RECORD*) node)->work_intensity_level;
 					if (n != 2) {
 						cm_RequestCopyEntityData(map->entity_id.s32, ((int*) (self + 0x8c))[i], 2 - n, 0);
 					}

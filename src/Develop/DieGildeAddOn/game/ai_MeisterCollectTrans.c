@@ -167,7 +167,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 					return;
 				}
 				t = eval_ObjektPreis2Credits(0x136, 100);
-				if (e->f_1b8 <= t * 2) {
+				if (e->ai_spending_budget <= t * 2) {
 					return;
 				}
 				t = eval_ObjektPreis2Credits(0x136, 100);
@@ -200,7 +200,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				}
 				id = ((unsigned short) gm_RandomMod(8) < 4) ? 0x135 : 0x136;
 				t = eval_ObjektPreis2Credits(id, 100);
-				if (e->f_1b8 <= t * 2) {
+				if (e->ai_spending_budget <= t * 2) {
 					return;
 				}
 				t = eval_ObjektPreis2Credits(id, 100);
@@ -256,7 +256,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 			return;
 		}
 		t = eval_ObjektPreis2Credits(0x135, 100);
-		if (e->f_1b8 <= t * 2) {
+		if (e->ai_spending_budget <= t * 2) {
 			return;
 		}
 		t = eval_ObjektPreis2Credits(0x135, 100);

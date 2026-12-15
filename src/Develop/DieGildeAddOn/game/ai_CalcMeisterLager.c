@@ -40,8 +40,8 @@ typedef struct {
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short *lpObjekteINST;
-extern char *lpObjektePROT;
+extern unsigned short* lpObjekteINST;
+extern char* lpObjektePROT;
 extern int ai_TradeCartCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_100b0f4;
@@ -50,26 +50,26 @@ extern int g_100d10c;
 extern float g_100d0f4;
 extern LightState ai_MeisterDebugState;
 
-char *gm_QueryEntities(int, int, int, int, int, ...);
-void gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
-void ai_RequestAusbauUpgrade(char *, char *, int);
-char *gm_NextEntityQueryMatch(void);
-char *he_StartHandlungSearch(int, int, int, int, int);
-char *he_fn_Handlung(void);
-void ai_MeisterCollectTrans(char *);
-void ai_CollectThiefGoodsResources(char *, char *, int);
-void ai_MeisterTradeFernEinkauf(char *, char *);
-void ai_RebalanceCityStock(char *, char *);
+char* gm_QueryEntities(int, int, int, int, int, ...);
+void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
+void ai_RequestAusbauUpgrade(char*, char*, int);
+char* gm_NextEntityQueryMatch(void);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+void ai_MeisterCollectTrans(char*);
+void ai_CollectThiefGoodsResources(char*, char*, int);
+void ai_MeisterTradeFernEinkauf(char*, char*);
+void ai_RebalanceCityStock(char*, char*);
 
 /* ADDRESS: GOLDDE 0x00471ed0 */
-void ai_CalcMeisterLager(char *meister)
+void ai_CalcMeisterLager(char* meister)
 {
 	int flag;
-	char *warehouse;
-	char *cart;
-	char *e;
-	char *bld;
-	Slot *s;
+	char* warehouse;
+	char* cart;
+	char* e;
+	char* bld;
+	Slot* s;
 	float f;
 	int i;
 	unsigned char lvl;
@@ -78,7 +78,7 @@ void ai_CalcMeisterLager(char *meister)
 		if (MEISTER_FLAGS(meister) & 0x20) {
 			return;
 		}
-		warehouse = gm_QueryEntities(*(int *) (*(char **) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x116);
+		warehouse = gm_QueryEntities(*(int*) (*(char**) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x116);
 		if (warehouse == 0) {
 			return;
 		}
@@ -87,19 +87,29 @@ void ai_CalcMeisterLager(char *meister)
 		flag = 1;
 		s = (Slot*) lpObjekteINST;
 		for (i = 0; flag && i < 0x5008; s++, i++) {
-			if (s->id != 0 && ((OBJECT_PROTOTYPE*) lpObjektePROT)[s->id].kind == 0x1d && s->owner == *(int *) (*(char **) (meister + 0x16c) + 1) &&
-			    s->id == 0x136) {
+			if (s->id != 0 && ((OBJECT_PROTOTYPE*) lpObjektePROT)[s->id].kind == 0x1d &&
+				s->owner == *(int*) (*(char**) (meister + 0x16c) + 1) && s->id == 0x136) {
 				flag = 0;
 			}
 		}
 		ai_TradeCartCount = 0;
-		bld = *(char **) (meister + 0x16c);
-		for (cart = gm_QueryEntities(((BUILDING_RECORD*) bld)->f_5d.s32, 3, 6, 4, 0x1d, 3, ((BUILDING_RECORD*) bld)->slot_index.u16); cart != 0;
-		     cart = gm_NextEntityQueryMatch()) {
-			if (((OBJECT_INSTANCE*) cart)->f_1c.s32 != *(int *) (*(char **) (meister + 0x16c) + 1)) {
+		bld = *(char**) (meister + 0x16c);
+		for (cart = gm_QueryEntities(
+				 ((BUILDING_RECORD*) bld)->f_5d.s32,
+				 3,
+				 6,
+				 4,
+				 0x1d,
+				 3,
+				 ((BUILDING_RECORD*) bld)->slot_index.u16
+			 );
+			 cart != 0;
+			 cart = gm_NextEntityQueryMatch()) {
+			if (((OBJECT_INSTANCE*) cart)->f_1c.s32 != *(int*) (*(char**) (meister + 0x16c) + 1)) {
 				continue;
 			}
-			for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int *) (*(char **) (meister + 0x16c) + 1)); e != 0; e = he_fn_Handlung()) {
+			for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (*(char**) (meister + 0x16c) + 1)); e != 0;
+				 e = he_fn_Handlung()) {
 				if (((HE_ACTION_RECORD*) e)->f_ac.s32 == ((OBJECT_INSTANCE*) cart)->entity_id.s32) {
 					break;
 				}
@@ -114,36 +124,42 @@ void ai_CalcMeisterLager(char *meister)
 		}
 		MEISTER_FLAGS(meister) |= 0x20;
 		ai_CollectThiefGoodsResources(meister, warehouse, flag);
-		bld = *(char **) (meister + 0x16c);
+		bld = *(char**) (meister + 0x16c);
 		lvl = ((Level*) lpGebaeudePROT)[((BUILDING_RECORD*) bld)->type.u8].level;
 		if (lvl == 1) {
-			f = ((BUILDING_RECORD*) bld)->f_39 * 1.5625e-05f;
-		} else if (lvl == 2) {
-			f = ((BUILDING_RECORD*) bld)->f_39 * 7.8125e-06f;
-		} else if (lvl == 3) {
-			f = ((BUILDING_RECORD*) bld)->f_39 * 3.90625e-06f;
+			f = ((BUILDING_RECORD*) bld)->ai_budget_allowance * 1.5625e-05f;
+		}
+		else if (lvl == 2) {
+			f = ((BUILDING_RECORD*) bld)->ai_budget_allowance * 7.8125e-06f;
+		}
+		else if (lvl == 3) {
+			f = ((BUILDING_RECORD*) bld)->ai_budget_allowance * 3.90625e-06f;
 		}
 		f = f * 0.5f + 0.25f;
 		if (ai_ResourceCount != 0) {
 			if (ai_ProductionGoodsCount != 0) {
 				if (g_100b0f4 * g_100b0e0 * f > (1.0f - f) * g_100d10c * g_100d0f4) {
 					ai_MeisterTradeFernEinkauf(meister, warehouse);
-				} else {
+				}
+				else {
 					ai_RebalanceCityStock(meister, warehouse);
 				}
-			} else {
+			}
+			else {
 				ai_MeisterTradeFernEinkauf(meister, warehouse);
 			}
-		} else if (ai_ProductionGoodsCount != 0) {
+		}
+		else if (ai_ProductionGoodsCount != 0) {
 			ai_RebalanceCityStock(meister, warehouse);
 		}
-		if (ai_MeisterDebugState.owner == *(char **) (meister + 0x16c)) {
+		if (ai_MeisterDebugState.owner == *(char**) (meister + 0x16c)) {
 			for (i = 0; ai_MeisterDebugState.count < 4 && i < ai_ResourceCount; i++) {
 				ai_MeisterDebugState.lights[ai_MeisterDebugState.count] = ai_ResourceRequests[i];
 				ai_MeisterDebugState.count++;
 			}
 		}
-	} else {
+	}
+	else {
 		MEISTER_FLAGS(meister) &= ~0x20;
 	}
 }

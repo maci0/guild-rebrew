@@ -78,7 +78,7 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 	if (dx <= 0 && dy <= 0) {
 		return;
 	}
-	if (owner->f_1b8 < 24000) {
+	if (owner->ai_spending_budget < 24000) {
 		return;
 	}
 	memset(msg, 0, sizeof(msg));
@@ -133,7 +133,7 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 		0,
 		0
 	);
-	owner->f_1b8 -= n * 8000;
+	owner->ai_spending_budget -= n * 8000;
 	cm_SendTraceEnd(str_AI_Slots);
 	owner->f_1c8.s32 |= 8;
 }

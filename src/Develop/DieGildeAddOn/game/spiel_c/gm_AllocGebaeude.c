@@ -106,15 +106,15 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		gm_NextEntityId = gm_NextEntityId + 1;
 		geb->owner_slot_index.u16 = owner;
 		geb->slot_index.u16 = owner;
-		geb->f_29 = 0;
+		geb->interior_object_id = 0;
 		geb->f_2b = 0;
 		geb->f_2f = 0;
 		geb->f_5d.s32 = 0;
 		geb->f_61.s32 = 0;
 		geb->f_30 = 0;
-		geb->f_39 = 0x7d00;
-		geb->f_3d = 0x64;
-		geb->f_41 = 2;
+		geb->ai_budget_allowance = 0x7d00;
+		geb->wage_percent = 0x64;
+		geb->work_intensity_level = 2;
 		geb->f_45 = 0x64;
 		geb->f_49.s32 = 0x3f800000;
 		geb->f_5c.c = 0x64;
@@ -212,14 +212,14 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	q = gm_QueryEntities(geb->f_5d.s32, 1, 4, 2);
 	while (q != 0) {
 		if (*(unsigned short*) q != 0xfd) {
-			geb->f_29 = *(unsigned short*) q;
+			geb->interior_object_id = *(unsigned short*) q;
 			break;
 		}
 		q = gm_NextEntityQueryMatch();
 	}
 	q = gm_SetupEntityQuery((char*) geb);
 	if (q != 0) {
-		geb->f_29 = *(unsigned short*) q;
+		geb->interior_object_id = *(unsigned short*) q;
 	}
 	if (gm_CheckEntityType((char*) geb) != 0) {
 		geb->f_30 = 0x1388;
@@ -299,7 +299,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		break;
 	}
 	if (geb->type.c == 0x26) {
-		geb->f_29 = 0x10e;
+		geb->interior_object_id = 0x10e;
 	}
 	gm_SetBuildingWorkerLimits((char*) geb);
 	gm_GetBuildingTypeCategory((unsigned char) geb->type.c);

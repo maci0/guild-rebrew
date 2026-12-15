@@ -88,7 +88,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 		if (flt_128_0 > amountf) {
 			amountf = 128.0f;
 		}
-		if ((float) actor->f_1b8 * flt_0_75 > amountf) {
+		if ((float) actor->ai_spending_budget * flt_0_75 > amountf) {
 			memset(pkt1, 0, 0xf8);
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
@@ -113,7 +113,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			if (other != 0) {
 				other->f_44 = ((float) other->f_44 + amountf);
 			}
-			actor->f_1b8 = ((float) actor->f_1b8 - amountf);
+			actor->ai_spending_budget = ((float) actor->ai_spending_budget - amountf);
 		}
 	}
 	id = *(unsigned char*) actor->home_building.p;
@@ -181,7 +181,7 @@ have:
 	p = gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 1, 0, cand);
 	if (p != 0) {
 		amount = eval_ObjektPreis2Credits(found, 100);
-		if (actor->f_1b8 > amount * 3) {
+		if (actor->ai_spending_budget > amount * 3) {
 			memset(pkt2, 0, 0xf8);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
@@ -211,7 +211,7 @@ have:
 			);
 			cm_SendCopyEntityData(pkt2);
 			cm_SendTraceEnd(str_upgrade_meister_ai);
-			actor->f_1b8 = actor->f_1b8 - amount;
+			actor->ai_spending_budget = actor->ai_spending_budget - amount;
 		}
 	}
 	actor->f_1c8.s32 |= 8;

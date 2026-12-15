@@ -427,7 +427,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 			}
 			pa[i].planned_quantity = t;
 			fa = (float) t;
-			fb = (float) (actor->f_1b8 / 4) / pa[i].unit_price;
+			fb = (float) (actor->ai_spending_budget / 4) / pa[i].unit_price;
 			if (!(fa < fb)) {
 				fa = fb;
 			}

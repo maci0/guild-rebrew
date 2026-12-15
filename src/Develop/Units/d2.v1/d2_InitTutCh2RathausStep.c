@@ -11,7 +11,7 @@ void d2_InitTutCh2RathausStep(void* mode)
 	if (mode == 0) {
 		r = gm_StartFilteredEntitySearch(1, 5, 0xf);
 		if (r != 0) {
-			r->f_29 = 0x10e;
+			r->interior_object_id = 0x10e;
 		}
 	}
 }

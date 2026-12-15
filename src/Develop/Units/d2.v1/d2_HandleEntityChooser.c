@@ -1,8 +1,7 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
-typedef struct
-{
+
+#include <string.h>
+typedef struct {
 	int x0;
 	int x4;
 	int x8;
@@ -46,7 +45,7 @@ void d2_HandleEntityChooser(void)
 	if (e == 0 || sv_SelectionGuardFlag != 0) {
 		return;
 	}
-	if ((*(int*)&d2_InteriorBuilding) != 0) {
+	if ((*(int*) &d2_InteriorBuilding) != 0) {
 		if (gm_CheckEntityType(e) && *e == 0x47) {
 			d2_EnterBuildingObjekt(e, 0xfd, "");
 			return;
@@ -60,9 +59,9 @@ void d2_HandleEntityChooser(void)
 		}
 		return;
 	}
-	if ((*(int*)&d2_InteriorBuilding) == 0 && (*(int*)&d2_VisitedBuilding) == 0) {
+	if ((*(int*) &d2_InteriorBuilding) == 0 && (*(int*) &d2_VisitedBuilding) == 0) {
 		d3_FocusCameraOnEntity(e);
 		return;
 	}
-	d2_EnterBuildingObjekt(e, ((BUILDING_RECORD*) e)->f_29, "");
+	d2_EnterBuildingObjekt(e, ((BUILDING_RECORD*) e)->interior_object_id, "");
 }

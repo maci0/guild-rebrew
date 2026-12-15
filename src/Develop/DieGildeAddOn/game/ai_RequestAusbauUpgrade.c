@@ -1,11 +1,10 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
-
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 extern char str_AI_kapazitaet[];
 
@@ -37,12 +36,13 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 	if (*(int*) (slot + 0xe) >= 3) {
 		return;
 	}
-	if (entity->f_1b8 < 0x9600) {
+	if (entity->ai_spending_budget < 0x9600) {
 		return;
 	}
 	memset(msg, 0, 0xf8);
 	msg[4] = 0x13;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+		*(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity->home_building.p + 1);
 	msg[0x36] = 1;
 	*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
@@ -51,8 +51,13 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 	*(int*) (msg + 0x64) = 1;
 	cm_SendLogAction((int) str_AI_kapazitaet);
 	cm_SendCopyEntityData((int) msg);
-	cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c), gm_ActiveTownIndex, 0x3200);
-	entity->f_1b8 += -0x3200;
+	cm_RequestMoveCredits(
+		-1,
+		*(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c),
+		gm_ActiveTownIndex,
+		0x3200
+	);
+	entity->ai_spending_budget += -0x3200;
 	cm_SendTraceEnd((int) str_AI_kapazitaet);
 	entity->f_1c8.u32 |= 8;
 }

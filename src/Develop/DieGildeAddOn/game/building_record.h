@@ -27,16 +27,16 @@ typedef struct BUILDING_RECORD {
 		short s16;
 		unsigned short u16;
 	} slot_index;
-	unsigned short f_29;       /* +0x029 */
-	int f_2b;                  /* +0x02b */
-	char f_2f;                 /* +0x02f */
-	int f_30;                  /* +0x030 */
-	unsigned char pad_34[0x5]; /* +0x034 */
-	int f_39;                  /* +0x039 */
-	int f_3d;                  /* +0x03d */
-	int f_41;                  /* +0x041 */
-	int f_45;                  /* +0x045 */
-	union {                    /* +0x049 */
+	unsigned short interior_object_id; /* +0x029 */
+	int f_2b;                          /* +0x02b */
+	char f_2f;                         /* +0x02f */
+	int f_30;                          /* +0x030 */
+	unsigned char pad_34[0x5];         /* +0x034 */
+	int ai_budget_allowance;           /* +0x039 */
+	int wage_percent;                  /* +0x03d */
+	int work_intensity_level;          /* +0x041 */
+	int f_45;                          /* +0x045 */
+	union {                            /* +0x049 */
 		float f32;
 		int s32;
 	} f_49;

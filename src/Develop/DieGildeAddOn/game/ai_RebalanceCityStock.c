@@ -3,11 +3,12 @@
  * sells or buys the missing goods through the trade packets and finally
  * reports the request to the server.
  */
-#include <string.h>
-#include <stdio.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <stdio.h>
+#include <string.h>
 extern void* ai_TradeCartList[16];
 extern int ai_TradeCartCount;
 extern char gm_EntityIdField[];
@@ -24,13 +25,13 @@ typedef struct {
 } Stats; /* 0xb8 */
 
 typedef struct {
-	int f00;              /* +0x00 */
-	unsigned char type;   /* +0x04 */
+	int f00;            /* +0x00 */
+	unsigned char type; /* +0x04 */
 	unsigned char f05;
-	unsigned char flag;   /* +0x06 */
+	unsigned char flag; /* +0x06 */
 	unsigned char f07;
-	int state;            /* +0x08 */
-	int f0c;              /* +0x0c */
+	int state; /* +0x08 */
+	int f0c;   /* +0x0c */
 	int f10;
 	int f14;
 	int f18;
@@ -39,16 +40,16 @@ typedef struct {
 	int p2c;
 	int p30;
 	unsigned short p34;
-	unsigned char flag2;  /* +0x36 */
+	unsigned char flag2; /* +0x36 */
 	char pad37[0x58 - 0x37];
 	int f58;
-	int f5c;              /* +0x5c */
-	int f60;              /* +0x60 */
-	int slots[6];         /* +0x64 */
-	unsigned short ids[6];/* +0x7c */
-	int f88[4];           /* +0x88 */
+	int f5c;               /* +0x5c */
+	int f60;               /* +0x60 */
+	int slots[6];          /* +0x64 */
+	unsigned short ids[6]; /* +0x7c */
+	int f88[4];            /* +0x88 */
 	char pad98[0x9d - 0x98];
-	unsigned char skip;   /* +0x9d */
+	unsigned char skip; /* +0x9d */
 	char pad9e[0xf8 - 0x9e];
 } Msg; /* 0xf8 */
 
@@ -73,7 +74,6 @@ int cm_SendTraceEnd(int);
 int cm_SendSellObjekt(int, int, short, int, char, int);
 int gm_AddTime(void*, int, int, int);
 int gm_QueryEntitySum(int, int);
-
 
 extern char ai_ProductionGoodsPlans[];
 #define ADDR_100D0F4 ((int) (ai_ProductionGoodsPlans + 0x34))
@@ -202,7 +202,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 						gm_ActiveTownIndex,
 						gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex)
 					);
-					o->f_1b8 = (gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex) + o->f_1b8);
+					o->ai_spending_budget =
+						(gm_GetSeasonPrice((unsigned short) *sp, gm_ActiveTownIndex) + o->ai_spending_budget);
 					*sp = 0;
 					st.x68[j] = 0;
 				L_skip_sell:;
@@ -231,8 +232,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 				amt = *(int*) ADDR_100D10C;
 			}
 			sum = *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00);
-			((int (*)(int, int, int, int, char, int)
-			) cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, amt, gm_ActiveTownIndex, 0);
+			((int (*)(int, int, int, int, char, int))
+				 cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, amt, gm_ActiveTownIndex, 0);
 			amt = *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00);
 			m.ids[n] = amt;
 			m.slots[n] = *(int*) (*(int*) REBALANCE_ADDR(0x100d0d4, 0xf88a54, 0xfb4c14) + 1);
@@ -271,8 +272,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 							want = lim;
 						}
 						sum = *(int*) e;
-						((int (*)(int, int, int, int, char, int)
-						) cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, want, gm_ActiveTownIndex, 0);
+						((int (*)(int, int, int, int, char, int))
+							 cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, want, gm_ActiveTownIndex, 0);
 						st.x48[idx] = *(unsigned short*) e;
 						m.ids[n] = *(unsigned short*) e;
 						m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);

@@ -246,11 +246,11 @@ void he_RunProduktion(char* e)
 				arbeiter_id = (int*) (e + 0x8c);
 				for (i = 8; i != 0; --i, ++arbeiter_id) {
 					if (*arbeiter_id != -1) {
-						if (gebaeude->f_41 != 2) {
+						if (gebaeude->work_intensity_level != 2) {
 							cm_RequestCopyEntityData(
 								*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
 								*arbeiter_id,
-								2 - gebaeude->f_41,
+								2 - gebaeude->work_intensity_level,
 								0
 							);
 						}
@@ -303,8 +303,8 @@ void he_RunProduktion(char* e)
 			if (gebaeude->f_5a.c[1] & 0x10) {
 				leistung += 0.1f;
 			}
-			leistung =
-				(leistung + ((HE_ACTION_RECORD*) e)->f_cc.f32 + (gebaeude->f_41 - 2) * 0.1) * *(float*) (e + 0xd4);
+			leistung = (leistung + ((HE_ACTION_RECORD*) e)->f_cc.f32 + (gebaeude->work_intensity_level - 2) * 0.1) *
+					   *(float*) (e + 0xd4);
 			if (!gm_ResolveEntityById(0, (void**) &lager, 0, ((HE_ACTION_RECORD*) e)->f_c0) ||
 				(lager->type.s16 != 0x2a && lager->type.s16 != 0x116)) {
 				break;

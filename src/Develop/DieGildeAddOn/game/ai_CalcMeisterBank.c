@@ -1,10 +1,9 @@
-#include <stdlib.h>
-
-#include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
+
+#include <stdlib.h>
 typedef struct Stat {
 	int v[9];
 } Stat;
@@ -125,7 +124,7 @@ stock_done:
 	for (i = 1; i < 4; i++) {
 		o = (BUILDING_RECORD*) e->home_building.p;
 		r = gm_QueryEntitySum(o->f_5d.s32, i);
-		total = e->f_1b8;
+		total = e->ai_spending_budget;
 		if (r <= (total * 3 / 0x14) - 1) {
 			d = total * 5 / 0x14 - r;
 			sum += d;
@@ -153,7 +152,7 @@ stock_done:
 		}
 	}
 	t = gm_QueryEntitySum(((BUILDING_RECORD*) e->home_building.p)->f_5d.s32, gm_ActiveTownIndex);
-	total = e->f_1b8;
+	total = e->ai_spending_budget;
 	if ((double) t < 1.5 * (double) total && total - sum > 0) {
 		o = (BUILDING_RECORD*) e->home_building.p;
 		d = o->entity_id.s32;

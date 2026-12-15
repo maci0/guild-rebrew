@@ -91,7 +91,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 			e = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
 			if (e->type.c != 0 && e->slot_index.s16 == *target) {
 				row = &((BuildingRow*) lpGebaeudePROT)[e->type.u8];
-				if (((1 << row->kind) & 0x7d4390) != 0 && e->f_39 < v[row->level]) {
+				if (((1 << row->kind) & 0x7d4390) != 0 && e->ai_budget_allowance < v[row->level]) {
 					break;
 				}
 			}

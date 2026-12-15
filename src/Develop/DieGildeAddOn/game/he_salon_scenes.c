@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 void msx_StartMusicIfAllowed(char*);
 int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 void cut_SwitchEntityScene(void*, int);
@@ -55,7 +55,8 @@ void he_RunSalonEvent(char* event)
 	gm_ResolveEntityById(&dyn, 0, 0, m[5]);
 	if (dyn != 0) {
 		cut_SwitchEntityScene(dyn, 0x17);
-	} else {
+	}
+	else {
 		fallback = 1;
 		cut_StartSceneCutscene("ob_SALON.ed3");
 	}
@@ -82,8 +83,8 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 	if (cut_SkipMode) {
 		return;
 	}
-	if ((d2_VisitedBuilding == entity && ((BUILDING_RECORD*) entity)->f_29 == sceneId) ||
-	    (d2_InteriorBuilding == entity && ((BUILDING_RECORD*) entity)->f_29 == sceneId)) {
+	if ((d2_VisitedBuilding == entity && ((BUILDING_RECORD*) entity)->interior_object_id == sceneId) ||
+		(d2_InteriorBuilding == entity && ((BUILDING_RECORD*) entity)->interior_object_id == sceneId)) {
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
 			d2_ClearSurface(d2_ScreenSurface);
 		}
@@ -98,7 +99,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||
-					    ch_SceneBusyTable[init_SceneContextIndices[sceneId] * 0x3dc]) {
+						ch_SceneBusyTable[init_SceneContextIndices[sceneId] * 0x3dc]) {
 						init_LoadObjektScene(sceneId);
 					}
 					d3_SelectSceneContext(init_SceneContextIndices[sceneId], 0);
@@ -106,12 +107,18 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 				}
 			}
 			else {
-				if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category]) {
-					if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category] == -1 ||
-					    ch_SceneBusyTable[d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category] * 0x3dc]) {
-						init_LoadGebaeudeScene(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category);
+				if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category]) {
+					if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category] ==
+							-1 ||
+						ch_SceneBusyTable
+							[d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category] *
+							 0x3dc]) {
+						init_LoadGebaeudeScene(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category);
 					}
-					d3_SelectSceneContext(d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category], 0);
+					d3_SelectSceneContext(
+						d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category],
+						0
+					);
 					d3_UpdateBuildingView(entity, 0xfd);
 				}
 			}

@@ -421,6 +421,7 @@ struct = "ENTITY_RECORD_VIEW"
 "0x132" = "saved_method_id"
 "0x164" = "occupation_code"
 "0x165" = "role_id"
+"0x1b8" = "ai_spending_budget"
 "0x218" = "method_eligibility_mask"
 
 [records.building_record]
@@ -508,6 +509,12 @@ function = "gm_ResolveEntityById"
 param_index = 0
 
 [records.building_record.field_records]
+
+[records.building_record.field_names]
+"0x29" = "interior_object_id"
+"0x39" = "ai_budget_allowance"
+"0x3d" = "wage_percent"
+"0x41" = "work_intensity_level"
 
 [[records.building_record.name_sources]]
 header = "src/Develop/game_structs.h"
