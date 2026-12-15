@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 extern char str_sbs_AddSample[14];
 
 int sbs_FindRootSample(unsigned int a0);
@@ -52,11 +53,13 @@ unsigned int sbs_AddSample(unsigned int bankName)
 			strncpy(*(char**) (v2 + 0x104), (char*) bankName, 0x100);
 			v4 = sbs_GetFileSize(v4);
 			*(unsigned int*) (*(char**) (v2 + 0x104) + 0x100) = v4;
-			*(int*) (sbs_BankManager + 0x34) = *(int*) (sbs_BankManager + 0x34) + *(int*) (*(char**) (v2 + 0x104) + 0x100);
+			*(int*) (sbs_BankManager + 0x34) =
+				*(int*) (sbs_BankManager + 0x34) + *(int*) (*(char**) (v2 + 0x104) + 0x100);
 			sbs_BankCount = sbs_BankCount + 1;
 			return 0;
 		}
-	} else {
+	}
+	else {
 		v3 = m_alloc(0x108, str_sbs_AddSample);
 		*(char**) (sbs_BankManager + 0x38) = v3;
 		v3 = *(char**) (sbs_BankManager + 0x38);
@@ -83,7 +86,8 @@ unsigned int sbs_AddSample(unsigned int bankName)
 			strncpy(*(char**) (sbs_BankManager + 0x38), (char*) bankName, 0x100);
 			v4 = sbs_GetFileSize(v4);
 			*(unsigned int*) (*(char**) (sbs_BankManager + 0x38) + 0x100) = v4;
-			*(int*) (sbs_BankManager + 0x34) = *(int*) (sbs_BankManager + 0x34) + *(int*) (*(char**) (sbs_BankManager + 0x38) + 0x100);
+			*(int*) (sbs_BankManager + 0x34) =
+				*(int*) (sbs_BankManager + 0x34) + *(int*) (*(char**) (sbs_BankManager + 0x38) + 0x100);
 			sbs_BankCount = sbs_BankCount + 1;
 			return 0;
 		}

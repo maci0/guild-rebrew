@@ -1,10 +1,11 @@
 #include "m_alloc_checks.h"
 /* shortcut: historical discarded inputs preserve server layout; retire these calls as original inputs are recovered. */
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
 
 #ifndef REBREW_SERVER
 #include "memtrack.h"
@@ -18,7 +19,6 @@ extern int m_AllocatedBytes;
 void ReportFatalError(char*, unsigned int, char*);
 void ReportMessage(char* msg);
 
-
 void free(void* ptr);
 void m_ReportGroupInfo(const char* toggle);
 void* m_alloc(unsigned int size, const char* file_and_line);
@@ -26,7 +26,6 @@ void m_FreeTracked(void*);
 extern void LogMessageInternal(const char*, int, const char*, int);
 
 /* Allocates memory through malloc and records its group and source tag. */
-
 
 /* Five truncated stub arrays used to live here -- s_m_alloc_header,
  * s_Pointer_not_freed, s_Memory_Shutdown_Anomaly, s_m_pool_alloc_tp_m_pool and
@@ -47,7 +46,6 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * run slide down into the reference's addresses (archived msvc6-c-shapes
  * section 100: an object's regular `.data` precedes its COMDATs, so the
  * stubs were displacing the very text they stood in for). */
-
 
 /* m_init -- allocates and zeroes the packet pool (0x100068E0).
  * Target 162 bytes; compiled 146. Of the 16-byte size delta, 12 bytes are the
@@ -158,12 +156,12 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * A /G3-/G6 x /Gd /Oy /Oy- /Op flag sweep reports every combination equal and
  * "flags unlikely to help". */
 
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
 
 #pragma intrinsic(strcmp, strcpy)
 #pragma function(memset)
@@ -516,7 +514,11 @@ void* m_alloc(unsigned int size, const char* tag)
 
 	if (g_array_ptr == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x93, "m_alloc() called without prior call to m_init()!");
+		ReportFatalError(
+			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
+			0x93,
+			"m_alloc() called without prior call to m_init()!"
+		);
 #endif
 		return 0;
 	}
@@ -657,9 +659,14 @@ void* m_alloc(unsigned int size, const char* tag)
 		if (node->count_total > node->count_max) {
 			node->count_max = node->count_total;
 		}
-	} else {
+	}
+	else {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0xf0, "No more free memory slots...\nCall m_init() with more slots!");
+		ReportFatalError(
+			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
+			0xf0,
+			"No more free memory slots...\nCall m_init() with more slots!"
+		);
 #endif
 	}
 	return mem;
@@ -676,9 +683,8 @@ void* m_alloc(unsigned int size, const char* tag)
 #undef g_stat4
 #endif
 
-
-#include "rebrew_types.h"
 #include "rebrew_globals.h"
+#include "rebrew_types.h"
 /* "_main_:" at 0x10028938 -- the default allocation-group name.  m_init reads
  * it as two dwords (`mov eax,[0x10028938]` / `mov ecx,[0x1002893c]`), which is
  * why it was declared as a pair of ints -- but nothing DEFINED it.
@@ -694,7 +700,7 @@ void* m_alloc(unsigned int size, const char* tag)
  * 0x100288e0, where the reference has "Memory-Underflow Error" -- which is
  * what round 511's first attempt did.  The reference puts "_main_:" LAST in
  * this TU's run, after both Memory* strings, so it has to be a literal too. */
-#define g_default_group_name   (*(const int*) "_main_:")
+#define g_default_group_name (*(const int*) "_main_:")
 #define g_default_group_name_4 (*(const int*) ("_main_:" + 4))
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
@@ -761,7 +767,12 @@ void m_FreeTracked(void* ptr)
 		pool += 0x10;
 	}
 	if (i == count) {
-		LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x149, "Memory freed more than once or tried to free invalid pointer", 1);
+		LogMessageInternal(
+			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
+			0x149,
+			"Memory freed more than once or tried to free invalid pointer",
+			1
+		);
 		return;
 	}
 	size = *(int*) (pool + 0xc);
@@ -887,17 +898,16 @@ void m_init(int n)
 }
 #pragma optimize("", on)
 
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
 
 #pragma intrinsic(memset, strcmp, strcpy)
 
-
 /* SIZE 0x28 */
 #include "group_node.h"
-
 
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
 #ifndef REBREW_SERVER
@@ -924,10 +934,26 @@ void m_ReportGroupInfo(const char* toggle)
 	char* p;
 
 	if (g_stat1 == 0 && m_AllocatedBlockCount == 0) {
-		sprintf(buf, "[*] Memory-Subsystem-Information:\n--> max_used %i blocks in %i bytes (%ik).", g_stat4, m_PeakBytes, m_PeakBytes >> 10);
-		} else {
-		sprintf(buf, "[*] Memory-Subsystem-Information: [*]\n--> max_used %i blocks in %i bytes (%ik). %i block(s) left in %i (%ik) bytes.",
-			g_stat4, m_PeakBytes, m_PeakBytes >> 10, m_AllocatedBlockCount, g_stat1, g_stat1 >> 10);
+		sprintf(
+			buf,
+			"[*] Memory-Subsystem-Information:\n--> max_used %i blocks in %i bytes (%ik).",
+			g_stat4,
+			m_PeakBytes,
+			m_PeakBytes >> 10
+		);
+	}
+	else {
+		sprintf(
+			buf,
+			"[*] Memory-Subsystem-Information: [*]\n--> max_used %i blocks in %i bytes (%ik). %i block(s) left in %i "
+			"(%ik) bytes.",
+			g_stat4,
+			m_PeakBytes,
+			m_PeakBytes >> 10,
+			m_AllocatedBlockCount,
+			g_stat1,
+			g_stat1 >> 10
+		);
 	}
 #ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1b5, buf, 1);
@@ -939,7 +965,8 @@ void m_ReportGroupInfo(const char* toggle)
 	while (node != 0) {
 		if (toggle != 0 && strstr(node->name, toggle) != 0) {
 			match = 1;
-		} else {
+		}
+		else {
 			match = 0;
 		}
 		if (node->count_max > 0) {
@@ -951,11 +978,29 @@ void m_ReportGroupInfo(const char* toggle)
 						*p = 0;
 					}
 					if (node->size_total == 0 && node->count_total == 0) {
-						sprintf(buf, "[%s] w/ %i (%ik) bytes in %i block(s) (called %i times).", buf2, node->size_max, node->size_max >> 10, node->count_max, node->count);
-		} else {
-						sprintf(buf, "[%s] -> w/ %i/%i (%ik/%ik) bytes in %i/%i block(s) (called %i times).",
-							buf2, node->size_total, node->size_max, node->size_total >> 10, node->size_max >> 10,
-							node->count_total, node->count_max, node->count);
+						sprintf(
+							buf,
+							"[%s] w/ %i (%ik) bytes in %i block(s) (called %i times).",
+							buf2,
+							node->size_max,
+							node->size_max >> 10,
+							node->count_max,
+							node->count
+						);
+					}
+					else {
+						sprintf(
+							buf,
+							"[%s] -> w/ %i/%i (%ik/%ik) bytes in %i/%i block(s) (called %i times).",
+							buf2,
+							node->size_total,
+							node->size_max,
+							node->size_total >> 10,
+							node->size_max >> 10,
+							node->count_total,
+							node->count_max,
+							node->count
+						);
 					}
 #ifdef REBREW_SERVER
 					LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1cc, buf, 1);
@@ -963,14 +1008,25 @@ void m_ReportGroupInfo(const char* toggle)
 					if (match != 0) {
 						for (i = 0, slot = (char*) g_array_ptr; i < m_TrackedCapacity; i++, slot += 0x10) {
 							if (*(char**) (slot + 8) != 0 && *(struct ALLOC_GROUP_NODE**) slot == node) {
-								sprintf(buf, "{%s} w/ %i bytes (%ik).", *(char**) (slot + 4), *(int*) (slot + 0xc), *(int*) (slot + 0xc) >> 10);
+								sprintf(
+									buf,
+									"{%s} w/ %i bytes (%ik).",
+									*(char**) (slot + 4),
+									*(int*) (slot + 0xc),
+									*(int*) (slot + 0xc) >> 10
+								);
 #ifdef REBREW_SERVER
 								LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1d5, buf, 1);
 #endif
 							}
 						}
 #ifdef REBREW_SERVER
-						LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1d8, "---g-r-o-u-p---d-o-n-e---", 1);
+						LogMessageInternal(
+							"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
+							0x1d8,
+							"---g-r-o-u-p---d-o-n-e---",
+							1
+						);
 #endif
 					}
 				}
@@ -991,7 +1047,6 @@ void m_ReportGroupInfo(const char* toggle)
 #undef g_array_ptr
 #undef m_TrackedCapacity
 #endif
-
 
 #ifndef REBREW_SERVER
 extern int m_ReportGroupsOnShutdown;
@@ -1019,12 +1074,20 @@ void m_ShutdownAllocator(void)
 	char* next;
 
 	if (m_AllocatedBlockCount != 0 || g_stat1 != 0) {
-		sprintf(buf, "[*] Memory-Shutdown-Anomaly: [*]\nUsed %i blocks in %i bytes.\n\n%i block(s) left in %i bytes.", g_stat4, m_PeakBytes, m_AllocatedBlockCount, g_stat1);
+		sprintf(
+			buf,
+			"[*] Memory-Shutdown-Anomaly: [*]\nUsed %i blocks in %i bytes.\n\n%i block(s) left in %i bytes.",
+			g_stat4,
+			m_PeakBytes,
+			m_AllocatedBlockCount,
+			g_stat1
+		);
 		ReportMessage(buf);
 		if (g_alloc_report_groups != 0) {
 			m_ReportGroupInfo(0);
 		}
-	} else {
+	}
+	else {
 		if (g_alloc_report_groups == 0) {
 			goto cleanup;
 		}
@@ -1078,7 +1141,6 @@ cleanup:
 /* Allocates a block from the packet pool free list. Falls back
  * to HeapAlloc if the pool is exhausted. Thread-safe via
  * critical section. */
-
 
 /* SIZE 0x10 */
 struct M_POOL_BLOCK {
@@ -1140,7 +1202,8 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 		block->max = max_items;
 		block->size = asize;
 		block->next = 0;
-	} else {
+	}
+	else {
 		while (block != 0 && (block->count >= block->max || block->size != asize)) {
 			block = block->next;
 		}
@@ -1155,9 +1218,9 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 	}
 	slot = (char*) block + 0x10;
 	for (i = 0; i < block->max; i++, slot += block->size) {
-	if (*(int*) slot == 0) {
+		if (*(int*) slot == 0) {
 			{
-				char *alen;
+				char* alen;
 				int count;
 				char* fdest;
 				int flen;
@@ -1178,14 +1241,14 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 				 * The prelude itself is the original's hand-written 24-byte
 				 * block-fill (archived docs/msvc6-allocator.md Finding 19); no msvc6 C
 				 * memset/memcpy spelling emits it. */
-				alen = (char *)(unsigned)asize;
+				alen = (char*) (unsigned) asize;
 				count = block->count;
 				slot += 4;
 				count++;
 				alen -= 4;
-				asize = (int)(unsigned)alen;
+				asize = (int) (unsigned) alen;
 				block->count = count;
-				*(int*)(slot - 4) = (int) block;
+				*(int*) (slot - 4) = (int) block;
 				fdest = (char*) slot;
 				flen = (int) alen;
 				__asm {
@@ -1213,7 +1276,6 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 }
 #pragma optimize("", on)
 
-
 /* ADDRESS: GOLD 0x00422b30 */
 /* ADDRESS: GOLDTL 0x0041e2e0 */
 /* ADDRESS: GOLDDE 0x0041bdd0 */
@@ -1228,15 +1290,23 @@ void m_pool_free(int* pool, int* block)
 	slot = (int*) ((char*) block - 4);
 	if (slot == 0 || *slot == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x279, "m_pool_free: tried to free invalid pool-entry (or overwritten void*)!");
+		ReportFatalError(
+			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
+			0x279,
+			"m_pool_free: tried to free invalid pool-entry (or overwritten void*)!"
+		);
 #endif
 		return;
 	}
 	blk = (int*) *slot;
 	if ((unsigned int) (char*) block < (unsigned int) ((char*) blk + 0x10) ||
-	    (unsigned int) (char*) block >= (unsigned int) ((char*) blk + 0x10 + blk[2] * blk[1])) {
+		(unsigned int) (char*) block >= (unsigned int) ((char*) blk + 0x10 + blk[2] * blk[1])) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x279, "m_pool_free: tried to free invalid pool-entry (or overwritten void*)!");
+		ReportFatalError(
+			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
+			0x279,
+			"m_pool_free: tried to free invalid pool-entry (or overwritten void*)!"
+		);
 #endif
 		return;
 	}
@@ -1287,7 +1357,8 @@ void* m_pool_next(int* it)
 						it[0] = (int) ((struct M_POOL_BLOCK*) it[0])->next;
 						it[1] = 0;
 						it[2] = 0;
-					} else {
+					}
+					else {
 						it[1] = idx + 1;
 					}
 					return slot + 4;

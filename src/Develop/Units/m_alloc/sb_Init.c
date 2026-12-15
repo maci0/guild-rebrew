@@ -1,9 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "Develop/Units/Msx/msx.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* sb_DummyVoice_sample;
 extern char sb_VoicePoolBase[];
 extern char str_sb_Init[];
