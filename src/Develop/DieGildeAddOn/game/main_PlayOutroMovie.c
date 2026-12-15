@@ -19,6 +19,9 @@ typedef void* HWND;
 extern HWND main_GameWindow;
 extern float msx_MasterFadeTarget;
 
+/* Both TL editions place msx_AudioVolumeSettings[2] at this displacement. */
+#define EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET 0x1d62
+
 /* ADDRESS: GOLDTL 0x005448e0 */
 /* ADDRESS: GOLDDE 0x0052b170 */
 void main_PlayOutroMovie(void)
@@ -27,7 +30,7 @@ void main_PlayOutroMovie(void)
 	unsigned char* fade_overlay;
 	char* movie_path;
 	int saved_ambient_enabled;
-	float volume_setting;
+	float effect_volume_setting;
 
 	if (main_ShowIntroFlag == 0) {
 		main_InitComMovieState();
@@ -61,10 +64,10 @@ void main_PlayOutroMovie(void)
 	io_AcquireMouse(1);
 	*(int*) &io_InputSuspended = 1;
 	io_PollKeyboardInput();
-	volume_setting = *(unsigned char*) ((int) &main_GameWindow + 0x1d62);
+	effect_volume_setting = *(unsigned char*) ((int) &main_GameWindow + EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET);
 	*(int*) &io_InputSuspended = 0;
 	io_LastKeyScancode = 0;
-	msx_FadeMasterVolumeIfTrackActive(volume_setting * (1.0f / 127.0f), 0x3e8);
+	msx_FadeMasterVolumeIfTrackActive(effect_volume_setting * (1.0f / 127.0f), 0x3e8);
 	if (main_ShowIntroFlag == 0) {
 		d3snd_AmbientEnabled = saved_ambient_enabled;
 		ShutdownVideo();
