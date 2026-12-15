@@ -16,17 +16,16 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	vfs_ReadDword(stream, &f);
 	vfs_ReadDword(stream, &n);
 	if (n != count) {
-		vfs_fseek(stream, n * *(int*)&f, 1);
+		vfs_fseek(stream, n * *(int*) &f, 1);
 		*out = 0;
 		ReportClientMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
-	*out = m_alloc(*(int*)&f * count, "bio:bio_rd_array_quick");
-	vfs_ReadData(*out, count, *(int*)&f, stream);
-	return *(int*)&f;
+	*out = m_alloc(*(int*) &f * count, "bio:bio_rd_array_quick");
+	vfs_ReadData(*out, count, *(int*) &f, stream);
+	return *(int*) &f;
 }
 #else
-
 
 int vfs_ReadDwordTL(void* f, void* x);
 int vfs_fseek(char* f, int off, int whence);

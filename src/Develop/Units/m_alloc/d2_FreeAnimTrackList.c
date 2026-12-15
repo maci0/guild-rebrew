@@ -7,15 +7,15 @@ typedef struct {
 } D2_ANIM_TRACK_LIST;
 /* SIZE 0x1c */
 
-
 /* ADDRESS: GOLDTL 0x0047b5d0 */
 /* ADDRESS: GOLDDE 0x0046a5c0 */
 void d2_FreeAnimTrackList(D2_ANIM_TRACK_LIST* l)
 {
 	int i;
 
-	for (i = 0; i < l->count; i++)
+	for (i = 0; i < l->count; i++) {
 		d2_ReleaseSurfaceGroup(l->nodes[i], l);
+	}
 	m_FreeTracked(l->nodes);
 	l->nodes = 0;
 	m_FreeTracked(l);

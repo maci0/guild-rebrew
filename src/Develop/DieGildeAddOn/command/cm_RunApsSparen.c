@@ -2,5 +2,5 @@
 /* ADDRESS: GOLDDE 0x004887f0 */
 int cm_RunApsSparen(void)
 {
-    return 26;
+	return 26;
 }
