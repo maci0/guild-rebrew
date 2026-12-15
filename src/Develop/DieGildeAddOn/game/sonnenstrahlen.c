@@ -62,7 +62,7 @@ char* CreateSonnenstrahlen(void)
 	SonnenstrahlenObjekt[0x214] &= 0x7f;
 #endif
 	((D3_OBJECT*) SonnenstrahlenObjekt)->scene_kind = 5;
-	*(int*) (SonnenstrahlenObjekt + 0x224) = 1;
+	((D3_OBJECT*) SonnenstrahlenObjekt)->pick_mask = 1;
 #ifdef REBREW_GOLD
 	SonnenstrahlenObjekt[0x213] &= ~4;
 #else

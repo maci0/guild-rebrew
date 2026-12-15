@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object_view_gold.h"
+typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
+#else
+#include "Develop/Units/d3/d3_object_view_tl.h"
+typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
+#endif
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int cut_CombatSelectedUnitCount;
@@ -17,7 +25,8 @@ extern float flt_10_0;
 #define SCREEN_H d2_ScreenHeight
 #define HOVER_ENTITY_OFF 0x204
 #endif
-int d3_FindSceneObjectAtScreenPoint(float, float, int, int); int d3_SetObjectVisible(int, int);
+int d3_FindSceneObjectAtScreenPoint(float, float, int, int);
+int d3_SetObjectVisible(int, int);
 int d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char d3_GridPointToWorld(int, int, int, float*);
 int gm_GetEntityControlMask(int, int);
@@ -51,8 +60,10 @@ void cut_UpdateCombatHoverTarget(void)
 		*(int*) &d2_HoveredSceneObject =
 			d3_FindSceneObjectAtScreenPoint(*&io_ActiveCursorX, *&io_ActiveCursorY, 0x40, 1);
 		if (*(int*) &d2_HoveredSceneObject == 0 && *(int*) ADDR_772EB8 != 0) {
-			if ((d3sm_RaycastScreenPoint(sceneObj, *&io_ActiveCursorX + 0x1a, *&io_ActiveCursorY + 0x1a, &x, &y) & 0xff
-				) != 0xffffffff) {
+			/* NOLINTBEGIN(misc-redundant-expression): Native comparison preserves the measured match. */
+			if ((d3sm_RaycastScreenPoint(sceneObj, *&io_ActiveCursorX + 0x1a, *&io_ActiveCursorY + 0x1a, &x, &y) &
+				 0xff) != 0xffffffff) {
+				/* NOLINTEND(misc-redundant-expression) */
 				d3_GridPointToWorld(sceneObj, x, y, buf);
 				buf[1] += 10.0f;
 				d2_CursorStateId = 0;
@@ -124,7 +135,7 @@ void cut_UpdateCombatHoverTarget(void)
 	else if (strncmp((char*) *(int*) &d2_HoveredSceneObject, "WARE", 4) == 0 && count != 0) {
 		d2_CursorStateId = 0xe;
 	}
-	else if (*(int*) (*(int*) &d2_HoveredSceneObject + 0x220) == 2 && count != 0) {
+	else if (((SCENE_OBJECT_VIEW*) *(int*) &d2_HoveredSceneObject)->scene_kind == 2 && count != 0) {
 		if ((gm_GetEntityControlMask(
 				 *cut_ActivePlayerEntity,
 				 *(int*) (*(int*) &d2_HoveredSceneObject + HOVER_ENTITY_OFF)
