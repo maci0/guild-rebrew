@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 /* ADDRESS: GOLD 0x004cd2f0 */
 /* ADDRESS: GOLDTL 0x004cde70 */

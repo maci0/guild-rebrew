@@ -1,5 +1,3 @@
-
-
 extern char str_FTInitMainOutro[];
 extern char str_TUTORIAL_MAIN_OUTRO[];
 
