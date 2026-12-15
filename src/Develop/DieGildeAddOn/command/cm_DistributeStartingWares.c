@@ -17,9 +17,9 @@ unsigned int ls_ID2Ptr(void);
 int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void cm_RequestMoveCredits(int, int, char, int);
-Figure* cm_GetCommandResult(int);
+int cm_GetCommandResult(int);
 
-int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, char*);
 
 /* ADDRESS: GOLD 0x0050e330 */
 /* ADDRESS: GOLDTL 0x00511900 */
@@ -78,7 +78,7 @@ void cm_DistributeStartingWares(int count, int size, int* faces)
 	}
 	cm_BeginCommandSync();
 	for (i = 0; i < count; i++) {
-		p = cm_GetCommandResult(ids[i]);
+		p = (Figure*) cm_GetCommandResult(ids[i]);
 		if (cm_StartingBonusChoices[i] != 2) {
 			cm_BeginPacketFieldDelta((char*) p, p->id);
 			for (j = 0; j < 5; j++) {

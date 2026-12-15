@@ -11,7 +11,7 @@ struct BUILDING_SLOT_LIMITS {
 /* SIZE 0x8 */
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_LookupEntityRecordById(int);
-void gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
+int gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT ((unsigned char*) g_entity_type_table)
