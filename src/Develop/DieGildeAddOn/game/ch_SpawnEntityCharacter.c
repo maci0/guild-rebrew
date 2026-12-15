@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int, int, int, int*);
@@ -21,8 +21,8 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 	float opt[4];
 	int* rot;
 	int* pos;
-	int v5;
-	char* v6;
+	int dummy_or_head_set;
+	char* character_asset_name;
 
 	savedContext = d3_CurrentContextIndex;
 	found = 0;
@@ -43,23 +43,24 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 	}
 	d3_SelectSceneContext(sceneCtx, 1);
 	if (dummyName != 0) {
-		v5 = d3_FindSceneObject(parentObj, 0x100, 0, dummyName);
-		if (v5 != 0) {
+		dummy_or_head_set = d3_FindSceneObject(parentObj, 0x100, 0, dummyName);
+		if (dummy_or_head_set != 0) {
 			found = 1;
 		}
 	}
 	if (found || pos != 0 || rot != 0) {
 		if (found) {
-			d3_TransformPoint((char*) v5, (char*) v5 + 0x4c, (int*) opt);
-		} else {
+			d3_TransformPoint((char*) dummy_or_head_set, (char*) dummy_or_head_set + 0x4c, (int*) opt);
+		}
+		else {
 			*(int*) &opt[0] = pos[0];
 			*(int*) &opt[1] = pos[1];
 			*(int*) &opt[2] = pos[2];
 		}
-		v5 = gm_SelectEntityHeadSet(*(unsigned short*) entity);
-		if (v5 != 0) {
-			v6 = (char*) (v5 + 4);
-			*(char**) (entity + 0x184) = ch_CreateAtPosition(v6, opt);
+		dummy_or_head_set = gm_SelectEntityHeadSet(*(unsigned short*) entity);
+		if (dummy_or_head_set != 0) {
+			character_asset_name = (char*) (dummy_or_head_set + 4);
+			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);
 			if (*(char**) (entity + 0x184) != 0) {
 				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), str_sp_fmt_i, *(int*) (entity + 4));
 				*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x204) = entity;
@@ -67,7 +68,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 				if (rotPtr != 0) {
 					d3_SetObjectRotation(*(char**) (*(char**) (entity + 0x184) + 0x34), rotPtr);
 				}
-				strcpy(entity + 0x1f4, v6);
+				strcpy(entity + 0x1f4, character_asset_name);
 				d3_UpdateEntityTextureVariant(entity);
 				ch_AssignHeadIcon(entity);
 			}

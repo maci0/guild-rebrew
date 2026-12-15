@@ -1,5 +1,5 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3sm_map_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char ch_WalkPathCells[];
 extern char str_ch_t_waypoints[];
 #include <string.h>
@@ -9,8 +9,8 @@ extern int d3_ReleaseAnim();
 extern int d3_FindAnimByName();
 extern int d3_RemoveObjectAnim();
 extern int d3_GetContextIndex();
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 #ifdef REBREW_GOLD
 #define VA_6B5C38 0x631068
@@ -52,11 +52,11 @@ typedef struct {
 unsigned int ch_BuildWalkPath(int rec, int gridContext)
 {
 	char buf[0x60];
-	int v14;
-	int v15;
+	int start_row;
+	int start_column;
 	int obj;
 	int r;
-	void (* fn)(int);
+	void (*fn)(int);
 
 	obj = *(int*) (rec + 0x14);
 	if (*(int*) (obj + 0x7c) != 0) {
@@ -84,13 +84,20 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
-		if (*(unsigned char*) (rec + 0x160) & 8)
+		if (*(unsigned char*) (rec + 0x160) & 8) {
 			*(int*) (rec + 0x110) = ch_FindCharacterByName(rec + 0x114);
-		r = d3sm_3D2SuperMap(gridContext, *(int*) (*(int*) (rec + 0x14) + 0x34) + 0x4c,
-		    &v15, &v14, &cell.flags);
+		}
+		r = d3sm_3D2SuperMap(
+			gridContext,
+			*(int*) (*(int*) (rec + 0x14) + 0x34) + 0x4c,
+			&start_column,
+			&start_row,
+			&cell.flags
+		);
 		if (r == 0) {
-			if (ch_SceneDebugSwitch != 0)
+			if (ch_SceneDebugSwitch != 0) {
 				*(unsigned char*) (*(int*) (rec + 0x14) + 0x8c) |= 8;
+			}
 			if (*(int*) (rec + 0xf4) != 0) {
 				m_FreeTracked((void*) *(int*) (rec + 0xf4));
 				*(int*) (rec + 0xf4) = 0;
@@ -98,54 +105,88 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
-		if (v15 < 1) {
-			v15 = 1;
+		if (start_column < 1) {
+			start_column = 1;
 		}
 		else {
-			if (v15 > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2)
-				v15 = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
+			if (start_column > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2) {
+				start_column = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
+			}
 		}
-		if (v14 < 1) {
-			v14 = 1;
+		if (start_row < 1) {
+			start_row = 1;
 		}
 		else {
-			if (v14 > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2)
-				v14 = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
+			if (start_row > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2) {
+				start_row = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
+			}
 		}
-		if (*(unsigned char*) (obj + 4) & 4)
+		if (*(unsigned char*) (obj + 4) & 4) {
 			*(unsigned int*) (rec + 0x160) &= 0xffffffef;
-		if (*(unsigned int*) (rec + 0x160) & 0x10)
-			ch_FindWalkableCell(gridContext, *(int*) (obj + 0x34) + 0x4c, rec + 0x144, cell.x, cell.z,
-			    &cell.z, &cell.x, 8, *(unsigned int*) (rec + 0x160));
-		else
-			ch_FindWalkableCell(gridContext, *(int*) (obj + 0x34) + 0x4c,
-			    *(int*) (obj + 0x34) + 0x4c, cell.x, cell.z,
-			    &cell.z, &cell.x, 8, *(unsigned int*) (rec + 0x160));
+		}
+		if (*(unsigned int*) (rec + 0x160) & 0x10) {
+			ch_FindWalkableCell(
+				(char*) gridContext,
+				(float*) (*(int*) (obj + 0x34) + 0x4c),
+				(float*) (rec + 0x144),
+				cell.x,
+				cell.z,
+				&cell.z,
+				&cell.x,
+				8,
+				*(unsigned int*) (rec + 0x160)
+			);
+		}
+		else {
+			ch_FindWalkableCell(
+				(char*) gridContext,
+				(float*) (*(int*) (obj + 0x34) + 0x4c),
+				(float*) (*(int*) (obj + 0x34) + 0x4c),
+				cell.x,
+				cell.z,
+				&cell.z,
+				&cell.x,
+				8,
+				*(unsigned int*) (rec + 0x160)
+			);
+		}
 		ch_WalkPathState.cells = (unsigned char*) &ch_WalkPathCells;
 		ch_WalkPathState.max = 0x200;
-		if (FindPath((void*) &ch_WalkPathState, gridContext, v15, v14, cell.z, cell.x,
-		    *(unsigned char*) (obj + 0x240)) == -1) {
+		if (FindPath(
+				(void*) &ch_WalkPathState,
+				gridContext,
+				start_column,
+				start_row,
+				cell.z,
+				cell.x,
+				*(unsigned char*) (obj + 0x240)
+			) == -1) {
 			*(char*) (*(int*) (rec + 0x14) + 0x110) = 0;
-			if (ch_SceneDebugSwitch != 0)
+			if (ch_SceneDebugSwitch != 0) {
 				*(unsigned char*) (*(int*) (rec + 0x14) + 0x8c) |= 8;
+			}
 			if (*(int*) (rec + 0xf4) != 0) {
 				m_FreeTracked((void*) *(int*) (rec + 0xf4));
 				*(int*) (rec + 0xf4) = 0;
 			}
-			fn = (void (*) (int)) *(int*) (rec + 0x15c);
-			if (fn != 0)
+			fn = (void (*)(int)) * (int*) (rec + 0x15c);
+			if (fn != 0) {
 				fn(rec);
+			}
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
-		*(int*) (rec + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2,
-		    (char*) &str_ch_t_waypoints);
-		*(int*) (rec + 0xf0) = ch_DownsamplePath(obj, (void*) &ch_WalkPathState,
-		    (void*) *(int*) (rec + 0xf4), gridContext);
+		*(int*) (rec + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2, (char*) &str_ch_t_waypoints);
+		*(int*) (rec + 0xf0) =
+			ch_DownsamplePath(obj, (void*) &ch_WalkPathState, (void*) *(int*) (rec + 0xf4), gridContext);
 		*(int*) (rec + 0xf8) = 0;
 		*(int*) (rec + 0xfc) = -1;
-		d3_GridPointToWorld(gridContext, *(unsigned char*) *(int*) (rec + 0xf4),
-		    ((unsigned char*) *(int*) (rec + 0xf4))[1], (float*) (rec + 0x124));
+		d3_GridPointToWorld(
+			gridContext,
+			*(unsigned char*) *(int*) (rec + 0xf4),
+			((unsigned char*) *(int*) (rec + 0xf4))[1],
+			(float*) (rec + 0x124)
+		);
 		*(float*) (rec + 0x124) = ch_WalkPathWorldOffset[0] + *(float*) (rec + 0x124);
 		*(float*) (rec + 0x128) = ch_WalkPathWorldOffset[1] + *(float*) (rec + 0x128);
 		*(float*) (rec + 0x12c) = ch_WalkPathWorldOffset[2] + *(float*) (rec + 0x12c);
@@ -161,8 +202,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 			*(float*) (rec + 0x128) = ch_WalkPathWorldOffset[1] + *(float*) (rec + 0x128);
 			*(float*) (rec + 0x12c) = ch_WalkPathWorldOffset[2] + *(float*) (rec + 0x12c);
 			if (*(unsigned char*) (rec + 0x160) & 0x10) {
-				if (CompareVector3WithinTolerance((void*) (rec + 0x134), (void*) (rec + 0x144),
-					0x41f00000) == 0) {
+				if (CompareVector3WithinTolerance((void*) (rec + 0x134), (void*) (rec + 0x144), 0x41f00000) == 0) {
 					*(int*) (rec + 0x144) = *(int*) (rec + 0x134);
 					*(int*) (rec + 0x148) = *(int*) (rec + 0x138);
 					*(int*) (rec + 0x14c) = *(int*) (rec + 0x13c);

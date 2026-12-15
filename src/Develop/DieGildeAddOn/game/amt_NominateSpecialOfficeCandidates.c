@@ -1,7 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 extern unsigned char g_entity_base[];
 extern const int amt_SpecialOfficeFlagMasks[3];
 
@@ -45,9 +46,9 @@ void amt_NominateSpecialOfficeCandidates(void)
 	char text[0x100];
 	int idx;
 	int requiredMask;
-	int v4;
+	int office_id;
 	int excludedMask;
-	int v6;
+	int nomination_flag_mask;
 	int count;
 	int i;
 	int pos;
@@ -65,12 +66,12 @@ void amt_NominateSpecialOfficeCandidates(void)
 		return;
 	}
 	requiredMask = *(int*) (idx * 4 + ADDR_664E18);
-	v4 = *(int*) (idx * 4 + ADDR_664E0C);
+	office_id = *(int*) (idx * 4 + ADDR_664E0C);
 	excludedMask = *(int*) (idx * 4 + ADDR_664E24);
 	idx--;
-	v6 = amt_SpecialOfficeFlagMasks[idx];
+	nomination_flag_mask = amt_SpecialOfficeFlagMasks[idx];
 	amt_SendSpecialOfficeSlot(idx);
-	obj = amt_GetOfficeOverlord(v4);
+	obj = amt_GetOfficeOverlord(office_id);
 	if (obj == 0) {
 		return;
 	}
@@ -80,9 +81,8 @@ void amt_NominateSpecialOfficeCandidates(void)
 	do {
 		rec = (ENTITY_RECORD*) (p - 2);
 		if (!(excludedMask & *(int*) (p + 0x1ca)) && (requiredMask & *(int*) (p + 0x1ca)) &&
-		    *(unsigned char*) (p + 0xb) >= 7 &&
-		    (*p == 6 || *p == 7 || *p == 5 || *p == 4 || *p == 3 || *p == 2)) {
-			f = amt_ScoreOfficeCandidate((unsigned char*) rec, (unsigned short*) obj, v4, 0);
+			*(unsigned char*) (p + 0xb) >= 7 && (*p == 6 || *p == 7 || *p == 5 || *p == 4 || *p == 3 || *p == 2)) {
+			f = amt_ScoreOfficeCandidate((unsigned char*) rec, (unsigned short*) obj, office_id, 0);
 			for (pos = 4; pos != 0; pos--) {
 				if (!(f > hits[pos - 1].f)) {
 					break;
@@ -106,9 +106,9 @@ void amt_NominateSpecialOfficeCandidates(void)
 		if (hits[i].p == 0) {
 			return;
 		}
-		cm_RequestChangeBits(hits[i].p->entity_id, 0x1cc, 4, v6, 0);
+		cm_RequestChangeBits(hits[i].p->entity_id, 0x1cc, 4, nomination_flag_mask, 0);
 		if ((char) hits[i].p->entity_state == 6 || (char) hits[i].p->entity_state == 7) {
-			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + v4);
+			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + office_id);
 			he_PostEntityMessage(hits[i].p->entity_id, -1, text, 0, 0x5fd, "_NACHRICHTEN_NEU_14");
 		}
 	}
