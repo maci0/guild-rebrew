@@ -485,6 +485,10 @@ def test_existing_anonymous_typedef_layout(tmp_path: Path) -> None:
 @requires_clang
 def test_dry_run_writes_nothing_and_apply_is_idempotent(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
+    with cfg.open("a", encoding="utf-8") as stream:
+        stream.write(
+            '\n[records.ent.byte_span_names]\n"0x8" = "record_label"\n"0x29" = "trailer_bytes"\n'
+        )
     src = root / "src/Develop/game/sample.c"
     original = (
         "extern char g_EntTable[];\n"
@@ -530,6 +534,8 @@ def test_dry_run_writes_nothing_and_apply_is_idempotent(tmp_path: Path) -> None:
     assert "#pragma pack(push, 1)" in header_v1
     assert "unsigned short entity_index; /* +0x000 */" in header_v1
     assert "int entity_id; /* +0x004 */" in header_v1
+    assert "unsigned char record_label[0x8]; /* +0x008 */" in header_v1
+    assert "unsigned char trailer_bytes[0x7]; /* +0x029 */" in header_v1
     assert "unsigned short f_27; /* +0x027 */" in header_v1
     assert "union { /* +0x010 */" in header_v1
     assert "char *p;" in header_v1

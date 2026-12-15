@@ -1267,6 +1267,10 @@ seed_params = [
 "0x9c" = "grid_size"
 "0xa0" = "water_records"
 
+[records.d3_floor_spec.byte_span_names]
+"0x0" = "height_map_basename"
+"0x48" = "texture_map_basename"
+
 [records.d3_mesh]
 seed_locals = ["d3_LoadFastChunk:chunk"]
 struct_name = "D3_MESH"
@@ -1863,6 +1867,11 @@ seed_locals = ["d2_ReadBmp24Pixels:hdr"]
 "0x10" = "compression"
 "0x20" = "colors_used"
 
+[records.d2_bmp_info_header.byte_span_names]
+"0x0" = "header_size_bytes"
+"0x14" = "image_size_and_resolution_bytes"
+"0x24" = "important_colors_bytes"
+
 [records.cm_cutscene_header]
 struct_name = "CM_CUTSCENE_HEADER"
 header = "src/Develop/DieGildeAddOn/command/cm_cutscene_header.h"
@@ -2122,8 +2131,21 @@ function = "vfs_fgets"
 param_index = 2
 
 [records.vfs_stream_record.field_names]
+"0x100" = "source_cursor_or_handle"
+"0x104" = "input_remaining"
+"0x108" = "input_consumed"
+"0x10c" = "output_cursor"
+"0x110" = "output_remaining"
+"0x114" = "output_written"
+"0x120" = "zlib_allocator"
+"0x124" = "zlib_deallocator"
 "0x138" = "running_crc32"
 "0x13c" = "mode_flags"
+
+[records.vfs_stream_record.byte_span_names]
+"0x0" = "stream_label"
+"0x118" = "zlib_message_and_state_bytes"
+"0x128" = "zlib_opaque_and_status_bytes"
 
 [records.d3sm_map_record]
 struct_name = "D3SM_MAP_RECORD"

@@ -5,15 +5,15 @@
 #pragma pack(push, 1)
 /* SIZE 0x28 */
 typedef struct D2_BMP_INFO_HEADER {
-	unsigned char pad_0[0x4];      /* +0x000 */
-	int width;                     /* +0x004 */
-	int height;                    /* +0x008 */
-	unsigned short planes;         /* +0x00c */
-	unsigned short bits_per_pixel; /* +0x00e */
-	int compression;               /* +0x010 */
-	unsigned char pad_14[0xc];     /* +0x014 */
-	int colors_used;               /* +0x020 */
-	unsigned char pad_24[0x4];     /* +0x024 */
+	unsigned char header_size_bytes[0x4];               /* +0x000 */
+	int width;                                          /* +0x004 */
+	int height;                                         /* +0x008 */
+	unsigned short planes;                              /* +0x00c */
+	unsigned short bits_per_pixel;                      /* +0x00e */
+	int compression;                                    /* +0x010 */
+	unsigned char image_size_and_resolution_bytes[0xc]; /* +0x014 */
+	int colors_used;                                    /* +0x020 */
+	unsigned char important_colors_bytes[0x4];          /* +0x024 */
 } D2_BMP_INFO_HEADER;
 #pragma pack(pop)
 

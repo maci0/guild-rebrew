@@ -5,33 +5,33 @@
 #pragma pack(push, 1)
 /* SIZE 0x140 */
 typedef struct VFS_STREAM_RECORD {
-	unsigned char pad_0[0x100]; /* +0x000 */
-	union {                     /* +0x100 */
+	unsigned char stream_label[0x100]; /* +0x000 */
+	union {                            /* +0x100 */
 		char* p;
 		unsigned char* up;
 		void* vp;
-	} f_100;
-	unsigned int f_104; /* +0x104 */
-	union {             /* +0x108 */
+	} source_cursor_or_handle;
+	unsigned int input_remaining; /* +0x104 */
+	union {                       /* +0x108 */
 		long l32;
 		int s32;
-	} f_108;
+	} input_consumed;
 	union { /* +0x10c */
 		int s32;
 		unsigned char* up;
-	} f_10c;
+	} output_cursor;
 	union { /* +0x110 */
 		int s32;
 		unsigned int u32;
-	} f_110;
-	int f_114;                   /* +0x114 */
-	unsigned char pad_118[0x8];  /* +0x118 */
-	int f_120;                   /* +0x120 */
-	int f_124;                   /* +0x124 */
-	unsigned char pad_128[0x10]; /* +0x128 */
-	int running_crc32;           /* +0x138 */
-	unsigned char mode_flags;    /* +0x13c */
-	unsigned char pad_13d[0x3];  /* +0x13d */
+	} output_remaining;
+	int output_written;                               /* +0x114 */
+	unsigned char zlib_message_and_state_bytes[0x8];  /* +0x118 */
+	int zlib_allocator;                               /* +0x120 */
+	int zlib_deallocator;                             /* +0x124 */
+	unsigned char zlib_opaque_and_status_bytes[0x10]; /* +0x128 */
+	int running_crc32;                                /* +0x138 */
+	unsigned char mode_flags;                         /* +0x13c */
+	unsigned char pad_13d[0x3];                       /* +0x13d */
 } VFS_STREAM_RECORD;
 #pragma pack(pop)
 

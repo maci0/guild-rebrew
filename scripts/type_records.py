@@ -148,6 +148,7 @@ class RecordSpec:
     field_records: dict[int, str]
     name_sources: tuple[NameSourceSpec, ...]
     field_names: dict[int, str] = field(default_factory=dict)
+    byte_span_names: dict[int, str] = field(default_factory=dict)
     seed_params: tuple[tuple[str, int], ...] = ()
     skip_files: tuple[str, ...] = ()
     targets: tuple[str, ...] = ()
@@ -234,6 +235,9 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
         )
         field_records = {int(str(k), 0): str(v) for k, v in table.get("field_records", {}).items()}
         field_names = {int(str(k), 0): str(v) for k, v in table.get("field_names", {}).items()}
+        byte_span_names = {
+            int(str(k), 0): str(v) for k, v in table.get("byte_span_names", {}).items()
+        }
         name_sources = tuple(
             NameSourceSpec(
                 header=ns.get("header"),
@@ -264,6 +268,7 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
             field_records=field_records,
             name_sources=name_sources,
             field_names=field_names,
+            byte_span_names=byte_span_names,
             seed_params=tuple(seed_params_list),
             skip_files=tuple(str(x) for x in table.get("skip_files", [])),
             targets=tuple(str(x) for x in table.get("targets", [])),
@@ -571,13 +576,14 @@ def harvest_field_names(spec: RecordSpec, root: Path) -> dict[int, tuple[str, bo
                     ):
                         if fname and off_int not in names and not PLACEHOLDER_FIELD_RE.match(fname):
                             names[off_int] = (fname, is_arr)
-    for offset, field_name in spec.field_names.items():
+    for offset, field_name in (*spec.field_names.items(), *spec.byte_span_names.items()):
         if offset < 0 or offset >= spec.stride:
             message = f"{spec.record_id}: field offset {offset:#x} outside stride {spec.stride:#x}"
             raise ValueError(message)
         if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field_name) is None:
             message = f"{spec.record_id}: invalid C field name {field_name!r}"
             raise ValueError(message)
+    for offset, field_name in spec.field_names.items():
         names[offset] = (field_name, False)
     return names
 
@@ -593,6 +599,8 @@ def harvest_accesses_from_existing_header(
     struct_name: str,
     root: Path,
     defines: tuple[str, ...] = ("-DREBREW_GOLDTL",),
+    *,
+    byte_span_names: dict[int, str] | None = None,
 ) -> dict[int, set[str]]:
     """Read back (offset -> set of C types) from an already-generated packed struct header."""
     accesses: dict[int, set[str]] = defaultdict(set)
@@ -637,8 +645,14 @@ def harvest_accesses_from_existing_header(
                 cnt = int(arr_m.group(2))
                 elem_sz = PORTABLE_TYPES[elem_t][0] if elem_t in PORTABLE_TYPES else 1
                 sz = elem_sz * cnt
-                if not fname.startswith("pad_") and elem_t in PORTABLE_TYPES and elem_sz == 1:
-                    cur_base = base_off if is_union else base_off + off
+                cur_base = base_off if is_union else base_off + off
+                named_span = byte_span_names is not None and byte_span_names.get(cur_base) == fname
+                if (
+                    not named_span
+                    and not fname.startswith("pad_")
+                    and elem_t in PORTABLE_TYPES
+                    and elem_sz == 1
+                ):
                     for delta in range(cnt):
                         accesses[cur_base + delta].add(elem_t)
             else:
@@ -901,15 +915,18 @@ def build_struct_layout(
     access_map: dict[tuple[int, str], str] = {}
     used_field_names: set[str] = set()
 
-    def pick_field_name(off: int, is_multi_offset: bool) -> str:
-        candidate = f"f_{off:x}"
-        if off in harvested_names:
+    def pick_field_name(off: int, is_multi_offset: bool, *, byte_span: bool = False) -> str:
+        fallback = f"pad_{off:x}" if byte_span else f"f_{off:x}"
+        candidate = fallback
+        if byte_span:
+            candidate = spec.byte_span_names.get(off, fallback)
+        elif off in harvested_names:
             hname, is_arr = harvested_names[off]
             # Avoid naming a scalar field after an array when following offsets are separate scalars
             if not (is_arr and not is_multi_offset):
                 candidate = hname
         if candidate in used_field_names:
-            candidate = f"f_{off:x}"
+            candidate = fallback
         used_field_names.add(candidate)
         return candidate
 
@@ -930,7 +947,8 @@ def build_struct_layout(
     for comp_start, comp_end, items in components:
         if comp_start > cursor:
             gap = comp_start - cursor
-            lines.append(f"    unsigned char pad_{cursor:x}[0x{gap:x}]; /* +0x{cursor:03x} */")
+            fname = pick_field_name(cursor, is_multi_offset=True, byte_span=True)
+            lines.append(f"    unsigned char {fname}[0x{gap:x}]; /* +0x{cursor:03x} */")
             cursor = comp_start
 
         span = comp_end - comp_start
@@ -1002,7 +1020,8 @@ def build_struct_layout(
 
     if cursor < spec.stride:
         tail = spec.stride - cursor
-        lines.append(f"    unsigned char pad_{cursor:x}[0x{tail:x}]; /* +0x{cursor:03x} */")
+        fname = pick_field_name(cursor, is_multi_offset=True, byte_span=True)
+        lines.append(f"    unsigned char {fname}[0x{tail:x}]; /* +0x{cursor:03x} */")
 
     lines.append(f"}} {spec.struct_name};")
     lines.append("#pragma pack(pop)")
@@ -3704,7 +3723,7 @@ def run_tool(
         locked_scalar_spans: list[tuple[int, int]] = []
         if hpath.is_file():
             existing = harvest_accesses_from_existing_header(
-                hpath, spec.struct_name, root, defines=t_defs
+                hpath, spec.struct_name, root, defines=t_defs, byte_span_names=spec.byte_span_names
             )
             # Identify single-type scalar fields so expanding the header never turns a scalar into a union
             for off, tset in existing.items():
@@ -3736,7 +3755,8 @@ def run_tool(
         )
         existing_text = hpath.read_text(encoding="latin-1") if hpath.is_file() else ""
         names_changed = (
-            bool(spec.field_names) and existing_text.split() != layout.header_text.split()
+            bool(spec.field_names or spec.byte_span_names)
+            and existing_text.split() != layout.header_text.split()
         )
         if (
             not hpath.is_file() or has_new_accepted_access or names_changed

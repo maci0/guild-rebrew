@@ -159,8 +159,8 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 
 	floor_patch = (int*) m_alloc(0x8038, str_d3_fl_Floor);
 	raw = (char*) floor_patch;
-	strcpy(raw + 0x7da4, (char*) floorSpec);
-	name = ((char*) floorSpec) + 0x48;
+	strcpy(raw + 0x7da4, (char*) floorSpec->height_map_basename);
+	name = (char*) floorSpec->texture_map_basename;
 	strcpy(raw + 0x7de4, name);
 	*(unsigned char*) (raw + 0x8037) =
 		(*(unsigned char*) (raw + 0x8037) ^ *(unsigned char*) FLOOR_PATCH_VALUE(0x6b8305, 0x661625)) & 0xf ^
@@ -185,7 +185,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 				prefix[j] = path[j];
 			} while (path[j++]);
 		}
-		strcat(path, (char*) floorSpec);
+		strcat(path, (char*) floorSpec->height_map_basename);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*floor_patch = width;
@@ -214,7 +214,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 					path[j] = prefix[j];
 				} while (prefix[j++]);
 			}
-			strcat(path, (char*) floorSpec);
+			strcat(path, (char*) floorSpec->height_map_basename);
 			strcat(path, "_w.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
 				dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Water_height);
