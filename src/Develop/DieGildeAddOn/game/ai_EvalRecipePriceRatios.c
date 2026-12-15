@@ -19,55 +19,57 @@ typedef struct Calc {
 } Calc;
 /* SIZE 0xb4 */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 float gm_GetSeasonPrice(int id, unsigned char a);
 float eval_ObjektPreis2Credits(int id, int k);
 
 /* ADDRESS: GOLDDE 0x00492af0 */
-int ai_EvalRecipePriceRatios(Calc* p)
+int ai_EvalRecipePriceRatios(Calc* price_calculation)
 {
-	int i;
-	int k;
-	int n;
-	float sum;
+	int recipe_index;
+	int goods_index;
+	int goods_count;
+	float ratio_sum;
 
-	for (i = 0; i < 0x25; i++) {
-		if (((Recipe*)gm_RecipeTable)[i].id == p->id) {
+	for (recipe_index = 0; recipe_index < 0x25; recipe_index++) {
+		if (((Recipe*) gm_RecipeTable)[recipe_index].id == price_calculation->id) {
 			break;
 		}
 	}
-	if (i >= 0x25) {
+	if (recipe_index >= 0x25) {
 		return 0;
 	}
-	n = 0;
-	for (k = 0; k < 10; k++) {
-		if (((Recipe*)gm_RecipeTable)[i].goods[k] != 0) {
-			p->goods[n] = ((Recipe*)gm_RecipeTable)[i].goods[k];
-			n++;
+	goods_count = 0;
+	for (goods_index = 0; goods_index < 10; goods_index++) {
+		if (((Recipe*) gm_RecipeTable)[recipe_index].goods[goods_index] != 0) {
+			price_calculation->goods[goods_count] = ((Recipe*) gm_RecipeTable)[recipe_index].goods[goods_index];
+			goods_count++;
 		}
 	}
-	p->count = n;
-	if (n == 0) {
+	price_calculation->count = goods_count;
+	if (goods_count == 0) {
 		return 0;
 	}
-	p->best = 0;
-	p->worst = 0;
-	sum = 0;
-	for (k = 0; k < p->count; k++) {
-		p->price[k] = gm_GetSeasonPrice(p->goods[k], (*(char*)&gm_ActiveTownIndex));
-		p->need[k] = eval_ObjektPreis2Credits(p->goods[k], 100);
-		p->ratio[k] = (float) p->price[k] / p->need[k];
-		sum += p->ratio[k];
-		if (p->ratio[k] > p->ratio[p->best]) {
-			p->best = k;
+	price_calculation->best = 0;
+	price_calculation->worst = 0;
+	ratio_sum = 0;
+	for (goods_index = 0; goods_index < price_calculation->count; goods_index++) {
+		price_calculation->price[goods_index] =
+			gm_GetSeasonPrice(price_calculation->goods[goods_index], (*(char*) &gm_ActiveTownIndex));
+		price_calculation->need[goods_index] = eval_ObjektPreis2Credits(price_calculation->goods[goods_index], 100);
+		price_calculation->ratio[goods_index] =
+			(float) price_calculation->price[goods_index] / price_calculation->need[goods_index];
+		ratio_sum += price_calculation->ratio[goods_index];
+		if (price_calculation->ratio[goods_index] > price_calculation->ratio[price_calculation->best]) {
+			price_calculation->best = goods_index;
 		}
-		if (p->ratio[k] < p->ratio[p->worst]) {
-			p->worst = k;
+		if (price_calculation->ratio[goods_index] < price_calculation->ratio[price_calculation->worst]) {
+			price_calculation->worst = goods_index;
 		}
 	}
-	p->avg = sum / p->count;
+	price_calculation->avg = ratio_sum / price_calculation->count;
 	return 1;
 }

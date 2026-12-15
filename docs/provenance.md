@@ -40984,3 +40984,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name the animation slot reference count, frame count, frame index and rate flags from frame loading and period lookup. All three client measurements match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name VFS chunk and extension-filter locals from stream reads, seek distances and directory traversal. All bound Rebrew measurements match baseline. Both English clients link and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name AI recipe pricing and ingredient planning locals from recipe lookup, supplier selection and purchase limits. All bound Rebrew measurements match baseline. Both English clients link, both server DLLs match their originals, strict lint and 280 tests pass, and checkpoint matches baseline. Naming scope approved by the repository owner.
