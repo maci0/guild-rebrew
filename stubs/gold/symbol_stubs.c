@@ -5577,10 +5577,6 @@ void __cdecl fcn_00521180(char* buf, int a)
 {
 }
 
-void __cdecl fcn_005c1650(void)
-{
-}
-
 void __cdecl fcn_005d3c00(int a, int b, void* c, void* d, char* e, int f)
 {
 }
