@@ -208,7 +208,7 @@ int gm_MarketDefaults[2720] = {
 /* Building default objects (gm_AllocBuildingDefaults, spiel5.c).  The only
  * struct object here, so it also gives this TU's .data the 8-byte
  * alignment the reference shows (four zero bytes at 0x1002dd44). */
-BuildingDefaults g_building_defaults[37] = {
+BuildingDefaults gm_DefaultBuildingItems[37] = {
 	{0x29, {0, 0, 0x1d4, 0x155, 0x156, 0, 0, 0, 0, 0}},
 	{0x2a, {0, 0, 0x1d4, 0x155, 0x156, 0x158, 0x157, 0, 0, 0}},
 	{0x2b, {0, 0, 0x1d4, 0, 0x155, 0x156, 0x158, 0x157, 0x159, 0x15a}},

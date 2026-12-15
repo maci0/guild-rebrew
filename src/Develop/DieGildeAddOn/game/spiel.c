@@ -2972,32 +2972,32 @@ cleanup_loop:
 
 void gm_AllocBuildingDefaults(unsigned char* building)
 {
-	void* query_result;
-	int inner_count;
-	unsigned short* item_ptr;
-	unsigned char* table_ptr;
+	void* storage_container;
+	int items_left;
+	unsigned short* id_cursor;
+	unsigned char* default_ids;
 
-	table_ptr = (unsigned char*) g_building_defaults[0].object_ids;
+	default_ids = (unsigned char*) gm_DefaultBuildingItems[0].object_ids;
 	do {
-		if (*building == *(table_ptr - 1)) {
-			query_result = gm_ff_Objekt(*(int*) (building + 0x5d), 2, 6, 0, 0xff);
-			if (query_result != (void*) 0) {
+		if (*building == *(default_ids - 1)) {
+			storage_container = gm_ff_Objekt(*(int*) (building + 0x5d), 2, 6, 0, 0xff);
+			if (storage_container != (void*) 0) {
 				goto do_inner;
 			}
-			query_result = gm_AllocObjekt(*(int*) (building + 1), 0xff, 1);
-			if (query_result != (void*) 0) {
+			storage_container = gm_AllocObjekt(*(int*) (building + 1), 0xff, 1);
+			if (storage_container != (void*) 0) {
 			do_inner:
-				inner_count = 10;
-				item_ptr = (unsigned short*) table_ptr;
+				items_left = 10;
+				id_cursor = (unsigned short*) default_ids;
 				do {
-					if (*item_ptr != 0 &&
-						gm_ff_Objekt(*(int*) ((int) query_result + 0x14), 1, 0, (unsigned int) *item_ptr) ==
+					if (*id_cursor != 0 &&
+						gm_ff_Objekt(*(int*) ((int) storage_container + 0x14), 1, 0, (unsigned int) *id_cursor) ==
 							(void*) 0) {
-						gm_AllocObjekt(*(int*) ((int) query_result + 2), (unsigned int) *item_ptr, 2);
+						gm_AllocObjekt(*(int*) ((int) storage_container + 2), (unsigned int) *id_cursor, 2);
 					}
-					item_ptr = item_ptr + 1;
-					inner_count = inner_count - 1;
-				} while (inner_count != 0);
+					id_cursor = id_cursor + 1;
+					items_left = items_left - 1;
+				} while (items_left != 0);
 			}
 			else {
 				LogMessageInternal(
@@ -3008,8 +3008,8 @@ void gm_AllocBuildingDefaults(unsigned char* building)
 				);
 			}
 		}
-		table_ptr = table_ptr + 0x15;
-	} while ((int) table_ptr < (int) ((char*) g_building_defaults + 0x30a));
+		default_ids = default_ids + 0x15;
+	} while ((int) default_ids < (int) ((char*) gm_DefaultBuildingItems + 0x30a));
 }
 
 /* Sets worker limits for a building based on its type and

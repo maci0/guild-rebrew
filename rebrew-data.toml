@@ -16729,23 +16729,22 @@ writer = "verify"
 
 ["SERVER.0x10030860"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_building_defaults"
+name = "gm_DefaultBuildingItems"
 kind = "DATA"
 type = "BuildingDefaults[37]"
 size = 777
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T08:37:07+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030860".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "c84b2f1ff1ebb5b30e1e53a0f22c188fd452e2b603d517228bb0072ba4fcc588"
 definition_hash = "a651d032333d15d67d6e4615544f0cbaf97e9aaf8e5d44549404e5fb5e767637"
+input_hash = "c84b2f1ff1ebb5b30e1e53a0f22c188fd452e2b603d517228bb0072ba4fcc588"
 built_va = "0x10030860"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10030b69"]
 file = "src/crt_region/section_spans.c"
@@ -113107,26 +113106,25 @@ placement_method = "link-symbol"
 writer = "verify"
 ["SERVERDE.0x1002d9b8"]
 storage_kind = "object"
-link_symbol = "_g_building_defaults"
+link_symbol = "_gm_DefaultBuildingItems"
 type = "BuildingDefaults[37]"
-name = "g_building_defaults"
+name = "gm_DefaultBuildingItems"
 size = 777
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_building_defaults, 777 B). Referenced by 2 German reloc(s) (first 0x10015aba)."
-updated_by = "data"
-updated_at = "2026-12-05T06:26:52+00:00"
+note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _gm_DefaultBuildingItems, 777 B). Referenced by 2 German reloc(s) (first 0x10015aba)."
+updated_by = "verify"
+updated_at = "2026-12-15T08:37:07+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002d9b8".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "4f8848f2dd8daee00ad490f1738b216238a81dd0bcd3999abbbe311089045977"
-definition_hash = "455fcdda8d747117f2adf430f99faa5e9fa35ad9dac87bf8897ed35ce3f584e9"
+definition_hash = "dddb2326d36fb3dedfc1b7ee035debef680093ca122e51a5b76ab352aa3ec631"
+input_hash = "41757ac0ab1a9f22e16c2e928f9edcf6f1004b8cf5e7eb0bd270e5a567491456"
 built_va = "0x1002d9b8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:04:15+00:00"
+writer = "verify"
 ["SERVERDE.0x1002abd8"]
 storage_kind = "object"
 link_symbol = "_plt_PairTable"
@@ -124951,9 +124949,9 @@ name = "pad_data_1002dcc1"
 size = 3
 section = ".data"
 kind = "DATA"
-note = "Evidenced 3-byte zero alignment pad between g_building_defaults and gm_NextEntityId (0x1002dcc4)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+note = "Evidenced 3-byte zero alignment pad between gm_DefaultBuildingItems and gm_NextEntityId (0x1002dcc4)."
+updated_by = "data"
+updated_at = "2026-12-15T08:36:32+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dcc1".verification]
