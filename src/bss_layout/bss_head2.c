@@ -177,7 +177,7 @@
 #endif
 
 #if !defined(REBREW_SERVERDE)
-int m_TrackedCapacity = 0;
+int m_TrackedSlotCapacity = 0;
 int m_AllocatedBytes = 0;
 int m_AllocatedBlockCount = 0;
 int m_PeakBytes = 0;

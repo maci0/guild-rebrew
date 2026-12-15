@@ -9,7 +9,6 @@
 
 #ifndef REBREW_SERVER
 #include "memtrack.h"
-extern int m_TrackedSlotCapacity;
 extern TRACKED_MEMORY_BLOCK* m_TrackedSlotArray;
 #endif
 
@@ -483,7 +482,6 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* Client bindings refer to existing tracker storage. */
 #ifndef REBREW_SERVER
 extern struct ALLOC_GROUP_NODE m_AllocRoot;
-#define m_TrackedCapacity m_TrackedSlotCapacity
 #define g_alloc_root_name m_AllocRoot
 #endif
 #ifdef REBREW_SERVER
@@ -621,7 +619,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	 * With the volatile read in place, `g_stat2 < slots` emits the
 	 * reference's `cmp eax,edi; jge`; the earlier `g_stat2 - slots < 0`
 	 * spelling emitted `sub eax,edi; jns` (-2 linked under /O2 /Gd). */
-	slots = *(volatile int*) &m_TrackedCapacity;
+	slots = *(volatile int*) &m_TrackedSlotCapacity;
 	if (m_AllocatedBlockCount < slots) {
 		slot = (char*) m_TrackedSlotArray;
 		i = 0;
@@ -673,7 +671,6 @@ void* m_alloc(unsigned int size, const char* tag)
 }
 
 #ifndef REBREW_SERVER
-#undef m_TrackedCapacity
 #undef m_AllocationBalance
 #undef g_alloc_root_name
 #undef m_AllocatedBlockCount
@@ -702,13 +699,6 @@ void* m_alloc(unsigned int size, const char* tag)
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
 
-/* shortcut: legacy global names differ by build; remove these bindings after shared declarations are recovered. */
-#ifdef REBREW_SERVER
-#define m_TRACKED_SLOT_COUNT m_TrackedCapacity
-#else
-#define m_TRACKED_SLOT_COUNT m_TrackedSlotCapacity
-#endif
-
 /* Returns 1 when ptr is null or a tracked allocation. */
 /* ADDRESS: GOLD 0x004225e0 */
 /* ADDRESS: GOLDTL 0x0041dd90 */
@@ -724,13 +714,13 @@ int m_is_tracked(void* ptr)
 #endif
 	if (ptr != 0) {
 		entry = (char*) m_TrackedSlotArray;
-		for (i = 0; i < m_TRACKED_SLOT_COUNT; i++) {
+		for (i = 0; i < m_TrackedSlotCapacity; i++) {
 			if (*(void**) (entry + 8) == ptr) {
 				break;
 			}
 			entry += 0x10;
 		}
-		return i != m_TRACKED_SLOT_COUNT;
+		return i != m_TrackedSlotCapacity;
 	}
 	return 1;
 }
@@ -753,7 +743,7 @@ void m_FreeTracked(void* ptr)
 		return;
 	}
 	m_AllocationBalance--;
-	count = m_TrackedCapacity;
+	count = m_TrackedSlotCapacity;
 	pool = (char*) m_TrackedSlotArray;
 	for (i = 0; i < count; i++) {
 		if (*(void**) (pool + 8) == ptr) {
@@ -832,7 +822,7 @@ void m_init(int n)
 {
 	int len;
 
-	m_TrackedCapacity = n;
+	m_TrackedSlotCapacity = n;
 	m_AllocatedBytes = 0;
 	m_PeakBytes = 0;
 	m_AllocatedBlockCount = 0;
@@ -907,7 +897,6 @@ void m_init(int n)
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
 #ifndef REBREW_SERVER
 #define g_alloc_root_name m_AllocRoot
-#define m_TrackedCapacity m_TRACKED_SLOT_COUNT
 #endif
 
 /* ADDRESS: GOLD 0x00422750 */
@@ -998,7 +987,7 @@ void m_ReportGroupInfo(const char* toggle)
 					LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1cc, buf, 1);
 #endif
 					if (match != 0) {
-						for (i = 0, slot = (char*) m_TrackedSlotArray; i < m_TrackedCapacity; i++, slot += 0x10) {
+						for (i = 0, slot = (char*) m_TrackedSlotArray; i < m_TrackedSlotCapacity; i++, slot += 0x10) {
 							if (*(char**) (slot + 8) != 0 && *(struct ALLOC_GROUP_NODE**) slot == node) {
 								sprintf(
 									buf,
@@ -1034,12 +1023,10 @@ void m_ReportGroupInfo(const char* toggle)
 #undef m_AllocatedBlockCount
 #undef m_PeakBytes
 #undef g_alloc_root_name
-#undef m_TrackedCapacity
 #endif
 
 #ifndef REBREW_SERVER
 #include "Develop/Units/Error/error_message.h"
-#define m_TrackedCapacity m_TRACKED_SLOT_COUNT
 #define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLD 0x00422910 */
@@ -1076,7 +1063,7 @@ void m_ShutdownAllocator(void)
 		m_ReportGroupInfo(0);
 	}
 	i = 0;
-	if (m_TrackedCapacity <= 0) {
+	if (m_TrackedSlotCapacity <= 0) {
 		goto cleanup;
 	}
 	item = (char*) m_TrackedSlotArray + 8;
@@ -1091,13 +1078,13 @@ void m_ShutdownAllocator(void)
 		}
 		i++;
 		item += 0x10;
-	} while (i < m_TrackedCapacity);
+	} while (i < m_TrackedSlotCapacity);
 cleanup:
 	m_PeakBlockCount = 0;
 	m_AllocatedBlockCount = 0;
 	m_PeakBytes = 0;
 	m_AllocatedBytes = 0;
-	m_TrackedCapacity = 0;
+	m_TrackedSlotCapacity = 0;
 	node = (char*) m_AllocRootNext;
 	while (node != 0) {
 		next = *(char**) (node + 0x24);
@@ -1111,7 +1098,6 @@ cleanup:
 #ifndef REBREW_SERVER
 #undef m_AllocatedBlockCount
 #undef m_PeakBytes
-#undef m_TrackedCapacity
 #undef m_AllocRootNext
 #undef ReportMessage
 #endif
@@ -1504,7 +1490,7 @@ unsigned char _dpad_10028b04[92];
 #endif
 
 #if defined(REBREW_SERVERDE)
-int m_TrackedCapacity = 0;
+int m_TrackedSlotCapacity = 0;
 int m_AllocatedBytes = 0;
 int m_AllocatedBlockCount = 0;
 int m_PeakBytes = 0;

@@ -53,7 +53,7 @@ extern void* _FPinit;                     /* 0x100317D8, first init fnptr */
 extern struct rterr_entry g_rterrlist[18]; /* 0x10033EF0, _NMSG_WRITE runtime-error table (0x1001fe31) */
 /* ADDRESS: SERVER 0x10034618 */
 extern unsigned int g_log_mode_flags; /* 0x10034618 */
-extern int m_TrackedCapacity;         /* 0x10034624 */
+extern int m_TrackedSlotCapacity;     /* 0x10034624 */
 extern int m_AllocatedBytes;          /* 0x10034628 */
 extern int m_AllocatedBlockCount;     /* 0x1003462C */
 extern int m_PeakBytes;               /* 0x10034630 */

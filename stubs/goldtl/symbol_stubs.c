@@ -2621,7 +2621,6 @@ int m_AllocationBalance = 0;
 int m_PeakBlockCount = 0;
 int m_PeakBytes = 0;
 int m_ReportGroupsOnShutdown = 0;
-int m_TrackedCapacity = 0;
 void* m_TrackedSlotArray = 0;
 int m_TrackedSlotCapacity = 0;
 char main_AdvanceDialogActive = 0;
