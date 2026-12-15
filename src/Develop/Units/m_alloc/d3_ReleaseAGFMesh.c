@@ -33,7 +33,7 @@ void d3_ReleaseAGFMesh(char* e)
 	i = 0;
 	if (*(int*) (e + 0x1e4) > 0) {
 		do {
-			p = *(char**) (*(int*) (e + 0x284) + i * 4);
+			p = ((char**) ((D3_MESH*) e)->textures)[i];
 			if (p != 0) {
 				d3_ReleaseTexture(p);
 			}
@@ -42,8 +42,8 @@ void d3_ReleaseAGFMesh(char* e)
 	}
 	m_FreeTracked(*(void**) (e + 0x200));
 	*(int*) (e + 0x200) = 0;
-	m_FreeTracked(*(void**) (e + 0x284));
-	*(int*) (e + 0x284) = 0;
+	m_FreeTracked(((D3_MESH*) e)->textures);
+	((D3_MESH*) e)->textures = 0;
 	p = *(char**) (e + 0x264);
 	if (p != 0) {
 		d3_LastReleaseRefCount = (*(struct D3_MESH_COM_IFACE**) &p)->vtbl->Release((struct D3_MESH_COM_IFACE*) p);
@@ -53,10 +53,10 @@ void d3_ReleaseAGFMesh(char* e)
 	*(int*) (e + 0x27c) = 0;
 	m_FreeTracked(*(void**) (e + 0x280));
 	*(int*) (e + 0x280) = 0;
-	m_FreeTracked(*(void**) (e + 0x288));
-	*(int*) (e + 0x288) = 0;
-	m_FreeTracked(*(void**) (e + 0x28c));
-	*(int*) (e + 0x28c) = 0;
+	m_FreeTracked(((D3_MESH*) e)->faceTextureIndices);
+	((D3_MESH*) e)->faceTextureIndices = 0;
+	m_FreeTracked(((D3_MESH*) e)->faceCornerUVs);
+	((D3_MESH*) e)->faceCornerUVs = 0;
 	if ((*(unsigned char*) (e + 0x2a1) & 2) != 0) {
 		p = *(char**) (e + 0x268);
 		if (p != 0) {

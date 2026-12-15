@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern float flt_1_0;
@@ -9,8 +10,7 @@ extern float d3_ProjectionMatrix[];
 extern void d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
 extern void d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
 extern void __stdcall D3DXVec3TransformCoordDispatch(float* dst, unsigned int* src, void* ctx);
-extern void __stdcall D3DXVec3ProjectDispatch(float* dst, unsigned int* src, char* a, float* b,
-	float* c, void* ctx);
+extern void __stdcall D3DXVec3ProjectDispatch(float* dst, unsigned int* src, char* a, float* b, float* c, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00444ff0 */
 /* ADDRESS: GOLDDE 0x0043cd80 */
@@ -57,7 +57,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	{
 		int* ids;
 		int target;
-		ids = *(int**) (model + 0x284);
+		ids = (int*) ((D3_MESH*) model)->textures;
 		sp = ids;
 		target = *selectionBounds;
 		for (index = 0; index < count; index++) {
@@ -134,7 +134,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	mo = 0;
 	offo = 0;
 	for (i = 0; i < *(int*) (model + 0x4c); i++) {
-		if (*(int*) (*(int*) (model + 0x288) + i * 4) == index) {
+		if (((int*) ((D3_MESH*) model)->faceTextureIndices)[i] == index) {
 			*(char*) (selectionBounds + 0x21) = 1;
 			j = 3;
 			m = mo;
@@ -149,8 +149,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				if (px + py < bound) {
 					selectionBounds[0x19] = px;
 					selectionBounds[0x1a] = py;
-					selectionBounds[0x11] = *(int*) ((char*) *(int*) (model + 0x28c) + m);
-					selectionBounds[0x12] = *(int*) ((char*) *(int*) (model + 0x28c) + m + 4);
+					selectionBounds[0x11] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds[0x12] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
 					selectionBounds[1] = *(int*) (verts + idx * 3 + 3);
 					selectionBounds[2] = *(int*) (f + 4);
 					selectionBounds[3] = *(int*) (f + 5);
@@ -160,8 +160,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				if ((unsigned int) bound > (unsigned int) val) {
 					selectionBounds[0x1b] = px;
 					selectionBounds[0x1c] = py;
-					selectionBounds[0x13] = *(int*) ((char*) *(int*) (model + 0x28c) + m);
-					selectionBounds[0x14] = *(int*) ((char*) *(int*) (model + 0x28c) + m + 4);
+					selectionBounds[0x13] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds[0x14] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
 					selectionBounds[5] = *(int*) (verts + idx * 3 + 3);
 					selectionBounds[6] = *(int*) (f + 4);
 					selectionBounds[7] = *(int*) (f + 5);
@@ -171,8 +171,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				if ((unsigned int) bound > (unsigned int) val) {
 					selectionBounds[0x1d] = px;
 					selectionBounds[0x1e] = py;
-					selectionBounds[0x15] = *(int*) ((char*) *(int*) (model + 0x28c) + m);
-					selectionBounds[0x16] = *(int*) ((char*) *(int*) (model + 0x28c) + m + 4);
+					selectionBounds[0x15] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds[0x16] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
 					selectionBounds[9] = *(int*) (verts + idx * 3 + 3);
 					selectionBounds[10] = *(int*) (f + 4);
 					selectionBounds[0x0b] = *(int*) (f + 5);
@@ -182,8 +182,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				if ((unsigned int) bound > (unsigned int) val) {
 					selectionBounds[0x1f] = px;
 					selectionBounds[0x20] = py;
-					selectionBounds[0x17] = *(int*) ((char*) *(int*) (model + 0x28c) + m);
-					selectionBounds[0x18] = *(int*) ((char*) *(int*) (model + 0x28c) + m + 4);
+					selectionBounds[0x17] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds[0x18] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
 					selectionBounds[0x0d] = *(int*) (verts + idx * 3 + 3);
 					selectionBounds[0x0e] = *(int*) (f + 4);
 					selectionBounds[0x0f] = *(int*) (f + 5);
