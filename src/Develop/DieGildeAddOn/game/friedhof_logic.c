@@ -2073,7 +2073,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		}
 	}
 	if (*(unsigned char*) ((char*) g_slot_table + 2 + chosen * 0x21c) == 0xf) {
-		g_citizen_count--;
+		gm_ActiveCharacterCount--;
 	}
 	off = chosen * 0x21c;
 	grave = (char*) g_slot_table + off;
@@ -2118,7 +2118,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		unsigned char type;
 
 #if defined(REBREW_SERVERDE)
-		g_citizen_count++;
+		gm_ActiveCharacterCount++;
 		*(int*) (grave + 4) = gm_NextObjectId;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
@@ -2133,7 +2133,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		gm_NextObjectId++;
 #else
 #if GV_ADDON_CLIENT
-		g_citizen_count++;
+		gm_ActiveCharacterCount++;
 		*(int*) (grave + 4) = gm_NextObjectId++;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
@@ -2142,7 +2142,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 #else
 		*(int*) (grave + 0x170) = (int) entity;
 		*(int*) (grave + 0x16c) = (int) entity;
-		g_citizen_count++;
+		gm_ActiveCharacterCount++;
 		*(int*) (grave + 4) = gm_NextObjectId++;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;

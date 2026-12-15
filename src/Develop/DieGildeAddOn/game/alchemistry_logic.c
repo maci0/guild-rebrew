@@ -372,13 +372,13 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	}
 
 	if (*(char*) (g_slot_table + slot_index * 0x21c + 2) == 0xf) {
-		g_citizen_count = g_citizen_count - 1;
+		gm_ActiveCharacterCount = gm_ActiveCharacterCount - 1;
 	}
 
 	memset((void*) (g_slot_table + slot_index * 0x21c), 0, 0x21c);
 	/* The 0xffff and +4 stores go through the symbol.  Through `slot`, c2
 	 * drops the 0xffff store as overwritten by the slot-index store below
-	 * (the named g_citizen_count read between them cannot alias it).  The
+	 * (the named gm_ActiveCharacterCount read between them cannot alias it).  The
 	 * +4 store cannot be proved disjoint from it, which lifts its priority
 	 * just below the `or eax,-1`: `or eax,-1; mov word ptr [esi],0xffff` at
 	 * 0x1000bee6.  The +0x5c fill is a loop, not memset: the destination
@@ -399,11 +399,11 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	 * drops below the `mov dl,1`, as at 0x1000bf09.  Through the symbol it
 	 * outranks the `1` and issues first. */
 	{
-		int live = g_citizen_count + 1;
+		int live = gm_ActiveCharacterCount + 1;
 		int seq;
 		one = 1;
 		*(unsigned short*) slot = (unsigned short) slot_index;
-		g_citizen_count = live;
+		gm_ActiveCharacterCount = live;
 		*(int*) (slot + 0x170) = (int) dynamic;
 		*(int*) (slot + 0x16c) = (int) dynamic;
 		seq = gm_NextObjectId;

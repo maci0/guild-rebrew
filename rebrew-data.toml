@@ -18522,23 +18522,24 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035434"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_citizen_count"
+name = "gm_ActiveCharacterCount"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T10:48:16+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10035434".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "fa9c0c4968d94b40974ca70d11f82216fe613eb11befe831f4ccb527bbd95b39"
-definition_hash = "59ebcc2405e46c57810e32a185fcbe47f36e497868874e3279fcc4bc6f36124f"
+status = "EXACT"
+input_hash = "df6a3320faeb916f76d16826f321b5e33e7189dbf996d0cbf55c8c4314c676a5"
+definition_hash = "714a989d613ef978e53bf84a354012dcfbd7c4b611f27f0304d1eff2d852b350"
 built_va = "0x10035434"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-15T10:48:16+00:00"
 
 ["SERVER.0x10035438"]
 file = "src/bss_layout/bss_head2.c"
@@ -39351,11 +39352,11 @@ updated_at = "2026-12-03T15:56:24+00:00"
 
 ["GOLDTL.0x00773d70"]
 type = "int"
-name = "g_citizen_count"
+name = "gm_ActiveCharacterCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:46:09+00:00"
 
 ["GOLDTL.0x00774714"]
 type = "int"
@@ -49057,12 +49058,11 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:33+00:00"
 ["GOLD.0x006f1bc0"]
 type = "int"
-name = "g_citizen_count"
+name = "gm_ActiveCharacterCount"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "rename"
+updated_at = "2026-12-15T10:46:09+00:00"
 
 ["GOLD.0x006f1bc0".verification]
 status = "EXACT"
@@ -59977,11 +59977,11 @@ updated_at = "2026-12-03T15:56:45+00:00"
 
 ["GOLDDE.0x0071d090"]
 type = "int"
-name = "g_citizen_count"
+name = "gm_ActiveCharacterCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:46:09+00:00"
 
 ["GOLDDE.0x0071d830"]
 type = "int"
@@ -112610,26 +112610,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x10032024"]
 type = "int"
-name = "gm_CitizenCount"
+name = "gm_ActiveCharacterCount"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_at = "2026-12-15T10:48:16+00:00"
 storage_kind = "object"
-link_symbol = "_g_citizen_count"
+link_symbol = "_gm_ActiveCharacterCount"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Evidenced game .bss global placed at 0x10032024 (_g_citizen_count in src/bss_layout/bss_head2.c)."
+note = "Active character count defined by bss_head2.c.obj in the German server."
 status = "EXACT"
 
 ["SERVERDE.0x10032024".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "6b302ae8cbfdedc1565233c2bdf37957662c8eaefa2a046e542548fffeeedc77"
-definition_hash = "95201e6e835cf98991b9df72d65bca877391379df5a302bc3d878f4f2581f0f6"
+status = "EXACT"
+input_hash = "0e91cc5e92719a7a3902919f61a4792aa5b6717477a603165fc841a6c341a2af"
+definition_hash = "276a62d17b5dc47dc5f6ee6a59b95000743282fdb2e4e6acedcfbabd3f610cc8"
 built_va = "0x10032024"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+measured_at = "2026-12-15T10:48:16+00:00"
 ["SERVERDE.0x10032040"]
 type = "int"
 name = "gm_QueryLimit"

@@ -10,7 +10,6 @@ extern char gm_CannonTowers[];
 #define ADDR_9A9218 ((int) &d2_ActiveCannonUiState[6])
 #define ADDR_9A921C ((int) &d2_ActiveCannonUiState[7])
 #define ADDR_7731F0 ((int) (gm_CannonTowers + 0x38))
-#define ADDR_773D70 ((int) &g_citizen_count)
 /* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
 /* ADDRESS: GOLDDE 0x004db650 */
@@ -50,7 +49,7 @@ int ls_SaveRenderSlots(int f)
 	if (vfs_fwrite((void*) ADDR_9A921C, 4, 1, stream) <= 0) {
 		return 0;
 	}
-	p = (int) &g_citizen_count - 0xb80;
+	p = (int) &gm_ActiveCharacterCount - 0xb80;
 	do {
 		if (vfs_fwrite((void*) (p - 0x38), 4, 1, stream) <= 0) {
 			return 0;
@@ -152,6 +151,6 @@ int ls_SaveRenderSlots(int f)
 			return 0;
 		}
 		p += 0x170;
-	} while (p < (int) &g_citizen_count);
+	} while (p < (int) &gm_ActiveCharacterCount);
 	return 1;
 }

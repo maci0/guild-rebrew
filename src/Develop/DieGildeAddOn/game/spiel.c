@@ -3959,7 +3959,7 @@ void gm_KillSpieler(unsigned int index, int arg2)
 	gm_FreeObjectListRecursive((LinkedNode**) (entity + 0x178));
 	if (arg2 != 0) {
 		if (*(unsigned short*) entity != 0xffff) {
-			g_citizen_count--;
+			gm_ActiveCharacterCount--;
 		}
 		base = (int*) &g_entity_ref_table;
 		do {
@@ -4151,7 +4151,7 @@ void gm_KillAllSpieler(void)
 		ptr = ptr + 0xAC;
 	} while ((int) ptr < (int) gm_SeasonalMarketTables);
 
-	g_citizen_count = 0;
+	gm_ActiveCharacterCount = 0;
 	g_next_family_index = 0;
 	gm_CurrentHumanFamilyCount = 0;
 }
@@ -5461,7 +5461,7 @@ unsigned short gm_AllocSpieler(
 		}
 	}
 	if (*(unsigned char*) (g_slot_table + 0x2 + idx * 0x21c) == 0xf) {
-		g_citizen_count--;
+		gm_ActiveCharacterCount--;
 	}
 	if (idx == 0x300) {
 		LogMessageInternal(
@@ -5507,7 +5507,7 @@ unsigned short gm_AllocSpieler(
 		*(int*) (g_slot_table + 0x5c + idx * 0x21c + i * 4) = -1;
 	}
 #if defined(REBREW_SERVERDE)
-	g_citizen_count++;
+	gm_ActiveCharacterCount++;
 #endif
 	*(unsigned short*) slot = (unsigned short) idx;
 	slot[2] = (char) type;
@@ -5517,7 +5517,7 @@ unsigned short gm_AllocSpieler(
 	*(int*) (slot + 0x210) = -1;
 	slot[0x215] = 0;
 #if !defined(REBREW_SERVERDE)
-	g_citizen_count++;
+	gm_ActiveCharacterCount++;
 #endif
 	slot[0x216] = 0;
 	slot[0x217] = 0;

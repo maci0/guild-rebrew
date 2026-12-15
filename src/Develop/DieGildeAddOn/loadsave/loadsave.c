@@ -22,7 +22,7 @@ extern unsigned int ls_ID2Ptr(void);
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
 
-extern int g_citizen_count;
+extern int gm_ActiveCharacterCount;
 
 extern unsigned int gm_LookupEntityRecordById(unsigned int);
 extern void gm_EntitySetField(void);
@@ -2000,7 +2000,7 @@ int ls_LoadEntities(void* stream_ctx)
 	if (ls_ReadVfsDataChecked(&entity_count, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
-	g_citizen_count = entity_count;
+	gm_ActiveCharacterCount = entity_count;
 	if (ls_ReadVfsDataChecked(&gm_RichterKatholisch, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
@@ -2842,7 +2842,7 @@ int srv_RecvGame(void)
 		ls_ReadVfsDataChecked((void*) &gm_CityEntity, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &g_citizen_count, 4, 1, file_handle) == 0) {
+		ls_ReadVfsDataChecked((void*) &gm_ActiveCharacterCount, 4, 1, file_handle) == 0) {
 #if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",

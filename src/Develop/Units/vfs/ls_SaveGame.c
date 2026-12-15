@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern int g_citizen_count;
+extern int gm_ActiveCharacterCount;
 extern char ls_CurrentSaveTitle[];
 extern int gm_NextEntityId;
 extern int he_NextEventSerial;
@@ -11,12 +11,12 @@ extern int gm_DynastySequenceCounter;
 extern int gm_CurrentHumanFamilyCount;
 extern int g_773d7c;
 extern int ai_NextTurnEntityIndex;
-#include <string.h>
 #include "Develop/Units/vfs/vfs.h"
+
+#include <string.h>
 
 struct VFS_DIR;
 
-unsigned int vfs_fwrite(const void* data, int size, int count, void* stream);
 int ls_SaveFiguresAndAnimQueue(unsigned int handle);
 int ls_SaveMarketsAndSeasons(void* stream);
 int ls_SaveAvatarStatesThunk(void* stream);
@@ -36,8 +36,9 @@ int ls_SaveGame(char* name, char* slot, int flags)
 	void* stream;
 
 	stream = vfs_Tfopen(name, "wb", vfs_RootDir);
-	if (stream == 0)
+	if (stream == 0) {
 		return 0;
+	}
 	strcpy((char*) &ls_CurrentSaveTitle, slot);
 	ls_PrepareSavedSceneRefs();
 	if (ls_WriteSaveHeader(stream, flags) == 0) {
@@ -50,7 +51,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 	vfs_fwrite(*(char**) &gm_CityEntity + 4, 4, 1, stream);
 	vfs_fwrite((void*) &gm_DynastySequenceCounter, 4, 1, stream);
 	vfs_fwrite((void*) &gm_CurrentHumanFamilyCount, 4, 1, stream);
-	vfs_fwrite((void*) &g_citizen_count, 4, 1, stream);
+	vfs_fwrite((void*) &gm_ActiveCharacterCount, 4, 1, stream);
 	vfs_fwrite((void*) &g_773d7c, 4, 1, stream);
 	vfs_fwrite((void*) &ai_NextTurnEntityIndex, 0x18, 1, stream);
 	vfs_fwrite((void*) &cut_NextCutsceneId, 4, 1, stream);
@@ -59,122 +60,158 @@ int ls_SaveGame(char* name, char* slot, int flags)
 		CloseVfsStream(stream);
 		ls_RebindSavedSceneRefs();
 		return 0;
-	} else {
+	}
+	else {
 		if (ls_WriteBuildingEntityState(stream) == 0) {
 			CloseVfsStream(stream);
 			ls_RebindSavedSceneRefs();
 			return 0;
-		} else {
+		}
+		else {
 			if (ls_SaveDynamicEntities(stream) == 0) {
 				CloseVfsStream(stream);
 				ls_RebindSavedSceneRefs();
 				return 0;
-			} else {
+			}
+			else {
 				if (ls_SaveEntities(stream) == 0) {
 					CloseVfsStream(stream);
 					ls_RebindSavedSceneRefs();
 					return 0;
-				} else {
+				}
+				else {
 					if (ls_SaveMarketsAndSeasons(stream) == 0) {
 						CloseVfsStream(stream);
 						ls_RebindSavedSceneRefs();
 						return 0;
-					} else {
+					}
+					else {
 						if (amt_fio_SaveAemter(stream) == 0) {
 							CloseVfsStream(stream);
 							ls_RebindSavedSceneRefs();
 							return 0;
-						} else {
-							if (gm_SaveSceneSnapshot(stream) == 0) {
+						}
+						else {
+							if (gm_SaveSceneSnapshot((int) stream) == 0) {
 								CloseVfsStream(stream);
 								ls_RebindSavedSceneRefs();
 								return 0;
 							}
-	if (!(flags & 2)) {
-		if (ls_SaveCrimeRecords(stream) == 0) {
-			CloseVfsStream(stream);
-			ls_RebindSavedSceneRefs();
-			return 0;
-		} else {
-			if (ls_SaveRelationMatrices(stream) == 0) {
-				CloseVfsStream(stream);
-				ls_RebindSavedSceneRefs();
-				return 0;
-			} else {
-				if (ls_SaveCityStatsAndCrimeGrid(stream) == 0) {
-					CloseVfsStream(stream);
-					ls_RebindSavedSceneRefs();
-					return 0;
-				} else {
-					if (ls_SaveAvatarStatesThunk(stream) == 0) {
-						CloseVfsStream(stream);
-						ls_RebindSavedSceneRefs();
-						return 0;
-					} else {
-						if (he_SaveEvents(stream) == 0) {
-							CloseVfsStream(stream);
-							ls_RebindSavedSceneRefs();
-							return 0;
-						} else {
-							if (ls_SaveCutscenes(stream) == 0) {
-								CloseVfsStream(stream);
-								ls_RebindSavedSceneRefs();
-								return 0;
-							} else {
-								if (ls_SaveHistoryState(stream) == 0) {
+							if (!(flags & 2)) {
+								if (ls_SaveCrimeRecords((int) stream) == 0) {
 									CloseVfsStream(stream);
 									ls_RebindSavedSceneRefs();
 									return 0;
-								} else {
-									if (ls_SaveNodePools(stream) == 0) {
+								}
+								else {
+									if (ls_SaveRelationMatrices((int) stream) == 0) {
 										CloseVfsStream(stream);
 										ls_RebindSavedSceneRefs();
 										return 0;
-									} else {
-										if (ls_SaveWeatherAndSlots(stream) == 0) {
+									}
+									else {
+										if (ls_SaveCityStatsAndCrimeGrid(stream) == 0) {
 											CloseVfsStream(stream);
 											ls_RebindSavedSceneRefs();
 											return 0;
-										} else {
-											if (ls_SaveFiguresAndAnimQueue((unsigned int) stream) == 0) {
+										}
+										else {
+											if (ls_SaveAvatarStatesThunk(stream) == 0) {
 												CloseVfsStream(stream);
 												ls_RebindSavedSceneRefs();
 												return 0;
-											} else {
-												if (ls_SaveMissionJobs(stream) == 0) {
+											}
+											else {
+												if (he_SaveEvents(stream) == 0) {
 													CloseVfsStream(stream);
 													ls_RebindSavedSceneRefs();
 													return 0;
-												} else {
-													if (ls_SaveSlot779d00(stream) == 0) {
+												}
+												else {
+													if (ls_SaveCutscenes((int) stream) == 0) {
 														CloseVfsStream(stream);
 														ls_RebindSavedSceneRefs();
 														return 0;
-													} else {
-														if (ls_SaveList774a78(stream) == 0) {
+													}
+													else {
+														if (ls_SaveHistoryState(stream) == 0) {
 															CloseVfsStream(stream);
 															ls_RebindSavedSceneRefs();
 															return 0;
-														} else {
-															if (ls_SaveAlchemyDrawSlots(stream) == 0) {
+														}
+														else {
+															if (ls_SaveNodePools(stream) == 0) {
 																CloseVfsStream(stream);
 																ls_RebindSavedSceneRefs();
 																return 0;
-															} else {
-																if (ls_SaveHighOfficeTargets(stream) == 0) {
+															}
+															else {
+																if (ls_SaveWeatherAndSlots((int) stream) == 0) {
 																	CloseVfsStream(stream);
 																	ls_RebindSavedSceneRefs();
 																	return 0;
-																} else {
-		if (ls_SaveRoutes(stream) == 0) {
-			CloseVfsStream(stream);
-			ls_RebindSavedSceneRefs();
-			return 0;
-		} else {
-			CloseVfsStream(stream);
-			ls_RebindSavedSceneRefs();
-			return 1;
-		}
+																}
+																else {
+																	if (ls_SaveFiguresAndAnimQueue(
+																			(unsigned int) stream
+																		) == 0) {
+																		CloseVfsStream(stream);
+																		ls_RebindSavedSceneRefs();
+																		return 0;
+																	}
+																	else {
+																		if (ls_SaveMissionJobs(stream) == 0) {
+																			CloseVfsStream(stream);
+																			ls_RebindSavedSceneRefs();
+																			return 0;
+																		}
+																		else {
+																			if (ls_SaveSlot779d00(stream) == 0) {
+																				CloseVfsStream(stream);
+																				ls_RebindSavedSceneRefs();
+																				return 0;
+																			}
+																			else {
+																				if (ls_SaveList774a78(stream) == 0) {
+																					CloseVfsStream(stream);
+																					ls_RebindSavedSceneRefs();
+																					return 0;
+																				}
+																				else {
+																					if (ls_SaveAlchemyDrawSlots(
+																							stream
+																						) == 0) {
+																						CloseVfsStream(stream);
+																						ls_RebindSavedSceneRefs();
+																						return 0;
+																					}
+																					else {
+																						if (ls_SaveHighOfficeTargets(
+																								stream
+																							) == 0) {
+																							CloseVfsStream(stream);
+																							ls_RebindSavedSceneRefs();
+																							return 0;
+																						}
+																						else {
+																							if (ls_SaveRoutes(stream) ==
+																								0) {
+																								CloseVfsStream(stream);
+																								ls_RebindSavedSceneRefs();
+																								return 0;
+																							}
+																							else {
+																								CloseVfsStream(stream);
+																								ls_RebindSavedSceneRefs();
+																								return 1;
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
 															}
 														}
 													}
@@ -184,16 +221,9 @@ int ls_SaveGame(char* name, char* slot, int flags)
 									}
 								}
 							}
-						}
-					}
-				}
-			}
-		}
-		}
-	}
-	CloseVfsStream(stream);
-	ls_RebindSavedSceneRefs();
-	return 1;
+							CloseVfsStream(stream);
+							ls_RebindSavedSceneRefs();
+							return 1;
 						}
 					}
 				}

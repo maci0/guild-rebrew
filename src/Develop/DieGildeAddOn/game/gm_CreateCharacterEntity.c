@@ -41,7 +41,7 @@ extern int gm_DynastySequenceCounter;
 #define CHARACTER_MALE_NAMES 0x143ac5c
 #define CHARACTER_FEMALE_NAMES 0x143af70
 #define CHARACTER_SURNAMES 0x143b178
-#define CHARACTER_ACTIVE_COUNT g_citizen_count
+#define CHARACTER_ACTIVE_COUNT gm_ActiveCharacterCount
 #define CHARACTER_HUMAN_FAMILY_COUNT gm_CurrentHumanFamilyCount
 #define CHARACTER_FAMILY_SEQUENCE gm_DynastySequenceCounter
 #define CHARACTER_ASSIGN_HEAD_ICON ((void (*)(char*)) 0x4fb890)

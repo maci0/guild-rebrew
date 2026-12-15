@@ -28,7 +28,7 @@ extern char* g_item_def_table;
 extern int gm_ActiveObjectCount;       /* 0x10035450, src/bss_layout/bss_head2.c */
 extern int gm_NextObjectId;            /* 0x10030b6c, spiel_data.c */
 extern int gm_CurrentYear;             /* 0x10035880, src/bss_layout/bss_late.c */
-extern int g_citizen_count;            /* 0x10035434, src/bss_layout/bss_head2.c */
+extern int gm_ActiveCharacterCount;    /* 0x10035434, src/bss_layout/bss_head2.c */
 extern unsigned char g_current_season; /* 0x10035439 */
 
 /* ADDRESS: SERVER 0x100256cc */
