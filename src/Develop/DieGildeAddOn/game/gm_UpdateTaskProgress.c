@@ -103,28 +103,28 @@ void gm_UpdateTaskProgress(char* context)
 	char b88[0x30];
 	char bb8[0x30];
 	char be8[0x30];
-	int v84;
-	int v80;
-	int v68;
+	int combat_slot_or_grid_column;
+	int attack_chance_or_grid_row;
+	int target_entity_or_zero;
 	int i;
 	MsgRec msg;
 	float vec[4];
-	int v28;
-	int v24;
+	int battle_context_or_height;
+	int attack_ready_or_roll;
 	char* tgt;
 	char* base;
 	WEAPON_SPEC* ent;
-	int v14;
-	int v10;
+	int walkable_row;
+	int walkable_column;
 	char* obj;
 	TaskRec* p;
 	char* e;
 	unsigned int u;
 	int n;
 
-	v68 = 0;
+	target_entity_or_zero = 0;
 	base = (char*) *(int*) (d3_ActiveScene + 0xb0);
-	i = v68;
+	i = target_entity_or_zero;
 	for (; i < 0x10; i++) {
 		if (cut_CombatCancelledEntity) {
 			return;
@@ -160,13 +160,13 @@ void gm_UpdateTaskProgress(char* context)
 				}
 				p->timer = -1;
 				if (!p->c0c) {
-					if (!gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
+					if (!gm_FindNearestWalkableTile(p->f10, p->f14, &walkable_column, &walkable_row)) {
 						break;
 					}
 					sprintf(b88, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 					p->c0c = 1;
 					cm_SendCutCommand55(obj, 6, msg.f);
-					p->timer = cm_RequestChTalkAction(b88, v10, v14, 0);
+					p->timer = cm_RequestChTalkAction(b88, walkable_column, walkable_row, 0);
 				}
 				else {
 					d3_GridPointToWorld((int) base, p->f10, p->f14, vec);
@@ -209,23 +209,23 @@ void gm_UpdateTaskProgress(char* context)
 						break;
 					}
 				}
-				v24 = 1;
+				attack_ready_or_roll = 1;
 				if (ent->f_0 != 0x174 && ent->f_0 == 0x176) {
 					if (tgt) {
 						n = *(int*) (*(int*) (tgt + 0x184) + 0x34);
 						if (gm_CalcEntityFlatDistance(obj, n) > ent->f_c) {
-							v24 = 0;
+							attack_ready_or_roll = 0;
 						}
 						if (!p->c0c && gm_CalcEntityFlatDistance(obj, n) < ent->f_c * 0.1) {
-							v24 = 0;
+							attack_ready_or_roll = 0;
 						}
 					}
 					else {
 						if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c) {
-							v24 = 0;
+							attack_ready_or_roll = 0;
 						}
 						if (!p->c0c && gm_GetEntityGridDistance(obj, p->f14, p->f18) < ent->f_c * 0.1) {
-							v24 = 0;
+							attack_ready_or_roll = 0;
 						}
 					}
 					goto after_dist;
@@ -233,61 +233,62 @@ void gm_UpdateTaskProgress(char* context)
 				else if (ent->f_0 != 0x174) {
 					if (tgt) {
 						if (gm_CalcEntityFlatDistance(obj, *(int*) (*(int*) (tgt + 0x184) + 0x34)) > ent->f_c) {
-							v24 = 0;
+							attack_ready_or_roll = 0;
 						}
 					}
 					else {
 						if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c) {
-							v24 = 0;
+							attack_ready_or_roll = 0;
 						}
 					}
 					goto after_dist;
 				}
 				else {
-					v24 = 0;
+					attack_ready_or_roll = 0;
 					if (!p->c1d && !p->c0c) {
-						if (gm_FindNearestWalkableTile(p->f14, p->f18, &v10, &v14)) {
-							p->f14 = v10;
-							p->f18 = v14;
+						if (gm_FindNearestWalkableTile(p->f14, p->f18, &walkable_column, &walkable_row)) {
+							p->f14 = walkable_column;
+							p->f18 = walkable_row;
 							cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), p->f14, p->f18, 0);
 						}
 						p->c0c = 1;
 					}
 					else if (*(int*) (*(int*) (obj + 0x184) + 0x128) == 0 && p->c0c) {
 						d3_GridPointToWorld((int) base, p->f14, p->f18, vec);
-						v24 = CompareVector3WithinTolerance(
-								  vec,
-								  (float*) ((*(int*) (*(int*) (obj + 0x184) + 0x34)) + 0x4c),
-								  120.0f
-							  ) != 0;
+						attack_ready_or_roll = CompareVector3WithinTolerance(
+												   vec,
+												   (float*) ((*(int*) (*(int*) (obj + 0x184) + 0x34)) + 0x4c),
+												   120.0f
+											   ) != 0;
 					}
 				}
 			after_dist:
-				if (v24 != *((unsigned char*) p + 0x1d) || *(int*) (*(int*) (obj + 0x184) + 0x128) == 0) {
-					*((unsigned char*) p + 0x1d) = v24;
-					if (v24) {
+				if (attack_ready_or_roll != *((unsigned char*) p + 0x1d) ||
+					*(int*) (*(int*) (obj + 0x184) + 0x128) == 0) {
+					*((unsigned char*) p + 0x1d) = attack_ready_or_roll;
+					if (attack_ready_or_roll) {
 						if (ent->f_58 == 2) {
-							v24 = 1;
+							attack_ready_or_roll = 1;
 						}
 						else {
 							n = *(int*) (obj + 0x16c);
-							v24 = gm_RandomMod(0xff) & 0xffff;
+							attack_ready_or_roll = gm_RandomMod(0xff) & 0xffff;
 							if (n == *(int*) ((int) &cut_CombatAttackerEntity)) {
-								v80 =
+								attack_chance_or_grid_row =
 									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
 									 (double) *((unsigned char*) obj + 0x83) *
 									 *(float*) ((int) &cut_CombatDamageScale));
 							}
 							else {
-								v80 =
+								attack_chance_or_grid_row =
 									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
 									 (double) *((unsigned char*) obj + 0x83));
 							}
-							if (v24 > 0xff - v80) {
-								v24 = 1;
+							if (attack_ready_or_roll > 0xff - attack_chance_or_grid_row) {
+								attack_ready_or_roll = 1;
 							}
 							else {
-								v24 = 0;
+								attack_ready_or_roll = 0;
 								p->f24 = 0;
 								goto after_prob;
 							}
@@ -303,30 +304,32 @@ void gm_UpdateTaskProgress(char* context)
 							}
 						}
 					after_prob:
-						p->f20 = v24;
-						if (v24 && *(int*) (obj + 0x16c) &&
+						p->f20 = attack_ready_or_roll;
+						if (attack_ready_or_roll && *(int*) (obj + 0x16c) &&
 							gm_HasActiveSpecialObject((void*) *(int*) (obj + 0x16c), 0x2b9)) {
 							p->f24 = (p->f24 * flt_1_25);
 						}
 						if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && ent->f_58 == 0 && tgt) {
-							v28 = *(int*) ((int) &cut_ActiveBattleContext);
-							n = *((unsigned char*) v28 + 0x30);
+							battle_context_or_height = *(int*) ((int) &cut_ActiveBattleContext);
+							n = *((unsigned char*) battle_context_or_height + 0x30);
 							e = 0;
 							for (u = 0; (int) u < n; u++) {
-								if (*(int*) (v28 + 0x34 + u * 4) != -1 &&
+								if (*(int*) (battle_context_or_height + 0x34 + u * 4) != -1 &&
 									context != (char*) (((int) cut_ParticipantSlots) + u * 0x35c)) {
 									e = (char*) (((int) cut_ParticipantSlots) + u * 0x35c);
 									break;
 								}
 							}
-							v84 = (int) gm_FindOrCreateEntitySlot(e, tgt);
-							if (*(int*) ((char*) v84 + 8) == -1 || cm_GetCommandStatus(*(int*) ((char*) v84 + 8))) {
-								*(int*) ((char*) v84 + 8) = -1;
-								if (*(int*) ((char*) v84 + 4) == 0) {
+							combat_slot_or_grid_column = (int) gm_FindOrCreateEntitySlot(e, tgt);
+							if (*(int*) ((char*) combat_slot_or_grid_column + 8) == -1 ||
+								cm_GetCommandStatus(*(int*) ((char*) combat_slot_or_grid_column + 8))) {
+								*(int*) ((char*) combat_slot_or_grid_column + 8) = -1;
+								if (*(int*) ((char*) combat_slot_or_grid_column + 4) == 0) {
 									n = (int) gm_FindEntityActiveItem(tgt);
 									if (n && *(int*) (n + 0x20) >= 1) {
 										cm_RequestChangeBits(*(int*) (obj + 4), 0x1c8, 4, 0x20000000, 0);
-										*(int*) ((char*) v84 + 8) = cut_AssignTargetOrder(e, tgt, obj, 0, 0);
+										*(int*) ((char*) combat_slot_or_grid_column + 8) =
+											cut_AssignTargetOrder(e, tgt, obj, 0, 0);
 									}
 								}
 							}
@@ -346,16 +349,21 @@ void gm_UpdateTaskProgress(char* context)
 					if (!d3sm_3D2SuperMap(
 							base,
 							(float*) (*(int*) (*(int*) (tgt + 0x184) + 0x34) + 0x4c),
-							&v10,
-							&v14,
-							&v28
+							&walkable_column,
+							&walkable_row,
+							&battle_context_or_height
 						)) {
 						break;
 					}
-					p->f14 = v10;
-					p->f18 = v14;
+					p->f14 = walkable_column;
+					p->f18 = walkable_row;
 					sprintf(be8, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
-					p->timer = cm_RequestChTalkAction(be8, v10, v14, (char*) (*(int*) (*(int*) (tgt + 0x184) + 0x34)));
+					p->timer = cm_RequestChTalkAction(
+						be8,
+						walkable_column,
+						walkable_row,
+						(char*) (*(int*) (*(int*) (tgt + 0x184) + 0x34))
+					);
 				}
 				if (ent->f_58 == 1 || ent->f_0 == 0x176) {
 					if (p->c1d) {
@@ -370,9 +378,9 @@ void gm_UpdateTaskProgress(char* context)
 					if (!d3sm_3D2SuperMap(
 							base,
 							(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
-							&v84,
-							&v80,
-							&v28
+							&combat_slot_or_grid_column,
+							&attack_chance_or_grid_row,
+							&battle_context_or_height
 						)) {
 						break;
 					}
@@ -382,7 +390,7 @@ void gm_UpdateTaskProgress(char* context)
 								(float*) ((*(int*) (((ENTITY_SLOT*) tgt)->character_instance.s32 + 0x34)) + 0x4c),
 								&p->f14,
 								&p->f18,
-								&v28
+								&battle_context_or_height
 							)) {
 							break;
 						}
@@ -392,10 +400,15 @@ void gm_UpdateTaskProgress(char* context)
 							p->f14,
 							p->f18,
 							(ent->f_c / *(float*) (base + 0x10) * dbl_0_9),
-							&v10,
-							&v14
+							&walkable_column,
+							&walkable_row
 						)) {
-						p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+						p->timer = cm_RequestChTalkAction(
+							(char*) *(int*) (*(int*) (obj + 0x184) + 0x34),
+							walkable_column,
+							walkable_row,
+							0
+						);
 					}
 				}
 			tail1:
@@ -418,7 +431,7 @@ void gm_UpdateTaskProgress(char* context)
 						(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
 						(int*) ((int) &d2_SharedTempX),
 						(int*) ((int) &d2_SharedTempY),
-						&v28
+						&battle_context_or_height
 					)) {
 					break;
 				}
@@ -427,10 +440,15 @@ void gm_UpdateTaskProgress(char* context)
 						*(int*) ((int) &d2_SharedTempX),
 						*(int*) ((int) &d2_SharedTempY),
 						0xc,
-						(unsigned int*) &v10,
-						(unsigned int*) &v14
+						(unsigned int*) &walkable_column,
+						(unsigned int*) &walkable_row
 					)) {
-					p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+					p->timer = cm_RequestChTalkAction(
+						(char*) *(int*) (*(int*) (obj + 0x184) + 0x34),
+						walkable_column,
+						walkable_row,
+						0
+					);
 				}
 				p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
 				goto tail1_body;
@@ -449,7 +467,7 @@ void gm_UpdateTaskProgress(char* context)
 						(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
 						(int*) ((int) &d2_SharedTempX),
 						(int*) ((int) &d2_SharedTempY),
-						&v28
+						&battle_context_or_height
 					)) {
 					break;
 				}
@@ -458,10 +476,15 @@ void gm_UpdateTaskProgress(char* context)
 						*(int*) ((int) &d2_SharedTempX),
 						*(int*) ((int) &d2_SharedTempY),
 						0xc,
-						(unsigned int*) &v10,
-						(unsigned int*) &v14
+						(unsigned int*) &walkable_column,
+						(unsigned int*) &walkable_row
 					)) {
-					p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+					p->timer = cm_RequestChTalkAction(
+						(char*) *(int*) (*(int*) (obj + 0x184) + 0x34),
+						walkable_column,
+						walkable_row,
+						0
+					);
 				}
 				msg.f[0] = *(int*) (obj + 4);
 				msg.f[1] = 0;
@@ -478,11 +501,11 @@ void gm_UpdateTaskProgress(char* context)
 							(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
 							50.0f
 						)) {
-						if (gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
+						if (gm_FindNearestWalkableTile(p->f10, p->f14, &walkable_column, &walkable_row)) {
 							sprintf(bb8, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 							p->c0c = 1;
 							p->timer = cm_SendCutCommand55(obj, 6, msg.f);
-							p->timer = cm_RequestChTalkAction(bb8, v10, v14, 0);
+							p->timer = cm_RequestChTalkAction(bb8, walkable_column, walkable_row, 0);
 						}
 					}
 				}
@@ -518,12 +541,17 @@ void gm_UpdateTaskProgress(char* context)
 						if (!gm_FindNearestWalkableTile(
 								*((unsigned char*) p + 0x20),
 								*((unsigned char*) p + 0x21),
-								&v10,
-								&v14
+								&walkable_column,
+								&walkable_row
 							)) {
 							break;
 						}
-						p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+						p->timer = cm_RequestChTalkAction(
+							(char*) *(int*) (*(int*) (obj + 0x184) + 0x34),
+							walkable_column,
+							walkable_row,
+							0
+						);
 					}
 					else {
 						d3_GridPointToWorld(
@@ -555,17 +583,22 @@ void gm_UpdateTaskProgress(char* context)
 						e = d3_FindSceneObject(0, 0x100, 0, (char*) ((int) str_dummy_sp_DEF_WARENSAVE));
 					}
 					d3_TransformPoint(e, (float*) (e + 0x4c), vec);
-					if (!d3sm_3D2SuperMap(base, vec, &v10, &v14, &v28)) {
+					if (!d3sm_3D2SuperMap(base, vec, &walkable_column, &walkable_row, &battle_context_or_height)) {
 						break;
 					}
-					if (!gm_FindNearestWalkableTile(v10, v14, &v10, &v14)) {
+					if (!gm_FindNearestWalkableTile(walkable_column, walkable_row, &walkable_column, &walkable_row)) {
 						break;
 					}
-					*((unsigned char*) msg.f + 0x20) = v10;
-					*((unsigned char*) msg.f + 0x21) = v14;
+					*((unsigned char*) msg.f + 0x20) = walkable_column;
+					*((unsigned char*) msg.f + 0x21) = walkable_row;
 					*((unsigned char*) msg.f + 0x22) = 2;
 					cm_SendCutCommand51(*(int*) (context + 0x10), msg.f);
-					p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+					p->timer = cm_RequestChTalkAction(
+						(char*) *(int*) (*(int*) (obj + 0x184) + 0x34),
+						walkable_column,
+						walkable_row,
+						0
+					);
 				}
 				else if (*((unsigned char*) p + 0x22) == 2) {
 					d3_GridPointToWorld((int) base, *((unsigned char*) p + 0x20), *((unsigned char*) p + 0x21), vec);
@@ -589,31 +622,32 @@ void gm_UpdateTaskProgress(char* context)
 				p->timer = -1;
 				e = d3_FindSceneObject(0, 0x40, 0, (char*) &p->f10);
 				if (e) {
-					v68 = *(int*) (e + 0x204);
+					target_entity_or_zero = *(int*) (e + 0x204);
 					d3_TransformPoint(e, (float*) (e + 0x4c), vec);
 				}
-				if (e && (!v68 || (gm_EntitiesDifferByOwnerPtr(obj, (char*) v68) &&
-								   (*((unsigned char*) v68 + 8) == 0 ||
-									!CompareVector3WithinTolerance(
-										vec,
-										(float*) ((*(int*) (*(int*) ((char*) v68 + 0x184) + 0x34)) + 0x4c),
-										49.5f
-									))))) {
+				if (e && (!target_entity_or_zero ||
+						  (gm_EntitiesDifferByOwnerPtr(obj, (char*) target_entity_or_zero) &&
+						   (*((unsigned char*) target_entity_or_zero + 8) == 0 ||
+							!CompareVector3WithinTolerance(
+								vec,
+								(float*) ((*(int*) (*(int*) ((char*) target_entity_or_zero + 0x184) + 0x34)) + 0x4c),
+								49.5f
+							))))) {
 					if (!p->c0c) {
 						if (!CompareVector3WithinTolerance(
 								vec,
 								(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
 								49.5f
 							)) {
-							if (gm_FindNearestWalkableTile(p->f20, p->f24, &v10, &v14)) {
+							if (gm_FindNearestWalkableTile(p->f20, p->f24, &walkable_column, &walkable_row)) {
 								p->c0c = 1;
-								p->f20 = v10;
-								p->f24 = v14;
+								p->f20 = walkable_column;
+								p->f24 = walkable_row;
 								cm_SendCutCommand55(obj, 6, msg.f);
 								p->timer = cm_RequestChTalkAction(
 									(char*) (*(int*) (*(int*) (obj + 0x184) + 0x34)),
-									v10,
-									v14,
+									walkable_column,
+									walkable_row,
 									0
 								);
 								goto after2;
@@ -645,10 +679,10 @@ void gm_UpdateTaskProgress(char* context)
 				else {
 					d3_TransformPoint(e, (float*) (e + 0x4c), vec);
 					if (gm_EntitiesDifferByOwnerPtr(obj, (char*) *(int*) (e + 0x204))) {
-						if (*((unsigned char*) v68 + 8) > 0) {
+						if (*((unsigned char*) target_entity_or_zero + 8) > 0) {
 							if (CompareVector3WithinTolerance(
 									vec,
-									(float*) (*(int*) (*(int*) (v68 + 0x184) + 0x34) + 0x4c),
+									(float*) (*(int*) (*(int*) (target_entity_or_zero + 0x184) + 0x34) + 0x4c),
 									49.5f
 								)) {
 								p->timer =
@@ -660,7 +694,7 @@ void gm_UpdateTaskProgress(char* context)
 							goto case4b_msg;
 						}
 					}
-					if (*((unsigned char*) v68 + 8) > 0) {
+					if (*((unsigned char*) target_entity_or_zero + 8) > 0) {
 						break;
 					}
 				case4b_msg:
@@ -676,13 +710,13 @@ void gm_UpdateTaskProgress(char* context)
 				}
 				p->timer = -1;
 				if (!p->c0c) {
-					if (!gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
+					if (!gm_FindNearestWalkableTile(p->f10, p->f14, &walkable_column, &walkable_row)) {
 						break;
 					}
 					sprintf(b118, (char*) ((int) str_cmb_i), *(int*) (obj + 4));
 					p->c0c = 1;
 					cm_SendCutCommand55(obj, 6, msg.f);
-					p->timer = cm_RequestChTalkAction(b118, v10, v14, 0);
+					p->timer = cm_RequestChTalkAction(b118, walkable_column, walkable_row, 0);
 				}
 				else {
 					d3_GridPointToWorld((int) base, p->f10, p->f14, vec);
