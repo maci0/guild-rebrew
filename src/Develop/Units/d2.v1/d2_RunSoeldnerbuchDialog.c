@@ -43,9 +43,9 @@ typedef struct {
 	int id;    /* +0x00 */
 	char type; /* +0x04 */
 	char pad05[3];
-	int f08; /* +0x08 */
-	int f0c; /* +0x0c */
-	int f10; /* +0x10 */
+	int owner_entity_id;    /* +0x08 */
+	int building_entity_id; /* +0x0c */
+	int f10;                /* +0x10 */
 	char pad14[0x28 - 0x14];
 	int f28;   /* +0x28 */
 	int f2c;   /* +0x2c */
@@ -56,8 +56,8 @@ typedef struct {
 	char b58; /* +0x58 */
 	char b59; /* +0x59 */
 	char pad5a[0x5c - 0x5a];
-	int f5c[12]; /* +0x5c */
-	int f8c;     /* +0x8c */
+	int row_action_flags[12]; /* +0x5c */
+	int f8c;                  /* +0x8c */
 	char pad90[0xf8 - 0x90];
 } MSG;
 /* SIZE 0xf8 */
@@ -632,17 +632,17 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			}
 			else {
 				memset(&f.msg, 0, 0xf8);
-				f.msg.f0c = *(int*) (building + 1);
+				f.msg.building_entity_id = *(int*) (building + 1);
 				f.msg.type = 6;
 				f.msg.b36 = 1;
 				f.msg.f30 = *(int*) ADDR_7F4C08;
-				f.msg.f08 = *(int*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) ADDR_774970
+				f.msg.owner_entity_id = *(int*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) ADDR_774970
 
 				] + 4);
 				f.msg.f28 = *(int*) ADDR_7F4C00;
 				f.msg.f2c = *(int*) ADDR_7F4C04;
 				f.msg.w34 = *(short*) ADDR_7F4C0C;
-				f.msg.f5c[f.hA] = 1;
+				f.msg.row_action_flags[f.hA] = 1;
 				if (gm_CheckEntityType((char*) building) != 0) {
 					f.msg.f8c = -1;
 				}
@@ -669,10 +669,10 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 0x31;
 				f.msg.b36 = 1;
-				f.msg.f08 = *(int*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) ADDR_774970
+				f.msg.owner_entity_id = *(int*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) ADDR_774970
 
 				] + 4);
-				f.msg.f0c = *(int*) (building + 1);
+				f.msg.building_entity_id = *(int*) (building + 1);
 				f.msg.f28 = *(int*) ADDR_7F4C00;
 				f.msg.f2c = *(int*) ADDR_7F4C04;
 				f.msg.f30 = *(int*) ADDR_7F4C08;
@@ -693,10 +693,10 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 0x32;
 				f.msg.b36 = 2;
-				f.msg.f08 = *(int*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) ADDR_774970
+				f.msg.owner_entity_id = *(int*) ((int) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) ADDR_774970
 
 				] + 4);
-				f.msg.f0c = *(int*) (building + 1);
+				f.msg.building_entity_id = *(int*) (building + 1);
 				f.msg.f28 = *(int*) ADDR_7F4C00;
 				f.msg.f2c = *(int*) ADDR_7F4C04;
 				f.msg.f30 = *(int*) ADDR_7F4C08;

@@ -1952,316 +1952,316 @@ int ls_LoadDynamicEntities(void* file)
 #endif
 
 /* ADDRESS: GOLDDE 0x0050c100 */
-int ls_LoadEntities(void* ctx)
+int ls_LoadEntities(void* stream_ctx)
 {
-	int id;
-	int header_field;
-	char* slot;
+	int entity_id;
+	int entity_count;
+	char* entity_slot;
 	int* slot_ext_ptr;
-	int i;
+	int entity_index;
 
 #if defined(REBREW_SERVER)
-	if (ls_ReadVfsDataChecked(&id, 2, 1, ctx) == 0) {
+	if (ls_ReadVfsDataChecked(&entity_id, 2, 1, stream_ctx) == 0) {
 		return 0;
 	}
 #else
-	if (ls_ReadVfsDataChecked(&gm_LocalPlayerSlot, 2, 1, ctx) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_LocalPlayerSlot, 2, 1, stream_ctx) == 0) {
 		return 0;
 	}
 #endif
-	if (ls_ReadVfsDataChecked(&header_field, 4, 1, ctx) == 0) {
+	if (ls_ReadVfsDataChecked(&entity_count, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
-	g_citizen_count = header_field;
-	if (ls_ReadVfsDataChecked(&g_save_header_aux, 4, 1, ctx) == 0) {
+	g_citizen_count = entity_count;
+	if (ls_ReadVfsDataChecked(&g_save_header_aux, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&g_save_header_aux_b, 4, 1, ctx) == 0) {
+	if (ls_ReadVfsDataChecked(&g_save_header_aux_b, 4, 1, stream_ctx) == 0) {
 		return 0;
 	}
 
 	if (ls_FileVersion >= 0x10017) {
-		int* p = &g_save_extra_field;
-		while ((int) p < (int) &g_save_extra_field + 0x20) {
-			if (ls_ReadVfsDataChecked(p, 4, 1, ctx) == 0) {
+		int* extra_field_cursor = &g_save_extra_field;
+		while ((int) extra_field_cursor < (int) &g_save_extra_field + 0x20) {
+			if (ls_ReadVfsDataChecked(extra_field_cursor, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			p = p + 1;
+			extra_field_cursor = extra_field_cursor + 1;
 		}
 	}
 
-	for (i = 0; i < header_field; i = i + 1) {
-		if (ls_ReadVfsDataChecked(&id, 2, 1, ctx) == 0) {
+	for (entity_index = 0; entity_index < entity_count; entity_index = entity_index + 1) {
+		if (ls_ReadVfsDataChecked(&entity_id, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		slot = (char*) ((int) g_slot_table + ((int) (unsigned short) id) * 0x21c);
-		*(short*) slot = id;
+		entity_slot = (char*) ((int) g_slot_table + ((int) (unsigned short) entity_id) * 0x21c);
+		*(short*) entity_slot = entity_id;
 
 		if (ls_FileVersion >= 0x1003e) {
-			if (ls_ReadVfsDataChecked(slot + 0x20c, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x20c, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 		else {
-			*(int*) (slot + 0x20c) = -1;
+			*(int*) (entity_slot + 0x20c) = -1;
 		}
 
-		if (ls_ReadVfsDataChecked(slot + 2, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 2, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 4, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 4, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 8, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 8, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 9, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 9, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0xa, 2, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0xa, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0xc, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0xc, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0xd, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0xd, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x10, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x10, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x14, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x14, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x18, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x18, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1c, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x20, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x20, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x24, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x24, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x1003b) {
-			if (ls_ReadVfsDataChecked(slot + 0x28, 2, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x28, 2, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(slot + 0x2c, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x2c, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (ls_ReadVfsDataChecked(slot + 0x30, 0x10, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x30, 0x10, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10031) {
-			if (ls_ReadVfsDataChecked(slot + 0x40, 0x10, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x40, 0x10, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (ls_ReadVfsDataChecked(slot + 0x50, 2, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x50, 2, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x54, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x54, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 #if !defined(REBREW_SERVER)
-		*(int*) (slot + 0x54) += 0x59a;
+		*(int*) (entity_slot + 0x54) += 0x59a;
 #endif
-		if (ls_ReadVfsDataChecked(slot + 0x58, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x58, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x5c, 0x20, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x5c, 0x20, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10024) {
-			if (ls_ReadVfsDataChecked(slot + 0x7c, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x7c, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (ls_ReadVfsDataChecked(slot + 0x80, 5, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x80, 5, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x88, 0xa8, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x88, 0xa8, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x164, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x164, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x165, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x165, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x166, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x166, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x167, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x167, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x168, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x168, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x169, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x169, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
-		*(int*) (slot + 0x16c) = 0;
-		if (ls_ReadVfsDataChecked(slot + 0x16c, 4, 1, ctx) == 0) {
+		*(int*) (entity_slot + 0x16c) = 0;
+		if (ls_ReadVfsDataChecked(entity_slot + 0x16c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		*(int*) (slot + 0x170) = 0;
-		if (ls_ReadVfsDataChecked(slot + 0x170, 4, 1, ctx) == 0) {
+		*(int*) (entity_slot + 0x170) = 0;
+		if (ls_ReadVfsDataChecked(entity_slot + 0x170, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10020) {
-			if (ls_ReadVfsDataChecked(slot + 0x174, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x174, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 		else {
-			if (ls_ReadVfsDataChecked(slot + 0x174, 2, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x174, 2, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
-		*(int*) (slot + 0x17c) = 0;
-		if (ls_ReadVfsDataChecked(slot + 0x17c, 4, 1, ctx) == 0) {
+		*(int*) (entity_slot + 0x17c) = 0;
+		if (ls_ReadVfsDataChecked(entity_slot + 0x17c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x180, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x180, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x18c, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x18c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 #if !defined(REBREW_SERVER)
-		*(int*) (slot + 0x18c) += 0x639;
+		*(int*) (entity_slot + 0x18c) += 0x639;
 #endif
 
-		slot_ext_ptr = (int*) (slot + 0x190);
-		if (ls_ReadVfsDataChecked(slot_ext_ptr, 4, 1, ctx) == 0) {
+		slot_ext_ptr = (int*) (entity_slot + 0x190);
+		if (ls_ReadVfsDataChecked(slot_ext_ptr, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 		if (ls_FileVersion < 0x1003e) {
 			*slot_ext_ptr = 4;
 		}
 
-		if (ls_ReadVfsDataChecked(slot + 0x194, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x194, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x198, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x198, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x19c, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x19c, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1a0, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1a0, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1a4, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1a4, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1a8, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1a8, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1ac, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1ac, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1b0, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1b0, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1b1, 1, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1b1, 1, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1b4, 0x10, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1b4, 0x10, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1c8, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1c8, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x10049) {
-			if (ls_ReadVfsDataChecked(slot + 0x1cc, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x1cc, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 		else {
-			*(int*) (slot + 0x1cc) = 0;
+			*(int*) (entity_slot + 0x1cc) = 0;
 		}
 
-		if (ls_ReadVfsDataChecked(slot + 0x1d0, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1d0, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1d4, 0x10, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1d4, 0x10, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1e4, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1e4, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1e8, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1e8, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(slot + 0x1ec, 4, 1, ctx) == 0) {
+		if (ls_ReadVfsDataChecked(entity_slot + 0x1ec, 4, 1, stream_ctx) == 0) {
 			return 0;
 		}
 
 		if (ls_FileVersion >= 0x1002a) {
-			if (ls_ReadVfsDataChecked(slot + 0x1f0, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x1f0, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		if (ls_FileVersion >= 0x10021) {
-			if (ls_ReadVfsDataChecked(slot + 0x1c5, 1, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x1c5, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		{
-			int probe;
-			if (ls_ReadVfsDataChecked(&probe, 4, 1, ctx) == 0) {
+			int field_184_value;
+			if (ls_ReadVfsDataChecked(&field_184_value, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			*(int*) (slot + 0x184) = probe;
+			*(int*) (entity_slot + 0x184) = field_184_value;
 		}
 
 		if (ls_FileVersion >= 0x10021) {
-			if (ls_ReadVfsDataChecked(slot + 0x1f4, 0x18, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x1f4, 0x18, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 
 		if (ls_FileVersion >= 0x10036) {
-			if (ls_ReadVfsDataChecked(slot + 0x210, 4, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x210, 4, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(slot + 0x214, 1, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x214, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(slot + 0x215, 1, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x215, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(slot + 0x216, 1, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x216, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(slot + 0x217, 1, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x217, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(slot + 0x218, 1, 1, ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + 0x218, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}
 	}
 
-	(void) i;
+	(void) entity_index;
 	return 1;
 }
 

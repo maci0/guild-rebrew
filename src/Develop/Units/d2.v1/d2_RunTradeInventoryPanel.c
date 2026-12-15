@@ -1,10 +1,11 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
 extern char str_panel_infopanel_marktstand[27];
 extern char str_Handel_Handel_Transport[24];
 extern char str_Z_s_2[5];
@@ -87,18 +88,18 @@ int main_RunFrameLoop(int, int);
    and the two three-int arrays at +0xd8 are written by the native body so far;
    everything between them is still an unnamed region. */
 typedef struct {
-	int f00;
-	int f04;
-	int f08;
-	int f0c;
-	int f10;
-	int f14;
-	int f18;
-	int f1c;
+	int entity_ptr;
+	int action_ptr;
+	int is_selected;
+	int entity_control_id;
+	int child_window_id;
+	int entity_gauge_id;
+	int entity_icon_id;
+	int trade_route_control_id;
 	char pad20[0xb8];
-	int fD8[3];
-	int fE4[3];
-} Ent5ba910;
+	int item_control_ids[3];
+	int item_capacity_gauge_ids[3];
+} TRADE_INVENTORY_ENTITY_SLOT;
 
 /*
  * Trade/transport inventory panel controller, frameless __chkstk frame
@@ -177,7 +178,7 @@ typedef struct {
 	int v158;
 	char v15C[0xb4];
 	char v210[0x4c8];
-	Ent5ba910 v6D8[16];
+	TRADE_INVENTORY_ENTITY_SLOT v6D8[16];
 	char v15D8[0x100];
 	char v16D8[0x100];
 	char v17D8[0x80];
@@ -288,7 +289,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 	int j;
 	OBJECT_INSTANCE* h;
 	int slot_value;
-	Ent5ba910* e;
+	TRADE_INVENTORY_ENTITY_SLOT* e;
 
 	f.v158 = 0;
 	memset(f.v15C, 0, 0xb4);
@@ -435,16 +436,16 @@ l_after:
 	/* 0x5bac98: clear the 16 entity slots */
 	e = f.v6D8;
 	for (i = 0; i < 16; i++) {
-		e->f0c = -1;
-		e->f10 = -1;
-		e->f14 = -1;
-		e->f18 = -1;
-		e->f00 = 0;
-		e->f04 = 0;
-		e->f08 = 0;
+		e->entity_control_id = -1;
+		e->child_window_id = -1;
+		e->entity_gauge_id = -1;
+		e->entity_icon_id = -1;
+		e->entity_ptr = 0;
+		e->action_ptr = 0;
+		e->is_selected = 0;
 		for (j = 0; j < 3; j++) {
-			e->fD8[j] = -1;
-			e->fE4[j] = -1;
+			e->item_control_ids[j] = -1;
+			e->item_capacity_gauge_ids[j] = -1;
 		}
 		e++;
 	}
@@ -672,7 +673,7 @@ l_sel:
 	e = f.v6D8;
 	f.v10 = 0x10;
 	do {
-		idx = e->f00;
+		idx = e->entity_ptr;
 		if (idx != 0) {
 			if (gm_QueryEntities(
 					*(int*) (f.v7c + 0x5d),
@@ -682,7 +683,7 @@ l_sel:
 					3,
 					(int) (*(unsigned short*) ADDR_774970)
 				) != 0 &&
-				e->f04 == 0) {
+				e->action_ptr == 0) {
 				if (gm_IsWarehouse(buildingArg) == 0) {
 					goto l_next;
 				}
@@ -690,14 +691,14 @@ l_sel:
 					goto l_next;
 				}
 			}
-			if (e->f0c != -1) {
-				e->f00 = 0;
-				d2_DestroyElement(e->f0c);
-				e->f0c = -1;
-				e->f04 = 0;
+			if (e->entity_control_id != -1) {
+				e->entity_ptr = 0;
+				d2_DestroyElement(e->entity_control_id);
+				e->entity_control_id = -1;
+				e->action_ptr = 0;
 			}
 			j = 3;
-			idx = (int) e->fD8;
+			idx = (int) e->item_control_ids;
 			do {
 				if (*(int*) idx != -1) {
 					d2_DestroyElement(*(int*) idx);
@@ -707,15 +708,15 @@ l_sel:
 				}
 				idx += 4;
 			} while (--j != 0);
-			d2_RemoveElement(e->f14);
-			d2_DestroyElement(e->f18);
-			d2_DestroyElement(e->f1c);
-			e->f14 = -1;
-			e->f18 = -1;
-			e->f1c = -1;
-			if (e->f10 != -1) {
-				d2_CloseWindow(e->f10);
-				e->f10 = -1;
+			d2_RemoveElement(e->entity_gauge_id);
+			d2_DestroyElement(e->entity_icon_id);
+			d2_DestroyElement(e->trade_route_control_id);
+			e->entity_gauge_id = -1;
+			e->entity_icon_id = -1;
+			e->trade_route_control_id = -1;
+			if (e->child_window_id != -1) {
+				d2_CloseWindow(e->child_window_id);
+				e->child_window_id = -1;
 			}
 		}
 	l_next:
@@ -737,7 +738,7 @@ l_sel:
 		}
 		/* an entity that already owns a slot is left where it is */
 		for (i = 0; i < 16; i++) {
-			if (f.v6D8[i].f00 != 0 && *(int*) (f.v6D8[i].f00 + 2) == *(int*) (f.v20 + 2)) {
+			if (f.v6D8[i].entity_ptr != 0 && *(int*) (f.v6D8[i].entity_ptr + 2) == *(int*) (f.v20 + 2)) {
 				break;
 			}
 		}
@@ -745,7 +746,7 @@ l_sel:
 			goto l_fill_next;
 		}
 		for (i = 0; i < 16; i++) {
-			if (f.v6D8[i].f00 == 0) {
+			if (f.v6D8[i].entity_ptr == 0) {
 				break;
 			}
 		}
@@ -757,22 +758,23 @@ l_sel:
 		}
 		j = i * ((int) (*(short*) (*(int*) ADDR_772500 + 0x1ee7a)) + 0x16);
 		e = f.v6D8 + i;
-		e->f00 = f.v20;
-		e->f0c = d2_AddElementToWindow(0x10, j + 0x16, 0x4ae + (int) (*(unsigned short*) f.v20), *(int*) ADDR_772514);
+		e->entity_ptr = f.v20;
+		e->entity_control_id =
+			d2_AddElementToWindow(0x10, j + 0x16, 0x4ae + (int) (*(unsigned short*) f.v20), *(int*) ADDR_772514);
 		f.v1c = j + 0x54;
-		e->f18 = d2_AddElementToWindow(0x18, f.v1c, 0x5e8, *(int*) ADDR_772514);
-		e->f1c = d2_AddElementToWindow(0xac, f.v1c, 0x5eb, *(int*) ADDR_772514);
-		f.v1c = e->f0c;
+		e->entity_icon_id = d2_AddElementToWindow(0x18, f.v1c, 0x5e8, *(int*) ADDR_772514);
+		e->trade_route_control_id = d2_AddElementToWindow(0xac, f.v1c, 0x5eb, *(int*) ADDR_772514);
+		f.v1c = e->entity_control_id;
 		{
 			int k;
 			char* src;
 			char* dst;
 
-			k = e->f18 * 0x2f4;
+			k = e->entity_icon_id * 0x2f4;
 			*(int*) (*(int*) ADDR_1015EA0 + k + 0x5c) = 1;
 			*(int*) (*(int*) ADDR_1015EA0 + k + 0x1d0) = 0x43;
 			*(char*) (*(int*) ADDR_1015EA0 + k + 0xcc) = *(char*) ADDR_6B5C60;
-			k = e->f1c * 0x2f4;
+			k = e->trade_route_control_id * 0x2f4;
 			*(int*) (*(int*) ADDR_1015EA0 + k + 0x5c) = 1;
 			*(int*) (*(int*) ADDR_1015EA0 + k + 0x1d0) = 0x43;
 			src = *(char**) ADDR_14B5E84;
@@ -781,11 +783,11 @@ l_sel:
 				;
 			}
 		}
-		d2_SetElementFont(e->f1c, 0x54);
-		e->f14 = d2_AddWindowValueGauge(0x4b, j + 0x59, 0x50, 0, 0x64, 0x65, 0x2a, *(int*) ADDR_772514);
+		d2_SetElementFont(e->trade_route_control_id, 0x54);
+		e->entity_gauge_id = d2_AddWindowValueGauge(0x4b, j + 0x59, 0x50, 0, 0x64, 0x65, 0x2a, *(int*) ADDR_772514);
 		j += 0x26;
-		e->f10 = d2_CreateChildWindow(0x10, j, 0xc8, 0x40, 0x10, *(int*) ADDR_772514);
-		d2_SetElementFont(*(int*) (ADDR_10161BC + e->f10 * 0x3cc), 0x53);
+		e->child_window_id = d2_CreateChildWindow(0x10, j, 0xc8, 0x40, 0x10, *(int*) ADDR_772514);
+		d2_SetElementFont(*(int*) (ADDR_10161BC + e->child_window_id * 0x3cc), 0x53);
 		*(int*) (*(int*) ADDR_1015EA0 + f.v1c * 0x2f4 + 0x5c) = 1;
 		i = he_StartHandlungSearch(2, 3, *(int*) (f.v20 + 2), 0, 0x11);
 		while (i != 0) {
@@ -804,7 +806,7 @@ l_sel:
 	}
 
 	/* 0x5bb720: rebind each slot to the row the container returned for it */
-	idx = (int) &f.v6D8[0].f04;
+	idx = (int) &f.v6D8[0].action_ptr;
 	for (i = 0x10; i != 0; i--) {
 		*(int*) idx = 0;
 		idx += 0xf0;
@@ -813,8 +815,8 @@ l_sel:
 	if (i != 0) {
 		do {
 			for (j = 0; j < 16; j++) {
-				if (f.v6D8[j].f00 != 0 && *(int*) (f.v6D8[j].f00 + 2) == *(int*) (i + 0xac)) {
-					f.v6D8[j].f04 = i;
+				if (f.v6D8[j].entity_ptr != 0 && *(int*) (f.v6D8[j].entity_ptr + 2) == *(int*) (i + 0xac)) {
+					f.v6D8[j].action_ptr = i;
 				}
 			}
 			i = he_fn_Handlung();
@@ -828,12 +830,12 @@ l_sel:
 	do {
 	l_slot:
 		/* 0x5bb798: per-slot panel refresh, f.v28 is the slot byte offset */
-		e = (Ent5ba910*) ((char*) f.v6D8 + f.v28);
-		if (e->f10 != -1) {
-			*(int*) ADDR_772514 = e->f10;
+		e = (TRADE_INVENTORY_ENTITY_SLOT*) ((char*) f.v6D8 + f.v28);
+		if (e->child_window_id != -1) {
+			*(int*) ADDR_772514 = e->child_window_id;
 			io_AppendText(str_dollar_C);
 		}
-		idx = e->f00;
+		idx = e->entity_ptr;
 		if (idx == 0) {
 			goto l_da9;
 		}
@@ -855,26 +857,26 @@ l_sel:
 		if ((*(char*) (idx + 0x13) & 0x20) != 0) {
 			io_AppendText((char*) (0xde), str_Z_s_2);
 		}
-		if (e->f14 != -1) {
-			d2_CreateGuiWindow(e->f14, 0, 0x64, (int) (*(unsigned char*) (idx + 0x12)));
+		if (e->entity_gauge_id != -1) {
+			d2_CreateGuiWindow(e->entity_gauge_id, 0, 0x64, (int) (*(unsigned char*) (idx + 0x12)));
 		}
-		if (e->f18 == -1) {
+		if (e->entity_icon_id == -1) {
 			goto l_slot_handles;
 		}
 		i = (int) (*(signed char*) (idx + 0x28)) + 0x5e8;
-		if (*(int*) (*(int*) ADDR_1015EA0 + e->f18 * 0x2f4 + 8) != i) {
-			d2_SetElementImage(e->f18, i);
+		if (*(int*) (*(int*) ADDR_1015EA0 + e->entity_icon_id * 0x2f4 + 8) != i) {
+			d2_SetElementImage(e->entity_icon_id, i);
 		}
 		j = gm_CalcEscortCost(*(int*) (f.v15C + 0xac), (*(signed char*) (idx + 0x28)));
 		io_FormatTextBuffer(
-			*(int*) ADDR_1015EA0 + e->f18 * 0x2f4 + 0xcc,
+			*(int*) ADDR_1015EA0 + e->entity_icon_id * 0x2f4 + 0xcc,
 			(int) (*(signed char*) (idx + 0x28)) + 0xe4,
 			j
 		);
 		if (*(int*) ADDR_100F1DC == -1) {
 			goto l_slot_handles;
 		}
-		if (*(int*) ADDR_67D370 != e->f18) {
+		if (*(int*) ADDR_67D370 != e->entity_icon_id) {
 			goto l_slot_handles;
 		}
 		if ((*(char*) (idx + 0x20) & 1) != 0) {
@@ -889,26 +891,30 @@ l_sel:
 		}
 	l_slot_handles:
 		/* 0x5bb937: item handle, selection frame and the list of owned rows */
-		if (e->f1c != -1) {
-			d2_SetControlText(e->f1c, (*(char*) (idx + 0x33) != 0) ? *(int*) ADDR_14B5ECC : *(int*) ADDR_14B5EC8);
+		if (e->trade_route_control_id != -1) {
+			d2_SetControlText(
+				e->trade_route_control_id,
+				(*(char*) (idx + 0x33) != 0) ? *(int*) ADDR_14B5ECC : *(int*) ADDR_14B5EC8
+			);
 		}
-		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == e->f1c && (*(char*) (idx + 0x20) & 1) == 0) {
+		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == e->trade_route_control_id &&
+			(*(char*) (idx + 0x20) & 1) == 0) {
 			d2_SetFormVisibility(f.v2c, 0);
 			d2_RunTradeRouteEditor(idx);
 			d2_SetFormVisibility(f.v2c, 1);
 		}
 		if ((*(char*) (idx + 0x13) & 0x20) != 0 || (*(char*) (idx + 0x20) & 1) != 0) {
-			e->f08 = 0;
-			*(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x60) = 1;
+			e->is_selected = 0;
+			*(int*) (*(int*) ADDR_1015EA0 + e->entity_control_id * 0x2f4 + 0x60) = 1;
 		}
 		else {
-			*(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x60) = 0;
+			*(int*) (*(int*) ADDR_1015EA0 + e->entity_control_id * 0x2f4 + 0x60) = 0;
 		}
-		if (e->f08 != 0) {
-			*(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x3c) = 1;
+		if (e->is_selected != 0) {
+			*(int*) (*(int*) ADDR_1015EA0 + e->entity_control_id * 0x2f4 + 0x3c) = 1;
 		}
 		else {
-			*(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x3c) = 0;
+			*(int*) (*(int*) ADDR_1015EA0 + e->entity_control_id * 0x2f4 + 0x3c) = 0;
 		}
 		gm_CalcEntityInventoryStats(idx, &f.v158);
 		d2_SetForm(f.v2c, 2);
@@ -979,11 +985,11 @@ l_sel:
 							*(int*) (f.v15C + 0xb0),
 							(*(unsigned short*) (f.v15C + 0x44 + f.v24 * 2))
 						);
-						j = (&f.v10C[0])[3 * ((int) (*(short*) e->f00) - 0x134) + i];
+						j = (&f.v10C[0])[3 * ((int) (*(short*) e->entity_ptr) - 0x134) + i];
 						j -= *(int*) (ADDR_1015F44 + *(int*) ADDR_772514 * 0x3cc);
-						j += *(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x10);
+						j += *(int*) (*(int*) ADDR_1015EA0 + e->entity_control_id * 0x2f4 + 0x10);
 						f.v1c = ((int) (*(short*) (*(int*) ADDR_772500 + 0x1ee7a)) + 0x16) * f.v30 + 0x1e;
-						e->fE4[f.v10 + i] =
+						e->item_capacity_gauge_ids[f.v10 + i] =
 							d2_AddWindowValueGauge(j - 8, f.v1c - 5, 0x2f, 0, f.v30, 0x6a, 0x2d, *(int*) ADDR_772514);
 						{
 							int d;
@@ -994,7 +1000,7 @@ l_sel:
 								0x8a,
 								*(int*) ADDR_772514
 							);
-							e->fD8[f.v10 + i] = d;
+							e->item_control_ids[f.v10 + i] = d;
 							d2_SetElementFont(d, 0x54);
 						}
 						break;
@@ -1035,10 +1041,10 @@ l_sel:
 	i = 0;
 	j = 0;
 	for (e = f.v6D8, idx = 0x10; idx != 0; e++, idx--) {
-		if (e->f00 == 0 || e->f08 == 0) {
+		if (e->entity_ptr == 0 || e->is_selected == 0) {
 			continue;
 		}
-		if (*(unsigned char*) (e->f00 + 0x12) < 0x64) {
+		if (*(unsigned char*) (e->entity_ptr + 0x12) < 0x64) {
 			j = 1;
 		}
 		i++;
@@ -1111,11 +1117,11 @@ l_sel:
 		/* 0x5bbff0: refresh the three owned-row handles of every filled slot */
 		i = 0x10;
 		for (e = f.v6D8; i != 0; i--, e++) {
-			if (e->f00 == 0) {
+			if (e->entity_ptr == 0) {
 				continue;
 			}
 			j = 3;
-			idx = (int) e->fD8;
+			idx = (int) e->item_control_ids;
 			do {
 				if (*(int*) (idx + 0xc) != -1) {
 					((int (*)(int, int)) d2_AddDisplayCounter)(
@@ -1132,7 +1138,7 @@ l_sel:
 	if (*(int*) ADDR_14CE8E0 != 0) {
 		if (CountDisplayCounters() != 0) {
 			d2_ClearSelectedControl();
-			idx = (int) &f.v6D8[0].fD8;
+			idx = (int) &f.v6D8[0].item_control_ids;
 			j = 16;
 			do {
 				if (*(int*) (idx - 0xd8) != 0) {
@@ -1193,7 +1199,7 @@ l_sel:
 	/* 0x5bc1a9: locate the slot bound to the current row id */
 	e = f.v6D8;
 	for (j = 0; j < 16; j++, e++) {
-		if (e->f00 != 0 && e->f0c == *(int*) ADDR_67D370) {
+		if (e->entity_ptr != 0 && e->entity_control_id == *(int*) ADDR_67D370) {
 			goto l_5bc2f8;
 		}
 	}
@@ -1223,7 +1229,7 @@ l_5bc253:
 		goto l_5bcab6;
 	}
 	f.v98 = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
-	f.v30 = (int) (((Ent5ba910*) f.v24)->fD8);
+	f.v30 = (int) (((TRADE_INVENTORY_ENTITY_SLOT*) f.v24)->item_control_ids);
 	f.v20 = 3;
 l_5bc295:
 	j = *(int*) f.v30;
@@ -1242,12 +1248,12 @@ l_5bc295:
 	goto l_5bc89d;
 
 l_5bc2f8:
-	if ((*(char*) (e->f00 + 0x20) & 1) != 0) {
+	if ((*(char*) (e->entity_ptr + 0x20) & 1) != 0) {
 		d2_ShowStatusBanner(*(int*) ADDR_14A56E0);
 		goto l_5bc1d3;
 	}
-	idx = e->f00;
-	e->f08 = 1;
+	idx = e->entity_ptr;
+	e->is_selected = 1;
 	if (idx == 0) {
 		goto l_5bc1d3;
 	}
@@ -1275,14 +1281,14 @@ l_5bc3fa:
 	}
 	e = f.v6D8;
 	for (j = 0x10; j != 0; j--, e++) {
-		if (e->f00 == 0 || e->f0c != *(int*) ADDR_67D370) {
+		if (e->entity_ptr == 0 || e->entity_control_id != *(int*) ADDR_67D370) {
 			continue;
 		}
-		if ((*(char*) (e->f00 + 0x20) & 1) != 0) {
+		if ((*(char*) (e->entity_ptr + 0x20) & 1) != 0) {
 			d2_ShowStatusBanner(*(int*) ADDR_14A56E0);
 		}
 		else {
-			e->f08 = (e->f08 == 0) ? 1 : 0;
+			e->is_selected = (e->is_selected == 0) ? 1 : 0;
 		}
 	}
 	goto l_5bc1d3;
@@ -1388,13 +1394,13 @@ l_5bc700:
 	f.v20 = 0;
 	e = f.v6D8;
 	for (i = 0; i < 16; i++, e++) {
-		if (e->f00 != 0 && e->f0c == *(int*) ADDR_67D370) {
-			if ((*(char*) (f.v6D8[i].f00 + 0x20) & 1) != 0) {
+		if (e->entity_ptr != 0 && e->entity_control_id == *(int*) ADDR_67D370) {
+			if ((*(char*) (f.v6D8[i].entity_ptr + 0x20) & 1) != 0) {
 				d2_ShowStatusBanner(*(int*) ADDR_14A56E0);
 			}
 			else {
-				f.v6D8[i].f08 = 1;
-				f.v20 = f.v6D8[i].f00;
+				f.v6D8[i].is_selected = 1;
+				f.v20 = f.v6D8[i].entity_ptr;
 			}
 			break;
 		}
@@ -1611,12 +1617,13 @@ l_5bcd16:
 		}
 		*(int*) (*(int*) ADDR_1015EA0 + f.v9c + 0x1d0) = 3;
 		goto l_5bcd9a;
-	l_5bcd7b: {
-		int k;
-		k = f.v9c;
-		*(int*) (*(int*) ADDR_1015EA0 + k + 0x5c) = 0;
-		*(int*) (*(int*) ADDR_1015EA0 + k + 0x60) = 1;
-	}
+	l_5bcd7b:
+		{
+			int k;
+			k = f.v9c;
+			*(int*) (*(int*) ADDR_1015EA0 + k + 0x5c) = 0;
+			*(int*) (*(int*) ADDR_1015EA0 + k + 0x60) = 1;
+		}
 	}
 l_5bcd9a:
 
@@ -1707,8 +1714,8 @@ l_5bcd9a:
 			j = 0;
 			e = f.v6D8;
 			for (i = 0x10; i != 0; i--, e++) {
-				if (e->f00 != 0 && e->f08 != 0) {
-					((int*) f.v17D8)[j] = e->f00;
+				if (e->entity_ptr != 0 && e->is_selected != 0) {
+					((int*) f.v17D8)[j] = e->entity_ptr;
 					j++;
 				}
 			}
@@ -1727,10 +1734,10 @@ l_5bcd9a:
 			/* 0x5bd0a1: sum the row heights of every slot for this dialog */
 			e = f.v6D8;
 			for (f.v1c = 0x10; f.v1c != 0; f.v1c--, e++) {
-				if (e->f00 == 0 || e->f08 == 0) {
+				if (e->entity_ptr == 0 || e->is_selected == 0) {
 					continue;
 				}
-				if (*(char*) idx == 0x47 && *(short*) e->f00 != 0x136) {
+				if (*(char*) idx == 0x47 && *(short*) e->entity_ptr != 0x136) {
 					io_FormatTextBuffer((int) (f.v210 + 0x138), 0xe9);
 					d2_ShowModalMessageBox((int) (f.v210 + 0x138), 0x100);
 					continue;
@@ -1743,8 +1750,8 @@ l_5bcd9a:
 				}
 				d3snd_PlayWorkerOrderVoice();
 			l_5bd135:
-				cm_CompleteAction0x0f(e->f00);
-				f.v10 += cm_DispatchCartTransfer((*(unsigned short*) ADDR_774970), e->f00, modeFlags, idx);
+				cm_CompleteAction0x0f(e->entity_ptr);
+				f.v10 += cm_DispatchCartTransfer((*(unsigned short*) ADDR_774970), e->entity_ptr, modeFlags, idx);
 			}
 			goto l_5bd240;
 
@@ -1752,10 +1759,10 @@ l_5bcd9a:
 			/* 0x5bd177: the same sum over a non-dialog entity list */
 			e = f.v6D8;
 			for (j = 0x10; j != 0; j--, e++) {
-				if (e->f00 == 0 || e->f08 == 0) {
+				if (e->entity_ptr == 0 || e->is_selected == 0) {
 					continue;
 				}
-				if (*(char*) idx == 0x47 && *(short*) e->f00 != 0x136) {
+				if (*(char*) idx == 0x47 && *(short*) e->entity_ptr != 0x136) {
 					io_FormatTextBuffer((int) (f.v210 + 0x138), 0xe9);
 					d2_ShowModalMessageBox((int) (f.v210 + 0x138), 0x100);
 					continue;
@@ -1768,8 +1775,8 @@ l_5bcd9a:
 				}
 				d3snd_PlayWorkerOrderVoice();
 			l_5bd207:
-				cm_CompleteAction0x0f(e->f00);
-				f.v10 += cm_DispatchCartTransfer((*(unsigned short*) ADDR_774970), e->f00, modeFlags, idx);
+				cm_CompleteAction0x0f(e->entity_ptr);
+				f.v10 += cm_DispatchCartTransfer((*(unsigned short*) ADDR_774970), e->entity_ptr, modeFlags, idx);
 			}
 
 		l_5bd240:
@@ -1790,10 +1797,10 @@ l_5bcd9a:
 			e = f.v6D8;
 			f.v1c = 0x10;
 			do {
-				if (e->f00 != 0 && e->f08 != 0) {
+				if (e->entity_ptr != 0 && e->is_selected != 0) {
 					*(float*) &f.v84 =
-						eval_ObjektPreis2Credits(*(unsigned short*) (e->f00), 0x64) * *(float*) ADDR_665EE8;
-					f.v98 = 0x64 - *(unsigned char*) (e->f00 + 0x12);
+						eval_ObjektPreis2Credits(*(unsigned short*) (e->entity_ptr), 0x64) * *(float*) ADDR_665EE8;
+					f.v98 = 0x64 - *(unsigned char*) (e->entity_ptr + 0x12);
 					if (f.v98 > f.vCC) {
 						f.vCC = f.v98;
 					}
@@ -1836,7 +1843,7 @@ l_5bcd9a:
 			e = f.v6D8;
 			f.v1c = 0x10;
 			do {
-				if (e->f00 != 0 && e->f08 != 0) {
+				if (e->entity_ptr != 0 && e->is_selected != 0) {
 					memset(f.v210 + 0x50, 0, 0xf8);
 					f.v210[0x54] = 0x10;
 					f.v210[0x86] = 1;
@@ -1847,10 +1854,10 @@ l_5bcd9a:
 					*(int*) (f.v210 + 0x80) = *(int*) ADDR_7F4C08;
 					*(short*) (f.v210 + 0x84) = *(short*) ADDR_7F4C0C;
 					gm_AddTime((int) (f.v210 + 0x78), 0, 0, 0xa);
-					*(int*) (f.v210 + 0xa8) = *(int*) (e->f00 + 2);
+					*(int*) (f.v210 + 0xa8) = *(int*) (e->entity_ptr + 2);
 					*(int*) (f.v210 + 0xb4) = 4;
 					*(int*) (f.v210 + 0xd4) = 1;
-					*(int*) (f.v210 + 0xac) = 0x64 - *(unsigned char*) (e->f00 + 0x12);
+					*(int*) (f.v210 + 0xac) = 0x64 - *(unsigned char*) (e->entity_ptr + 0x12);
 					cm_SendCopyEntityData((int) (f.v210 + 0x50));
 				}
 				e++;
@@ -1882,8 +1889,8 @@ l_5bcd9a:
 				if (i >= 0x20) {
 					break;
 				}
-				if (e->f00 != 0 && e->f08 != 0) {
-					((int*) (f.v210 + 0x448))[i] = e->f00;
+				if (e->entity_ptr != 0 && e->is_selected != 0) {
+					((int*) (f.v210 + 0x448))[i] = e->entity_ptr;
 					i++;
 				}
 				e++;
