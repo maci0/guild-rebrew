@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short gm_RandomMod(unsigned short n);
 double gm_RandomFloat01(void);
-void gm_RandomizeIntArray(unsigned int n, int *arr);
-int gm_IsNpcEntityState(void *p);
-void amt_CalcOfficeHolderAges(int n, int *out, unsigned char *src);
+void gm_RandomizeIntArray(unsigned int n, int* arr);
+int gm_IsNpcEntityState(void* p);
+void amt_CalcOfficeHolderAges(int n, int* out, unsigned char* src);
 void cm_BeginCommandSync(void);
 void cm_EndCommandSync(void);
 int cm_AreQueuedCommandsDone(void);
@@ -11,20 +11,20 @@ int cm_AreQueuedCommandsDone(void);
 extern char gm_EntitySlotTable[];
 void cm_PollCommandQueue(void);
 void cm_ExecCommand(void);
-char *cm_GetCommandResult(int h);
+char* cm_GetCommandResult(int h);
 int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 void cm_RequestMoveCredits(int, int, int, int);
-void cm_BeginPacketFieldDelta(char *p, int h);
-void cm_AppendPacketFieldDelta(int, int, int, void *p);
+void cm_BeginPacketFieldDelta(char* p, int h);
+void cm_AppendPacketFieldDelta(int, int, int, void* p);
 int cm_RequestChangeBits(int, int, int, int, int);
 int cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestChangeAttribute(void);
 void cm_StepCommandQueue(void);
-int amt_FindOfficeSlotByKey(unsigned char c, void *out);
-int amt_GetRoleTemplate(int i, void *out);
-int amt_FindOfficeSlotByType(int i, void *out);
-int amt_AssignOfficeHolder(int a, void *p, int b);
-void gm_SetEntityAge(void *p, int h);
+int amt_FindOfficeSlotByKey(unsigned char c, void* out);
+int amt_GetRoleTemplate(int i, void* out);
+int amt_FindOfficeSlotByType(int i, void* out);
+int amt_AssignOfficeHolder(int a, void* p, int b);
+void gm_SetEntityAge(void* p, int h);
 int gm_MapEntityStatRange(int);
 int gm_GetRangeStatId(int, int);
 int gm_ConvertUnitsToAmount(int, int);
@@ -38,62 +38,62 @@ int amt_InitOfficeHolders(void)
 	int v42;
 	char v37;
 	int v38;
-	int v49;
-	float v50;
-	int v25[50];
-	int v35[6];
+	int starting_credits;
+	float credit_scale;
+	int age_rank_credit_defaults[50];
+	int role_template[6];
 	int shuffledIds[30];
-	int v34[6];
-	int v26[30];
-	int v33[30];
+	int office_slot_record[6];
+	int office_holder_slots[30];
+	int generated_holder_ages[30];
 	int i;
 	int n;
 	int m;
 	int k;
 	char* p;
 
-	v25[0] = 0x10;
-	v25[1] = 0x12;
-	v25[2] = 0x14;
-	v25[3] = 0x18;
-	v25[4] = 0x10;
-	v25[5] = 0x12;
-	v25[6] = 0x14;
-	v25[7] = 0x18;
-	v25[8] = 0x10;
-	v25[9] = 0x12;
-	v25[10] = 0x14;
-	v25[11] = 0x18;
-	v25[12] = 0x16;
-	v25[13] = 0x18;
-	v25[14] = 0x19;
-	v25[15] = 0x1b;
-	v25[16] = 0x1d;
-	v25[17] = 0x1d;
-	v25[18] = 0x16;
-	v25[19] = 0x18;
-	v25[20] = 0x19;
-	v25[21] = 0x1b;
-	v25[22] = 0x1d;
-	v25[23] = 0x1d;
-	v25[24] = 0x19;
-	v25[25] = 0x1b;
-	v25[26] = 0x1d;
-	v25[27] = 0x20;
-	v25[28] = 0x22;
-	v25[29] = 0x25;
+	age_rank_credit_defaults[0] = 0x10;
+	age_rank_credit_defaults[1] = 0x12;
+	age_rank_credit_defaults[2] = 0x14;
+	age_rank_credit_defaults[3] = 0x18;
+	age_rank_credit_defaults[4] = 0x10;
+	age_rank_credit_defaults[5] = 0x12;
+	age_rank_credit_defaults[6] = 0x14;
+	age_rank_credit_defaults[7] = 0x18;
+	age_rank_credit_defaults[8] = 0x10;
+	age_rank_credit_defaults[9] = 0x12;
+	age_rank_credit_defaults[10] = 0x14;
+	age_rank_credit_defaults[11] = 0x18;
+	age_rank_credit_defaults[12] = 0x16;
+	age_rank_credit_defaults[13] = 0x18;
+	age_rank_credit_defaults[14] = 0x19;
+	age_rank_credit_defaults[15] = 0x1b;
+	age_rank_credit_defaults[16] = 0x1d;
+	age_rank_credit_defaults[17] = 0x1d;
+	age_rank_credit_defaults[18] = 0x16;
+	age_rank_credit_defaults[19] = 0x18;
+	age_rank_credit_defaults[20] = 0x19;
+	age_rank_credit_defaults[21] = 0x1b;
+	age_rank_credit_defaults[22] = 0x1d;
+	age_rank_credit_defaults[23] = 0x1d;
+	age_rank_credit_defaults[24] = 0x19;
+	age_rank_credit_defaults[25] = 0x1b;
+	age_rank_credit_defaults[26] = 0x1d;
+	age_rank_credit_defaults[27] = 0x20;
+	age_rank_credit_defaults[28] = 0x22;
+	age_rank_credit_defaults[29] = 0x25;
 	m = 0;
-	gm_RandomizeIntArray(4, &v25[0]);
-	gm_RandomizeIntArray(4, &v25[4]);
-	gm_RandomizeIntArray(4, &v25[8]);
-	gm_RandomizeIntArray(6, &v25[12]);
-	gm_RandomizeIntArray(6, &v25[18]);
-	gm_RandomizeIntArray(6, &v25[24]);
+	gm_RandomizeIntArray(4, &age_rank_credit_defaults[0]);
+	gm_RandomizeIntArray(4, &age_rank_credit_defaults[4]);
+	gm_RandomizeIntArray(4, &age_rank_credit_defaults[8]);
+	gm_RandomizeIntArray(6, &age_rank_credit_defaults[12]);
+	gm_RandomizeIntArray(6, &age_rank_credit_defaults[18]);
+	gm_RandomizeIntArray(6, &age_rank_credit_defaults[24]);
 	for (i = 0; i < 0x1e; i++) {
-		v26[i] = 0;
+		office_holder_slots[i] = 0;
 	}
 	for (i = 0; i < 0x78; i += 4) {
-		*(int*) ((char*) v25 + i) += gm_RandomMod(3);
+		*(int*) ((char*) age_rank_credit_defaults + i) += gm_RandomMod(3);
 	}
 	n = 0;
 	p = gm_EntitySlotTable;
@@ -106,7 +106,7 @@ int amt_InitOfficeHolders(void)
 		}
 		if (gm_IsNpcEntityState(p) != 0) {
 			if (((ENTITY_SLOT*) p)->entity_state.u8 != 5) {
-				v26[n] = (int) p;
+				office_holder_slots[n] = (int) p;
 				n++;
 			}
 		}
@@ -121,7 +121,7 @@ int amt_InitOfficeHolders(void)
 	gm_RandomizeIntArray(6, &shuffledIds[12]);
 	gm_RandomizeIntArray(6, &shuffledIds[18]);
 	gm_RandomizeIntArray(6, &shuffledIds[24]);
-	amt_CalcOfficeHolderAges(0x1e - n, &v33[n], (unsigned char*) &shuffledIds[n]);
+	amt_CalcOfficeHolderAges(0x1e - n, &generated_holder_ages[n], (unsigned char*) &shuffledIds[n]);
 	i = n;
 	while (i < 0x1e) {
 		cm_BeginCommandSync();
@@ -130,7 +130,7 @@ int amt_InitOfficeHolders(void)
 			m++;
 		}
 		else {
-			k = cm_RequestAllocSpieler(3, -1, -1, 0x10, -1, (unsigned char) v33[i], 0, 2);
+			k = cm_RequestAllocSpieler(3, -1, -1, 0x10, -1, (unsigned char) generated_holder_ages[i], 0, 2);
 		}
 		cm_EndCommandSync();
 		while (cm_AreQueuedCommandsDone() == 0) {
@@ -138,53 +138,53 @@ int amt_InitOfficeHolders(void)
 			cm_PollCommandQueue();
 			cm_ExecCommand();
 		}
-		v26[i] = (int) cm_GetCommandResult(k);
+		office_holder_slots[i] = (int) cm_GetCommandResult(k);
 		i++;
 	}
-	v25[30] = 1;
-	v25[31] = 3;
-	v25[32] = 3;
-	v25[33] = 4;
-	v25[34] = 4;
-	v25[35] = 5;
-	v25[36] = 6;
-	v25[37] = 7;
-	v25[38] = 7;
-	v25[39] = 7;
-	v25[40] = 1000;
-	v25[41] = 10000;
-	v25[42] = 10000;
-	v25[43] = 20000;
-	v25[44] = 20000;
-	v25[45] = 40000;
-	v25[46] = 50000;
-	v25[47] = 60000;
-	v25[48] = 80000;
-	v25[49] = 100000;
+	age_rank_credit_defaults[30] = 1;
+	age_rank_credit_defaults[31] = 3;
+	age_rank_credit_defaults[32] = 3;
+	age_rank_credit_defaults[33] = 4;
+	age_rank_credit_defaults[34] = 4;
+	age_rank_credit_defaults[35] = 5;
+	age_rank_credit_defaults[36] = 6;
+	age_rank_credit_defaults[37] = 7;
+	age_rank_credit_defaults[38] = 7;
+	age_rank_credit_defaults[39] = 7;
+	age_rank_credit_defaults[40] = 1000;
+	age_rank_credit_defaults[41] = 10000;
+	age_rank_credit_defaults[42] = 10000;
+	age_rank_credit_defaults[43] = 20000;
+	age_rank_credit_defaults[44] = 20000;
+	age_rank_credit_defaults[45] = 40000;
+	age_rank_credit_defaults[46] = 50000;
+	age_rank_credit_defaults[47] = 60000;
+	age_rank_credit_defaults[48] = 80000;
+	age_rank_credit_defaults[49] = 100000;
 	for (i = 0; i < 0x1e; i++) {
 		v36 = 2;
-		amt_FindOfficeSlotByKey(shuffledIds[i], v34);
-		amt_GetRoleTemplate(v34[2] & 0xff, v35);
-		v37 = (int) ((float) gm_RandomMod(0x2a) + (float) ((v35[2] & 0xff) / 3 + 1) * 21.0f);
-		v36 = (gm_RandomMod(2) & 0xffff) + v25[(v35[2] & 0xff) + 30];
-		v38 = v25[(v35[2] & 0xff) + 40];
+		amt_FindOfficeSlotByKey(shuffledIds[i], office_slot_record);
+		amt_GetRoleTemplate(office_slot_record[2] & 0xff, role_template);
+		v37 = (int) ((float) gm_RandomMod(0x2a) + (float) ((role_template[2] & 0xff) / 3 + 1) * 21.0f);
+		v36 = (gm_RandomMod(2) & 0xffff) + age_rank_credit_defaults[(role_template[2] & 0xff) + 30];
+		v38 = age_rank_credit_defaults[(role_template[2] & 0xff) + 40];
 
-		v49 = gm_ConvertUnitsToAmount(v38 - (int) (gm_RandomFloat01() * v38 * -0.5f), gm_ActiveTownIndex);
-		p = (char*) v26[i];
-		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, v49);
+		starting_credits = gm_ConvertUnitsToAmount(v38 - (int) (gm_RandomFloat01() * v38 * -0.5f), gm_ActiveTownIndex);
+		p = (char*) office_holder_slots[i];
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, starting_credits);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
 		if (((ENTITY_SLOT*) p)->entity_state.u8 == 3) {
 			cm_AppendPacketFieldDelta(1, 1, 0x84, &v37);
 			if ((gm_RandomMod(2) & 0xffff) != 0) {
-				v50 = (float) gm_RandomFloat01() + 1.0f;
+				credit_scale = (float) gm_RandomFloat01() + 1.0f;
 				v42 = (gm_RandomMod(8) & 0xffff) + 1;
-				v38 = (v42 * v50 * v49 * 0.01f);
+				v38 = (v42 * credit_scale * starting_credits * 0.01f);
 				cm_AppendPacketFieldDelta(4, 1, 0x1ac, &v38);
 			}
 		}
 		cm_RequestChangeAttribute();
-		gm_SetEntityAge(p, (unsigned short) v25[i]);
+		gm_SetEntityAge(p, (unsigned short) age_rank_credit_defaults[i]);
 		k = amt_AssignOfficeHolder((unsigned char) shuffledIds[i], p, 0xff);
 		if (k != -1) {
 			while (1) {
@@ -198,8 +198,10 @@ int amt_InitOfficeHolders(void)
 			((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
 			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x80, 0);
 		}
-		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x16 || ((ENTITY_SLOT*) p)->f_166.u8 == 0x17 ||
-				 ((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
+		else if (
+			((ENTITY_SLOT*) p)->f_166.u8 == 0x16 || ((ENTITY_SLOT*) p)->f_166.u8 == 0x17 ||
+			((ENTITY_SLOT*) p)->f_166.u8 == 0x19
+		) {
 			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x40, 0);
 		}
 		else {
@@ -214,19 +216,19 @@ int amt_InitOfficeHolders(void)
 			}
 		}
 		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
-			int v39[6];
-			amt_FindOfficeSlotByType(0x25, v39);
-			amt_AssignOfficeHolder(v39[0], p, 0xff);
+			int office_type_37_slot[6];
+			amt_FindOfficeSlotByType(0x25, office_type_37_slot);
+			amt_AssignOfficeHolder(office_type_37_slot[0], p, 0xff);
 		}
 		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1a) {
-			int v40[6];
-			amt_FindOfficeSlotByType(0x24, v40);
-			amt_AssignOfficeHolder(v40[0], p, 0xff);
+			int office_type_36_slot[6];
+			amt_FindOfficeSlotByType(0x24, office_type_36_slot);
+			amt_AssignOfficeHolder(office_type_36_slot[0], p, 0xff);
 		}
 		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
-			int v41[6];
-			amt_FindOfficeSlotByType(0x23, v41);
-			amt_AssignOfficeHolder(v41[0], p, 0xff);
+			int office_type_35_slot[6];
+			amt_FindOfficeSlotByType(0x23, office_type_35_slot);
+			amt_AssignOfficeHolder(office_type_35_slot[0], p, 0xff);
 		}
 	}
 	do {
@@ -237,7 +239,7 @@ int amt_InitOfficeHolders(void)
 			if (m != 0 && n != 0) {
 				break;
 			}
-			p = (char*) v26[i];
+			p = (char*) office_holder_slots[i];
 			if (((ENTITY_SLOT*) p)->profession_type >= 0x17) {
 				if (m == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 0 && ((ENTITY_SLOT*) p)->f_5c == -1) {
 					m = (int) p;

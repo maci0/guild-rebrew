@@ -8,14 +8,14 @@ typedef struct {
 /* SIZE 0x14 */
 
 typedef struct {
-	int x0;
-	int a[4];
-	int b[4];
-	int x24;
-	int x28;
-	int c[4];
-	int d[4];
-	int x4c;
+	int product_id;
+	int ingredient_item_ids[4];
+	int ingredient_quantities[4];
+	int window_x;
+	int window_y;
+	int element_ids[4];
+	int ingredient_image_ids[4];
+	int detail_window_id;
 	int x50;
 	int x54;
 } Panel;
@@ -48,21 +48,21 @@ void d2_ResetBuildingUiSlots(void)
 		d2_WareOutputLanes[i].x8 = -1;
 	}
 	for (i = 0; i < 16; i++) {
-		d2_ProductionPanels[i].x0 = 0;
+		d2_ProductionPanels[i].product_id = 0;
 		for (j = 0; j < 4; j++) {
-			d2_ProductionPanels[i].a[j] = 0;
-			d2_ProductionPanels[i].b[j] = -1;
+			d2_ProductionPanels[i].ingredient_item_ids[j] = 0;
+			d2_ProductionPanels[i].ingredient_quantities[j] = -1;
 		}
-		d2_ProductionPanels[i].x24 = 16;
-		d2_ProductionPanels[i].x28 = i * 120 + 8;
-		d2_ProductionPanels[i].c[0] = -1;
-		d2_ProductionPanels[i].c[1] = -1;
-		d2_ProductionPanels[i].c[2] = -1;
-		d2_ProductionPanels[i].c[3] = -1;
+		d2_ProductionPanels[i].window_x = 16;
+		d2_ProductionPanels[i].window_y = i * 120 + 8;
+		d2_ProductionPanels[i].element_ids[0] = -1;
+		d2_ProductionPanels[i].element_ids[1] = -1;
+		d2_ProductionPanels[i].element_ids[2] = -1;
+		d2_ProductionPanels[i].element_ids[3] = -1;
 		for (j = 0; j < 4; j++) {
-			d2_ProductionPanels[i].d[j] = -1;
+			d2_ProductionPanels[i].ingredient_image_ids[j] = -1;
 		}
-		d2_ProductionPanels[i].x4c = -1;
+		d2_ProductionPanels[i].detail_window_id = -1;
 	}
 	d2_ProduktionCategoryFilter = 0;
 	for (i = 0; i < 16; i++) {
