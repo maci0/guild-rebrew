@@ -66,13 +66,16 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->sizePhase = TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
 				((D3_EMITTER_PARTICLE*) particle)->opacityPhase = TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT);
 				((D3_EMITTER_PARTICLE*) particle)->animationFrame = (slot_index % frame_count);
-				((D3_EMITTER_PARTICLE*) particle)->f4e =
-					(unsigned char) (rand() & emitter->f_d0.u8[3]) + emitter->f_d0.u8[2];
-				((D3_EMITTER_PARTICLE*) particle)->f4d =
-					(unsigned char) (rand() & emitter->f_d0.u8[3]) + emitter->f_d0.u8[1];
-				((D3_EMITTER_PARTICLE*) particle)->f4c =
-					(unsigned char) (rand() & emitter->f_d0.u8[3]) + emitter->f_d0.u8[0];
-				((D3_EMITTER_PARTICLE*) particle)->f4f.u8 = 0;
+				((D3_EMITTER_PARTICLE*) particle)->red =
+					(unsigned char) (rand() & emitter->colorBaseAndRandomMask.u8[3]) +
+					emitter->colorBaseAndRandomMask.u8[2];
+				((D3_EMITTER_PARTICLE*) particle)->green =
+					(unsigned char) (rand() & emitter->colorBaseAndRandomMask.u8[3]) +
+					emitter->colorBaseAndRandomMask.u8[1];
+				((D3_EMITTER_PARTICLE*) particle)->blue =
+					(unsigned char) (rand() & emitter->colorBaseAndRandomMask.u8[3]) +
+					emitter->colorBaseAndRandomMask.u8[0];
+				((D3_EMITTER_PARTICLE*) particle)->alpha.u8 = 0;
 				((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
 				scratch_vector[0] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
 				scratch_vector[1] = 2.0f * ((float) rand() * RAND_TO_UNIT_FLOAT) - 1.0f;
@@ -145,7 +148,8 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 				emitter->positionAmplitudeY * scratch_vector[1] + ((D3_EMITTER_PARTICLE*) particle)->positionY;
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 =
 				emitter->positionAmplitudeZ * scratch_vector[2] + ((D3_EMITTER_PARTICLE*) particle)->positionZ;
-			((D3_EMITTER_PARTICLE*) particle)->f48 = emitter->sizeAmplitude * scratch_vector[3] + emitter->f_e4.f32;
+			((D3_EMITTER_PARTICLE*) particle)->pointSize =
+				emitter->sizeAmplitude * scratch_vector[3] + emitter->f_e4.f32;
 			((D3_EMITTER_PARTICLE*) particle)->opacity =
 				emitter->opacityAmplitude * (float) sin(((D3_EMITTER_PARTICLE*) particle)->opacityPhase) +
 				emitter->baseOpacity;

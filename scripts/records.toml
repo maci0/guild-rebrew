@@ -1129,6 +1129,7 @@ seed_params = [
 [records.d3_particle_emitter.field_records]
 
 [records.d3_particle_emitter.field_names]
+"0xd0" = "colorBaseAndRandomMask"
 "0x48" = "positionAmplitudeX"
 "0x4c" = "positionAmplitudeY"
 "0x50" = "positionAmplitudeZ"
@@ -2325,6 +2326,11 @@ header = "src/Develop/Units/d3/d3_particle_emitters.c"
 struct = "EMITTER_PARTICLE"
 
 [records.d3_emitter_particle.field_names]
+"0x48" = "pointSize"
+"0x4c" = "blue"
+"0x4d" = "green"
+"0x4e" = "red"
+"0x4f" = "alpha"
 "0x00" = "velocityX"
 "0x04" = "velocityY"
 "0x08" = "velocityZ"

@@ -68,7 +68,7 @@ typedef struct D3_PARTICLE_EMITTER {
 	union {                         /* +0x0d0..+0x0d3 */
 		int s32;
 		unsigned char u8[4];
-	} f_d0;
+	} colorBaseAndRandomMask;
 	unsigned char f_d4;        /* +0x0d4 */
 	unsigned char f_d5;        /* +0x0d5 */
 	unsigned char pad_d6[0x2]; /* +0x0d6 */

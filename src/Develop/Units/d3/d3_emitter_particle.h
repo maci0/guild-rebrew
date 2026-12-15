@@ -29,15 +29,15 @@ typedef struct D3_EMITTER_PARTICLE {
 		float f32;
 		int s32;
 	} renderPositionZ;
-	float opacity;     /* +0x044 */
-	float f48;         /* +0x048 */
-	unsigned char f4c; /* +0x04c */
-	unsigned char f4d; /* +0x04d */
-	unsigned char f4e; /* +0x04e */
-	union {            /* +0x04f */
+	float opacity;       /* +0x044 */
+	float pointSize;     /* +0x048 */
+	unsigned char blue;  /* +0x04c */
+	unsigned char green; /* +0x04d */
+	unsigned char red;   /* +0x04e */
+	union {              /* +0x04f */
 		char c;
 		unsigned char u8;
-	} f4f;
+	} alpha;
 	unsigned char animationFrame; /* +0x050 */
 	unsigned char flags;          /* +0x051 */
 	unsigned char pad_52[0x2];    /* +0x052 */
