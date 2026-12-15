@@ -1,14 +1,14 @@
 typedef struct Sprite {
-	int a7;
+	int fade_flags;
 	char pad4[0x44 - 4];
-	int a1;
-	int a2;
-	int a3;
-	int a4;
-	int a6;
-	int t0;
-	int t1;
-	void* tex;
+	int left;
+	int top;
+	int width;
+	int height;
+	int duration_ticks;
+	int start_tick;
+	int last_update_tick;
+	void* texture;
 } Sprite;
 /* SIZE 0x64 */
 
@@ -16,7 +16,7 @@ typedef struct Sprite {
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 void* m_alloc(int size, const char* tag);
-void* d3_CreateSceneResource(int name, int a2);
+void* d3_CreateSceneResource(int name, int top);
 
 /* GOLD twin of GOLDTL d2_StartScreenFade: passes 1, not 0, as the second
  * argument of the texture load. */
@@ -27,7 +27,7 @@ Sprite* d2_CreateOverlaySprite(int x, int y, int w, int h, int textureName, int 
 	Sprite* p;
 
 	for (i = 0; i < 0x20; i++) {
-		if (((Sprite**)d2_OverlaySprites)[i] == 0) {
+		if (((Sprite**) d2_OverlaySprites)[i] == 0) {
 			break;
 		}
 	}
@@ -35,15 +35,15 @@ Sprite* d2_CreateOverlaySprite(int x, int y, int w, int h, int textureName, int 
 		return 0;
 	}
 	p = m_alloc(100, str_d2_fadeinfo);
-	p->a1 = x;
-	p->a2 = y;
-	p->a3 = w;
-	p->a4 = h;
-	p->a7 = flags;
-	p->a6 = duration;
-	p->tex = d3_CreateSceneResource(textureName, 1);
-	p->t0 = tb_TimerTicks;
-	p->t1 = tb_TimerTicks;
-	((Sprite**)d2_OverlaySprites)[i] = p;
+	p->left = x;
+	p->top = y;
+	p->width = w;
+	p->height = h;
+	p->fade_flags = flags;
+	p->duration_ticks = duration;
+	p->texture = d3_CreateSceneResource(textureName, 1);
+	p->start_tick = tb_TimerTicks;
+	p->last_update_tick = tb_TimerTicks;
+	((Sprite**) d2_OverlaySprites)[i] = p;
 	return p;
 }
