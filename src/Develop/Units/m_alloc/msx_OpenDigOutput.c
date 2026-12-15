@@ -2,24 +2,12 @@
 extern char str_sfx_OpenDigOutput[18];
 
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/msx_dig_driver.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int direct_sound, int device, void* format);
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 #pragma optimize("y", off)
-
-/* SIZE 0x1c */
-typedef struct MSX_DIG_DRIVER {
-	int driver_handle;
-	short format_tag;
-	short channels;
-	int samples_per_sec;
-	int avg_bytes_per_sec;
-	short block_align;
-	short bits_per_sample;
-	int active_sample_count;
-	int sample_handle_limit;
-} MSX_DIG_DRIVER;
 
 /* ADDRESS: GOLDTL 0x0042a120 */
 /* ADDRESS: GOLDDE 0x00424ab0 */

@@ -40882,3 +40882,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name voice allocation, setup, callback and fade values from their uses. All 13 client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name MSX driver format, timing, sample resume and stream scan values from their callers and uses. Read the stream handle through the track layout. All 12 client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Share the digital driver layout between output setup and handle lookup. Name driver and slot indices and read the handle limit through its field. All 15 client measurements agree, both English clients link, and both existing server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
