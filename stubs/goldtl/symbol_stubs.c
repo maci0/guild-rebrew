@@ -4360,7 +4360,7 @@ int __stdcall D3DXMatrixOrthoOffCenterRHDispatch(int a, int b, int c, int d, int
 	return 0;
 }
 
-void __cdecl AIL_shutdown(void)
+void __stdcall AIL_shutdown(void)
 {
 }
 
@@ -4385,6 +4385,16 @@ float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float
 
 void __stdcall D3DXPlaneFromPointNormalDispatch(float* plane, float* point, float* normal)
 {
+}
+
+void* __stdcall D3DXPlaneFromPointsDispatch(void* a, void* b, void* c, void* d)
+{
+	return (void*) 0;
+}
+
+void* __stdcall D3DXPlaneNormalizeDispatch(void* a, void* b)
+{
+	return (void*) 0;
 }
 
 void* __stdcall D3DXPlaneTransformDispatch(void* a, void* b, void* c)
