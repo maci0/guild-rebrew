@@ -4,23 +4,23 @@ int msx_FindWaveDriverIndex(int*);
 int msx_CloseStream(int);
 
 /* ADDRESS: GOLDTL 0x0042aca0 */
-int msx_CloseWaveStreams(int* o)
+int msx_CloseWaveStreams(int* wave_driver)
 {
-	int r = 0;
-	int idx;
-	int i;
-	int v;
+	int close_result = 0;
+	int driver_index;
+	int stream_index;
+	int stream_handle;
 
-	if (msx_Initialized != 0 && (idx = msx_FindWaveDriverIndex(o)) >= 0) {
-		for (i = 0; i < o[6]; i++) {
-			v = (msx_StreamHandles[idx])[i];
-			if (v != 0 && msx_CloseStream(v) != 0) {
-				r = -1;
+	if (msx_Initialized != 0 && (driver_index = msx_FindWaveDriverIndex(wave_driver)) >= 0) {
+		for (stream_index = 0; stream_index < wave_driver[6]; stream_index++) {
+			stream_handle = (msx_StreamHandles[driver_index])[stream_index];
+			if (stream_handle != 0 && msx_CloseStream(stream_handle) != 0) {
+				close_result = -1;
 			}
 		}
 	}
 	else {
-		r = -1;
+		close_result = -1;
 	}
-	return r;
+	return close_result;
 }

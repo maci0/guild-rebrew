@@ -1,23 +1,23 @@
 __declspec(dllimport) void __stdcall AIL_resume_sample(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int msx_FindSampleHandleIndex(int a);
+int msx_FindSampleHandleIndex(int sample_handle);
 
 /* ADDRESS: GOLDTL 0x0042a850 */
 /* ADDRESS: GOLDDE 0x00425050 */
-int msx_ResumeSample(int a)
+int msx_ResumeSample(int sample_handle)
 {
-	int r = 0;
+	int resume_result = 0;
 
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleHandleIndex(a) >= 0) {
-			AIL_resume_sample(a);
+		if (msx_FindSampleHandleIndex(sample_handle) >= 0) {
+			AIL_resume_sample(sample_handle);
 		}
 		else {
-			r = -1;
+			resume_result = -1;
 		}
 	}
 	else {
-		r = -1;
+		resume_result = -1;
 	}
-	return r;
+	return resume_result;
 }

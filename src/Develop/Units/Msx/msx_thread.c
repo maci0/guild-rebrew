@@ -11,14 +11,14 @@ void msx_RunTrackThread(void* arg);
 /* ADDRESS: GOLDDE 0x0041ca60 */
 void msx_RunTrackThread(void* arg)
 {
-	LARGE_INTEGER now;
+	LARGE_INTEGER counter;
 
 	while (msx_ThreadStopFlag == 0) {
-		if (!QueryPerformanceCounter(&now)) {
+		if (!QueryPerformanceCounter(&counter)) {
 			msx_ShutdownDrivers();
 		}
-		else if (now.QuadPart - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20) {
-			msx_LastThreadUpdateTick = now.QuadPart;
+		else if (counter.QuadPart - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20) {
+			msx_LastThreadUpdateTick = counter.QuadPart;
 			EnterCriticalSection(&msx_TrackLock);
 			msx_UpdateTracks();
 			LeaveCriticalSection(&msx_TrackLock);
@@ -31,13 +31,14 @@ void msx_RunTrackThread(void* arg)
 /* ADDRESS: GOLD 0x00423830 */
 /* ADDRESS: GOLDTL 0x0041fad0 */
 /* ADDRESS: GOLDDE 0x0041cb20 */
-int msx_InitDrivers(int a, int b, int c)
+int msx_InitDrivers(int channels, int bits_per_sample, int sample_rate)
 {
-	DWORD tid;
+	DWORD thread_id;
 
 	memset(((char*) &msx_NullTrack), 0, sizeof(char[0x128]));
 	InitializeCriticalSection(&msx_TrackLock);
-	if (msx_OpenDigOutput(&msx_TrackDriver, a, b, c) != 0 || msx_OpenDigOutput(&msx_AmbientDriver, a, b, c) != 0) {
+	if (msx_OpenDigOutput(&msx_TrackDriver, channels, bits_per_sample, sample_rate) != 0 ||
+		msx_OpenDigOutput(&msx_AmbientDriver, channels, bits_per_sample, sample_rate) != 0) {
 		return -1;
 	}
 	if (!QueryPerformanceFrequency(&(*(LARGE_INTEGER*) &msx_PerfCounterFreq))) {
@@ -45,7 +46,7 @@ int msx_InitDrivers(int a, int b, int c)
 		msx_TrackDriver = 0;
 		return -1;
 	}
-	if (CreateThread(0, 0, (LPTHREAD_START_ROUTINE) msx_RunTrackThread, 0, 0, &tid) == 0) {
+	if (CreateThread(0, 0, (LPTHREAD_START_ROUTINE) msx_RunTrackThread, 0, 0, &thread_id) == 0) {
 		msx_ReleaseWaveDriver((int*) msx_TrackDriver);
 		msx_TrackDriver = 0;
 		return -1;
