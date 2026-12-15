@@ -1,4 +1,7 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+
+#include <stddef.h>
 
 typedef struct {
 	unsigned char name;
@@ -19,10 +22,12 @@ typedef struct {
 	unsigned int flags : 8;
 } Method;
 
-extern Method g_1008540[];
-extern unsigned char g_7f4ca0[];
-extern float g_6628a8;
-extern unsigned char g_100af9c[];
+enum {
+	METHOD_COUNT = 73
+};
+
+extern AM_METHOD am_Methods[];
+extern const float flt_0_0;
 
 /* ADDRESS: GOLDDE 0x00483c40 */
 /* ADDRESS: GOLDTL 0x00495180 */
@@ -47,7 +52,7 @@ int ai_SelectEntityMethod(int entityId)
 	Method* method;
 	int result;
 
-	entity = g_7f4ca0 + entityId * 0x21c;
+	entity = (unsigned char*) gm_EntitySlotTable + entityId * 0x21c;
 	firstScore = -1.0e30f;
 	secondScore = -1.0e30f;
 	firstKind = 0;
@@ -59,7 +64,7 @@ int ai_SelectEntityMethod(int entityId)
 	firstOther.name = 0;
 	secondOther.name = 0;
 	index = 0;
-	method = g_1008540;
+	method = (Method*) am_Methods;
 
 	do {
 		if (method->kind == 0) {
@@ -109,9 +114,11 @@ int ai_SelectEntityMethod(int entityId)
 				secondOther = secondPos;
 			}
 		}
-	} while (++index, (int) ((char*) ++method + 0x28) < (int) g_100af9c);
+	} while (++index,
+			 (int) ((unsigned int) ++method + offsetof(Method, pick)) <
+				 (int) ((unsigned int) am_Methods + METHOD_COUNT * sizeof(AM_METHOD) + offsetof(AM_METHOD, start)));
 
-	if (firstScore != g_6628a8 && firstScore >= secondScore) {
+	if (firstScore != flt_0_0 && firstScore >= secondScore) {
 		((ENTITY_RECORD*) entity)->current_method = (unsigned char) firstKind;
 		*(Position*) (entity + 0x134) = firstBest;
 		((ENTITY_RECORD*) entity)->saved_method = (unsigned char) firstResult;

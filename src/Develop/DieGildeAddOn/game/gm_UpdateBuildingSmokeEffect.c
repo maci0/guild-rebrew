@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 
 typedef struct {
 	unsigned char category;
@@ -8,7 +9,6 @@ typedef struct {
 extern int g_7f4c00;
 extern int g_7f4c04;
 extern BUILDING_PROTOTYPE* g_868050;
-extern unsigned char g_7f4ca0[];
 extern void* g_7f4e1c[];
 extern int g_6b8010;
 
@@ -40,9 +40,11 @@ void gm_UpdateBuildingSmokeEffect(unsigned char* b)
 	}
 
 	for (i = 0; i < 0x300; i++) {
-		if (*(unsigned char*) (g_7f4ca0 + i * 0x21c + 8) > 0 && *(unsigned short*) (g_7f4ca0 + i * 0x21c) != 0xffff &&
-			*(unsigned char*) (g_7f4ca0 + i * 0x21c + 2) != 10 && *(int*) (g_7f4ca0 + i * 0x21c + 0x16c) == (int) b &&
-			*(unsigned char*) (g_7f4ca0 + i * 0x21c + 0x180) == 4) {
+		if (*(unsigned char*) (gm_EntitySlotTable + i * 0x21c + 8) > 0 &&
+			*(unsigned short*) (gm_EntitySlotTable + i * 0x21c) != 0xffff &&
+			*(unsigned char*) (gm_EntitySlotTable + i * 0x21c + 2) != 10 &&
+			*(int*) (gm_EntitySlotTable + i * 0x21c + 0x16c) == (int) b &&
+			*(unsigned char*) (gm_EntitySlotTable + i * 0x21c + 0x180) == 4) {
 			goto create;
 		}
 	}
