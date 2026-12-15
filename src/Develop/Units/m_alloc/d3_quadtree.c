@@ -1,6 +1,6 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Units/d3/d3_quadtree_record.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_quadtree_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 typedef struct Link {
 	char* e;
@@ -21,7 +21,8 @@ char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 	ctx = m_PoolAlloc(d3_QuadtreeNodePool, 0x48, 0x40);
 	for (l = *(Link**) (src + 0x3c); l != 0; l = l->next) {
 		d = *(char**) (l->e + 0x1ec);
-		if (*(float*) (d + 0x90) <= hi[0] && *(float*) (d + 0xa0) >= lo[0] && *(float*) (d + 0x98) <= hi[2] && *(float*) (d + 0xa8) >= lo[2]) {
+		if (*(float*) (d + 0x90) <= hi[0] && *(float*) (d + 0xa0) >= lo[0] && *(float*) (d + 0x98) <= hi[2] &&
+			*(float*) (d + 0xa8) >= lo[2]) {
 			d3_CollectActiveMeshObjects(l->e, ctx);
 		}
 	}
@@ -67,24 +68,30 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 		}
 		else {
 			for (p = (unsigned int*) node[0xf]; p != 0; p = (unsigned int*) p[1]) {
-				*((float*) (node + 4)) = ((double) *((float*) (node + 4)) < (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90)))
-											 ? *((float*) (node + 4))
-											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90));
-				*((float*) (node + 5)) = ((double) *((float*) (node + 5)) < (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94)))
-											 ? *((float*) (node + 5))
-											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94));
-				*((float*) (node + 6)) = ((double) *((float*) (node + 6)) < (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98)))
-											 ? *((float*) (node + 6))
-											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98));
-				*((float*) (node + 8)) = ((double) *((float*) (node + 8)) > (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0)))
-											 ? *((float*) (node + 8))
-											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0));
-				*((float*) (node + 9)) = ((double) *((float*) (node + 9)) > (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4)))
-											 ? *((float*) (node + 9))
-											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4));
-				*((float*) (node + 10)) = ((double) *((float*) (node + 10)) > (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8)))
-											  ? *((float*) (node + 10))
-											  : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8));
+				*((float*) (node + 4)) =
+					((double) *((float*) (node + 4)) < (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90)))
+						? *((float*) (node + 4))
+						: *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90));
+				*((float*) (node + 5)) =
+					((double) *((float*) (node + 5)) < (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94)))
+						? *((float*) (node + 5))
+						: *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94));
+				*((float*) (node + 6)) =
+					((double) *((float*) (node + 6)) < (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98)))
+						? *((float*) (node + 6))
+						: *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98));
+				*((float*) (node + 8)) =
+					((double) *((float*) (node + 8)) > (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0)))
+						? *((float*) (node + 8))
+						: *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0));
+				*((float*) (node + 9)) =
+					((double) *((float*) (node + 9)) > (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4)))
+						? *((float*) (node + 9))
+						: *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4));
+				*((float*) (node + 10)) =
+					((double) *((float*) (node + 10)) > (double) *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8)))
+						? *((float*) (node + 10))
+						: *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8));
 			}
 		}
 	}

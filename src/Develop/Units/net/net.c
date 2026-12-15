@@ -13,6 +13,7 @@
 /* The shared network reporter calls the external logger in all three clients. */
 #undef LogMessageInternal
 #include "../Error/error.h"
+
 #include <winsock2.h>
 
 #if defined(REBREW_SERVER)
@@ -24,54 +25,47 @@ char s_Unknown_winsock_error_u[] = "Unknown winsock error %u!!!";
 /* The English server retains named strings. The other builds pool these literals. */
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 
-char s_WSAECONNRESET[] =
-	"WSAECONNRESET: The virtual circuit was reset by the remote side executing a "
-	"hard or abortive close. The application should close the socket as it is no "
-	"longer usable. On a UPD-datagram socket this error would indicate that a "
-	"previous send operation resulted in an ICMP >Port Unreachable< message.";
+char s_WSAECONNRESET[] = "WSAECONNRESET: The virtual circuit was reset by the remote side executing a "
+						 "hard or abortive close. The application should close the socket as it is no "
+						 "longer usable. On a UPD-datagram socket this error would indicate that a "
+						 "previous send operation resulted in an ICMP >Port Unreachable< message.";
 
-char s_WSAETIMEDOUT[] =
-	"WSAETIMEDOUT: The connection has been dropped because of a network failure or "
-	"because the peer system failed to respond.";
+char s_WSAETIMEDOUT[] = "WSAETIMEDOUT: The connection has been dropped because of a network failure or "
+						"because the peer system failed to respond.";
 
-char s_WSAECONNABORTED[] =
-	"WSAECONNABORTED: The virtual circuit was terminated due to a time-out or other "
-	"failure. The application should close the socket as it is no longer usable.";
+char s_WSAECONNABORTED[] = "WSAECONNABORTED: The virtual circuit was terminated due to a time-out or other "
+						   "failure. The application should close the socket as it is no longer usable.";
 
-char s_WSAEINVAL[] =
-	"WSAEINVAL: The socket has not been bound with bind, or an unknown flag was "
-	"specified, or MSG_OOB was specified for a socket with SO_OOBINLINE enabled or "
-	"(for byte stream sockets only) len was zero or negative.";
+char s_WSAEINVAL[] = "WSAEINVAL: The socket has not been bound with bind, or an unknown flag was "
+					 "specified, or MSG_OOB was specified for a socket with SO_OOBINLINE enabled or "
+					 "(for byte stream sockets only) len was zero or negative.";
 
 char s_WSAEMSGSIZE[] = "WSAEMSGSIZE: The message was too large to fit into the specified buffer and was truncated.";
 
 char s_WSAEWOULDBLOCK[] = "WSAEWOULDBLOCK: The socket is marked as nonblocking and the receive operation would block.";
 
-char s_WSAESHUTDOWN[] =
-	"WSAESHUTDOWN: The socket has been shut down; it is not possible to receive on a "
-	"socket after shutdown has been invoked with how set to SD_RECEIVE or SD_BOTH.";
+char s_WSAESHUTDOWN[] = "WSAESHUTDOWN: The socket has been shut down; it is not possible to receive on a "
+						"socket after shutdown has been invoked with how set to SD_RECEIVE or SD_BOTH.";
 
-char s_WSAEOPNOTSUPP[] =
-	"WSAEOPNOTSUPP: MSG_OOB was specified, but the socket is not stream-style such "
-	"as type SOCK_STREAM, OOB data is not supported in the communication domain "
-	"associated with this socket, or the socket is unidirectional and supports only "
-	"send operations.";
+char s_WSAEOPNOTSUPP[] = "WSAEOPNOTSUPP: MSG_OOB was specified, but the socket is not stream-style such "
+						 "as type SOCK_STREAM, OOB data is not supported in the communication domain "
+						 "associated with this socket, or the socket is unidirectional and supports only "
+						 "send operations.";
 
 char s_WSAENOTSOCK[] = "WSAENOTSOCK: The descriptor is not a socket.";
 
-char s_WSAENETRESET[] =
-	"WSAENETRESET: The connection has been broken due to the keep-alive activity "
-	"detecting a failure while the operation was in progress.";
+char s_WSAENETRESET[] = "WSAENETRESET: The connection has been broken due to the keep-alive activity "
+						"detecting a failure while the operation was in progress.";
 
-char s_WSAEINPROGRESS[] =
-	"WSAEINPROGRESS: A blocking Windows Sockets 1.1 call is in progress, or the "
-	"service provider is still processing a callback function.";
+char s_WSAEINPROGRESS[] = "WSAEINPROGRESS: A blocking Windows Sockets 1.1 call is in progress, or the "
+						  "service provider is still processing a callback function.";
 
 char s_WSAEINTR[] = "WSAEINTR: The (blocking) call was canceled through WSACancelBlockingCall.";
 
 char s_WSAENOTCONN[] = "WSAENOTCONN: The socket is not connected.";
 
-char s_WSAEFAULT[] = "WSAEFAULT: The buf parameter is not completely contained in a valid part of the user address space";
+char s_WSAEFAULT[] =
+	"WSAEFAULT: The buf parameter is not completely contained in a valid part of the user address space";
 
 char s_WSAENETDOWN[] = "WSAENETDOWN: The network subsystem has failed!";
 
@@ -82,22 +76,38 @@ char s_Cant_set_SO_SNDBUF[] = "Can't set SO_SNDBUF on Socket";
 char s_Cant_set_SO_RCVBUF[] = "Can't set SO_RCVBUF on Socket";
 
 #else
-#define s_WSAECONNRESET "WSAECONNRESET: The virtual circuit was reset by the remote side executing a " \
-"hard or abortive close. The application should close the socket as it is no " "longer usable. On a UPD-datagram socket this error would indicate that a " \
-"previous send operation resulted in an ICMP >Port Unreachable< message."
-#define s_WSAETIMEDOUT "WSAETIMEDOUT: The connection has been dropped because of a network failure or " "because the peer system failed to respond."
-#define s_WSAECONNABORTED "WSAECONNABORTED: The virtual circuit was terminated due to a time-out or other " "failure. The application should close the socket as it is no longer usable."
-#define s_WSAEINVAL "WSAEINVAL: The socket has not been bound with bind, or an unknown flag was " \
-"specified, or MSG_OOB was specified for a socket with SO_OOBINLINE enabled or " "(for byte stream sockets only) len was zero or negative."
+#define s_WSAECONNRESET                                                                                                \
+	"WSAECONNRESET: The virtual circuit was reset by the remote side executing a "                                     \
+	"hard or abortive close. The application should close the socket as it is no "                                     \
+	"longer usable. On a UPD-datagram socket this error would indicate that a "                                        \
+	"previous send operation resulted in an ICMP >Port Unreachable< message."
+#define s_WSAETIMEDOUT                                                                                                 \
+	"WSAETIMEDOUT: The connection has been dropped because of a network failure or "                                   \
+	"because the peer system failed to respond."
+#define s_WSAECONNABORTED                                                                                              \
+	"WSAECONNABORTED: The virtual circuit was terminated due to a time-out or other "                                  \
+	"failure. The application should close the socket as it is no longer usable."
+#define s_WSAEINVAL                                                                                                    \
+	"WSAEINVAL: The socket has not been bound with bind, or an unknown flag was "                                      \
+	"specified, or MSG_OOB was specified for a socket with SO_OOBINLINE enabled or "                                   \
+	"(for byte stream sockets only) len was zero or negative."
 #define s_WSAEMSGSIZE "WSAEMSGSIZE: The message was too large to fit into the specified buffer and was truncated."
 #define s_WSAEWOULDBLOCK "WSAEWOULDBLOCK: The socket is marked as nonblocking and the receive operation would block."
-#define s_WSAESHUTDOWN "WSAESHUTDOWN: The socket has been shut down; it is not possible to receive on a " "socket after shutdown has been invoked with how set to SD_RECEIVE or SD_BOTH."
-#define s_WSAEOPNOTSUPP "WSAEOPNOTSUPP: MSG_OOB was specified, but the socket is not stream-style such " \
-"as type SOCK_STREAM, OOB data is not supported in the communication domain " "associated with this socket, or the socket is unidirectional and supports only " \
-"send operations."
+#define s_WSAESHUTDOWN                                                                                                 \
+	"WSAESHUTDOWN: The socket has been shut down; it is not possible to receive on a "                                 \
+	"socket after shutdown has been invoked with how set to SD_RECEIVE or SD_BOTH."
+#define s_WSAEOPNOTSUPP                                                                                                \
+	"WSAEOPNOTSUPP: MSG_OOB was specified, but the socket is not stream-style such "                                   \
+	"as type SOCK_STREAM, OOB data is not supported in the communication domain "                                      \
+	"associated with this socket, or the socket is unidirectional and supports only "                                  \
+	"send operations."
 #define s_WSAENOTSOCK "WSAENOTSOCK: The descriptor is not a socket."
-#define s_WSAENETRESET "WSAENETRESET: The connection has been broken due to the keep-alive activity " "detecting a failure while the operation was in progress."
-#define s_WSAEINPROGRESS "WSAEINPROGRESS: A blocking Windows Sockets 1.1 call is in progress, or the " "service provider is still processing a callback function."
+#define s_WSAENETRESET                                                                                                 \
+	"WSAENETRESET: The connection has been broken due to the keep-alive activity "                                     \
+	"detecting a failure while the operation was in progress."
+#define s_WSAEINPROGRESS                                                                                               \
+	"WSAEINPROGRESS: A blocking Windows Sockets 1.1 call is in progress, or the "                                      \
+	"service provider is still processing a callback function."
 #define s_WSAEINTR "WSAEINTR: The (blocking) call was canceled through WSACancelBlockingCall."
 #define s_WSAENOTCONN "WSAENOTCONN: The socket is not connected."
 #define s_WSAEFAULT "WSAEFAULT: The buf parameter is not completely contained in a valid part of the user address space"
@@ -240,18 +250,30 @@ void nt_FormatStats(void)
 	char total[128];
 	unsigned int type;
 
-	sprintf(total, "Recv: %u Packets w/ %u bytes, Send: %u Packets w/ %u bytes",
-		nt_RecvPackets, nt_RecvBytes, nt_SendPackets, nt_SendBytes);
+	sprintf(
+		total,
+		"Recv: %u Packets w/ %u bytes, Send: %u Packets w/ %u bytes",
+		nt_RecvPackets,
+		nt_RecvBytes,
+		nt_SendPackets,
+		nt_SendBytes
+	);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, total, 1);
 	for (type = 0; type < 0x6a; type++) {
-		sprintf(line,
+		sprintf(
+			line,
 			"%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)",
 			type,
-			nt_CmdStats[type][0], (double) nt_CmdStats[type][0] * 100.0 / (double) nt_RecvPackets,
-			nt_CmdStats[type][1], (double) nt_CmdStats[type][1] * 100.0 / (double) nt_RecvBytes,
-			nt_CmdStats[type][2], (double) nt_CmdStats[type][2] * 100.0 / (double) nt_SendPackets,
-			nt_CmdStats[type][3], (double) nt_CmdStats[type][3] * 100.0 / (double) nt_SendBytes);
+			nt_CmdStats[type][0],
+			(double) nt_CmdStats[type][0] * 100.0 / (double) nt_RecvPackets,
+			nt_CmdStats[type][1],
+			(double) nt_CmdStats[type][1] * 100.0 / (double) nt_RecvBytes,
+			nt_CmdStats[type][2],
+			(double) nt_CmdStats[type][2] * 100.0 / (double) nt_SendPackets,
+			nt_CmdStats[type][3],
+			(double) nt_CmdStats[type][3] * 100.0 / (double) nt_SendBytes
+		);
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, line, 1);
 	}
@@ -320,13 +342,23 @@ int nt_Connect(char* host, int port)
 		opt = 1;
 		if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, (char*) &opt, 4) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_REUSEADDR failed", 1);
+			NT_LAYOUT_LOG(
+				"D:\\develop\\units\\net\\net.c",
+				__LINE__,
+				"nt_Connect(): setsockopt SO_REUSEADDR failed",
+				1
+			);
 			goto fail;
 		}
 		opt = 1;
 		if (setsockopt(s, SOL_SOCKET, SO_DONTLINGER, (char*) &opt, 4) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_DONTLINGER failed", 1);
+			NT_LAYOUT_LOG(
+				"D:\\develop\\units\\net\\net.c",
+				__LINE__,
+				"nt_Connect(): setsockopt SO_DONTLINGER failed",
+				1
+			);
 			goto fail;
 		}
 		opt = 0x40000;
@@ -472,20 +504,35 @@ int nt_Recv(void)
 		if (*(int*) (cmd + 4) != -1) {
 			if (*(int*) (cmd + 8) == nt_LastRequCount + 1) {
 				nt_LastRequCount = *(int*) (cmd + 8);
-			} else if (*(int*) (cmd + 8) == cm_LastSyncCount) {
-				sprintf(buf,
-					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
-					*(int*) (cmd + 8), cm_LastSyncCount);
+			}
+			else if (*(int*) (cmd + 8) == cm_LastSyncCount) {
+				sprintf(
+					buf,
+					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is "
+					"%li",
+					*(int*) (cmd + 8),
+					cm_LastSyncCount
+				);
 				/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
-			} else if (cmd[0] == 0x20 && cmd[0x10] == 0xe) {
-				sprintf(buf, "nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
-					*(int*) (cmd + 8), nt_LastRequCount);
+			}
+			else if (cmd[0] == 0x20 && cmd[0x10] == 0xe) {
+				sprintf(
+					buf,
+					"nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
+					*(int*) (cmd + 8),
+					nt_LastRequCount
+				);
 				/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
-			} else {
-				sprintf(buf, "nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li",
-					*(int*) (cmd + 8), nt_LastRequCount);
+			}
+			else {
+				sprintf(
+					buf,
+					"nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li",
+					*(int*) (cmd + 8),
+					nt_LastRequCount
+				);
 				/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
 				nt_LastRequCount = *(int*) (cmd + 8);

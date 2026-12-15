@@ -1,7 +1,6 @@
+#include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/Msx/msx.h"
-
 
 extern char str_CHAPTER_4_OUTRO[];
 extern char str_TUTORIAL_CHAPTER_4_sbf[];

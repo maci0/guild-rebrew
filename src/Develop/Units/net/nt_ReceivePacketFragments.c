@@ -2,8 +2,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "net.h"
-#include <stdio.h>
 
+#include <stdio.h>
 
 /* Inferred Gold name; native twin is GoldTL 4210a0. */
 /* ADDRESS: GOLD 0x00424c80 */

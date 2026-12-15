@@ -1,10 +1,10 @@
 unsigned int g_broadcast_ff = 0xffffffff;
 
-
 #define WIN32_LEAN_AND_MEAN
+#include "../Error/error.h"
+
 #include <windows.h>
 #include <winsock.h>
-#include "../Error/error.h"
 
 /* REF 0x10027030: dword 0xffffffff then path then "Sending Broadcast".
  * Anonymous string COMDATs omitted the leading dword and shifted every later

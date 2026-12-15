@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/Units/net/net.h"
+
+#include <string.h>
 
 #pragma intrinsic(memcpy, memset)
 

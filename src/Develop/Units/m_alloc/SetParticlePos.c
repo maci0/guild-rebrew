@@ -1,5 +1,5 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLD 0x0040f8f0 */

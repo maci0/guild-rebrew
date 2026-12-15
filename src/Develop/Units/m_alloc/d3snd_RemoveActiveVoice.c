@@ -11,7 +11,6 @@ struct ACTIVE_VOICE_NODE {
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-
 /* ADDRESS: GOLDTL 0x004c0a10 */
 void d3snd_RemoveActiveVoice(int* key)
 {
@@ -19,12 +18,14 @@ void d3snd_RemoveActiveVoice(int* key)
 	ACTIVE_VOICE_NODE* p;
 
 	prev = 0;
-	for (p = (*(ACTIVE_VOICE_NODE**)&d3snd_TrackedVoiceListHead); p != 0; p = p->next) {
+	for (p = (*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead); p != 0; p = p->next) {
 		if (p->f0 == key) {
-			if (prev != 0)
+			if (prev != 0) {
 				prev->next = p->next;
-			else
-				(*(ACTIVE_VOICE_NODE**)&d3snd_TrackedVoiceListHead) = p->next;
+			}
+			else {
+				(*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = p->next;
+			}
 			d3snd_SetVoiceFlag0x10(p->f0, 0);
 			m_FreeTracked(p);
 			return;

@@ -7,11 +7,11 @@ void d3_ResetLightBuffers(void)
 {
 	d3_LightSortCount = 0;
 	d3_MaxLightListCount = 0;
-	m_FreeTracked((*(int*)&d3_LightSortList));
-	(*(int*)&d3_LightSortList) = 0;
+	m_FreeTracked((*(int*) &d3_LightSortList));
+	(*(int*) &d3_LightSortList) = 0;
 	d3_LightBufferResetSlot = 0;
 	d3_MaxActiveLights = 0;
-	m_FreeTracked((*(int*)&d3_ActiveLights));
-	(*(int*)&d3_ActiveLights) = 0;
+	m_FreeTracked((*(int*) &d3_ActiveLights));
+	(*(int*) &d3_ActiveLights) = 0;
 	d3_SceneRenderLock = 0;
 }
