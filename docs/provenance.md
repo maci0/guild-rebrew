@@ -40634,3 +40634,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Format the resource drawing, mouse input and loading screen callers before naming their shared no-op. All eight affected client function measurements agree with the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name the one-byte Gold no-op and update its typed callers without changing their signatures. Preserve the edition-specific absolute handler targets because they identify separate native addresses. All 14,083 client measurements agree after accounting for the name, and both server rebuilds and 1,446 server data checks agree. Strict lint and 280 tests pass. Naming scope approved by the repository owner.
+
+- 2026-12-16. Format the entity chain refresh caller before naming its packet parameter declaration. All three client editions retain the same 469-byte RELOC measurement. Naming scope approved by the repository owner.
