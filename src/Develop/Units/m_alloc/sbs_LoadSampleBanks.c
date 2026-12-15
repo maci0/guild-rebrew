@@ -11,25 +11,23 @@ int sbs_GetFileSize(char*);
 /* ADDRESS: GOLDTL 0x00424de0 */
 int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 {
-	void* fp;
-	char buf[0x100];
+	void* list_file;
+	char token_buffer[0x100];
 	int result;
-	void* tail;
-	SBS_SET_RECORD* prev;
-	void* node;
-	void* hdr;
-	char* p;
-	char* s;
-	char* d;
-	int fillSize;
+	void* last_sample;
+	SBS_SET_RECORD* last_set;
+	void* new_record;
+	void* sample_set;
+	char* token_cursor;
+	int zero_byte_count;
 
-	tail = 0;
+	last_sample = 0;
 	result = 0;
 	if (sbs_BankManager != 0) {
 		goto fail;
 	}
-	fp = fopen(sampleListPath, "rt");
-	if (fp == 0) {
+	list_file = fopen(sampleListPath, "rt");
+	if (list_file == 0) {
 		goto fail;
 	}
 	sbs_BankManager = m_alloc(0x40, "sbs_Load");
@@ -38,10 +36,10 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		result = -1;
 		goto done;
 	}
-	fillSize = 0x40;
+	zero_byte_count = 0x40;
 	__asm {
 		mov edi, sbs_BankManager
-		mov ebx, fillSize
+		mov ebx, zero_byte_count
 		xor eax, eax
 		lea ecx, [edi+edi*2]
 		and ecx, 3
@@ -56,44 +54,44 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		add ecx, ebx
 		rep stosb
 	}
-	if (fscanf(fp, "%s", sbs_BankManager) == -1)
+	if (fscanf(list_file, "%s", sbs_BankManager) == -1)
 	{
 		result = -1;
 		goto after_banks;
 	}
-	p = sbs_BankManager;
+	token_cursor = sbs_BankManager;
 	for (;;) {
-		p = strstr(p, "~");
-		if (p == 0) {
+		token_cursor = strstr(token_cursor, "~");
+		if (token_cursor == 0) {
 			break;
 		}
-		*p = 0x20;
-		p++;
+		*token_cursor = 0x20;
+		token_cursor++;
 	}
 	for (;;) {
-		if (fscanf(fp, "%s", buf) == -1) {
+		if (fscanf(list_file, "%s", token_buffer) == -1) {
 			result = -1;
 			goto after_banks;
 		}
-		if (strcmp(buf, "{EndOfSamples}") == 0) {
+		if (strcmp(token_buffer, "{EndOfSamples}") == 0) {
 			break;
 		}
-		node = m_alloc(0x108, "sbs_Load");
-		if (tail != 0) {
-			*(void**) ((char*) tail + 0x104) = node;
+		new_record = m_alloc(0x108, "sbs_Load");
+		if (last_sample != 0) {
+			*(void**) ((char*) last_sample + 0x104) = new_record;
 		}
 		else {
-			*(void**) (sbs_BankManager + 0x38) = node;
+			*(void**) (sbs_BankManager + 0x38) = new_record;
 		}
-		tail = node;
-		if (node == 0) {
+		last_sample = new_record;
+		if (new_record == 0) {
 			result = -1;
 			goto done;
 		}
-		fillSize = 0x108;
+		zero_byte_count = 0x108;
 		__asm {
-			mov edi, node
-			mov ebx, fillSize
+			mov edi, new_record
+			mov ebx, zero_byte_count
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -108,49 +106,49 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 			add ecx, ebx
 			rep stosb
 		}
-		for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~"))
+		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0; token_cursor = strstr(token_cursor + 1, "~"))
 		{
-			*p = 0x20;
+			*token_cursor = 0x20;
 		}
-		strncpy(node, buf, 0x100);
-		p = strstr(buf, "%lang");
-		if (p != 0) {
-			*p = 0;
-			strcat(buf, languageSuffix);
-			strcat(buf, (char*) node + (p - buf) + 5);
+		strncpy(new_record, token_buffer, 0x100);
+		token_cursor = strstr(token_buffer, "%lang");
+		if (token_cursor != 0) {
+			*token_cursor = 0;
+			strcat(token_buffer, languageSuffix);
+			strcat(token_buffer, (char*) new_record + (token_cursor - token_buffer) + 5);
 		}
-		*(int*) ((char*) node + 0x100) = sbs_GetFileSize(buf);
+		*(int*) ((char*) new_record + 0x100) = sbs_GetFileSize(token_buffer);
 	}
 after_banks:
 	if (result != 0) {
 		goto done;
 	}
-	prev = 0;
+	last_set = 0;
 	for (;;) {
-		tail = 0;
-		if (fscanf(fp, "%s", buf) == -1) {
+		last_sample = 0;
+		if (fscanf(list_file, "%s", token_buffer) == -1) {
 			result = -1;
 			goto done;
 		}
-		if (strcmp(buf, "{EndOfSampleBank}") == 0) {
+		if (strcmp(token_buffer, "{EndOfSampleBank}") == 0) {
 			break;
 		}
-		node = m_alloc(0x40, "sbs_Load");
-		if (prev != 0) {
-			prev->next_set.vp = node;
+		new_record = m_alloc(0x40, "sbs_Load");
+		if (last_set != 0) {
+			last_set->next_set.vp = new_record;
 		}
 		else {
-			*(void**) (sbs_BankManager + 0x3c) = node;
+			*(void**) (sbs_BankManager + 0x3c) = new_record;
 		}
-		hdr = node;
-		if (hdr == 0) {
+		sample_set = new_record;
+		if (sample_set == 0) {
 			result = -1;
 			goto done;
 		}
-		fillSize = 0x40;
+		zero_byte_count = 0x40;
 		__asm {
-			mov edi, hdr
-			mov ebx, fillSize
+			mov edi, sample_set
+			mov ebx, zero_byte_count
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -165,35 +163,35 @@ after_banks:
 			add ecx, ebx
 			rep stosb
 		}
-		for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~"))
+		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0; token_cursor = strstr(token_cursor + 1, "~"))
 		{
-			*p = 0x20;
+			*token_cursor = 0x20;
 		}
-		strncpy(hdr, buf, 0x32);
+		strncpy(sample_set, token_buffer, 0x32);
 		for (;;) {
-			if (fscanf(fp, "%s", buf) == -1) {
+			if (fscanf(list_file, "%s", token_buffer) == -1) {
 				result = -1;
 				goto done;
 			}
-			if (strcmp(buf, "{EndOfVariation}") == 0) {
+			if (strcmp(token_buffer, "{EndOfVariation}") == 0) {
 				break;
 			}
-			node = m_alloc(0x108, "sbs_Load");
-			if (tail == 0) {
-				*(void**) ((char*) hdr + 0x38) = node;
+			new_record = m_alloc(0x108, "sbs_Load");
+			if (last_sample == 0) {
+				*(void**) ((char*) sample_set + 0x38) = new_record;
 			}
 			else {
-				*(void**) ((char*) tail + 0x104) = node;
+				*(void**) ((char*) last_sample + 0x104) = new_record;
 			}
-			tail = node;
-			if (node == 0) {
+			last_sample = new_record;
+			if (new_record == 0) {
 				result = -1;
 				goto done;
 			}
-			fillSize = 0x108;
+			zero_byte_count = 0x108;
 			__asm {
-				mov edi, node
-				mov ebx, fillSize
+				mov edi, new_record
+				mov ebx, zero_byte_count
 				xor eax, eax
 				lea ecx, [edi+edi*2]
 				and ecx, 3
@@ -208,27 +206,28 @@ after_banks:
 				add ecx, ebx
 				rep stosb
 			}
-			for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~"))
+			for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
+				 token_cursor = strstr(token_cursor + 1, "~"))
 			{
-				*p = 0x20;
+				*token_cursor = 0x20;
 			}
-			strncpy(node, buf, 0x100);
-			p = strstr(buf, "%lang");
-			if (p != 0) {
-				*p = 0;
-				strcat(buf, languageSuffix);
-				strcat(buf, (char*) node + (p - buf) + 5);
+			strncpy(new_record, token_buffer, 0x100);
+			token_cursor = strstr(token_buffer, "%lang");
+			if (token_cursor != 0) {
+				*token_cursor = 0;
+				strcat(token_buffer, languageSuffix);
+				strcat(token_buffer, (char*) new_record + (token_cursor - token_buffer) + 5);
 			}
-			*(int*) ((char*) node + 0x100) = sbs_GetFileSize(buf);
-			if (*(int*) ((char*) node + 0x100) != 0) {
-				*(int*) (sbs_BankManager + 0x34) += *(int*) ((char*) node + 0x100);
-				*(int*) ((char*) hdr + 0x34) += *(int*) ((char*) node + 0x100);
+			*(int*) ((char*) new_record + 0x100) = sbs_GetFileSize(token_buffer);
+			if (*(int*) ((char*) new_record + 0x100) != 0) {
+				*(int*) (sbs_BankManager + 0x34) += *(int*) ((char*) new_record + 0x100);
+				*(int*) ((char*) sample_set + 0x34) += *(int*) ((char*) new_record + 0x100);
 			}
 		}
-		prev = hdr;
+		last_set = sample_set;
 	}
 done:
-	fclose(fp);
+	fclose(list_file);
 	return result;
 fail:
 	return -1;

@@ -2107,7 +2107,7 @@ include = "Develop/Units/Msx/sbs_set_record.h"
 existing_header = true
 stride = 0x40
 producer_functions = ["sbs_FindSet", "sbs_GetFirstSet", "sbs_GetLastSet", "sbs_GetNextSet"]
-seed_locals = ["sbs_LoadSampleBanks:node", "sbs_CreateSet:new_set"]
+seed_locals = ["sbs_LoadSampleBanks:new_record", "sbs_CreateSet:new_set"]
 [records.sbs_set_record.field_records]
 "0x3c" = "sbs_set_record"
 "0x38" = "sbs_sample_entry"
