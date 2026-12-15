@@ -283,15 +283,18 @@ extern unsigned char g_before_nstream[0x1018];
 extern unsigned char g_bss_section_tail[0x8];
 
 /* Known zero-fill alignment intervals; no standalone allocation. */
-/* Remaining initialized intervals, already supplied by native owners:
- * the 488-byte pool at SERVER 0x10027110 is a literal pool (storage_kind
- * literal), not a span; the 18-byte trace interval at 0x1002732a mixes
- * padding with "--> "/"??? " literals, so it stays a span. */
+/* .data (continued): remaining initialized intervals, already supplied
+ * by native owners. The 488-byte pool at SERVER 0x10027110 is a literal
+ * pool (storage_kind literal), not a span; the 18-byte trace interval
+ * at 0x1002732a mixes padding with "--> "/"??? " literals, so it stays
+ * a span. */
 extern unsigned char g_alignment_after_error_append_mode[1];
 extern unsigned char g_alignment_after_error_path_format[2];
 extern unsigned char g_error_diagnostic_literal_pool[488];
 extern unsigned char g_alignment_after_error_crlf[1];
 extern unsigned char g_error_trace_literal_span[18];
+
+/* .rdata (continued) */
 extern unsigned char g_alignment_after_dynasty_initial_trait_offset[4];
 
 #endif /* REBREW_LAYOUT_SPANS_H */
