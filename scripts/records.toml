@@ -1929,10 +1929,18 @@ targets = ["GOLDTL", "GOLDDE"]
 "0x0" = "name_first_char"
 "0x40" = "reference_count"
 "0x44" = "alias_texture_index"
+"0x48" = "animation_group_id"
 "0x50" = "texture_handle"
 "0x54" = "texture_flags"
+"0x58" = "style_key"
+"0x5c" = "animation_frame_count"
+"0x5d" = "animation_frame_index"
+"0x5e" = "animation_rate_flags"
 "0x60" = "format"
 "0x64" = "width"
+[records.d3_texture_tl.byte_span_names]
+"0x1" = "name_tail"
+
 
 [records.d3_object_animation]
 access_views = true

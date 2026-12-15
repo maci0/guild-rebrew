@@ -14,16 +14,8 @@ typedef struct {
 } D3_TEX_ANIM_SLOT;
 /* SIZE 0x80 */
 #else
-typedef struct {
-	char pad00[0x40];
-	int reference_count;
-	char pad44[0x5c - 0x44];
-	unsigned char animation_frame_count;
-	unsigned char animation_frame_index;
-	unsigned char animation_rate_flags;
-	char pad5f[0x70 - 0x5f];
-} D3_TEX_ANIM_SLOT;
-/* SIZE 0x70 */
+#include "Develop/Units/d3/d3_texture_tl.h"
+typedef D3_TEXTURE_TL D3_TEX_ANIM_SLOT;
 #endif
 
 extern char* d3_TextureBank;
