@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef struct
-{
+typedef struct {
 	int dlg;
 	int flags;
 	int win;
@@ -31,7 +30,7 @@ int io_AppendText(char*, ...);
 #define LANDKARTE_WINDOW d2_CurrentWindowId
 #define LANDKARTE_CONTEXT (*(int*) 0x6ed930)
 #define LANDKARTE_MAP_CONTEXT (*(int*) 0x6f26ac)
-#define LANDKARTE_WINDOW_MODE (*(int*) &((GOLD_GUI_WINDOW*) d2_CurrentWindow)->unk_284[0x108])
+#define LANDKARTE_WINDOW_MODE (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->map_preview_enabled)
 #else
 #define LANDKARTE_FORM s_6ab3e4
 #define LANDKARTE_WINDOW d2_CurrentWindowId

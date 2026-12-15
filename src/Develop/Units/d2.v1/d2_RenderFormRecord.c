@@ -183,7 +183,7 @@ int d2_RenderFormRecord(void)
 			((void(__cdecl*)(int, int, int, int)) 0x40b780)(c, b, a, t);
 		}
 	}
-	if (*(int*) (rec + 0x38c) != 0) {
+	if (((GOLD_GUI_WINDOW*) rec)->map_preview_enabled != 0) {
 		p = (int*) 0x6ed930;
 		w = p[2];
 		h = p[1];

@@ -25,7 +25,8 @@ typedef struct {
 	short font;
 	char unk_27e[2];
 	int active;
-	char unk_284[0x10c];
+	char unk_284[0x108];
+	int map_preview_enabled;
 	void* background_texture;
 	char unk_394[4];
 	int margin[4];
