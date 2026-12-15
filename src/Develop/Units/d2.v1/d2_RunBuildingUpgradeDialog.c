@@ -14,11 +14,11 @@ typedef struct GOLDTL_Msg5c30 {
 	int owner_entity_id;    /* 0x08 */
 	int building_entity_id; /* 0x0c */
 	char pad10[0x18];
-	int f28;            /* 0x28 */
-	int f2c;            /* 0x2c */
-	int f30;            /* 0x30 */
-	unsigned short f34; /* 0x34 */
-	unsigned char f36;  /* 0x36 */
+	int game_time;                      /* 0x28 */
+	int game_time_hour;                 /* 0x2c */
+	int game_time_slice_dword;          /* 0x30 */
+	unsigned short game_time_tail_word; /* 0x34 */
+	unsigned char f36;                  /* 0x36 */
 	char pad37[0x21];
 	int building_entity_id_copy; /* 0x58 */
 	char pad5c[0x9c];
@@ -142,10 +142,10 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		msg.owner_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 		msg.building_entity_id = buildingEntry->entity_id.s32;
 		msg.f36 = 1;
-		msg.f28 = gm_GameTime.a;
-		msg.f2c = gm_GameTime.b;
-		msg.f30 = gm_GameTime.c;
-		msg.f34 = gm_GameTime.d;
+		msg.game_time = gm_GameTime.a;
+		msg.game_time_hour = gm_GameTime.b;
+		msg.game_time_slice_dword = gm_GameTime.c;
+		msg.game_time_tail_word = gm_GameTime.d;
 		msg.building_entity_id_copy = msg.building_entity_id;
 		cm_SendLogAction(str_building_upgrade);
 		cm_RequestMoveCredits(
@@ -184,10 +184,10 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	msg.owner_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 	msg.building_entity_id = buildingEntry->entity_id.s32;
 	msg.f36 = 1;
-	msg.f28 = gm_GameTime.a;
-	msg.f30 = gm_GameTime.c;
-	msg.f2c = gm_GameTime.b;
-	msg.f34 = gm_GameTime.d;
+	msg.game_time = gm_GameTime.a;
+	msg.game_time_slice_dword = gm_GameTime.c;
+	msg.game_time_hour = gm_GameTime.b;
+	msg.game_time_tail_word = gm_GameTime.d;
 	msg.building_entity_id_copy = msg.building_entity_id;
 	cm_SendLogAction(str_building_upgrade);
 	cm_RequestMoveCredits(-1, *(int*) (m + 2), gm_ActiveTownIndex, quotedCost);
