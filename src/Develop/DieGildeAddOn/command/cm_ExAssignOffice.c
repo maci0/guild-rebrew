@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* Command reply: status bytes at +0/+1, result word at +6 (zeroed here). */
@@ -15,9 +16,11 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x004b9bf0 */
 int cm_ExAssignOffice(char* command, char* result)
 {
+	CM_ASSIGN_OFFICE_BODY* body;
 	int validation_result;
 
-	validation_result = amt_ValidateOfficeApplication((unsigned char*) (command + 0x10));
+	body = (CM_ASSIGN_OFFICE_BODY*) (command + 0x10);
+	validation_result = amt_ValidateOfficeApplication((unsigned char*) body);
 	if (result != 0) {
 		((CM_COMMAND_REPLY*) result)->code = (validation_result == 0) + 1;
 		((CM_COMMAND_REPLY*) result)->subcode = 0;

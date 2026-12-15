@@ -5,13 +5,13 @@ typedef struct {
 /* SIZE 0x14 */
 
 typedef struct {
-	int id;
+	int item_type_id;
 	char pad4[0xc];
 	int ent;
 	char pad14[0x2c - 0x14];
 	int f2c;
-	int field;
-	int value;
+	int item_quantity;
+	int storage_capacity;
 } Watch;
 /* SIZE 0x38 */
 
@@ -89,7 +89,8 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 				*(int*) (0x6f4f90 + i * 0x38) = 0;
 				*(int*) (0x6f4f94 + i * 0x38) = 0;
 			}
-		} else {
+		}
+		else {
 			*(int*) (0x6f4f90 + i * 0x38) = 0;
 		}
 		ent = gm_NextEntityQueryMatch();
@@ -198,32 +199,33 @@ int d2_BuildProduktionSlotGrid(char* msg, char* src)
 	p = gm_QueryEntities(*(int*) (src + 0x14), 1, 5);
 	while (p != 0) {
 		for (i = 0, key = *p; i < 16; i++) {
-			if (((Watch*) d2_StockUiSlots)[i].id == key) {
+			if (((Watch*) d2_StockUiSlots)[i].item_type_id == key) {
 				break;
 			}
 		}
 		if (i >= 16) {
 			for (i = 0; i < 16; i++) {
-				if (((Watch*) d2_StockUiSlots)[i].id == 0) {
+				if (((Watch*) d2_StockUiSlots)[i].item_type_id == 0) {
 					break;
 				}
 			}
 			if (i < 16) {
-				((Watch*) d2_StockUiSlots)[i].id = key;
+				((Watch*) d2_StockUiSlots)[i].item_type_id = key;
 				((Watch*) d2_StockUiSlots)[i].f2c = 0;
-				((Watch*) d2_StockUiSlots)[i].field = 0;
-				((Watch*) d2_StockUiSlots)[i].value = 0;
+				((Watch*) d2_StockUiSlots)[i].item_quantity = 0;
+				((Watch*) d2_StockUiSlots)[i].storage_capacity = 0;
 			}
-		} else {
-			((Watch*) d2_StockUiSlots)[i].field = 0;
+		}
+		else {
+			((Watch*) d2_StockUiSlots)[i].item_quantity = 0;
 		}
 		p = gm_NextEntityQueryMatch();
 	}
 	for (i = 0; i < 16; i++) {
-		q = gm_QueryEntities(*(int*) (msg + 0x14), 1, 0, ((Watch*) d2_StockUiSlots)[i].id);
+		q = gm_QueryEntities(*(int*) (msg + 0x14), 1, 0, ((Watch*) d2_StockUiSlots)[i].item_type_id);
 		if (q != 0) {
-			((Watch*) d2_StockUiSlots)[i].field = gm_GetMsgField(msg, q);
-			((Watch*) d2_StockUiSlots)[i].value = gm_GetStorageSlotCapacity(msg, *q);
+			((Watch*) d2_StockUiSlots)[i].item_quantity = gm_GetMsgField(msg, q);
+			((Watch*) d2_StockUiSlots)[i].storage_capacity = gm_GetStorageSlotCapacity(msg, *q);
 		}
 	}
 	result = 0;

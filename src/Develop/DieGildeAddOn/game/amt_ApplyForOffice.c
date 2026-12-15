@@ -1,29 +1,32 @@
+#include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
+
+#include <string.h>
 extern char str_Amtsbewerbung[14];
 
-typedef struct { int v[6]; } Blk4e7d40;
+typedef struct {
+	int v[6];
+} Blk4e7d40;
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
-int cm_SendAssignOffice(void* info);
+int cm_SendAssignOffice(CM_ASSIGN_OFFICE_BODY* info);
 
-typedef struct
-{
-	int owner; unsigned char sel;
-	unsigned char alt;
-	unsigned char id;
-	char pad3;
-	int data[6];
-} Info4e7d40;
+#pragma pack(push, 1)
+typedef struct {
+	CM_ASSIGN_OFFICE_BODY body;
+	char pad7;
+	int office_role_template_data[6];
+} OFFICE_APPLICATION_INFO;
+#pragma pack(pop)
 /* SIZE 0x20 */
 
 /* ADDRESS: GOLDTL 0x004e7d40 */
 /* ADDRESS: GOLDDE 0x004d4350 */
 int amt_ApplyForOffice(char* entityRecord, int officeKind)
 {
-	Info4e7d40 info;
+	OFFICE_APPLICATION_INFO info;
 	int i;
 	int first;
 	int flag;
@@ -40,16 +43,17 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 	if (i >= 0x1e) {
 		return -1;
 	}
-	info.id = officeKind;
-	*(Blk4e7d40*) info.data = *(Blk4e7d40*) ((char*) g_office_role_templates + amt_OfficeSlots[i].type * 0x18);
-	info.sel = 0xff;
-	info.alt = 0xff;
-	if (info.data[4] != 0) {
+	info.body.office_kind = officeKind;
+	*(Blk4e7d40*) info.office_role_template_data =
+		*(Blk4e7d40*) ((char*) g_office_role_templates + amt_OfficeSlots[i].type * 0x18);
+	info.body.office_slot_id = 0xff;
+	info.body.alternate_office_slot_id = 0xff;
+	if (info.office_role_template_data[4] != 0) {
 		first = 0;
 		flag = 0;
 		if (amt_OfficeSlots[i].x4 == -1 && amt_OfficeSlots[i].x10 == 3 && amt_OfficeSlots[i].xc < 4) {
-			info.owner = *(int*) (entityRecord + 4);
-			info.sel = amt_OfficeSlots[i].id;
+			info.body.owner_id = *(int*) (entityRecord + 4);
+			info.body.office_slot_id = amt_OfficeSlots[i].id;
 			first = 1;
 			flag = 1;
 		}
@@ -60,17 +64,17 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 		}
 		if (i < 0x1e && amt_OfficeSlots[i].x4 == -1 && amt_OfficeSlots[i].x10 == 3 && amt_OfficeSlots[i].xc < 4) {
 			if (first) {
-				info.alt = amt_OfficeSlots[i].id;
+				info.body.alternate_office_slot_id = amt_OfficeSlots[i].id;
 			}
 			else {
-				info.owner = *(int*) (entityRecord + 4);
-				info.sel = amt_OfficeSlots[i].id;
+				info.body.owner_id = *(int*) (entityRecord + 4);
+				info.body.office_slot_id = amt_OfficeSlots[i].id;
 				flag = 1;
 			}
 		}
 		if (flag) {
 			cm_SendLogAction(str_Amtsbewerbung);
-			res = cm_SendAssignOffice(&info);
+			res = cm_SendAssignOffice(&info.body);
 			cm_SendTraceEnd(str_Amtsbewerbung);
 			return res;
 		}
@@ -84,10 +88,10 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 	if (amt_OfficeSlots[i].xc >= 4) {
 		return -1;
 	}
-	info.owner = *(int*) (entityRecord + 4);
-	info.sel = amt_OfficeSlots[i].id;
+	info.body.owner_id = *(int*) (entityRecord + 4);
+	info.body.office_slot_id = amt_OfficeSlots[i].id;
 	cm_SendLogAction(str_Amtsbewerbung);
-	res = cm_SendAssignOffice(&info);
+	res = cm_SendAssignOffice(&info.body);
 	cm_SendTraceEnd(str_Amtsbewerbung);
 	return res;
 }

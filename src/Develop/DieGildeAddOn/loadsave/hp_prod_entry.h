@@ -4,7 +4,7 @@
 /* GOLDTL 0x774a78: head of a singly linked list of these. */
 typedef struct HP_PROD_ENTRY {
 	int id;
-	int f4;
+	int random_state;
 	char pad8[0xc - 0x8];
 	char recs[7][8];
 	float scale;
