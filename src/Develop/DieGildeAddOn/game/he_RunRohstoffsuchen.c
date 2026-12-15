@@ -45,10 +45,10 @@ extern int gm_SlotTableKindView[768];
 /* ADDRESS: GOLDDE 0x0055f600 */
 void he_RunRohstoffsuchen(char* event)
 {
-	int _cond_654;
+	int has_yield_contributors;
 	char _pad_79[12];
 	volatile int _dummy_61;
-	int _cond_568;
+	int no_matching_inventory_item;
 	char _pad_61[16];
 	unsigned char _mk_26;
 	char text[1024];
@@ -58,7 +58,7 @@ void he_RunRohstoffsuchen(char* event)
 	ENTITY_SLOT* entity;
 	OBJECT_INSTANCE* param;
 	BUILDING_RECORD* search;
-	int valid;
+	int yield_contributor_count;
 	char* row;
 	int count;
 	int value;
@@ -78,7 +78,7 @@ void he_RunRohstoffsuchen(char* event)
 	if (!(0)) {
 		mode = 0;
 	}
-	valid = 0;
+	yield_contributor_count = 0;
 	row = 0;
 	if ((gm_BuildingCloseHours[handle] <= (float) value || (float) value < gm_BuildingOpenHours[handle]) &&
 		((HE_ACTION_RECORD*) event)->action_state != -1 && ((HE_ACTION_RECORD*) event)->action_state != -2) {
@@ -97,9 +97,9 @@ void he_RunRohstoffsuchen(char* event)
 			entity = gm_LookupEntityRecordById(*p8c);
 			if (entity != 0) {
 				count++;
-				++valid;
+				++yield_contributor_count;
 				if ((entity->role_id.c == 0x1b || entity->role_id.c == 0x1c) && (entity->f_1b4.u8 & 1) != 0) {
-					valid--;
+					yield_contributor_count--;
 				}
 			}
 			p8c++;
@@ -111,8 +111,8 @@ void he_RunRohstoffsuchen(char* event)
 		if (search != 0) {
 			row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[search->type.u8];
 			param = gm_QueryEntities(search->object_list_head.u32, 2, 6, 0, 0x2a);
-			_cond_568 = (param == 0);
-			if (_cond_568) {
+			no_matching_inventory_item = (param == 0);
+			if (no_matching_inventory_item) {
 				*(unsigned int*) (event + 0x70) = 0xffffffff;
 			}
 		}
@@ -132,12 +132,12 @@ void he_RunRohstoffsuchen(char* event)
 				}
 			}
 			increment = (float) value * (fvalue + 1.0f) * flt_0_01667;
-			_cond_654 = (valid > 0);
-			if (_cond_654) {
+			has_yield_contributors = (yield_contributor_count > 0);
+			if (has_yield_contributors) {
 				accumulated_search_yield = *(float*) (event + 0xb0);
 				do {
 					accumulated_search_yield = accumulated_search_yield + increment;
-				} while (--valid);
+				} while (--yield_contributor_count);
 				*(float*) (event + 0xb0) = accumulated_search_yield;
 			}
 			((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
@@ -160,46 +160,57 @@ void he_RunRohstoffsuchen(char* event)
 			return;
 		}
 		if ((int) *(float*) (event + 0xb0) > 1) {
-			valid = (int) *(float*) (event + 0xb0);
+			yield_contributor_count = (int) *(float*) (event + 0xb0);
 		}
 		else {
-			valid = 1;
+			yield_contributor_count = 1;
 		}
 		if (count == -1) {
 			if (he_CountActionActors(event) <= 0) {
-				valid = count;
+				yield_contributor_count = count;
 			}
 		}
-		if (valid > 0 && (param != 0 && (search != 0))) {
+		if (yield_contributor_count > 0 && (param != 0 && (search != 0))) {
 			value = gm_FindBuildingOwner(search);
-			valid = gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, valid);
-			if (valid != 0) {
+			yield_contributor_count =
+				gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, yield_contributor_count);
+			if (yield_contributor_count != 0) {
 				cm_SendSellObjekt(
 					param->entity_id.s32,
 					-1,
 					((HE_ACTION_RECORD*) event)->f_ac.u16,
-					valid,
+					yield_contributor_count,
 					gm_ActiveTownIndex,
 					0
 				);
 				if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
 					io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
 					strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
-					if (valid == 1) {
+					if (yield_contributor_count == 1) {
 						io_FormatTextBuffer(line, 0x4223, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
 					}
 					else {
-						io_FormatTextBuffer(line, 0x4224, valid, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+						io_FormatTextBuffer(
+							line,
+							0x4224,
+							yield_contributor_count,
+							((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8
+						);
 					}
 				}
 				else {
 					io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
 					strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
-					if (valid == 1) {
+					if (yield_contributor_count == 1) {
 						io_FormatTextBuffer(line, 0x412d, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
 					}
 					else {
-						io_FormatTextBuffer(line, 0x412e, valid, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+						io_FormatTextBuffer(
+							line,
+							0x412e,
+							yield_contributor_count,
+							((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8
+						);
 					}
 				}
 				strcat(text, line);
