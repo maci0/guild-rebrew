@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
 /* ADDRESS: GOLD 0x004439e0 */
 int d3_RenderFloor(void)
 {
@@ -58,7 +59,7 @@ int d3_RenderFloor(void)
 	*(int*) ((char*) fp - 0xac) = tmp2;
 	tmp = *(int*) (edi + 8);
 	*(int*) ((char*) fp - 0xa8) = tmp;
-	if ((*(char*) (edi + 0x1c70) & 2) != 0) {
+	if ((((D3_FLOOR_GOLD*) edi)->renderFlags.c & 2) != 0) {
 		*(int*) 0xfbbd20 = 0;
 		*(int*) 0xfbbd24 = 0;
 		*(int*) 0xfbbd28 = 0;
@@ -121,7 +122,7 @@ int d3_RenderFloor(void)
 	*(float*) 0xfbbd08 = *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a4) +
 						 *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b4) +
 						 *(float*) (edi + 0xc0) * *(float*) (eax + 0x194);
-	if ((*(char*) (edi + 0x1c70) & 1) != 0) {
+	if ((((D3_FLOOR_GOLD*) edi)->renderFlags.c & 1) != 0) {
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
 				p = (unsigned char*) (edi + 0xe0 + (j + i * 8) * 100);
@@ -231,10 +232,10 @@ int d3_RenderFloor(void)
 				if (((int) q[0x4c] | (int) p[0x4c] | (int) ecx[0x4c]) & 0x10) {
 					edx[0x24] = (char) (edx[0x24] | 0x40);
 				}
-				else if ((*(float*) (q + 0x10) - *(float*) (p + 0x10)) *
-							 (*(float*) (q + 0x14) - *(float*) (ecx + 0x14)) ==
-						 (*(float*) (q + 0x10) - *(float*) (ecx + 0x10)) *
-							 (*(float*) (q + 0x14) - *(float*) (p + 0x14))) {
+				else if (
+					(*(float*) (q + 0x10) - *(float*) (p + 0x10)) * (*(float*) (q + 0x14) - *(float*) (ecx + 0x14)) ==
+					(*(float*) (q + 0x10) - *(float*) (ecx + 0x10)) * (*(float*) (q + 0x14) - *(float*) (p + 0x14))
+				) {
 					edx[0x24] = (char) (edx[0x24] & 0x7f);
 				}
 				else {
@@ -243,7 +244,7 @@ int d3_RenderFloor(void)
 			}
 		}
 	}
-	*(char*) (edi + 0x1c70) = (char) (*(char*) (edi + 0x1c70) & 0xfe);
+	((D3_FLOOR_GOLD*) edi)->renderFlags.c = (char) (((D3_FLOOR_GOLD*) edi)->renderFlags.c & 0xfe);
 	eax = edi + 0x130;
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 8; j++) {

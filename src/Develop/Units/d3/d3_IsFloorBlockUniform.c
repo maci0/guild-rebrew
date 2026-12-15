@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 /* ADDRESS: GOLD 0x00441270 */
 /* ADDRESS: GOLDTL 0x0043c140 */
 /* ADDRESS: GOLDDE 0x00434e00 */
@@ -150,9 +152,9 @@ void d3_BuildFloorGeometry(int* floor)
 	*(float*) ((char*) floor + 0x8030) = 0.25f;
 	d3_BuildTerrainTileMeshes((Tile*) floor);
 	d3_RebuildFloorMeshes((char*) floor);
-	*(unsigned char*) ((char*) floor + 0x8036) |= 1;
+	((D3_FLOOR_TL*) floor)->renderFlags |= 1;
 #else
 	/* Native 44163e..441648 returns after marking the Gold floor dirty. */
-	*(unsigned char*) ((char*) floor + 0x1c70) |= 1;
+	((D3_FLOOR_GOLD*) floor)->renderFlags.u8 |= 1;
 #endif
 }

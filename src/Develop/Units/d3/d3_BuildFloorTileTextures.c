@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_floor_gold.h"
 void d3_UpdateFloorChunkLods(char*);
 char* d3_AcquireFloorTileTexture(int, int, unsigned int, unsigned int, unsigned int, void*);
 void d3_EnsureTextureSurface(char*);
@@ -44,8 +45,8 @@ int d3_BuildFloorTileTextures(char* object)
 			base_x = column * *(unsigned int*) (object + 4);
 			resource = object + (column + row * 8) * 100 + 0xe0;
 			if (*(unsigned char*) (resource + 0x5e) == 0) {
-				if (*(unsigned char*) (object + 0x1c70) & 0x1c) {
-					step = (*(unsigned char*) (object + 0x1c70) >> 2) & 7;
+				if (((D3_FLOOR_GOLD*) object)->renderFlags.u8 & 0x1c) {
+					step = (((D3_FLOOR_GOLD*) object)->renderFlags.u8 >> 2) & 7;
 				}
 				else {
 					step = 1;

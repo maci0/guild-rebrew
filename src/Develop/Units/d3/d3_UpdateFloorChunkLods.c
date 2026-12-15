@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
 /* ADDRESS: GOLD 0x004437f0 */
 int d3_UpdateFloorChunkLods(void)
 {
@@ -92,7 +93,7 @@ int d3_UpdateFloorChunkLods(void)
 							p[0] = 2;
 						}
 					}
-					prev = 1 << ((unsigned char) base[0x1c71] & 0xf);
+					prev = 1 << ((unsigned char) ((D3_FLOOR_GOLD*) base)->chunkRenderModeFlags & 0xf);
 					if (prev <= (unsigned char) p[0]) {
 						prev = (unsigned char) p[0];
 					}

@@ -1,4 +1,6 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+
 #include <math.h>
 #include <string.h>
 
@@ -17,12 +19,11 @@ extern float g_6b86cc;
 extern float d3_FloorLightFalloffTable[0x400];
 
 void d3_TransformDirection(char* node, float* in, float* out);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags,
-                          char (* cb)(char*, void*), void* ctx);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 char d3_CollectFloorLightCallback(char* node, void* ctx);
 
-typedef void (__stdcall* LightLock)(char*, int, char**);
-typedef void (__stdcall* LightUnlock)(char*);
+typedef void(__stdcall* LightLock)(char*, int, char**);
+typedef void(__stdcall* LightUnlock)(char*);
 
 /* Iterator context: the handle lives at ctx+0, the first hit at ctx+4. */
 typedef struct LightIter {
@@ -79,7 +80,7 @@ void d3_UpdateFloorLighting(char* a0)
 	char* fillDst;
 	char* self = a0; /* native stores the fill count over the a0 argument slot */
 
-	if ((*(unsigned char*) (self + 0x8036) & 2) == 0 && *(int*) (self + 0x1c) != 0) {
+	if ((((D3_FLOOR_TL*) self)->renderFlags & 2) == 0 && ((D3_FLOOR_TL*) self)->lightMask != 0) {
 		d3_InvalidateFloorChunks(self);
 		w = *(int*) self;
 		a0 = (char*) (w * w);
@@ -152,7 +153,8 @@ void d3_UpdateFloorLighting(char* a0)
 					y++;
 				} while (y - 1 < w);
 			}
-		} else {
+		}
+		else {
 			*(int*) (self + 0x90) = 0x437f0000;
 			*(int*) (self + 0x94) = 0x437f0000;
 			*(int*) (self + 0x98) = 0x437f0000;
@@ -173,16 +175,17 @@ void d3_UpdateFloorLighting(char* a0)
 						if (n > 0) {
 							do {
 								texel = *(unsigned int*) (*(int*) (cellp - 0x1c) + (int) t * 4) & 0xffffff;
-								*(float*) dst = (float) (texel % *(unsigned int*) self) *
-								                *(float*) (self + 0x60);
-								*(float*) (dst + 4) = (float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
-								*(float*) (dst + 8) = (float) (texel / *(unsigned int*) self) *
-								                *(float*) (self + 0x78);
+								*(float*) dst = (float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
+								*(float*) (dst + 4) =
+									(float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
+								*(float*) (dst + 8) = (float) (texel / *(unsigned int*) self) * *(float*) (self + 0x78);
 								b0 = (*(char**) (self + 0x1c))[texel];
 								shade = (b0 & 0x7f);
 								shade += shade;
 								if (b0 & 0x80) {
-									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x + d3_SceneLightingVec.x);
+									red =
+										(shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x +
+										 d3_SceneLightingVec.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
@@ -194,7 +197,8 @@ void d3_UpdateFloorLighting(char* a0)
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}
-								} else {
+								}
+								else {
 									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
@@ -211,8 +215,9 @@ void d3_UpdateFloorLighting(char* a0)
 									}
 									blu = blu & 0xff;
 								}
-								*(unsigned int*) (dst + 0xc) = (*(unsigned int*) (*(int*) (cellp - 0x1c) + (int) t * 4) & 0xff000000) + (unsigned int) blu +
-								                               (unsigned int) (red * 0x100 + grn) * 0x100;
+								*(unsigned int*) (dst + 0xc) =
+									(*(unsigned int*) (*(int*) (cellp - 0x1c) + (int) t * 4) & 0xff000000) +
+									(unsigned int) blu + (unsigned int) (red * 0x100 + grn) * 0x100;
 								*(int*) (dst + 0x10) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8);
 								*(int*) (dst + 0x14) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8 + 4);
 								dst += 0x18;
@@ -229,16 +234,17 @@ void d3_UpdateFloorLighting(char* a0)
 						if (n > 0) {
 							do {
 								texel = *(unsigned int*) (*(int*) (cellp - 0x18) + (int) t * 4) & 0xffffff;
-								*(float*) dst = (float) (texel % *(unsigned int*) self) *
-								                *(float*) (self + 0x60);
-								*(float*) (dst + 4) = (float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
-								*(float*) (dst + 8) = (float) (texel / *(unsigned int*) self) *
-								                *(float*) (self + 0x78);
+								*(float*) dst = (float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
+								*(float*) (dst + 4) =
+									(float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
+								*(float*) (dst + 8) = (float) (texel / *(unsigned int*) self) * *(float*) (self + 0x78);
 								b0 = (*(char**) (self + 0x1c))[texel];
 								shade = (b0 & 0x7f);
 								shade += shade;
 								if (b0 & 0x80) {
-									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x + d3_SceneLightingVec.x);
+									red =
+										(shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x +
+										 d3_SceneLightingVec.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
@@ -250,7 +256,8 @@ void d3_UpdateFloorLighting(char* a0)
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}
-								} else {
+								}
+								else {
 									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
@@ -267,8 +274,9 @@ void d3_UpdateFloorLighting(char* a0)
 									}
 									blu = blu & 0xff;
 								}
-								*(unsigned int*) (dst + 0xc) = (*(unsigned int*) (*(int*) (cellp - 0x18) + (int) t * 4) & 0xff000000) + (unsigned int) blu +
-								                               (unsigned int) (red * 0x100 + grn) * 0x100;
+								*(unsigned int*) (dst + 0xc) =
+									(*(unsigned int*) (*(int*) (cellp - 0x18) + (int) t * 4) & 0xff000000) +
+									(unsigned int) blu + (unsigned int) (red * 0x100 + grn) * 0x100;
 								*(int*) (dst + 0x10) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8);
 								*(int*) (dst + 0x14) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8 + 4);
 								dst += 0x18;
