@@ -7488,12 +7488,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773d80"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_dynasty_name"
+name = "gm_FilterTextDest"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:36+00:00"
 size = 4
 
 ["GOLDTL.0x00773d80".verification]
@@ -7506,12 +7506,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773d84"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_dynasty_name_ready"
+name = "gm_FilterAllowAny"
 kind = "GLOBAL"
 type = "char"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:46+00:00"
 size = 1
 
 ["GOLDTL.0x00773d84".verification]
@@ -7524,12 +7524,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773d85"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_dynasty_scan_flag"
+name = "gm_FilterAtStart"
 kind = "GLOBAL"
 type = "char"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:55+00:00"
 size = 1
 
 ["GOLDTL.0x00773d85".verification]
@@ -7542,12 +7542,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773d88"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
-name = "g_dynasty_scan_count"
+name = "gm_FilterSearchCount"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:23:04+00:00"
 size = 4
 
 ["GOLDTL.0x00773d88".verification]
@@ -18658,13 +18658,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035444"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_dynasty_name"
+name = "gm_FilterTextDest"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:36+00:00"
 storage_kind = "object"
 
 ["SERVER.0x10035444".verification]
@@ -18678,14 +18678,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035448"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_dynasty_name_ready"
+name = "gm_FilterAllowAny"
 kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
 note = "byte, not int: reference reads/writes it with mov dl,[0x10035448] and mov [0x10035448],dl (0x1001700f/0x10017130)"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:46+00:00"
 storage_kind = "object"
 
 ["SERVER.0x10035448".verification]
@@ -18699,13 +18699,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035449"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_dynasty_scan_flag"
+name = "gm_FilterAtStart"
 kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:55+00:00"
 storage_kind = "object"
 
 ["SERVER.0x10035449".verification]
@@ -18725,10 +18725,10 @@ type = "char"
 size = 1
 section = ".bss"
 storage_kind = "span"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-15T10:23:45+00:00"
 link_symbol = "_g_gap_1003544a"
-note = "Layout span between g_dynasty_scan_flag and g_dynasty_scan_count in the English server map; byte offset 1 from g_dynasty_scan_flag."
+note = "Layout span between gm_FilterAtStart and gm_FilterSearchCount in the English server map, one byte after gm_FilterAtStart."
 status = "EXACT"
 
 ["SERVER.0x1003544a".verification]
@@ -18747,11 +18747,11 @@ kind = "DATA"
 type = "char"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-15T10:23:45+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_1003544b"
-note = "Layout span between g_dynasty_scan_flag and g_dynasty_scan_count in the English server map; byte offset 2 from g_dynasty_scan_flag."
+note = "Layout span between gm_FilterAtStart and gm_FilterSearchCount in the English server map, two bytes after gm_FilterAtStart."
 status = "EXACT"
 
 ["SERVER.0x1003544b".verification]
@@ -18765,13 +18765,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1003544c"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_dynasty_scan_count"
+name = "gm_FilterSearchCount"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:23:04+00:00"
 storage_kind = "object"
 
 ["SERVER.0x1003544c".verification]
@@ -34986,21 +34986,21 @@ section = ".rdata"
 
 ["GOLDDE.0x0071d0a8"]
 kind = "GLOBAL"
-name = "g_dynasty_scan_count"
+name = "gm_FilterSearchCount"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:23:04+00:00"
 
 ["GOLDDE.0x0071d0a5"]
 kind = "GLOBAL"
-name = "g_dynasty_scan_flag"
+name = "gm_FilterAtStart"
 type = "char"
 section = ".data"
 size = 1
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:55+00:00"
 
 ["GOLDDE.0x0071d0c0"]
 kind = "GLOBAL"
@@ -35040,12 +35040,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x0071d0a4"]
 kind = "GLOBAL"
-name = "g_dynasty_name_ready"
+name = "gm_FilterAllowAny"
 type = "char"
 section = ".data"
 size = 1
-updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:22:46+00:00"
 
 ["GOLDDE.0x006438fc"]
 kind = "GLOBAL"

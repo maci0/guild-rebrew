@@ -24,10 +24,10 @@ void gm_KillAllSpieler(void);
 extern unsigned int gm_MarketSeedSrc;
 extern unsigned int gm_MarketSeedDst;
 
-extern int g_dynasty_name;
-extern char g_dynasty_name_ready;
-extern char g_dynasty_scan_flag;
-extern int g_dynasty_scan_count;
+extern int gm_FilterTextDest;
+extern char gm_FilterAllowAny;
+extern char gm_FilterAtStart;
+extern int gm_FilterSearchCount;
 extern unsigned char* g_query_filter_base;
 #include "../../game_structs.h"
 #include "entity.h"
@@ -2728,11 +2728,11 @@ void* gm_FindNextFilteredEntity(void)
 	if (g_entity_type_table == 0) {
 		return 0;
 	}
-	if (g_dynasty_scan_count > 0x100) {
+	if (gm_FilterSearchCount > 0x100) {
 		return 0;
 	}
-	if (g_dynasty_scan_flag != 0) {
-		g_dynasty_scan_flag = 0;
+	if (gm_FilterAtStart != 0) {
+		gm_FilterAtStart = 0;
 		while (g_query_filter_base < end) {
 			if (*g_query_filter_base != 0) {
 				break;
@@ -2750,7 +2750,7 @@ void* gm_FindNextFilteredEntity(void)
 		return 0;
 	}
 	while (match == 0) {
-		if (g_dynasty_name_ready != 0) {
+		if (gm_FilterAllowAny != 0) {
 			match = 1;
 		}
 		if (g_filter_extra5 != 0xff) {
@@ -2795,7 +2795,7 @@ void* gm_FindNextFilteredEntity(void)
 				 g_query_filter_extra4);
 		}
 	counted:
-		g_dynasty_scan_count++;
+		gm_FilterSearchCount++;
 		if (match == 0) {
 			while (*list_head == 0 || 1) {
 				list_head += 0xa9;
@@ -2836,13 +2836,13 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 
 	g_filter_extra5 = 0xff;
 	g_query_filter_extra1 = -1;
-	g_dynasty_name = 0;
+	gm_FilterTextDest = 0;
 	g_query_filter_extra2 = 0x7fff;
 	g_query_filter_extra3 = 0x7fff;
 	g_query_filter_extra4 = 0xff;
-	g_dynasty_scan_flag = 1;
-	g_dynasty_scan_count = 0;
-	g_dynasty_name_ready = 0;
+	gm_FilterAtStart = 1;
+	gm_FilterSearchCount = 0;
+	gm_FilterAllowAny = 0;
 
 	if (arg_count > 0) {
 		arg_ptr = &arg_count;
@@ -2863,7 +2863,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 				break;
 			case 2:
 				arg_ptr++;
-				strcpy((char*) g_dynasty_name, *(char**) arg_ptr);
+				strcpy((char*) gm_FilterTextDest, *(char**) arg_ptr);
 				break;
 			case 3:
 				g_query_filter_extra2 = *(short*) (arg_ptr + 1);
@@ -2878,7 +2878,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 				arg_ptr++;
 				break;
 			case 6:
-				g_dynasty_name_ready = 1;
+				gm_FilterAllowAny = 1;
 				break;
 			default:
 				break;
