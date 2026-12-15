@@ -195,7 +195,7 @@ extern char* d3_ActiveCamera;
 void d3_RenderScene(char a0, int a1)
 {
 	int v3;
-	int v10;
+	int cull_mode;
 	int* outer;
 	int* drawNode;
 	float fogDistance;
@@ -215,7 +215,7 @@ void d3_RenderScene(char a0, int a1)
 		d3_SceneRenderLock = v3;
 	}
 	if (d3_Initialized && !v3 && *(int*) &d3_ActiveCamera) {
-		v10 = 3;
+		cull_mode = 3;
 		d3_SceneRenderLock = 1;
 		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) ADDR_6B805C, 1.0f, 0);
 		*(int*) &d3_FrameMaxDepth = 0;
@@ -298,9 +298,9 @@ void d3_RenderScene(char a0, int a1)
 				drawFlags = *(int*) ((int) drawNode + 0x20);
 				d3_SetRenderMaterialState(*(unsigned char*) ((int) drawNode + 0x1c), matLo, drawFlags, matShift, matHi);
 				if (!(*(unsigned char*) (v3 + 0x54) & 8) &&
-					((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (v10 == 2)) {
-					v10 = (~drawNode[6] & 0x8000000U | 0x10000000) >> 0x1b;
-					DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, v10);
+					((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (cull_mode == 2)) {
+					cull_mode = (~drawNode[6] & 0x8000000U | 0x10000000) >> 0x1b;
+					DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, cull_mode);
 				}
 				((D3_SCENE_MESH*) drawNode[2])->vtbl->DrawSubset((D3_SCENE_MESH*) drawNode[2], drawNode[6] & 0x7ffffff);
 				drawNode = (int*) drawNode[9];

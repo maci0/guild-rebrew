@@ -72,9 +72,9 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDE 0x00439230 */
-void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
+void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 {
-	char* m;
+	char* floor;
 	char* map;
 	char* bmp;
 	char* r;
@@ -91,39 +91,39 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	int mask;
 	int bd;
 	int idx;
-	char sb;
-	int a3;
+	char lighting_sample;
+	int patch_row_index;
 	char* fp;
 	int end;
-	volatile unsigned int c0;
-	volatile unsigned int c1;
-	volatile unsigned int c2;
+	volatile unsigned int red;
+	volatile unsigned int green;
+	volatile unsigned int blue;
 	unsigned int col;
-	float p[3];
+	float vertex_position[3];
 	float h2;
-	unsigned int hh;
+	unsigned int height_sample;
 	float f;
 	float v[3];
 	float d;
 	float base;
 
-	m = o;
-	if (m == 0 || c == 0 || c->waterSurfaceEnabled == 0 || c->waterCellEnabled == 0 || c->indexBuffer == 0 ||
-		c->vertexBuffer == 0) {
+	floor = o;
+	if (floor == 0 || cell == 0 || cell->waterSurfaceEnabled == 0 || cell->waterCellEnabled == 0 ||
+		cell->indexBuffer == 0 || cell->vertexBuffer == 0) {
 		return;
 	}
 	v[0] = *(float*) FLOOR_CELL_AXIS_Z_X_VA;
 	v[1] = *(float*) FLOOR_CELL_AXIS_Z_Y_VA;
 	v[2] = *(float*) FLOOR_CELL_AXIS_Z_Z_VA;
 	d3_NormalizeVector(v);
-	stride = *(int*) m;
-	bmp = *(char**) (m + 0x18);
-	mask = *(int*) (m + 0xc);
+	stride = *(int*) floor;
+	bmp = *(char**) (floor + 0x18);
+	mask = *(int*) (floor + 0xc);
 	d = 0.5f - (float) fabs(
 				   *(float*) UNIT_AXIS_Z_VA * v[2] + *(float*) UNIT_AXIS_Y_VA * v[1] + *(float*) UNIT_AXIS_X_VA * v[0]
 			   );
-	((IDev*) c->vertexBuffer)->v->Lock(c->vertexBuffer, 0, 0, (void**) &o, 0x2000);
-	map = c->waterSpanMap;
+	((IDev*) cell->vertexBuffer)->v->Lock(cell->vertexBuffer, 0, 0, (void**) &o, 0x2000);
+	map = cell->waterSpanMap;
 	e = (int*) (map + 4);
 	t = (int*) (map + 12);
 	if (*e >= 0) {
@@ -131,26 +131,28 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			a = t[-2];
 			row = *((unsigned char*) t + 4);
 			rowbase = (a & mask) * stride;
-			a3 = a & 3;
-			p[0] = a * *(float*) (m + 0x70);
-			p[1] = a * *(float*) (m + 0x74);
-			p[2] = a * *(float*) (m + 0x78);
-			p[0] = p[0] + t[-1] * *(float*) (m + 0x60);
-			p[1] = p[1] + t[-1] * *(float*) (m + 0x64);
-			p[2] = p[2] + t[-1] * *(float*) (m + 0x68);
-			r = *(char**) (m + 0x7da0) + row * 0x158;
+			patch_row_index = a & 3;
+			vertex_position[0] = a * *(float*) (floor + 0x70);
+			vertex_position[1] = a * *(float*) (floor + 0x74);
+			vertex_position[2] = a * *(float*) (floor + 0x78);
+			vertex_position[0] = vertex_position[0] + t[-1] * *(float*) (floor + 0x60);
+			vertex_position[1] = vertex_position[1] + t[-1] * *(float*) (floor + 0x64);
+			vertex_position[2] = vertex_position[2] + t[-1] * *(float*) (floor + 0x68);
+			r = *(char**) (floor + 0x7da0) + row * 0x158;
 			bd = *((unsigned char*) r + 8);
 			h2 = d * *(float*) (r + 0x14) + (float) bd;
 			if ((*((unsigned char*) r + 0xa) & 1) != 0) {
 				end = *t;
 				for (j = t[-1]; j <= end; j++) {
 					idx = (j & mask) + rowbase;
-					hh = *((unsigned char*) bmp + idx);
-					*(float*) o = p[0] + *(float*) (r + 0x38 + ((j & 3) + a3 * 4) * 0x10);
-					*(float*) (o + 4) =
-						hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + a3 * 4) * 0x10) + p[1];
-					*(float*) (o + 8) = p[2] + *(float*) (r + 0x40 + ((j & 3) + a3 * 4) * 0x10);
-					f = h2 + *(float*) (r + 0x44 + ((j & 3) + a3 * 4) * 0x10);
+					height_sample = *((unsigned char*) bmp + idx);
+					*(float*) o = vertex_position[0] + *(float*) (r + 0x38 + ((j & 3) + patch_row_index * 4) * 0x10);
+					*(float*) (o + 4) = height_sample * *(float*) (floor + 0x84) +
+										*(float*) (r + 0x3c + ((j & 3) + patch_row_index * 4) * 0x10) +
+										vertex_position[1];
+					*(float*) (o + 8) =
+						vertex_position[2] + *(float*) (r + 0x40 + ((j & 3) + patch_row_index * 4) * 0x10);
+					f = h2 + *(float*) (r + 0x44 + ((j & 3) + patch_row_index * 4) * 0x10);
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
@@ -161,7 +163,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 					*(unsigned int*) (o + 0xc) = ((col | 0xffffff00) << 8 | (col & 0xff)) << 8 | (col & 0xff);
 					*(float*) (o + 0x10) = (float) j + *(float*) (r + 0x148);
 					*(float*) (o + 0x14) = (float) t[-2] + *(float*) (r + 0x14c);
-					p[0] = p[0] + *(float*) (m + 0x60);
+					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;
 				}
 			}
@@ -169,12 +171,14 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 				end = *t;
 				for (j = t[-1]; j <= end; j++) {
 					idx = (j & mask) + rowbase;
-					hh = *((unsigned char*) bmp + idx);
-					*(float*) o = p[0] + *(float*) (r + 0x38 + ((j & 3) + a3 * 4) * 0x10);
-					*(float*) (o + 4) =
-						hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + a3 * 4) * 0x10) + p[1];
-					*(float*) (o + 8) = p[2] + *(float*) (r + 0x40 + ((j & 3) + a3 * 4) * 0x10);
-					f = h2 + *(float*) (r + 0x44 + ((j & 3) + a3 * 4) * 0x10);
+					height_sample = *((unsigned char*) bmp + idx);
+					*(float*) o = vertex_position[0] + *(float*) (r + 0x38 + ((j & 3) + patch_row_index * 4) * 0x10);
+					*(float*) (o + 4) = height_sample * *(float*) (floor + 0x84) +
+										*(float*) (r + 0x3c + ((j & 3) + patch_row_index * 4) * 0x10) +
+										vertex_position[1];
+					*(float*) (o + 8) =
+						vertex_position[2] + *(float*) (r + 0x40 + ((j & 3) + patch_row_index * 4) * 0x10);
+					f = h2 + *(float*) (r + 0x44 + ((j & 3) + patch_row_index * 4) * 0x10);
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
@@ -182,49 +186,49 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 						f = *(float*) WATER_COLOR_CHANNEL_MAX_VA;
 					}
 					col = (int) f;
-					sb = *((unsigned char*) *(char**) (m + 0x1c) + idx);
-					base = (float) (unsigned char) (sb & 0x7f) * 2.0f;
-					if (sb < 0) {
-						f = base * *(float*) (m + 0x90) + *(float*) SCENE_AMBIENT_RED_VA +
+					lighting_sample = *((unsigned char*) *(char**) (floor + 0x1c) + idx);
+					base = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
+					if (lighting_sample < 0) {
+						f = base * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA +
 							*(float*) SCENE_LIGHTING_X_VA;
-						c0 = (int) f;
-						if (c0 > 0xff) {
-							c0 = 0xff;
+						red = (int) f;
+						if (red > 0xff) {
+							red = 0xff;
 						}
-						f = base * *(float*) (m + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA +
+						f = base * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA +
 							*(float*) SCENE_LIGHTING_Y_VA;
-						c1 = (int) f;
-						if (c1 > 0xff) {
-							c1 = 0xff;
+						green = (int) f;
+						if (green > 0xff) {
+							green = 0xff;
 						}
-						f = base * *(float*) (m + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA +
+						f = base * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA +
 							*(float*) SCENE_LIGHTING_Z_VA;
-						c2 = (int) f;
-						if (c2 > 0xff) {
-							c2 = 0xff;
+						blue = (int) f;
+						if (blue > 0xff) {
+							blue = 0xff;
 						}
 					}
 					else {
-						f = base * *(float*) (m + 0x90) + *(float*) SCENE_AMBIENT_RED_VA;
-						c0 = (int) f;
-						if (c0 > 0xff) {
-							c0 = 0xff;
+						f = base * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA;
+						red = (int) f;
+						if (red > 0xff) {
+							red = 0xff;
 						}
-						f = base * *(float*) (m + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA;
-						c1 = (int) f;
-						if (c1 > 0xff) {
-							c1 = 0xff;
+						f = base * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA;
+						green = (int) f;
+						if (green > 0xff) {
+							green = 0xff;
 						}
-						f = base * *(float*) (m + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA;
-						c2 = (int) f;
-						if (c2 > 0xff) {
-							c2 = 0xff;
+						f = base * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA;
+						blue = (int) f;
+						if (blue > 0xff) {
+							blue = 0xff;
 						}
 					}
-					*(unsigned int*) (o + 0xc) = ((col << 8 | (c0 & 0xff)) << 8 | (c1 & 0xff)) << 8 | (c2 & 0xff);
+					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
 					*(float*) (o + 0x10) = (float) j + *(float*) (r + 0x148);
 					*(float*) (o + 0x14) = (float) t[-2] + *(float*) (r + 0x14c);
-					p[0] = p[0] + *(float*) (m + 0x60);
+					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;
 				}
 			}
@@ -232,20 +236,21 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			e = (int*) ((char*) t - 8);
 		} while (*e >= 0);
 	}
-	((IDev*) c->vertexBuffer)->v->Unlock(c->vertexBuffer);
-	row = *(volatile int*) FRAME_FACE_COUNT_VA + c->f_1b0;
+	((IDev*) cell->vertexBuffer)->v->Unlock(cell->vertexBuffer);
+	row = *(volatile int*) FRAME_FACE_COUNT_VA + cell->f_1b0;
 	*(volatile int*) FRAME_FACE_COUNT_VA = row;
-	idx = *(volatile int*) RENDERED_FACE_COUNT_VA + c->f_1b0;
+	idx = *(volatile int*) RENDERED_FACE_COUNT_VA + cell->f_1b0;
 	*(volatile int*) RENDERED_FACE_COUNT_VA = idx;
-	a = *(volatile int*) FRAME_VERTEX_COUNT_VA + c->f_1ac;
+	a = *(volatile int*) FRAME_VERTEX_COUNT_VA + cell->f_1ac;
 	*(volatile int*) FRAME_VERTEX_COUNT_VA = a;
-	rowbase = *(volatile int*) RENDERED_VERTEX_COUNT_VA + c->f_1ac;
+	rowbase = *(volatile int*) RENDERED_VERTEX_COUNT_VA + cell->f_1ac;
 	*(volatile int*) RENDERED_VERTEX_COUNT_VA = rowbase;
 	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetVertexShader(*(void**) DIRECT3D_DEVICE_VA, 0x142);
-	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetStreamSource(*(void**) DIRECT3D_DEVICE_VA, 0, c->vertexBuffer, 0x18);
-	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetIndices(*(void**) DIRECT3D_DEVICE_VA, c->indexBuffer, 0);
-	for (i = 0; i < c->waterDrawRecordCount; i++) {
-		ent = *(char**) (c->waterDrawRecords + i * 0x14 + 0x10);
+	((IDev*) *(void**) DIRECT3D_DEVICE_VA)
+		->v->SetStreamSource(*(void**) DIRECT3D_DEVICE_VA, 0, cell->vertexBuffer, 0x18);
+	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetIndices(*(void**) DIRECT3D_DEVICE_VA, cell->indexBuffer, 0);
+	for (i = 0; i < cell->waterDrawRecordCount; i++) {
+		ent = *(char**) (cell->waterDrawRecords + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
 		d3_SetRenderMaterialState(
 			*((unsigned char*) ent + 8),
@@ -260,10 +265,10 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			->v->DrawIndexedPrimitive(
 				*(void**) DIRECT3D_DEVICE_VA,
 				4,
-				*(int*) (c->waterDrawRecords + i * 0x14),
-				*(int*) (c->waterDrawRecords + i * 0x14 + 4),
-				*(int*) (c->waterDrawRecords + i * 0x14 + 8),
-				*(int*) (c->waterDrawRecords + i * 0x14 + 0xc)
+				*(int*) (cell->waterDrawRecords + i * 0x14),
+				*(int*) (cell->waterDrawRecords + i * 0x14 + 4),
+				*(int*) (cell->waterDrawRecords + i * 0x14 + 8),
+				*(int*) (cell->waterDrawRecords + i * 0x14 + 0xc)
 			);
 	}
 }
