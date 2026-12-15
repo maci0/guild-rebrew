@@ -98,12 +98,6 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 	return 0;
 }
 
-#include "../../Units/Error/error.h"
-#include "command.h"
-
-#include <stdio.h>
-#include <string.h>
-
 extern int srv_MaxPlayers;
 
 /* Lobby handler: sends the current player list to a client.
@@ -260,8 +254,6 @@ join:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2ef, buf, 1);
 	return 0;
 }
-
-#include "../../Units/Error/error.h"
 
 /* Broadcasts a connection-state change to all active lobby
  * connections. Returns 0 on success, -1 on failure. */
@@ -424,8 +416,6 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	return 1;
 }
 #endif
-
-#include <string.h>
 
 /* Handles a sync command from a player. If the player's command
  * flags indicate an invalid state, logs it and replies with a
