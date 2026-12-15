@@ -4,9 +4,9 @@ extern unsigned char* lpGebaeudeINST;
 #pragma pack(1)
 /* SIZE 0xa */
 struct LS_SAVED_SCENE_REF {
-	char type;
+	char reference_kind;
 	char pad[4];
-	char* ref;
+	char* reference;
 	char pad2;
 };
 #pragma pack()
@@ -24,31 +24,36 @@ void d3_SelectSceneContext(int, int);
 /* ADDRESS: GOLDDE 0x00507ca0 */
 void ls_PrepareSavedSceneRefs(void)
 {
-	int save;
-	int i;
+	int savedContextIndex;
+	int buildingIndex;
+	int referenceIndex;
 
-	save = d3_CurrentContextIndex;
+	savedContextIndex = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	for (i = 0; i < 0x100; i++) {
-		if (((char*) lpGebaeudeINST)[i * 0xa9] != 0 && *(char**) (((char*) lpGebaeudeINST) + i * 0xa9 + 0x61) != 0) {
-			*(int*) (*(char**) (((char*) lpGebaeudeINST) + i * 0xa9 + 0x61) + SCENE_NODE_ID_OFFSET) =
-				*(int*) (((char*) lpGebaeudeINST) + i * 0xa9 + 1);
+	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
+		if (((char*) lpGebaeudeINST)[buildingIndex * 0xa9] != 0 &&
+			*(char**) (((char*) lpGebaeudeINST) + buildingIndex * 0xa9 + 0x61) != 0) {
+			*(int*) (*(char**) (((char*) lpGebaeudeINST) + buildingIndex * 0xa9 + 0x61) + SCENE_NODE_ID_OFFSET) =
+				*(int*) (((char*) lpGebaeudeINST) + buildingIndex * 0xa9 + 1);
 		}
 	}
-	d3_SelectSceneContext(save, 1);
-	for (i = 0; i < 0x8000; i++) {
-		if (ls_SavedSceneRefs[i].ref != 0) {
-			if (ls_SavedSceneRefs[i].type == 1) {
-				ls_SavedSceneRefs[i].ref = *(char**) (ls_SavedSceneRefs[i].ref + 4);
+	d3_SelectSceneContext(savedContextIndex, 1);
+	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
+		if (ls_SavedSceneRefs[referenceIndex].reference != 0) {
+			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 1) {
+				ls_SavedSceneRefs[referenceIndex].reference =
+					*(char**) (ls_SavedSceneRefs[referenceIndex].reference + 4);
 			}
-			if (ls_SavedSceneRefs[i].type == 3) {
-				ls_SavedSceneRefs[i].ref = *(char**) (ls_SavedSceneRefs[i].ref + 2);
+			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 3) {
+				ls_SavedSceneRefs[referenceIndex].reference =
+					*(char**) (ls_SavedSceneRefs[referenceIndex].reference + 2);
 			}
-			if (ls_SavedSceneRefs[i].type == 2) {
-				ls_SavedSceneRefs[i].ref = *(char**) (ls_SavedSceneRefs[i].ref + 1);
+			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 2) {
+				ls_SavedSceneRefs[referenceIndex].reference =
+					*(char**) (ls_SavedSceneRefs[referenceIndex].reference + 1);
 			}
-			if (ls_SavedSceneRefs[i].type == 9) {
-				ls_SavedSceneRefs[i].ref = *(char**) ls_SavedSceneRefs[i].ref;
+			if (ls_SavedSceneRefs[referenceIndex].reference_kind == 9) {
+				ls_SavedSceneRefs[referenceIndex].reference = *(char**) ls_SavedSceneRefs[referenceIndex].reference;
 			}
 		}
 	}

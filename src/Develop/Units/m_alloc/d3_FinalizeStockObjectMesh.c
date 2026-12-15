@@ -75,60 +75,60 @@ StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
 /* ADDRESS: GOLDTL 0x0044a770 */
 /* ADDRESS: GOLDDE 0x00440d50 */
-void d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
+void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 {
-	StockVec3 pts[3];
+	StockVec3 planePoints[3];
 	int i;
 	int j;
 	int k;
 
-	d3_RecalculateObjectBounds(m);
-	if (normals) {
-		d3_RecalculateMeshNormals(m);
+	d3_RecalculateObjectBounds(mesh);
+	if (recalculateNormals) {
+		d3_RecalculateMeshNormals(mesh);
 	}
 	for (i = 0; i < 8; i++) {
-		m->box[i].x = m->verts[m->nverts + i].pos.x;
-		m->box[i].y = m->verts[m->nverts + i].pos.y;
-		m->box[i].z = m->verts[m->nverts + i].pos.z;
+		mesh->box[i].x = mesh->verts[mesh->nverts + i].pos.x;
+		mesh->box[i].y = mesh->verts[mesh->nverts + i].pos.y;
+		mesh->box[i].z = mesh->verts[mesh->nverts + i].pos.z;
 	}
-	m->f264 = d3_BuildStockObjectMesh(m);
-	m->f268 = 0;
-	if (m->flags & 2) {
-		d3_GenerateVertexExpandedMesh(m);
+	mesh->f264 = d3_BuildStockObjectMesh(mesh);
+	mesh->f268 = 0;
+	if (mesh->flags & 2) {
+		d3_GenerateVertexExpandedMesh(mesh);
 	}
-	m->flags &= ~4;
-	for (i = 0; i < m->nfaces; i++) {
-		if (m->faces[i].mat >= 0 && (((StockMaterial*) d3_TextureBank)[m->faces[i].mat].flags & 0x10)) {
+	mesh->flags &= ~4;
+	for (i = 0; i < mesh->nfaces; i++) {
+		if (mesh->faces[i].mat >= 0 && (((StockMaterial*) d3_TextureBank)[mesh->faces[i].mat].flags & 0x10)) {
 			for (k = 0; k < 3; k++) {
-				pts[k].x = m->verts[m->faces[i].idx[k]].pos.x;
-				pts[k].y = m->verts[m->faces[i].idx[k]].pos.y;
-				pts[k].z = m->verts[m->faces[i].idx[k]].pos.z;
+				planePoints[k].x = mesh->verts[mesh->faces[i].idx[k]].pos.x;
+				planePoints[k].y = mesh->verts[mesh->faces[i].idx[k]].pos.y;
+				planePoints[k].z = mesh->verts[mesh->faces[i].idx[k]].pos.z;
 			}
-			D3DXPlaneFromPoints(&m->plane, &pts[0], &pts[1], &pts[2]);
-			D3DXPlaneNormalize(&m->plane, &m->plane);
-			m->flags |= 4;
+			D3DXPlaneFromPoints(&mesh->plane, &planePoints[0], &planePoints[1], &planePoints[2]);
+			D3DXPlaneNormalize(&mesh->plane, &mesh->plane);
+			mesh->flags |= 4;
 			break;
 		}
 	}
-	m->texmat = m_alloc(m->ntex * 4, "d3io:StockObjectTextures");
-	for (i = 0; i < m->ntex; i++) {
-		for (j = 0; j < m->nfaces; j++) {
-			if (m->faces[j].tex == i && m->faces[j].mat >= 0) {
-				m->texmat[i] = &((StockMaterial*) d3_TextureBank)[m->faces[j].mat];
+	mesh->texmat = m_alloc(mesh->ntex * 4, "d3io:StockObjectTextures");
+	for (i = 0; i < mesh->ntex; i++) {
+		for (j = 0; j < mesh->nfaces; j++) {
+			if (mesh->faces[j].tex == i && mesh->faces[j].mat >= 0) {
+				mesh->texmat[i] = &((StockMaterial*) d3_TextureBank)[mesh->faces[j].mat];
 				break;
 			}
 		}
 	}
-	m->facemat = m_alloc(m->nfaces * 4, "d3io:StockObjectMaterials");
-	m->uvs = m_alloc(m->nfaces * 24, "d3io:StockObjectUVs");
-	for (i = 0; i < m->nfaces; i++) {
-		m->facemat[i] = m->faces[i].tex;
+	mesh->facemat = m_alloc(mesh->nfaces * 4, "d3io:StockObjectMaterials");
+	mesh->uvs = m_alloc(mesh->nfaces * 24, "d3io:StockObjectUVs");
+	for (i = 0; i < mesh->nfaces; i++) {
+		mesh->facemat[i] = mesh->faces[i].tex;
 		for (k = 0; k < 6; k++) {
-			m->uvs[i].uv[k] = m->faces[i].uv.uv[k];
+			mesh->uvs[i].uv[k] = mesh->faces[i].uv.uv[k];
 		}
 	}
-	m_FreeTracked(m->verts);
-	m->verts = 0;
-	m_FreeTracked(m->faces);
-	m->faces = 0;
+	m_FreeTracked(mesh->verts);
+	mesh->verts = 0;
+	m_FreeTracked(mesh->faces);
+	mesh->faces = 0;
 }

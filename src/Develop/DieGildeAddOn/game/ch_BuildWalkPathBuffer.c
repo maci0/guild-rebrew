@@ -26,7 +26,7 @@ int ch_DownsamplePath(char*, void*, char*, void*);
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDE 0x004081c0 */
 /* ADDRESS: GOLD 0x00408490 */
-unsigned int ch_BuildWalkPathBuffer(int self)
+unsigned int ch_BuildWalkPathBuffer(int walk_action)
 {
 #if defined(REBREW_GOLD)
 #define WALK_PATH_COUNT 0x14696e0
@@ -48,70 +48,85 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 #define WALK_PATH_CELLS 0x14cfc20
 #define WALK_PATH_ALLOC_TAG ADDR_675AD8
 #endif
-	char v9[4];
-	register int v1;
+	char height_buffer[4];
+	register int walking_character;
 	int v10;
 	int a0;
 	int v11;
 	unsigned int v12;
 	int v14;
 	int v13;
-	register char* v4;
+	register char* supermap;
 	int v6;
-	register int v8;
-	short pathResult;
+	register int terrain_kind;
+	short path_endpoint;
 
-	v1 = *(int*) (self + 0x14);
-	v4 = d3sm_GetObjectSuperMap(v1);
+	walking_character = *(int*) (walk_action + 0x14);
+	supermap = d3sm_GetObjectSuperMap(walking_character);
 	if (!d3sm_3D2SuperMap(
-			(float*) v4,
-			(float*) (*(int*) (*(int*) (self + 0x14) + 0x34) + 0x4c),
+			(float*) supermap,
+			(float*) (*(int*) (*(int*) (walk_action + 0x14) + 0x34) + 0x4c),
 			&v10,
 			&a0,
-			(float*) v9
+			(float*) height_buffer
 		)) {
 		return 0;
 	}
 	if (!d3sm_3D2SuperMap(
-			(float*) v4,
-			(float*) (*(int*) (*(int*) (self + 0x110) + 0x34) + 0x4c),
+			(float*) supermap,
+			(float*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c),
 			&v11,
 			(int*) &v12,
-			(float*) v9
+			(float*) height_buffer
 		)) {
 		return 0;
 	}
-	v10 = 1 > v10 ? 1 : (v10 > *(int*) (v4 + 0x20) + -2 ? *(int*) (v4 + 0x20) + -2 : v10);
-	a0 = 1 > a0 ? 1 : (a0 > *(int*) (v4 + 0x20) + -2 ? *(int*) (v4 + 0x20) + -2 : a0);
-	d3sm_FindNearestValidCell((int) v4, v10, a0, &v14, &v13);
+	v10 = 1 > v10 ? 1 : (v10 > *(int*) (supermap + 0x20) + -2 ? *(int*) (supermap + 0x20) + -2 : v10);
+	a0 = 1 > a0 ? 1 : (a0 > *(int*) (supermap + 0x20) + -2 ? *(int*) (supermap + 0x20) + -2 : a0);
+	d3sm_FindNearestValidCell((int) supermap, v10, a0, &v14, &v13);
 	v10 = v13;
 	a0 = v14;
-	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c), (float*) (self + 0x144), v11, v12, &v13, &v14, 4, 0);
+	ch_FindWalkableCell(
+		supermap,
+		(float*) (*(int*) (walking_character + 0x34) + 0x4c),
+		(float*) (walk_action + 0x144),
+		v11,
+		v12,
+		&v13,
+		&v14,
+		4,
+		0
+	);
 	v11 = v13;
-	v8 = *(unsigned char*) (v1 + 0x240);
+	terrain_kind = *(unsigned char*) (walking_character + 0x240);
 	v12 = v14;
 	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
 	*(int*) WALK_PATH_CAPACITY = 0x200;
-	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v12, v11, v8);
-	if (pathResult == -1) {
+	path_endpoint = FindPath((struct path_421350*) WALK_PATH_COUNT, supermap, a0, v10, v12, v11, terrain_kind);
+	if (path_endpoint == -1) {
 		return 0;
 	}
-	if (*(int*) (self + 0xf4)) {
-		m_FreeTracked(*(int*) (self + 0xf4));
-		*(int*) (self + 0xf4) = 0;
+	if (*(int*) (walk_action + 0xf4)) {
+		m_FreeTracked(*(int*) (walk_action + 0xf4));
+		*(int*) (walk_action + 0xf4) = 0;
 	}
 	v6 = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
-	*(int*) (self + 0xf4) = v6;
+	*(int*) (walk_action + 0xf4) = v6;
 	if (v6 == 0) {
 		__asm { int 3 }
 	}
-	*(int*) (self + 0xf0) = ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4), v4);
-	v6 = *(int*) (self + 0x110);
-	*(int*) (self + 0xf8) = 0;
-	*(int*) (self + 0xfc) = 0xffffffff;
-	*(int*) (self + 0x134) = *(int*) (*(int*) (v6 + 0x34) + 0x4c);
-	*(int*) (self + 0x138) = *(int*) (*(int*) (v6 + 0x34) + 0x50);
-	*(int*) (self + 0x13c) = *(int*) (*(int*) (v6 + 0x34) + 0x54);
+	*(int*) (walk_action + 0xf0) = ch_DownsamplePath(
+		(char*) walking_character,
+		(void*) WALK_PATH_COUNT,
+		(char*) *(int*) (walk_action + 0xf4),
+		supermap
+	);
+	v6 = *(int*) (walk_action + 0x110);
+	*(int*) (walk_action + 0xf8) = 0;
+	*(int*) (walk_action + 0xfc) = 0xffffffff;
+	*(int*) (walk_action + 0x134) = *(int*) (*(int*) (v6 + 0x34) + 0x4c);
+	*(int*) (walk_action + 0x138) = *(int*) (*(int*) (v6 + 0x34) + 0x50);
+	*(int*) (walk_action + 0x13c) = *(int*) (*(int*) (v6 + 0x34) + 0x54);
 	return 1;
 #undef WALK_PATH_COUNT
 #undef WALK_PATH_CAPACITY

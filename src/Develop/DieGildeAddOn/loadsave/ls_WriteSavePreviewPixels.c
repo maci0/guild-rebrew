@@ -8,30 +8,35 @@ void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 void m_FreeTracked(void*);
 #include "Develop/Units/vfs/vfs.h"
 
-void ls_WriteSavePreviewPixels(int previewModeArg, char* name)
+void ls_WriteSavePreviewPixels(int previewMode, char* name)
 {
-	void* fh;
-	unsigned char* buf;
-	int n;
-	int x;
-	int y;
+	void* previewStream;
+	unsigned char* rgbBuffer;
+	int pixelIndex;
+	int pixelX;
+	int pixelY;
 
-	n = 0;
-	d2_SetBackdropResource(previewModeArg);
+	pixelIndex = 0;
+	d2_SetBackdropResource(previewMode);
 	ls_CaptureSavePreview();
-	fh = vfs_Tfopen(name, str_wb, vfs_RootDir);
-	if (fh != 0) {
-		buf = m_alloc(0xe100, str_ls_tmp);
-		for (y = 0; y < 120; y++) {
-			for (x = 0; x < 160; x++) {
-				gfx_UnpackPixelRgb(ls_SavePreviewPixels[n], &buf[n * 3], &buf[n * 3 + 1], &buf[n * 3 + 2]);
-				n++;
+	previewStream = vfs_Tfopen(name, str_wb, vfs_RootDir);
+	if (previewStream != 0) {
+		rgbBuffer = m_alloc(0xe100, str_ls_tmp);
+		for (pixelY = 0; pixelY < 120; pixelY++) {
+			for (pixelX = 0; pixelX < 160; pixelX++) {
+				gfx_UnpackPixelRgb(
+					ls_SavePreviewPixels[pixelIndex],
+					&rgbBuffer[pixelIndex * 3],
+					&rgbBuffer[pixelIndex * 3 + 1],
+					&rgbBuffer[pixelIndex * 3 + 2]
+				);
+				pixelIndex++;
 			}
 		}
-		vfs_fwrite(buf, 0xe100, 1, fh);
-		if (buf != 0) {
-			m_FreeTracked(buf);
+		vfs_fwrite(rgbBuffer, 0xe100, 1, previewStream);
+		if (rgbBuffer != 0) {
+			m_FreeTracked(rgbBuffer);
 		}
-		CloseVfsStream(fh);
+		CloseVfsStream(previewStream);
 	}
 }

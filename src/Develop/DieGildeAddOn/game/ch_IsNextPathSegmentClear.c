@@ -1,48 +1,48 @@
 char* d3sm_GetObjectSuperMap(char*);
 
 /* ADDRESS: GOLDTL 0x00409020 */
-int ch_IsNextPathSegmentClear(char* obj)
+int ch_IsNextPathSegmentClear(char* walk_object)
 {
-	char* task;
-	char* map;
-	unsigned char* pairs;
-	int count;
-	int start;
-	int limit;
-	int stride;
-	int cell;
-	int result;
+	char* walk_action;
+	char* supermap;
+	unsigned char* waypoint_pair;
+	int waypoint_count;
+	int segment_index;
+	int segment_limit;
+	int grid_width;
+	int cell_type;
+	int is_clear;
 
-	task = *(char**) (obj + 0x128);
-	map = d3sm_GetObjectSuperMap(task);
-	count = *(int*) (task + 0xf0);
-	result = 1;
-	if (count < 2) {
-		return result;
+	walk_action = *(char**) (walk_object + 0x128);
+	supermap = d3sm_GetObjectSuperMap(walk_action);
+	waypoint_count = *(int*) (walk_action + 0xf0);
+	is_clear = 1;
+	if (waypoint_count < 2) {
+		return is_clear;
 	}
-	start = *(int*) (task + 0xf8);
-	limit = start + 2 < count - 2 ? start + 2 : count - 2;
-	if (start < 1) {
-		start = 1;
+	segment_index = *(int*) (walk_action + 0xf8);
+	segment_limit = segment_index + 2 < waypoint_count - 2 ? segment_index + 2 : waypoint_count - 2;
+	if (segment_index < 1) {
+		segment_index = 1;
 	}
-	if (start >= limit) {
+	if (segment_index >= segment_limit) {
 		goto done;
 	}
-	stride = *(int*) (map + 0x20);
-	map = *(char**) (map + 0x24);
-	pairs = *(unsigned char**) (task + 0xf4) + start * 2;
+	grid_width = *(int*) (supermap + 0x20);
+	supermap = *(char**) (supermap + 0x24);
+	waypoint_pair = *(unsigned char**) (walk_action + 0xf4) + segment_index * 2;
 	while (1) {
-		cell = *(int*) (map + ((pairs[1] * stride + pairs[0]) * 7) * 4);
-		if (cell == 0 || cell == 0xd) {
-			result = 0;
+		cell_type = *(int*) (supermap + ((waypoint_pair[1] * grid_width + waypoint_pair[0]) * 7) * 4);
+		if (cell_type == 0 || cell_type == 0xd) {
+			is_clear = 0;
 			goto done;
 		}
-		start = start + 1;
-		pairs = pairs + 2;
-		if (start >= limit) {
+		segment_index = segment_index + 1;
+		waypoint_pair = waypoint_pair + 2;
+		if (segment_index >= segment_limit) {
 			goto done;
 		}
 	}
 done:
-	return result;
+	return is_clear;
 }

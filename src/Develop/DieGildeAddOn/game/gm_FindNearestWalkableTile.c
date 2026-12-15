@@ -1,35 +1,37 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include <stdlib.h>
 
+#include <stdlib.h>
 
 /* ADDRESS: GOLD 0x004ce040 */
 /* ADDRESS: GOLDTL 0x004cec00 */
 /* ADDRESS: GOLDDE 0x004bc3a0 */
-int gm_FindNearestWalkableTile(int x, int y, int *out_x, int *out_y)
+int gm_FindNearestWalkableTile(int origin_x, int origin_y, int* out_x, int* out_y)
 {
 	int radius;
-	char* m;
-	int y_cur;
-	int max;
-	int row_hi;
-	int row;
-	int dx;
-	int col_hi;
-	int col;
+	char* scene_map;
+	int first_row;
+	int grid_size;
+	int row_end;
+	int candidate_row;
+	int column_half_span;
+	int column_end;
+	int candidate_column;
 
-	m = *(char **) (((char *) d3_ActiveScene) + 0xb0);
+	scene_map = *(char**) (((char*) d3_ActiveScene) + 0xb0);
 	radius = 0;
-	y_cur = y;
-	max = *(int *) (m + 0x20);
-	for (; radius < 0x40; radius++, y_cur--) {
-		row_hi = (max - 1 < y + radius) ? max - 1 : y + radius;
-		for (row = (y_cur < 0) ? 0 : y_cur; row <= row_hi; row++) {
-			dx = radius - abs(y - row);
-			col_hi = (max - 1 < x + dx) ? max - 1 : x + dx;
-			for (col = (x - dx < 0) ? 0 : x - dx; col <= col_hi; col++) {
-				if (gm_IsMapTileWalkable(col, row)) {
-					*out_x = col;
-					*out_y = row;
+	first_row = origin_y;
+	grid_size = *(int*) (scene_map + 0x20);
+	for (; radius < 0x40; radius++, first_row--) {
+		row_end = (grid_size - 1 < origin_y + radius) ? grid_size - 1 : origin_y + radius;
+		for (candidate_row = (first_row < 0) ? 0 : first_row; candidate_row <= row_end; candidate_row++) {
+			column_half_span = radius - abs(origin_y - candidate_row);
+			column_end = (grid_size - 1 < origin_x + column_half_span) ? grid_size - 1 : origin_x + column_half_span;
+			for (candidate_column = (origin_x - column_half_span < 0) ? 0 : origin_x - column_half_span;
+				 candidate_column <= column_end;
+				 candidate_column++) {
+				if (gm_IsMapTileWalkable(candidate_column, candidate_row)) {
+					*out_x = candidate_column;
+					*out_y = candidate_row;
 					return 1;
 				}
 			}

@@ -54,77 +54,84 @@ extern float flt_inv_65534;
 extern float flt_0_01_over_32767;
 extern float flt_0_025;
 extern float flt_2500_0;
+enum {
+	D3_SNOW_OPTION_SET_COUNT = 0,
+	D3_SNOW_OPTION_SET_COUNT_TRANSITION = 1,
+	D3_SNOW_OPTION_SET_PROPERTIES = 2,
+	D3_SNOW_OPTION_RAISE_LIMIT = 3
+};
+
 /* ADDRESS: GOLDTL 0x00416300 */
 /* ADDRESS: GOLDDE 0x00414700 */
-void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* effect, int n, ...)
+void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* snowEffect, int optionCount, ...)
 {
-	D3_SNOW_FLAKE* d;
-	D3_SNOW_FLAKE* buf;
-	int* p;
-	int i;
+	D3_SNOW_FLAKE* flake;
+	D3_SNOW_FLAKE* resizedFlakes;
+	int* optionCursor;
+	int optionIndex;
 	int k;
 	int remaining;
 
-	i = 0;
-	if (n <= 0) {
+	optionIndex = 0;
+	if (optionCount <= 0) {
 		return;
 	}
-	p = &n;
+	optionCursor = &optionCount;
 	do {
-		int t;
+		int optionMode;
 
-		t = *++p;
-		switch (t) {
-		case 0:
-		case 1:
-			if (*++p >= effect->cap) {
-				k = *p + 100;
-				buf = m_alloc(k * sizeof(D3_SNOW_FLAKE), str_d3t_SnowFlakeList);
-				if (buf == 0) {
+		optionMode = *++optionCursor;
+		switch (optionMode) {
+		case D3_SNOW_OPTION_SET_COUNT:
+		case D3_SNOW_OPTION_SET_COUNT_TRANSITION:
+			if (*++optionCursor >= snowEffect->cap) {
+				k = *optionCursor + 100;
+				resizedFlakes = m_alloc(k * sizeof(D3_SNOW_FLAKE), str_d3t_SnowFlakeList);
+				if (resizedFlakes == 0) {
 					return;
 				}
-				memcpy(buf, effect->flakes, effect->cap * sizeof(D3_SNOW_FLAKE));
-				m_FreeTracked(effect->flakes);
-				effect->flakes = buf;
-				effect->cap = k;
-				d = (D3_SNOW_FLAKE*) ((char*) buf + effect->count * sizeof(D3_SNOW_FLAKE));
-				if (effect->count < k) {
-					k -= effect->count;
+				memcpy(resizedFlakes, snowEffect->flakes, snowEffect->cap * sizeof(D3_SNOW_FLAKE));
+				m_FreeTracked(snowEffect->flakes);
+				snowEffect->flakes = resizedFlakes;
+				snowEffect->cap = k;
+				flake = (D3_SNOW_FLAKE*) ((char*) resizedFlakes + snowEffect->count * sizeof(D3_SNOW_FLAKE));
+				if (snowEffect->count < k) {
+					k -= snowEffect->count;
 					remaining = k;
 					do {
-						d->x = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						d->y = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						d->z = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						d->speed = (float) rand() * flt_inv_65534 + flt_0_75;
-						d->drift_a = (float) rand() * flt_0_01_over_32767 + flt_0_025;
-						d->drift_b = (float) rand() * flt_0_01_over_32767 + flt_0_025;
-						d++;
+						flake->x = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
+						flake->y = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
+						flake->z = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
+						flake->speed = (float) rand() * flt_inv_65534 + flt_0_75;
+						flake->drift_a = (float) rand() * flt_0_01_over_32767 + flt_0_025;
+						flake->drift_b = (float) rand() * flt_0_01_over_32767 + flt_0_025;
+						flake++;
 					} while (--remaining);
 				}
 			}
-			if (t == 0) {
-				effect->count = *p;
+			if (optionMode == D3_SNOW_OPTION_SET_COUNT) {
+				snowEffect->count = *optionCursor;
 			}
 			else {
-				effect->f08 = effect->count;
-				effect->f0c = *p;
-				effect->f60 = effect->f5c;
-				effect->f64 = *++p + effect->f5c;
+				snowEffect->f08 = snowEffect->count;
+				snowEffect->f0c = *optionCursor;
+				snowEffect->f60 = snowEffect->f5c;
+				snowEffect->f64 = *++optionCursor + snowEffect->f5c;
 			}
 			break;
-		case 2:
-			effect->size4c = (float) *++p * 0.001f;
-			effect->f3c = effect->f44;
-			effect->f40 = effect->f48;
-			effect->size50 = (float) *++p * 0.001f;
-			effect->f68 = effect->f5c;
-			effect->f6c = *++p + effect->f5c;
+		case D3_SNOW_OPTION_SET_PROPERTIES:
+			snowEffect->size4c = (float) *++optionCursor * 0.001f;
+			snowEffect->f3c = snowEffect->f44;
+			snowEffect->f40 = snowEffect->f48;
+			snowEffect->size50 = (float) *++optionCursor * 0.001f;
+			snowEffect->f68 = snowEffect->f5c;
+			snowEffect->f6c = *++optionCursor + snowEffect->f5c;
 			break;
-		case 3:
-			t = *++p;
-			effect->limit54 = MAX(effect->limit54, (float) t * flt_2500_0);
+		case D3_SNOW_OPTION_RAISE_LIMIT:
+			optionMode = *++optionCursor;
+			snowEffect->limit54 = MAX(snowEffect->limit54, (float) optionMode * flt_2500_0);
 			break;
 		}
-		i++;
-	} while (i < n);
+		optionIndex++;
+	} while (optionIndex < optionCount);
 }

@@ -10,26 +10,30 @@ void m_FreeTracked(void*);
 /* ADDRESS: GOLDDE 0x005c53b0 */
 void ls_LoadSavePreview(char* name)
 {
-	void* fh;
-	unsigned char* buf;
-	int n;
-	int x;
-	int y;
+	void* previewStream;
+	unsigned char* rgbBuffer;
+	int pixelIndex;
+	int pixelX;
+	int pixelY;
 
-	n = 0;
-	fh = vfs_Tfopen(name, str_rb, vfs_RootDir);
-	if (fh != 0) {
-		buf = m_alloc(0xe100, str_ls_tmp);
-		ls_ReadVfsDataChecked(buf, 0xe100, 1, fh);
-		for (y = 0; y < 120; y++) {
-			for (x = 0; x < 160; x++) {
-				ls_SavePreviewPixels[n] = d2_PackColorForPixelFormat(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
-				n++;
+	pixelIndex = 0;
+	previewStream = vfs_Tfopen(name, str_rb, vfs_RootDir);
+	if (previewStream != 0) {
+		rgbBuffer = m_alloc(0xe100, str_ls_tmp);
+		ls_ReadVfsDataChecked(rgbBuffer, 0xe100, 1, previewStream);
+		for (pixelY = 0; pixelY < 120; pixelY++) {
+			for (pixelX = 0; pixelX < 160; pixelX++) {
+				ls_SavePreviewPixels[pixelIndex] = d2_PackColorForPixelFormat(
+					rgbBuffer[pixelIndex * 3],
+					rgbBuffer[pixelIndex * 3 + 1],
+					rgbBuffer[pixelIndex * 3 + 2]
+				);
+				pixelIndex++;
 			}
 		}
-		if (buf != 0) {
-			m_FreeTracked(buf);
+		if (rgbBuffer != 0) {
+			m_FreeTracked(rgbBuffer);
 		}
-		CloseVfsStream(fh);
+		CloseVfsStream(previewStream);
 	}
 }

@@ -26,43 +26,43 @@ void d3_LoadTextureSurfaceTl(int anim);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
 /* ADDRESS: GOLDDE 0x00438390 */
-int d3_LoadFloorTexture(D3_FLOOR_TL_VIEW* o, char* name, int slot)
+int d3_LoadFloorTexture(D3_FLOOR_TL_VIEW* floorView, char* textureName, int textureSlot)
 {
 	D3_FLOOR_TINT tint;
-	char msg[0x100];
-	char path[0x100];
+	char lookupBuffer[0x100];
+	char texturePath[0x100];
 
-	if (slot < 0) {
-		for (slot = 0; o->names[slot][0] != 0; slot++) {
+	if (textureSlot < 0) {
+		for (textureSlot = 0; floorView->names[textureSlot][0] != 0; textureSlot++) {
 		}
 	}
-	if (slot < 8) {
-		strcpy(o->names[slot], "");
-		if (o->anims[slot] != 0) {
-			d3_ReleaseTexture(o->anims[slot]);
-			o->anims[slot] = 0;
+	if (textureSlot < 8) {
+		strcpy(floorView->names[textureSlot], "");
+		if (floorView->anims[textureSlot] != 0) {
+			d3_ReleaseTexture(floorView->anims[textureSlot]);
+			floorView->anims[textureSlot] = 0;
 		}
-		strcpy(path, name);
-		strcat(path, "_high");
-		if (d3_ResolveTexturePath(path) != 0) {
-			strncpy(o->names[slot], name, 0x40);
-			strcpy(msg, name);
-			strcat(msg, "_high");
-			if (d3_ResolveTexturePath(msg) != 0) {
+		strcpy(texturePath, textureName);
+		strcat(texturePath, "_high");
+		if (d3_ResolveTexturePath(texturePath) != 0) {
+			strncpy(floorView->names[textureSlot], textureName, 0x40);
+			strcpy(lookupBuffer, textureName);
+			strcat(lookupBuffer, "_high");
+			if (d3_ResolveTexturePath(lookupBuffer) != 0) {
 				*(int*) &tint = 0;
 				tint.level = 0xff;
-				o->anims[slot] = d3_LoadOrReuseTexture(msg, tint, 0, 0);
-				if (o->anims[slot] != 0) {
-					d3_LoadTextureSurfaceTl(o->anims[slot]);
-					return slot;
+				floorView->anims[textureSlot] = d3_LoadOrReuseTexture(lookupBuffer, tint, 0, 0);
+				if (floorView->anims[textureSlot] != 0) {
+					d3_LoadTextureSurfaceTl(floorView->anims[textureSlot]);
+					return textureSlot;
 				}
 			}
 			else {
-				strcat(msg, " not found (FloorTexture)!");
+				strcat(lookupBuffer, " not found (FloorTexture)!");
 			}
-			return slot;
+			return textureSlot;
 		}
-		sprintf(msg, "Floor-Texture \"%s\" not found!", name);
+		sprintf(lookupBuffer, "Floor-Texture \"%s\" not found!", textureName);
 	}
 	return -1;
 }

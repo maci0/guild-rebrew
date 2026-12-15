@@ -11,21 +11,21 @@ typedef struct {
 typedef struct {
 	int id;
 	char name[0xe];
-	int a;
-	int b;
-	short c;
-	char d;
-	int e;
-	int f;
-	int g;
+	int owner_id;
+	int target_id;
+	short count;
+	char kind;
+	int unk_1d;
+	int unk_21;
+	int state;
 	char pad29[4];
 } CRIME_RECORD;
 /* SIZE 0x2d */
 #pragma pack(pop)
 
 typedef struct {
-	int a;
-	int b;
+	int owner_entity_id;
+	int crime_record_id;
 } CRIME_PAIR;
 
 #include "Develop/client_types.h"
@@ -80,41 +80,43 @@ int ls_LoadCrimeRecords(void* stream)
 		if (ls_ReadVfsDataChecked(((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].name, 0xe, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].a, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].owner_id, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].b, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].target_id, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].c, 2, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].count, 2, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].d, 1, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].kind, 1, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].e, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].unk_1d, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].f, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].unk_21, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].g, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].state, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}
 	for (; entryIndex < 0x200; entryIndex++) {
 		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].id = -1;
-		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].a = -1;
-		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].b = -1;
-		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].c = 0;
-		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].g = 0;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].owner_id = -1;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].target_id = -1;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].count = 0;
+		((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].state = 0;
 	}
 	memset(((CRIME_PAIR*) cm_CrimeEvidenceLinks), 0xff, 0x800 * sizeof(CRIME_PAIR));
 	for (entryIndex = 0; (unsigned int) entryIndex < evidenceLinkCount; entryIndex++) {
-		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[entryIndex].a, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[entryIndex].owner_entity_id, 4, 1, stream) ==
+			0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[entryIndex].b, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_PAIR*) cm_CrimeEvidenceLinks)[entryIndex].crime_record_id, 4, 1, stream) ==
+			0) {
 			return 0;
 		}
 	}

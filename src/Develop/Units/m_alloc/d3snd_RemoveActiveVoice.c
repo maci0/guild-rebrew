@@ -1,6 +1,6 @@
 typedef struct ACTIVE_VOICE_NODE ACTIVE_VOICE_NODE;
 struct ACTIVE_VOICE_NODE {
-	int* f0;
+	int* voiceKey;
 	int f4;
 	int f8;
 	ACTIVE_VOICE_NODE* next;
@@ -12,24 +12,25 @@ struct ACTIVE_VOICE_NODE {
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x004c0a10 */
-void d3snd_RemoveActiveVoice(int* key)
+void d3snd_RemoveActiveVoice(int* voiceKey)
 {
-	ACTIVE_VOICE_NODE* prev;
-	ACTIVE_VOICE_NODE* p;
+	ACTIVE_VOICE_NODE* previousVoice;
+	ACTIVE_VOICE_NODE* currentVoice;
 
-	prev = 0;
-	for (p = (*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead); p != 0; p = p->next) {
-		if (p->f0 == key) {
-			if (prev != 0) {
-				prev->next = p->next;
+	previousVoice = 0;
+	for (currentVoice = (*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead); currentVoice != 0;
+		 currentVoice = currentVoice->next) {
+		if (currentVoice->voiceKey == voiceKey) {
+			if (previousVoice != 0) {
+				previousVoice->next = currentVoice->next;
 			}
 			else {
-				(*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = p->next;
+				(*(ACTIVE_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = currentVoice->next;
 			}
-			d3snd_SetVoiceFlag0x10(p->f0, 0);
-			m_FreeTracked(p);
+			d3snd_SetVoiceFlag0x10(currentVoice->voiceKey, 0);
+			m_FreeTracked(currentVoice);
 			return;
 		}
-		prev = p;
+		previousVoice = currentVoice;
 	}
 }

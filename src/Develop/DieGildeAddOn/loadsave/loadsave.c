@@ -1,4 +1,4 @@
-extern char g_save_session_state[];
+extern char ls_SaveSessionState[];
 extern char g_saved_dynasty_field[];
 extern int gm_NextObjectId;
 extern char s_gzip_mode_rb[];
@@ -2817,7 +2817,7 @@ int srv_RecvGame(void)
 		return 0;
 	}
 	ls_ReadVfsDataChecked((void*) &g_saved_dynasty_field, 4, 1, file_handle);
-	ls_ReadVfsDataChecked((void*) &g_save_session_state, 0x18, 1, file_handle);
+	ls_ReadVfsDataChecked((void*) &ls_SaveSessionState, 0x18, 1, file_handle);
 	if (ls_FileVersion >= 0x10030) {
 		ls_ReadVfsDataChecked((void*) &g_entity_id_counter, 4, 1, file_handle);
 	}

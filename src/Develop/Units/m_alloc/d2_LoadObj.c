@@ -25,14 +25,14 @@ extern char d2_ResourceFilePath[];
 
 /* ADDRESS: GOLDTL 0x00465ba0 */
 /* ADDRESS: GOLDDE 0x004597d0 */
-char* d2_LoadObj(int idx, const char* path)
+char* d2_LoadObj(int resourceIndex, const char* path)
 {
-	char* buf;
+	char* resourceData;
 
-	if (((VfsEntry*) d2_FileObjTable)[idx].flags & 2) {
-		idx += d2_ResourceResolutionTier;
+	if (((VfsEntry*) d2_FileObjTable)[resourceIndex].flags & 2) {
+		resourceIndex += d2_ResourceResolutionTier;
 	}
-	buf = m_alloc(((VfsEntry*) d2_FileObjTable)[idx].size, "d2:d2_LoadObj");
+	resourceData = m_alloc(((VfsEntry*) d2_FileObjTable)[resourceIndex].size, "d2:d2_LoadObj");
 	if (path) {
 		d2_ResourceFile = fopen(path, "rb");
 	}
@@ -42,8 +42,8 @@ char* d2_LoadObj(int idx, const char* path)
 	if (d2_ResourceFile == 0) {
 		return 0;
 	}
-	fseek(d2_ResourceFile, ((VfsEntry*) d2_FileObjTable)[idx].offset, SEEK_SET);
-	fread(buf, ((VfsEntry*) d2_FileObjTable)[idx].size, 1, d2_ResourceFile);
+	fseek(d2_ResourceFile, ((VfsEntry*) d2_FileObjTable)[resourceIndex].offset, SEEK_SET);
+	fread(resourceData, ((VfsEntry*) d2_FileObjTable)[resourceIndex].size, 1, d2_ResourceFile);
 	fclose(d2_ResourceFile);
-	return buf;
+	return resourceData;
 }

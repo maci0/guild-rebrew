@@ -22,21 +22,21 @@ void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0047ac60 */
 /* ADDRESS: GOLDDE 0x00469c50 */
-void d2_ReleaseSurfaceGroup(Group* g)
+void d2_ReleaseSurfaceGroup(Group* surfaceGroup)
 {
-	int i;
+	int itemIndex;
 
-	for (i = 0; i < g->count; i++) {
-		g->items[i]->refs--;
-		if (g->items[i]->refs <= 0) {
-			d2_TextureMemoryBytes -= g->items[i]->size;
-			d2_ReleaseSurface(g->items[i]);
+	for (itemIndex = 0; itemIndex < surfaceGroup->count; itemIndex++) {
+		surfaceGroup->items[itemIndex]->refs--;
+		if (surfaceGroup->items[itemIndex]->refs <= 0) {
+			d2_TextureMemoryBytes -= surfaceGroup->items[itemIndex]->size;
+			d2_ReleaseSurface(surfaceGroup->items[itemIndex]);
 			d2_TextureSurfaceCount--;
 		}
 	}
-	m_FreeTracked(g->extra);
-	g->extra = 0;
-	m_FreeTracked(g->items);
-	g->items = 0;
-	m_FreeTracked(g);
+	m_FreeTracked(surfaceGroup->extra);
+	surfaceGroup->extra = 0;
+	m_FreeTracked(surfaceGroup->items);
+	surfaceGroup->items = 0;
+	m_FreeTracked(surfaceGroup);
 }

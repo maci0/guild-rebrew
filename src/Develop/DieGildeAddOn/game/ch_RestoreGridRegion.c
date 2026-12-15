@@ -1,13 +1,13 @@
 /* SIZE 0x1c */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
-	int v;
+	int cell_type;
 	int pad[6];
 } Cell;
 
 typedef struct {
 	char pad0[0x20];
-	int n;
+	int side_length;
 	Cell* cells;
 } Grid;
 
@@ -20,34 +20,37 @@ extern int ch_DirtyGridMaxX;
 extern int ch_DirtyGridMaxY;
 
 /* ADDRESS: GOLDDE 0x00404c00 */
-void ch_RestoreGridRegion(Grid* m)
+void ch_RestoreGridRegion(Grid* grid_view)
 {
-	int* dst;
-	int i;
-	int j;
+	int* backup_layer;
+	int column;
+	int row;
 
-	if ((*(Grid**)tp_ch_PathGrid) == m) {
-		dst = ch_GridBackupLayerA;
-	} else if (*(Grid**) (((char*)d3_ActiveScene) + 0xb0) == m) {
-		dst = ch_GridBackupLayerB;
-	} else {
+	if ((*(Grid**) tp_ch_PathGrid) == grid_view) {
+		backup_layer = ch_GridBackupLayerA;
+	}
+	else if (*(Grid**) (((char*) d3_ActiveScene) + 0xb0) == grid_view) {
+		backup_layer = ch_GridBackupLayerB;
+	}
+	else {
 		return;
 	}
 	ch_DirtyGridMinX = ch_DirtyGridMinX < 0 ? 0 : ch_DirtyGridMinX;
-	if (m->n < ch_DirtyGridMaxX) {
-		ch_DirtyGridMaxX = m->n;
+	if (grid_view->side_length < ch_DirtyGridMaxX) {
+		ch_DirtyGridMaxX = grid_view->side_length;
 	}
 	ch_DirtyGridMinY = ch_DirtyGridMinY < 0 ? 0 : ch_DirtyGridMinY;
-	if (m->n < ch_DirtyGridMaxY) {
-		ch_DirtyGridMaxY = m->n;
+	if (grid_view->side_length < ch_DirtyGridMaxY) {
+		ch_DirtyGridMaxY = grid_view->side_length;
 	}
-	for (i = ch_DirtyGridMinX; i < ch_DirtyGridMaxX; i++) {
-		for (j = ch_DirtyGridMinY; j < ch_DirtyGridMaxY; j++) {
-			m->cells[m->n * j + i].v = dst[m->n * j + i];
+	for (column = ch_DirtyGridMinX; column < ch_DirtyGridMaxX; column++) {
+		for (row = ch_DirtyGridMinY; row < ch_DirtyGridMaxY; row++) {
+			grid_view->cells[grid_view->side_length * row + column].cell_type =
+				backup_layer[grid_view->side_length * row + column];
 		}
 	}
-	ch_DirtyGridMinX = m->n;
+	ch_DirtyGridMinX = grid_view->side_length;
 	ch_DirtyGridMaxX = 0;
-	ch_DirtyGridMinY = m->n;
+	ch_DirtyGridMinY = grid_view->side_length;
 	ch_DirtyGridMaxY = 0;
 }

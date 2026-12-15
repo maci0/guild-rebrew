@@ -11,6 +11,6 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 char* plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, int id, unsigned int mode);
 void init_SetPflanzenMap(char* slot, int mode);
 extern int plt_NextPlantSlotId;
-extern int g_dynamic_count;
+extern int plt_NextDynamicMapEntryId;
 
 #endif

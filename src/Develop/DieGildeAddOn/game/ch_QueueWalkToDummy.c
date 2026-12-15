@@ -12,36 +12,42 @@ char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 
 /* ADDRESS: GOLDDE 0x0040a630 */
 /* ADDRESS: GOLD 0x0040a900 */
-char* ch_QueueWalkToDummy(char* owner, char* e)
+char* ch_QueueWalkToDummy(char* owner, char* target_object)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_DUMMY_SCENE 0x208
 #else
 #define CH_WALK_DUMMY_SCENE 0x20c
 #endif
-	char* result;
-	char* g;
-	float v[4];
-	int a;
-	int b;
+	char* walk_action;
+	char* supermap;
+	float world_position[4];
+	int grid_x;
+	int grid_y;
 	int c;
 
-	result = 0;
-	d3_TransformPoint(e, e + 0x4c, v);
-	g = *(char**) (*(char**) (e + CH_WALK_DUMMY_SCENE) + 0xb0);
-	if (g == 0) {
-		g = d3sm_GetSceneSuperMap(*(char**) (e + CH_WALK_DUMMY_SCENE));
+	walk_action = 0;
+	d3_TransformPoint(target_object, target_object + 0x4c, world_position);
+	supermap = *(char**) (*(char**) (target_object + CH_WALK_DUMMY_SCENE) + 0xb0);
+	if (supermap == 0) {
+		supermap = d3sm_GetSceneSuperMap(*(char**) (target_object + CH_WALK_DUMMY_SCENE));
 	}
-	if (d3sm_3D2SuperMap(g, v, &a, &b, &c)) {
-		result = ch_CreateAction(owner, 0x2d, a, b, d3_GetContextIndex(*(char**) (e + CH_WALK_DUMMY_SCENE)));
-		if (result != 0) {
-			((CH_ACTION_RECORD*) result)->f_160 |= 0x10;
-			((CH_ACTION_RECORD*) result)->f_144 = v[0];
-			((CH_ACTION_RECORD*) result)->f_148 = v[1];
-			((CH_ACTION_RECORD*) result)->f_14c = v[2];
+	if (d3sm_3D2SuperMap(supermap, world_position, &grid_x, &grid_y, &c)) {
+		walk_action = ch_CreateAction(
+			owner,
+			0x2d,
+			grid_x,
+			grid_y,
+			d3_GetContextIndex(*(char**) (target_object + CH_WALK_DUMMY_SCENE))
+		);
+		if (walk_action != 0) {
+			((CH_ACTION_RECORD*) walk_action)->f_160 |= 0x10;
+			((CH_ACTION_RECORD*) walk_action)->f_144 = world_position[0];
+			((CH_ACTION_RECORD*) walk_action)->f_148 = world_position[1];
+			((CH_ACTION_RECORD*) walk_action)->f_14c = world_position[2];
 		}
 	}
-	return result;
+	return walk_action;
 #undef CH_WALK_DUMMY_SCENE
 }
 #if defined(REBREW_GOLD)

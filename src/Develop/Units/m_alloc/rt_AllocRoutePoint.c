@@ -19,26 +19,26 @@ extern char str_rt_point[9];
 /* ADDRESS: GOLDDE 0x004abd70 */
 RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
 {
-	int n;
-	RT_POINT_NODE* last;
-	RT_POINT_NODE* p;
-	RT_POINT_NODE* point;
+	int routePointCount;
+	RT_POINT_NODE* lastPoint;
+	RT_POINT_NODE* currentPoint;
+	RT_POINT_NODE* newPoint;
 
-	n = 0;
-	last = 0;
-	for (p = head; p != 0; p = p->next) {
-		last = p;
-		n++;
+	routePointCount = 0;
+	lastPoint = 0;
+	for (currentPoint = head; currentPoint != 0; currentPoint = currentPoint->next) {
+		lastPoint = currentPoint;
+		routePointCount++;
 	}
-	if (head != 0 && n >= 8) {
+	if (head != 0 && routePointCount >= 8) {
 		return 0;
 	}
-	point = m_alloc(0x40, str_rt_point);
-	memset(point, 0, sizeof(*point));
-	if (last != 0) {
-		last->next = point;
+	newPoint = m_alloc(0x40, str_rt_point);
+	memset(newPoint, 0, sizeof(*newPoint));
+	if (lastPoint != 0) {
+		lastPoint->next = newPoint;
 	}
-	point->prev = last;
-	point->f4 = -1;
-	return point;
+	newPoint->prev = lastPoint;
+	newPoint->f4 = -1;
+	return newPoint;
 }

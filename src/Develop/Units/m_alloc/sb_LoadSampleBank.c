@@ -36,47 +36,47 @@ void sb_LoadEntry(Bank* bank, Sample* sample);
 
 /* ADDRESS: GOLDTL 0x00422dc0 */
 /* ADDRESS: GOLDDE 0x0041fc40 */
-Bank* sb_LoadSampleBank(char* name, int init)
+Bank* sb_LoadSampleBank(char* bankName, int loadEntries)
 {
 	Bank* bank;
-	Bank* tail;
-	FILE* fp;
-	BankHeader hdr;
-	char path[0x100];
+	Bank* lastBank;
+	FILE* bankFile;
+	BankHeader bankHeader;
+	char bankPath[0x100];
 	char msg[0x200];
-	int i;
+	int sampleIndex;
 
 	if (sb_WaveDriver == 0) {
 		return (Bank*) sb_NullSampleBank;
 	}
-	bank = (Bank*) sb_FindBankByPath((int) name);
+	bank = (Bank*) sb_FindBankByPath((int) bankName);
 	if (bank == 0) {
-		strcpy(path, sb_SampleBasePath);
-		strcat(path, name);
-		fp = fopen(path, "rb");
-		if (fp != 0) {
-			if (fread(&hdr, 0x144, 1, fp) == 1) {
-				bank = m_alloc(hdr.count * 0x40 + 0x144, "sb_LoadSampleBank");
+		strcpy(bankPath, sb_SampleBasePath);
+		strcat(bankPath, bankName);
+		bankFile = fopen(bankPath, "rb");
+		if (bankFile != 0) {
+			if (fread(&bankHeader, 0x144, 1, bankFile) == 1) {
+				bank = m_alloc(bankHeader.count * 0x40 + 0x144, "sb_LoadSampleBank");
 				if (bank != 0) {
-					strncpy(bank->title, hdr.title, 0x32);
-					strncpy(bank->file, path, 0x100);
-					bank->count = hdr.count;
+					strncpy(bank->title, bankHeader.title, 0x32);
+					strncpy(bank->file, bankPath, 0x100);
+					bank->count = bankHeader.count;
 					bank->next = 0;
 					bank->samples = (Sample*) (bank + 1);
-					if (fread(bank->samples, 0x40, bank->count, fp) == bank->count) {
-						tail = (Bank*) sb_GetLastBank();
-						if (tail != 0) {
-							tail->next = bank;
+					if (fread(bank->samples, 0x40, bank->count, bankFile) == bank->count) {
+						lastBank = (Bank*) sb_GetLastBank();
+						if (lastBank != 0) {
+							lastBank->next = bank;
 						}
 						else {
 							sb_BankListHead = (char*) bank;
 						}
-						MemUsed = MemUsed + hdr.count * 0x40 + 0x144;
-						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);
+						MemUsed = MemUsed + bankHeader.count * 0x40 + 0x144;
+						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", bankName, MemUsed);
 						bank->loaded = 1;
-						if (init != 0) {
-							for (i = 0; i < hdr.count; i++) {
-								sb_LoadEntry(bank, &bank->samples[i]);
+						if (loadEntries != 0) {
+							for (sampleIndex = 0; sampleIndex < bankHeader.count; sampleIndex++) {
+								sb_LoadEntry(bank, &bank->samples[sampleIndex]);
 							}
 						}
 					}
@@ -86,10 +86,10 @@ Bank* sb_LoadSampleBank(char* name, int init)
 					}
 				}
 			}
-			fclose(fp);
+			fclose(bankFile);
 		}
 		else {
-			sprintf(msg, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", path);
+			sprintf(msg, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", bankPath);
 		}
 	}
 	else {

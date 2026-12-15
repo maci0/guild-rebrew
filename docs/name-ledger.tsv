@@ -6008,3 +6008,8 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLDTL.0x005107f0	a1	sceneSlotId	inferred	high	GOLDDE.0x004fb4c0	d3_DetachEntitySceneSubtree passes the ID to both scene-slot release and subtree removal.
 2026-12-15	GOLDDE.0x004254d0	16	MSX_WAVE_DRIVER_COUNT	inferred	high	-	The search walks the 16 wave-driver slots declared by the shared audio headers.
 2026-12-15	GOLDTL.0x0046dff0	a1	drawMode	inferred	high	GOLD.0x00471a80; GOLDDE.0x00461670	d2_DrawWindow passes its second argument to sprite draws and reuses it while drawing the border. All three edition measurements held.
+2026-12-15	GOLD.0x00f8f38c	g_00f8f38c	d2_GoldWindowElementIdView	inferred	high		d2_CloseWindow passes d2_Windows+0x26c to d2_DestroyGuiElement; alias at 0x3c4 stride.
+2026-12-15	GOLD.0x00f8f3a0	g_00f8f3a0	d2_GoldWindowActiveView	inferred	high		d2_CloseWindow tests the GUI_WINDOW active field at d2_Windows+0x280; alias at 0x3c4 stride.
+2026-12-15	SERVER.0x1002c5a0	g_chain_handler_table	cm_CommandChainHandlerTable	inferred	high	SERVERDE.0x1002a6d8	command.c calls the entry indexed by the chain node command.
+2026-12-15	SERVER.0x1003540c	g_dynamic_count	plt_NextDynamicMapEntryId	inferred	high	SERVERDE.0x10031ffc	plt_SetPlantMap assigns this ID to the next entry and increments it.
+2026-12-15	SERVER.0x101de580	g_save_session_state	ls_SaveSessionState	inferred	high		srv_RecvGame loads 24 opaque bytes from the save stream into the session buffer.

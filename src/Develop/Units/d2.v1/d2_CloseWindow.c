@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
-extern char g_00f8f3a0[]; /* 0x00f8f3a0 */
-extern char g_00f8f38c[]; /* 0x00f8f38c */
+extern char d2_GoldWindowActiveView[];    /* 0x00f8f3a0 */
+extern char d2_GoldWindowElementIdView[]; /* 0x00f8f38c */
 
 void d2_DestroyGuiElement(int);
 
@@ -9,9 +9,9 @@ int d2_CloseWindow(int index)
 {
 	char* entry;
 
-	entry = g_00f8f3a0 + index * 0x3c4;
+	entry = d2_GoldWindowActiveView + index * 0x3c4;
 	if (*(int*) entry != 0) {
-		d2_DestroyGuiElement(*(int*) (g_00f8f38c + index * 0x3c4));
+		d2_DestroyGuiElement(*(int*) (d2_GoldWindowElementIdView + index * 0x3c4));
 		return 1;
 	}
 	return 0;
@@ -19,7 +19,6 @@ int d2_CloseWindow(int index)
 #else
 extern char d2_WindowActiveView[];
 extern char d2_WindowElementIdView[];
-
 
 void d2_DestroyElement(int);
 

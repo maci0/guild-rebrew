@@ -1877,7 +1877,7 @@ int cm_DispatchMoveSlot();
 int cm_ExAllocGraveyardWorker();
 int cm_ExAllocAlchemist();
 int cm_ExSimSpecialAction();
-extern dispatch_fn g_chain_handler_table[];
+extern dispatch_fn cm_CommandChainHandlerTable[];
 
 #pragma pack(push, 1)
 /* SIZE 0x99 */
@@ -1952,7 +1952,7 @@ int cm_CheckCommandGroup(char* cmd_payload)
 		if (node->cmd == 6) {
 			goto check_result;
 		}
-		if (g_chain_handler_table[node->cmd]((unsigned char*) node) != 0) {
+		if (cm_CommandChainHandlerTable[node->cmd]((unsigned char*) node) != 0) {
 			ok = 0;
 		}
 		node = node->next;
@@ -2165,7 +2165,7 @@ int (*g_dispatch_table[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 };
 
-dispatch_fn g_chain_handler_table[106] = {
+dispatch_fn cm_CommandChainHandlerTable[106] = {
 	(dispatch_fn) cm_ChainNoop,
 	(dispatch_fn) cm_ChainNoop,
 	(dispatch_fn) cm_ChainNoop,
@@ -2286,7 +2286,7 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 #include "../auxillary/plant.h"
 
-extern int g_dynamic_count;
+extern int plt_NextDynamicMapEntryId;
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -6172,7 +6172,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 	found = (char*) 0x0;
 	needs_create = 0;
 
-	*(int*) (cmd + 0x10) = g_dynamic_count;
+	*(int*) (cmd + 0x10) = plt_NextDynamicMapEntryId;
 	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 	if (entity != (void*) 0x0) {
 		rec = plt_FindPlantInfo(*(unsigned short*) (cmd + 0x1a));

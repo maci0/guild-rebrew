@@ -1,13 +1,13 @@
 /* SIZE 0x1c */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
-	int v;
+	int cell_type;
 	int pad[6];
 } Cell;
 
 typedef struct {
 	char pad0[0x20];
-	int n;
+	int side_length;
 	Cell* cells;
 } Grid;
 
@@ -16,22 +16,25 @@ extern int ch_GridBackupLayerA[];
 extern int ch_GridBackupLayerB[];
 
 /* ADDRESS: GOLDDE 0x00404b90 */
-void ch_BackupGrid(Grid* grid)
+void ch_BackupGrid(Grid* grid_view)
 {
-	int* dst;
-	int i;
-	int j;
+	int* backup_layer;
+	int column;
+	int row;
 
-	if ((*(Grid**)tp_ch_PathGrid) == grid) {
-		dst = ch_GridBackupLayerA;
-	} else if (*(Grid**) (((char*)d3_ActiveScene) + 0xb0) == grid) {
-		dst = ch_GridBackupLayerB;
-	} else {
+	if ((*(Grid**) tp_ch_PathGrid) == grid_view) {
+		backup_layer = ch_GridBackupLayerA;
+	}
+	else if (*(Grid**) (((char*) d3_ActiveScene) + 0xb0) == grid_view) {
+		backup_layer = ch_GridBackupLayerB;
+	}
+	else {
 		return;
 	}
-	for (i = 0; i < grid->n; i++) {
-		for (j = 0; j < grid->n; j++) {
-			dst[grid->n * j + i] = grid->cells[grid->n * j + i].v;
+	for (column = 0; column < grid_view->side_length; column++) {
+		for (row = 0; row < grid_view->side_length; row++) {
+			backup_layer[grid_view->side_length * row + column] =
+				grid_view->cells[grid_view->side_length * row + column].cell_type;
 		}
 	}
 }

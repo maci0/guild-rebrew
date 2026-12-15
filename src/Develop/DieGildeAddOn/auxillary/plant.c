@@ -252,8 +252,8 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 	);
 	return 0;
 store_new:
-	*(int*) ((char*) zone_table + i * 24) = g_dynamic_count;
-	g_dynamic_count++;
+	*(int*) ((char*) zone_table + i * 24) = plt_NextDynamicMapEntryId;
+	plt_NextDynamicMapEntryId++;
 apply:
 	rec = (char*) zone_table + i * 24;
 	*(short*) (rec + 0xa) = (short) zone_type;

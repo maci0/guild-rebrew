@@ -37,74 +37,80 @@ typedef struct {
 
 extern char str_d3t_RainDropList[17];
 
+enum {
+	D3_RAIN_OPTION_SET_COUNT = 0,
+	D3_RAIN_OPTION_SET_COUNT_TRANSITION = 1,
+	D3_RAIN_OPTION_SET_PROPERTIES = 2
+};
+
 /* ADDRESS: GOLDTL 0x00415510 */
 /* ADDRESS: GOLDDE 0x00413910 */
-void d3_SetRainEffectOptions(Rain* r, int n, ...)
+void d3_SetRainEffectOptions(Rain* effect, int optionCount, ...)
 {
-	Drop* d;
-	Drop* buf;
+	Drop* drop;
+	Drop* resizedDrops;
 	va_list args;
-	int i;
+	int optionIndex;
 	int k;
 
-	i = 0;
-	if (n <= 0) {
+	optionIndex = 0;
+	if (optionCount <= 0) {
 		return;
 	}
-	va_start(args, n);
+	va_start(args, optionCount);
 	do {
-		int t;
+		int optionMode;
 
-		t = va_arg(args, int);
-		if (t >= 0) {
-			if (t > 1) {
-				if (t == 2) {
-					r->size24 = (float) va_arg(args, int) * 0.001f;
-					r->f14 = r->f1c;
-					r->f18 = r->f20;
-					r->size28 = (float) va_arg(args, int) * 0.001f;
-					r->f38 = r->f2c;
-					r->f3c = va_arg(args, int) + r->f2c;
+		optionMode = va_arg(args, int);
+		if (optionMode >= 0) {
+			if (optionMode > 1) {
+				if (optionMode == D3_RAIN_OPTION_SET_PROPERTIES) {
+					effect->size24 = (float) va_arg(args, int) * 0.001f;
+					effect->f14 = effect->f1c;
+					effect->f18 = effect->f20;
+					effect->size28 = (float) va_arg(args, int) * 0.001f;
+					effect->f38 = effect->f2c;
+					effect->f3c = va_arg(args, int) + effect->f2c;
 				}
 			}
 			else {
-				if (va_arg(args, int) >= r->cap) {
+				if (va_arg(args, int) >= effect->cap) {
 					k = *((int*) args - 1) + 100;
-					buf = m_alloc(k * sizeof(Drop), str_d3t_RainDropList);
-					if (buf == 0) {
+					resizedDrops = m_alloc(k * sizeof(Drop), str_d3t_RainDropList);
+					if (resizedDrops == 0) {
 						va_end(args);
 						return;
 					}
-					memcpy(buf, r->drops, r->cap * sizeof(Drop));
-					m_FreeTracked(r->drops);
-					r->drops = buf;
-					r->cap = k;
-					d = (Drop*) ((char*) r->drops + r->count * sizeof(Drop));
-					if (r->count < k) {
-						k -= r->count;
+					memcpy(resizedDrops, effect->drops, effect->cap * sizeof(Drop));
+					m_FreeTracked(effect->drops);
+					effect->drops = resizedDrops;
+					effect->cap = k;
+					drop = (Drop*) ((char*) effect->drops + effect->count * sizeof(Drop));
+					if (effect->count < k) {
+						k -= effect->count;
 						do {
-							d->x = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
-							d->y = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
-							d->z = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
-							d->size = (float) rand() * 7.629627e-06f + 0.25f;
-							d->drift_a = (float) rand() * 1.5259255e-06f + 0.25f;
-							d->drift_b = (float) rand() * 1.5259255e-06f + 0.25f;
-							d++;
+							drop->x = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
+							drop->y = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
+							drop->z = ((float) rand() * 3.0518509447574615e-05f - 0.5f) * 2.0f;
+							drop->size = (float) rand() * 7.629627e-06f + 0.25f;
+							drop->drift_a = (float) rand() * 1.5259255e-06f + 0.25f;
+							drop->drift_b = (float) rand() * 1.5259255e-06f + 0.25f;
+							drop++;
 						} while (--k);
 					}
 				}
-				if (t == 0) {
-					r->count = *((int*) args - 1);
+				if (optionMode == D3_RAIN_OPTION_SET_COUNT) {
+					effect->count = *((int*) args - 1);
 				}
 				else {
-					r->f08 = r->count;
-					r->f0c = *((int*) args - 1);
-					r->f30 = r->f2c;
-					r->f34 = va_arg(args, int) + r->f2c;
+					effect->f08 = effect->count;
+					effect->f0c = *((int*) args - 1);
+					effect->f30 = effect->f2c;
+					effect->f34 = va_arg(args, int) + effect->f2c;
 				}
 			}
 		}
-		i++;
-	} while (i < n);
+		optionIndex++;
+	} while (optionIndex < optionCount);
 	va_end(args);
 }

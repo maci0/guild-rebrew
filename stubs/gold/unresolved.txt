@@ -1,5 +1,5 @@
-plant.c.obj : error LNK2001: unresolved external symbol _g_dynamic_count
-command.c.obj : error LNK2001: unresolved external symbol _g_dynamic_count
+plant.c.obj : error LNK2001: unresolved external symbol _plt_NextDynamicMapEntryId
+command.c.obj : error LNK2001: unresolved external symbol _plt_NextDynamicMapEntryId
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
 ls_WriteBuildingEntityState.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
 plant.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
@@ -9830,7 +9830,7 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _s_ls_tmp_1002d4fc
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_state_base
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_sequence_counter
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_id_counter
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_save_session_state
+loadsave.c.obj : error LNK2001: unresolved external symbol _ls_SaveSessionState
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_saved_dynasty_field
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_chain_id_start
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_save_info
@@ -10924,8 +10924,8 @@ d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_RadioG
 d2_CloseInventoryPanel.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelWindowId
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelWindowId
 d2_ShowInventoryPanel.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelWindowId
-d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _g_00f8f38c
-d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _g_00f8f3a0
+d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
+d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowActiveView
 d2_ConfirmEinbruch.c.obj : error LNK2001: unresolved external symbol _g_14abaac
 d2_ConfirmEinbruch.c.obj : error LNK2001: unresolved external symbol _s_6aa464
 d2_ConfirmUeberfall.c.obj : error LNK2001: unresolved external symbol _s_6aa464

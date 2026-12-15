@@ -207,7 +207,7 @@ char g_gap_10034684[3456] = {0};
 char g_gap_10034684[3460] = {0};
 #endif
 int g_sequence_counter = 0;
-int g_dynamic_count = 0;
+int plt_NextDynamicMapEntryId = 0;
 char g_gap_10035410[28] = {0};
 int g_next_family_index = 0;
 int gm_CurrentHumanFamilyCount = 0;

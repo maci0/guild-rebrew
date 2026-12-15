@@ -1,16 +1,16 @@
 /* ADDRESS: GOLDTL 0x00408270 */
 /* ADDRESS: GOLDDE 0x00407410 */
-int ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy)
+int ch_WorldToGridCoordinates(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z)
 {
-	float v[4];
-	float s;
+	float position_delta[4];
+	float inverse_cell_size;
 
-	v[0] = b[0] - a[0];
-	v[2] = b[2] - a[2];
-	s = 1.0f / a[4];
-	v[0] = s * v[0];
-	v[2] = s * v[2];
-	*ox = (v[0] + 0.5);
-	*oy = (v[2] + 0.5);
+	position_delta[0] = world_position[0] - grid_origin[0];
+	position_delta[2] = world_position[2] - grid_origin[2];
+	inverse_cell_size = 1.0f / grid_origin[4];
+	position_delta[0] = inverse_cell_size * position_delta[0];
+	position_delta[2] = inverse_cell_size * position_delta[2];
+	*out_grid_x = (position_delta[0] + 0.5);
+	*out_grid_z = (position_delta[2] + 0.5);
 	return 1;
 }

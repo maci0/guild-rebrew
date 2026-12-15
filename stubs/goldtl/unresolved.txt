@@ -10570,8 +10570,8 @@ anm_animal_queue.c.obj : error LNK2001: unresolved external symbol _gm_QueuedAni
 anm_animal_queue.c.obj : error LNK2001: unresolved external symbol _gm_QueuedAnimalModelCount
 anm_animal_queue.c.obj : error LNK2001: unresolved external symbol _str_schwein_SCHWEIN
 anm_animal_queue.c.obj : error LNK2001: unresolved external symbol _str_pferd_PFERD
-plant.c.obj : error LNK2001: unresolved external symbol _g_dynamic_count
-command.c.obj : error LNK2001: unresolved external symbol _g_dynamic_count
+plant.c.obj : error LNK2001: unresolved external symbol _plt_NextDynamicMapEntryId
+command.c.obj : error LNK2001: unresolved external symbol _plt_NextDynamicMapEntryId
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
 ls_WriteBuildingEntityState.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
 ls_LoadClientBuildingEntityState.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
@@ -12073,7 +12073,7 @@ spiel.c.obj : error LNK2001: unresolved external symbol _g_active_player_count
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_state_base
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_sequence_counter
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_id_counter
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_save_session_state
+loadsave.c.obj : error LNK2001: unresolved external symbol _ls_SaveSessionState
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_saved_dynasty_field
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamilyCount
 loadsave.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamilyCount

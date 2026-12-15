@@ -58,25 +58,25 @@ void d2_InitHudPanels(char* name)
 {
 	SurfaceDesc desc2;
 	SurfaceDesc desc;
-	int n;
-	SurfaceDesc* p;
-	char* data;
-	Surface* s;
+	int descriptorSize;
+	SurfaceDesc* surfaceDescriptor;
+	char* themeResourceData;
+	Surface* surface;
 
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
-	data = d2_LoadObj((int) name, 0);
-	n = sizeof(desc);
-	p = &desc;
+	themeResourceData = d2_LoadObj((int) name, 0);
+	descriptorSize = sizeof(desc);
+	surfaceDescriptor = &desc;
 	/*
 	 * The reference zero-fills with the hand-written block-fill prelude no
 	 * msvc6 C spelling emits (archived docs/codegen-walls.md 6b).
 	 */
 	__asm {
-		mov edi, p
-		mov ebx, n
+		mov edi, surfaceDescriptor
+		mov ebx, descriptorSize
 		xor eax, eax
 		lea ecx, [edi+edi*2]
 		and ecx, 3
@@ -94,18 +94,21 @@ void d2_InitHudPanels(char* name)
 	desc.width = d3_ScreenWidth;
 	desc.height = d3_ScreenHeight;
 	desc.format = 0x15;
-	s = d2_CreateSurface(&desc, 0x20);
-	if (s != 0) {
-		if (d2_LockSurface(s) != 0) {
-			d2_DrawShapeToArgbSurface(0, 0, data + *(int*) (data + 0x45), s);
-			d2_UnlockSurface(s);
+	surface = d2_CreateSurface(&desc, 0x20);
+	if (surface != 0) {
+		if (d2_LockSurface(surface) != 0) {
+			d2_DrawShapeToArgbSurface(0, 0, themeResourceData + *(int*) (themeResourceData + 0x45), surface);
+			d2_UnlockSurface(surface);
 		}
-		d2_HudRightBarSurface = d2_CreateTiledSurface(s->width - 0x80, 0, 0x80, s->height - 0x80, s, 0);
-		d2_HudBottomRightSurface = d2_CreateTiledSurface(s->width - 0x100, s->height - 0x80, 0x100, 0x80, s, 0);
-		d2_HudTopBarSurface = d2_CreateTiledSurface(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, 0x288, 0x40, s, 0);
-		d2_ReleaseSurface(s);
+		d2_HudRightBarSurface =
+			d2_CreateTiledSurface(surface->width - 0x80, 0, 0x80, surface->height - 0x80, surface, 0);
+		d2_HudBottomRightSurface =
+			d2_CreateTiledSurface(surface->width - 0x100, surface->height - 0x80, 0x100, 0x80, surface, 0);
+		d2_HudTopBarSurface =
+			d2_CreateTiledSurface(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, 0x288, 0x40, surface, 0);
+		d2_ReleaseSurface(surface);
 	}
-	m_FreeTracked(data);
+	m_FreeTracked(themeResourceData);
 	memset(d2_GroundplanElements, 0xff, sizeof(d2_GroundplanElements));
 	(*(char**) &d2_HudThemeResourceId) = name;
 	((Rect*) &d2_DirtyMaxX)->right = ((Rect*) &d3_ViewportLeft_2)->right;
