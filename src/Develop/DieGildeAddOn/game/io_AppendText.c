@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <ctype.h>
 #include <stdarg.h>
 #include <string.h>
@@ -31,7 +32,12 @@ long atoi(char*);
  */
 /* DE 0x503c00 and TL 0x519190 have corresponding address operands throughout. */
 #if defined(REBREW_GOLD)
-#define IO_APPEND_ADDRESS(tl, de)     ((tl) == 0x1052de0 ? 0xfe7c20 :      (tl) == 0x772514 ? 0x6ed938 :      (tl) == 0x10161d0 ? 0xf8f3a0 :      (tl) == 0x14a5320 ? 0x143a1c0 : (tl))
+#define IO_APPEND_ADDRESS(tl, de)                                                                                      \
+	((tl) == 0x1052de0   ? 0xfe7c20                                                                                    \
+	 : (tl) == 0x772514  ? 0x6ed938                                                                                    \
+	 : (tl) == 0x10161d0 ? 0xf8f3a0                                                                                    \
+	 : (tl) == 0x14a5320 ? 0x143a1c0                                                                                   \
+						 : (tl))
 #elif defined(REBREW_GOLDDE)
 #define IO_APPEND_ADDRESS(tl, de) (de)
 #else
@@ -56,58 +62,58 @@ int io_AppendText(char* format_selector, ...)
 	char dbuf[0xc];
 	char nbuf[0x14];
 	char sbuf[0x20];
-	int v14;
+	int window_offset_or_random_count;
 	int text_index;
 	int digit;
-	int v30;
-	int v32;
-	int v2c;
-	int v28;
+	int present_frame;
+	int numeric_substitution;
+	int has_render_directives;
+	int argument_or_span_or_form_index;
 	char directive;
 	char ch;
-	int v24;
-	int v20;
-	int v1c;
-	int v18;
-	int v10;
-	int v0c;
-	int v04;
-	int v08;
+	int argument_or_buffer_length_or_result;
+	int text_position_or_form_address;
+	int inflection_table_index;
+	int substitution_source;
+	int inflection_mode;
+	int directive_position_or_group;
+	int digit_index_or_width;
+	int format_value_or_render_state;
 	int ap;
 
 	text_index = 0;
-	v30 = 0;
-	v2c = 0;
-	v10 = 0;
-	v1c = 0;
-	v32 = 0;
+	present_frame = 0;
+	has_render_directives = 0;
+	inflection_mode = 0;
+	inflection_table_index = 0;
+	numeric_substitution = 0;
 
 	if (*(void**) IO_APPEND_ADDRESS(0x1052de0, 0xff7ce0) == 0) {
 		return -1;
 	}
-	v14 = *(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834);
+	window_offset_or_random_count = *(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834);
 #if defined(REBREW_GOLD)
-	v14 = v14 * 0x3c4;
+	window_offset_or_random_count = window_offset_or_random_count * 0x3c4;
 #else
-	v14 = v14 * 3;
-	v14 = v14 * 9;
-	v14 = v14 * 9;
-	v14 = v14 << 2;
+	window_offset_or_random_count = window_offset_or_random_count * 3;
+	window_offset_or_random_count = window_offset_or_random_count * 9;
+	window_offset_or_random_count = window_offset_or_random_count * 9;
+	window_offset_or_random_count = window_offset_or_random_count << 2;
 #endif
-	if (*(int*) (v14 + IO_APPEND_ADDRESS(0x10161d0, 0xfbb630)) == 0) {
+	if (*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10161d0, 0xfbb630)) == 0) {
 		return -1;
 	}
 	ap = (int) &format_selector + 4;
 	memset(S.text, 0, 0x17d0);
 	if ((unsigned) format_selector < 0x4800) {
-		v18 = *(int*) ((unsigned) format_selector * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
-		if (v18 == 0) {
+		substitution_source = *(int*) ((unsigned) format_selector * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+		if (substitution_source == 0) {
 			return -1;
 		}
-		if ((int) strlen((char*) v18) > 0x17c0) {
+		if ((int) strlen((char*) substitution_source) > 0x17c0) {
 			return -1;
 		}
-		strncpy(S.text, (char*) v18, 0x17c0);
+		strncpy(S.text, (char*) substitution_source, 0x17c0);
 	}
 	else {
 		strcpy(S.text, format_selector);
@@ -130,13 +136,13 @@ int io_AppendText(char* format_selector, ...)
 			text_index++;
 		}
 		directive = S.text[text_index];
-		v20 = (int) (S.text + text_index);
+		text_position_or_form_address = (int) (S.text + text_index);
 		switch (directive) {
 		case 'C':
-			memset(*(void**) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), 0, 0x80);
-			*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = 0;
-			memset((void*) (v14 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)), 0, 0x100);
-			d2_ClearWindowChildren(*(int*) (v14 + IO_APPEND_ADDRESS(0x1015f40, 0xfbb3a0)), 0);
+			memset(*(void**) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), 0, 0x80);
+			*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = 0;
+			memset((void*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)), 0, 0x100);
+			d2_ClearWindowChildren(*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f40, 0xfbb3a0)), 0);
 			text_index++;
 			continue;
 		case 'F':
@@ -144,172 +150,208 @@ int io_AppendText(char* format_selector, ...)
 			continue;
 		case 'S':
 		case 's':
-			v0c = (int) (S.text - 1);
-			v20 = v0c + text_index;
-			if (*(char*) v20 == '$') {
+			directive_position_or_group = (int) (S.text - 1);
+			text_position_or_form_address = directive_position_or_group + text_index;
+			if (*(char*) text_position_or_form_address == '$') {
 				memmove(S.text + text_index + 9, S.text + text_index + 1, strlen(S.text) - text_index);
-				*(int*) v20 = 0x20202020;
-				*(int*) (v20 + 4) = 0x20202020;
-				*(short*) (v20 + 8) = 0x2020;
+				*(int*) text_position_or_form_address = 0x20202020;
+				*(int*) (text_position_or_form_address + 4) = 0x20202020;
+				*(short*) (text_position_or_form_address + 8) = 0x2020;
 				continue;
 			}
-			v1c = 0xff;
-			if (*(char*) v20 == '{') {
+			inflection_table_index = 0xff;
+			if (*(char*) text_position_or_form_address == '{') {
 				text_index++;
 				continue;
 			}
 		/* shared va_arg formatter (native 0x5193a3), reached by S/s/b/B */
 		fmt:
-			v24 = *(int*) ap;
+			argument_or_buffer_length_or_result = *(int*) ap;
 			ap += 4;
 			text_index++;
-			if (v24 > 0x4800) {
-				v18 = v24;
+			if (argument_or_buffer_length_or_result > 0x4800) {
+				substitution_source = argument_or_buffer_length_or_result;
 			}
 			else {
-				v18 = *(int*) (v24 * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
-				v1c = *(int*) (v24 * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20));
+				substitution_source =
+					*(int*) (argument_or_buffer_length_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+				inflection_table_index =
+					*(int*) (argument_or_buffer_length_or_result * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20));
 			}
-			v08 = (digit != -1) + 2;
-			if (v1c != 0xff) {
+			format_value_or_render_state = (digit != -1) + 2;
+			if (inflection_table_index != 0xff) {
 				if (digit == -1) {
 					digit = 1;
 				}
-				if (*(char*) (v0c + text_index) == 's' && v32 == 0) {
-					v18 = io_SelectDelimitedString((char*) v18, digit, 4);
+				if (*(char*) (directive_position_or_group + text_index) == 's' && numeric_substitution == 0) {
+					substitution_source = io_SelectDelimitedString((char*) substitution_source, digit, 4);
 				}
 				else {
-					v18 = io_SelectDelimitedString((char*) v18, digit, 8);
+					substitution_source = io_SelectDelimitedString((char*) substitution_source, digit, 8);
 				}
 			}
-			else if (v18 == 0) {
-				v18 = *(int*) (v24 * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+			else if (substitution_source == 0) {
+				substitution_source =
+					*(int*) (argument_or_buffer_length_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
 			}
-			if (v10 == 0) {
-				if (strlen((char*) v18) + text_index > 0x17cb) {
+			if (inflection_mode == 0) {
+				if (strlen((char*) substitution_source) + text_index > 0x17cb) {
 					return -1;
 				}
-				v20 = text_index - v08;
-				memmove(S.text + v20 + 8 + strlen((char*) v18), S.text + text_index, strlen(S.text) - text_index + 2);
+				text_position_or_form_address = text_index - format_value_or_render_state;
+				memmove(
+					S.text + text_position_or_form_address + 8 + strlen((char*) substitution_source),
+					S.text + text_index,
+					strlen(S.text) - text_index + 2
+				);
 			}
 			else {
-				v20 = text_index - v08 - 1;
-				if (v20 >= 0) {
+				text_position_or_form_address = text_index - format_value_or_render_state - 1;
+				if (text_position_or_form_address >= 0) {
 					for (;;) {
-						if (isdigit(S.text[v20])) {
+						if (isdigit(S.text[text_position_or_form_address])) {
 							break;
 						}
-						if (S.text[v20] != 0x20) {
-							v20 = -1;
+						if (S.text[text_position_or_form_address] != 0x20) {
+							text_position_or_form_address = -1;
 							break;
 						}
-						v20--;
-						if (v20 < 0) {
+						text_position_or_form_address--;
+						if (text_position_or_form_address < 0) {
 							break;
 						}
 					}
 				}
-				if (v10 == 1 || v10 == 2) {
-					v08 = 8;
-					if (*(char*) (v0c + text_index) == 's' && v32 == 0) {
-						v08 = 4;
+				if (inflection_mode == 1 || inflection_mode == 2) {
+					format_value_or_render_state = 8;
+					if (*(char*) (directive_position_or_group + text_index) == 's' && numeric_substitution == 0) {
+						format_value_or_render_state = 4;
 					}
-					v24 = io_SelectDelimitedString(
-						(char*) *(int*) (v1c * 4 + IO_APPEND_ADDRESS(0x14a540c, 0x144a36c)),
+					argument_or_buffer_length_or_result = io_SelectDelimitedString(
+						(char*) *(int*) (inflection_table_index * 4 + IO_APPEND_ADDRESS(0x14a540c, 0x144a36c)),
 						digit,
-						v08
+						format_value_or_render_state
 					);
-					if (v20 >= 0) {
-						v20 = io_CopyTrailingDigits(S.text, v20, abuf[6]);
+					if (text_position_or_form_address >= 0) {
+						text_position_or_form_address =
+							io_CopyTrailingDigits(S.text, text_position_or_form_address, abuf[6]);
 						sprintf(
 							S.work,
 							(char*) IO_APPEND_ADDRESS(0x6a22d8, 0x64c824),
-							(char*) v24,
+							(char*) argument_or_buffer_length_or_result,
 							abuf[6],
-							(char*) v18
+							(char*) substitution_source
 						);
 					}
 					else {
-						v20 = text_index - v08;
-						sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*) v24, (char*) v18);
+						text_position_or_form_address = text_index - format_value_or_render_state;
+						sprintf(
+							S.work,
+							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+							(char*) argument_or_buffer_length_or_result,
+							(char*) substitution_source
+						);
 					}
-					if (main_GetLanguage() == 0 && v10 == 2) {
+					if (main_GetLanguage() == 0 && inflection_mode == 2) {
 						S.work[0] = toupper(S.work[0]);
 					}
 				}
-				if (v10 == 3 || v10 == 4) {
-					v08 = 8;
-					if (*(char*) (v0c + text_index) == 's' && v32 == 0) {
-						v08 = 4;
+				if (inflection_mode == 3 || inflection_mode == 4) {
+					format_value_or_render_state = 8;
+					if (*(char*) (directive_position_or_group + text_index) == 's' && numeric_substitution == 0) {
+						format_value_or_render_state = 4;
 					}
-					v24 = io_SelectDelimitedString(
-						(char*) *(int*) (v1c * 4 + IO_APPEND_ADDRESS(0x14a5400, 0x144a360)),
+					argument_or_buffer_length_or_result = io_SelectDelimitedString(
+						(char*) *(int*) (inflection_table_index * 4 + IO_APPEND_ADDRESS(0x14a5400, 0x144a360)),
 						digit,
-						v08
+						format_value_or_render_state
 					);
-					if (v20 >= 0) {
-						v20 = io_CopyTrailingDigits(S.text, v20, abuf[5]);
+					if (text_position_or_form_address >= 0) {
+						text_position_or_form_address =
+							io_CopyTrailingDigits(S.text, text_position_or_form_address, abuf[5]);
 						sprintf(
 							S.work,
 							(char*) IO_APPEND_ADDRESS(0x6a22d8, 0x64c824),
-							(char*) v24,
+							(char*) argument_or_buffer_length_or_result,
 							abuf[5],
-							(char*) v18
+							(char*) substitution_source
 						);
 					}
 					else {
-						v20 = text_index - v08;
-						sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*) v24, (char*) v18);
+						text_position_or_form_address = text_index - format_value_or_render_state;
+						sprintf(
+							S.work,
+							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+							(char*) argument_or_buffer_length_or_result,
+							(char*) substitution_source
+						);
 					}
-					if (main_GetLanguage() == 0 && v10 == 4) {
+					if (main_GetLanguage() == 0 && inflection_mode == 4) {
 						S.work[0] = toupper(S.work[0]);
 					}
 				}
-				if (v10 == 5 || v10 == 6) {
-					v08 = 8;
-					if (*(char*) (v0c + text_index) == 's' && v32 == 0) {
-						v08 = 4;
+				if (inflection_mode == 5 || inflection_mode == 6) {
+					format_value_or_render_state = 8;
+					if (*(char*) (directive_position_or_group + text_index) == 's' && numeric_substitution == 0) {
+						format_value_or_render_state = 4;
 					}
-					v24 = io_SelectDelimitedString(
-						(char*) *(int*) (v1c * 4 + IO_APPEND_ADDRESS(0x14a5418, 0x144a378)),
+					argument_or_buffer_length_or_result = io_SelectDelimitedString(
+						(char*) *(int*) (inflection_table_index * 4 + IO_APPEND_ADDRESS(0x14a5418, 0x144a378)),
 						digit,
-						v08
+						format_value_or_render_state
 					);
-					if (v20 >= 0) {
-						v20 = io_CopyTrailingDigits(S.text, v20, abuf[4]);
+					if (text_position_or_form_address >= 0) {
+						text_position_or_form_address =
+							io_CopyTrailingDigits(S.text, text_position_or_form_address, abuf[4]);
 						sprintf(
 							S.work,
 							(char*) IO_APPEND_ADDRESS(0x6a22d8, 0x64c824),
-							(char*) v24,
+							(char*) argument_or_buffer_length_or_result,
 							abuf[4],
-							(char*) v18
+							(char*) substitution_source
 						);
 					}
 					else {
-						v20 = text_index - v08;
-						sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*) v24, (char*) v18);
+						text_position_or_form_address = text_index - format_value_or_render_state;
+						sprintf(
+							S.work,
+							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+							(char*) argument_or_buffer_length_or_result,
+							(char*) substitution_source
+						);
 					}
-					if (main_GetLanguage() == 0 && v10 == 6) {
+					if (main_GetLanguage() == 0 && inflection_mode == 6) {
 						S.work[0] = toupper(S.work[0]);
 					}
 				}
-				memmove(S.text + v20 + 8 + strlen(S.work), S.text + text_index, strlen(S.text) - v20);
-				v18 = (int) S.work;
+				memmove(
+					S.text + text_position_or_form_address + 8 + strlen(S.work),
+					S.text + text_index,
+					strlen(S.text) - text_position_or_form_address
+				);
+				substitution_source = (int) S.work;
 			}
-			v10 = 0;
-			text_index = v20;
-			memmove(S.text + v20, (char*) v18, strlen((char*) v18));
-			v32 = 0;
+			inflection_mode = 0;
+			text_index = text_position_or_form_address;
+			memmove(
+				S.text + text_position_or_form_address,
+				(char*) substitution_source,
+				strlen((char*) substitution_source)
+			);
+			numeric_substitution = 0;
 			continue;
 
 		case 'l':
 		case 't':
-			v28 = *(int*) ap;
+			argument_or_span_or_form_index = *(int*) ap;
 			ap += 4;
-			v2c = 1;
-			v08 = *(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734));
-			*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = v28;
-			*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = v08 + 1;
+			has_render_directives = 1;
+			format_value_or_render_state =
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734));
+			*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+					 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = argument_or_span_or_form_index;
+			*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
+				format_value_or_render_state + 1;
 			text_index++;
 			continue;
 		case 'T':
@@ -317,29 +359,43 @@ int io_AppendText(char* format_selector, ...)
 				text_index++;
 				continue;
 			}
-			v08 = *(int*) ap;
+			format_value_or_render_state = *(int*) ap;
 			ap += 4;
-			d2_FormatCurrencyString(v08, *(unsigned char*) IO_APPEND_ADDRESS(0x773d75, 0x71d095), S.work);
-			v24 = strlen(S.work);
-			v18 = (int) strlen(S.text) - text_index + 1;
-			memmove(S.text + text_index + v24 - 1, S.text + text_index + 1, v18);
-			v24 = strlen(S.work);
-			memcpy(S.text + text_index - 1, S.work, v24);
+			d2_FormatCurrencyString(
+				format_value_or_render_state,
+				*(unsigned char*) IO_APPEND_ADDRESS(0x773d75, 0x71d095),
+				S.work
+			);
+			argument_or_buffer_length_or_result = strlen(S.work);
+			substitution_source = (int) strlen(S.text) - text_index + 1;
+			memmove(
+				S.text + text_index + argument_or_buffer_length_or_result - 1,
+				S.text + text_index + 1,
+				substitution_source
+			);
+			argument_or_buffer_length_or_result = strlen(S.work);
+			memcpy(S.text + text_index - 1, S.work, argument_or_buffer_length_or_result);
 			text_index++;
 			continue;
 		case 'w':
-			v28 = *(int*) ap;
+			argument_or_span_or_form_index = *(int*) ap;
 			ap += 4;
-			v08 = *(short*) (v28 * 189 * 4 + IO_APPEND_ENTITY_BASE);
-			v18 = io_SelectDelimitedString((char*) *(int*) (v08 * 8 + IO_APPEND_ADDRESS(0x14a79c0, 0x144c920)), 1, 8);
-			strcpy(S.work, (char*) v18);
-			v08 = (int) strlen(S.text) - text_index + 1;
-			memmove(S.text + text_index + strlen(S.work) - 1, S.text + text_index + 1, v08);
+			format_value_or_render_state = *(short*) (argument_or_span_or_form_index * 189 * 4 + IO_APPEND_ENTITY_BASE);
+			substitution_source = io_SelectDelimitedString(
+				(char*) *(int*) (format_value_or_render_state * 8 + IO_APPEND_ADDRESS(0x14a79c0, 0x144c920)),
+				1,
+				8
+			);
+			strcpy(S.work, (char*) substitution_source);
+			format_value_or_render_state = (int) strlen(S.text) - text_index + 1;
+			memmove(S.text + text_index + strlen(S.work) - 1, S.text + text_index + 1, format_value_or_render_state);
 			memcpy(S.text + text_index - 1, S.work, strlen(S.work));
 			continue;
 		case 'i':
-			v08 = (unsigned char) S.text[text_index + 1];
-			if (v08 == 'i' || v08 == 'c' || v08 == 'b' || v08 == 'a' || v08 == 'n' || v08 == 't') {
+			format_value_or_render_state = (unsigned char) S.text[text_index + 1];
+			if (format_value_or_render_state == 'i' || format_value_or_render_state == 'c' ||
+				format_value_or_render_state == 'b' || format_value_or_render_state == 'a' ||
+				format_value_or_render_state == 'n' || format_value_or_render_state == 't') {
 				goto icon;
 			}
 			if (digit != -1) {
@@ -348,237 +404,281 @@ int io_AppendText(char* format_selector, ...)
 				sbuf[2] = *(char*) IO_APPEND_ADDRESS(0x6a238e, 0x64c8da);
 				strcat(sbuf, nbuf);
 				*(short*) (sbuf + strlen(sbuf)) = *(short*) IO_APPEND_ADDRESS(0x6a2388, 0x64c8d4);
-				v28 = *(int*) ap;
+				argument_or_span_or_form_index = *(int*) ap;
 				ap += 4;
-				if (v28 > 1 || v28 == 0) {
-					v32 = 2;
+				if (argument_or_span_or_form_index > 1 || argument_or_span_or_form_index == 0) {
+					numeric_substitution = 2;
 				}
-				sprintf(S.work, sbuf, v28);
-				v04 = -1;
-				v08 = strlen(S.work) / 3;
-				v0c = strlen(S.work);
-				v18 = v08 + v0c;
-				v20 = strlen(S.work);
-				while (v20 >= 0) {
-					sbuf[v18] = S.work[v20];
-					v18--;
-					if (v20 != 0 && v04 > 0 && (v04 + 1) % 3 == 0) {
-						sbuf[v18] = '.';
-						v18--;
+				sprintf(S.work, sbuf, argument_or_span_or_form_index);
+				digit_index_or_width = -1;
+				format_value_or_render_state = strlen(S.work) / 3;
+				directive_position_or_group = strlen(S.work);
+				substitution_source = format_value_or_render_state + directive_position_or_group;
+				text_position_or_form_address = strlen(S.work);
+				while (text_position_or_form_address >= 0) {
+					sbuf[substitution_source] = S.work[text_position_or_form_address];
+					substitution_source--;
+					if (text_position_or_form_address != 0 && digit_index_or_width > 0 &&
+						(digit_index_or_width + 1) % 3 == 0) {
+						sbuf[substitution_source] = '.';
+						substitution_source--;
 					}
-					v04++;
-					v20--;
+					digit_index_or_width++;
+					text_position_or_form_address--;
 				}
-				sbuf[v08 + v0c] = 0;
-				v24 = strlen(sbuf);
-				v08 = (int) strlen(S.text) - text_index + 1;
-				memmove(S.text + text_index + 8 + v24 - 3, S.text + text_index, v08);
-				memcpy(S.text + text_index - 2, sbuf, v24);
+				sbuf[format_value_or_render_state + directive_position_or_group] = 0;
+				argument_or_buffer_length_or_result = strlen(sbuf);
+				format_value_or_render_state = (int) strlen(S.text) - text_index + 1;
+				memmove(
+					S.text + text_index + 8 + argument_or_buffer_length_or_result - 3,
+					S.text + text_index,
+					format_value_or_render_state
+				);
+				memcpy(S.text + text_index - 2, sbuf, argument_or_buffer_length_or_result);
 				continue;
 			}
-			v28 = *(int*) ap;
+			argument_or_span_or_form_index = *(int*) ap;
 			ap += 4;
-			if (v28 > 1 || v28 == 0) {
-				v32 = 2;
+			if (argument_or_span_or_form_index > 1 || argument_or_span_or_form_index == 0) {
+				numeric_substitution = 2;
 			}
-			sprintf(sbuf, "%i", v28);
-			v04 = -1;
-			v08 = (strlen(sbuf) - 1) / 3;
-			v0c = strlen(sbuf);
-			v18 = v08 + v0c;
-			v20 = strlen(sbuf);
-			while (v20 >= 0) {
-				S.work[v18] = sbuf[v20];
-				v18--;
-				if (v20 != 0 && v04 > 0 && (v04 + 1) % 3 == 0) {
-					S.work[v18] = '.';
-					v18--;
+			sprintf(sbuf, "%i", argument_or_span_or_form_index);
+			digit_index_or_width = -1;
+			format_value_or_render_state = (strlen(sbuf) - 1) / 3;
+			directive_position_or_group = strlen(sbuf);
+			substitution_source = format_value_or_render_state + directive_position_or_group;
+			text_position_or_form_address = strlen(sbuf);
+			while (text_position_or_form_address >= 0) {
+				S.work[substitution_source] = sbuf[text_position_or_form_address];
+				substitution_source--;
+				if (text_position_or_form_address != 0 && digit_index_or_width > 0 &&
+					(digit_index_or_width + 1) % 3 == 0) {
+					S.work[substitution_source] = '.';
+					substitution_source--;
 				}
-				v04++;
-				v20--;
+				digit_index_or_width++;
+				text_position_or_form_address--;
 			}
-			S.work[v08 + v0c] = 0;
-			v24 = strlen(S.work);
-			v08 = (int) strlen(S.text) - text_index + 1;
-			memmove(S.text + text_index + v24 - 1, S.text + text_index + 1, v08);
-			memmove(S.text + text_index - 1, S.work, v24);
+			S.work[format_value_or_render_state + directive_position_or_group] = 0;
+			argument_or_buffer_length_or_result = strlen(S.work);
+			format_value_or_render_state = (int) strlen(S.text) - text_index + 1;
+			memmove(
+				S.text + text_index + argument_or_buffer_length_or_result - 1,
+				S.text + text_index + 1,
+				format_value_or_render_state
+			);
+			memmove(S.text + text_index - 1, S.work, argument_or_buffer_length_or_result);
 			continue;
 		icon:
-			v08 = *(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734));
-			if (v08 > 0x40) {
+			format_value_or_render_state =
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734));
+			if (format_value_or_render_state > 0x40) {
 				ReportClientMessage((char*) IO_APPEND_ADDRESS(0x6a235c, 0x64c8a8));
 				text_index += 2;
 				continue;
 			}
-			*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
-			v18 = (unsigned char) S.text[text_index + 1];
-			if (v18 == 'a') {
-				v24 = *(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
-							   IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
-				if (v24 != 0x53 && v24 != 0x55) {
-					*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
+			*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+					 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
+			substitution_source = (unsigned char) S.text[text_index + 1];
+			if (substitution_source == 'a') {
+				argument_or_buffer_length_or_result =
+					*(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
+							 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
+				if (argument_or_buffer_length_or_result != 0x53 && argument_or_buffer_length_or_result != 0x55) {
+					*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+							 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
 				}
 			}
-			else if (v18 == 'n') {
-				v24 = *(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
-							   IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
-				if (v24 == 0x53 || v24 == 0x55) {
-					*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
+			else if (substitution_source == 'n') {
+				argument_or_buffer_length_or_result =
+					*(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
+							 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
+				if (argument_or_buffer_length_or_result == 0x53 || argument_or_buffer_length_or_result == 0x55) {
+					*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+							 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
 				}
 			}
-			else if (v18 == 't') {
-				v24 = *(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
-							   IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
-				if (v24 == 0x53 || v24 == 0x55) {
-					*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = 2;
+			else if (substitution_source == 't') {
+				argument_or_buffer_length_or_result =
+					*(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
+							 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
+				if (argument_or_buffer_length_or_result == 0x53 || argument_or_buffer_length_or_result == 0x55) {
+					*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+							 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = 2;
 				}
 				else {
-					*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = 5;
+					*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+							 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = 5;
 				}
 			}
 			else {
-				*(int*) (v14 + v08 * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = *(int*) ap;
+				*(int*) (window_offset_or_random_count + format_value_or_render_state * 4 +
+						 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = *(int*) ap;
 				ap += 4;
 			}
-			v2c = 1;
-			*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = v08 + 1;
+			has_render_directives = 1;
+			*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
+				format_value_or_render_state + 1;
 			text_index += 2;
 			continue;
 		case 'I':
 			if (digit != -1) {
 				ap += 4;
 				sprintf(sbuf, (char*) IO_APPEND_ADDRESS(0x6a2354, 0x64c8a0), digit);
-				v24 = *(int*) (ap - 4);
-				sprintf(S.work, sbuf, v24);
+				argument_or_buffer_length_or_result = *(int*) (ap - 4);
+				sprintf(S.work, sbuf, argument_or_buffer_length_or_result);
 				memmove(S.text + text_index + strlen(S.work) - 3, S.text + text_index, strlen(S.text) - text_index + 1);
 				memcpy(S.text + text_index - 2, S.work, strlen(S.work));
 				continue;
 			}
-			v24 = *(int*) ap;
+			argument_or_buffer_length_or_result = *(int*) ap;
 			ap += 4;
-			sprintf(S.work, "%i", v24);
+			sprintf(S.work, "%i", argument_or_buffer_length_or_result);
 		join:
 			memmove(S.text + text_index + strlen(S.work) - 1, S.text + text_index + 1, strlen(S.text) - text_index + 1);
 			memcpy(S.text + text_index - 1, S.work, strlen(S.work));
 			continue;
 		case 'f':
-			v04 = (signed char) S.text[text_index + 1] - 0x30;
-			if (v04 > 0 && v04 < 9) {
+			digit_index_or_width = (signed char) S.text[text_index + 1] - 0x30;
+			if (digit_index_or_width > 0 && digit_index_or_width < 9) {
 				text_index++;
 			}
 			else {
-				v04 = 2;
+				digit_index_or_width = 2;
 			}
 			if (digit != -1) {
 				itoa(digit, nbuf, 10);
 				*(short*) sbuf = *(short*) IO_APPEND_ADDRESS(0x6a238c, 0x64c8d8);
 				sbuf[2] = *(char*) IO_APPEND_ADDRESS(0x6a238e, 0x64c8da);
 				strcat(sbuf, nbuf);
-				itoa(v04, nbuf, 10);
+				itoa(digit_index_or_width, nbuf, 10);
 				*(short*) (sbuf + strlen(sbuf)) = *(short*) IO_APPEND_ADDRESS(0x6790c4, 0x623de8);
 				strcat(sbuf, nbuf);
 				*(short*) (sbuf + strlen(sbuf)) = *(short*) IO_APPEND_ADDRESS(0x6a2350, 0x64c89c);
 				ap += 8;
 				sprintf(S.work, sbuf, *(double*) (ap - 8));
-				v08 = strlen(S.work);
-				if ((unsigned) v08 + text_index > 0x17cb) {
+				format_value_or_render_state = strlen(S.work);
+				if ((unsigned) format_value_or_render_state + text_index > 0x17cb) {
 					return -1;
 				}
 				text_index++;
-				v0c = (int) (S.text + text_index - (v04 != -1) - 2);
-				v08 = (int) strlen(S.text) - text_index + 1;
-				v24 = strlen(S.work);
-				memmove((char*) v0c + v24, S.text + text_index, v08);
-				memmove((char*) v0c, S.work, v24);
+				directive_position_or_group = (int) (S.text + text_index - (digit_index_or_width != -1) - 2);
+				format_value_or_render_state = (int) strlen(S.text) - text_index + 1;
+				argument_or_buffer_length_or_result = strlen(S.work);
+				memmove(
+					(char*) directive_position_or_group + argument_or_buffer_length_or_result,
+					S.text + text_index,
+					format_value_or_render_state
+				);
+				memmove((char*) directive_position_or_group, S.work, argument_or_buffer_length_or_result);
 			}
 			else {
-				itoa(v04, nbuf, 10);
+				itoa(digit_index_or_width, nbuf, 10);
 				*(short*) sbuf = *(short*) IO_APPEND_ADDRESS(0x6a234c, 0x64c898);
 				sbuf[2] = *(char*) IO_APPEND_ADDRESS(0x6a234e, 0x64c89a);
 				strcat(sbuf, nbuf);
 				*(short*) (sbuf + strlen(sbuf)) = *(short*) IO_APPEND_ADDRESS(0x6a2350, 0x64c89c);
 				ap += 8;
 				sprintf(S.work, sbuf, *(double*) (ap - 8));
-				v08 = strlen(S.work);
-				if ((unsigned) v08 + text_index > 0x17cb) {
+				format_value_or_render_state = strlen(S.work);
+				if ((unsigned) format_value_or_render_state + text_index > 0x17cb) {
 					return -1;
 				}
 				text_index++;
-				v0c = (int) (S.text + text_index - (v04 != -1) - 2);
-				v08 = (int) strlen(S.text) - text_index + 1;
-				v24 = strlen(S.work);
-				memmove((char*) v0c + v24, S.text + text_index, v08);
-				memmove((char*) v0c, S.work, v24);
+				directive_position_or_group = (int) (S.text + text_index - (digit_index_or_width != -1) - 2);
+				format_value_or_render_state = (int) strlen(S.text) - text_index + 1;
+				argument_or_buffer_length_or_result = strlen(S.work);
+				memmove(
+					(char*) directive_position_or_group + argument_or_buffer_length_or_result,
+					S.text + text_index,
+					format_value_or_render_state
+				);
+				memmove((char*) directive_position_or_group, S.work, argument_or_buffer_length_or_result);
 			}
 			continue;
 		case 'v':
-			v08 = (unsigned char) S.text[text_index];
+			format_value_or_render_state = (unsigned char) S.text[text_index];
 			text_index++;
-			if ((char) v08 == 'v') {
+			if ((char) format_value_or_render_state == 'v') {
 				ap += 4;
 			}
 			continue;
 		case 'm':
-			v08 = (unsigned char) S.text[text_index + 1];
+			format_value_or_render_state = (unsigned char) S.text[text_index + 1];
 			text_index++;
-			v2c = 1;
-			if ((char) v08 == 't') {
-				*(int*) (v14 + *(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
+			has_render_directives = 1;
+			if ((char) format_value_or_render_state == 't') {
+				*(int*) (window_offset_or_random_count +
+						 *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
 						 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = *(int*) ap;
 				ap += 4;
-				*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
-					*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
-				*(int*) (v14 + *(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
+					*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
+				*(int*) (window_offset_or_random_count +
+						 *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
 						 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = *(int*) ap;
 				ap += 4;
-				*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
-					*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
+					*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
 				text_index++;
 			}
-			else if ((char) v08 == 'b') {
-				*(int*) (v14 + *(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
+			else if ((char) format_value_or_render_state == 'b') {
+				*(int*) (window_offset_or_random_count +
+						 *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
 						 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
-				*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
-					*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
+					*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
 				text_index++;
 			}
 			else {
-				*(int*) (v14 + *(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
+				*(int*) (window_offset_or_random_count +
+						 *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) * 4 +
 						 IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
-				*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
-					*(int*) (v14 + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) =
+					*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) + 1;
 			}
 			continue;
 		case 'X':
 			S.text[text_index - 1] = 0x20;
-			v30 = 1;
-			*(char*) v20 = 0x20;
+			present_frame = 1;
+			*(char*) text_position_or_form_address = 0x20;
 			text_index++;
 			continue;
 		case 'W':
 			if (digit == -1) {
 				digit = 0;
 			}
-			v08 = (signed char) S.text[text_index + 1] - 0x30;
-			if (v08 > 0 && v08 < 9) {
-				v10 = v08;
+			format_value_or_render_state = (signed char) S.text[text_index + 1] - 0x30;
+			if (format_value_or_render_state > 0 && format_value_or_render_state < 9) {
+				inflection_mode = format_value_or_render_state;
 			}
 			else {
-				v10 = -1;
+				inflection_mode = -1;
 			}
-			v18 = (int) (S.text + text_index + 1);
-			v24 = (strlen((char*) *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc))) + strlen(S.text));
-			if ((unsigned) v24 < 0x17cf) {
-				strncat((char*) *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), S.text, text_index);
-				*(short*) (*(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)) +
-						   strlen((char*) *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)))) =
+			substitution_source = (int) (S.text + text_index + 1);
+			argument_or_buffer_length_or_result =
+				(strlen((char*) *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc))) +
+				 strlen(S.text));
+			if ((unsigned) argument_or_buffer_length_or_result < 0x17cf) {
+				strncat(
+					(char*) *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)),
+					S.text,
+					text_index
+				);
+				*(short*) (*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)) +
+						   strlen((char*) *(int*) (window_offset_or_random_count +
+												   IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)))) =
 					*(short*) IO_APPEND_ADDRESS(0x677c94, 0x622b84);
-				*(int*) (v14 + IO_APPEND_ADDRESS(0x10161b8, 0xfbb618)) = 2;
+				*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10161b8, 0xfbb618)) = 2;
 			}
-			v24 = (int) strlen(S.text) - text_index;
-			memcpy(S.text + text_index + 2, S.text + text_index + 1, v24);
-			*(S.text + text_index + v24 + 2) = 0;
-			d2_SetForm((char*) *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), v10, v18);
+			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
+			memcpy(S.text + text_index + 2, S.text + text_index + 1, argument_or_buffer_length_or_result);
+			*(S.text + text_index + argument_or_buffer_length_or_result + 2) = 0;
+			d2_SetForm(
+				(char*) *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)),
+				inflection_mode,
+				substitution_source
+			);
 			if (digit != -1) {
 				text_index += 2;
 			}
@@ -587,52 +687,64 @@ int io_AppendText(char* format_selector, ...)
 			}
 			continue;
 		case 'u':
-			v10 = 1;
+			inflection_mode = 1;
 		shift1:
-			v0c = text_index - (digit != -1 ? 2 : 1);
-			memmove(S.text + v0c, S.text + text_index + 1, strlen(S.text) - text_index);
-			text_index = v0c - 1;
+			directive_position_or_group = text_index - (digit != -1 ? 2 : 1);
+			memmove(S.text + directive_position_or_group, S.text + text_index + 1, strlen(S.text) - text_index);
+			text_index = directive_position_or_group - 1;
 			continue;
 		case 'U':
-			v10 = 2;
+			inflection_mode = 2;
 			goto shift1;
 		case 'b':
-			v0c = text_index - (digit != -1 ? 2 : 1);
-			if (S.text[v0c] != 0x25) {
+			directive_position_or_group = text_index - (digit != -1 ? 2 : 1);
+			if (S.text[directive_position_or_group] != 0x25) {
 				text_index++;
 				continue;
 			}
-			v10 = 3;
-			v24 = (int) strlen(S.text) - text_index;
-			memmove(S.text + v0c + 2, S.text + text_index + 1, v24);
-			text_index = v0c;
+			inflection_mode = 3;
+			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
+			memmove(
+				S.text + directive_position_or_group + 2,
+				S.text + text_index + 1,
+				argument_or_buffer_length_or_result
+			);
+			text_index = directive_position_or_group;
 			continue;
 		case 'B':
-			v0c = text_index - (digit != -1 ? 2 : 1);
-			if (S.text[v0c] != 0x25) {
+			directive_position_or_group = text_index - (digit != -1 ? 2 : 1);
+			if (S.text[directive_position_or_group] != 0x25) {
 				text_index++;
 				continue;
 			}
-			v10 = 4;
-			v24 = (int) strlen(S.text) - text_index;
-			memmove(S.text + v0c + 2, S.text + text_index + 1, v24);
-			text_index = v0c;
+			inflection_mode = 4;
+			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
+			memmove(
+				S.text + directive_position_or_group + 2,
+				S.text + text_index + 1,
+				argument_or_buffer_length_or_result
+			);
+			text_index = directive_position_or_group;
 			continue;
 		case 'e':
-			v10 = 5;
+			inflection_mode = 5;
 			goto shift2;
 		case 'E':
-			v10 = 6;
+			inflection_mode = 6;
 		shift2:
-			v08 = (unsigned char) S.text[text_index + 1];
-			v0c = text_index - (digit != -1 ? 2 : 1);
-			if ((char) v08 == 0x20) {
-				memmove(S.text + v0c, S.text + text_index + 2, strlen(S.text) - text_index + 2);
+			format_value_or_render_state = (unsigned char) S.text[text_index + 1];
+			directive_position_or_group = text_index - (digit != -1 ? 2 : 1);
+			if ((char) format_value_or_render_state == 0x20) {
+				memmove(S.text + directive_position_or_group, S.text + text_index + 2, strlen(S.text) - text_index + 2);
 			}
 			else {
-				memmove(S.text + v0c + 1, S.text + text_index + 1, strlen(S.text) - text_index + 2);
+				memmove(
+					S.text + directive_position_or_group + 1,
+					S.text + text_index + 1,
+					strlen(S.text) - text_index + 2
+				);
 			}
-			text_index = v0c;
+			text_index = directive_position_or_group;
 			continue;
 		case 'N':
 			text_index++;
@@ -642,23 +754,27 @@ int io_AppendText(char* format_selector, ...)
 			if (S.text[text_index - 2] != 0x25 || S.text[text_index - 1] == 0x24) {
 				continue;
 			}
-			v28 = *(int*) ap;
+			argument_or_span_or_form_index = *(int*) ap;
 			ap += 4;
-			v08 = S.text[text_index] - 0x30;
-			gm_FormatEntityTitleAndName(v28, digit, v08, S.work);
-			v24 = strlen(S.work);
-			memmove(S.text + text_index + v24 - 1, S.text + text_index, strlen(S.text) - text_index + 2);
-			memcpy(S.text + text_index - 2, S.work, v24);
+			format_value_or_render_state = S.text[text_index] - 0x30;
+			gm_FormatEntityTitleAndName(argument_or_span_or_form_index, digit, format_value_or_render_state, S.work);
+			argument_or_buffer_length_or_result = strlen(S.work);
+			memmove(
+				S.text + text_index + argument_or_buffer_length_or_result - 1,
+				S.text + text_index,
+				strlen(S.text) - text_index + 2
+			);
+			memcpy(S.text + text_index - 2, S.work, argument_or_buffer_length_or_result);
 			continue;
 		case 'a':
-			v28 = 0x14;
+			argument_or_span_or_form_index = 0x14;
 			if (S.text[text_index - 1] != 0x25) {
-				sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x6a2348, 0x64c894), v28);
+				sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x6a2348, 0x64c894), argument_or_span_or_form_index);
 				goto join;
 			}
-			v24 = *(int*) ap;
+			argument_or_buffer_length_or_result = *(int*) ap;
 			ap += 4;
-			sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x699a68, 0x643fe8), v24);
+			sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x699a68, 0x643fe8), argument_or_buffer_length_or_result);
 			memmove(S.text + text_index + strlen(S.work) - 1, S.text + text_index + 1, strlen(S.text) - text_index + 1);
 			memmove(S.text + text_index - 1, S.work, strlen(S.work));
 			continue;
@@ -667,82 +783,101 @@ int io_AppendText(char* format_selector, ...)
 				continue;
 			}
 			memset(rbuf, 0, 0x20);
-			v0c = 0;
-			v08 = (signed char) S.text[text_index + 1] - 0x31;
-			if (v08 >= 0 && v08 <= 9) {
-				v0c = v08 + 9;
+			directive_position_or_group = 0;
+			format_value_or_render_state = (signed char) S.text[text_index + 1] - 0x31;
+			if (format_value_or_render_state >= 0 && format_value_or_render_state <= 9) {
+				directive_position_or_group = format_value_or_render_state + 9;
 			}
-			v18 = text_index + 3;
-			for (v08 = v18;; v08++) {
-				if ((unsigned char) S.text[v08] < 0x30 || (unsigned char) S.text[v08] > 0x39) {
+			substitution_source = text_index + 3;
+			for (format_value_or_render_state = substitution_source;; format_value_or_render_state++) {
+				if ((unsigned char) S.text[format_value_or_render_state] < 0x30 ||
+					(unsigned char) S.text[format_value_or_render_state] > 0x39) {
 					break;
 				}
 			}
-			v14 = v08 - v18;
-			strncpy(rbuf, S.text + text_index + 3, v14);
-			v14 = atoi(rbuf);
-			v24 = *(int*) &format_selector;
-			v28 = *(int*) IO_APPEND_ADDRESS(0x6b7f98, 0x6612b8);
-			for (v08 = v24; v08 < v28; v08++) {
-				if (*(int*) (v08 * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20)) == v0c) {
+			window_offset_or_random_count = format_value_or_render_state - substitution_source;
+			strncpy(rbuf, S.text + text_index + 3, window_offset_or_random_count);
+			window_offset_or_random_count = atoi(rbuf);
+			argument_or_buffer_length_or_result = *(int*) &format_selector;
+			argument_or_span_or_form_index = *(int*) IO_APPEND_ADDRESS(0x6b7f98, 0x6612b8);
+			for (format_value_or_render_state = argument_or_buffer_length_or_result;
+				 format_value_or_render_state < argument_or_span_or_form_index;
+				 format_value_or_render_state++) {
+				if (*(int*) (format_value_or_render_state * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20)) ==
+					directive_position_or_group) {
 					break;
 				}
 			}
-			if (v08 >= v28) {
+			if (format_value_or_render_state >= argument_or_span_or_form_index) {
 				ReportClientMessage((char*) IO_APPEND_ADDRESS(0x6a2318, 0x64c864));
 				continue;
 			}
-			v24 = (gm_RandomMod(v14) & 0xffff) + v08;
-			v18 = *(int*) (v24 * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
-			if (v18 == 0) {
+			argument_or_buffer_length_or_result =
+				(gm_RandomMod(window_offset_or_random_count) & 0xffff) + format_value_or_render_state;
+			substitution_source =
+				*(int*) (argument_or_buffer_length_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+			if (substitution_source == 0) {
 				continue;
 			}
-			v24 = (int) strlen(S.text) - text_index;
-			memcpy(S.text + text_index + 5, S.text + text_index + 1, v24);
-			v28 = strlen((char*) v18);
-			memcpy(S.text + text_index + 3, (char*) v18, v28);
-			*(S.text + text_index + 3 + v28) = 0;
-			text_index += v28;
+			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
+			memcpy(S.text + text_index + 5, S.text + text_index + 1, argument_or_buffer_length_or_result);
+			argument_or_span_or_form_index = strlen((char*) substitution_source);
+			memcpy(S.text + text_index + 3, (char*) substitution_source, argument_or_span_or_form_index);
+			*(S.text + text_index + 3 + argument_or_span_or_form_index) = 0;
+			text_index += argument_or_span_or_form_index;
 			continue;
 		case 'D':
-			v24 = *(int*) ap;
+			argument_or_buffer_length_or_result = *(int*) ap;
 			ap += 4;
-			gm_PackGameTime(v24, dbuf);
-			v08 = gm_GetSeasonFromDate(dbuf, *(short*) (dbuf + 2));
-			v18 = *(int*) (v08 * 4 + IO_APPEND_ADDRESS(0x14a5450, 0x144a3b0));
-			sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x6a2310, 0x64c85c), (char*) v18);
-			v08 = (int) strlen(S.text) - text_index + 2;
-			memmove(S.text + text_index + strlen(S.work) - 2, S.text + text_index, v08);
+			gm_PackGameTime(argument_or_buffer_length_or_result, dbuf);
+			format_value_or_render_state = gm_GetSeasonFromDate(dbuf, *(short*) (dbuf + 2));
+			substitution_source = *(int*) (format_value_or_render_state * 4 + IO_APPEND_ADDRESS(0x14a5450, 0x144a3b0));
+			sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x6a2310, 0x64c85c), (char*) substitution_source);
+			format_value_or_render_state = (int) strlen(S.text) - text_index + 2;
+			memmove(S.text + text_index + strlen(S.work) - 2, S.text + text_index, format_value_or_render_state);
 			memcpy(S.text + text_index - 1, S.work, strlen(S.work));
 			continue;
 		case 'G':
 			text_index++;
-			v18 = *(int*) ap;
+			substitution_source = *(int*) ap;
 			ap += 4;
-			v08 = (unsigned char) *(char*) v18;
-			v08 = v08 * 7 + 0x48e;
-			if (v08 > 0x4800) {
-				v24 = v08;
+			format_value_or_render_state = (unsigned char) *(char*) substitution_source;
+			format_value_or_render_state = format_value_or_render_state * 7 + 0x48e;
+			if (format_value_or_render_state > 0x4800) {
+				argument_or_buffer_length_or_result = format_value_or_render_state;
 			}
 			else {
-				v1c = *(int*) (v08 * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20));
-				v24 = *(int*) (v08 * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+				inflection_table_index =
+					*(int*) (format_value_or_render_state * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20));
+				argument_or_buffer_length_or_result =
+					*(int*) (format_value_or_render_state * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
 			}
 			if (digit != -1) {
-				v24 = io_SelectDelimitedString((char*) v24, digit, 4);
+				argument_or_buffer_length_or_result =
+					io_SelectDelimitedString((char*) argument_or_buffer_length_or_result, digit, 4);
 				text_index--;
 			}
-			if (v24 == 0) {
-				v24 = *(int*) (v08 * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+			if (argument_or_buffer_length_or_result == 0) {
+				argument_or_buffer_length_or_result =
+					*(int*) (format_value_or_render_state * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
 			}
-			v0c = v18 + 5;
-			if (*(char*) v0c != 0) {
-				sprintf(abuf[0], (char*) IO_APPEND_ADDRESS(0x6a2308, 0x64c854), (char*) v24, (char*) v0c);
+			directive_position_or_group = substitution_source + 5;
+			if (*(char*) directive_position_or_group != 0) {
+				sprintf(
+					abuf[0],
+					(char*) IO_APPEND_ADDRESS(0x6a2308, 0x64c854),
+					(char*) argument_or_buffer_length_or_result,
+					(char*) directive_position_or_group
+				);
 			}
 			else {
-				memcpy(abuf[0], (char*) v24, strlen((char*) v24) + 1);
+				memcpy(
+					abuf[0],
+					(char*) argument_or_buffer_length_or_result,
+					strlen((char*) argument_or_buffer_length_or_result) + 1
+				);
 			}
-			if (v10 == 0) {
+			if (inflection_mode == 0) {
 				if (strlen(abuf[0]) + text_index > 0x17cb) {
 					return -1;
 				}
@@ -763,36 +898,51 @@ int io_AppendText(char* format_selector, ...)
 				memcpy(S.text + text_index - 2, abuf[0], strlen(abuf[0]));
 			}
 			else {
-				if (v10 == 1 || v10 == 2) {
-					v24 = io_SelectDelimitedString(
-						(char*) *(int*) (v1c * 4 + IO_APPEND_ADDRESS(0x14a540c, 0x144a36c)),
+				if (inflection_mode == 1 || inflection_mode == 2) {
+					argument_or_buffer_length_or_result = io_SelectDelimitedString(
+						(char*) *(int*) (inflection_table_index * 4 + IO_APPEND_ADDRESS(0x14a540c, 0x144a36c)),
 						digit,
 						4
 					);
-					sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*) v24, abuf[0]);
-					if (main_GetLanguage() == 0 && v10 == 2) {
+					sprintf(
+						S.work,
+						(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+						(char*) argument_or_buffer_length_or_result,
+						abuf[0]
+					);
+					if (main_GetLanguage() == 0 && inflection_mode == 2) {
 						S.work[0] = toupper(S.work[0]);
 					}
 				}
-				if (v10 == 3 || v10 == 4) {
-					v24 = io_SelectDelimitedString(
-						(char*) *(int*) (v1c * 4 + IO_APPEND_ADDRESS(0x14a5400, 0x144a360)),
+				if (inflection_mode == 3 || inflection_mode == 4) {
+					argument_or_buffer_length_or_result = io_SelectDelimitedString(
+						(char*) *(int*) (inflection_table_index * 4 + IO_APPEND_ADDRESS(0x14a5400, 0x144a360)),
 						digit,
 						4
 					);
-					sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*) v24, abuf[0]);
-					if (main_GetLanguage() == 0 && v10 == 4) {
+					sprintf(
+						S.work,
+						(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+						(char*) argument_or_buffer_length_or_result,
+						abuf[0]
+					);
+					if (main_GetLanguage() == 0 && inflection_mode == 4) {
 						S.work[0] = toupper(S.work[0]);
 					}
 				}
-				if (v10 == 5 || v10 == 6) {
-					v24 = io_SelectDelimitedString(
-						(char*) *(int*) (v1c * 4 + IO_APPEND_ADDRESS(0x14a5418, 0x144a378)),
+				if (inflection_mode == 5 || inflection_mode == 6) {
+					argument_or_buffer_length_or_result = io_SelectDelimitedString(
+						(char*) *(int*) (inflection_table_index * 4 + IO_APPEND_ADDRESS(0x14a5418, 0x144a378)),
 						digit,
 						4
 					);
-					sprintf(S.work, (char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*) v24, abuf[0]);
-					if (main_GetLanguage() == 0 && v10 == 6) {
+					sprintf(
+						S.work,
+						(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+						(char*) argument_or_buffer_length_or_result,
+						abuf[0]
+					);
+					if (main_GetLanguage() == 0 && inflection_mode == 6) {
 						S.work[0] = toupper(S.work[0]);
 					}
 				}
@@ -815,13 +965,13 @@ int io_AppendText(char* format_selector, ...)
 				}
 				memcpy(S.text + text_index - 2, S.work, strlen(S.work));
 			}
-			v10 = 0;
+			inflection_mode = 0;
 			text_index -= 2;
 			continue;
 		case '%':
-			v24 = (int) strlen(S.text) - text_index;
+			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
 			S.text[text_index - 1] = 0x16;
-			memcpy(S.text + text_index + 4, S.text + text_index + 1, v24);
+			memcpy(S.text + text_index + 4, S.text + text_index + 1, argument_or_buffer_length_or_result);
 			text_index += 0;
 			continue;
 		default:
@@ -840,41 +990,46 @@ int io_AppendText(char* format_selector, ...)
 	}
 
 carry:
-	v24 = (strlen((char*) *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc))) + strlen(S.text));
-	if ((unsigned) v24 > 0x17cf) {
+	argument_or_buffer_length_or_result =
+		(strlen((char*) *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc))) +
+		 strlen(S.text));
+	if ((unsigned) argument_or_buffer_length_or_result > 0x17cf) {
 		return -1;
 	}
-	strcat((char*) *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), S.text);
-	*(int*) (v14 + IO_APPEND_ADDRESS(0x10161b8, 0xfbb618)) = 2;
-	v24 = *(int*) (v14 + IO_APPEND_ADDRESS(0x1015f6c, 0xfbb3cc));
-	if (v2c != 0) {
-		if (v30 != 0) {
+	strcat((char*) *(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), S.text);
+	*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10161b8, 0xfbb618)) = 2;
+	argument_or_buffer_length_or_result =
+		*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x1015f6c, 0xfbb3cc));
+	if (has_render_directives != 0) {
+		if (present_frame != 0) {
 			d2_RenderAndPresentFrame();
-			return v24;
+			return argument_or_buffer_length_or_result;
 		}
-		v08 = *(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874);
+		format_value_or_render_state = *(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874);
 		*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = 1;
-		v28 = *(int*) (v14 + IO_APPEND_ADDRESS(0x10161bc, 0xfbb61c));
-		v28 = ((v28 << 6) - v28) * 3;
-		v20 = *(int*) (*(int*) IO_APPEND_ADDRESS(0x1015ea0, 0xfbb300) + v28 * 4 + 0x50);
-		if (v20 != 0) {
-			if (*(int*) (v20 + 0x198) != 0) {
-				d2_RenderFormToTextures(*(int*) v20);
-				*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = v08;
-				return v24;
+		argument_or_span_or_form_index =
+			*(int*) (window_offset_or_random_count + IO_APPEND_ADDRESS(0x10161bc, 0xfbb61c));
+		argument_or_span_or_form_index = ((argument_or_span_or_form_index << 6) - argument_or_span_or_form_index) * 3;
+		text_position_or_form_address =
+			*(int*) (*(int*) IO_APPEND_ADDRESS(0x1015ea0, 0xfbb300) + argument_or_span_or_form_index * 4 + 0x50);
+		if (text_position_or_form_address != 0) {
+			if (*(int*) (text_position_or_form_address + 0x198) != 0) {
+				d2_RenderFormToTextures(*(int*) text_position_or_form_address);
+				*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = format_value_or_render_state;
+				return argument_or_buffer_length_or_result;
 			}
 			d2_DrawWindow(*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834), *(int*) IO_APPEND_ADDRESS(0x77250c, 0x71b82c));
-			*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = v08;
-			return v24;
+			*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = format_value_or_render_state;
+			return argument_or_buffer_length_or_result;
 		}
 		d2_DrawWindow(*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834), *(int*) IO_APPEND_ADDRESS(0x77250c, 0x71b82c));
-		*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = v08;
-		return v24;
+		*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = format_value_or_render_state;
+		return argument_or_buffer_length_or_result;
 	}
-	if (v30 != 0) {
+	if (present_frame != 0) {
 		d2_RenderAndPresentFrame();
 	}
-	return v24;
+	return argument_or_buffer_length_or_result;
 }
 
 #undef IO_APPEND_ADDRESS
