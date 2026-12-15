@@ -20,13 +20,13 @@ void he_FreeAction(int a0);
 void he_HandleEntlassen(int event)
 {
 	ENTITY_SLOT* ent;
-	int v6;
-	int v7;
-	int v5;
-	int v8;
-	unsigned short v2;
+	int cleared_home_or_relation_delta;
+	int fallback_object_id;
+	int relation_delta;
+	int fallback_building_id;
+	unsigned short building_owner_slot;
 
-	v6 = 0;
+	cleared_home_or_relation_delta = 0;
 	switch (((HE_ACTION_RECORD*) event)->action_state) {
 	case 0:
 		ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_ac.s32);
@@ -34,28 +34,46 @@ void he_HandleEntlassen(int event)
 			((HE_ACTION_RECORD*) event)->action_state = -1;
 			return;
 		}
-		v6 = 0;
+		cleared_home_or_relation_delta = 0;
 		if (ent->home_building.s32 != 0) {
 			cm_BeginPacketFieldDelta((char*) ent, ent->entity_id.s32);
-			cm_AppendCommandSyncField(4, 1, (int) ent - (int) cm_PacketDeltaBase + 0x16c, &v6);
+			cm_AppendCommandSyncField(
+				4,
+				1,
+				(int) ent - (int) cm_PacketDeltaBase + 0x16c,
+				&cleared_home_or_relation_delta
+			);
 			cm_SendSetAttribute();
 			if (gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16) >
 				-0x1e) {
-				v6 = -0x1e -
-					 gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16);
+				cleared_home_or_relation_delta =
+					-0x1e -
+					gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16);
 			}
-			v2 = *(unsigned short*) (ent->home_building.s32 + 0x27);
-			v5 = v6;
-			cm_RequestCopyEntityData(*(int*) (v2 * 0x21c + (int) &gm_EntityIdField), ent->entity_id.s32, v5, 1);
+			building_owner_slot = *(unsigned short*) (ent->home_building.s32 + 0x27);
+			relation_delta = cleared_home_or_relation_delta;
+			cm_RequestCopyEntityData(
+				*(int*) (building_owner_slot * 0x21c + (int) &gm_EntityIdField),
+				ent->entity_id.s32,
+				relation_delta,
+				1
+			);
 		}
 		cm_RequestChangePlayerHe(ent->entity_id.s32, 0, 0);
 		cm_RequestCancelEntityEvent(ent->entity_id.s32);
-		if (gm_FindFallbackPublicBuilding((char*) ent, &v8, &v7) != 0) {
-			if (v7 != -1) {
-				ch_StartMovement(ent->entity_id.s32, v8, v7, 0, 0, (char*) &str_Entlassen);
+		if (gm_FindFallbackPublicBuilding((char*) ent, &fallback_building_id, &fallback_object_id) != 0) {
+			if (fallback_object_id != -1) {
+				ch_StartMovement(
+					ent->entity_id.s32,
+					fallback_building_id,
+					fallback_object_id,
+					0,
+					0,
+					(char*) &str_Entlassen
+				);
 			}
 			else {
-				ch_StartMovement(ent->entity_id.s32, v8, -1, 0, 1, (char*) &str_Entlassen);
+				ch_StartMovement(ent->entity_id.s32, fallback_building_id, -1, 0, 1, (char*) &str_Entlassen);
 			}
 		}
 		he_FreeAction(event);

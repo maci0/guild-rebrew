@@ -27,18 +27,18 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x0054c470 */
 void he_RunBefoerdern(char* action)
 {
-	int v3;
-	int v15;
-	int v6;
+	int saved_character_link;
+	int saved_scene_context;
+	int old_character;
 	float pos[4];
 	float rot[4];
-	int v7;
+	int character_scene_context;
 	char name[0x80];
 	char* o;
 	ENTITY_SLOT* ent;
 	char* handle;
 	char* p;
-	int v30;
+	int saved_visitor_id;
 	char* s;
 	char* d;
 
@@ -89,53 +89,53 @@ void he_RunBefoerdern(char* action)
 			((HE_ACTION_RECORD*) o)->action_state = ((HE_ACTION_RECORD*) o)->action_state + 1;
 			return;
 		case 3:
-			v6 = ent->character_instance.s32;
-			if (*(int*) (v6 + 0x28) != -1) {
+			old_character = ent->character_instance.s32;
+			if (*(int*) (old_character + 0x28) != -1) {
 				return;
 			}
 			if (ent->character_instance.s32 != 0) {
-				v15 = d3_CurrentContextIndex;
-				v7 = d3_GetContextIndex(*(unsigned int*) (v6 + 0x88));
+				saved_scene_context = d3_CurrentContextIndex;
+				character_scene_context = d3_GetContextIndex(*(unsigned int*) (old_character + 0x88));
 				name[0] = str_empty[0];
 				memset(name + 1, 0, 0x7f);
-				d3_SelectSceneContext(v7, 1);
-				v6 = ent->character_instance.s32;
-				pos[0] = *(float*) (*(int*) (v6 + 0x34) + 0x4c);
-				pos[1] = *(float*) (*(int*) (v6 + 0x34) + 0x50);
-				pos[2] = *(float*) (*(int*) (v6 + 0x34) + 0x54);
-				rot[0] = *(float*) (*(int*) (v6 + 0x34) + 0x84);
-				rot[1] = *(float*) (*(int*) (v6 + 0x34) + 0x88);
-				rot[2] = *(float*) (*(int*) (v6 + 0x34) + 0x8c);
-				v3 = *(int*) (v6 + 0x2c);
-				v30 = *(int*) (v6 + 0x30);
-				s = (char*) (v6 + 0x1a8);
+				d3_SelectSceneContext(character_scene_context, 1);
+				old_character = ent->character_instance.s32;
+				pos[0] = *(float*) (*(int*) (old_character + 0x34) + 0x4c);
+				pos[1] = *(float*) (*(int*) (old_character + 0x34) + 0x50);
+				pos[2] = *(float*) (*(int*) (old_character + 0x34) + 0x54);
+				rot[0] = *(float*) (*(int*) (old_character + 0x34) + 0x84);
+				rot[1] = *(float*) (*(int*) (old_character + 0x34) + 0x88);
+				rot[2] = *(float*) (*(int*) (old_character + 0x34) + 0x8c);
+				saved_character_link = *(int*) (old_character + 0x2c);
+				saved_visitor_id = *(int*) (old_character + 0x30);
+				s = (char*) (old_character + 0x1a8);
 				d = name;
 				while ((*d++ = *s++) != 0)
 					;
-				ch_DestroyCharacter((char*) v6);
+				ch_DestroyCharacter((char*) old_character);
 				ent->character_instance.u32 = 0;
 				ent->f_1f4.c = 0;
-				p = ch_SpawnEntityCharacter((char*) ent, v7, pos, rot, 0, 0);
+				p = ch_SpawnEntityCharacter((char*) ent, character_scene_context, pos, rot, 0, 0);
 				ent->character_instance.p = p;
 				if (p != 0) {
-					*(unsigned int*) (p + 0x2c) = v3;
-					*(int*) (ent->character_instance.s32 + 0x30) = v30;
+					*(unsigned int*) (p + 0x2c) = saved_character_link;
+					*(int*) (ent->character_instance.s32 + 0x30) = saved_visitor_id;
 					if (name[0]) {
 						ch_SetBodyAttachment(ent->character_instance.s32, 2, name);
 					}
 					p = evt_LoadGfxScript(str_Effekte_befoerdern_esc);
 					if (p != 0) {
 						evt_CallScriptFunction(p, 5, (int) pos[0], (int) pos[1], (int) pos[2], 0x28, 0xb4);
-						if (v30 != -1) {
-							*(int*) (p + 0x104) = v30;
+						if (saved_visitor_id != -1) {
+							*(int*) (p + 0x104) = saved_visitor_id;
 						}
 						else {
-							*(unsigned int*) (p + 0x104) = v3;
+							*(unsigned int*) (p + 0x104) = saved_character_link;
 						}
 						*(unsigned int*) (p + 0xc8c) = 1;
 					}
 				}
-				d3_SelectSceneContext(v15, 1);
+				d3_SelectSceneContext(saved_scene_context, 1);
 				o = action;
 			}
 			if ((unsigned char) o[0x78] & 2) {
