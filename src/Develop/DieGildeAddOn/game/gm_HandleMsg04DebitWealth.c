@@ -23,7 +23,7 @@ int gm_HandleMsg04DebitWealth(int* request)
 	if (!ent) {
 		return 1;
 	}
-	if (gm_MapEntityStatRange(((ENTITY_SLOT*) ent)->age.u8) == 7) {
+	if (gm_MapEntityStatRange(((ENTITY_SLOT*) ent)->occupation_code.u8) == 7) {
 		return 0x400;
 	}
 	v = 0xffff & (gm_RandomMod) (4);

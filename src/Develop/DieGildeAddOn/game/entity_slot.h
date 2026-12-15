@@ -98,7 +98,7 @@ typedef struct ENTITY_SLOT {
 	union {                      /* +0x164 */
 		char c;
 		unsigned char u8;
-	} age;
+	} occupation_code;
 	union { /* +0x165 */
 		char c;
 		unsigned char u8;

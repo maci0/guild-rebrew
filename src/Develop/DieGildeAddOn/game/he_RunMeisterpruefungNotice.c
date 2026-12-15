@@ -47,9 +47,9 @@ void he_RunMeisterpruefungNotice(char* u)
 		}
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h != 0) {
-			lvl = gm_GetOppositeStatIndex(h->age.u8) + 1;
+			lvl = gm_GetOppositeStatIndex(h->occupation_code.u8) + 1;
 			text = h->gender.c ? 0x15ab : 0x159b;
-			n = gm_MapEntityStatRange(h->age.u8);
+			n = gm_MapEntityStatRange(h->occupation_code.u8);
 			if (h->gender.c == 0) {
 				if (n <= 0xc) {
 					r = sb_FindBankByName("BERUF_TRAINING_SPIELER_MAENNLICH");

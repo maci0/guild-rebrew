@@ -88,7 +88,7 @@ int gv_BuryInGrave(char* e)
 	*(PoolEntry5*) ((char*) best + 0x24) = *(PoolEntry5*) (((char*) q) + 0x80);
 	*(int*) ((char*) best + 0x2c) = q->f_167.u8;
 	*(int*) ((char*) best + 0x30) = q->is_active.u8;
-	*(int*) ((char*) best + 0x34) = q->age.u8;
+	*(int*) ((char*) best + 0x34) = q->occupation_code.u8;
 	*(int*) ((char*) best + 0x38) = q->gender.u8;
 	*(int*) ((char*) best + 0x40) = gm_GameTime;
 	*(int*) ((char*) best + 0x3c) = q->target_id;

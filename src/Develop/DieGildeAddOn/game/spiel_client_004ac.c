@@ -60,7 +60,7 @@ void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 		for (i = 0; i < 768; i++) {
 			rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
 			if (rec->entity_id.s32 != ((ENTITY_SLOT*) entity)->entity_id.s32 &&
-				gm_MapEntityStatRange(rec->age.u8) == p->f_4) {
+				gm_MapEntityStatRange(rec->occupation_code.u8) == p->f_4) {
 				cm_RequestCopyEntityData(
 					((ENTITY_SLOT*) entity)->entity_id.s32,
 					rec->entity_id.s32,

@@ -50,7 +50,7 @@ void he_RunMeisterpruefungFinish(char* action)
 				msg.who = ((HE_ACTION_RECORD*) action)->f_ac.s32;
 				cm_SendCopyEntityData(&msg);
 			}
-			cm_RequestSetEntityLevel(entity->entity_id.s32, entity->age.u8 - 1);
+			cm_RequestSetEntityLevel(entity->entity_id.s32, entity->occupation_code.u8 - 1);
 			he_FreeAction(action);
 		}
 		break;

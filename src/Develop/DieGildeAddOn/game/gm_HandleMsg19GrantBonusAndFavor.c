@@ -35,7 +35,7 @@ int gm_HandleMsg19GrantBonusAndFavor(int* request)
 	if (rec->grade.u8 < 0x1e || rec->grade.u8 > 0x21) {
 		return 0x400;
 	}
-	key = gm_MapEntityStatRange(rec->age.u8);
+	key = gm_MapEntityStatRange(rec->occupation_code.u8);
 	if (key == 0) {
 		return 0x400;
 	}

@@ -59,7 +59,7 @@ int d2_RunMeisterpruefungDialog(void)
 	int r;
 
 	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]);
-	n = gm_GetOppositeStatIndex(slot->age.u8) + 1;
+	n = gm_GetOppositeStatIndex(slot->occupation_code.u8) + 1;
 	h = d2_LoadForm(0, 0, "locations\\wohnsitz\\meisterpruefung");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -69,11 +69,11 @@ int d2_RunMeisterpruefungDialog(void)
 	r = (int) he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26);
 	if (r == 0 && grade >= 1.0 && n <= 6) {
 		base = slot->gender.c != 0 ? 0x18f : 0x130;
-		gm_MapEntityStatRange(slot->age.u8);
+		gm_MapEntityStatRange(slot->occupation_code.u8);
 		d2_SetForm(h, 1);
 		io_AppendText((char*) (0x15bb));
 		d2_SetForm(h, 2);
-		io_AppendText((char*) (0x15bf), slot->entity_index.u16, 4, base + slot->age.u8 - 1);
+		io_AppendText((char*) (0x15bf), slot->entity_index.u16, 4, base + slot->occupation_code.u8 - 1);
 		if (n % 2 != 0) {
 			io_AppendText((char*) (0x15c0));
 		}
@@ -90,7 +90,7 @@ int d2_RunMeisterpruefungDialog(void)
 		else {
 			base = 0x130;
 		}
-		io_AppendText((char*) (0x15bd), slot->entity_index.u16, base + slot->age.u8 - 1);
+		io_AppendText((char*) (0x15bd), slot->entity_index.u16, base + slot->occupation_code.u8 - 1);
 	}
 	else {
 		if (n >= 7) {

@@ -141,12 +141,12 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 		}
 		goto ret_one;
 	case 4:
-		if (((ENTITY_SLOT*) p)->age.u8) {
+		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
 			sprintf(
 				nameOut,
 				"%s %s",
 				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + ((ENTITY_SLOT*) p)->age.u8],
+					txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + ((ENTITY_SLOT*) p)->occupation_code.u8],
 					1,
 					4
 				),

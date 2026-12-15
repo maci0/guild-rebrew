@@ -26,7 +26,7 @@ int gm_ApplyEntityPercentCredit(void* record)
 	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
 		return 0x400;
 	}
-	if (gm_MapEntityStatRange(entity->age.u8) == 7) {
+	if (gm_MapEntityStatRange(entity->occupation_code.u8) == 7) {
 		return 0x400;
 	}
 	roll = gm_RandomMod(4);

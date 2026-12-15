@@ -55,7 +55,11 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 	if (w->entity_state.c != 0x14) {
 		io_AppendText((char*) (0x2b), (int) gm_GetEntityAge(w->entity_index.u16));
 	}
-	io_AppendText((char*) (0x2c), (w->gender.c != 0 ? 0x18f : 0x130) + w->age.u8, gm_GetOppositeStatIndex(w->age.u8));
+	io_AppendText(
+		(char*) (0x2c),
+		(w->gender.c != 0 ? 0x18f : 0x130) + w->occupation_code.u8,
+		gm_GetOppositeStatIndex(w->occupation_code.u8)
+	);
 	io_AppendText((char*) (0x2d));
 	if (w->f_166.c == 0 && w->grade.c == 0) {
 		io_AppendText("$3>%s$A", 0x253);

@@ -114,7 +114,7 @@ void ai_ScheduleLevelTraining(void)
 					record_range_stat_id = gm_MapEntityStatRange(rec[0x164]);
 					raw_wealth = gm_CalcPersonWealth(*(unsigned short*) rec);
 					v29 = ((float) raw_wealth * flt_0_015);
-					related_entity_range_stat_id = gm_MapEntityStatRange(e0->age.u8);
+					related_entity_range_stat_id = gm_MapEntityStatRange(e0->occupation_code.u8);
 					raw_wealth = gm_CalcPersonWealth(e0->entity_index.u16);
 					related_entity_wealth_score = ((float) raw_wealth * flt_0_015);
 					if (record_range_stat_id &&

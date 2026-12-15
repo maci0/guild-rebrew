@@ -77,10 +77,10 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 		citizen_entity->active.c = cmd->role_id;
 	}
 	if (cmd->worker_kind != '\0') {
-		citizen_entity->age.c = cmd->worker_kind;
+		citizen_entity->occupation_code.c = cmd->worker_kind;
 	}
 	else {
-		citizen_entity->age.c = '\0';
+		citizen_entity->occupation_code.c = '\0';
 	}
 	citizen_entity->entity_state.c = cmd->assignment_flag.c;
 	if (citizen_entity->f_184.p == 0) {

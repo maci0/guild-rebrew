@@ -138,12 +138,12 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		}
 		break;
 	case 4:
-		if (((ENTITY_SLOT*) p)->age.u8) {
+		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
 			sprintf(
 				outBuf,
 				"%s %s",
 				txt_GetPackedStringEntry(
-					txt_TextEntries[((ENTITY_SLOT*) p)->age.u8 + (p[9] != 0 ? 0x18f : 0x130)],
+					txt_TextEntries[((ENTITY_SLOT*) p)->occupation_code.u8 + (p[9] != 0 ? 0x18f : 0x130)],
 					1,
 					4
 				),

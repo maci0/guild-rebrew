@@ -230,7 +230,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			break;
 		case 28:
 			geb = (ENTITY_SLOT*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex]));
-			if (gm_MapEntityStatRange(geb->age.u8) != 8) {
+			if (gm_MapEntityStatRange(geb->occupation_code.u8) != 8) {
 				if (gm_StartFilteredEntitySearch(2, 5, 9, 4, geb->entity_index.u16) == 0) {
 					break;
 				}

@@ -70,8 +70,8 @@ int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 		else {
 			io_AppendText(
 				(char*) (0x2c),
-				(entity->gender.c != 0 ? 0x18f : 0x130) + entity->age.u8,
-				gm_GetOppositeStatIndex(entity->age.u8)
+				(entity->gender.c != 0 ? 0x18f : 0x130) + entity->occupation_code.u8,
+				gm_GetOppositeStatIndex(entity->occupation_code.u8)
 			);
 		}
 	}
@@ -93,8 +93,8 @@ int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 		}
 		io_AppendText(
 			(char*) (0x2c),
-			(entity->gender.c != 0 ? 0x18f : 0x130) + entity->age.u8,
-			gm_GetOppositeStatIndex(entity->age.u8)
+			(entity->gender.c != 0 ? 0x18f : 0x130) + entity->occupation_code.u8,
+			gm_GetOppositeStatIndex(entity->occupation_code.u8)
 		);
 		io_AppendText((char*) (0x2d));
 		if ((entity->entity_flags.s32 & 0xe00) != 0) {

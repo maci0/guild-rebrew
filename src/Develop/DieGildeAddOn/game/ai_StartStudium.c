@@ -69,7 +69,7 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* study_request_buffer, Bl
 	best_student = 0;
 	for (i = 0; i < 5; i++) {
 		p = gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
-		if (p != 0 && p->health.u8 > 0 && p->age.u8 != 0 && !(p->f_1c8.s32 & 0x10000)) {
+		if (p != 0 && p->health.u8 > 0 && p->occupation_code.u8 != 0 && !(p->f_1c8.s32 & 0x10000)) {
 			if (best_student == 0 || p->profession_type > ((ENTITY_SLOT*) best_student)->profession_type) {
 				best_student = (unsigned char*) p;
 			}

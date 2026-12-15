@@ -23,7 +23,7 @@ int gm_CanEvaluateMaster(ENTITY_SLOT* e)
 	if (e->entity_state.c != 1 && e->entity_state.c != 2) {
 		return 0;
 	}
-	if (!e->age.c) {
+	if (!e->occupation_code.c) {
 		return 0;
 	}
 	p = e->home_building.p;
