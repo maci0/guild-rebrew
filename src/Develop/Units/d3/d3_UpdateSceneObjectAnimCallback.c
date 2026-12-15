@@ -167,7 +167,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				flags = *(unsigned char*) (slot + 0x6d);
 				*(int*) ((char*) fs + 0x50) = ((D3_ANIM*) owner)->f_150;
 				if (flags & 0x10) {
-					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->f_148 - 1;
+					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->frame_count - 1;
 					if (*(unsigned char*) (owner + 0x169) == 0) {
 						*(int*) (slot + 0xc) = 0;
 					}
@@ -176,7 +176,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->f_154;
 				}
 				hi_v = *(int*) ((char*) fs + 0x08);
-				*(int*) ((char*) fs + 0x2c) = ((D3_ANIM*) owner)->f_148;
+				*(int*) ((char*) fs + 0x2c) = ((D3_ANIM*) owner)->frame_count;
 				*(unsigned char*) (slot + 0x6d) = (flags & ~0x20);
 				((D3_ANIM*) owner)->f_158 = d3_CurrentTick;
 				d3_InvalidateSubTreeFlags(o, 1);
@@ -230,7 +230,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						*(int*) ((char*) fs + 0x08),
 						*(int*) ((char*) fs + 0x2c)
 					);
-					frames2 = ((D3_ANIM*) owner)->f_15c;
+					frames2 = ((D3_ANIM*) owner)->frame_data;
 					*(int*) (slot + 8) = *(int*) ((char*) ((BldFrm*) frames2 + *(int*) (slot + 4)) + 4) + tick;
 					goto geom;
 				revstep:
@@ -262,12 +262,12 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						}
 					}
 					*(int*) (slot) = *(int*) ((char*) fs + 0x08);
-					frames2 = ((D3_ANIM*) owner)->f_15c;
+					frames2 = ((D3_ANIM*) owner)->frame_data;
 					*(int*) (slot + 8) = *(int*) ((char*) ((BldFrm*) frames2 + hi_v) + 4) + tick;
 					goto clamp1;
 				}
 
-				frames2 = ((D3_ANIM*) owner)->f_15c;
+				frames2 = ((D3_ANIM*) owner)->frame_data;
 				prev = *(int*) (slot);
 				if (*(int*) (slot + 8) < *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4)) {
 					goto geom;
@@ -329,7 +329,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				sbit = *(unsigned char*) (slot + 0x74);
 				flags = sbit;
 				if (flags & 4) {
-					frames2 = ((D3_ANIM*) owner)->f_15c;
+					frames2 = ((D3_ANIM*) owner)->frame_data;
 					cur = *(int*) (slot);
 					saved = *(int*) ((char*) ((BldFrm*) frames2 + cur) + 4);
 					prev = saved / 2;
@@ -351,7 +351,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				if (saved2 < 0) {
 					goto adv;
 				}
-				frames2 = ((D3_ANIM*) owner)->f_15c;
+				frames2 = ((D3_ANIM*) owner)->frame_data;
 				prev = *(int*) (slot);
 				if (saved2 >= *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4)) {
 					if (!(*(unsigned char*) (slot + 0x6d) & 2)) {
@@ -400,7 +400,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								*(int*) (slot + 0x24) = *(int*) (nd + 0x50);
 								*(int*) (slot + 0x28) = *(int*) (nd + 0x54);
 							}
-							frames2 = ((D3_ANIM*) owner)->f_15c;
+							frames2 = ((D3_ANIM*) owner)->frame_data;
 							prev = *(int*) (slot + 4);
 							d3_LerpVec3(
 								(float*) (frames2 + cur * 0xc0 + i2 * 0x18 + 0x54),

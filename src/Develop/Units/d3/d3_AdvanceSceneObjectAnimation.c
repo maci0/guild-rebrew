@@ -1,7 +1,8 @@
-#include <math.h>
+#include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_anim.h"
+
+#include <math.h>
 extern float d3_ZeroVec4[4];
 
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
@@ -13,8 +14,7 @@ void d3_TransformDirection(char*, float*, float*);
 void d3_ComputeSplineTangents(void*, void*, void*);
 void d3_FreeObjectAnimation(char*);
 
-
-#define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*))0x432190)
+#define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*)) 0x432190)
 
 #define SI(p) (*(int*) (p))
 #define SF(p) (*(float*) (p))
@@ -23,7 +23,6 @@ void d3_FreeObjectAnimation(char*);
 #define QI(p, n) (*(int*) ((char*) (p) + (n)))
 #define WR(e) ((sfr) + (e) * 0x58)
 #define BF(e) ((frames) + (e) * 0xc0)
-
 
 /* Inferred Gold scene callback; clocks, animation poses and expiry updates. */
 char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
@@ -88,7 +87,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				lo = ((D3_ANIM*) owner)->f_150;
 				zero = 0;
 				if (flags & 0x10) {
-					hi = ((D3_ANIM*) owner)->f_148 - 1;
+					hi = ((D3_ANIM*) owner)->frame_count - 1;
 					if (SB(owner + 0x169) == 0) {
 						SI(slot + 0xc) = zero;
 					}
@@ -96,7 +95,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				else {
 					hi = ((D3_ANIM*) owner)->f_154;
 				}
-				max = ((D3_ANIM*) owner)->f_148;
+				max = ((D3_ANIM*) owner)->frame_count;
 				SB(slot + 0x6d) = (flags & ~0x20);
 				((D3_ANIM*) owner)->f_158 = (*(int*) 0x63343c);
 				d3_InvalidateSubTreeFlags(o, 1);
@@ -169,20 +168,20 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 							}
 						}
 						SI(slot) = hi;
-						frames = ((D3_ANIM*) owner)->f_15c;
+						frames = ((D3_ANIM*) owner)->frame_data;
 						SI(slot + 8) = QI(BF(hi), 4) + off;
 						goto clamp1;
 					}
 					SI(slot) = SI(slot) - 1;
 					SI(slot + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (slot + 0x6c), SI(slot), lo, hi, max);
-					frames = ((D3_ANIM*) owner)->f_15c;
+					frames = ((D3_ANIM*) owner)->frame_data;
 					SI(slot + 8) = QI(frames + SI(slot + 4) * 0xc0, 4) + off;
 					goto geom;
 				}
 
 				/* forward step */
 				cur = SI(slot);
-				frames = ((D3_ANIM*) owner)->f_15c;
+				frames = ((D3_ANIM*) owner)->frame_data;
 				if (SI(slot + 8) < QI(BF(cur), 4)) {
 					goto geom;
 				}
@@ -237,7 +236,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 			geom:
 				f74 = SB(slot + 0x74);
 				if (f74 & 4) {
-					frames = ((D3_ANIM*) owner)->f_15c;
+					frames = ((D3_ANIM*) owner)->frame_data;
 					cur = SI(slot);
 					r = QI(BF(cur), 4) / 2;
 					if (SI(slot + 8) >= 0 && SI(slot + 8) < QI(BF(cur), 4)) {
@@ -258,7 +257,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				if (off < 0) {
 					goto adv;
 				}
-				frames = ((D3_ANIM*) owner)->f_15c;
+				frames = ((D3_ANIM*) owner)->frame_data;
 				if (QI(BF(SI(slot)), 4) <= off) {
 					if (!(SB(slot + 0x6d) & 2)) {
 						goto adv;
@@ -296,7 +295,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 							SI(slot + 0x24) = QI(SP(slot + 0x30), 0x50);
 							SI(slot + 0x28) = QI(SP(slot + 0x30), 0x54);
 						}
-						frames = ((D3_ANIM*) owner)->f_15c;
+						frames = ((D3_ANIM*) owner)->frame_data;
 						prev = SI(slot + 4);
 						t = (float) SI(slot + 8) / (float) QI(BF(cur), 4);
 						d3_LerpVec3(

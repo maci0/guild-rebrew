@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
-#include "Develop/Units/d3/d3_anim.h"
 
 /* Drops a reference to an animation; an unreferenced one stays cached
  * while the cache has room, otherwise it is unlinked and freed. */
@@ -15,31 +14,31 @@ void d3_ReleaseAnim(char* a, char force)
 	unsigned int n;
 	unsigned int size;
 
-	while (--((D3_ANIM*) a)->f_14c <= 0) {
+	while (--((D3_ANIM*) a)->reference_count <= 0) {
 		n = 0;
 		if (force) {
-			*(char**) (((D3_ANIM*) a)->f_160 + 0x164) = ((D3_ANIM*) a)->f_164;
-			*(char**) (((D3_ANIM*) a)->f_164 + 0x160) = ((D3_ANIM*) a)->f_160;
-			for (; (int) n < ((D3_ANIM*) a)->f_148; n++) {
-				if (*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xbc));
-					*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xbc) = 0;
+			*(char**) (((D3_ANIM*) a)->next + 0x164) = ((D3_ANIM*) a)->previous;
+			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
+			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
 				}
-				if (*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb4));
-					*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb4) = 0;
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
 				}
-				if (*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb8));
-					*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb8) = 0;
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
 				}
 			}
-			m_FreeTracked(((D3_ANIM*) a)->f_15c);
-			((D3_ANIM*) a)->f_15c = 0;
+			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			((D3_ANIM*) a)->frame_data = 0;
 			m_FreeTracked(a);
 			return;
 		}
-		((D3_ANIM*) a)->f_14c = 0;
+		((D3_ANIM*) a)->reference_count = 0;
 		for (e = *(char**) 0xfc26e0; e != (char*) 0xfe7440; e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);
@@ -64,32 +63,32 @@ void d3_ReleaseAnim(char* a, char force)
 	unsigned int n;
 	unsigned int size;
 
-	while (--((D3_ANIM*) a)->f_14c <= 0) {
+	while (--((D3_ANIM*) a)->reference_count <= 0) {
 		n = 0;
 		if (force) {
-			*(char**) (((D3_ANIM*) a)->f_160 + 0x164) = ((D3_ANIM*) a)->f_164;
-			*(char**) (((D3_ANIM*) a)->f_164 + 0x160) = ((D3_ANIM*) a)->f_160;
-			for (; (int) n < ((D3_ANIM*) a)->f_148; n++) {
-				if (*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xbc) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xbc));
-					*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xbc) = 0;
+			*(char**) (((D3_ANIM*) a)->next + 0x164) = ((D3_ANIM*) a)->previous;
+			*(char**) (((D3_ANIM*) a)->previous + 0x160) = ((D3_ANIM*) a)->next;
+			for (; (int) n < ((D3_ANIM*) a)->frame_count; n++) {
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xbc) = 0;
 				}
-				if (*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb4) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb4));
-					*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb4) = 0;
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb4) = 0;
 				}
-				if (*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb8) != 0) {
-					m_FreeTracked(*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb8));
-					*(void**) (((D3_ANIM*) a)->f_15c + n * 0xc0 + 0xb8) = 0;
+				if (*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) != 0) {
+					m_FreeTracked(*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8));
+					*(void**) (((D3_ANIM*) a)->frame_data + n * 0xc0 + 0xb8) = 0;
 				}
 			}
-			m_FreeTracked(((D3_ANIM*) a)->f_15c);
-			((D3_ANIM*) a)->f_15c = 0;
+			m_FreeTracked(((D3_ANIM*) a)->frame_data);
+			((D3_ANIM*) a)->frame_data = 0;
 			m_FreeTracked(a);
 			return;
 		}
-		((D3_ANIM*) a)->f_14c = 0;
-		for (e = *(char**) ((char*)&d3_AnimListHead); e != d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
+		((D3_ANIM*) a)->reference_count = 0;
+		for (e = *(char**) ((char*) &d3_AnimListHead); e != d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);
 			}

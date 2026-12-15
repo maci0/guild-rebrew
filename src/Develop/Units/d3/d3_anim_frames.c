@@ -77,7 +77,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(float*) (entry + 0x60) = 1.0f;
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
-					object->f_14c += 1;
+					object->reference_count += 1;
 					object->f_158 = d3_CurrentTick;
 					if (object->f_168 == 0) {
 						if (*(int*) (context + 0x10) != 0) {
@@ -108,14 +108,14 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) (entry + 0xc) = object->f_150;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
-						*(int*) entry = object->f_148 - 1;
-						*(int*) (entry + 8) = *(int*) (object->f_15c + *(int*) entry * 0xc0 + 4) - 1;
+						*(int*) entry = object->frame_count - 1;
+						*(int*) (entry + 8) = *(int*) (object->frame_data + *(int*) entry * 0xc0 + 4) - 1;
 						*(int*) (entry + 4) = d3_StepAnimFrame(
 							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
 							*(int*) entry,
 							object->f_150,
 							object->f_154,
-							object->f_148
+							object->frame_count
 						);
 					}
 					else {
@@ -169,7 +169,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 					*(float*) (entry + 0x60) = 1.0f;
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
-					object->f_14c += 1;
+					object->reference_count += 1;
 					object->f_158 = d3_CurrentTick;
 					if (object->f_168 == 0) {
 						if (*(int*) (context + 0x318) != 0) {
@@ -200,14 +200,14 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 						*(int*) (entry + 0xc) = object->f_150;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
-						*(int*) entry = object->f_148 - 1;
-						*(int*) (entry + 8) = *(int*) (object->f_15c + *(int*) entry * 0xc0 + 4) - 1;
+						*(int*) entry = object->frame_count - 1;
+						*(int*) (entry + 8) = *(int*) (object->frame_data + *(int*) entry * 0xc0 + 4) - 1;
 						*(int*) (entry + 4) = d3_StepAnimFrame(
 							*(D3_ANIMATION_OPTIONS*) (entry + 0x6c),
 							*(int*) entry,
 							object->f_150,
 							object->f_154,
-							object->f_148
+							object->frame_count
 						);
 					}
 					else {
