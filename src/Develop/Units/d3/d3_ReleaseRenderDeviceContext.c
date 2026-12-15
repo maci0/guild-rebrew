@@ -104,12 +104,12 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		m_FreeTracked((void*) a->f_20);
 		a->f_20 = 0;
 	}
-	if (a->f_7da0 != 0) {
-		for (i = 0; i < a->f_8035; i++) {
-			d3_ReleaseTexture(*(int*) (a->f_7da0 + i * 0x158));
+	if (a->waterRegions != 0) {
+		for (i = 0; i < a->waterRegionCount; i++) {
+			d3_ReleaseTexture(*(int*) (a->waterRegions + i * 0x158));
 		}
-		m_FreeTracked((void*) a->f_7da0);
-		a->f_7da0 = 0;
+		m_FreeTracked((void*) a->waterRegions);
+		a->waterRegions = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		if (*(int*) (((int) a) + 0x24 + i * 4) != 0) {

@@ -162,8 +162,8 @@ void d3_SaveFloor(void* s, char* o)
 		m_FreeTracked(buf);
 		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->f_18.s32 != 0);
 		if (((D3_FLOOR_TL*) o)->f_18.s32 != 0) {
-			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->f_8035);
-			if (((D3_FLOOR_TL*) o)->f_8035 > 0) {
+			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->waterRegionCount);
+			if (((D3_FLOOR_TL*) o)->waterRegionCount > 0) {
 				vfs_WriteArray(
 					(int) s,
 					((D3_FLOOR_TL*) o)->heightGridSide,
@@ -171,7 +171,7 @@ void d3_SaveFloor(void* s, char* o)
 					(int) ((D3_FLOOR_TL*) o)->f_18.vp
 				);
 			}
-			for (i = 0; i < ((D3_FLOOR_TL*) o)->f_8035; i++) {
+			for (i = 0; i < ((D3_FLOOR_TL*) o)->waterRegionCount; i++) {
 				if (PART(i).model != 0) {
 					vfs_WriteCString(s, PART(i).model);
 					vfs_WriteByte(s, 0);

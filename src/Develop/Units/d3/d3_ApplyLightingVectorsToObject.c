@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* Each existing block holds two 0x70-byte lighting presets. */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDE)
@@ -7,7 +8,6 @@
 #define LIGHT_DAY_ALT 0x6a29a8
 #define LIGHT_NIGHT_ALT 0x6a2af8
 #endif
-extern int gm_SnowMode;
 /* ADDRESS: GOLDTL 0x0052a320 */
 /* ADDRESS: GOLDDE 0x00513530 */
 char d3_ApplyLightingVectorsToObject(char* e)
@@ -17,15 +17,19 @@ char d3_ApplyLightingVectorsToObject(char* e)
 	int i;
 	char** meshSlot;
 
-	if (gm_SnowMode == 0) {
-		if (e[0x215] & 4)
+	if (gm_HourlyWeatherSlots.snow_mode == 0) {
+		if (e[0x215] & 4) {
 			base = (char*) LIGHT_DAY_ALT;
-		else
+		}
+		else {
 			base = (char*) _dpad_6a2938;
-	} else {
+		}
+	}
+	else {
 		base = (char*) LIGHT_NIGHT_ALT;
-		if ((e[0x215] & 4) == 0)
+		if ((e[0x215] & 4) == 0) {
 			base = (char*) _dpad_6a2a88;
+		}
 	}
 
 	meshSlot = (char**) (e + 0x1e8);

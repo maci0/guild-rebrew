@@ -1090,6 +1090,8 @@ seed_params = [
 "0x80" = "cellZAxisX"
 "0x84" = "cellZAxisY"
 "0x88" = "cellZAxisZ"
+"0x7da0" = "waterRegions"
+"0x8035" = "waterRegionCount"
 
 [records.d3_floor_gold]
 access_views = true
@@ -1417,6 +1419,7 @@ seed_params = ["cm_ExSetEntityLevel:0"]
 # Inferred command view: cm_ExModifyEntityLevel reads the payload written by cm_RequestModifyEntityLevel.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_modify_entity_level_cmd]
+seed_locals = ["cm_RequestModifyEntityLevel:buf"]
 struct_name = "CM_MODIFY_ENTITY_LEVEL_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
@@ -1430,6 +1433,7 @@ seed_params = ["cm_ExModifyEntityLevel:0"]
 [records.cm_modify_entity_level_cmd.field_records]
 
 [records.cm_modify_entity_level_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "entity_id"
 "0x14" = "stat_index"
 "0x18" = "stat_delta"
@@ -1558,6 +1562,7 @@ seed_params = ["cm_ExClearEvidenceLink:0"]
 # Inferred command view: cm_ExLinkEvidence reads the payload written by cm_RequestLinkEvidence.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_link_evidence_cmd]
+seed_locals = ["cm_RequestLinkEvidence:buf"]
 struct_name = "CM_LINK_EVIDENCE_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
@@ -1571,6 +1576,7 @@ seed_params = ["cm_ExLinkEvidence:0"]
 [records.cm_link_evidence_cmd.field_records]
 
 [records.cm_link_evidence_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "key"
 "0x14" = "owner_id"
 

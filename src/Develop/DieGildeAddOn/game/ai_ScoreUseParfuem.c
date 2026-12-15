@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
@@ -19,7 +20,8 @@ int ai_ScoreUseParfuem(
 
 	*first_score = 0;
 	*second_score = 0;
-	if (*(int*) (second_result + 0x10) < 0x1c || *(int*) (second_result + 0x10) > 0x22) {
+	if ((int) ((AM_METHOD_RESULT*) second_result)->param < 0x1c ||
+		(int) ((AM_METHOD_RESULT*) second_result)->param > 0x22) {
 		return 0;
 	}
 	gm_GetLawEntry(0x11, &st);

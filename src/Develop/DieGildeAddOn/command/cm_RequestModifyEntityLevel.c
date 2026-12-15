@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
 /* ADDRESS: GOLDTL 0x004c6ba0 */
@@ -8,10 +9,12 @@
 void cm_RequestModifyEntityLevel(int entityId, int index, int delta)
 {
 	char buf[0x9c];
+	CM_MODIFY_ENTITY_LEVEL_CMD* packet;
 
-	buf[0] = cmdt_MODIFY_STAT;
-	*(int*) (buf + 0x10) = entityId;
-	*(int*) (buf + 0x14) = index;
-	*(int*) (buf + 0x18) = delta;
+	packet = (CM_MODIFY_ENTITY_LEVEL_CMD*) buf;
+	packet->command_id = cmdt_MODIFY_STAT;
+	packet->entity_id = entityId;
+	packet->stat_index = index;
+	packet->stat_delta = delta;
 	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

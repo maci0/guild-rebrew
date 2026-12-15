@@ -77,8 +77,8 @@ void PrepareFloorWater(char* e)
 	char* rec;
 	char fmt[0x100];
 
-	v4 = ((D3_FLOOR_TL*) e)->f_8035;
-	((D3_FLOOR_TL*) e)->f_8035 = 0;
+	v4 = ((D3_FLOOR_TL*) e)->waterRegionCount;
+	((D3_FLOOR_TL*) e)->waterRegionCount = 0;
 	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {
 		flag = 0;
 		do {
@@ -321,7 +321,7 @@ void PrepareFloorWater(char* e)
 							v14,
 							v13,
 							0xfe,
-							(((D3_FLOOR_TL*) e)->f_8035)++
+							(((D3_FLOOR_TL*) e)->waterRegionCount)++
 						);
 					}
 					v14++;
@@ -333,12 +333,12 @@ void PrepareFloorWater(char* e)
 		} while (v13 < v17);
 	}
 
-	if (((D3_FLOOR_TL*) e)->f_8035 != v4) {
-		v10 = (int) m_alloc(((D3_FLOOR_TL*) e)->f_8035 * 0x158, str_d3_fl_Water_Regions);
-		if (!(v4 > ((D3_FLOOR_TL*) e)->f_8035)) {
+	if (((D3_FLOOR_TL*) e)->waterRegionCount != v4) {
+		v10 = (int) m_alloc(((D3_FLOOR_TL*) e)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
+		if (!(v4 > ((D3_FLOOR_TL*) e)->waterRegionCount)) {
 			v9 = 0;
 			if (v4 > 0) {
-				memcpy((void*) v10, (void*) ((D3_FLOOR_TL*) e)->f_7da0, v4 * 0x158);
+				memcpy((void*) v10, (void*) ((D3_FLOOR_TL*) e)->waterRegions, v4 * 0x158);
 				v9 = v4;
 			}
 			v16 = (int) d3_FindTextureByName((const char*) str_EF_WASS_06A_2T_W_AN0);
@@ -348,14 +348,14 @@ void PrepareFloorWater(char* e)
 					d3_LoadTextureSurfaceTl((void*) v16);
 				}
 			}
-			for (; v9 < ((D3_FLOOR_TL*) e)->f_8035; v9++) {
+			for (; v9 < ((D3_FLOOR_TL*) e)->waterRegionCount; v9++) {
 				v17 = v10 + v9 * 0x158;
 				*(int*) (v17 + 0) = v16;
 				*(int*) (v17 + 4) = 0;
 				*(int*) (v17 + 8) = 0;
 				if (v16 != 0) {
 					*(int*) (v17 + 0xc) = *(int*) (v16 + 0x58);
-					if (v9 < ((D3_FLOOR_TL*) e)->f_8035 - 1) {
+					if (v9 < ((D3_FLOOR_TL*) e)->waterRegionCount - 1) {
 						d3_AddRefTexture((void*) v16, 1);
 					}
 				}
@@ -381,13 +381,13 @@ void PrepareFloorWater(char* e)
 			}
 		}
 		else {
-			memcpy((void*) v10, (void*) ((D3_FLOOR_TL*) e)->f_7da0, ((D3_FLOOR_TL*) e)->f_8035 * 0x158);
+			memcpy((void*) v10, (void*) ((D3_FLOOR_TL*) e)->waterRegions, ((D3_FLOOR_TL*) e)->waterRegionCount * 0x158);
 		}
-		if (((D3_FLOOR_TL*) e)->f_7da0 != 0) {
-			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->f_7da0);
-			((D3_FLOOR_TL*) e)->f_7da0 = 0;
+		if (((D3_FLOOR_TL*) e)->waterRegions != 0) {
+			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->waterRegions);
+			((D3_FLOOR_TL*) e)->waterRegions = 0;
 		}
-		((D3_FLOOR_TL*) e)->f_7da0 = v10;
+		((D3_FLOOR_TL*) e)->waterRegions = v10;
 	}
 
 	/* Region-table build: distinct region labels per tile. */
@@ -604,7 +604,7 @@ void PrepareFloorWater(char* e)
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 4) = v24 - v23 + 1;
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 8) = v22;
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 0xc) = (v20 - v22) / 3;
-						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 0x10) = ((D3_FLOOR_TL*) e)->f_7da0 + v19;
+						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 0x10) = ((D3_FLOOR_TL*) e)->waterRegions + v19;
 						v21 += 0x14;
 					}
 					v18++;
@@ -684,18 +684,18 @@ teardown:
 
 tiles:
 	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {
-		if (((D3_FLOOR_TL*) e)->f_7da0 != 0) {
+		if (((D3_FLOOR_TL*) e)->waterRegions != 0) {
 			v13 = 0;
-			if (((D3_FLOOR_TL*) e)->f_8035 > 0) {
+			if (((D3_FLOOR_TL*) e)->waterRegionCount > 0) {
 				do {
-					d3_ReleaseTexture(*(int*) (((D3_FLOOR_TL*) e)->f_7da0 + v13 * 0x158));
+					d3_ReleaseTexture(*(int*) (((D3_FLOOR_TL*) e)->waterRegions + v13 * 0x158));
 					v13++;
-				} while (v13 < ((D3_FLOOR_TL*) e)->f_8035);
+				} while (v13 < ((D3_FLOOR_TL*) e)->waterRegionCount);
 			}
-			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->f_7da0);
-			((D3_FLOOR_TL*) e)->f_7da0 = 0;
+			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->waterRegions);
+			((D3_FLOOR_TL*) e)->waterRegions = 0;
 		}
-		((D3_FLOOR_TL*) e)->f_8035 = 0;
+		((D3_FLOOR_TL*) e)->waterRegionCount = 0;
 		if (((D3_FLOOR_TL*) e)->f_18.s32 != 0) {
 			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->f_18.s32);
 			((D3_FLOOR_TL*) e)->f_18.s32 = 0;

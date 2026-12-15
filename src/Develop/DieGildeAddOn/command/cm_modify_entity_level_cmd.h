@@ -5,7 +5,8 @@
 #pragma pack(push, 1)
 /* SIZE 0x9c */
 typedef struct CM_MODIFY_ENTITY_LEVEL_CMD {
-	unsigned char pad_0[0x10];  /* +0x000 */
+	char command_id;            /* +0x000 */
+	unsigned char pad_1[0xf];   /* +0x001 */
 	int entity_id;              /* +0x010 */
 	int stat_index;             /* +0x014 */
 	int stat_delta;             /* +0x018 */

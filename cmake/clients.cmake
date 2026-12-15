@@ -89,7 +89,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
   list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
-  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c)
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c)
 
   # Gold otherwise uses path order, which would move unrelated code after a rename.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
@@ -148,7 +148,7 @@ if(REBREW_BUILD_GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c matrix_reflect.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c matrix_reflect.c ../hourly_weather.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL

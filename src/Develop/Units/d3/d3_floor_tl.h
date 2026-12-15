@@ -59,17 +59,17 @@ typedef struct D3_FLOOR_TL {
 		float f32;
 		int s32;
 	} cellZAxisY;
-	float cellZAxisZ;              /* +0x088 */
-	unsigned char pad_8c[0x7d14];  /* +0x08c */
-	int f_7da0;                    /* +0x7da0 */
-	char f_7da4;                   /* +0x7da4 */
-	unsigned char pad_7da5[0x3f];  /* +0x7da5 */
-	char f_7de4;                   /* +0x7de4 */
-	unsigned char pad_7de5[0x24f]; /* +0x7de5 */
-	unsigned char f_8034;          /* +0x8034 */
-	unsigned char f_8035;          /* +0x8035 */
-	unsigned char f_8036;          /* +0x8036 */
-	unsigned char pad_8037[0x1];   /* +0x8037 */
+	float cellZAxisZ;               /* +0x088 */
+	unsigned char pad_8c[0x7d14];   /* +0x08c */
+	int waterRegions;               /* +0x7da0 */
+	char f_7da4;                    /* +0x7da4 */
+	unsigned char pad_7da5[0x3f];   /* +0x7da5 */
+	char f_7de4;                    /* +0x7de4 */
+	unsigned char pad_7de5[0x24f];  /* +0x7de5 */
+	unsigned char f_8034;           /* +0x8034 */
+	unsigned char waterRegionCount; /* +0x8035 */
+	unsigned char f_8036;           /* +0x8036 */
+	unsigned char pad_8037[0x1];    /* +0x8037 */
 } D3_FLOOR_TL;
 #pragma pack(pop)
 

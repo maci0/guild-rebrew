@@ -1,12 +1,12 @@
-#include <math.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <math.h>
 
 /* Sky/time-of-day blend body: seeds the active slot from g_7f4c04, drives the
  * two host objects 0x7e453c/0x7e4538, then selects a sky texture class by the
  * slot limit and pushes the blended positions to the scene object 0x6b89c0. */
 
 extern int gm_GameTimeHour;
-extern int gm_AppliedWeatherHour;
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern int gm_HourlyWeatherSlots[0x18];
@@ -76,10 +76,12 @@ void d3_UpdateWeatherAndSkyBlend(void)
 		if (W_SNOW != 0) {
 			if (W_SLOTS[W_HOUR] & 1) {
 				d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR] / 5, 1000);
-			} else {
+			}
+			else {
 				d3_SetRainEffectOptions(W_RAIN, 1, 1, 0, 1000);
 			}
-		} else {
+		}
+		else {
 			d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR], 1000);
 		}
 	}
@@ -93,12 +95,24 @@ void d3_UpdateWeatherAndSkyBlend(void)
 		lim = W_SLOTS[(W_HOUR + 1) % 0x18];
 	}
 	if (W_SNOW != 0) {
-		d3_SetSnowEffectOptions(W_SNOW, 1, 2, (int) ((double) -f1 * (double) lim * 2.0),
-		             (int) ((double) -f2 * (double) lim * 2.0), 1000);
+		d3_SetSnowEffectOptions(
+			W_SNOW,
+			1,
+			2,
+			(int) ((double) -f1 * (double) lim * 2.0),
+			(int) ((double) -f2 * (double) lim * 2.0),
+			1000
+		);
 	}
 	if (W_RAIN != 0) {
-		d3_SetRainEffectOptions(W_RAIN, 1, 2, (int) ((double) -f1 * (double) lim * 0.5),
-		             (int) ((double) -f2 * (double) lim * 0.5), 1000);
+		d3_SetRainEffectOptions(
+			W_RAIN,
+			1,
+			2,
+			(int) ((double) -f1 * (double) lim * 0.5),
+			(int) ((double) -f2 * (double) lim * 0.5),
+			1000
+		);
 	}
 	if (d3_ActiveSky == 0) {
 		return;
@@ -112,13 +126,15 @@ void d3_UpdateWeatherAndSkyBlend(void)
 				i++;
 			}
 			name = (char*) (ADDR_6A2600 + i * 0x4c);
-		} else if (lim < 0x96) {
+		}
+		else if (lim < 0x96) {
 			i = (unsigned int) gm_RandomMod(3);
 			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (ADDR_6A2730 + i * 0x4c);
-		} else {
+		}
+		else {
 			i = (unsigned int) gm_RandomMod(2);
 			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
 				i++;
@@ -138,13 +154,15 @@ void d3_UpdateWeatherAndSkyBlend(void)
 				i++;
 			}
 			name = (char*) (ADDR_6A2600 + i * 0x4c);
-		} else if (lim < 0x96) {
+		}
+		else if (lim < 0x96) {
 			i = (unsigned int) gm_RandomMod(3);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (ADDR_6A2730 + i * 0x4c);
-		} else {
+		}
+		else {
 			i = (unsigned int) gm_RandomMod(2);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
 				i++;
@@ -161,7 +179,8 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	d3_SetSkyLayerScrollSpeed((void*) d3_ActiveSky, d3_WeatherSkyLayer, f);
 	if (lim == 0) {
 		d3_SetSkyLayerTransition((void*) d3_ActiveSky, d3_CloudSkyLayer, 0, 2500.0f);
-	} else {
+	}
+	else {
 		d3_SetSkyLayerTransition((void*) d3_ActiveSky, d3_CloudSkyLayer, ((lim << 6) / 1000 + 0x60), 1000.0f);
 	}
 	d3_SetSkyLayerScrollSpeed((void*) d3_ActiveSky, d3_CloudSkyLayer, (f * 1.5));

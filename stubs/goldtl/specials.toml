@@ -468,3 +468,13 @@ impl = ""
 
 [specials.g_list_head]
 impl = ""
+
+# The two weather state dwords are fields of this comparison record.
+[specials.gm_HourlyWeatherSlots]
+impl = ""
+
+[specials.gm_SnowMode]
+impl = ""
+
+[specials.gm_AppliedWeatherHour]
+impl = ""
