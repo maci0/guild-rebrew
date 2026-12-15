@@ -1129,6 +1129,19 @@ seed_params = [
 [records.d3_particle_emitter.field_records]
 
 [records.d3_particle_emitter.field_names]
+"0x48" = "positionAmplitudeX"
+"0x4c" = "positionAmplitudeY"
+"0x50" = "positionAmplitudeZ"
+"0x54" = "sizeAmplitude"
+"0x58" = "positionPhaseRateX"
+"0x5c" = "positionPhaseRateY"
+"0x60" = "positionPhaseRateZ"
+"0x64" = "sizePhaseRate"
+"0xb0" = "positionLimitZ"
+"0xb4" = "particleCapacityFraction"
+"0xb8" = "opacityAmplitude"
+"0xbc" = "opacityPhaseRate"
+"0xc0" = "baseOpacity"
 "0x80" = "baseVelocityX"
 "0x84" = "baseVelocityY"
 "0x88" = "baseVelocityZ"

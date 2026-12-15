@@ -46,7 +46,7 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 		return 1;
 	}
 	if (emitter->f_d4 & 0x80) {
-		wanted = ((float) emitter->particleCapacity * emitter->f_b4);
+		wanted = ((float) emitter->particleCapacity * emitter->particleCapacityFraction);
 	}
 	else {
 		wanted = emitter->particleCapacity;
@@ -115,10 +115,10 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->animationFrame =
 					((int) (tick - ((D3_EMITTER_PARTICLE*) particle)->birthTick.u32) / (emitter->f_d4 & 0x1f) % cnt);
 			}
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX += dt * emitter->f_58;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY += dt * emitter->f_5c;
-			((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ += dt * emitter->f_60;
-			((D3_EMITTER_PARTICLE*) particle)->sizePhase += dt * emitter->f_64;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseX += dt * emitter->positionPhaseRateX;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseY += dt * emitter->positionPhaseRateY;
+			((D3_EMITTER_PARTICLE*) particle)->positionPhaseZ += dt * emitter->positionPhaseRateZ;
+			((D3_EMITTER_PARTICLE*) particle)->sizePhase += dt * emitter->sizePhaseRate;
 			t = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseX =
 				fmod(((D3_EMITTER_PARTICLE*) particle)->positionPhaseX, TWO_PI_D_453D80);
 			u = ((D3_EMITTER_PARTICLE*) particle)->positionPhaseY =
@@ -128,7 +128,7 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 			w = ((D3_EMITTER_PARTICLE*) particle)->sizePhase =
 				fmod(((D3_EMITTER_PARTICLE*) particle)->sizePhase, TWO_PI_D_453D80);
 			((D3_EMITTER_PARTICLE*) particle)->opacityPhase =
-				fmod(((D3_EMITTER_PARTICLE*) particle)->opacityPhase + dt * emitter->f_bc, TWO_PI_D_453D80);
+				fmod(((D3_EMITTER_PARTICLE*) particle)->opacityPhase + dt * emitter->opacityPhaseRate, TWO_PI_D_453D80);
 			((D3_EMITTER_PARTICLE*) particle)->velocityX += dt * emitter->accelerationX;
 			((D3_EMITTER_PARTICLE*) particle)->velocityY += dt * emitter->accelerationY;
 			((D3_EMITTER_PARTICLE*) particle)->velocityZ += dt * emitter->accelerationZ;
@@ -143,19 +143,20 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 			s[2] = sin(v);
 			s[3] = sin(w);
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionX =
-				emitter->f_48 * s[0] + ((D3_EMITTER_PARTICLE*) particle)->positionX;
+				emitter->positionAmplitudeX * s[0] + ((D3_EMITTER_PARTICLE*) particle)->positionX;
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionY =
-				emitter->f_4c * s[1] + ((D3_EMITTER_PARTICLE*) particle)->positionY;
+				emitter->positionAmplitudeY * s[1] + ((D3_EMITTER_PARTICLE*) particle)->positionY;
 			((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 =
-				emitter->f_50 * s[2] + ((D3_EMITTER_PARTICLE*) particle)->positionZ;
-			((D3_EMITTER_PARTICLE*) particle)->f48 = emitter->f_54 * s[3] + emitter->f_e4.f32;
+				emitter->positionAmplitudeZ * s[2] + ((D3_EMITTER_PARTICLE*) particle)->positionZ;
+			((D3_EMITTER_PARTICLE*) particle)->f48 = emitter->sizeAmplitude * s[3] + emitter->f_e4.f32;
 			((D3_EMITTER_PARTICLE*) particle)->opacity =
-				emitter->f_b8 * (float) sin(((D3_EMITTER_PARTICLE*) particle)->opacityPhase) + emitter->f_c0;
-			if ((emitter->f_b0.f32 < 0.0f &&
-				 ((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 < emitter->f_b0.f32) ||
-				(emitter->f_b0.f32 > 0.0f &&
-				 ((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 > emitter->f_b0.f32)) {
-				((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.s32 = emitter->f_b0.s32;
+				emitter->opacityAmplitude * (float) sin(((D3_EMITTER_PARTICLE*) particle)->opacityPhase) +
+				emitter->baseOpacity;
+			if ((emitter->positionLimitZ.f32 < 0.0f &&
+				 ((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 < emitter->positionLimitZ.f32) ||
+				(emitter->positionLimitZ.f32 > 0.0f &&
+				 ((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.f32 > emitter->positionLimitZ.f32)) {
+				((D3_EMITTER_PARTICLE*) particle)->renderPositionZ.s32 = emitter->positionLimitZ.s32;
 				((D3_EMITTER_PARTICLE*) particle)->velocityX *= emitter->limitVelocityScaleX;
 				((D3_EMITTER_PARTICLE*) particle)->velocityY *= emitter->limitVelocityScaleY;
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ *= emitter->limitVelocityScaleZ;

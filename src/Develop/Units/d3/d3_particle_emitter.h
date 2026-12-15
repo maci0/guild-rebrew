@@ -28,14 +28,14 @@ typedef struct D3_PARTICLE_EMITTER {
 	float fadeOutReciprocal;     /* +0x03c */
 	float f_40;                  /* +0x040 */
 	float f_44;                  /* +0x044 */
-	float f_48;                  /* +0x048 */
-	float f_4c;                  /* +0x04c */
-	float f_50;                  /* +0x050 */
-	float f_54;                  /* +0x054 */
-	float f_58;                  /* +0x058 */
-	float f_5c;                  /* +0x05c */
-	float f_60;                  /* +0x060 */
-	float f_64;                  /* +0x064 */
+	float positionAmplitudeX;    /* +0x048 */
+	float positionAmplitudeY;    /* +0x04c */
+	float positionAmplitudeZ;    /* +0x050 */
+	float sizeAmplitude;         /* +0x054 */
+	float positionPhaseRateX;    /* +0x058 */
+	float positionPhaseRateY;    /* +0x05c */
+	float positionPhaseRateZ;    /* +0x060 */
+	float sizePhaseRate;         /* +0x064 */
 	float f_68;                  /* +0x068 */
 	float f_6c;                  /* +0x06c */
 	float f_70;                  /* +0x070 */
@@ -57,15 +57,15 @@ typedef struct D3_PARTICLE_EMITTER {
 	union {                      /* +0x0b0 */
 		float f32;
 		int s32;
-	} f_b0;
-	float f_b4;          /* +0x0b4 */
-	float f_b8;          /* +0x0b8 */
-	float f_bc;          /* +0x0bc */
-	float f_c0;          /* +0x0c0 */
-	int fadeInEndAge;    /* +0x0c4 */
-	int fadeOutStartAge; /* +0x0c8 */
-	int lifetimeEndAge;  /* +0x0cc */
-	union {              /* +0x0d0..+0x0d3 */
+	} positionLimitZ;
+	float particleCapacityFraction; /* +0x0b4 */
+	float opacityAmplitude;         /* +0x0b8 */
+	float opacityPhaseRate;         /* +0x0bc */
+	float baseOpacity;              /* +0x0c0 */
+	int fadeInEndAge;               /* +0x0c4 */
+	int fadeOutStartAge;            /* +0x0c8 */
+	int lifetimeEndAge;             /* +0x0cc */
+	union {                         /* +0x0d0..+0x0d3 */
 		int s32;
 		unsigned char u8[4];
 	} f_d0;
