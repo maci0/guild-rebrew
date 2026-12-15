@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
-
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_770b88[];
 extern unsigned char g_770ce6[];
 extern int g_770be0[];

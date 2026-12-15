@@ -2,10 +2,10 @@
 #include <stdlib.h>
 #include <time.h>
 #include "Develop/Units/Msx/msx.h"
-extern char* sb_DummyVoice_sample;
-extern char sb_VoicePoolBase[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char* sb_DummyVoice_sample;
+extern char sb_VoicePoolBase[];
 extern char str_sb_Init[];
 extern char str_sblib_successfully_initialzied[];
 int msx_AllocateSampleHandle(int h, char* slot);

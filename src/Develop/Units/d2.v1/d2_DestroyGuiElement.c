@@ -48,7 +48,7 @@ int d2_DestroySurface(char *);
 void d2_QueueDirtyRect(int, int, int, int, Window *);
 void d2_AddDirtyRect(int, int, int, int);
 void m_FreeTracked(void *);
-void *fcn_005df860(void *, const void *, unsigned int);
+void *memcpy(void *, const void *, unsigned int);
 void *memset(void *, int, unsigned int);
 
 /* ADDRESS: GOLD 0x0046e700 */
@@ -110,7 +110,7 @@ void d2_DestroyGuiElement(int slot)
         }
         --i;
         if (i != count)
-            fcn_005df860(parent->list + i, parent->list + i + 1, (count - i) * 4);
+            memcpy(parent->list + i, parent->list + i + 1, (count - i) * 4);
         --parent->count;
     }
     window = element->window;
@@ -129,7 +129,7 @@ void d2_DestroyGuiElement(int slot)
             if (i == 0x2ff)
                 stack[0x2ff] = 0;
             else
-                fcn_005df860(stack + i, stack + i + 1, 0xbf8 - i * 4);
+                memcpy(stack + i, stack + i + 1, 0xbf8 - i * 4);
             break;
         }
         ++i;

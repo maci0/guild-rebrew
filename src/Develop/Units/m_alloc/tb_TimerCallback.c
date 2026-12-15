@@ -1,10 +1,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern volatile int tb_TimerInCallback;
-
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern volatile int gm_GameTicks;
+extern volatile int tb_TimerInCallback;
 extern volatile int tb_AnimationTicks;
 extern volatile int tb_HalfRateTicks;
 extern volatile char tb_SlowMotionEnabled;

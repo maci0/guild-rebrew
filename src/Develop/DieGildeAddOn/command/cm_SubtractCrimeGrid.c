@@ -8,9 +8,7 @@ typedef struct {
 	char pad10[0x24 - 0x10];
 } Offer;
 
-/* SIZE 0x18 */
 #include "Develop/client_types.h"
-typedef CRIME_GRID_CELL Cell;
 
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 

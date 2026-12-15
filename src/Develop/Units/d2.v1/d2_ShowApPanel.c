@@ -1,5 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+typedef struct {
+	int w;
+	char* p;
+} D2_DEAL_SUMMARY_BTN;
+/* SIZE 0x8 */
+extern D2_DEAL_SUMMARY_BTN d2_DealSummaryButtons[256];
 extern char str_Panel_Panel_AP[15];
 extern int d2_LoadForm(int a, int b, char *name);
 void d2_CenterDialogWindows(int obj);
@@ -15,8 +22,6 @@ void d2_ShowApPanel(void)
 	int dlg;
 	int i;
 	int v;
-	int* p;
-	int* q;
 
 	dlg = d2_LoadForm(0, 0, str_Panel_Panel_AP);
 	d2_CenterDialogWindows(dlg);
@@ -30,11 +35,9 @@ void d2_ShowApPanel(void)
 		}
 		if (d2_DialogButtonAction == 2) {
 			v = d2_CurrentElementId;
-			p = (int *) 0x776ca4;
-			q = (int *) 0x776ca0;
 			for (i = 0; i < 0x100; i++) {
-				if (p[i * 2] != 0 && q[i * 2] == v) {
-					*(int *) (p[i * 2] + 8) = d2_GetControlValue(q[i * 2]);
+				if (d2_DealSummaryButtons[i].p != 0 && d2_DealSummaryButtons[i].w == v) {
+					*(int *) ((int) d2_DealSummaryButtons[i].p + 8) = d2_GetControlValue(d2_DealSummaryButtons[i].w);
 					d2_SetForm(dlg, 0);
 					io_AppendText(str_dollar_C);
 					d2_PopulateDealSummaryList(dlg, 0, gm_LocalPlayerSlot, 0);
