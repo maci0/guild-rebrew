@@ -35,11 +35,8 @@ void ai_ArmMeisterWorkers(char* meister, char* building)
 
 	for (m = 0; m < 0x300; m++) {
 		p = (ENTITY_SLOT*) (gm_EntitySlotTable + m * 0x21c);
-		if (p->entity_index.u16 == 0xffff
-		    || p->home_building.p != ((ENTITY_SLOT*) meister)->home_building.p
-		    || p->active.c == 0
-		    || p->f_184.p == 0
-		    || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {
+		if (p->entity_index.u16 == 0xffff || p->home_building.p != ((ENTITY_SLOT*) meister)->home_building.p ||
+			p->active.c == 0 || p->f_184.p == 0 || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {
 			continue;
 		}
 		found = 0;
@@ -80,15 +77,26 @@ void ai_ArmMeisterWorkers(char* meister, char* building)
 				}
 			}
 		}
-		if (found != 0 && *(int*) (found + 0x28) != 0
-		    && gm_LookupWeaponSpec(*(int*) found) != 0
-		    && gm_CheckBuildingCategoryForItem(meister, *(int*) found) != 0) {
-			sprintf(buf, "Meister %s bewaffnet %s mit %s", meister + 0x30, ((char *) p) + 0x30,
-			        (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) found] + 1);
-			sprintf(buf, (char*) &str_cm_RequestSellObjekt_i_i_i_i_i_i, p->entity_id.s32,
-			        *(int*) (building + 2), *(int*) found, 1, gm_ActiveTownIndex, 0);
-			cm_SendSellObjekt(p->entity_id.s32, *(int*) (building + 2), *(int*) found, 1,
-			             gm_ActiveTownIndex, 0);
+		if (found != 0 && *(int*) (found + 0x28) != 0 && gm_LookupWeaponSpec(*(int*) found) != 0 &&
+			gm_CheckBuildingCategoryForItem(meister, *(int*) found) != 0) {
+			sprintf(
+				buf,
+				"Meister %s bewaffnet %s mit %s",
+				meister + 0x30,
+				((char*) p) + 0x30,
+				(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(int*) found] + 1
+			);
+			sprintf(
+				buf,
+				(char*) &str_cm_RequestSellObjekt_i_i_i_i_i_i,
+				p->entity_id.s32,
+				*(int*) (building + 2),
+				*(int*) found,
+				1,
+				gm_ActiveTownIndex,
+				0
+			);
+			cm_SendSellObjekt(p->entity_id.s32, *(int*) (building + 2), *(int*) found, 1, gm_ActiveTownIndex, 0);
 			*(int*) (found + 0x28) = *(int*) (found + 0x28) - 1;
 		}
 	}
