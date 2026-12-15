@@ -64,7 +64,7 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 						j--;
 					}
 					if (!better) {
-						need = (unsigned char) g_office_role_templates[t].f8;
+						need = (unsigned char) amt_OfficeRoleTemplates[t].f8;
 						better = 0;
 						j = n - 1;
 						while (j >= 0) {
@@ -91,7 +91,7 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 								picks[k].score = picks[k - 1].score;
 								picks[k].type = picks[k - 1].type;
 							}
-							picks[j].rank = g_office_role_templates[slot->mamt].f8;
+							picks[j].rank = amt_OfficeRoleTemplates[slot->mamt].f8;
 							picks[j].score = u.f;
 							picks[j].type = slot->mamt;
 						}

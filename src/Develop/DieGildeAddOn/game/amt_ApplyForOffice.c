@@ -45,7 +45,7 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 	}
 	info.body.office_kind = officeKind;
 	*(Blk4e7d40*) info.office_role_template_data =
-		*(Blk4e7d40*) ((char*) g_office_role_templates + amt_OfficeSlots[i].type * 0x18);
+		*(Blk4e7d40*) ((char*) amt_OfficeRoleTemplates + amt_OfficeSlots[i].type * 0x18);
 	info.body.office_slot_id = 0xff;
 	info.body.alternate_office_slot_id = 0xff;
 	if (info.office_role_template_data[4] != 0) {

@@ -1841,17 +1841,16 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLD.0x0060ed38"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "g_office_role_templates"
+name = "amt_OfficeRoleTemplates"
 kind = "DATA"
 type = "OFFICE_ROLE_TEMPLATE[40]"
 size = 960
 section = ".data"
 storage_kind = "object"
-link_symbol = "_g_office_role_templates"
+link_symbol = "_amt_OfficeRoleTemplates"
 note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "rename"
+updated_at = "2026-12-15T10:15:19+00:00"
 
 ["GOLD.0x0060ed38".verification]
 status = "EXACT"
@@ -14707,14 +14706,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10029bb8"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
-name = "g_office_role_templates"
+name = "amt_OfficeRoleTemplates"
 kind = "GLOBAL"
 type = "OFFICE_ROLE_TEMPLATE[40]"
 size = 960
 section = ".data"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T10:17:04+00:00"
+status = "EXACT"
 
 ["SERVER.0x10029bb8".verification]
 status = "EXACT"
@@ -30240,7 +30239,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0068da68"]
-name = "g_office_role_templates"
+name = "amt_OfficeRoleTemplates"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "DATA"
 type = "OFFICE_ROLE_TEMPLATE[40]"
@@ -30248,11 +30247,11 @@ size = 960
 section = ".data"
 storage_kind = "object"
 note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
-updated_by = "data"
-updated_at = "2026-11-30T05:43:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:15:19+00:00"
 
 ["GOLDDE.0x00637fe8"]
-name = "g_office_role_templates"
+name = "amt_OfficeRoleTemplates"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "DATA"
 type = "OFFICE_ROLE_TEMPLATE[40]"
@@ -30260,8 +30259,8 @@ size = 960
 section = ".data"
 storage_kind = "object"
 note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
-updated_by = "data"
-updated_at = "2026-11-30T05:43:40+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T10:15:19+00:00"
 
 ["GOLDTL.0x006abb08"]
 name = "gm_SpecialObjectOffers"
@@ -112997,26 +112996,26 @@ placement_method = "identical-image"
 measured_at = "2026-12-08T03:29:14+00:00"
 ["SERVERDE.0x10027ef8"]
 storage_kind = "object"
-link_symbol = "_g_office_role_templates"
+link_symbol = "_amt_OfficeRoleTemplates"
 type = "OFFICE_ROLE_TEMPLATE[40]"
-name = "g_office_role_templates"
+name = "amt_OfficeRoleTemplates"
 size = 960
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/aemter.c (obj:aemter.c.obj .data, _g_office_role_templates, 960 B). Referenced by 4 German reloc(s) (first 0x1000a781)."
-updated_by = "data"
-updated_at = "2026-12-05T06:26:52+00:00"
+note = "Owned by aemter.c.obj in .data, 960 bytes. Four German relocations, first at 0x1000a781."
+updated_by = "verify"
+updated_at = "2026-12-15T10:17:04+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10027ef8".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "e56e9a47ca62ee95f3b60e4db14f14cdfc0f2a4ec9fa7c611ab668031a2be32b"
-definition_hash = "dfd931e62f6e91e8b69faf55c10b2f57f4d5bdc4bb02722206a64b1c4ddf5421"
+status = "EXACT"
+input_hash = "5fd690a5c1b479c381301a3f1061dc350523c12da2d7d57db24809140eb6c21f"
+definition_hash = "5980b074f64d154f36788369b813d775896ed3ad3a374625d38ad23fc78cfbab"
 built_va = "0x10027ef8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T05:50:34+00:00"
+measured_at = "2026-12-15T10:17:04+00:00"
 ["SERVERDE.0x10028308"]
 storage_kind = "object"
 link_symbol = "_ahm_AvatarTable"

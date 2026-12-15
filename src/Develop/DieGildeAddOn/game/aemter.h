@@ -19,7 +19,7 @@ typedef struct OFFICE_SLOT {
 
 /* --- Office role template row (0x18 bytes, six dwords) ---
  *
- * The 24-byte copy payload fetched from the g_office_role_templates table
+ * The 24-byte copy payload fetched from the amt_OfficeRoleTemplates table
  * by aemter.c (whole-struct copy). The server command.c:1618 assignment
  * uses copy_12_dwords, a separate 0x30-byte copy at building+0x65;
  * this 0x18-byte office-role type names the two fields read here. */
@@ -33,7 +33,7 @@ typedef struct {
 	int f14;            /* +0x14  */
 } OFFICE_ROLE_TEMPLATE;
 
-extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
+extern OFFICE_ROLE_TEMPLATE amt_OfficeRoleTemplates[40];
 
 extern char* amt_OfficeNames[];
 

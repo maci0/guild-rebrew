@@ -518,7 +518,7 @@ impl = ""
 [specials.d3_UpdateObjectCameraTransform]
 impl = ""
 
-[specials.g_office_role_templates]
+[specials.amt_OfficeRoleTemplates]
 impl = ""
 
 [specials.g_office_float_table]

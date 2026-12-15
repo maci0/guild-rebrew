@@ -18,7 +18,7 @@ int amt_CalcTotalOfficeSalaries(void)
 	total = 0;
 	for (slot_index = 0; slot_index < 42; slot_index++) {
 		if (amt_OfficeSlots[slot_index].x4 != -1) {
-			total += (int) ((float) (g_office_role_templates[amt_OfficeSlots[slot_index].type].base_pay_units << 5) *
+			total += (int) ((float) (amt_OfficeRoleTemplates[amt_OfficeSlots[slot_index].type].base_pay_units << 5) *
 							pay_multiplier);
 		}
 	}

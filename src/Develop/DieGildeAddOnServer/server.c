@@ -2467,7 +2467,7 @@ int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_ou
 			found = 1;
 			*(Row24*) slot_out = ((Row24*) g_office_slots)[i];
 			*(Row24*) role_out =
-				*(Row24*) ((int (*)[6]) g_office_role_templates)[(unsigned char) ((Row24*) g_office_slots)[i].v[2]];
+				*(Row24*) ((int (*)[6]) amt_OfficeRoleTemplates)[(unsigned char) ((Row24*) g_office_slots)[i].v[2]];
 			break;
 		}
 	}
@@ -2502,7 +2502,7 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 			found = 1;
 			*(Row24*) slot_out = ((Row24*) g_office_slots)[i];
 			*(Row24*) role_out =
-				*(Row24*) ((int (*)[6]) g_office_role_templates)[(unsigned char) ((Row24*) g_office_slots)[i].v[2]];
+				*(Row24*) ((int (*)[6]) amt_OfficeRoleTemplates)[(unsigned char) ((Row24*) g_office_slots)[i].v[2]];
 			break;
 		}
 	}
@@ -2530,26 +2530,26 @@ int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 		return 0;
 	}
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	if ((((int (*)[6]) g_office_role_templates)[entity[0x167]][2] & 0xff) + 1 <
-		(((int (*)[6]) g_office_role_templates)[role][2] & 0xff)) {
+	if ((((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x167]][2] & 0xff) + 1 <
+		(((int (*)[6]) amt_OfficeRoleTemplates)[role][2] & 0xff)) {
 		return 0;
 	}
-	if ((((int (*)[6]) g_office_role_templates)[entity[0x166]][2] & 0xff) >=
-		(((int (*)[6]) g_office_role_templates)[role][2] & 0xff)) {
+	if ((((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x166]][2] & 0xff) >=
+		(((int (*)[6]) amt_OfficeRoleTemplates)[role][2] & 0xff)) {
 		return 0;
 	}
 #else
-	if (((unsigned char*) ((int (*)[6]) g_office_role_templates)[entity[0x167]])[8] + 1 <
-		((unsigned char*) ((int (*)[6]) g_office_role_templates)[role])[8]) {
+	if (((unsigned char*) ((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x167]])[8] + 1 <
+		((unsigned char*) ((int (*)[6]) amt_OfficeRoleTemplates)[role])[8]) {
 		return 0;
 	}
-	if (((unsigned char*) ((int (*)[6]) g_office_role_templates)[entity[0x166]])[8] >=
-		((unsigned char*) ((int (*)[6]) g_office_role_templates)[role])[8]) {
+	if (((unsigned char*) ((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x166]])[8] >=
+		((unsigned char*) ((int (*)[6]) amt_OfficeRoleTemplates)[role])[8]) {
 		return 0;
 	}
 #endif
-	*out = g_office_float_table[((int (*)[6]) g_office_role_templates)[entity[0x166]][1]]
-							   [((int (*)[6]) g_office_role_templates)[role][1]];
+	*out = g_office_float_table[((int (*)[6]) amt_OfficeRoleTemplates)[entity[0x166]][1]]
+							   [((int (*)[6]) amt_OfficeRoleTemplates)[role][1]];
 	return 1;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
