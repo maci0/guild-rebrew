@@ -40282,3 +40282,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Name twenty locals and parameters from action dispatch, workday bounds, and office favor calculations. Keep the privilege callback signature and convert its arguments to the dispatcher pointer types. Both English clients link, both server DLLs match their references, and all 14,083 client measurements are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
 
 - 2026-12-15. Call the public D3DXMatrixTranspose entry from planting code after 0057ffce3. The pinned archive supplies the public entry and the native dispatch body. Both client measurements for planting remain unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
+
+- 2026-12-15. Remove the Gold comparison stub superseded by the DirectDraw callback in c8e381b5a. The Gold link map selects dd_Dd_vesa.c.obj as the sole callback provider. Both English clients link and both server DLLs match their references. Strict lint, 280 tests, and the checkpoint show no new findings.

@@ -5491,11 +5491,6 @@ void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {
 }
 
-int __stdcall dd_EnumDevicesCallback(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-	return 0;
-}
-
 int __cdecl ecmd_Dummy(void)
 {
 	return 0;
