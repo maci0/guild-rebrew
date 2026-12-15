@@ -2592,20 +2592,25 @@ int cm_ChkSellObjekt(char* cmd)
 
 int cm_ChkChangeAttribute(int cmd, char* result)
 {
-	char* t_a;
-	char* t_b;
-	char* t_d;
-	unsigned int i;
+	char* existing_record;
+	char* dynamic_record;
+	char* static_record;
+	unsigned int descriptor_index;
 	char* field_descriptor_cursor;
-	char* base;
-	int addr;
-	int kind;
-	int n;
-	char* rec;
-	int entity_id;
+	char* target_record;
+	int field_address;
+	int value_width;
+	int value_count;
+	char* partner_entity_record;
+	int partner_entity_id;
 
 	*(int*) (cmd + 0x10) = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
-	if (!gm_ResolveEntityById((void**) &t_b, (void**) &t_a, (void**) &t_d, *(int*) (cmd + 0x10))) {
+	if (!gm_ResolveEntityById(
+			(void**) &dynamic_record,
+			(void**) &existing_record,
+			(void**) &static_record,
+			*(int*) (cmd + 0x10)
+		)) {
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x243d,
@@ -2614,25 +2619,25 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 		);
 		return 1;
 	}
-	if (t_b) {
-		base = t_b;
+	if (dynamic_record) {
+		target_record = dynamic_record;
 	}
-	else if (t_a) {
-		base = t_a;
+	else if (existing_record) {
+		target_record = existing_record;
 	}
 	else {
-		base = t_d;
+		target_record = static_record;
 	}
 	field_descriptor_cursor = (char*) cmd + 0x15;
-	for (i = 0; i < *(unsigned char*) (cmd + 0x14); i++) {
-		kind = *(signed char*) field_descriptor_cursor;
+	for (descriptor_index = 0; descriptor_index < *(unsigned char*) (cmd + 0x14); descriptor_index++) {
+		value_width = *(signed char*) field_descriptor_cursor;
 		field_descriptor_cursor++;
-		n = *(signed char*) field_descriptor_cursor;
+		value_count = *(signed char*) field_descriptor_cursor;
 		field_descriptor_cursor++;
-		addr = *(unsigned short*) field_descriptor_cursor + (int) base;
+		field_address = *(unsigned short*) field_descriptor_cursor + (int) target_record;
 		field_descriptor_cursor += 2;
-		if (t_d != 0) {
-			if (addr == (int) t_d + 4) {
+		if (static_record != 0) {
+			if (field_address == (int) static_record + 4) {
 				LogMessageInternal(
 					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 					0x2479,
@@ -2641,10 +2646,10 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 				);
 				return 1;
 			}
-			if (addr == (int) t_d + 0x5c) {
-				entity_id = *(int*) field_descriptor_cursor + *(int*) (t_d + 0x5c);
-				rec = (char*) gm_LookupEntityRecordById(entity_id);
-				if (rec == 0) {
+			if (field_address == (int) static_record + 0x5c) {
+				partner_entity_id = *(int*) field_descriptor_cursor + *(int*) (static_record + 0x5c);
+				partner_entity_record = (char*) gm_LookupEntityRecordById(partner_entity_id);
+				if (partner_entity_record == 0) {
 					LogMessageInternal(
 						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 						0x249b,
@@ -2653,7 +2658,8 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 					);
 					return 1;
 				}
-				if (*(int*) (rec + 0x5c) != -1 && *(int*) (rec + 0x5c) != *(int*) (t_d + 4)) {
+				if (*(int*) (partner_entity_record + 0x5c) != -1 &&
+					*(int*) (partner_entity_record + 0x5c) != *(int*) (static_record + 4)) {
 					LogMessageInternal(
 						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 						0x24a5,
@@ -2664,20 +2670,20 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 				}
 			}
 		}
-		switch (kind) {
+		switch (value_width) {
 		case 1:
-			if ((unsigned) n > 0) {
-				field_descriptor_cursor += n;
+			if ((unsigned) value_count > 0) {
+				field_descriptor_cursor += value_count;
 			}
 			break;
 		case 2:
-			if ((unsigned) n > 0) {
-				field_descriptor_cursor += 2 * n;
+			if ((unsigned) value_count > 0) {
+				field_descriptor_cursor += 2 * value_count;
 			}
 			break;
 		case 4:
-			if ((unsigned) n > 0) {
-				field_descriptor_cursor += 4 * n;
+			if ((unsigned) value_count > 0) {
+				field_descriptor_cursor += 4 * value_count;
 			}
 			break;
 		}

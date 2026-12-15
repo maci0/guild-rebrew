@@ -1,45 +1,45 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef struct CM_TRANSFER_CURRENCY_CMD {
-	char pad0[0x10];
-	int h10;
-	int h14;
-	int f18;
-	unsigned char idx1c;
-	int f1d;
+	char packet_header[0x10];
+	int destination_entity_id;
+	int source_entity_id;
+	int next_entity_id;
+	unsigned char slot_kind;
+	int amount;
 } CM_TRANSFER_CURRENCY_CMD;
 #pragma pack(pop)
 
-int cm_ResolveSpecialEntityId(CM_TRANSFER_CURRENCY_CMD* obj, int h);
-void gm_SubObjectNoKill(int h, unsigned int w, int v);
-void gm_AddObjekt(int h, unsigned int w, int v);
+int cm_ResolveSpecialEntityId(CM_TRANSFER_CURRENCY_CMD* packet, int entity_id);
+void gm_SubObjectNoKill(int entity_id, unsigned int object_type, int amount);
+void gm_AddObjekt(int entity_id, unsigned int object_type, int amount);
 
 /* ADDRESS: GOLDTL 0x004c7bb0 */
 /* ADDRESS: GOLDDE 0x004b5390 */
-int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* obj, char* out)
+int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* packet, char* result)
 {
-	int h;
-	unsigned int w;
+	int entity_id;
+	unsigned int object_type;
 
 	if (*&nt_ClientSocket != -1) {
-		gm_NextEntityId = obj->f18;
+		gm_NextEntityId = packet->next_entity_id;
 	}
-	h = obj->h14;
-	if (h != -1) {
-		h = cm_ResolveSpecialEntityId(obj, h);
-		obj->h14 = h;
-		w = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) obj->idx1c * 0x2f4);
-		gm_SubObjectNoKill(h, w, obj->f1d);
+	entity_id = packet->source_entity_id;
+	if (entity_id != -1) {
+		entity_id = cm_ResolveSpecialEntityId(packet, entity_id);
+		packet->source_entity_id = entity_id;
+		object_type = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) packet->slot_kind * 0x2f4);
+		gm_SubObjectNoKill(entity_id, object_type, packet->amount);
 	}
-	h = obj->h10;
-	if (h != -1) {
-		h = cm_ResolveSpecialEntityId(obj, h);
-		obj->h10 = h;
-		w = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) obj->idx1c * 0x2f4);
-		gm_AddObjekt(h, w, obj->f1d);
+	entity_id = packet->destination_entity_id;
+	if (entity_id != -1) {
+		entity_id = cm_ResolveSpecialEntityId(packet, entity_id);
+		packet->destination_entity_id = entity_id;
+		object_type = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) packet->slot_kind * 0x2f4);
+		gm_AddObjekt(entity_id, object_type, packet->amount);
 	}
-	if (out != 0) {
-		*out = 1;
+	if (result != 0) {
+		*result = 1;
 	}
 	return 0;
 }

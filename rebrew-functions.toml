@@ -41313,34 +41313,36 @@ kind = "LIBRARY"
 name = "unzReadCurrentFile"
 ["GOLD.0x00468610"]
 size = 31
-updated_by = "rehome"
-updated_at = "2026-12-15T07:05:28+00:00"
-file = "src/Develop/Units/vfs/unz_GetCurrentFilePosition.c"
-symbol = "_unz_GetCurrentFilePosition"
+updated_by = "test"
+updated_at = "2026-12-15T07:14:29+00:00"
+file = "references/minizip/unzip.c"
+symbol = "_unztell"
 kind = "LIBRARY"
-name = "unz_GetCurrentFilePosition"
+name = "unztell"
+status = "EXACT"
+similarity = 100.0
 
 ["GOLD.0x00468610".verification]
-source_hash = "9222e8bc0efcf564e1f1d409adaa521387a35e012fd01a2fd93cc7da9a414b9a"
+source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
 reference_hash = "b3aa688a614c08bd49db6719cc415949018c528c054219dda20a6c2a1382f620"
 reference_size = "31"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+headers_hash = "091cd369c9b270a051efaf283cff4a7881c772cb02292755ec691df2410291a8"
+compiler_hash = "9f1d0ee4870dd71619b7b8631d94b6cb94d76b663a454d1bfffc5d26d50f6a69"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x468610"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "7f7b2986f391b02cda117ac8b4f871290dd4dd9b7e52355a9cf3781748d10d70"
+input_hash = "66859d27a062d9c34318efb1522dd39e0a7d0fc08d1807ada6c32d5b8d2abe29"
 aligned_pairs = 12
 target_instructions = 12
 candidate_instructions = 12
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-08T17:53:20+00:00"
+writer = "test"
+measured_at = "2026-12-15T07:14:29+00:00"
 
 [["GOLD.0x00468610".status_history]]
 old_status = "EXACT"
@@ -41389,6 +41391,7 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 
 
+
 [["GOLD.0x00468610".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x468610 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_00468610.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -41420,6 +41423,7 @@ file = "src/Develop/Unassigned/GOLD.fcn_00468610.c"
 name = "fcn_00468610"
 symbol = "_fcn_00468610"
 kind = "FUNCTION"
+
 
 
 [["GOLD.0x00468610".binding_history]]
@@ -41461,6 +41465,7 @@ measured_at = "2026-12-08T17:53:20+00:00"
 
 ["GOLD.0x00468610".binding_history.replacement]
 
+
 [["GOLD.0x00468610".binding_history]]
 action = "rebind"
 reason = "Compiled library source src/Develop/Units/vfs/unz_GetCurrentFilePosition.c provides _unz_GetCurrentFilePosition."
@@ -41497,6 +41502,47 @@ file = "src/Develop/Units/vfs/unz_GetCurrentFilePosition.c"
 symbol = "_unz_GetCurrentFilePosition"
 kind = "LIBRARY"
 name = "unz_GetCurrentFilePosition"
+
+[["GOLD.0x00468610".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/minizip/unzip.c provides _unztell."
+changed_at = "2026-12-15T07:14:19.079765+00:00"
+counterpart_va = 0
+
+["GOLD.0x00468610".binding_history.previous]
+size = 31
+file = "src/Develop/Units/vfs/unz_GetCurrentFilePosition.c"
+symbol = "_unz_GetCurrentFilePosition"
+kind = "LIBRARY"
+name = "unz_GetCurrentFilePosition"
+
+["GOLD.0x00468610".binding_history.previous.verification]
+source_hash = "9222e8bc0efcf564e1f1d409adaa521387a35e012fd01a2fd93cc7da9a414b9a"
+reference_hash = "b3aa688a614c08bd49db6719cc415949018c528c054219dda20a6c2a1382f620"
+reference_size = "31"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x468610"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "7f7b2986f391b02cda117ac8b4f871290dd4dd9b7e52355a9cf3781748d10d70"
+aligned_pairs = 12
+target_instructions = 12
+candidate_instructions = 12
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-12-08T17:53:20+00:00"
+
+["GOLD.0x00468610".binding_history.replacement]
+file = "references/minizip/unzip.c"
+symbol = "_unztell"
+kind = "LIBRARY"
+name = "unztell"
 ["GOLD.0x00468630"]
 size = 129
 updated_by = "test"
@@ -41693,34 +41739,36 @@ kind = "LIBRARY"
 name = "unzGetFilePos"
 ["GOLD.0x00468700"]
 size = 82
-updated_by = "rehome"
-updated_at = "2026-12-15T07:08:04+00:00"
-file = "src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c"
-symbol = "_unz_ReadCurrentFileMetadata"
+updated_by = "test"
+updated_at = "2026-12-15T07:14:35+00:00"
+file = "references/minizip/unzip.c"
+symbol = "_unzGoToFilePos"
 kind = "LIBRARY"
-name = "unz_ReadCurrentFileMetadata"
+name = "unzGoToFilePos"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00468700".verification]
-source_hash = "63f88414330ea777de3724dbaf72dc0bf9e9de68e9b249716adb411dfcfcacd8"
+source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
 reference_hash = "7864ad34061c46fc7efe10367da6eac4fdc832bb5c159e7c033d24cb6f6530e1"
 reference_size = "82"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+headers_hash = "091cd369c9b270a051efaf283cff4a7881c772cb02292755ec691df2410291a8"
+compiler_hash = "9f1d0ee4870dd71619b7b8631d94b6cb94d76b663a454d1bfffc5d26d50f6a69"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x468700"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "7aca5601e6a3ca7c9e245c4e89413d36c1a285cb754a1c9f60e7ca8bc051b26c"
+input_hash = "9187a3e64e698a644c458b78736ae5d5fbd4381e4af364bd0618b2d471b052c0"
 aligned_pairs = 35
 target_instructions = 35
 candidate_instructions = 35
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:53:20+00:00"
+writer = "test"
+measured_at = "2026-12-15T07:14:35+00:00"
 
 [["GOLD.0x00468700".binding_history]]
 action = "retire"
@@ -41757,6 +41805,7 @@ measured_at = "2026-10-22T08:35:54+00:00"
 
 
 
+
 [["GOLD.0x00468700".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x468700 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_00468700.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -41788,6 +41837,7 @@ file = "src/Develop/Unassigned/GOLD.fcn_00468700.c"
 name = "fcn_00468700"
 symbol = "_fcn_00468700"
 kind = "FUNCTION"
+
 
 
 [["GOLD.0x00468700".binding_history]]
@@ -41829,6 +41879,7 @@ measured_at = "2026-12-08T17:53:20+00:00"
 
 ["GOLD.0x00468700".binding_history.replacement]
 
+
 [["GOLD.0x00468700".binding_history]]
 action = "rebind"
 reason = "Compiled library source src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c provides _unz_ReadCurrentFileMetadata."
@@ -41865,6 +41916,47 @@ file = "src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c"
 symbol = "_unz_ReadCurrentFileMetadata"
 kind = "LIBRARY"
 name = "unz_ReadCurrentFileMetadata"
+
+[["GOLD.0x00468700".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/minizip/unzip.c provides _unzGoToFilePos."
+changed_at = "2026-12-15T07:14:14.381414+00:00"
+counterpart_va = 0
+
+["GOLD.0x00468700".binding_history.previous]
+size = 82
+file = "src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c"
+symbol = "_unz_ReadCurrentFileMetadata"
+kind = "LIBRARY"
+name = "unz_ReadCurrentFileMetadata"
+
+["GOLD.0x00468700".binding_history.previous.verification]
+source_hash = "63f88414330ea777de3724dbaf72dc0bf9e9de68e9b249716adb411dfcfcacd8"
+reference_hash = "7864ad34061c46fc7efe10367da6eac4fdc832bb5c159e7c033d24cb6f6530e1"
+reference_size = "82"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x468700"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "7aca5601e6a3ca7c9e245c4e89413d36c1a285cb754a1c9f60e7ca8bc051b26c"
+aligned_pairs = 35
+target_instructions = 35
+candidate_instructions = 35
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:53:20+00:00"
+
+["GOLD.0x00468700".binding_history.replacement]
+file = "references/minizip/unzip.c"
+symbol = "_unzGoToFilePos"
+kind = "LIBRARY"
+name = "unzGoToFilePos"
 ["GOLD.0x00468760"]
 size = 19
 updated_by = "verify"
