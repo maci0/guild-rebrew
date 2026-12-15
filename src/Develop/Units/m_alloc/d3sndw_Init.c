@@ -1,10 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <math.h>
 
 extern unsigned short d3sndw_SlotCount;
 extern char str_d3sndw_Init[];
-void* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x00417ec0 */
 /* ADDRESS: GOLDTL 0x00419480 */

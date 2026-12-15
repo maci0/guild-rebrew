@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-extern float flt_1_0;
 int hp_FindProdSetting(int);
 
 

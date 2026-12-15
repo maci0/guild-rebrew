@@ -65,6 +65,7 @@ typedef struct FLOOR_OBJ {
 } FLOOR_OBJ;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 int ReportClientMessage(char*);
 char* vfs_ReadCString(char*, char*);
 int vfs_ReadByte(char*, char*);
@@ -73,8 +74,6 @@ int vfs_ReadDword(char*, float*);
 int ReadVfsFourDwords(char*, void*);
 int vfs_ReadVec3(char*, void*);
 int bio_rd_array_quick(char*, int, int*);
-void* m_alloc(int, char*);
-void m_FreeTracked(void*);
 int d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
 int d3_LoadTextureSurfaceTl(int);
 char* d3_LoadFloorPatch(char*);
