@@ -5,21 +5,21 @@
 int sb_CountFlaggedVoices(void)
 {
 	int count;
-	int i;
-	int base;
-	SOUND_VOICE* voiceRecord;
+	int remaining_voices;
+	int voice_table_address;
+	SOUND_VOICE* voice_cursor;
 
 	count = 0;
-	base = *(int*) &sb_Voices;
-	if (base != 0) {
-		i = sb_VoiceCount;
-		if (i > 0) {
-			voiceRecord = (SOUND_VOICE*) base;
-			for (; i != 0; i--) {
-				if (voiceRecord->playback_flags & 0x10) {
+	voice_table_address = *(int*) &sb_Voices;
+	if (voice_table_address != 0) {
+		remaining_voices = sb_VoiceCount;
+		if (remaining_voices > 0) {
+			voice_cursor = (SOUND_VOICE*) voice_table_address;
+			for (; remaining_voices != 0; remaining_voices--) {
+				if (voice_cursor->playback_flags & 0x10) {
 					count++;
 				}
-				voiceRecord++;
+				voice_cursor++;
 			}
 		}
 	}

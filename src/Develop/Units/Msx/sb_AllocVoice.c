@@ -5,7 +5,7 @@ typedef SOUND_VOICE Voice;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-void msx_InitSample(int h);
+void msx_InitSample(int sample_handle);
 
 /* ADDRESS: GOLDDE 0x0041f830 */
 /* ADDRESS: GOLD 0x00426540 */
@@ -13,26 +13,26 @@ void msx_InitSample(int h);
 Voice* sb_AllocVoice(void)
 {
 	Voice* oldest_available_voice;
-	int i;
+	int voice_index;
 
 	oldest_available_voice = 0;
 	if (sb_WaveDriver == 0) {
 		return &sb_DummyVoice;
 	}
 	if (((Voice*) sb_Voices) != 0) {
-		for (i = 0; i < sb_VoiceCount; i++) {
-			if (msx_GetSampleStatus(((Voice*) sb_Voices)[i].sample_handle) != 4 &&
-				(((Voice*) sb_Voices)[i].playback_flags & 0x10) == 0) {
-				oldest_available_voice = &((Voice*) sb_Voices)[i++];
+		for (voice_index = 0; voice_index < sb_VoiceCount; voice_index++) {
+			if (msx_GetSampleStatus(((Voice*) sb_Voices)[voice_index].sample_handle) != 4 &&
+				(((Voice*) sb_Voices)[voice_index].playback_flags & 0x10) == 0) {
+				oldest_available_voice = &((Voice*) sb_Voices)[voice_index++];
 				break;
 			}
 		}
 		if (oldest_available_voice != 0) {
-			for (; i < sb_VoiceCount; i++) {
-				if (((Voice*) sb_Voices)[i].last_start_tick < oldest_available_voice->last_start_tick &&
-					msx_GetSampleStatus(((Voice*) sb_Voices)[i].sample_handle) != 4 &&
-					(((Voice*) sb_Voices)[i].playback_flags & 0x10) == 0) {
-					oldest_available_voice = &((Voice*) sb_Voices)[i];
+			for (; voice_index < sb_VoiceCount; voice_index++) {
+				if (((Voice*) sb_Voices)[voice_index].last_start_tick < oldest_available_voice->last_start_tick &&
+					msx_GetSampleStatus(((Voice*) sb_Voices)[voice_index].sample_handle) != 4 &&
+					(((Voice*) sb_Voices)[voice_index].playback_flags & 0x10) == 0) {
+					oldest_available_voice = &((Voice*) sb_Voices)[voice_index];
 				}
 			}
 			msx_InitSample(oldest_available_voice->sample_handle);

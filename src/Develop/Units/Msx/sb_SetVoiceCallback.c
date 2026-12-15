@@ -1,10 +1,10 @@
 #include "Develop/Units/Msx/msx.h"
 /* ADDRESS: GOLDTL 0x00423590 */
-void sb_SetVoiceCallback(int voice, int callback)
+void sb_SetVoiceCallback(int voice_address, int callback_address)
 {
-	SOUND_VOICE* voiceState;
-	if (sb_WaveDriver != 0 && voice != 0) {
-		voiceState = (SOUND_VOICE*) voice;
-		voiceState->callback = (void (*)(void*)) callback;
+	SOUND_VOICE* voice_state;
+	if (sb_WaveDriver != 0 && voice_address != 0) {
+		voice_state = (SOUND_VOICE*) voice_address;
+		voice_state->callback = (void (*)(void*)) callback_address;
 	}
 }

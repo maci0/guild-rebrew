@@ -6,36 +6,36 @@
 typedef SOUND_VOICE Voice;
 
 Voice* sb_AllocVoice(void);
-char* sb_FindSampleByName(int a, int b);
-void msx_SetSampleVolume(int h, int v);
-void msx_SetSamplePan(int h, int v);
-void msx_SetSampleLoopCount(int h, int v);
+char* sb_FindSampleByName(int bank_address, int sample_name_address);
+void msx_SetSampleVolume(int sample_handle, int value);
+void msx_SetSamplePan(int sample_handle, int value);
+void msx_SetSampleLoopCount(int sample_handle, int value);
 
 /* ADDRESS: GOLDDE 0x0041f320 */
 /* ADDRESS: GOLD 0x00426030 */
 /* ADDRESS: GOLDTL 0x00422460 */
-Voice* sb_PrepareVoice(int bank, int name)
+Voice* sb_PrepareVoice(int bank_address, int sample_name_address)
 {
-	Voice* v;
+	Voice* voice;
 
 	if (sb_WaveDriver != 0) {
-		v = sb_AllocVoice();
-		if (v != 0) {
-			v->sample = sb_FindSampleByName(bank, name);
-			if (v->sample != 0) {
-				v->callback = 0;
-				v->loop_count = 1;
-				v->pan = abs(0x7f) / 2;
-				v->vol = 0x7f;
-				msx_SetSampleVolume(v->sample_handle, 0x7f);
-				msx_SetSamplePan(v->sample_handle, v->pan);
-				msx_SetSampleLoopCount(v->sample_handle, v->loop_count);
+		voice = sb_AllocVoice();
+		if (voice != 0) {
+			voice->sample = sb_FindSampleByName(bank_address, sample_name_address);
+			if (voice->sample != 0) {
+				voice->callback = 0;
+				voice->loop_count = 1;
+				voice->pan = abs(0x7f) / 2;
+				voice->vol = 0x7f;
+				msx_SetSampleVolume(voice->sample_handle, 0x7f);
+				msx_SetSamplePan(voice->sample_handle, voice->pan);
+				msx_SetSampleLoopCount(voice->sample_handle, voice->loop_count);
 			}
 			else {
-				v = 0;
+				voice = 0;
 			}
 		}
-		return v;
+		return voice;
 	}
 	return &sb_DummyVoice;
 }
