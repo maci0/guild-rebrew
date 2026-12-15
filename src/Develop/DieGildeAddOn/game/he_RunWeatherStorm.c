@@ -1,6 +1,6 @@
 /* SIZE 0x188 */
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 typedef Tabs_7e43a8 Tabs;
 
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
@@ -20,11 +20,11 @@ void he_RunWeatherStorm(char* p)
 
 	switch (((HE_ACTION_RECORD*) p)->f_70) {
 	case 0:
-		for (i = ((*(int*)&gm_GameTimeHour) & 0xffff) + 1; i < ((*(int*)&gm_GameTimeHour) & 0xffff) + 4; i++) {
-			gm_HourlyWeatherSlots.a[i] = 1000;
-			gm_HourlyWeatherSlots.b[i] = 3;
+		for (i = ((*(int*) &gm_GameTimeHour) & 0xffff) + 1; i < ((*(int*) &gm_GameTimeHour) & 0xffff) + 4; i++) {
+			gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] = 1000;
+			gm_HourlyWeatherSlots.weather_variant_by_hour[i] = 3;
 		}
-		((HE_ACTION_RECORD*) p)->f_56.s16 = ((*(int*)&gm_GameTimeHour) + 2);
+		((HE_ACTION_RECORD*) p)->f_56.s16 = ((*(int*) &gm_GameTimeHour) + 2);
 		((HE_ACTION_RECORD*) p)->f_58 = 0;
 		((HE_ACTION_RECORD*) p)->f_70 += 1;
 		return;

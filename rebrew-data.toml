@@ -129588,3 +129588,6152 @@ kind = "GLOBAL"
 note = "mss32.dll _AIL_waveOutOpen@16; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
 updated_by = "data"
 updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLD.0x005eb000"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegOpenKeyExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegOpenKeyExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb004"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegCreateKeyExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegCreateKeyExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb008"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegCloseKey"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegCloseKey; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb00c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegQueryValueExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegQueryValueExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb018"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DirectDrawEnumerateExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "DDRAW.dll import DirectDrawEnumerateExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb01c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DirectDrawCreate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "DDRAW.dll import DirectDrawCreate; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb024"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DirectInputCreateA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "DINPUT.dll import DirectInputCreateA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb02c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import DeleteObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb030"]
+storage_kind = "import"
+type = "void *"
+name = "imp_BitBlt"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import BitBlt; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb034"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SelectObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SelectObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb038"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import DeleteDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb03c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateCompatibleDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateCompatibleDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb040"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStockObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import GetStockObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb044"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateDIBSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateDIBSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb04c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeConsole"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeConsole; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb050"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MultiByteToWideChar"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import MultiByteToWideChar; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb058"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteCriticalSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import DeleteCriticalSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb05c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AllocConsole"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import AllocConsole; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb068"]
+storage_kind = "import"
+type = "void *"
+name = "imp_QueryPerformanceCounter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import QueryPerformanceCounter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb06c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateThread"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateThread; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb070"]
+storage_kind = "import"
+type = "void *"
+name = "imp_QueryPerformanceFrequency"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import QueryPerformanceFrequency; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb074"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InitializeCriticalSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InitializeCriticalSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb078"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetUnhandledExceptionFilter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetUnhandledExceptionFilter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb07c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTimeFormatA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTimeFormatA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb080"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FileTimeToSystemTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FileTimeToSystemTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb084"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FileTimeToLocalFileTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FileTimeToLocalFileTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb088"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindFirstFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindFirstFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb08c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetModuleFileNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetModuleFileNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb090"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStdHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStdHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb094"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WritePrivateProfileStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WritePrivateProfileStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb098"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateMutexA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateMutexA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb09c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateDirectoryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateDirectoryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetPrivateProfileIntA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetPrivateProfileIntA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetProcAddress"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetProcAddress; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetVersionExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetVersionExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualQuery"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualQuery; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReadProcessMemory"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ReadProcessMemory; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnhandledExceptionFilter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import UnhandledExceptionFilter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_OutputDebugStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import OutputDebugStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WriteConsoleA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WriteConsoleA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadLibraryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LoadLibraryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeLibrary"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeLibrary; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CloseHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CloseHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLastError"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLastError; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FormatMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FormatMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReadFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ReadFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WriteFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WriteFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetFilePointer"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetFilePointer; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetPrivateProfileStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetPrivateProfileStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDateFormatA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetDateFormatA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTickCount"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTickCount; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb0fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindClose"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindClose; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb100"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindNextFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindNextFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb104"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTimeZoneInformation"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTimeZoneInformation; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb108"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDriveTypeA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetDriveTypeA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb10c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFullPathNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFullPathNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb110"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapReAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapReAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb114"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLocalTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLocalTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb118"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStartupInfoA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStartupInfoA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb11c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCommandLineA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCommandLineA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb120"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetModuleHandleA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetModuleHandleA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb124"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetHandleCount"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetHandleCount; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb128"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFileType"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFileType; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb12c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetVersion"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetVersion; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb130"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetSystemTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetSystemTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb134"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb138"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentDirectoryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentDirectoryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb13c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetEnvironmentVariableA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetEnvironmentVariableA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb140"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapCreate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapCreate; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb144"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStringTypeW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStringTypeW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb148"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WideCharToMultiByte"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WideCharToMultiByte; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb14c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStringTypeA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStringTypeA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb150"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LCMapStringW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LCMapStringW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb154"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FlushFileBuffers"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FlushFileBuffers; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb158"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LCMapStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LCMapStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb15c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeEnvironmentStringsA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeEnvironmentStringsA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb160"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeEnvironmentStringsW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeEnvironmentStringsW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb164"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RaiseException"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import RaiseException; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb168"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentStringsW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentStringsW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb16c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RtlUnwind"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import RtlUnwind; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb170"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentStrings"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentStrings; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb174"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetStdHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetStdHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb178"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCPInfo"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCPInfo; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb17c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapSize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapSize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb180"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetOEMCP"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetOEMCP; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb184"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetEndOfFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetEndOfFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb188"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetACP"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetACP; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb18c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CompareStringW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CompareStringW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb190"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb194"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CompareStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CompareStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb198"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TerminateProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TerminateProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb19c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ExitProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ExitProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LocalFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LocalFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapDestroy"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapDestroy; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentVariableA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentVariableA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ScreenToClient"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ScreenToClient; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EnableWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import EnableWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_BringWindowToTop"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import BringWindowToTop; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCursorPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetCursorPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EndDialog"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import EndDialog; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ShowCursor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ShowCursor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ClientToScreen"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ClientToScreen; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetCursorPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetCursorPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_wsprintfA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import wsprintfA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetDlgItemTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetDlgItemTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowLongA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowLongA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetWindowLongA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetWindowLongA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PostMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PostMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDlgItem"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetDlgItem; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReleaseDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ReleaseDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SendMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SendMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DialogBoxParamA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DialogBoxParamA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb1fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_OffsetRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import OffsetRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb200"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetFocus"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetFocus; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb204"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadIconA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import LoadIconA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb208"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegisterClassA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import RegisterClassA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb210"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MoveWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MoveWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb214"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AdjustWindowRectEx"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import AdjustWindowRectEx; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb218"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnregisterClassA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import UnregisterClassA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb21c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PostQuitMessage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PostQuitMessage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb220"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ValidateRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ValidateRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb224"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DispatchMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DispatchMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb228"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PeekMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PeekMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb22c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UpdateWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import UpdateWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb230"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VkKeyScanA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import VkKeyScanA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb234"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MapVirtualKeyA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MapVirtualKeyA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb238"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetClientRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetClientRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb23c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb240"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetSystemMetrics"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetSystemMetrics; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb244"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadCursorA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import LoadCursorA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb248"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegisterClassExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import RegisterClassExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb24c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DefWindowProcA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DefWindowProcA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb250"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateWindowExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import CreateWindowExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb254"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import IsWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb258"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetWindowTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetWindowTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb25c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DestroyWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DestroyWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb260"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MessageBoxA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MessageBoxA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb264"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TranslateMessage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import TranslateMessage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb268"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb26c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ShowWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ShowWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb274"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeEndPeriod"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeEndPeriod; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb288"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeKillEvent"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeKillEvent; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb290"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_9"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 9; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb294"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_8"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 8; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb298"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_2"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 2; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb29c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_23"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 23; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_115"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 115; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_21"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 21; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_12"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 12; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_10"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 10; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_17"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 17; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_52"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 52; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_18"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 18; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_7"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 7; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_11"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 11; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_4"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 4; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb2e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_19"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 19; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb368"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoCreateInstance"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoCreateInstance; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb36c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoUninitialize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoUninitialize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLD.0x005eb370"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoInitialize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoInitialize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:24:49+00:00"
+
+["GOLDTL.0x00662000"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegOpenKeyA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegOpenKeyA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662004"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegQueryValueExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegQueryValueExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066200c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegOpenKeyExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegOpenKeyExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662010"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegCloseKey"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegCloseKey; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662014"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegCreateKeyExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegCreateKeyExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066201c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DirectDrawCreateEx"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "DDRAW.dll import DirectDrawCreateEx; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662024"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DirectInput8Create"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "DINPUT8.dll import DirectInput8Create; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066202c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateCompatibleDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateCompatibleDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662030"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetBkMode"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SetBkMode; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662034"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetBkColor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SetBkColor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662038"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateDIBSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateDIBSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066203c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStockObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import GetStockObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662040"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import DeleteObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662044"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFontIndirectA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateFontIndirectA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662048"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetObjectA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import GetObjectA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066204c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SelectObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SelectObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662050"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetTextColor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SetTextColor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662054"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import DeleteDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066205c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStdHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStdHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662060"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeConsole"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeConsole; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662064"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MultiByteToWideChar"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import MultiByteToWideChar; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066206c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteCriticalSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import DeleteCriticalSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662078"]
+storage_kind = "import"
+type = "void *"
+name = "imp_QueryPerformanceCounter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import QueryPerformanceCounter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066207c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateThread"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateThread; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662080"]
+storage_kind = "import"
+type = "void *"
+name = "imp_QueryPerformanceFrequency"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import QueryPerformanceFrequency; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662084"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InitializeCriticalSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InitializeCriticalSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662088"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetUnhandledExceptionFilter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetUnhandledExceptionFilter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066208c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AllocConsole"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import AllocConsole; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662090"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FileTimeToSystemTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FileTimeToSystemTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662094"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FileTimeToLocalFileTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FileTimeToLocalFileTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662098"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindFirstFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindFirstFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066209c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetPrivateProfileStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetPrivateProfileStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTickCount"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTickCount; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WritePrivateProfileStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WritePrivateProfileStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateMutexA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateMutexA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateDirectoryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateDirectoryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetPrivateProfileIntA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetPrivateProfileIntA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetProcAddress"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetProcAddress; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetVersionExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetVersionExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReadFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ReadFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetModuleFileNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetModuleFileNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetFilePointer"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetFilePointer; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindClose"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindClose; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindNextFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindNextFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTimeFormatA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTimeFormatA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapSize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapSize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentStringsW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentStringsW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeLibrary"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeLibrary; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CloseHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CloseHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLastError"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLastError; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FormatMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FormatMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WideCharToMultiByte"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WideCharToMultiByte; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006620fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InterlockedIncrement"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InterlockedIncrement; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662100"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapValidate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapValidate; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662104"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetProcessHeap"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetProcessHeap; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662108"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InterlockedDecrement"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InterlockedDecrement; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066210c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import DeleteFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662110"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTempFileNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTempFileNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662114"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTempPathA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTempPathA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662118"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsProcessorFeaturePresent"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsProcessorFeaturePresent; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066211c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFileSize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFileSize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662120"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MapViewOfFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import MapViewOfFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662124"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFileMappingA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateFileMappingA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662128"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFileW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateFileW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066212c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnmapViewOfFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import UnmapViewOfFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662130"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662134"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetModuleHandleA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetModuleHandleA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662138"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LockResource"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LockResource; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066213c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadResource"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LoadResource; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662140"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SizeofResource"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SizeofResource; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662144"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindResourceA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindResourceA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662148"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindResourceW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindResourceW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066214c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662150"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTimeZoneInformation"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTimeZoneInformation; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662154"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetSystemTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetSystemTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662158"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLocalTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLocalTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066215c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ExitProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ExitProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662160"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TerminateProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TerminateProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662164"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapReAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapReAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662168"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStartupInfoA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStartupInfoA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066216c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCommandLineA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCommandLineA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662170"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetVersion"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetVersion; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662174"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RtlUnwind"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import RtlUnwind; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662178"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetHandleCount"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetHandleCount; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066217c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFileType"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFileType; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662180"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FatalAppExitA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FatalAppExitA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662184"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualQuery"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualQuery; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662188"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReadProcessMemory"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ReadProcessMemory; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066218c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662190"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnhandledExceptionFilter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import UnhandledExceptionFilter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662194"]
+storage_kind = "import"
+type = "void *"
+name = "imp_OutputDebugStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import OutputDebugStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662198"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WriteConsoleA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WriteConsoleA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066219c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDriveTypeA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetDriveTypeA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFullPathNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFullPathNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentDirectoryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentDirectoryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadLibraryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LoadLibraryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetEnvironmentVariableA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetEnvironmentVariableA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CompareStringW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CompareStringW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CompareStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CompareStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLocaleInfoW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLocaleInfoW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetEndOfFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetEndOfFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsBadCodePtr"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsBadCodePtr; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsBadReadPtr"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsBadReadPtr; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetOEMCP"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetOEMCP; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetACP"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetACP; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetUserDefaultLCID"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetUserDefaultLCID; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EnumSystemLocalesA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import EnumSystemLocalesA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLocaleInfoA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLocaleInfoA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsValidCodePage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsValidCodePage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsValidLocale"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsValidLocale; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCPInfo"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCPInfo; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentThreadId"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentThreadId; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapCreate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapCreate; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentStrings"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentStrings; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeEnvironmentStringsW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeEnvironmentStringsW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeEnvironmentStringsA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeEnvironmentStringsA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006621fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RaiseException"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import RaiseException; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662200"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetStdHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetStdHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662204"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FlushFileBuffers"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FlushFileBuffers; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662208"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LCMapStringW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LCMapStringW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066220c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LCMapStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LCMapStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662210"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStringTypeW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStringTypeW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662214"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStringTypeA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStringTypeA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662218"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetConsoleCtrlHandler"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetConsoleCtrlHandler; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066221c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsBadWritePtr"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsBadWritePtr; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662220"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LocalFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LocalFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662224"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapDestroy"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapDestroy; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662228"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentVariableA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentVariableA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066222c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDateFormatA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetDateFormatA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662230"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentThread"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentThread; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662234"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsGetValue"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsGetValue; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662238"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetLastError"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetLastError; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066223c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662240"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WriteFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WriteFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662244"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662248"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsSetValue"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsSetValue; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662250"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCursorPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetCursorPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662254"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DialogBoxParamA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DialogBoxParamA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662258"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EndDialog"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import EndDialog; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066225c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadIconA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import LoadIconA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662260"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegisterClassA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import RegisterClassA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662268"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MoveWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MoveWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066226c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetWindowLongA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetWindowLongA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662270"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AdjustWindowRectEx"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import AdjustWindowRectEx; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662278"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PostQuitMessage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PostQuitMessage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066227c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ValidateRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ValidateRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662280"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnregisterClassA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import UnregisterClassA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662284"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsWindowVisible"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import IsWindowVisible; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662288"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetAsyncKeyState"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetAsyncKeyState; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066228c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CallNextHookEx"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import CallNextHookEx; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662290"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ShowWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ShowWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662294"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662298"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MapVirtualKeyA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MapVirtualKeyA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066229c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UpdateWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import UpdateWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TranslateMessage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import TranslateMessage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PeekMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PeekMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DispatchMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DispatchMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadCursorA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import LoadCursorA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegisterClassExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import RegisterClassExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetSystemMetrics"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetSystemMetrics; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateWindowExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import CreateWindowExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import IsWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetClientRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetClientRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DefWindowProcA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DefWindowProcA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DestroyWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DestroyWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MessageBoxA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MessageBoxA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetWindowTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetWindowTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SendMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SendMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PostMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PostMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDlgItem"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetDlgItem; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetDlgItemTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetDlgItemTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ShowCursor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ShowCursor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EnableWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import EnableWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_BringWindowToTop"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import BringWindowToTop; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VkKeyScanA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import VkKeyScanA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x006622fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_wsprintfA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import wsprintfA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662300"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetCursorPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetCursorPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662304"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ClientToScreen"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ClientToScreen; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662308"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ScreenToClient"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ScreenToClient; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066230c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DrawTextW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DrawTextW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662310"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DrawTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DrawTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662328"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeEndPeriod"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeEndPeriod; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066232c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeKillEvent"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeKillEvent; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662334"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_23"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 23; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662338"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_2"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 2; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066233c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_9"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 9; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662340"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_8"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 8; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662344"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_21"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 21; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662348"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_115"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 115; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662354"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_12"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 12; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662358"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_17"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 17; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066235c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_10"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 10; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662368"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_52"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 52; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066236c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_57"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 57; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662370"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_7"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 7; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662378"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_18"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 18; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066237c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_4"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 4; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662380"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_11"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 11; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662388"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_19"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 19; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662390"]
+storage_kind = "import"
+type = "void *"
+name = "imp_Direct3DCreate8"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "d3d8.dll import Direct3DCreate8; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662468"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoCreateInstance"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoCreateInstance; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x0066246c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoUninitialize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoUninitialize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDTL.0x00662470"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoInitialize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoInitialize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:01+00:00"
+
+["GOLDDE.0x00615000"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegOpenKeyA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegOpenKeyA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615004"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegQueryValueExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegQueryValueExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061500c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegOpenKeyExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegOpenKeyExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615010"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegCloseKey"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegCloseKey; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615014"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegCreateKeyExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ADVAPI32.dll import RegCreateKeyExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061501c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DirectInput8Create"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "DINPUT8.dll import DirectInput8Create; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615024"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateCompatibleDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateCompatibleDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615028"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetBkMode"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SetBkMode; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061502c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetBkColor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SetBkColor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615030"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateDIBSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateDIBSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615034"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStockObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import GetStockObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615038"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import DeleteObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061503c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFontIndirectA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import CreateFontIndirectA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615040"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetObjectA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import GetObjectA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615044"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SelectObject"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SelectObject; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615048"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetTextColor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import SetTextColor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061504c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteDC"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "GDI32.dll import DeleteDC; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615054"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStdHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStdHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615058"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeConsole"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeConsole; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061505c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MultiByteToWideChar"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import MultiByteToWideChar; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615064"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DeleteCriticalSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import DeleteCriticalSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615070"]
+storage_kind = "import"
+type = "void *"
+name = "imp_QueryPerformanceCounter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import QueryPerformanceCounter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615074"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateThread"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateThread; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615078"]
+storage_kind = "import"
+type = "void *"
+name = "imp_QueryPerformanceFrequency"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import QueryPerformanceFrequency; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061507c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InitializeCriticalSection"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InitializeCriticalSection; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615080"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetUnhandledExceptionFilter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetUnhandledExceptionFilter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615084"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AllocConsole"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import AllocConsole; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615088"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FileTimeToSystemTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FileTimeToSystemTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061508c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FileTimeToLocalFileTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FileTimeToLocalFileTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615090"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindFirstFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindFirstFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615094"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetPrivateProfileStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetPrivateProfileStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615098"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTickCount"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTickCount; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061509c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WritePrivateProfileStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WritePrivateProfileStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateMutexA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateMutexA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateDirectoryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateDirectoryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetPrivateProfileIntA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetPrivateProfileIntA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetProcAddress"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetProcAddress; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetVersionExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetVersionExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReadFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ReadFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetModuleFileNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetModuleFileNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetFilePointer"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetFilePointer; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindClose"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindClose; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FindNextFileA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FindNextFileA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTimeFormatA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTimeFormatA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapSize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapSize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentStringsW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentStringsW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeLibrary"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeLibrary; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CloseHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CloseHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLastError"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLastError; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FormatMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FormatMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WideCharToMultiByte"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WideCharToMultiByte; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InterlockedIncrement"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InterlockedIncrement; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapValidate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapValidate; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006150fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetProcessHeap"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetProcessHeap; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615100"]
+storage_kind = "import"
+type = "void *"
+name = "imp_InterlockedDecrement"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import InterlockedDecrement; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615104"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsProcessorFeaturePresent"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsProcessorFeaturePresent; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615108"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateFileW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CreateFileW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061510c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnmapViewOfFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import UnmapViewOfFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615110"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615114"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetModuleHandleA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetModuleHandleA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615118"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061511c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetTimeZoneInformation"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetTimeZoneInformation; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615120"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetSystemTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetSystemTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615124"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetLocalTime"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetLocalTime; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615128"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ExitProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ExitProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061512c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TerminateProcess"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TerminateProcess; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615130"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapReAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapReAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615134"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStartupInfoA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStartupInfoA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615138"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCommandLineA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCommandLineA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061513c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetVersion"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetVersion; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615140"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RtlUnwind"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import RtlUnwind; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615144"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetHandleCount"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetHandleCount; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615148"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFileType"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFileType; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061514c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualQuery"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualQuery; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615150"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ReadProcessMemory"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import ReadProcessMemory; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615154"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VirtualFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import VirtualFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615158"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnhandledExceptionFilter"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import UnhandledExceptionFilter; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061515c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_OutputDebugStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import OutputDebugStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615160"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WriteConsoleA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WriteConsoleA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615164"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDriveTypeA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetDriveTypeA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615168"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetFullPathNameA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetFullPathNameA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061516c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentDirectoryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentDirectoryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615170"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadLibraryA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LoadLibraryA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615174"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetEnvironmentVariableA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetEnvironmentVariableA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615178"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CompareStringW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CompareStringW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061517c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CompareStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import CompareStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615180"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetEndOfFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetEndOfFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615184"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsBadCodePtr"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsBadCodePtr; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615188"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsBadReadPtr"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsBadReadPtr; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061518c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetOEMCP"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetOEMCP; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615190"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetACP"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetACP; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615194"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCPInfo"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCPInfo; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615198"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCurrentThreadId"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetCurrentThreadId; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061519c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapCreate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapCreate; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentStrings"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentStrings; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeEnvironmentStringsW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeEnvironmentStringsW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FreeEnvironmentStringsA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FreeEnvironmentStringsA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RaiseException"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import RaiseException; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetStdHandle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetStdHandle; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_FlushFileBuffers"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import FlushFileBuffers; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LCMapStringW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LCMapStringW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LCMapStringA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LCMapStringA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStringTypeW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStringTypeW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetStringTypeA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetStringTypeA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsBadWritePtr"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import IsBadWritePtr; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LocalFree"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import LocalFree; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_HeapDestroy"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import HeapDestroy; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetEnvironmentVariableA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetEnvironmentVariableA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDateFormatA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import GetDateFormatA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsGetValue"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsGetValue; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetLastError"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import SetLastError; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsAlloc"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsAlloc; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WriteFile"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import WriteFile; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TlsSetValue"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "KERNEL32.dll import TlsSetValue; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetCursorPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetCursorPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DialogBoxParamA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DialogBoxParamA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006151fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EndDialog"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import EndDialog; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615200"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadIconA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import LoadIconA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615204"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegisterClassA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import RegisterClassA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061520c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MoveWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MoveWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615210"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetWindowLongA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetWindowLongA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615214"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AdjustWindowRectEx"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import AdjustWindowRectEx; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061521c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PostQuitMessage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PostQuitMessage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615220"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ValidateRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ValidateRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615224"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UnregisterClassA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import UnregisterClassA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615228"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ShowWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ShowWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061522c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615230"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MapVirtualKeyA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MapVirtualKeyA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615234"]
+storage_kind = "import"
+type = "void *"
+name = "imp_UpdateWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import UpdateWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615238"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061523c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_TranslateMessage"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import TranslateMessage; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615240"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PeekMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PeekMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615244"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DispatchMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DispatchMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615248"]
+storage_kind = "import"
+type = "void *"
+name = "imp_LoadCursorA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import LoadCursorA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061524c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_RegisterClassExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import RegisterClassExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615250"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetSystemMetrics"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetSystemMetrics; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615254"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CreateWindowExA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import CreateWindowExA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615258"]
+storage_kind = "import"
+type = "void *"
+name = "imp_IsWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import IsWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061525c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetClientRect"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetClientRect; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615260"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DefWindowProcA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DefWindowProcA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615264"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DestroyWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DestroyWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615268"]
+storage_kind = "import"
+type = "void *"
+name = "imp_MessageBoxA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import MessageBoxA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061526c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetWindowTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetWindowTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615270"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SendMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SendMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615274"]
+storage_kind = "import"
+type = "void *"
+name = "imp_PostMessageA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import PostMessageA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615278"]
+storage_kind = "import"
+type = "void *"
+name = "imp_GetDlgItem"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import GetDlgItem; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061527c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetWindowTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetWindowTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615280"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetDlgItemTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetDlgItemTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615284"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ShowCursor"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ShowCursor; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615288"]
+storage_kind = "import"
+type = "void *"
+name = "imp_EnableWindow"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import EnableWindow; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061528c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_BringWindowToTop"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import BringWindowToTop; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615290"]
+storage_kind = "import"
+type = "void *"
+name = "imp_VkKeyScanA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import VkKeyScanA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615294"]
+storage_kind = "import"
+type = "void *"
+name = "imp_wsprintfA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import wsprintfA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615298"]
+storage_kind = "import"
+type = "void *"
+name = "imp_SetCursorPos"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import SetCursorPos; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061529c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ClientToScreen"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ClientToScreen; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_ScreenToClient"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import ScreenToClient; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DrawTextW"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DrawTextW; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152a8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_DrawTextA"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "USER32.dll import DrawTextA; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeSetEvent"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeSetEvent; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152b8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeBeginPeriod"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeBeginPeriod; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152bc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeGetDevCaps"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeGetDevCaps; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeEndPeriod"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeEndPeriod; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_timeKillEvent"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WINMM.dll import timeKillEvent; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_23"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 23; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_2"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 2; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152d4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_9"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 9; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152d8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_8"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 8; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_21"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 21; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152e0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_115"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 115; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_12"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 12; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_17"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 17; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006152f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_10"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 10; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615300"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_52"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 52; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615304"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_7"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 7; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061530c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_18"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 18; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615310"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_4"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 4; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615314"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_11"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 11; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x0061531c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_WS2_32_ordinal_19"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "WS2_32.dll ordinal 19; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x00615324"]
+storage_kind = "import"
+type = "void *"
+name = "imp_Direct3DCreate8"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "d3d8.dll import Direct3DCreate8; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006153ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoCreateInstance"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoCreateInstance; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006153b0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoUninitialize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoUninitialize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"
+
+["GOLDDE.0x006153b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_CoInitialize"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "ole32.dll import CoInitialize; linker/loader owns this four-byte IAT pointer"
+updated_by = "data"
+updated_at = "2026-12-15T04:25:08+00:00"

@@ -65,15 +65,15 @@ void ai_PlanMasterProduction(Master47de* master)
 	OBJECT_INSTANCE* rec1;
 	int i;
 	struct ARG {
-		int kind;
-		void* owner;
-		void* entry;
+		int action_type;
+		void* master_entity;
+		void* goods_plan;
 		void* rec;
 		int zero;
-		int k;
-		int cur;
-		int z1;
-		int z2;
+		int plan_task_count;
+		int available_slot_count;
+		int dispatch_round;
+		int assigned_slot_count;
 	} arg;
 	int order[0x20];
 	char msg[0x100];
@@ -385,7 +385,7 @@ tail:
 		}
 	}
 	ai_CancelBlockedActions(entityRecord, 4);
-	arg.cur = 0;
+	arg.available_slot_count = 0;
 	sp = (void*) PLAN_ADDR(0x7f4ca2, 0x770b82, 0x79cd42);
 	while ((int) sp < PLAN_ADDR(0x85a0a2, 0x7d5f82, 0x802142)) {
 		if (*((char*) sp + 6) != 0 && *(unsigned short*) ((char*) sp - 2) != 0xffff && *(char*) sp != 0xa) {
@@ -399,16 +399,16 @@ tail:
 					*(unsigned short*) ((char*) sp - 2),
 					0
 				);
-				arg.cur++;
+				arg.available_slot_count++;
 			}
 		}
 		sp = ((char*) sp + 0x21c);
 	}
 	if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
-		ai_MeisterHelperCount = arg.cur;
+		ai_MeisterHelperCount = arg.available_slot_count;
 	}
 	ai_StartGrabpflege(entityRecord);
-	arg.k = 0;
+	arg.plan_task_count = 0;
 	{
 		unsigned int* fl;
 		int n;
@@ -417,27 +417,27 @@ tail:
 		n = ai_ProductionGoodsCount;
 		for (i = n; i > 0; i--) {
 			if ((*fl & 8) != 0) {
-				arg.k++;
+				arg.plan_task_count++;
 			}
 			if ((*fl & 0x10) != 0) {
-				arg.k++;
+				arg.plan_task_count++;
 			}
 			fl += 0x16;
 		}
 	}
-	if (!(arg.k < arg.cur)) {
-		arg.k = arg.cur;
+	if (!(arg.plan_task_count < arg.available_slot_count)) {
+		arg.plan_task_count = arg.available_slot_count;
 	}
-	if (arg.cur == 0 || arg.k == 0) {
+	if (arg.available_slot_count == 0 || arg.plan_task_count == 0) {
 		ai_MeisterCollectTrans(entityRecord);
 		ai_MeisterTrade(entityRecord, (int) rec1);
 		return;
 	}
-	arg.owner = (void*) entityRecord;
+	arg.master_entity = (void*) entityRecord;
 	arg.rec = rec1;
 	arg.zero = 0;
-	arg.z2 = 0;
-	arg.z1 = 0;
+	arg.assigned_slot_count = 0;
+	arg.dispatch_round = 0;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		unsigned int fv;
 		unsigned int* fl;
@@ -446,29 +446,29 @@ tail:
 		fv = *fl;
 		if ((fv & 0x10) == 0) {
 			if ((fv & 8) != 0) {
-				arg.entry = ((char*) fl - 0x54);
-				arg.kind = 4;
+				arg.goods_plan = ((char*) fl - 0x54);
+				arg.action_type = 4;
 				ai_DispatchMeisterAction(&arg);
 				if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
 					ai_MeisterDebugProdCount < 4) {
 					int dst;
 
 					dst = ai_MeisterDebugProdCount * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
-					*(PRODUCTION_GOODS_RECORD*) dst = *(PRODUCTION_GOODS_RECORD*) arg.entry;
+					*(PRODUCTION_GOODS_RECORD*) dst = *(PRODUCTION_GOODS_RECORD*) arg.goods_plan;
 					ai_MeisterDebugProdCount += 1;
 				}
 			}
 		}
 		else if ((fv & 0x400) != 0) {
-			arg.entry = ((char*) fl - 0x54);
-			arg.kind = 0x8c;
+			arg.goods_plan = ((char*) fl - 0x54);
+			arg.action_type = 0x8c;
 			ai_DispatchMeisterAction(&arg);
 			if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
 				ai_MeisterDebugProdCount < 4) {
 				int dst;
 
 				dst = ai_MeisterDebugProdCount * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
-				*(PRODUCTION_GOODS_RECORD*) dst = *(PRODUCTION_GOODS_RECORD*) arg.entry;
+				*(PRODUCTION_GOODS_RECORD*) dst = *(PRODUCTION_GOODS_RECORD*) arg.goods_plan;
 				ai_MeisterDebugProdCount += 1;
 			}
 		}

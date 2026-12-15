@@ -39,77 +39,78 @@ float gm_GetSeasonPrice(int, unsigned char);
 /* ADDRESS: GOLDTL 0x004a04b0 */
 /* ADDRESS: GOLD 0x004a0a70 */
 /* ADDRESS: GOLDDE 0x0048eee0 */
-int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
+int ai_StartUpgradeZunft(int container_id, char* entity, int item_id, Blk24* order1, Blk24* order2)
 {
 	Blk24 d;
 	Blk24 c;
 	Blk24 a;
 	Blk24 b;
 	int t;
-	int need;
+	int repair_pct;
 	int val;
 	int flag;
 	int r;
 	unsigned short us;
-	BUILDING_RECORD* w;
+	BUILDING_RECORD* guild_building;
 	OBJECT_INSTANCE* item;
 	int price;
 	BUILDING_PROTOTYPE* row;
-	unsigned char k;
-	char lvl;
+	unsigned char guild_type;
+	char condition_pct;
 
-	if (a2 != 0 || o1->kind != 0 || a0 != 0) {
+	if (item_id != 0 || order1->kind != 0 || container_id != 0) {
 		return 0;
 	}
-	k = e[0x169];
-	if (k < 0x1e && k > 0x21) {
+	guild_type = entity[0x169];
+	/* NOLINTNEXTLINE(misc-redundant-expression): preserve the native bounds test. */
+	if (guild_type < 0x1e && guild_type > 0x21) {
 		return 0;
 	}
-	if (k == 0x1e) {
-		w = gm_StartFilteredEntitySearch(1, 5, 0x17);
+	if (guild_type == 0x1e) {
+		guild_building = gm_StartFilteredEntitySearch(1, 5, 0x17);
 	}
-	else if (k == 0x1f) {
-		w = gm_StartFilteredEntitySearch(1, 5, 0x18);
+	else if (guild_type == 0x1f) {
+		guild_building = gm_StartFilteredEntitySearch(1, 5, 0x18);
 	}
-	else if (k == 0x20) {
-		w = gm_StartFilteredEntitySearch(1, 5, 0x19);
+	else if (guild_type == 0x20) {
+		guild_building = gm_StartFilteredEntitySearch(1, 5, 0x19);
 	}
 	else {
-		w = gm_StartFilteredEntitySearch(1, 5, 0x1a);
+		guild_building = gm_StartFilteredEntitySearch(1, 5, 0x1a);
 	}
-	if (w == 0) {
+	if (guild_building == 0) {
 		return 0;
 	}
-	item = gm_QueryEntities(w->f_5d.s32, 2, 6, 0, 0x142);
+	item = gm_QueryEntities(guild_building->f_5d.s32, 2, 6, 0, 0x142);
 	price = gm_SumQueryEntryValues(item->children, gm_ActiveTownIndex);
-	lvl = w->f_5c.c;
-	if (lvl < gm_RandomMod(0x10) + 0x32 && !(w->f_5a.c[0] & 4)) {
-		a.a = w->entity_id.s32;
+	condition_pct = guild_building->f_5c.c;
+	if (condition_pct < gm_RandomMod(0x10) + 0x32 && !(guild_building->f_5a.c[0] & 4)) {
+		a.a = guild_building->entity_id.s32;
 		a.kind = 4;
 		a.b = 1;
-		if (lvl < 0x21) {
-			need = 0x32;
+		if (condition_pct < 0x21) {
+			repair_pct = 0x32;
 		}
 		else {
-			need = (lvl < 0x42) ? 0x1e : 10;
+			repair_pct = (condition_pct < 0x42) ? 0x1e : 10;
 		}
 		b.a = item->entity_id.s32;
 		b.d = 1;
-		a.d = need;
+		a.d = repair_pct;
 		b.kind = 1;
 		b.b = price;
-		r = ai_SelectBestMethod(0xf, *(unsigned short*) e, 0, &a, &b);
+		r = ai_SelectBestMethod(0xf, *(unsigned short*) entity, 0, &a, &b);
 		if (r != 0) {
-			*o1 = a;
-			*o2 = b;
+			*order1 = a;
+			*order2 = b;
 			return r;
 		}
-		val = gm_CalcBuildingRepairCost((char*) w, need);
+		val = gm_CalcBuildingRepairCost((char*) guild_building, repair_pct);
 		if (val > price) {
 			t = val;
 			flag = 1;
 		sell:
-			r = gm_GetSeasonTreasury(e, gm_ActiveTownIndex);
+			r = gm_GetSeasonTreasury(entity, gm_ActiveTownIndex);
 			if (r < 80000) {
 				return 0;
 			}
@@ -117,48 +118,49 @@ int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 			if ((int) ((r - 80000) * 0.25f) < t) {
 				return 0;
 			}
-			o1->kind = 1;
-			o1->a = item->entity_id.s32;
-			o1->d = flag;
-			o2->b = t;
-			o2->kind = 0x12;
+			order1->kind = 1;
+			order1->a = item->entity_id.s32;
+			order1->d = flag;
+			order2->b = t;
+			order2->kind = 0x12;
 			return 0x39;
 		}
 	}
-	if (((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&a2, &a0, (char*) w, 0)) {
+	if (((int (*)(int* a, int* b, char* q, int c))
+			 ai_FindMissingBuildingUpgrade)(&item_id, &container_id, (char*) guild_building, 0)) {
 		flag = 1;
 		c.kind = 2;
-		c.a = a2;
+		c.a = item_id;
 		c.b = flag;
 		c.c = item->entity_id.s32;
 		c.d = 0x39;
-		if (a0 != -1) {
+		if (container_id != -1) {
 			d.d = price;
 			d.kind = flag;
-			d.a = a0;
+			d.a = container_id;
 		}
 		else {
 			d.d = price;
 			d.kind = 4;
-			d.a = w->entity_id.s32;
+			d.a = guild_building->entity_id.s32;
 		}
 		d.b = flag;
 		d.e = 0;
-		t = gm_GetSeasonPrice(a2, gm_ActiveTownIndex);
+		t = gm_GetSeasonPrice(item_id, gm_ActiveTownIndex);
 		if (t >= price) {
-			r = ai_SelectBestMethod(0x39, *(unsigned short*) e, flag, &c, &d);
+			r = ai_SelectBestMethod(0x39, *(unsigned short*) entity, flag, &c, &d);
 			if (r == 0) {
 				return 0;
 			}
-			*o1 = c;
-			*o2 = d;
+			*order1 = c;
+			*order2 = d;
 			return r;
 		}
 		goto sell;
 	}
-	t = w->type.u8;
+	t = guild_building->type.u8;
 	row = ((BUILDING_PROTOTYPE*) lpGebaeudePROT) + t;
-	if (w->f_5a.c[0] & 0x45) {
+	if (guild_building->f_5a.c[0] & 0x45) {
 		return 0;
 	}
 	if (row->level >= row->level_limit) {
@@ -167,26 +169,26 @@ int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 	flag = t + 1;
 	t = (gm_GetTypeProductValue(flag) * 0.4f);
 	if (t < price) {
-		o1->kind = 4;
-		o1->a = flag;
-		o1->b = 1;
-		o1->c = w->entity_id.s32;
-		o2->kind = 1;
-		o2->a = item->entity_id.s32;
-		o2->b = 1;
+		order1->kind = 4;
+		order1->a = flag;
+		order1->b = 1;
+		order1->c = guild_building->entity_id.s32;
+		order2->kind = 1;
+		order2->a = item->entity_id.s32;
+		order2->b = 1;
 		return 0x39;
 	}
-	r = gm_GetSeasonTreasury(e, gm_ActiveTownIndex);
+	r = gm_GetSeasonTreasury(entity, gm_ActiveTownIndex);
 	if (r < 80000) {
 		return 0;
 	}
 	if ((int) ((r - 80000) * flt_0_5) < t + 0x20) {
 		return 0;
 	}
-	o1->kind = 1;
-	o1->a = item->entity_id.s32;
-	o1->d = 1;
-	o2->b = t + 0x20;
-	o2->kind = 0x12;
+	order1->kind = 1;
+	order1->a = item->entity_id.s32;
+	order1->d = 1;
+	order2->b = t + 0x20;
+	order2->kind = 0x12;
 	return 0x39;
 }

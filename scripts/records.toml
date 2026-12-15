@@ -794,6 +794,13 @@ struct = "D2_WIN"
 
 [records.d2_win.field_records]
 
+[records.d2_win.field_names]
+"0x270" = "scroll_step"
+"0x28c" = "default_font_id"
+"0x3b8" = "scroll_up_button_id"
+"0x3bc" = "scroll_down_button_id"
+"0x3c0" = "label_control_id"
+
 [records.d2_shape_entry]
 struct_name = "D2_SHAPE_ENTRY"
 header = "src/Develop/Units/d2.v1/d2_shape_entry.h"

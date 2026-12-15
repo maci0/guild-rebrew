@@ -2,11 +2,11 @@
 
 /* SIZE 0x18c */
 struct s_7e43a8 {
-	int a[24];
-	int b[24];
+	int weather_effect_strength_by_hour[24];
+	int weather_variant_by_hour[24];
 	int pad[2];
-	int c[24];
-	int d[24];
+	int wave_sine_samples[24];
+	int wave_cosine_samples[24];
 	int e;
 };
 
@@ -24,16 +24,36 @@ int ls_LoadTabAndWeatherState(void* stream)
 		return 0;
 	}
 	for (hourIndex = 0; hourIndex < 24; hourIndex++) {
-		if (ls_ReadVfsDataChecked(&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).a[hourIndex], 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(
+				&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).weather_effect_strength_by_hour[hourIndex],
+				4,
+				1,
+				stream
+			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).b[hourIndex], 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(
+				&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).weather_variant_by_hour[hourIndex],
+				4,
+				1,
+				stream
+			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).c[hourIndex], 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(
+				&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).wave_sine_samples[hourIndex],
+				4,
+				1,
+				stream
+			) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).d[hourIndex], 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(
+				&(*(struct s_7e43a8*) &gm_HourlyWeatherSlots).wave_cosine_samples[hourIndex],
+				4,
+				1,
+				stream
+			) == 0) {
 			return 0;
 		}
 	}

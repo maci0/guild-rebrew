@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
-
 typedef struct {
 	float v[24];
 } Vec24;
@@ -34,9 +33,9 @@ typedef struct {
 	char pad30[D3_CONTEXT_SLOT_SIZE - 0x30];
 } D3_CONTEXT_SLOT;
 
-#include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/client_types.h"
 
 extern char gm_TownTable[];
 extern int gm_TownWeatherChance;
@@ -103,47 +102,60 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	if (flag != 0) {
 		if (mode == 3) {
 			gm_SnowMode = (gm_RandomMod(100) < gm_TownWeatherChance / 2) + 1;
-		} else {
+		}
+		else {
 			gm_SnowMode = 0;
 		}
 		for (i = 0; i < 24; i++) {
-			gm_HourlyWeatherSlots.a[i] = 0;
+			gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] = 0;
 		}
 		for (i = 0; i < 24; i++) {
 			if (gm_RandomMod(100) < gm_TownWeatherChance) {
-				gm_HourlyWeatherSlots.a[i] = gm_RandomMod(gm_TownWeatherChance * 10);
+				gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] = gm_RandomMod(gm_TownWeatherChance * 10);
 			}
-			if (gm_HourlyWeatherSlots.a[i] > 700) {
-				gm_HourlyWeatherSlots.a[i] = (gm_HourlyWeatherSlots.a[i] & 1) + 999;
-			} else if (gm_HourlyWeatherSlots.a[i] > 500) {
-				gm_HourlyWeatherSlots.a[i] = (gm_HourlyWeatherSlots.a[i] & 1) + 499;
-			} else if (gm_HourlyWeatherSlots.a[i] > 250) {
-				gm_HourlyWeatherSlots.a[i] = (gm_HourlyWeatherSlots.a[i] & 1) + 149;
-			} else {
-				gm_HourlyWeatherSlots.a[i] = 0;
+			if (gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] > 700) {
+				gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] =
+					(gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] & 1) + 999;
 			}
-			if (gm_SnowMode == 0 && gm_HourlyWeatherSlots.a[i] >= 999) {
-				gm_HourlyWeatherSlots.b[i] = gm_RandomMod(3);
-			} else {
-				gm_HourlyWeatherSlots.b[i] = 0;
+			else if (gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] > 500) {
+				gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] =
+					(gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] & 1) + 499;
+			}
+			else if (gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] > 250) {
+				gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] =
+					(gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] & 1) + 149;
+			}
+			else {
+				gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] = 0;
+			}
+			if (gm_SnowMode == 0 && gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i] >= 999) {
+				gm_HourlyWeatherSlots.weather_variant_by_hour[i] = gm_RandomMod(3);
+			}
+			else {
+				gm_HourlyWeatherSlots.weather_variant_by_hour[i] = 0;
 			}
 		}
 		angle = gm_RandomFloat01() * 6.2831853;
 		step = rand() > 0x3fff ? -0.175f : 0.175f;
 		for (i = 0; i < 24; i++) {
-			((Vec24*) &gm_HourlyWeatherSlots.c)->v[i] = sin(angle);
-			((Vec24*) &gm_HourlyWeatherSlots.d)->v[i] = cos(angle);
+			((Vec24*) &gm_HourlyWeatherSlots.wave_sine_samples)->v[i] = sin(angle);
+			((Vec24*) &gm_HourlyWeatherSlots.wave_cosine_samples)->v[i] = cos(angle);
 			angle += gm_RandomFloat01() * step;
 		}
 	}
-	gm_InitWeatherWave(mode, gm_GameTime.a, (Vec24*) &gm_HourlyWeatherSlots.c, (Vec24*) &gm_HourlyWeatherSlots.d);
+	gm_InitWeatherWave(
+		mode,
+		gm_GameTime.a,
+		(Vec24*) &gm_HourlyWeatherSlots.wave_sine_samples,
+		(Vec24*) &gm_HourlyWeatherSlots.wave_cosine_samples
+	);
 	g_7e4468 = 0;
 	g_7e446c = 0;
 	gm_AppliedWeatherHour = -1;
 	maxv = 0;
 	for (i = 0; i < 24; i++) {
-		if (maxv <= gm_HourlyWeatherSlots.a[i]) {
-			maxv = gm_HourlyWeatherSlots.a[i];
+		if (maxv <= gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i]) {
+			maxv = gm_HourlyWeatherSlots.weather_effect_strength_by_hour[i];
 		}
 	}
 	if (gm_SnowMode != 0) {
@@ -152,7 +164,8 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 				d3_DestroyRain(d3_RainEffect);
 				d3_RainEffect = 0;
 			}
-		} else if (d3_RainEffect == 0) {
+		}
+		else if (d3_RainEffect == 0) {
 			d3_RainEffect = (int) d3_CreateRain(maxv);
 		}
 		if (d3_SnowEffect == 0) {
@@ -160,7 +173,8 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		}
 		d3_SetSnowEffectOptions((int*) d3_SnowEffect, 2, 0, 0, 3, 0xff);
 		d3_SetSnowEffectOptions((int*) d3_SnowEffect, 1, 0, 0);
-	} else {
+	}
+	else {
 		if (d3_SnowEffect != 0) {
 			d3_DestroySnowEffect(d3_SnowEffect);
 			d3_SnowEffect = 0;
@@ -181,15 +195,42 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	}
 	*(int*) &col = 0xff;
 	col.b = 0;
-	d3_SkyLayers[0] = d3_CreateSkyLayer(d3_ActiveSky, 0, (int) "Sky_Schoen_01", col, d3_SkyLayer0ParamU, 0, d3_SkyLayer0ParamV, d3_SkyLayer0ParamBlend);
+	d3_SkyLayers[0] = d3_CreateSkyLayer(
+		d3_ActiveSky,
+		0,
+		(int) "Sky_Schoen_01",
+		col,
+		d3_SkyLayer0ParamU,
+		0,
+		d3_SkyLayer0ParamV,
+		d3_SkyLayer0ParamBlend
+	);
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[0], 0);
 	*(int*) &col = 0;
 	col.b = 0;
-	d3_SkyLayers[1] = d3_CreateSkyLayer(d3_ActiveSky, 0, (int) "Sky_Schoen_02", col, d3_SkyLayer1ParamU, 0, d3_SkyLayer1ParamV, d3_SkyLayer1ParamBlend);
+	d3_SkyLayers[1] = d3_CreateSkyLayer(
+		d3_ActiveSky,
+		0,
+		(int) "Sky_Schoen_02",
+		col,
+		d3_SkyLayer1ParamU,
+		0,
+		d3_SkyLayer1ParamV,
+		d3_SkyLayer1ParamBlend
+	);
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[1], 0);
 	*(int*) &col = 0;
 	col.b = 0;
-	d3_SkyLayers[2] = d3_CreateSkyLayer(d3_ActiveSky, 0, (int) "sky_dunkel_01", col, d3_SkyLayer2ParamU, 0, d3_SkyLayer2ParamV, d3_SkyLayer2ParamBlend);
+	d3_SkyLayers[2] = d3_CreateSkyLayer(
+		d3_ActiveSky,
+		0,
+		(int) "sky_dunkel_01",
+		col,
+		d3_SkyLayer2ParamU,
+		0,
+		d3_SkyLayer2ParamV,
+		d3_SkyLayer2ParamBlend
+	);
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[2], 0);
 	player = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {

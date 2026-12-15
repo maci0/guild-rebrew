@@ -1,12 +1,12 @@
-#include <stdarg.h>
-#include <string.h>
-#include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"
+#include "Develop/client_types.h"
+
+#include <stdarg.h>
+#include <string.h> /* NOLINT(readability-duplicate-include): declares strcpy. */
+
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "gold_window.h"
 extern GOLD_GUI_WINDOW d2_Windows[0x60];
 #else
@@ -49,7 +49,7 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 #ifdef REBREW_GOLD
 		w = d2_MeasureTextWidth(src, winp->font) + 0x20;
 #else
-		w = d2_MeasureTextWidth(src, ((D2_WIN_VIEW_TL*) winp)->f_28c) + 0x20;
+		w = d2_MeasureTextWidth(src, ((D2_WIN_VIEW_TL*) winp)->default_font_id) + 0x20;
 #endif
 		if (w > maxw) {
 			maxw = w;
@@ -61,10 +61,12 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 		step = maxw + 8;
 		if (step * labelCount > winp->width) {
 			start = (step * labelCount - winp->width) / 2 + step / 2;
-		} else {
+		}
+		else {
 			start = (winp->width - step * labelCount) / 2 + step / 2;
 		}
-	} else {
+	}
+	else {
 		step = start;
 	}
 	for (i = 0; i < labelCount; i++) {
@@ -73,7 +75,7 @@ void d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount, ...)
 #ifdef REBREW_GOLD
 		d2_Controls[w].font = 0x53;
 #else
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[w].font)) = 0x53;
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[w].font)) = 0x53;
 #endif
 		d2_SetElementWidth(w, maxw);
 	}

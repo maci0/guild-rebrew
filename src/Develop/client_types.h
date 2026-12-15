@@ -287,11 +287,11 @@ typedef struct {
 
 /* g_7e43a8 */
 typedef struct {
-	int a[24];
-	int b[24];
+	int weather_effect_strength_by_hour[24];
+	int weather_variant_by_hour[24];
 	int pad[2];
-	int c[24];
-	int d[24];
+	int wave_sine_samples[24];
+	int wave_cosine_samples[24];
 } Tabs_7e43a8;
 
 /* g_7e46c0 */
