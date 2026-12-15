@@ -48,7 +48,7 @@ int main_GetLanguageId(void);
 void d3_SetViewportProjectionParams(float, float, int, int, int, int, int, int, int);
 void d2_CenterForm(int, int);
 int d2_CreateRadioGroup(int, ...);
-void d2_NoOp541cb0(void);
+void d2_NoOp(void);
 extern unsigned char io_LastKeyScancode;
 extern int io_LeftButtonPressed;
 extern char str_s_s_2[];
@@ -209,7 +209,7 @@ void main_Menue(void)
 		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 			if (d2_CurrentElementId == b[4]) {
 				d2_ApplyElementEnabled(menu_window_id, 0);
-				d2_NoOp541cb0();
+				d2_NoOp();
 				gm_ResetHistoricalCursors();
 				if (d2_StartSinglePlayerChooseCity()) {
 					*(int*) &gm_ClientModeFlags |= 1;

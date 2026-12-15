@@ -24,7 +24,7 @@ extern int tp_d2_HoveredControl;
 extern int d2_MousePressedRectId;
 extern int d2_MouseHoveredRectId;
 extern int d2_ActiveFormId;
-void d2_NoOp541cb0(int);
+void d2_NoOp(int);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
@@ -38,7 +38,7 @@ SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int v
 #define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (gold)))
 #define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
 #define MOUSE_SET_RADIO d2_SetElementValue
-#define MOUSE_SCROLL_CHANGED d2_NoOp541cb0
+#define MOUSE_SCROLL_CHANGED d2_NoOp
 #define MOUSE_X (*(short*) &d2_MouseX)
 #define MOUSE_Y (*(short*) &d2_MouseY)
 #define MOUSE_ACTION d2_HoveredControlId

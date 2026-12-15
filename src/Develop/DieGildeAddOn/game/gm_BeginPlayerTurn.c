@@ -162,7 +162,7 @@ void msx_FadeMasterVolumeIfTrackActive(float, int);
 #if defined(REBREW_GOLD)
 void* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
 void d2_DrawSpritesWithSurfaceRestore(int);
-void d2_NoOp541cb0(void);
+void d2_NoOp(void);
 void d2_FreeOverlaySprite(void*);
 int d2_GetWindowChildByIndex(int, int);
 void d2_SetHudVisibility(int);
@@ -176,7 +176,7 @@ extern char str_renovieren[11];
 #define TURN_TRACE_NAME ((int) str_renovieren)
 #define d2_StartScreenFade d2_CreateOverlaySprite
 #define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
-#define d2_ClearBackdropResource d2_NoOp541cb0
+#define d2_ClearBackdropResource d2_NoOp
 #define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
 #define d2_GetFormWindow d2_GetWindowChildByIndex
 #define d2_UpdateHudVisibility d2_SetHudVisibility

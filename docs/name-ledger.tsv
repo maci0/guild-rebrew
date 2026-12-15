@@ -6760,3 +6760,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x005b1ef0	ls_FreeList774a78	ls_FreeProdSettings	inferred	high	GOLD.0x005a8a70,GOLDDE.0x005968f0	Frees every hp_ProdEntryList node during reload, startup and shutdown.
 2026-12-16	GOLD.0x005a6ca0	d2_AppendFormattedText61166c	d2_FormatCityScrollEntryText	inferred	high		Both original callers are in d2_BuildCityScrollMap and use the %1G template to format entry text.
 2026-12-16	GOLDTL.0x005b1960	ls_FreeListNodes	ls_FreeProdNodes	inferred	high	GOLD.0x005a84e0,GOLDDE.0x00596360	Recursively frees HP_PROD_ENTRY nodes for ls_FreeProdSettings. The shorter spelling preserves the isolated server allocator measurement.
+2026-12-16	GOLD.0x00541cb0	d2_NoOp541cb0	d2_NoOp	inferred	high		Native body is one ret byte. Direct callers and callback registrations use several signatures; the name describes the common behavior.

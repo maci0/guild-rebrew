@@ -898488,11 +898488,11 @@ status = "RELOC"
 measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x00541cb0"]
 size = 1
-updated_by = "rehome"
-updated_at = "2026-12-08T05:42:35+00:00"
-file = "src/Develop/Unassigned/d2_NoOp541cb0.c"
-name = "d2_NoOp541cb0"
-symbol = "_d2_NoOp541cb0"
+updated_by = "rename"
+updated_at = "2026-12-15T16:54:39+00:00"
+file = "src/Develop/Unassigned/d2_NoOp.c"
+name = "d2_NoOp"
+symbol = "_d2_NoOp"
 kind = "FUNCTION"
 status = "EXACT"
 similarity = 100.0
