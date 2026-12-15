@@ -30,85 +30,94 @@ int cm_SendSellObjekt(int, int, int, int, char, int);
 /* ADDRESS: GOLD 0x004bfc60 */
 /* ADDRESS: GOLDTL 0x004c0460 */
 /* ADDRESS: GOLDDE 0x004adfe0 */
-void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
+void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 {
-	int* p;
-	BUILDING_RECORD* q;
-	char* par;
-	int k;
-	BUILDING_PROTOTYPE* t;
-	Slots a = {0};
-	Slots b = {0};
+	int* cargo_order;
+	BUILDING_RECORD* stop_building;
+	char* transport_owner;
+	int orders_remaining;
+	BUILDING_PROTOTYPE* building_prototype;
+	Slots building_stock = {0};
+	Slots transport_inventory = {0};
 	char name[0x80];
 	char text[0x400];
-	char* src;
-	char* o;
-	int n;
-	int m;
-	int val;
-	int* d;
+	char* stock_container;
+	char* stock_item;
+	int available_quantity;
+	int fitting_quantity;
+	int unit_price;
+	int* route_stop;
 
-	if (e->f_29.s32 == 0) {
+	if (transport->f_29.s32 == 0) {
 		return;
 	}
-	d = gm_GetChainNodeAtIndex(e->f_29.s32, e->f_2d.s32);
-	par = gm_ResolveParentEntity((char*) e);
-	q = (BUILDING_RECORD*) gm_SearchTable67(d[1]);
-	if (q == 0) {
+	route_stop = gm_GetChainNodeAtIndex(transport->f_29.s32, transport->f_2d.s32);
+	transport_owner = gm_ResolveParentEntity((char*) transport);
+	stop_building = (BUILDING_RECORD*) gm_SearchTable67(route_stop[1]);
+	if (stop_building == 0) {
 		return;
 	}
-	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[q->type.u8];
-	if (t->category != 10 && t->category != 0x1c) {
-		if (gm_CollectBuildingStock((char*) q, &a, 0) == 0) {
+	building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[stop_building->type.u8];
+	if (building_prototype->category != 10 && building_prototype->category != 0x1c) {
+		if (gm_CollectBuildingStock((char*) stop_building, &building_stock, 0) == 0) {
 			return;
 		}
 	}
-	if (gm_CalcEntityInventoryStats((char*) e, &b) == 0) {
+	if (gm_CalcEntityInventoryStats((char*) transport, &transport_inventory) == 0) {
 		return;
 	}
-	for (k = 3, p = d + 2; k != 0; k--, p += 2) {
-		if (p[0] == 0) {
+	for (orders_remaining = 3, cargo_order = route_stop + 2; orders_remaining != 0;
+		 orders_remaining--, cargo_order += 2) {
+		if (cargo_order[0] == 0) {
 			continue;
 		}
-		val = 0;
-		if (t->category == 10) {
-			src = gm_FindCityItemHolder(p[0]);
+		unit_price = 0;
+		if (building_prototype->category == 10) {
+			stock_container = gm_FindCityItemHolder(cargo_order[0]);
 		}
-		else if (t->category == 0x1c) {
-			src = gm_QueryEntities(q->object_list_head.s32, 2, 0, 0x1dc, 6);
+		else if (building_prototype->category == 0x1c) {
+			stock_container = gm_QueryEntities(stop_building->object_list_head.s32, 2, 0, 0x1dc, 6);
 		}
 		else {
-			src = a.obj;
+			stock_container = building_stock.obj;
 		}
-		o = gm_QueryEntities(*(int*) (src + 0x14), 1, 0, p[0]);
-		if (o == 0) {
+		stock_item = gm_QueryEntities(*(int*) (stock_container + 0x14), 1, 0, cargo_order[0]);
+		if (stock_item == 0) {
 			continue;
 		}
-		n = p[1];
-		if (n >= gm_GetMsgField(src, o)) {
-			n = gm_GetMsgField(src, o);
+		available_quantity = cargo_order[1];
+		if (available_quantity >= gm_GetMsgField(stock_container, stock_item)) {
+			available_quantity = gm_GetMsgField(stock_container, stock_item);
 		}
-		m = gm_eval_SlotVoll(b.obj, p[0], n);
-		if (q->slot_index.s16 != ((ENTITY_SLOT*) par)->entity_index.s16) {
-			if (t->category == 10) {
-				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) * 1.1f);
+		fitting_quantity = gm_eval_SlotVoll(transport_inventory.obj, cargo_order[0], available_quantity);
+		if (stop_building->slot_index.s16 != ((ENTITY_SLOT*) transport_owner)->entity_index.s16) {
+			if (building_prototype->category == 10) {
+				unit_price = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) stock_item)->type.u16, gm_ActiveTownIndex) * 1.1f);
 			}
-			else if (t->category == 0x1c) {
-				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, q->f_65.c) * 1.1f);
+			else if (building_prototype->category == 0x1c) {
+				unit_price =
+					(gm_GetSeasonPrice(((OBJECT_INSTANCE*) stock_item)->type.u16, stop_building->f_65.c) * 1.1f);
 			}
 			else {
-				val =
-					(gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) *
-					 q->trade_price_multiplier.f32);
+				unit_price =
+					(gm_GetSeasonPrice(((OBJECT_INSTANCE*) stock_item)->type.u16, gm_ActiveTownIndex) *
+					 stop_building->trade_price_multiplier.f32);
 			}
 		}
-		if (m > 0) {
-			if (gm_GetSeasonTreasury(par, who) < m * val) {
-				txt_GetCitySelectInfo(gm_TownTable + who * 756, name);
-				io_FormatTextBuffer(text, 0x42f0, name, 0xc14, name, who);
-				he_PostEntityMessage(((ENTITY_SLOT*) par)->entity_id.s32, -1, text, 0, 0x5ef, "");
+		if (fitting_quantity > 0) {
+			if (gm_GetSeasonTreasury(transport_owner, town_index) < fitting_quantity * unit_price) {
+				txt_GetCitySelectInfo(gm_TownTable + town_index * 756, name);
+				io_FormatTextBuffer(text, 0x42f0, name, 0xc14, name, town_index);
+				he_PostEntityMessage(((ENTITY_SLOT*) transport_owner)->entity_id.s32, -1, text, 0, 0x5ef, "");
 			}
-			cm_SendSellObjekt(*(int*) (b.obj + 2), *(int*) (src + 2), p[0], m, who, val);
+			cm_SendSellObjekt(
+				*(int*) (transport_inventory.obj + 2),
+				*(int*) (stock_container + 2),
+				cargo_order[0],
+				fitting_quantity,
+				town_index,
+				unit_price
+			);
 		}
 	}
 }

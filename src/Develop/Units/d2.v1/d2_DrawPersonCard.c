@@ -17,25 +17,25 @@ extern char str_1N7[5];
 /* ADDRESS: GOLDDE 0x005ac1d0 */
 int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 {
-	int v8;
-	int v10;
-	int v5;
-	int v6;
-	int v7;
+	int card_top_y;
+	int card_center_x;
+	int portrait_resource_id;
+	int favor_gauge_id;
+	int second_line_text_flags;
 	unsigned char kind;
 	char buf[0x100];
 
 	(void) a2;
-	v10 = ((D2_BILD_GROESSE*) d2_FileObjTable)[0x5da].breite / 2 + x;
-	v8 = y + 0x1c;
-	cardRow[1] = d2_AddElementToWindow(x, v8, 0x5da, d2_CurrentWindowId);
+	card_center_x = ((D2_BILD_GROESSE*) d2_FileObjTable)[0x5da].breite / 2 + x;
+	card_top_y = y + 0x1c;
+	cardRow[1] = d2_AddElementToWindow(x, card_top_y, 0x5da, d2_CurrentWindowId);
 	cardRow[2] = -1;
 	if (cardRow[0] != 0) {
-		v5 = *(int*) (cardRow[0] + 0x18c);
+		portrait_resource_id = *(int*) (cardRow[0] + 0x18c);
 		cardRow[6] = d2_AddElementToWindow(
-			v10 - ((D2_BILD_GROESSE*) d2_FileObjTable)[v5].breite / 2 - 3,
+			card_center_x - ((D2_BILD_GROESSE*) d2_FileObjTable)[portrait_resource_id].breite / 2 - 3,
 			y + 0x1d,
-			v5,
+			portrait_resource_id,
 			d2_CurrentWindowId
 		);
 		d2_AddElementToWindow(x + 3, y + 0x1f, cardRow[7], d2_CurrentWindowId);
@@ -72,13 +72,13 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 		else {
 			io_FormatTextBuffer(buf, (const char*) str_1N7, *(unsigned short*) cardRow[0]);
 		}
-		v7 = textFlags;
-		d2_ShowCenteredText(buf, v10, cardRow[5], 0xca, textFlags);
+		second_line_text_flags = textFlags;
+		d2_ShowCenteredText(buf, card_center_x, cardRow[5], 0xca, textFlags);
 		io_FormatTextBuffer(buf, (const char*) str_1N5, *(unsigned short*) cardRow[0]);
-		d2_ShowCenteredText(buf, v10, cardRow[5] + 0xe, 0xca, v7);
+		d2_ShowCenteredText(buf, card_center_x, cardRow[5] + 0xe, 0xca, second_line_text_flags);
 		if (*(unsigned char*) (cardRow[0] + 2) != 6) {
-			v6 = d2_AddWindowValueGauge(
-				v10 - 0x23,
+			favor_gauge_id = d2_AddWindowValueGauge(
+				card_center_x - 0x23,
 				((D2_BILD_GROESSE*) d2_FileObjTable)[0x5da].hoehe + 0x1e + y,
 				0x40,
 				0,
@@ -87,9 +87,9 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 				0x442,
 				d2_CurrentWindowId
 			);
-			cardRow[2] = v6;
+			cardRow[2] = favor_gauge_id;
 			if (*(unsigned char*) (cardRow[0] + 2) == 7) {
-				d2_SetElementValue(v6, 0, 100, 0, 1);
+				d2_SetElementValue(favor_gauge_id, 0, 100, 0, 1);
 			}
 			else {
 				d2_SetElementValue(
@@ -110,11 +110,11 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 		if (kind != 5 && kind != 6 && kind != 7) {
 			return 0;
 		}
-		d2_AddElementToWindow(x - 0x20, v8, *(int*) (cardRow[0] + 0x54), d2_CurrentWindowId);
+		d2_AddElementToWindow(x - 0x20, card_top_y, *(int*) (cardRow[0] + 0x54), d2_CurrentWindowId);
 	}
 	else {
 		d2_AddElementToWindow(
-			v10 - ((D2_BILD_GROESSE*) d2_FileObjTable)[0x4fb].breite / 2 - 3,
+			card_center_x - ((D2_BILD_GROESSE*) d2_FileObjTable)[0x4fb].breite / 2 - 3,
 			y + 0x1d,
 			0x4fb,
 			d2_CurrentWindowId

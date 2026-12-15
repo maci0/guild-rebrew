@@ -53,7 +53,14 @@ extern int int_67769c[];
 extern char str_6776b8[];
 
 float d3_SampleAverageTerrainHeight(float* pos);
-unsigned char d3_GetFloorHeight(int* world, float* pos, unsigned int flag, unsigned int* grid_x, unsigned int* grid_y, float* radius);
+unsigned char d3_GetFloorHeight(
+	int* world,
+	float* pos,
+	unsigned int flag,
+	unsigned int* grid_x,
+	unsigned int* grid_y,
+	float* radius
+);
 int d3_GetFloorWaterType(int* world, int x, int y);
 float* __stdcall D3DXMatrixTranspose(float* matrix, const float* camera);
 void d3_NormalizeVector(float* v);
@@ -76,32 +83,32 @@ void* d3snd_GetObjectVoiceStatus(char* voice);
 
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
-#define d3_CurrentFloor (*(int**)0x633738)
-#define d3_ActiveCamera (*(char**)0xfc2dec)
-#define d3snd_AmbientEnabled (*(unsigned char*)0x6f0b60)
-#define d3snd_ProbeSinTable (*(float**)0x631134)
-#define d3sndw_SlotWaterIds (*(char**)0x631138)
-#define d3sndw_SlotStates (*(char**)0x63113c)
-#define d3sndw_SlotCount (*(unsigned short*)0x631140)
-#define d3_ActiveScene (*(int*)0x5fb5b0)
-#define d3snd_AmbientLastScene (*(int*)0x6311f4)
-#define d3snd_AmbientVoiceSlotA (*(int*)0x63117c)
-#define d3snd_AmbientVoiceSlotB (*(int*)0x6311d0)
-#define d3snd_AmbientLastUpdateTick (*(int*)0x6311f0)
+#define d3_CurrentFloor (*(int**) 0x633738)
+#define d3_ActiveCamera (*(char**) 0xfc2dec)
+#define d3snd_AmbientEnabled (*(unsigned char*) 0x6f0b60)
+#define d3snd_ProbeSinTable (*(float**) 0x631134)
+#define d3sndw_SlotWaterIds (*(char**) 0x631138)
+#define d3sndw_SlotStates (*(char**) 0x63113c)
+#define d3sndw_SlotCount (*(unsigned short*) 0x631140)
+#define d3_ActiveScene (*(int*) 0x5fb5b0)
+#define d3snd_AmbientLastScene (*(int*) 0x6311f4)
+#define d3snd_AmbientVoiceSlotA (*(int*) 0x63117c)
+#define d3snd_AmbientVoiceSlotB (*(int*) 0x6311d0)
+#define d3snd_AmbientLastUpdateTick (*(int*) 0x6311f0)
 extern float flt_1;
 #define flt_1_0 flt_1
-#define flt_0_0005 (*(float*)0x5eb960)
-#define flt_63_0 (*(float*)0x5eba30)
-#define d3_TwoPi (*(float*)0x5eb7a8)
-#define d3_UnitAxisVectors ((float*)0x5ebb74)
-#define flt_677688 (*(float*)0x5f38a8)
-#define flt_677684 ((float*)0x5f38a4)
-#define int_67769c ((int*)0x5f38bc)
-#define str_6776b8 ((char*)0x5f38d8)
+#define flt_0_0005 (*(float*) 0x5eb960)
+#define flt_63_0 (*(float*) 0x5eba30)
+#define d3_TwoPi (*(float*) 0x5eb7a8)
+#define d3_UnitAxisVectors ((float*) 0x5ebb74)
+#define flt_677688 (*(float*) 0x5f38a8)
+#define flt_677684 ((float*) 0x5f38a4)
+#define int_67769c ((int*) 0x5f38bc)
+#define str_6776b8 ((char*) 0x5f38d8)
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
 void d3_TransposeMatrix4x4(int* src, int* dst);
-#define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*)(src), (int*)(dst))
-#define d3snd_SetVoiceFlag0x10(handle, on) d3snd_SetVoiceFlag0x10((int*)(handle), on)
+#define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*) (src), (int*) (dst))
+#define d3snd_SetVoiceFlag0x10(handle, on) d3snd_SetVoiceFlag0x10((int*) (handle), on)
 #else
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x7da0
 #endif
@@ -110,7 +117,7 @@ void d3_TransposeMatrix4x4(int* src, int* dst);
 /* ADDRESS: GOLDDE 0x004176d0 */
 void d3snd_UpdateAmbientSources(void)
 {
-	int i;
+	int probe_slot_index;
 	int slot;
 	int hint;
 	int steps;
@@ -187,14 +194,14 @@ void d3snd_UpdateAmbientSources(void)
 			 ((2000 - hint) * flt_0_0005));
 		entries[0].pan = 63;
 		count = 1;
-		for (i = 0; i < (int) d3sndw_SlotCount;) {
-			((int*) d3sndw_SlotStates)[i++] = 3;
+		for (probe_slot_index = 0; probe_slot_index < (int) d3sndw_SlotCount;) {
+			((int*) d3sndw_SlotStates)[probe_slot_index++] = 3;
 		}
 	}
 	else {
 	fill_one:
-		for (i = 0; i < (int) d3sndw_SlotCount;) {
-			((int*) d3sndw_SlotStates)[i++] = 1;
+		for (probe_slot_index = 0; probe_slot_index < (int) d3sndw_SlotCount;) {
+			((int*) d3sndw_SlotStates)[probe_slot_index++] = 1;
 		}
 	}
 	for (steps = 1; (float) steps < flt_677688; steps++) {
@@ -255,11 +262,12 @@ void d3snd_UpdateAmbientSources(void)
 			}
 			volume = 1;
 			sum = d3snd_ProbeSinTable[slot];
-			for (i = 0; i < d3sndw_SlotCount; i++) {
-				if (i != slot && ((int*) d3sndw_SlotWaterIds)[i] == ((int*) d3sndw_SlotWaterIds)[slot]) {
-					((int*) d3sndw_SlotWaterIds)[i] = 0;
+			for (probe_slot_index = 0; probe_slot_index < d3sndw_SlotCount; probe_slot_index++) {
+				if (probe_slot_index != slot &&
+					((int*) d3sndw_SlotWaterIds)[probe_slot_index] == ((int*) d3sndw_SlotWaterIds)[slot]) {
+					((int*) d3sndw_SlotWaterIds)[probe_slot_index] = 0;
 					volume++;
-					sum += d3snd_ProbeSinTable[i];
+					sum += d3snd_ProbeSinTable[probe_slot_index];
 				}
 			}
 			id = ((int*) d3sndw_SlotWaterIds)[slot];
@@ -277,8 +285,8 @@ void d3snd_UpdateAmbientSources(void)
 				if (elapsed > 60000 && elapsed < 120000) {
 					volume =
 						(((double) (unsigned int) int_67769c[id] -
-						  (double) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])
-						 ) *
+						  (double) ((unsigned int) int_67769c[id] * steps * steps) /
+							  (flt_677684[id] * flt_677684[id])) *
 						 ((2000 - hint) * flt_0_0005));
 					pan = ((sum / volume + flt_1_0) * flt_63_0);
 					sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, volume, 0, 0);
@@ -321,12 +329,12 @@ void d3snd_UpdateAmbientSources(void)
 		}
 	case 2:
 		state = -1;
-		for (i = 0; i < count; i++) {
-			voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[i].id, &state);
+		for (probe_slot_index = 0; probe_slot_index < count; probe_slot_index++) {
+			voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[probe_slot_index].id, &state);
 			if (voice != 0) {
 				if (voice->handle != 0) {
-					sb_SetVoiceVolume((int*) voice->handle, entries[i].volume);
-					sb_SetVoicePan((int*) voice->handle, entries[i].pan);
+					sb_SetVoiceVolume((int*) voice->handle, entries[probe_slot_index].volume);
+					sb_SetVoicePan((int*) voice->handle, entries[probe_slot_index].pan);
 				}
 				if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
 					d3snd_PlaySource((char*) voice, 0, 0, 0);

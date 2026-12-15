@@ -36,119 +36,140 @@ void cm_SendRandomMarktSlotDelta(int);
 
 /* ADDRESS: GOLDTL 0x005020e0 */
 /* ADDRESS: GOLDDE 0x004ed720 */
-void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
+void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 {
 	Stamp stamp;
 	int year;
-	int n;
-	int k;
-	int i;
-	int v;
-	int pi;
-	int sp;
-	char kind;
+	int last_curve_index;
+	int year_index;
+	int slot_index;
+	int curve_value;
+	int item_prototype_address;
+	int unscaled_curve_value;
+	char item_kind;
 
-	gm_PackGameTime(timeSource, &stamp);
+	gm_PackGameTime(time_source, &stamp);
 	year = stamp.year;
 
-	for (n = 0; n < 9; n++) {
-		if (((CurveRow*) 0x8680c0)[townRow].a[n].key >= ((CurveRow*) 0x8680c0)[townRow].a[n + 1].key) {
+	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
+		if (((CurveRow*) 0x8680c0)[town_index].a[last_curve_index].key >=
+			((CurveRow*) 0x8680c0)[town_index].a[last_curve_index + 1].key) {
 			break;
 		}
 	}
-	if (n >= 9) {
-		n = 9;
+	if (last_curve_index >= 9) {
+		last_curve_index = 9;
 	}
-	for (k = 0; k < n; k++) {
-		if (((CurveRow*) 0x8680c0)[townRow].a[k].key >= year) {
+	for (year_index = 0; year_index < last_curve_index; year_index++) {
+		if (((CurveRow*) 0x8680c0)[town_index].a[year_index].key >= year) {
 			break;
 		}
 	}
-	if (k >= n - 1) {
-		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = ((CurveRow*) 0x8680c0)[townRow].a[n].val;
+	if (year_index >= last_curve_index - 1) {
+		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = ((CurveRow*) 0x8680c0)[town_index].a[last_curve_index].val;
 	}
-	else if (year == ((CurveRow*) 0x8680c0)[townRow].a[k].key) {
-		v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].a[k].key) * 12) *
-				(((CurveRow*) 0x8680c0)[townRow].a[k + 2].val - ((CurveRow*) 0x8680c0)[townRow].a[k + 1].val) /
-				((((CurveRow*) 0x8680c0)[townRow].a[k + 1].key - ((CurveRow*) 0x8680c0)[townRow].a[k].key) * 12) +
-			((CurveRow*) 0x8680c0)[townRow].a[k + 1].val;
-		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = v;
+	else if (year == ((CurveRow*) 0x8680c0)[town_index].a[year_index].key) {
+		curve_value = (stamp.month + (year - ((CurveRow*) 0x8680c0)[town_index].a[year_index].key) * 12) *
+						  (((CurveRow*) 0x8680c0)[town_index].a[year_index + 2].val -
+						   ((CurveRow*) 0x8680c0)[town_index].a[year_index + 1].val) /
+						  ((((CurveRow*) 0x8680c0)[town_index].a[year_index + 1].key -
+							((CurveRow*) 0x8680c0)[town_index].a[year_index].key) *
+						   12) +
+					  ((CurveRow*) 0x8680c0)[town_index].a[year_index + 1].val;
+		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = curve_value;
 	}
-	else if (k > 0) {
-		v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].a[k - 1].key) * 12) *
-				(((CurveRow*) 0x8680c0)[townRow].a[k + 1].val - ((CurveRow*) 0x8680c0)[townRow].a[k].val) /
-				((((CurveRow*) 0x8680c0)[townRow].a[k].key - ((CurveRow*) 0x8680c0)[townRow].a[k - 1].key) * 12) +
-			((CurveRow*) 0x8680c0)[townRow].a[k].val;
-		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = v;
+	else if (year_index > 0) {
+		curve_value = (stamp.month + (year - ((CurveRow*) 0x8680c0)[town_index].a[year_index - 1].key) * 12) *
+						  (((CurveRow*) 0x8680c0)[town_index].a[year_index + 1].val -
+						   ((CurveRow*) 0x8680c0)[town_index].a[year_index].val) /
+						  ((((CurveRow*) 0x8680c0)[town_index].a[year_index].key -
+							((CurveRow*) 0x8680c0)[town_index].a[year_index - 1].key) *
+						   12) +
+					  ((CurveRow*) 0x8680c0)[town_index].a[year_index].val;
+		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = curve_value;
 	}
 	else {
-		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = ((CurveRow*) 0x8680c0)[townRow].a[1].val;
+		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = ((CurveRow*) 0x8680c0)[town_index].a[1].val;
 	}
-	sp = *(int*) ((char*) 0x85ab80 + townRow * 0x2a90);
-	*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = *(int*) ((char*) 0x85ab84 + townRow * 0x2a90) * sp / 1000;
+	unscaled_curve_value = *(int*) ((char*) 0x85ab80 + town_index * 0x2a90);
+	*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) =
+		*(int*) ((char*) 0x85ab84 + town_index * 0x2a90) * unscaled_curve_value / 1000;
 
-	for (n = 0; n < 9; n++) {
-		if (((CurveRow*) 0x8680c0)[townRow].b[n].key >= ((CurveRow*) 0x8680c0)[townRow].b[n + 1].key) {
+	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
+		if (((CurveRow*) 0x8680c0)[town_index].b[last_curve_index].key >=
+			((CurveRow*) 0x8680c0)[town_index].b[last_curve_index + 1].key) {
 			break;
 		}
 	}
-	if (n >= 9) {
-		n = 9;
+	if (last_curve_index >= 9) {
+		last_curve_index = 9;
 	}
-	for (k = 0; k < n; k++) {
-		if (((CurveRow*) 0x8680c0)[townRow].b[k].key >= year) {
+	for (year_index = 0; year_index < last_curve_index; year_index++) {
+		if (((CurveRow*) 0x8680c0)[town_index].b[year_index].key >= year) {
 			break;
 		}
 	}
-	if (k >= n - 1) {
-		*(int*) ((char*) 0x85ab88 + townRow * 0x2a90) = ((CurveRow*) 0x8680c0)[townRow].b[n].val;
+	if (year_index >= last_curve_index - 1) {
+		*(int*) ((char*) 0x85ab88 + town_index * 0x2a90) = ((CurveRow*) 0x8680c0)[town_index].b[last_curve_index].val;
 	}
 	else {
-		if (year == ((CurveRow*) 0x8680c0)[townRow].b[k].key) {
-			v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].b[k].key) * 12) *
-					(((CurveRow*) 0x8680c0)[townRow].b[k + 2].val - ((CurveRow*) 0x8680c0)[townRow].b[k + 1].val) /
-					((((CurveRow*) 0x8680c0)[townRow].b[k + 1].key - ((CurveRow*) 0x8680c0)[townRow].b[k].key) * 12) +
-				((CurveRow*) 0x8680c0)[townRow].b[k + 1].val;
+		if (year == ((CurveRow*) 0x8680c0)[town_index].b[year_index].key) {
+			curve_value = (stamp.month + (year - ((CurveRow*) 0x8680c0)[town_index].b[year_index].key) * 12) *
+							  (((CurveRow*) 0x8680c0)[town_index].b[year_index + 2].val -
+							   ((CurveRow*) 0x8680c0)[town_index].b[year_index + 1].val) /
+							  ((((CurveRow*) 0x8680c0)[town_index].b[year_index + 1].key -
+								((CurveRow*) 0x8680c0)[town_index].b[year_index].key) *
+							   12) +
+						  ((CurveRow*) 0x8680c0)[town_index].b[year_index + 1].val;
 		}
-		else if (k > 0) {
-			v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].b[k - 1].key) * 12) *
-					(((CurveRow*) 0x8680c0)[townRow].b[k + 1].val - ((CurveRow*) 0x8680c0)[townRow].b[k].val) /
-					((((CurveRow*) 0x8680c0)[townRow].b[k].key - ((CurveRow*) 0x8680c0)[townRow].b[k - 1].key) * 12) +
-				((CurveRow*) 0x8680c0)[townRow].b[k].val;
+		else if (year_index > 0) {
+			curve_value = (stamp.month + (year - ((CurveRow*) 0x8680c0)[town_index].b[year_index - 1].key) * 12) *
+							  (((CurveRow*) 0x8680c0)[town_index].b[year_index + 1].val -
+							   ((CurveRow*) 0x8680c0)[town_index].b[year_index].val) /
+							  ((((CurveRow*) 0x8680c0)[town_index].b[year_index].key -
+								((CurveRow*) 0x8680c0)[town_index].b[year_index - 1].key) *
+							   12) +
+						  ((CurveRow*) 0x8680c0)[town_index].b[year_index].val;
 		}
 		else {
-			v = ((CurveRow*) 0x8680c0)[townRow].b[1].val;
+			curve_value = ((CurveRow*) 0x8680c0)[town_index].b[1].val;
 		}
-		*(int*) ((char*) 0x85ab88 + townRow * 0x2a90) = v;
+		*(int*) ((char*) 0x85ab88 + town_index * 0x2a90) = curve_value;
 	}
-	sp = *(int*) ((char*) 0x85ab88 + townRow * 0x2a90);
-	*(int*) ((char*) 0x85ab88 + townRow * 0x2a90) = *(int*) ((char*) 0x85ab8c + townRow * 0x2a90) * sp / 1000;
-	for (i = 0; i < 85; i++) {
-		pi = (int) lpObjektePROT + gm_SeasonTable[townRow].slots[i].objekt_id * sizeof(OBJECT_PROTOTYPE);
-		kind = *(char*) pi;
-		if (kind != 0x17 && kind != 0x25) {
-			gm_SeasonTable[townRow].slots[i].basis_stock =
-				(((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].basis_stock) *
+	unscaled_curve_value = *(int*) ((char*) 0x85ab88 + town_index * 0x2a90);
+	*(int*) ((char*) 0x85ab88 + town_index * 0x2a90) =
+		*(int*) ((char*) 0x85ab8c + town_index * 0x2a90) * unscaled_curve_value / 1000;
+	for (slot_index = 0; slot_index < 85; slot_index++) {
+		item_prototype_address =
+			(int) lpObjektePROT + gm_SeasonTable[town_index].slots[slot_index].objekt_id * sizeof(OBJECT_PROTOTYPE);
+		item_kind = *(char*) item_prototype_address;
+		if (item_kind != 0x17 && item_kind != 0x25) {
+			gm_SeasonTable[town_index].slots[slot_index].basis_stock =
+				(((double) gm_CalcTownSlotTargetStock(town_index, slot_index) -
+				  gm_SeasonTable[town_index].slots[slot_index].basis_stock) *
 					 0.5 +
-				 gm_SeasonTable[townRow].slots[i].basis_stock);
+				 gm_SeasonTable[town_index].slots[slot_index].basis_stock);
 		}
-		if (townRow == gm_ActiveTownIndex) {
-			gm_SeasonTable[townRow].slots[i].production_supply = gm_CalcTownSlotProductionSupply(townRow, i);
+		if (town_index == gm_ActiveTownIndex) {
+			gm_SeasonTable[town_index].slots[slot_index].production_supply =
+				gm_CalcTownSlotProductionSupply(town_index, slot_index);
 		}
 		else {
-			gm_SeasonTable[townRow].slots[i].production_supply = gm_SeasonTable[townRow].slots[i].supply_stock;
+			gm_SeasonTable[town_index].slots[slot_index].production_supply =
+				gm_SeasonTable[town_index].slots[slot_index].supply_stock;
 		}
-		gm_SeasonTable[townRow].slots[i].price = gm_CalcMarketSlotPrice(townRow, i);
-		if (gm_SeasonTable[townRow].slots[i].entries[0].kind) {
-			gm_SeasonTable[townRow].slots[i].basis_stock = gm_SeasonTable[townRow].slots[i].production_supply;
+		gm_SeasonTable[town_index].slots[slot_index].price = gm_CalcMarketSlotPrice(town_index, slot_index);
+		if (gm_SeasonTable[town_index].slots[slot_index].entries[0].kind) {
+			gm_SeasonTable[town_index].slots[slot_index].basis_stock =
+				gm_SeasonTable[town_index].slots[slot_index].production_supply;
 		}
-		gm_SeasonTable[townRow].slots[i].unk_10 = 0;
-		gm_SeasonTable[townRow].slots[i].unk_14 = 0;
-		gm_SeasonTable[townRow].slots[i].unk_1c = 0;
-		gm_SeasonTable[townRow].slots[i].unk_18 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_10 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_14 = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_1c = 0;
+		gm_SeasonTable[town_index].slots[slot_index].unk_18 = 0;
 	}
 	if (nt_ClientSocket == -1) {
-		gm_UpdateMarketStockSlots(townRow);
-		cm_SendRandomMarktSlotDelta(townRow);
+		gm_UpdateMarketStockSlots(town_index);
+		cm_SendRandomMarktSlotDelta(town_index);
 	}
 }
