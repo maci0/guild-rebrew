@@ -12,7 +12,7 @@ int gm_CheckEntityType(char* e);
 int init_AllocateGebaeudeSceneSlot(char* e);
 int init_EnsureObjektSceneContext(char* q);
 void d3_SelectSceneContext(int a, int b);
-void ch_SpawnEntityCharacter(char* o, int h, int x, int y, int view, char* name);
+int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName);
 void ch_PreloadCharacterMotions(char* v, int n, ...);
 void ch_SetVisible(char* v, int a);
 

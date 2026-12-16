@@ -7,7 +7,7 @@
 
 char* gm_QueryEntities(int, int, int, int);
 char* he_StartHandlungSearch(int, int, int, int, int);
-void d2_RunStammtischDialog(char*, char*);
+void d2_RunStammtischDialog(int gebaeude, int *objekt);
 void d2_RunPlayerStammtischDialog(int building, int table);
 
 /* ADDRESS: GOLDDE 0x00587380 */

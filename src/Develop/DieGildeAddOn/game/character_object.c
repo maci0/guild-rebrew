@@ -48,6 +48,7 @@ void ch_TakingObject(char* ev)
 
 /* Steps a drop-object event: plays the drop motion and releases the object
  * at the motion's trigger frame. */
+/* ADDRESS: GOLD 0x00405fb0 */
 /* ADDRESS: GOLDTL 0x00406b50 */
 /* ADDRESS: GOLDDE 0x00405cf0 */
 void ch_DroppingObject(char* ev)

@@ -26,7 +26,7 @@ int ai_RunBetriebUpgraden(void);
 int ai_StartBeatUp(void);
 int PrepareBuergerrecht(void*, char*, int, char*);
 int cm_RunApsSparen(void);
-int ai_StartUseObjectMilitary(void);
+int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target, void* destination);
 int ai_RunUseObjectMilitary(char* e, int* p, int* q);
 int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq);
 int ai_RunSecurityObject(char* e, int* p);

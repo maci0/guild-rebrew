@@ -35,8 +35,8 @@ extern struct gm_WeatherState_t gm_WeatherState;
 #define W_SLOTS gm_WeatherState.slots
 
 unsigned short gm_RandomMod(int);
-void d3_SetSnowEffectOptions(int, ...);
-void d3_SetRainEffectOptions(int, ...);
+void d3_SetSnowEffectOptions(int* effect, int optionCount, ...);
+void d3_SetRainEffectOptions(int* rainEffect, int optionCount, ...);
 void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 

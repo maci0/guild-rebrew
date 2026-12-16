@@ -9,7 +9,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
 
-unsigned short* gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
+unsigned short *gm_FindMostWantedCrimeTarget(void *actor, int cap, int *out, int *out_count);
 float gm_RandomFloat01(void);
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);

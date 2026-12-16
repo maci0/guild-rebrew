@@ -2,7 +2,7 @@
 extern signed char gm_SelectedMissionIndex;
 
 int d2_RunActiveHistoryMissionDialog(void);
-int d2_RunMissionDialog(void);
+int d2_RunMissionDialog();
 
 int d2_WaitHistoryMissionDialog(void);
 int d2_ShowMissionDialog(void);

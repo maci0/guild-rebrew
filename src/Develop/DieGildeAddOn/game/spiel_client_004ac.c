@@ -33,6 +33,7 @@ int gm_CalcBardPoemCost(unsigned short* e)
 	return r > x ? x : 0;
 }
 
+/* ADDRESS: GOLD 0x004ac2f0 */
 /* ADDRESS: GOLDTL 0x004ac410 */
 /* ADDRESS: GOLDDE 0x0049a750 */
 void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)

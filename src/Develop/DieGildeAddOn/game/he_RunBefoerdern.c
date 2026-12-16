@@ -16,7 +16,7 @@ void evt_RequestScriptExit(int);
 int d3_GetContextIndex(int);
 void d3_SelectSceneContext(int, int);
 void ch_DestroyCharacter(char*);
-char* ch_SpawnEntityCharacter(char*, int, float*, float*, int, int);
+int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName);
 void ch_SetBodyAttachment(int, int, char*);
 char* evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(char*, int, ...);

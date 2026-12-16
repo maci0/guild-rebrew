@@ -2638,8 +2638,17 @@
   },
   {
     "va": 4279392,
-    "size": 576,
-    "name": "fcn.00414c60"
+    "size": 572,
+    "name": "fcn.00414c60",
+    "extent_history": [
+      {
+        "old_size": 576,
+        "new_size": 572,
+        "reason": "The local pipeline measured this function at 572 bytes; the stored 576-byte extent adds trailing padding (90909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T13:04:39.860439+00:00"
+      }
+    ]
   },
   {
     "va": 4279968,
@@ -4469,8 +4478,17 @@
   },
   {
     "va": 4363184,
-    "size": 704,
-    "name": "fcn.004293b0"
+    "size": 700,
+    "name": "fcn.004293b0",
+    "extent_history": [
+      {
+        "old_size": 704,
+        "new_size": 700,
+        "reason": "The local pipeline measured this function at 700 bytes; the stored 704-byte extent adds trailing padding (90909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T13:05:05.563704+00:00"
+      }
+    ]
   },
   {
     "va": 4363888,
@@ -21670,8 +21688,17 @@
   },
   {
     "va": 5225344,
-    "size": 400,
-    "name": "fcn.004fbb80"
+    "size": 395,
+    "name": "fcn.004fbb80",
+    "extent_history": [
+      {
+        "old_size": 400,
+        "new_size": 395,
+        "reason": "The local pipeline measured this function at 395 bytes; the stored 400-byte extent adds trailing padding (9090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T13:14:12.404415+00:00"
+      }
+    ]
   },
   {
     "va": 5225744,

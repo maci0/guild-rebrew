@@ -55,7 +55,7 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 
 
 void d3_VisitSceneObjects(int, int, int, void*, char*);
-void d3_ClearMatchingAuxSlot(void);
+char d3_ClearMatchingAuxSlot(char* this, int id);
 
 
 

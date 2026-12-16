@@ -17,7 +17,7 @@ struct msg {
 };
 
 char* gm_LookupEntityRecordById(int);
-int cm_SendRawEntityPacket(struct msg*, int, char*);
+int cm_SendRawEntityPacket(char* rec, int size, char* src);
 
 /* ADDRESS: GOLDDE 0x0052c3c0 */
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2)

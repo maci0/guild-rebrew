@@ -12,7 +12,7 @@ extern char d3_Universes[];
 
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
-void d3_ClearMatchingAuxSlot(void);
+char d3_ClearMatchingAuxSlot(char* this, int id);
 void d3_VisitSceneObjects(char* u, int b, int c, void (* cb)(void), char* obj);
 
 void d3snd_StopSourceVoiceSafe(int a);

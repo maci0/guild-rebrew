@@ -26,7 +26,7 @@ char* d3_FindSceneObject(char*, int, char*, char*);
 char d3_SetSubtreeVisible(int, unsigned char);
 int gm_CheckEntityType(char*);
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));
-void d3_ShowPflanzenMapEntries(int);
+void d3_ShowPflanzenMapEntries(void* entries);
 void gm_UpdateResidenceOwnerDecor(char*);
 int d3_GetContextIndex(int);
 void ch_SetVisible(char*, int);

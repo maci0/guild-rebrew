@@ -12,7 +12,7 @@ extern char s_6ad3a8[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);
-int gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
+unsigned short *gm_FindMostWantedCrimeTarget(void *actor, int cap, int *out, int *out_count);
 int gm_GetBuildingTechEffect(int, int, int);
 int d2_GetFormWindow(int, int);
 void d2_InitWindowBounds(int);

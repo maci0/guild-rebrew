@@ -21,7 +21,7 @@ struct msg {
 };
 
 #include "Develop/Units/Error/error_message.h"
-int cm_SendRawEntityPacket(struct msg*, int, char*);
+int cm_SendRawEntityPacket(char* rec, int size, char* src);
 
 /* ADDRESS: GOLDDE 0x0052c500 */
 int he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags, int value, int x, int y, char* name, char* text2)
