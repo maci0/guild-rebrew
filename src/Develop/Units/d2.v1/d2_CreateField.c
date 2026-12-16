@@ -1,4 +1,4 @@
-#include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_ui_fields.h"
 
 #include <stdio.h>
 extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
@@ -19,7 +19,6 @@ typedef struct {
 } D2_FIELD_ELEMENT_WORDS;
 /* SIZE 0x2f4 */
 
-extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
 extern char* d2_FileObjTable;
 #endif
@@ -34,7 +33,6 @@ int d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-extern D2_CREATED_FIELD g_fa6020[];
 extern short g_5fe73c;
 #endif
 
@@ -52,16 +50,16 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	D2_FIELD_RES_DEF* resource;
 
 	i = 1;
-	if (g_fa6020[1].used != 0) {
+	if (d2_UiFields[1].used != 0) {
 		do {
 			i++;
-		} while (g_fa6020[i].used != 0);
+		} while (d2_UiFields[i].used != 0);
 		if (i > 0x7f) {
 			ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 			return -1;
 		}
 	}
-	f = &g_fa6020[i];
+	f = &d2_UiFields[i];
 	f->x = x;
 	f->y = y;
 	f->def = def;

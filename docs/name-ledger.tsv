@@ -7875,3 +7875,12 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x004c79b0	cm_ExChangePlayerIdentity.obj	cm_ExChangePlayerIdentity.graveyard_building	inferred	high	GOLD.0x004c6e10,GOLDDE.0x004b5190	gv_FindEntityGraveyardSlot returns the category 0x1d building in its first output.
 2026-12-16	GOLDTL.0x004c79b0	cm_ExChangePlayerIdentity.val	cm_ExChangePlayerIdentity.graveyard_slot	inferred	high	GOLD.0x004c6e10,GOLDDE.0x004b5190	The second output receives the matching slot from FindSlotEntryFiltered. Its first 32-bit field supplies the slot type.
 2026-12-16	GOLDTL.0x004c6f70	cm_ChkClientSellObjekt.source_inventory_head	cm_ChkClientSellObjekt.source_inventory_head_ptr	inferred	high	GOLD.0x004c63e0,GOLDDE.0x004b4760	Select the address of the building, object or entity inventory head at +0x5d, +0x14 or +0x178, then load one 32-bit value for gm_QueryEntities.
+2026-12-16	GOLD.0x006ed964	g_6ed964	d2_ZOrderStack	inferred	high	-	The destroy loop removes the same control pointer the allocator appends at this four-byte pointer.
+2026-12-16	GOLD.0x006ed94c	g_6ed94c	d2_MaxAllocatedElementId	inferred	high	-	Allocation raises this four-byte maximum. Destruction lowers it only when the slot equals it.
+2026-12-16	GOLD.0x00fa6020	g_fa6020	d2_UiFields	inferred	high	-	Creation stores type 0x41 and the field index at +0x78. Destruction uses the same 0x160 stride. Both creation probes read +0x290, the second record's used flag.
+2026-12-16	GOLD.0x0046e700	Resource	UI_FIELD	inferred	high	-	The existing field type supplies the 0x160 stride and def at +0x13c. Remove the partial view.
+2026-12-16	GOLD.0x0046e700	Resource.ref	UI_FIELD.def	inferred	high	-	Creation increments the definition reference. Destruction decrements it unless -1.
+2026-12-16	GOLD.0x0046e700	resourceId	field_index	inferred	high	-	Control data at +0x78 indexes d2_UiFields.
+2026-12-16	GOLD.0x0046e700	resource	field	inferred	high	-	Compare the indexed UI_FIELD with the current selection before clearing it.
+2026-12-16	GOLD.0x0046e700	stack	z_order	inferred	high	-	Scan d2_ZOrderStack for the removed control.
+2026-12-16	GOLD.0x0046e700	count	child_count	inferred	high	-	Parent count bounds the child ID scan and list shift.

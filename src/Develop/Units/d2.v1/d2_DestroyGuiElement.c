@@ -1,3 +1,7 @@
+#include "Develop/Units/d2.v1/d2_ui_fields.h"
+
+#include <string.h>
+
 typedef struct Parent {
 	char pad00[0x18];
 	int* list;
@@ -30,17 +34,10 @@ typedef struct Control {
 	char pad9c[0x250];
 } Control;
 
-typedef struct Resource {
-	char pad00[0x13c];
-	int ref;
-	char pad140[0x20];
-} Resource;
-
 extern Control* d2_GoldControlTable;
-extern Control** g_6ed964;
-extern int g_6ed94c;
-extern Resource* tp_d2_GoldSelectedControl;
-extern Resource g_fa6020[];
+extern Control** d2_ZOrderStack;
+extern int d2_MaxAllocatedElementId;
+extern UI_FIELD* tp_d2_GoldSelectedControl;
 void d2_FreeAnimationSlot(int);
 void d2_DestroyElementWindow(int);
 void d2_DecrementRefcount(int);
@@ -48,8 +45,6 @@ int d2_DestroySurface(char*);
 void d2_QueueDirtyRect(int, int, int, int, Window*);
 void d2_AddDirtyRect(int, int, int, int);
 void m_FreeTracked(void*);
-void* memcpy(void*, const void*, unsigned int);
-void* memset(void*, int, unsigned int);
 
 /* ADDRESS: GOLD 0x0046e700 */
 void d2_DestroyGuiElement(int slot)
@@ -57,11 +52,11 @@ void d2_DestroyGuiElement(int slot)
 	Control* element;
 	Parent* parent;
 	Window* window;
-	int resourceId;
-	Resource* resource;
-	Control** stack;
+	int field_index;
+	UI_FIELD* field;
+	Control** z_order;
 	int i;
-	int count;
+	int child_count;
 
 	element = &d2_GoldControlTable[slot];
 	if (!element->used) {
@@ -80,15 +75,15 @@ void d2_DestroyGuiElement(int slot)
 		d2_DestroyElementWindow(element->data);
 		break;
 	case 0x41:
-		resourceId = element->data;
-		resource = &g_fa6020[resourceId];
-		if (tp_d2_GoldSelectedControl == resource) {
+		field_index = element->data;
+		field = &d2_UiFields[field_index];
+		if (tp_d2_GoldSelectedControl == field) {
 			tp_d2_GoldSelectedControl = 0;
 		}
-		if (resource->ref != -1) {
-			d2_DecrementRefcount(resource->ref);
+		if (field->def != -1) {
+			d2_DecrementRefcount(field->def);
 		}
-		memset(&g_fa6020[resourceId], 0, sizeof(Resource));
+		memset(&d2_UiFields[field_index], 0, sizeof(UI_FIELD));
 		break;
 	case 0x45:
 		d2_DestroySurface(element->surface);
@@ -110,13 +105,13 @@ void d2_DestroyGuiElement(int slot)
 	}
 	parent = element->parent;
 	if (parent) {
-		count = parent->count;
+		child_count = parent->count;
 		i = 0;
-		while (i < count && parent->list[i++] != slot) {
+		while (i < child_count && parent->list[i++] != slot) {
 		}
 		--i;
-		if (i != count) {
-			memcpy(parent->list + i, parent->list + i + 1, (count - i) * 4);
+		if (i != child_count) {
+			memmove(parent->list + i, parent->list + i + 1, (child_count - i) * 4);
 		}
 		--parent->count;
 	}
@@ -132,22 +127,22 @@ void d2_DestroyGuiElement(int slot)
 	else {
 		d2_AddDirtyRect(element->x, element->y, element->w, element->h);
 	}
-	stack = g_6ed964;
+	z_order = d2_ZOrderStack;
 	i = 0;
 	do {
-		if (stack[i] == element) {
+		if (z_order[i] == element) {
 			if (i == 0x2ff) {
-				stack[0x2ff] = 0;
+				z_order[0x2ff] = 0;
 			}
 			else {
-				memcpy(stack + i, stack + i + 1, 0xbf8 - i * 4);
+				memmove(z_order + i, z_order + i + 1, 0xbf8 - i * 4);
 			}
 			break;
 		}
 		++i;
 	} while (i < 0x2ff);
-	if (slot == g_6ed94c) {
-		g_6ed94c = slot - 1;
+	if (slot == d2_MaxAllocatedElementId) {
+		d2_MaxAllocatedElementId = slot - 1;
 	}
 	memset(&d2_GoldControlTable[slot], 0, sizeof(*element));
 	d2_GoldControlTable[slot].id = slot;

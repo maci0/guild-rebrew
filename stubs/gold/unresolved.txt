@@ -10991,8 +10991,8 @@ d2_OpenInputIcon.c.obj : error LNK2001: unresolved external symbol _str_FONT
 d2_RenderAllElements.c.obj : error LNK2001: unresolved external symbol _str_FONT
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _str_d2_OpenInputIcon_Too_many_inputs_on_screen
 d2_OpenInputIcon.c.obj : error LNK2001: unresolved external symbol _str_d2_OpenInputIcon_Too_many_inputs_on_screen
-d2_CreateField.c.obj : error LNK2001: unresolved external symbol _g_fa6020
-d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _g_fa6020
+d2_CreateField.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
+d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
 d2_RunLoadNetworkGameDialog.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
 d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
@@ -11047,8 +11047,8 @@ d2_DestroyElementWindow.c.obj : error LNK2001: unresolved external symbol _d2_Go
 d2_InitScreenControls.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
 d2_FlushDirtyRects.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
 d2_ResetDisplaySurface.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
-d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _g_6ed94c
-d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _g_6ed964
+d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_MaxAllocatedElementId
+d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_ZOrderStack
 d2_RenderAllElements.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
 d2_ResizeWindow.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
 d3_DrawBuildingUpgradeLabel.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
