@@ -698970,10 +698970,10 @@ status = "RELOC"
 similarity = 96.126401
 
 ["GOLDTL.0x00585910".verification]
-source_hash = "e7e431d931a3b9e4fed77f81039874f28bc805f26fa9ba9b694d5ea26e943724"
+source_hash = "eb775df19f1748120b2ab45adc847d62b9797b9767a5ac7118eda7cee8bf563b"
 reference_hash = "8a8a121bd036c0ce247c7b04d415a997a627a83ec6bfee890fb98cbee392a914"
 reference_size = "3288"
-headers_hash = "4d3b5c5d7d9de757789f7f669f86cc4fde469819910ae9ff98bc63e69b4c0ff7"
+headers_hash = "621e518aaa2f91989654e4ed61d8385a5d14280f17ab9f286c20cc624e2d2ba1"
 compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -698981,7 +698981,7 @@ module = "GOLDTL"
 va = "0x585910"
 context_hash = ""
 defines = "(none)"
-input_hash = "a9cd628f630920763729d8a45df839fd27d2cfdce0ee3b989416753fcbe05418"
+input_hash = "0576097cbb3602d4ae59a81f661c59f732beaf7cbde507a8f6f623c6ac118b25"
 aligned_pairs = 943
 target_instructions = 981
 candidate_instructions = 981
@@ -698989,7 +698989,7 @@ hunks = 39
 similarity = 96.126401
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-16T12:56:41+00:00"
+measured_at = "2026-12-16T13:03:42+00:00"
 
 [["GOLDTL.0x00585910".status_history]]
 old_status = "STUB"
@@ -1051553,10 +1051553,10 @@ updated_by = "test"
 updated_at = "2026-12-16T12:57:06+00:00"
 
 ["GOLDDE.0x0056b5d0".verification]
-source_hash = "e7e431d931a3b9e4fed77f81039874f28bc805f26fa9ba9b694d5ea26e943724"
+source_hash = "eb775df19f1748120b2ab45adc847d62b9797b9767a5ac7118eda7cee8bf563b"
 reference_hash = "74db0f2459f69f68d02d96e3d539dceb0f0ac325454be73cee8e2f948a18fba4"
 reference_size = "3288"
-headers_hash = "4d3b5c5d7d9de757789f7f669f86cc4fde469819910ae9ff98bc63e69b4c0ff7"
+headers_hash = "621e518aaa2f91989654e4ed61d8385a5d14280f17ab9f286c20cc624e2d2ba1"
 compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -1051564,7 +1051564,7 @@ module = "GOLDDE"
 va = "0x56b5d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "50dea06e49582d7883aa2187ef3686c5b39b39f24e1631e48f384e0f5cc8d4cc"
+input_hash = "55f7c2523f50a882bdeee5948202a6dee3750f0f27e0132ba07b173f4dc31a0c"
 aligned_pairs = 943
 target_instructions = 981
 candidate_instructions = 981
@@ -1051572,7 +1051572,7 @@ hunks = 39
 similarity = 96.126401
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-16T12:57:06+00:00"
+measured_at = "2026-12-16T13:04:11+00:00"
 
 [["GOLDDE.0x0056b5d0".status_history]]
 old_status = "NEAR_MATCHING"

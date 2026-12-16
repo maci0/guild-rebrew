@@ -14347,11 +14347,6 @@ d2_RenderTutorialDebugInfo.c.obj : error LNK2001: unresolved external symbol _st
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _g_14b59e0
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _g_14b546c
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _g_14b5470
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58f4
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58f0
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58ec
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5f04
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58e8
 d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_Domizil_Alchemistry3
 d2_ConfirmFireAlchemist.c.obj : error LNK2001: unresolved external symbol _str_Locations_Domizil_skill
 d2_OnKanoneSlotUpdate.c.obj : error LNK2001: unresolved external symbol _d2_DealSummaryDirty

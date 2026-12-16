@@ -1324,10 +1324,6 @@ int g_14b57e4 = 0;
 int g_14b57fc = 0;
 char g_14b5828[1] = {0};
 int g_14b5874 = 0;
-char* g_14b58e8 = 0;
-char* g_14b58ec = 0;
-char* g_14b58f0 = 0;
-char* g_14b58f4 = 0;
 int g_14b59d0[1] = {0};
 int g_14b59e0 = 0;
 char* g_14b5a08 = 0;
@@ -1358,7 +1354,6 @@ int g_14b5ec0 = 0;
 int g_14b5ec4 = 0;
 int g_14b5ed8[1] = {0};
 char g_14b5f00[1] = {0};
-char* g_14b5f04 = 0;
 float g_14ce890[3] = {0};
 char g_5c0d90[1] = {0};
 float g_5eb780 = 0;
@@ -5674,7 +5669,7 @@ void __cdecl gm_ResetWarehouseStock(void)
 {
 }
 
-void __cdecl gm_ResolveDuelHit(void)
+void __cdecl gm_ResolveDuelHit(int action_context)
 {
 }
 

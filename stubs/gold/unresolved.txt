@@ -3789,7 +3789,6 @@ d2_RunAmtsbewerbungDialog.c.obj : error LNK2001: unresolved external symbol _d2_
 d2_RunBeatupDialog.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
 d2_RunAblassDialog.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
 d2_RunAction0x35Dialog.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
 d2_RunAlchemyDialog.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
 d2_PromptNetworkHost.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
 d2_PromptSoeldnerAmountDialog.c.obj : error LNK2001: unresolved external symbol _d2_DestroyForm
@@ -4548,7 +4547,6 @@ d2_RunAmtsbewerbungDialog.c.obj : error LNK2001: unresolved external symbol _d2_
 d2_RunBeatupDialog.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
 d2_RunBeweiseFaelschenDialog.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
 d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
 d2_RunAlchemyDialog.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
 d2_RunAmtChamberMenu.c.obj : error LNK2001: unresolved external symbol _d2_CenterDialogWindows
@@ -6779,7 +6777,6 @@ d2_RunCouncilVoteDialog.c.obj : error LNK2001: unresolved external symbol _d2_Ad
 d2_OpenPersonInfoPanel.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
 d2_OpenTransporterInfoPanel.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
 d2_OpenTutorialProgress.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
 d2_InitProdSettingControls.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
 d2_OpenBuildingInfoPanel.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
 d2_OpenEntityStatusPopup.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
@@ -10888,7 +10885,6 @@ d2_RunDomizilKabinettDialog.c.obj : error LNK2001: unresolved external symbol _d
 d2_RunDomizilSkillConfirmDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
 d2_OpenTutorialMainDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
 d2_RefreshRentAGraveOptions.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
 d2_RunAlchemyDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
 d2_OpenBlutracheDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
 d2_OpenFriedhofFogDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitWindowBounds
@@ -11044,7 +11040,6 @@ d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
 d2_ShowCabinetSpyDialog.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
 d2_UpdateKanoneDialog.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
 d2_RunAlchemyDialog.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
 d2_RunBeweiseFaelschenDialog.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
 d2_RunSpyCabinetDialog.c.obj : error LNK2001: unresolved external symbol _d2_SetElementFont
@@ -11667,11 +11662,6 @@ d2_RunSchmiedeInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_1
 d2_RunSteinbruchInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_14ad0f8
 d2_RunZigeunerInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_14ad0f8
 d2_RunAlchemistMenu.c.obj : error LNK2001: unresolved external symbol _g_14b5458
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58f4
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58f0
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58ec
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5f04
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58e8
 d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_Domizil_Alchemistry3
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_774654
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_7e46ac

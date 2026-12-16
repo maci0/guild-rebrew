@@ -2496,11 +2496,6 @@ d2_perfume_production_menus.c.obj : error LNK2001: unresolved external symbol _d
 d2_RunAlchemistMenu.c.obj : error LNK2001: unresolved external symbol _g_14b5400
 d2_RunAlchemistMenu.c.obj : error LNK2001: unresolved external symbol _g_14ad0f8
 d2_RunAlchemistMenu.c.obj : error LNK2001: unresolved external symbol _g_14b5458
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58f4
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58f0
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58ec
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5f04
-d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _g_14b58e8
 d2_RunAlchemistryWorkshopDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_Domizil_Alchemistry3
 d2_RunAlchemyDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_Domizil_Alchemistry1
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_774654
