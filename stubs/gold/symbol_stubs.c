@@ -3953,11 +3953,6 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	return 0;
 }
 
-int __cdecl ai_StartPamphlete(int a1, char* e, int busy, void* out1, void* out2)
-{
-	return 0;
-}
-
 int __cdecl ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
 {
 	return 0;

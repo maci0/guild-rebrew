@@ -1,5 +1,5 @@
 void* d3_FindTextureByName(char* name);
-void d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* dst, int sx, int sy, void* src);
+int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 
 /* ADDRESS: GOLD 0x00474d00 */
 void d2_RestoreFormPageTextures(int slot)
@@ -14,9 +14,11 @@ void d2_RestoreFormPageTextures(int slot)
 	for (i = 0; i < 2; i++) {
 		if (i == 0) {
 			name = form + 0x1ac;
-		} else if (i == 1) {
+		}
+		else if (i == 1) {
 			name = form + 0x1ec;
-		} else {
+		}
+		else {
 			continue;
 		}
 		if (*name != 0) {
@@ -24,9 +26,10 @@ void d2_RestoreFormPageTextures(int slot)
 			if (tex != 0) {
 				size = *(int*) (tex + 0x74);
 				if (i == 0) {
-					d2_BlitSurfaceToSurface(0, 0, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
-				} else {
-					d2_BlitSurfaceToSurface(0, size, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
+					d2_BlitSurfaceClipped(0, 0, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
+				}
+				else {
+					d2_BlitSurfaceClipped(0, size, size, size, *(void**) (form + 0x1a8), 0, 0, *(void**) (tex + 0x60));
 				}
 			}
 		}

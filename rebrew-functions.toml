@@ -732658,26 +732658,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00474d00".verification]
-source_hash = "63f6b3617064b14a0900c41c340dcfd7bf13cc0b8d058fb867d7e3adc2c19cd0"
+source_hash = "e8d81a10e10bf379d1e21ab7a2e7e60f14421cd81c4e51ad6a388b26393f2d6c"
 reference_hash = "711c22062045508a359834c6fb8fa4e96feac7af520b695fc5c9dd68a9fa980c"
 reference_size = "126"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x474d00"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "8dbbf164ff30331f217de57ba63155e4b34e5bb3c7dfc7dcb13397c2e88d40bc"
+input_hash = "547db602926cad55addfb039e08987ea20483a8fa84ef3f51324f847c310f59a"
 aligned_pairs = 47
 target_instructions = 47
 candidate_instructions = 47
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-16T08:17:17+00:00"
 
 [["GOLD.0x00474d00".binding_history]]
 action = "retire"
@@ -782456,25 +782456,36 @@ changed_at = "2026-12-02T21:01:31.625683+00:00"
 updated_by = "test"
 ["GOLD.0x0049d0e0"]
 size = 390
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:43+00:00"
+updated_by = "test"
+updated_at = "2026-12-16T08:16:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c"
+name = "ai_StartPamphlete"
+symbol = "_ai_StartPamphlete"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0049d0e0".verification]
-source_hash = "ac3299619e5fc26d3092d537c8ea687660a6b690b46a4b67b076c9f822a732f5"
-reference_hash = "c58a4cc6ef6dbbc64c4107a606d34f0a394ce45d99fbc187976b7d33eb77af56"
-reference_size = "400"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "15edd588c4a7213fb2cbf559ac6c8a68005322c651e7b8911bbc8bd521f6c9f7"
+reference_hash = "aafcb737c7a0296749e15d83eeb750c242b16e6e1a3afa8509049dcf9b44b839"
+reference_size = "390"
+headers_hash = "8b2ef26f403b5f09499630ff47ff16871d215e223088bc509076d1c34535ab3e"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x49d0e0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "997ae4591473abca10d2aa157cedb5bcdb4fdca68e1769ad20ea077d38888389"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:54+00:00"
+defines = "REBREW_GOLD"
+input_hash = "0909a79c83d6a57ee47e9f077595ff936828e7ffda5b41f1efd6b72ebda00622"
+aligned_pairs = 122
+target_instructions = 122
+candidate_instructions = 122
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T08:16:58+00:00"
 
 [["GOLD.0x0049d0e0".binding_history]]
 action = "retire"
@@ -782509,6 +782520,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x0049d0e0".binding_history.replacement]
+
+[["GOLD.0x0049d0e0".binding_history]]
+action = "rebind"
+reason = "Gold inventory and full 390-byte RELOC body agree with both TL clients. Direct calls and incoming references identify ai_StartPamphlete."
+changed_at = "2026-12-16T08:16:34.945889+00:00"
+counterpart_va = 0
+
+["GOLD.0x0049d0e0".binding_history.previous]
+size = 390
+
+["GOLD.0x0049d0e0".binding_history.previous.verification]
+source_hash = "ac3299619e5fc26d3092d537c8ea687660a6b690b46a4b67b076c9f822a732f5"
+reference_hash = "c58a4cc6ef6dbbc64c4107a606d34f0a394ce45d99fbc187976b7d33eb77af56"
+reference_size = "400"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x49d0e0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "997ae4591473abca10d2aa157cedb5bcdb4fdca68e1769ad20ea077d38888389"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x0049d0e0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c"
+name = "ai_StartPamphlete"
+symbol = "_ai_StartPamphlete"
+kind = "FUNCTION"
 ["GOLD.0x00504100"]
 size = 400
 file = "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c"
