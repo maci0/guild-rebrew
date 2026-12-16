@@ -2,16 +2,18 @@
 typedef struct {
 	int f0;
 	int f4;
-	int f8;
+	int material_index;
 	int fc;
-	int f10;
+	int materials;
 } D3_BIN_MAT_ALPHA_VAL_CTX;
-
 
 /* ADDRESS: GOLD 0x0044f130 */
 /* ADDRESS: GOLDTL 0x0044da60 */
 /* ADDRESS: GOLDDE 0x004437a0 */
-int d3_ReadMatAlphaValue(void* a, D3_BIN_MAT_ALPHA_VAL_CTX* p)
+int d3_ReadMatAlphaValue(void* stream, D3_BIN_MAT_ALPHA_VAL_CTX* material_context)
 {
-	return vfs_ReadByte(a, (void*) (((p->f8 * 7) << 5) + p->f10 + 0xc1));
+	return vfs_ReadByte(
+		stream,
+		(void*) (((material_context->material_index * 7) << 5) + material_context->materials + 0xc1)
+	);
 }

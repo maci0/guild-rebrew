@@ -4,7 +4,7 @@
 char d3_UpdateObjectLighting(char*);
 
 /* ADDRESS: GOLD 0x004134a0 */
-void d3_SetObjectGreyTint(int a1, int enabled)
+void d3_SetObjectGreyTint(int object_address, int enabled)
 {
 	char* object;
 	char* mesh;
@@ -12,12 +12,14 @@ void d3_SetObjectGreyTint(int a1, int enabled)
 	int i;
 	int j;
 
-	object = (char*) a1;
-	if (object == 0)
+	object = (char*) object_address;
+	if (object == 0) {
 		return;
+	}
 	mesh = *(char**) (object + 0x1cc);
-	if (mesh == 0)
+	if (mesh == 0) {
 		return;
+	}
 	if (enabled != 0) {
 		triangle = *(char**) (mesh + 4);
 		for (i = 0; i < *(int*) (*(char**) (object + 0x1cc) + 0xc); triangle += 0x28, i++) {
@@ -29,7 +31,8 @@ void d3_SetObjectGreyTint(int a1, int enabled)
 		}
 		*(unsigned char*) (object + 0x212) |= 2;
 		*(unsigned char*) (object + 0x210) |= 4;
-	} else {
+	}
+	else {
 		*(unsigned char*) (object + 0x212) &= ~2;
 		d3_UpdateObjectLighting(object);
 		*(unsigned char*) (object + 0x210) |= 4;
@@ -37,12 +40,13 @@ void d3_SetObjectGreyTint(int a1, int enabled)
 }
 #else
 /* ADDRESS: GOLDDE 0x004131e0 */
-void d3_SetObjectGreyTint(int a1, int enabled)
+void d3_SetObjectGreyTint(int object_address, int enabled)
 {
 	if (enabled != 0) {
-		d3_SetObjectColorRgb(a1, 0x80, 0x80, 0x80);
-	} else {
-		d3_SetObjectColorRgb(a1, 0, 0, 0);
+		d3_SetObjectColorRgb((char*) object_address, 0x80, 0x80, 0x80);
+	}
+	else {
+		d3_SetObjectColorRgb((char*) object_address, 0, 0, 0);
 	}
 }
 

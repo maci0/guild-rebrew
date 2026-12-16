@@ -2,23 +2,23 @@ char* vfs_ReadCString(void* stream, char* text);
 char* strrchr(char*, int);
 
 /* ADDRESS: GOLDDE 0x004436a0 */
-void d3_ReadMatBumpMap(void* r, int* o)
+void d3_ReadMatBumpMap(void* stream, int* material_context)
 {
-	char buf[0x100];
-	char* p;
-	char* d;
-	char* q;
-	char c;
+	char texture_path[0x100];
+	char* extension;
+	char* destination;
+	char* source;
+	char character;
 
-	vfs_ReadCString(r, buf);
-	p = strrchr(buf, '.');
-	if (p != 0) {
-		*p = 0;
+	vfs_ReadCString(stream, texture_path);
+	extension = strrchr(texture_path, '.');
+	if (extension != 0) {
+		*extension = 0;
 	}
-	q = buf;
-	d = (char*) o[4] + o[2] * 0xe0 + 0x40;
+	source = texture_path;
+	destination = (char*) material_context[4] + material_context[2] * 0xe0 + 0x40;
 	do {
-		c = *q++;
-		*d++ = c;
-	} while (c != 0);
+		character = *source++;
+		*destination++ = character;
+	} while (character != 0);
 }

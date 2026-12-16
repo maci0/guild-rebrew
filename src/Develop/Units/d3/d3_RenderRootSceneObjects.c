@@ -56,7 +56,7 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 #endif
 /* ADDRESS: GOLDTL 0x004385e0 */
 /* ADDRESS: GOLDDE 0x00431830 */
-unsigned char d3_RenderRootSceneObjects(int a0)
+unsigned char d3_RenderRootSceneObjects(int scene_object)
 {
 	Obj4385e0* render_object;
 	Mesh4385e0* m;
@@ -71,20 +71,20 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 	extern int d3_RenderedRootObjectCount;
 
 	slotIndex = 0;
-	render_object = *(Obj4385e0**) (a0 + 0x1cc);
-	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (a0 + 0x1ec) == 0) {
+	render_object = *(Obj4385e0**) (scene_object + 0x1cc);
+	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (scene_object + 0x1ec) == 0) {
 		goto tail;
 	}
 	drawable_mesh = (int) d3_GetObjectMesh((char*) render_object, &light_radius);
 	alpha_chain_anchor = 0;
 	flag = 0;
 	if (render_object->mesh->f2a1 & 4) {
-		*(int*) ADDR_1043028 = a0;
+		*(int*) ADDR_1043028 = scene_object;
 	}
 	m = render_object->mesh;
 	light_radius = light_radius + m->f1dc;
-	light_scale = *(float*) (*(int*) (a0 + 0x1ec) + 0x15f8);
-	if (((D3_OBJECT*) a0)->scene_kind == 1) {
+	light_scale = *(float*) (*(int*) (scene_object + 0x1ec) + 0x15f8);
+	if (((D3_OBJECT*) scene_object)->scene_kind == 1) {
 		light_scale = -light_scale;
 	}
 	for (; slotIndex < m->count; slotIndex++, m = render_object->mesh) {
@@ -92,14 +92,15 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 		if (drawable_mesh != m->f268 &&
 			(*(unsigned char*) ((char*) rec + 0x58) < 0xff || (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
 			p = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
-			p->f00 = a0;
-			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;
+			p->f00 = scene_object;
+			p->f04 = *(int*) (scene_object + 0x1ec) + 0x48;
 			p->f08 = drawable_mesh;
 			p->f0c = (int) rec;
 			p->f10 = light_radius;
 			p->f14 = light_scale;
 			p->f18 = slotIndex;
-			p->f1c = (*(unsigned char*) (a0 + 0x215) & 0x20) ? render_object->f49c : *(int*) ((char*) rec + 0x58);
+			p->f1c =
+				(*(unsigned char*) (scene_object + 0x215) & 0x20) ? render_object->f49c : *(int*) ((char*) rec + 0x58);
 			p->f20 = *(int*) ((char*) rec + 0x6c) | render_object->f324;
 			p->f24 = alpha_chain_anchor;
 			if (alpha_chain_anchor != 0) {
@@ -117,7 +118,7 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 				(*(void(__stdcall**)(void*, int, void*))(*(int*) (*(int*) D3_DEVICE8_VA) + 0x94))(
 					(void*) *(int*) D3_DEVICE8_VA,
 					0x100,
-					(void*) (*(int*) (a0 + 0x1ec) + 0x48)
+					(void*) (*(int*) (scene_object + 0x1ec) + 0x48)
 				);
 				flag = 1;
 			}

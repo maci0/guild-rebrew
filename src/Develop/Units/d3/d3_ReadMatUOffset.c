@@ -3,8 +3,10 @@
 /* ADDRESS: GOLD 0x0044f330 */
 /* ADDRESS: GOLDTL 0x0044dc60 */
 /* ADDRESS: GOLDDE 0x004439a0 */
-int d3_ReadMatUOffset(int a1, char* p)
+int d3_ReadMatUOffset(int stream, char* material_context)
 {
-    return vfs_ReadDword((void*) a1,
-        (void*) (*(int*) (p + 8) * 224 + *(int*) (p + 0x10) + 0xd4));
+	return vfs_ReadDword(
+		(void*) stream,
+		(void*) (*(int*) (material_context + 8) * 224 + *(int*) (material_context + 0x10) + 0xd4)
+	);
 }

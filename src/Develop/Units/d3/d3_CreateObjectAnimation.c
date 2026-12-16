@@ -12,19 +12,19 @@ void d3_BuildAnimSplineTangents(void* a0);
 
 /* ADDRESS: GOLDTL 0x004339e0 */
 /* ADDRESS: GOLDDE 0x0042cfa0 */
-int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
+int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
 {
 	int* animation;
-	int* v3;
-	int v6;
+	int* frame_data;
+	int last_frame;
 	int i;
 	int copy_count;
 
 	animation = 0;
-	if (*(int*) (a0 + 0x1d0) != 0) {
-		d3_FreeObjectAnimation(a0);
+	if (*(int*) (object + 0x1d0) != 0) {
+		d3_FreeObjectAnimation(object);
 	}
-	if (*(int*) (a0 + 0x218) == 4 || *(int*) (a0 + 0x218) == 3) {
+	if (*(int*) (object + 0x218) == 4 || *(int*) (object + 0x218) == 3) {
 		animation = (int*) m_alloc(0x44, str_d3_int_CreateObjAnim);
 		animation[0] = frameCount;
 		*(D3_ANIMATION_OPTIONS*) (animation + 0xb) = flags;
@@ -35,11 +35,11 @@ int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int frameCou
 
 		*(unsigned char*) ((char*) animation + 0x2d) = *(unsigned char*) ((char*) animation + 0x2d) & 0xdf;
 		*(unsigned char*) ((char*) animation + 0x34) = *(unsigned char*) ((char*) animation + 0x34) & 0xdf | 0x10;
-		v3 = (int*) m_alloc(frameCount * 0x58, str_d3_int_CrObjAnimFrameData);
-		animation[0x10] = (int) v3;
+		frame_data = (int*) m_alloc(frameCount * 0x58, str_d3_int_CrObjAnimFrameData);
+		animation[0x10] = (int) frame_data;
 		copy_count = *animation * 0x58;
 		__asm {
-			mov edi, v3
+			mov edi, frame_data
 			mov esi, srcFrames
 			mov ebx, copy_count
 			lea ecx, [edi+edi*2]
@@ -62,25 +62,27 @@ int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int frameCou
 			e = (int*) (animation[0x10] + i * 0x58);
 			*e = *e * 3;
 		}
-		animation[5] = *(int*) (a0 + 0x4c);
-		animation[6] = *(int*) (a0 + 0x50);
-		animation[7] = *(int*) (a0 + 0x54);
-		animation[8] = *(int*) (a0 + 0x84);
-		animation[9] = *(int*) (a0 + 0x88);
-		animation[10] = *(int*) (a0 + 0x8c);
+		animation[5] = *(int*) (object + 0x4c);
+		animation[6] = *(int*) (object + 0x50);
+		animation[7] = *(int*) (object + 0x54);
+		animation[8] = *(int*) (object + 0x84);
+		animation[9] = *(int*) (object + 0x88);
+		animation[10] = *(int*) (object + 0x8c);
 		if ((*(unsigned char*) ((char*) animation + 0x2d) & 2) != 0) {
-			v6 = *animation - 1;
-			animation[1] = v6;
-			animation[3] = *(int*) (animation[0x10] + v6 * 0x58) - 1;
-			animation[2] = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 0xb), v6, 0, v6, v6);
-		} else {
+			last_frame = *animation - 1;
+			animation[1] = last_frame;
+			animation[3] = *(int*) (animation[0x10] + last_frame * 0x58) - 1;
+			animation[2] =
+				d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 0xb), last_frame, 0, last_frame, last_frame);
+		}
+		else {
 			animation[1] = 0;
 			animation[3] = 0;
 			animation[2] = 1;
 		}
 		d3_BuildAnimSplineTangents(animation);
 	}
-	*(int**) (a0 + 0x1d0) = animation;
-	*(int*) (a0 + 0x40) = gm_GameTicks;
+	*(int**) (object + 0x1d0) = animation;
+	*(int*) (object + 0x40) = gm_GameTicks;
 	return animation;
 }

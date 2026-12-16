@@ -1,14 +1,13 @@
-#include <string.h>
-#include <stdlib.h>
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 #include "Develop/Units/vfs/vfs.h"
 
-
-#include "Develop/Units/d3/d3_building_anim_slot.h"
+#include <stdlib.h>
+#include <string.h>
 /* ADDRESS: GOLD 0x0040e2b0 */
 /* ADDRESS: GOLDTL 0x0040f1c0 */
 /* ADDRESS: GOLDDE 0x0040dfc0 */
-char d3_AttachMatchingAnimation(char* a0, char* a1)
+char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
 {
 	D3_ANIMATION_OPTIONS options;
 	char path[256];
@@ -22,8 +21,8 @@ char d3_AttachMatchingAnimation(char* a0, char* a1)
 	int i;
 	char copied;
 
-	object = a0;
-	motion = a1;
+	object = scene_object;
+	motion = motion_record;
 	if (strstr(object, motion) == 0) {
 		return 1;
 	}

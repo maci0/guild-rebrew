@@ -13,7 +13,7 @@ extern char* d3_ActiveCamera;
 extern int d3_CameraAnimating;
 extern float d3_CameraTargetPos[3];
 extern float g_14ce890[3];
-int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int count, void* frames);
+int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int count, void* frames);
 void d3_WrapEulerAnglesPi(void* a0, void* a1, void* a2, void* a3);
 void d3_SetObjectRotation(void* a0, void* a1);
 

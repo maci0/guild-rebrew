@@ -2,20 +2,19 @@
 
 extern char str_dquote[];
 
-
 /* ADDRESS: GOLDTL 0x0044d080 */
 /* ADDRESS: GOLDDE 0x00442e70 */
-void d3_ParseMatBlendMode(int a1, int* o)
+void d3_ParseMatBlendMode(int unused, int* material_context)
 {
-	char* s;
+	char* blend_mode;
 
-	s = strtok(0, str_dquote);
-	*((char*) o[4] + o[2] * 0xe0 + 0xc0) = 0;
-	if (strcmp(s, "MIX") == 0) {
-		*((char*) o[4] + o[2] * 0xe0 + 0xc0) = 1;
+	blend_mode = strtok(0, str_dquote);
+	*((char*) material_context[4] + material_context[2] * 0xe0 + 0xc0) = 0;
+	if (strcmp(blend_mode, "MIX") == 0) {
+		*((char*) material_context[4] + material_context[2] * 0xe0 + 0xc0) = 1;
 		return;
 	}
-	if (strcmp(s, "ADD") == 0) {
-		*((char*) o[4] + o[2] * 0xe0 + 0xc0) = 2;
+	if (strcmp(blend_mode, "ADD") == 0) {
+		*((char*) material_context[4] + material_context[2] * 0xe0 + 0xc0) = 2;
 	}
 }

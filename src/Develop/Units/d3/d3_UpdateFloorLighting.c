@@ -34,7 +34,7 @@ typedef struct LightIter {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0043ef20 */
 /* ADDRESS: GOLDDE 0x00437af0 */
-void d3_UpdateFloorLighting(char* a0)
+void d3_UpdateFloorLighting(char* floor_data)
 {
 	char* lum;
 	char* bmp;
@@ -78,16 +78,16 @@ void d3_UpdateFloorLighting(char* a0)
 	float chan;
 	LightIter it;
 	char* fillDst;
-	char* self = a0; /* native stores the fill count over the a0 argument slot */
+	char* self = floor_data; /* native stores the fill count over the floor_data argument slot */
 
 	if ((((D3_FLOOR_TL*) self)->renderFlags & 2) == 0 && ((D3_FLOOR_TL*) self)->lightMask != 0) {
 		d3_InvalidateFloorChunks(self);
 		w = *(int*) self;
-		a0 = (char*) (w * w);
+		floor_data = (char*) (w * w);
 		fillDst = *(char**) (self + 0x1c);
 		__asm {
 			mov edi, fillDst
-			mov ebx, a0
+			mov ebx, floor_data
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3

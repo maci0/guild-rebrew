@@ -16,11 +16,10 @@ typedef struct {
 	char unbekannt_020[0x58 - 0x20];
 } frame_00412900;
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
-int* d3_CreateObjectAnimation(char* a0, flags_00412900 a1, int a2, frame_00412900* a3);
+int* d3_CreateObjectAnimation(char* object, flags_00412900 flags, int frameCount, frame_00412900* srcFrames);
 
 /* ADDRESS: GOLDTL 0x00412900 */
 int* d3_StartCameraAnimation(char* obj, float* pos, int id)

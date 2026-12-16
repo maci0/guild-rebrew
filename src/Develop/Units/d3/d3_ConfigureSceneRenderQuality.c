@@ -25,7 +25,7 @@ void d3_SelectSceneContext(int, int);
 /* ADDRESS: GOLDDE 0x004325a0 */
 void d3_ConfigureSceneRenderQuality(
 	unsigned char floor_mipmapping,
-	int a2,
+	int unused,
 	unsigned char texture_mip_skip,
 	unsigned int requested_shadow_texture_size,
 	SCENE_PROGRESS progress

@@ -192,7 +192,7 @@ extern char* d3_ActiveCamera;
 #endif
 /* ADDRESS: GOLDTL 0x0043ad20 */
 /* ADDRESS: GOLDDE 0x00433ae0 */
-void d3_RenderScene(char a0, int a1)
+void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 {
 	int v3;
 	int cull_mode;
@@ -200,7 +200,7 @@ void d3_RenderScene(char a0, int a1)
 	int* drawNode;
 	float fogDistance;
 	int drawFlags;
-	int spare;
+	int water_animation_flag;
 	int lockTmp;
 	unsigned char matLo;
 	unsigned char matHi;
@@ -209,7 +209,7 @@ void d3_RenderScene(char a0, int a1)
 	unsigned char nodeByte;
 
 	v3 = d3_SceneRenderLock;
-	spare = a1;
+	water_animation_flag = update_animated_materials;
 	if (d3_SceneRenderLock < 0) {
 		v3 = 0;
 		d3_SceneRenderLock = v3;
@@ -225,7 +225,7 @@ void d3_RenderScene(char a0, int a1)
 		}
 		*(int*) &d3_PlanarReflectionTarget = 0;
 		d3_CollectSceneLights(*(int*) &d3_ActiveCamera, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
-		if (a0) {
+		if (update_light_flickers) {
 			d3_UpdateSceneLightFlickers();
 		}
 		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
@@ -312,7 +312,7 @@ void d3_RenderScene(char a0, int a1)
 			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
 		if (*(int*) &d3_CurrentFloor) {
-			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, spare);
+			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, water_animation_flag);
 		}
 		m_pool_clear((int) &d3_RenderNodePool);
 		d3_AlphaRenderListHead = 0;

@@ -1,7 +1,7 @@
 extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 #include "Develop/Units/d3/d3_animation.h"
-void d3_ReplaceObjectModel(char* e, int v);
+void d3_ReplaceObjectModel(char* object, int model_name);
 
 /* ADDRESS: GOLDTL 0x0040e9c0 */
 /* ADDRESS: GOLDDE 0x0040d7c0 */
@@ -18,7 +18,11 @@ int ecmd_SetAngle(char** a, float* x, float* y, float* z)
 #endif
 		return 0;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_SetAngle: Could not find object to set the angle...");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
+		"ecmd_SetAngle: Could not find object to set the angle..."
+	);
 	return 0;
 }
 
@@ -28,11 +32,24 @@ int ecmd_SetAngle(char** a, float* x, float* y, float* z)
 int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(*a, *x, *y, *z, *(float*) (*a + 0x84),
-			     *(float*) (*a + 0x88), *(float*) (*a + 0x8c), *w, 0);
+		d3_AnimateObjectToTransform(
+			*a,
+			*x,
+			*y,
+			*z,
+			*(float*) (*a + 0x84),
+			*(float*) (*a + 0x88),
+			*(float*) (*a + 0x8c),
+			*w,
+			0
+		);
 		return 0;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_MoveObject: Could not find object to move...");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
+		"ecmd_MoveObject: Could not find object to move..."
+	);
 	return 0;
 }
 
@@ -42,11 +59,24 @@ int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(*a, *(float*) (*a + 0x4c), *(float*) (*a + 0x50), *(float*) (*a + 0x54),
-			     *x * 0.017453292f, *y * 0.017453292f, *z * 0.017453292f, *w, 0);
+		d3_AnimateObjectToTransform(
+			*a,
+			*(float*) (*a + 0x4c),
+			*(float*) (*a + 0x50),
+			*(float*) (*a + 0x54),
+			*x * 0.017453292f,
+			*y * 0.017453292f,
+			*z * 0.017453292f,
+			*w,
+			0
+		);
 		return a;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_RotateObject: Could not find object to rotate...");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
+		"ecmd_RotateObject: Could not find object to rotate..."
+	);
 	return a;
 }
 
@@ -56,12 +86,24 @@ char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w)
 int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(*a, *x + *(float*) (*a + 0x4c), *y + *(float*) (*a + 0x50),
-			     *z + *(float*) (*a + 0x54), *(float*) (*a + 0x84), *(float*) (*a + 0x88),
-			     *(float*) (*a + 0x8c), *w, 0);
+		d3_AnimateObjectToTransform(
+			*a,
+			*x + *(float*) (*a + 0x4c),
+			*y + *(float*) (*a + 0x50),
+			*z + *(float*) (*a + 0x54),
+			*(float*) (*a + 0x84),
+			*(float*) (*a + 0x88),
+			*(float*) (*a + 0x8c),
+			*w,
+			0
+		);
 		return 0;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_MoveObjectRelative: Could not find object to move...");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
+		"ecmd_MoveObjectRelative: Could not find object to move..."
+	);
 	return 0;
 }
 
@@ -71,13 +113,24 @@ int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w)
 int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(*a, *(float*) (*a + 0x4c), *(float*) (*a + 0x50), *(float*) (*a + 0x54),
-			     *x * 0.017453292f + *(float*) (*a + 0x84),
-			     *y * 0.017453292f + *(float*) (*a + 0x88),
-			     *z * 0.017453292f + *(float*) (*a + 0x8c), *w, 0);
+		d3_AnimateObjectToTransform(
+			*a,
+			*(float*) (*a + 0x4c),
+			*(float*) (*a + 0x50),
+			*(float*) (*a + 0x54),
+			*x * 0.017453292f + *(float*) (*a + 0x84),
+			*y * 0.017453292f + *(float*) (*a + 0x88),
+			*z * 0.017453292f + *(float*) (*a + 0x8c),
+			*w,
+			0
+		);
 		return 1;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_RotateObjectRelative: Could not find object to rotate...");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
+		"ecmd_RotateObjectRelative: Could not find object to rotate..."
+	);
 	return 1;
 }
 
@@ -90,6 +143,10 @@ int ecmd_ReplaceObject(char** a, int* v)
 		d3_ReplaceObjectModel(*a, *v);
 		return 1;
 	}
-	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_ReplaceObject: Could not find object to replace...");
+	evt_LogScriptError(
+		evt_CurrentScript,
+		*(int*) (evt_CurrentScript + 0x118),
+		"ecmd_ReplaceObject: Could not find object to replace..."
+	);
 	return 1;
 }

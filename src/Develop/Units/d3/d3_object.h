@@ -177,7 +177,7 @@ char d3_SetTextureFormatAndReload(char* a, int v);
 
 #ifndef REBREW_SERVER
 void d3_ReparentFackelLights(int x);
-char d3_UpdateBloodSprayParticles(char* a0, int timeNow);
+char d3_UpdateBloodSprayParticles(char* emitter, int timeNow);
 void d3_InitBuildingSceneAnimRates(char* o);
 void d3_ReleaseTerrainSurfaces(char* o);
 #endif
@@ -287,16 +287,29 @@ void d3_CollectSceneLights(int ctx, unsigned char mask);
 int d3_CompareLightWeightDesc(float* lhs, float* rhs);
 char d3_ComputeObjectBoundingSphere(char* obj, char* cam, float* center, float* radius);
 char d3_ComputeObjectBounds(char* e, float* lo, float* hi);
-int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, float* a4, float* a5);
+int d3_ComputeObjectFootprintCorners(
+	char* obj,
+	float height_limit,
+	float* min_x_min_z,
+	float* max_x_min_z,
+	float* max_x_max_z,
+	float* min_x_max_z
+);
 void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj);
 int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d, void* e);
 float d3_ComputeYawToTarget(char* obj, float* target);
 void d3_ConvertSurfaceFormat(void* destination, void* dstPalette, void* source, void* srcPalette);
-int d3_CreateDeviceTexture(int size, int a2, int a3, void** out, unsigned char levels);
+int d3_CreateDeviceTexture(
+	int edge_length,
+	int format,
+	int usage,
+	void** texture_out,
+	unsigned char additional_mip_levels
+);
 char d3_CreatePennantAtFlagDummy(char* e, char* o);
 void d3_CreateRenderVertexBuffers(void);
 void d3_CreateSceneCameras(void);
-void d3_CreateSceneRain(int a1);
+void d3_CreateSceneRain(int count);
 int d3_CreateSceneTexture(
 	char* name,
 	int texSize,
@@ -337,7 +350,7 @@ char* d3_FindNearestConquerNode(char* e);
 int d3_FindNearestPaletteColor(int r, int g, int b);
 int d3_FindSceneEventId(const char* name);
 char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask);
-int d3_FindSceneObjectByName(int a1, int flags);
+int d3_FindSceneObjectByName(int search_name, int flags);
 char* d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
 char* d3_FindTextureFrame(int index, char frame);
 extern unsigned char d3_FloorMipmapEnabled;
@@ -363,7 +376,7 @@ int d3_GetFormatBpp(int format);
 int d3_GetMeshMemorySize(char* a);
 float d3_GetModelRadius(int unused, char* node);
 int d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
-char* d3_GetSceneEntry(int a1);
+char* d3_GetSceneEntry(int sceneId);
 int d3_GetScenePresetCount(unsigned int a);
 void* d3_GetSceneState(void);
 void d3_HandleCameraLevelKey(void);
@@ -486,7 +499,7 @@ void d3_SetInteriorLightingDefaults(void);
 void d3_SetNodePositionXYZ(int node, int x, int y, int z);
 void d3_SetObjectColor(char* obj, char r, char g, char b);
 char d3_SetObjectColorCallback(char* a, int* v);
-void d3_SetObjectGreyTint(int a1, int enabled);
+void d3_SetObjectGreyTint(int object_address, int enabled);
 void d3_SetObjectGroundPosition(char* obj, float* pos);
 void d3_SetRenderMaterialState(
 	unsigned char alpha,
@@ -519,7 +532,14 @@ void d3_ShutdownTextures(void);
 float d3_SignedPlanarAngle(float* a, float* b);
 float d3_Smoothstep(float lo, float hi, float x);
 extern void* d3_SnowVertexBuffer;
-int* d3_SpawnBlutEffect(int unused, int mode, int v0, int v1, int v2, int v3);
+int* d3_SpawnBlutEffect(
+	int attached_scene_object,
+	int mode,
+	int z_velocity_scale,
+	int spray_speed_spread,
+	int y_velocity_scale,
+	int vertical_spawn_base
+);
 char* d3_SpawnCityMapMarker(char* name);
 char* d3_SpawnCityMarkerObject(char* name);
 char* d3_SpawnObject(int kind, char* name);
@@ -546,7 +566,7 @@ int d3_UpdateCameraController(void);
 void d3_UpdateCannonAimMatrices(char* obj);
 void d3_UpdateConquerFlag(int* orderRecord);
 void d3_UpdateDaylightPhase(char* now);
-void d3_UpdateFloorLighting(char* a0);
+void d3_UpdateFloorLighting(char* floor_data);
 int d3_UpdateMineExplosions(void);
 void d3_UpdateObjectHierarchyLighting(char* a);
 void d3_UpdateObjectLodAndLighting(char* o);
@@ -623,14 +643,30 @@ extern short io_ActiveCursorY;
 extern short io_PolledCursorY;
 extern char str_D_develop_Units_d3_d3_d3d_c[];
 int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b);
-int CameraFlightEnhanced(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int CameraFlightEnhanced(
+	int* script_duration,
+	int* waypoint_name_1,
+	int* waypoint_name_2,
+	int* waypoint_name_3,
+	int* waypoint_name_4,
+	int* waypoint_name_5,
+	int* waypoint_name_6
+);
 int CreateObjectGroupAtDummy(char** name, char** a);
 int* CreateParticle(int* a1);
 int CreateRain(int* arg);
 int DetachAnimFromAll(char** args);
 int GetObjectHandle(int* id);
-int NewCameraFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
-int RenameObject(int* a1, int* sourceRef);
+int NewCameraFlight(
+	int* script_duration,
+	int* waypoint_name_1,
+	int* waypoint_name_2,
+	int* waypoint_name_3,
+	int* waypoint_name_4,
+	int* waypoint_name_5,
+	int* waypoint_name_6
+);
+int RenameObject(int* destinationNameRef, int* sourceNameRef);
 int SelectAllTextureSets(char** args, char* pflag);
 void d3_FillVertexRecordValues(int val, int n, int* out);
 int d3_FindMappedVertex(char* p, int position, int kind, unsigned char value);
@@ -776,7 +812,7 @@ extern unsigned int d3_FriedhofChatLastTick;
 extern float d3_FrustumHalfFovX;
 extern float d3_FrustumHalfFovY;
 extern float d3_FrustumPlanes[24];
-void d3_GetObjectEulerRotation(void* a1, int a2);
+void d3_GetObjectEulerRotation(void* obj, int out_angles);
 extern char d3_Initialized;
 extern float d3_InvViewportZFar;
 char d3_InvalidateObjectState(char* a, char b);

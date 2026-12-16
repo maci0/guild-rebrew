@@ -3,7 +3,6 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-
 void d3_UpdateObjectCameraTransform(char*, char*, int);
 #if defined(REBREW_GOLD)
 void d3_UpdateObjectLodMesh(void*);
@@ -12,7 +11,14 @@ void d3_UpdateObjectLodMesh(void*);
 /* ADDRESS: GOLDTL 0x00413480 */
 /* ADDRESS: GOLDDE 0x00411a30 */
 /* ADDRESS: GOLD 0x00411d10 */
-int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, float* a4, float* a5)
+int d3_ComputeObjectFootprintCorners(
+	char* obj,
+	float height_limit,
+	float* min_x_min_z,
+	float* max_x_min_z,
+	float* max_x_max_z,
+	float* min_x_max_z
+)
 {
 	float lo[4];
 	float hi[4];
@@ -34,7 +40,7 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 	n = *(int*) (m + 8);
 	e = *(char**) m;
 	for (i = 0; i < n; e += 0x50, i++) {
-		if (*(float*) (e + 4) <= a1) {
+		if (*(float*) (e + 4) <= height_limit) {
 			q = *(float**) (e + 0x48);
 			lo[0] = q[0];
 			lo[1] = q[1];
@@ -46,7 +52,7 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		}
 	}
 	for (; i < *(int*) (m + 8); i++, e += 0x50) {
-		if (*(float*) (e + 4) <= a1) {
+		if (*(float*) (e + 4) <= height_limit) {
 			q = *(float**) (e + 0x48);
 			for (j = 0; j < 3; j++) {
 				lo[j] = MIN(lo[j], q[j]);
@@ -67,7 +73,7 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		do {
 			if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +
 					*(float*) (e + 0x3c) <=
-				a1) {
+				height_limit) {
 				q = p;
 				lo[0] = q[0];
 				hi[0] = q[0];
@@ -88,7 +94,7 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		do {
 			if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +
 					*(float*) (e + 0x3c) <=
-				a1) {
+				height_limit) {
 				for (j = 0, q = p; j < 3; j++, q++) {
 					lo[j] = *q > lo[j] ? lo[j] : *q;
 					hi[j] = *q < hi[j] ? hi[j] : *q;
@@ -102,18 +108,18 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = lo[2];
-	d3_TransformToObjectSpace(obj, t, a2);
+	d3_TransformToObjectSpace(obj, t, min_x_min_z);
 	t[0] = hi[0];
 	t[1] = lo[1];
 	t[2] = lo[2];
-	d3_TransformToObjectSpace(obj, t, a3);
+	d3_TransformToObjectSpace(obj, t, max_x_min_z);
 	t[0] = hi[0];
 	t[1] = lo[1];
 	t[2] = hi[2];
-	d3_TransformToObjectSpace(obj, t, a4);
+	d3_TransformToObjectSpace(obj, t, max_x_max_z);
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = hi[2];
-	d3_TransformToObjectSpace(obj, t, a5);
+	d3_TransformToObjectSpace(obj, t, min_x_max_z);
 	return 0;
 }

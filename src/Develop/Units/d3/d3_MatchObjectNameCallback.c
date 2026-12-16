@@ -1,14 +1,13 @@
 #include "Develop/Units/d3/d3_object.h"
 
-
 int strcmpi(int, int);
 
 /* ADDRESS: GOLDDE 0x004115f0 */
 /* ADDRESS: GOLD 0x004118d0 */
-char d3_MatchObjectNameCallback(int a1, int a2)
+char d3_MatchObjectNameCallback(int scene_object, int search_name)
 {
-	if (strcmpi(a1, a2) == 0) {
-		*&d3_FoundSceneObject = a1;
+	if (strcmpi(scene_object, search_name) == 0) {
+		*&d3_FoundSceneObject = scene_object;
 		return 0;
 	}
 	return 1;

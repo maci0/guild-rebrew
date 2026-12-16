@@ -16,7 +16,7 @@ char* gm_AddObjekt(void);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f880 */
-void d3_CollectUnusedSceneObjects(int a1, char** list)
+void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 {
 	float pa[4];
 	float pb[4];
@@ -28,7 +28,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 
 	d3_PrefixObjectCount = 0;
 	d3_PrefixObjectList = list;
-	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, a1);
+	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = d3_PrefixObjectList[i];
 		if (e == 0) {
@@ -73,7 +73,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 #else
 /* ADDRESS: GOLDTL 0x00598150 */
 /* ADDRESS: GOLDDE 0x0057d900 */
-void d3_CollectUnusedSceneObjects(int a1, char** list)
+void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 {
 	float pa[4];
 	float pb[4];
@@ -85,7 +85,7 @@ void d3_CollectUnusedSceneObjects(int a1, char** list)
 
 	d3_PrefixObjectCount = 0;
 	d3_PrefixObjectList = list;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, a1);
+	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = d3_PrefixObjectList[i];
 		if (e == 0) {
