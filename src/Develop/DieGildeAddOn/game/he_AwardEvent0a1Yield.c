@@ -5,20 +5,20 @@
 #include <string.h>
 typedef struct {
 	int id;
-	int a;
-	int b;
+	int availability_value;
+	int object_entity_id;
 	char* item;
-} Slot57ceb0;
+} HE_YIELD_SLOT;
 
 typedef struct {
 	int total;
 	int blocked;
 	int free;
-} Counts57ceb0;
+} HE_YIELD_COUNTS;
 
-ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* gm_LookupEntityRecordById(int entity_id);
 int gm_ResolveEntityById(void** out, void** existing, void** static_ptr, int entity_id);
-void gm_CheckEntityObjectSlots(char* e, int n, Slot57ceb0* slots, Counts57ceb0* cnt);
+void gm_CheckEntityObjectSlots(char* entity, int slotCount, HE_YIELD_SLOT* slots, HE_YIELD_COUNTS* counts);
 int io_FormatTextBuffer(char* dst, int id, ...);
 int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags);
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
@@ -29,19 +29,19 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 /* ADDRESS: GOLDDE 0x00562ce0 */
 void he_AwardEvent0a1Yield(char* entity)
 {
-	char buf[0x200];
-	char msg[0x100];
-	Slot57ceb0 slots[4];
-	Counts57ceb0 counts;
-	int handles[4];
+	char message[0x200];
+	char yield_text[0x100];
+	HE_YIELD_SLOT slots[4];
+	HE_YIELD_COUNTS counts;
+	int sale_ids[4];
 	ENTITY_SLOT* ownerRec;
-	unsigned short* p;
+	unsigned short* object_id;
 	char* item;
-	int n;
-	int queued;
-	int i;
+	int slot_count;
+	int sale_count;
+	int remaining;
 	void* resolvedTarget;
-	Slot57ceb0* sp;
+	HE_YIELD_SLOT* slot;
 
 	ownerRec = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->owner);
 	if (ownerRec == 0) {
@@ -51,33 +51,35 @@ void he_AwardEvent0a1Yield(char* entity)
 	if (resolvedTarget == 0) {
 		return;
 	}
-	p = (unsigned short*) (entity + 0xc8);
 	memset(slots, 0, sizeof(slots));
-	sp = slots;
-	n = 0;
-	for (i = 4; i != 0; i--) {
-		if (*p != 0) {
-			sp->id = *p;
-			n++;
-			sp++;
+	slot_count = 0;
+	slot = slots;
+	object_id = (unsigned short*) (entity + 0xc8);
+	for (remaining = 4; remaining != 0; remaining--) {
+		if (*object_id != 0) {
+			slot->id = *object_id;
+			slot_count++;
+			slot++;
 		}
-		p++;
+		object_id++;
 	}
-	if (n != 0) {
-		gm_CheckEntityObjectSlots((char*) ownerRec, n, slots, &counts);
-		queued = 0;
-		for (sp = slots, p = (unsigned short*) (entity + 0xc8); n > 0; p++, sp++, n--) {
-			if (*p != 0) {
-				item = sp->item;
+	if (slot_count != 0) {
+		gm_CheckEntityObjectSlots((char*) ownerRec, slot_count, slots, &counts);
+		sale_count = 0;
+		for (slot = slots, object_id = (unsigned short*) (entity + 0xc8); slot_count > 0;
+			 object_id++, slot++, slot_count--) {
+			if (*object_id != 0) {
+				item = slot->item;
 				if (item != 0) {
 					if (*(int*) (item + 0xe) >= 3) {
-						((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(*p, gm_ActiveTownIndex);
+						((HE_ACTION_RECORD*) entity)->f_ac.s32 +=
+							(int) gm_GetSeasonPrice(*object_id, gm_ActiveTownIndex);
 					}
 					else {
 						cm_SendSellObjekt(
 							ownerRec->entity_id.s32,
 							-1,
-							handles[queued++] = *p,
+							sale_ids[sale_count++] = *object_id,
 							1,
 							gm_ActiveTownIndex,
 							0
@@ -85,22 +87,29 @@ void he_AwardEvent0a1Yield(char* entity)
 					}
 				}
 				else if (counts.total >= 6) {
-					((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(*p, gm_ActiveTownIndex);
+					((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(*object_id, gm_ActiveTownIndex);
 				}
 				else {
 					counts.total++;
-					cm_SendSellObjekt(ownerRec->entity_id.s32, -1, handles[queued++] = *p, 1, gm_ActiveTownIndex, 0);
+					cm_SendSellObjekt(
+						ownerRec->entity_id.s32,
+						-1,
+						sale_ids[sale_count++] = *object_id,
+						1,
+						gm_ActiveTownIndex,
+						0
+					);
 				}
 			}
 		}
-		if (queued != 0) {
-			io_FormatTextBuffer(msg, 0x41f2, *(unsigned int*) (entity + 0xac));
+		if (sale_count != 0) {
+			io_FormatTextBuffer(yield_text, 0x41f2, *(unsigned int*) (entity + 0xac));
 			goto done_format;
 		}
 	}
-	io_FormatTextBuffer(msg, 0x41f1, *(unsigned int*) (entity + 0xac));
+	io_FormatTextBuffer(yield_text, 0x41f1, *(unsigned int*) (entity + 0xac));
 done_format:
 	cm_RequestTransferCurrencyNoKill(ownerRec->entity_id.s32, -1, gm_ActiveTownIndex, *(unsigned int*) (entity + 0xac));
-	io_FormatTextBuffer(buf, 0x41f0, resolvedTarget, msg);
-	he_PostEntityMessage(ownerRec->entity_id.s32, -1, buf, 0, 0x5ff, 0);
+	io_FormatTextBuffer(message, 0x41f0, resolvedTarget, yield_text);
+	he_PostEntityMessage(ownerRec->entity_id.s32, -1, message, 0, 0x5ff, 0);
 }

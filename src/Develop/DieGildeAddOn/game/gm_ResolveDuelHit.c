@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "game_data.h"
 
 #include <string.h>
 WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
@@ -25,15 +24,9 @@ extern char str_schuss_s[9];
 int io_FormatTextBuffer(void*, ...);
 void d2_ShowStatusBanner(char*);
 
-/* Message-dialog handler: look up the topic text and the current page, pick
-   the reply text by message kind, then lay out the portrait, the speaker and
-   the page counter. */
-#define ADDR_772ECC ((int) cut_PistolSampleBank)
-#define ADDR_772EC8 ((int) cut_DaggerSampleBank)
-#define ADDR_772ED0 ((int) cut_SwordSampleBank)
 /* ADDRESS: GOLDTL 0x004d4950 */
 /* ADDRESS: GOLDDE 0x004c18a0 */
-void gm_ResolveDuelHit(int ctx)
+void gm_ResolveDuelHit(int action_context)
 {
 	char* attacker;
 	unsigned short* target;
@@ -43,12 +36,13 @@ void gm_ResolveDuelHit(int ctx)
 	int hit_timer;
 	char animations[2][0x20] = {"kampf/arm_greifen", "kampf/bauch_greifen"};
 	char message[0x100];
-	int active_item_or_animation_action;
-	int r;
+	int active_item;
+	int animation_action;
+	int sound_roll;
 
-	attacker = *(char**) (ctx + 0x180);
-	target = *(unsigned short**) (ctx + 0x17c);
-	hit_timer = *(int*) (ctx + 0x184);
+	attacker = *(char**) (action_context + 0x180);
+	target = *(unsigned short**) (action_context + 0x17c);
+	hit_timer = *(int*) (action_context + 0x184);
 	weapon_in_range = 1;
 	target_weapon = gm_GetEquippedCombatGear((char*) target);
 	attacker_weapon = gm_GetEquippedCombatGear(attacker);
@@ -61,40 +55,32 @@ void gm_ResolveDuelHit(int ctx)
 	}
 	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive &&
 		(attacker_weapon->f_58 == 1 || attacker_weapon->f_58 == 2)) {
-		active_item_or_animation_action = (int) gm_FindEntityActiveItem(attacker);
-		if (active_item_or_animation_action) {
+		active_item = (int) gm_FindEntityActiveItem(attacker);
+		if (active_item) {
 			int cleared_item_state;
 			cleared_item_state = -1;
-			cm_BeginPacketFieldDelta(
-				(char*) active_item_or_animation_action,
-				*(int*) (active_item_or_animation_action + 2)
-			);
-			cm_AppendPacketFieldValue(
-				4,
-				1,
-				(active_item_or_animation_action - (int) cm_PacketDeltaBase) + 0x20,
-				&cleared_item_state
-			);
+			cm_BeginPacketFieldDelta((char*) active_item, *(int*) (active_item + 2));
+			cm_AppendPacketFieldValue(4, 1, (active_item - (int) cm_PacketDeltaBase) + 0x20, &cleared_item_state);
 			cm_RequestChangeAttribute();
 		}
 	}
 	if (hit_timer) {
-		r = cut_RandMod(10);
-		if ((int) cut_CombatDefenderEntity == *(int*) ((char*) target + 0x16c)) {
+		sound_roll = cut_RandMod(10);
+		if (*(unsigned short**) ((char*) target + 0x16c) == *(unsigned short* volatile*) &cut_CombatDefenderEntity) {
 			d3_ScheduleActionTimer((char*) target, hit_timer, 1);
 		}
 		else {
 			d3_ScheduleActionTimer((char*) target, hit_timer, 2);
 		}
-		if (r > 8) {
-			if (*(int*) (ctx + 0x188) != *(int*) ((int) cut_CombatDefenderEntity + 4)) {
+		if (sound_roll > 8) {
+			if (*(int*) (action_context + 0x188) != *(int*) ((int) cut_CombatDefenderEntity + 4)) {
 				d3snd_QueueSound(*target, cut_AttackerPainSampleBank, str_K_C2C_SCHMERZ, -1, 500);
 			}
 			else {
 				d3snd_QueueSound(*target, cut_DefenderPainSampleBank, str_K_C2C_SCHMERZ, -1, 500);
 			}
 		}
-		else if (r > 5) {
+		else if (sound_roll > 5) {
 			sb_PlayVoice((char*) 0, str_Schmerzschrei, 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
@@ -112,7 +98,7 @@ void gm_ResolveDuelHit(int ctx)
 			sb_PlayVoice(0, str_Treffer, 1, 0x3f, 0x7f, 0, 0);
 		}
 		else {
-			sb_PlayVoice(*(char**) ADDR_772ED0, str_Daneben_s, 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayVoice(*(char**) cut_SwordSampleBank, str_Daneben_s, 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	else if (attacker_weapon->f_0 == 0x154 || attacker_weapon->f_0 == 0x16e || attacker_weapon->f_0 == 0x172) {
@@ -120,11 +106,11 @@ void gm_ResolveDuelHit(int ctx)
 			sb_PlayVoice(0, str_Treffer, 1, 0x3f, 0x7f, 0, 0);
 		}
 		else {
-			sb_PlayVoice(*(char**) ADDR_772EC8, str_Daneben_s, 1, 0x3f, 0x7f, 0, 0);
+			sb_PlayVoice(*(char**) cut_DaggerSampleBank, str_Daneben_s, 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	else if (attacker_weapon->f_0 == 0x15e) {
-		sb_PlayVoice(*(char**) ADDR_772ECC, str_schuss_s, 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayVoice(*(char**) cut_PistolSampleBank, str_schuss_s, 1, 0x3f, 0x7f, 0, 0);
 	}
 	else {
 		if (attacker_weapon->f_0 == 0x160) {
@@ -150,8 +136,8 @@ draw:
 			0x3e0f5c29,
 			0x425c0000
 		);
-		active_item_or_animation_action = *(int*) (*(int*) ((char*) target + 0x184) + 0x128);
-		if (!active_item_or_animation_action || *(char*) (active_item_or_animation_action + 9) == ';') {
+		animation_action = *(int*) (*(int*) ((char*) target + 0x184) + 0x128);
+		if (!animation_action || *(char*) (animation_action + 9) == ';') {
 			ch_CancelActionQueue((char*) *(int*) ((char*) target + 0x184));
 			ch_NewAnimationAction(*(unsigned int*) ((char*) target + 0x184), animations[cut_RandMod(2)], 1, 1.4f);
 		}
@@ -163,8 +149,8 @@ draw:
 		}
 	}
 	else {
-		active_item_or_animation_action = *(int*) (*(int*) ((char*) target + 0x184) + 0x128);
-		if (!active_item_or_animation_action || *(char*) (active_item_or_animation_action + 9) == ';') {
+		animation_action = *(int*) (*(int*) ((char*) target + 0x184) + 0x128);
+		if (!animation_action || *(char*) (animation_action + 9) == ';') {
 			ch_CancelActionQueue((char*) *(int*) ((char*) target + 0x184));
 			if (attacker_weapon->f_0 != 0x15e && attacker_weapon->f_0 != 0x160) {
 				ch_NewAnimationAction(*(unsigned int*) ((char*) target + 0x184), str_kampf_stich_abwehr, 1, 1.4f);

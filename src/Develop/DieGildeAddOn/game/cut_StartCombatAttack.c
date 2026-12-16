@@ -23,7 +23,7 @@ void sb_PlayVoice(char*, char*, int, int, int, int, int);
 unsigned int cut_RandMod(unsigned int);
 int d3snd_QueueSound(int, int, char*, int, int);
 int gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
-void gm_ResolveDuelHit(void);
+void gm_ResolveDuelHit(int action_context);
 void cut_FinishBombThrow(void);
 void cut_FinishPotThrow(void);
 int gm_RandomMod(unsigned short);
@@ -107,17 +107,17 @@ make_task:
 	else {
 		if (r->f_0 == 0) {
 			if (i != 0) {
-				task = ch_CreateQueuedAction(rec->character_instance.p, (void (*)(int)) gm_ResolveDuelHit, 8, 0x2e, 1);
+				task = ch_CreateQueuedAction(rec->character_instance.p, gm_ResolveDuelHit, 8, 0x2e, 1);
 			}
 			else {
-				task = ch_CreateQueuedAction(rec->character_instance.p, (void (*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
+				task = ch_CreateQueuedAction(rec->character_instance.p, gm_ResolveDuelHit, 2, 0x2e, 1);
 			}
 		}
 		else if (i != 0) {
-			task = ch_CreateQueuedAction(rec->character_instance.p, (void (*)(int)) gm_ResolveDuelHit, 6, 0x2e, 1);
+			task = ch_CreateQueuedAction(rec->character_instance.p, gm_ResolveDuelHit, 6, 0x2e, 1);
 		}
 		else {
-			task = ch_CreateQueuedAction(rec->character_instance.p, (void (*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
+			task = ch_CreateQueuedAction(rec->character_instance.p, gm_ResolveDuelHit, 2, 0x2e, 1);
 		}
 		task->unbekannt_178 = 1.4f;
 		task->f_17c.ip = (int*) ent;
