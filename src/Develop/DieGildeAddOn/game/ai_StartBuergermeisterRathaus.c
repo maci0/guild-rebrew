@@ -39,7 +39,7 @@ unsigned short gm_RandomMod(int n);
 /* ADDRESS: GOLDTL 0x0049d930 */
 /* ADDRESS: GOLDDE 0x0048c360 */
 int ai_StartBuergermeisterRathaus(
-	int a1,
+	int method_or_building_id,
 	char* actor,
 	char* q,
 	Blk24* primary_method_output,
@@ -60,15 +60,15 @@ int ai_StartBuergermeisterRathaus(
 	if (q != 0 || actor[0x166] != 0xf || primary_method_output->kind != 0) {
 		return 0;
 	}
-	if (a1 != 0 && (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 7 &&
+	if (method_or_building_id != 0 && (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 7 &&
 		(char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id != 6) {
 		return 0;
 	}
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 2, building_filter, 0, 100.0f, &a1) == 0) {
+			 ai_FindEntityInFavorRange)(actor, 2, building_filter, 0, 100.0f, &method_or_building_id) == 0) {
 		return 0;
 	}
-	gm_ResolveEntityById((void**) &q, 0, 0, a1);
+	gm_ResolveEntityById((void**) &q, 0, 0, method_or_building_id);
 	if (q == 0) {
 		return 0;
 	}

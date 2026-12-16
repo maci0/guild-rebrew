@@ -30,7 +30,12 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0049f6d0 */
 /* ADDRESS: GOLDDE 0x0048e100 */
-unsigned int ai_StartZunftPreismanipulation(int a0, unsigned short* actorEntity, int* a2, char* a3)
+unsigned int ai_StartZunftPreismanipulation(
+	int parent_method,
+	unsigned short* actorEntity,
+	int* selection_mode,
+	char* price_order
+)
 {
 	Calc calc[7];
 	int matched[7];
@@ -52,7 +57,7 @@ unsigned int ai_StartZunftPreismanipulation(int a0, unsigned short* actorEntity,
 	int clear_byte_count;
 	int* clear_destination;
 
-	if (a0 != 0 || a2 != 0) {
+	if (parent_method != 0 || selection_mode != 0) {
 		return 0;
 	}
 	if (gm_CheckZunftPreismanipulation((char*) actorEntity) != 1) {
@@ -223,8 +228,8 @@ random_tie:
 		return 0;
 	}
 set_result:
-	*a3 = 0x15;
-	*(int*) (a3 + 4) = k + 1;
-	*(int*) (a3 + 0x10) = tie;
+	*price_order = 0x15;
+	*(int*) (price_order + 4) = k + 1;
+	*(int*) (price_order + 0x10) = tie;
 	return 0x36;
 }

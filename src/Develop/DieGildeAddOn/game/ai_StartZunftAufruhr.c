@@ -29,7 +29,7 @@ int ai_FindEntityInFavorRange(
  * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
 /* ADDRESS: GOLD 0x004a0040 */
 /* ADDRESS: GOLDDE 0x0048e4b0 */
-int ai_RunZunftPreismanipulation(int a1, char* e)
+int ai_RunZunftPreismanipulation(int actor, char* e)
 {
 	int m[5];
 
@@ -37,7 +37,7 @@ int ai_RunZunftPreismanipulation(int a1, char* e)
 		m[1] = *(int*) (e + 4);
 		m[0] = 3;
 		m[2] = *(int*) (e + 0x10);
-		gm_ExecZunftPreismanipulation((char*) a1, m);
+		gm_ExecZunftPreismanipulation((char*) actor, m);
 		return 0x36;
 	}
 	return 0;

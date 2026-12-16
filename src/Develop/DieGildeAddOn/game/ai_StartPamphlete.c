@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 typedef struct Msg {
@@ -19,7 +20,7 @@ char* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDE 0x0048b560 */
-int ai_StartPamphlete(int a1, char* e, int busy, Msg* out1, Msg* out2)
+int ai_StartPamphlete(int unused_method, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;
@@ -53,7 +54,8 @@ int ai_StartPamphlete(int a1, char* e, int busy, Msg* out1, Msg* out2)
 		if ((e[0x1e8] & 4) == 0) {
 			return 0;
 		}
-	} else if (gm_QueryEntities(*(int*) (*(int*) (e + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0) {
+	}
+	else if (gm_QueryEntities(*(int*) (*(int*) (e + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0) {
 		a.type = 2;
 		a.a = 0x15;
 		a.b = 1;

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+
 #include <string.h>
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -15,7 +16,13 @@ int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x0049d300 */
 /* ADDRESS: GOLDDE 0x0048bd40 */
-int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3, unsigned int* a4)
+int ai_StartBuergermeister(
+	int method_or_treasury,
+	unsigned short* actor,
+	int mode_or_remaining,
+	unsigned int* primary_order,
+	unsigned int* secondary_order
+)
 {
 	int vals[6];
 	int ptrs[6];
@@ -33,7 +40,7 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 	ptrs[1] = 0;
 	vals[0] = 0;
 	vals[1] = 0;
-	if (a0 != 0 || a2 != 0 || *(unsigned char*) &a1[0xb3] != 0x0f) {
+	if (method_or_treasury != 0 || mode_or_remaining != 0 || *(unsigned char*) &actor[0xb3] != 0x0f) {
 		return 0;
 	}
 	r = gm_GetGuildHall(1);
@@ -41,12 +48,12 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 		return 0;
 	}
 	r = gm_QueryEntities(*(int*) (r + 0x5d), 2, 6, 0, 0x115);
-	a0 = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
+	method_or_treasury = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 	gm_GetCityStatsSummary((char*) buf);
 	prot = lpGebaeudePROT;
 	e = lpGebaeudeINST;
 	best = 0;
-	for (a2 = 0x100; a2 != 0; e += 0xa9, a2 -= 1) {
+	for (mode_or_remaining = 0x100; mode_or_remaining != 0; e += 0xa9, mode_or_remaining -= 1) {
 		if (*e == 0) {
 			continue;
 		}
@@ -74,44 +81,44 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 			}
 		}
 	}
-	if (buf[3] <= (*(float*) ((char*) a1 + 0x100) - dbl_2_0) * dbl_0_4_f32) {
+	if (buf[3] <= (*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) {
 		if (vals[0] != 0 && ptrs[0] != 0) {
 			e = (unsigned char*) ptrs[0];
-			*(unsigned char*) a3 = 4;
-			a3[1] = 2;
+			*(unsigned char*) primary_order = 4;
+			primary_order[1] = 2;
 			fp = gm_GetTypeProductValue(2);
 		}
 		else if (vals[1] != 0 && ptrs[1] != 0) {
 			e = (unsigned char*) ptrs[1];
-			*(unsigned char*) a3 = 4;
-			a3[1] = 3;
+			*(unsigned char*) primary_order = 4;
+			primary_order[1] = 3;
 			fp = gm_GetTypeProductValue(3);
 		}
 		else {
 			*(unsigned char*) ptrs = 5;
 			ptrs[1] = 1;
 			n = gm_GetTypeProductValue(1);
-			if (n * flt_1_2_2 > a0) {
+			if (n * flt_1_2_2 > method_or_treasury) {
 				return 0;
 			}
 			ptrs[2] = 1;
 			*(unsigned char*) vals = 0;
 			vals[1] = 0;
 			vals[2] = 0;
-			if (ai_PrepareBuildSite(0, (char*) a1, 1, ptrs, vals, 1) == 0) {
+			if (ai_PrepareBuildSite(0, (char*) actor, 1, ptrs, vals, 1) == 0) {
 				return 0;
 			}
-			memcpy(a3, ptrs, 0x18);
-			memcpy(a4, vals, 0x18);
+			memcpy(primary_order, ptrs, 0x18);
+			memcpy(secondary_order, vals, 0x18);
 			return 0x2e;
 		}
-		if (fp * flt_0_4 > a0) {
+		if (fp * flt_0_4 > method_or_treasury) {
 			return 0;
 		}
-		a3[2] = 1;
-		*(unsigned char*) a4 = 4;
-		a4[1] = *(unsigned int*) (e + 1);
-		a4[2] = 1;
+		primary_order[2] = 1;
+		*(unsigned char*) secondary_order = 4;
+		secondary_order[1] = *(unsigned int*) (e + 1);
+		secondary_order[2] = 1;
 		return 0x2e;
 	}
 	else if (best != 0) {
@@ -127,13 +134,13 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 				ptrs[4] = val < 0x42 ? 30 : 10;
 			}
 			vals[1] = *(int*) (r + 2);
-			vals[2] = a0;
+			vals[2] = method_or_treasury;
 			vals[4] = 1;
 			*(unsigned char*) vals = 1;
-			n = ai_SelectBestMethod(0xf, *a1, 0, ptrs, vals);
+			n = ai_SelectBestMethod(0xf, *actor, 0, ptrs, vals);
 			if (n != 0) {
-				memcpy(a3, ptrs, 0x18);
-				memcpy(a4, vals, 0x18);
+				memcpy(primary_order, ptrs, 0x18);
+				memcpy(secondary_order, vals, 0x18);
 				return n;
 			}
 		}

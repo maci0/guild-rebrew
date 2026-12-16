@@ -16,14 +16,15 @@ void* memcpy(void* dst, const void* src, unsigned int n);
 int ai_RunSelectedMethod(int entity_idx)
 {
 	ENTITY_RECORD* entity;
-	void* fn;
+	void* run_method;
 	int i;
 	void* (*copy_effects)(void*, const void*, unsigned int);
 
 	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
 	if (entity->saved_method) {
-		fn = am_Methods[entity->saved_method].run;
-		if (fn && ((int (*)(void*, void*, void*)) fn)(entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
+		run_method = am_Methods[entity->saved_method].run;
+		if (run_method &&
+			((int (*)(void*, void*, void*)) run_method)(entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
 			cm_BeginSecondaryPacketDelta(entity);
 			for (i = 0; i < 4; i++) {
 				if (am_Methods[entity->current_method].effects[i].type < 0xe) {

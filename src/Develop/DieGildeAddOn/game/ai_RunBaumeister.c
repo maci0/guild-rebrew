@@ -23,7 +23,7 @@ void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 
 /* ADDRESS: GOLDDE 0x0048cf00 */
-int ai_RunBaumeister(char* entity, char* a2, char* a3)
+int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 {
 	char msg[0xf8];
 	char* b;
@@ -32,43 +32,44 @@ int ai_RunBaumeister(char* entity, char* a2, char* a3)
 	if (b == 0 || (unsigned char) entity[0x166] != 0xa) {
 		goto out0;
 	}
-	if (*a3 == 4) {
+	if (*secondary_order == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a3 + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (secondary_order + 4);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
-		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
+		*(int*) (msg + 0x58) = *(int*) (secondary_order + 4);
 		cm_SendLogAction(str_upgr_brunnen);
 		cm_RequestMoveCredits(
 			-1,
 			((OBJECT_INSTANCE*) b)->entity_id.s32,
 			(*(char*) &gm_ActiveTownIndex),
-			(gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f)
+			(gm_GetTypeProductValue(*(int*) (primary_order + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(str_upgr_brunnen);
-		if (*(int*) (a2 + 0x10) > 0 && *(int*) (a2 + 0x10) < 4) {
-			g_100a0c0[*(int*) (a2 + 0x10) * 2] = g_100a0a0 + g_100a0a0;
+		if (*(int*) (primary_order + 0x10) > 0 && *(int*) (primary_order + 0x10) < 4) {
+			g_100a0c0[*(int*) (primary_order + 0x10) * 2] = g_100a0a0 + g_100a0a0;
 		}
 		return 0x2f;
 	}
 	else {
 		cm_SendLogAction(str_bau_brunnen);
-		if (((int (*)(char* a1, char* a2, char* a3)) amt_ExecGebaeudeBauen)(gm_CityEntity, a2, a3)) {
+		if (((int (*)(char* a1, char* primary_order, char* secondary_order))
+				 amt_ExecGebaeudeBauen)(gm_CityEntity, primary_order, secondary_order)) {
 			cm_RequestMoveCredits(
 				-1,
 				((OBJECT_INSTANCE*) b)->entity_id.s32,
 				(*(char*) &gm_ActiveTownIndex),
-				gm_GetTypeProductValue(*(int*) (a2 + 4))
+				gm_GetTypeProductValue(*(int*) (primary_order + 4))
 			);
 			cm_SendTraceEnd(str_bau_brunnen);
-			if (*(int*) (a2 + 0x10) > 0 && *(int*) (a2 + 0x10) < 4) {
-				g_100a0c0[*(int*) (a2 + 0x10) * 2] = g_100a0a0 + g_100a0a0;
+			if (*(int*) (primary_order + 0x10) > 0 && *(int*) (primary_order + 0x10) < 4) {
+				g_100a0c0[*(int*) (primary_order + 0x10) * 2] = g_100a0a0 + g_100a0a0;
 			}
 			return 0x2f;
 		}

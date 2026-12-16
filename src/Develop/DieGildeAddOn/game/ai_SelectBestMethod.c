@@ -280,14 +280,14 @@ typedef struct Blk24 {
 /* ADDRESS: GOLDTL 0x0049cd00 */
 /* ADDRESS: GOLD 0x0049d2c0 */
 /* ADDRESS: GOLDDE 0x0048b740 */
-int ai_StartAnschwaerzen(int a1, char* ent, int a3, Blk24* o1, Blk24* o2)
+int ai_StartAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24* o1, Blk24* o2)
 {
 	Blk24 b1;
 	Blk24 b2;
 	int r;
 
-	(void) a1;
-	if (a3 != 0 || ((*(int*) (ent + 0x1e8) & 0x200) && gm_RandomMod(8) != 0)) {
+	(void) unused_method;
+	if (selection_mode != 0 || ((*(int*) (ent + 0x1e8) & 0x200) && gm_RandomMod(8) != 0)) {
 		return 0;
 	}
 	if (*(char**) (ent + 0x170) == 0 && *(unsigned char*) (ent + 2) != 3) {

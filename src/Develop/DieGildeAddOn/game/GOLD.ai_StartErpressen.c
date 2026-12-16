@@ -16,7 +16,7 @@ typedef struct Msg {
 int ai_SelectPrivTarget(int unused0, int entity, int unused2, Msg* request, Msg* result);
 
 /* ADDRESS: GOLD 0x0049d690 */
-int ai_StartErpressen(int a1, int entity, int k, Msg* out1, Msg* out2)
+int ai_StartErpressen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;
@@ -27,7 +27,7 @@ int ai_StartErpressen(int a1, int entity, int k, Msg* out1, Msg* out2)
 		a.type = 0x10;
 		a.a = 4;
 		a.b = 0;
-		if (ai_SelectPrivTarget(a1, entity, 0, &a, &b)) {
+		if (ai_SelectPrivTarget(parent_method, entity, 0, &a, &b)) {
 			*out1 = a;
 			*out2 = b;
 			return 0x2c;

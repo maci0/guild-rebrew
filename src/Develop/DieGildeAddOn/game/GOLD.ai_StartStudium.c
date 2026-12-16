@@ -38,7 +38,13 @@ int gm_GetSeasonTreasury(char* e, unsigned char b);
 /* The block-scoped r shares the stat-record return slot. The unsigned p[8]
  * test matches the reference's jbe. */
 /* ADDRESS: GOLD 0x004a13e0 */
-int ai_StartStudium(int a1, char* actor, int a3, Blk24* study_request_buffer, Blk24* study_details_buffer)
+int ai_StartStudium(
+	int parent_method,
+	char* actor,
+	int selection_mode,
+	Blk24* study_request_buffer,
+	Blk24* study_details_buffer
+)
 {
 	STUDIUM_OFFER offers[3];
 	STUDIUM_STAT_VALUES stat_values;
@@ -49,10 +55,10 @@ int ai_StartStudium(int a1, char* actor, int a3, Blk24* study_request_buffer, Bl
 	STUDIUM_REQUEST* study_request;
 	STUDIUM_DETAILS* study_details;
 
-	if (a3 != 0) {
+	if (selection_mode != 0) {
 		return 0;
 	}
-	if (a1 != 0) {
+	if (parent_method != 0) {
 		return 0;
 	}
 	if (actor[2] != 5) {

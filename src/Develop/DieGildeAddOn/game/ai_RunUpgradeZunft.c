@@ -18,50 +18,50 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDE 0x0048f2d0 */
-int ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
+int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 {
 	OBJECT_INSTANCE* resolved;
 	char* other;
 	char msg[0xf8];
 
-	if (*a2 == 1 && *a3 == 0x12 && *(unsigned int*) (a3 + 8) > 0) {
-		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (a2 + 4));
+	if (*primary_order == 1 && *secondary_order == 0x12 && *(unsigned int*) (secondary_order + 8) > 0) {
+		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (primary_order + 4));
 		if (resolved == 0) {
 			return 0;
 		}
 		cm_RequestMoveCredits(
 			resolved->entity_id.s32,
-			*(int*) (a1 + 4),
+			*(int*) (actor + 4),
 			(*(char*) &gm_ActiveTownIndex),
-			*(int*) (a3 + 8)
+			*(int*) (secondary_order + 8)
 		);
 		return 0x39;
 	}
-	if (*a2 == 4 && *a3 == 1) {
-		gm_ResolveEntityById((void**) (&other), 0, 0, *(int*) (a2 + 0xc));
+	if (*primary_order == 4 && *secondary_order == 1) {
+		gm_ResolveEntityById((void**) (&other), 0, 0, *(int*) (primary_order + 0xc));
 		if (other == 0) {
 			return 0;
 		}
-		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (a3 + 4));
+		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (secondary_order + 4));
 		if (resolved == 0) {
 			return 0;
 		}
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a2 + 0xc);
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (primary_order + 0xc);
 		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
 		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
 		msg[0x36] = 1;
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
-		*(int*) (msg + 0x58) = *(int*) (a2 + 0xc);
+		*(int*) (msg + 0x58) = *(int*) (primary_order + 0xc);
 		cm_SendLogAction(str_upgr_ai_zunfthaus);
 		cm_RequestMoveCredits(
 			-1,
 			resolved->entity_id.s32,
 			(*(char*) &gm_ActiveTownIndex),
-			(gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f)
+			(gm_GetTypeProductValue(*(int*) (primary_order + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(str_upgr_ai_zunfthaus);
