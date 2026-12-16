@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+
 #include <string.h>
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -32,19 +33,19 @@ int main_RunFrameLoop(void*, int);
 void cm_SendCopyEntityData(char* msg);
 float gm_CalcSkillDuelScore(void*, unsigned short*, int);
 void d2_DestroyForm(int);
+void d2_UnusedProbe5c06(void);
 
 /* ADDRESS: GOLDTL 0x005c06e0 */
 /* ADDRESS: GOLDDE 0x005a2b20 */
 int d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 {
 	int result;
-	int h1;
 	int h2;
+	int h1;
 	int dlg;
 	int r;
 	int t;
 	int ids[6];
-	char text[0x400];
 	char ev[0xf8];
 	float f;
 	Slot5c06* me;
@@ -63,17 +64,18 @@ int d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 		return 0;
 	}
 	if (!he_HasNoActiveAction0x88(entityRecord, gm_EntitySlotTable + gm_LocalPlayerSlot)) {
-		io_FormatTextBuffer(text, 0x409f, *entityRecord);
-		d2_ShowModalMessageBox(text, 0);
+		char msg[0x200];
+		io_FormatTextBuffer(msg, 0x409f, *entityRecord);
+		d2_ShowModalMessageBox(msg, 0);
 		return 0;
 	}
 	else {
+		char text[0x400];
 		me = gm_EntitySlotTable + gm_LocalPlayerSlot;
 		r = CountMatchingStraftatEntries(*(int*) (entityRecord + 2), gm_LocalPlayerSlot);
 		if (r <= 0) {
-			char buf[0x400];
-			io_FormatTextBuffer(buf, 0x1756, *entityRecord);
-			d2_ShowModalMessageBox(buf, 0);
+			io_FormatTextBuffer(text, 0x1756, *entityRecord);
+			d2_ShowModalMessageBox(text, 0);
 			return 0;
 		}
 		t = d2_CheckActionBlocker(gm_EntitySlotTable + gm_LocalPlayerSlot, 2);

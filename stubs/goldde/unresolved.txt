@@ -8,7 +8,7 @@ d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_count
 plt_SetPlantMapSlot.c.obj : error LNK2001: unresolved external symbol _plt_NextPlantSlotId
 d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
-ls_SaveNetworkGame.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
+ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _nt_ClientSocket
 ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
@@ -180,12 +180,12 @@ WinMain.c.obj : error LNK2001: unresolved external symbol _main_IsWindowsNT
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_AppInstance
 aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
-d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
+d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_RoleCountsByLevel
 main_RundenBeginn.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
 aemter.c.obj : error LNK2001: unresolved external symbol _str_amt_calc_zuenfte_could_not_find_a_free_place
-d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
-d2_ShowProductionDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
+d2_ShowHauntingDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
+d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
 d2_RenderProduktionStockRows.c.obj : error LNK2001: unresolved external symbol _dbl_1_0_alt
 d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _flt_1_0
 hp_UpdateProdSetting.c.obj : error LNK2001: unresolved external symbol _gm_RecipeTable
@@ -227,7 +227,7 @@ ai_BuyStallGoods.c.obj : error LNK2001: unresolved external symbol _str_renovier
 gm_ObjApplyAction0x5b.c.obj : error LNK2001: unresolved external symbol _flt_0_75
 ai_BuyStallGoods.c.obj : error LNK2001: unresolved external symbol _flt_128_0
 d2_RunUnterschlagungDialog.c.obj : error LNK2001: unresolved external symbol _flt_0_005
-d2_RunDeathPactDialog.c.obj : error LNK2001: unresolved external symbol _g_entity_base
+d2_RunHandelSuchenDialog.c.obj : error LNK2001: unresolved external symbol _g_entity_base
 ls_WriteBuildingEntityState.c.obj : error LNK2001: unresolved external symbol _g_entity_ptr
 ai_CalcMeisterDiebe.c.obj : error LNK2001: unresolved external symbol _gm_EntityNameField
 EvtSensenmann.c.obj : error LNK2001: unresolved external symbol _lpGebaeudeINST
@@ -554,7 +554,7 @@ client_state.c.obj : error LNK2001: unresolved external symbol _io_RightButtonPr
 d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _io_MiddleButtonHeld
 client_state.c.obj : error LNK2001: unresolved external symbol _io_RightButtonHeld
 client_state.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonDragLock
-d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonPressed
+d2_UpdateBuildingGroundplan.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonPressed
 d2_RenderAllElements.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonDoubleClicked
 d2_UpdateMouseHoverAndScroll.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonHeld
 d2_UpdateHoverTooltip.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonClicked
@@ -796,6 +796,7 @@ evt_CallScriptFunction.c.obj : error LNK2001: unresolved external symbol _str_ev
 evt_CallScriptFunction.c.obj : error LNK2001: unresolved external symbol _str_evt_RunScript_No_entrypoint_main_found_in_script
 evt_CallScriptFunction.c.obj : error LNK2001: unresolved external symbol _str_main
 evt_EnterFunction.c.obj : error LNK2001: unresolved external symbol _str_Could_not_allocate_symbol_out_of_memory
+evt_EnterFunction.c.obj : error LNK2001: unresolved external symbol _evt_StringArguments
 evt_EnterFunction.c.obj : error LNK2001: unresolved external symbol _str_evt_EnterFunction_Callstack_overflow
 evt_EnterFunction.c.obj : error LNK2001: unresolved external symbol _str_evt_EnterFunction_Unknown_function
 evt_EvaluateExpression.c.obj : error LNK2001: unresolved external symbol _evt_StringResult
@@ -1695,7 +1696,7 @@ main_SetScreensaverActive.c.obj : error LNK2001: unresolved external symbol _imp
 main_ShutdownGameModules.c.obj : error LNK2001: unresolved external symbol _cm_InitCommandQueuePool
 main_WindowProc.c.obj : error LNK2001: unresolved external symbol _d2_ReleaseQuadVertexBufferThunk
 d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupItems
-d2_SyncWareProduktionSlotGrid.c.obj : error LNK2001: unresolved external symbol _d2_StockUiSlots
+d2_SyncProduktionSlotGrid.c.obj : error LNK2001: unresolved external symbol _d2_StockUiSlots
 ob_TransportFromLager.c.obj : error LNK2001: unresolved external symbol _str_RollenKurz_s_01
 ob_TransportFromLager.c.obj : error LNK2001: unresolved external symbol _dbl_1_0
 d2_SyncWareProduktionSlotGrid.c.obj : error LNK2001: unresolved external symbol _d2_TradeCartUiSlots
@@ -2096,6 +2097,7 @@ d2_ChooseNewLoan.c.obj : error LNK2001: unresolved external symbol _g_14ab670
 d2_ChooseNewLoan.c.obj : error LNK2001: unresolved external symbol _str_locations_geldleihe_geldleihe_neuerkredit
 d2_ChoosePlayerCount.c.obj : error LNK2001: unresolved external symbol _str_s_A_s
 d2_ChoosePlayerCount.c.obj : error LNK2001: unresolved external symbol _str_Menu_CHOOSE_PLAYERCOUNT
+d2_ChooseRoutingGood.c.obj : error LNK2001: unresolved external symbol _d2_RoutingCategoryLabels
 d2_ChooseTutorial.c.obj : error LNK2001: unresolved external symbol _d2_CompletedTutorialFlags
 d2_ChooseTutorial.c.obj : error LNK2001: unresolved external symbol _str_Z_s_2
 d2_ChooseWappen.c.obj : error LNK2001: unresolved external symbol _str_misc_choosewappen

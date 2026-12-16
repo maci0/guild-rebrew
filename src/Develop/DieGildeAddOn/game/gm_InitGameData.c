@@ -1,6 +1,6 @@
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -11,6 +11,7 @@ extern unsigned int gm_ProducerInitDataTable[0xaa0];
 
 void* m_alloc(int, char*);
 
+/* ADDRESS: GOLDTL 0x00501040 */
 /* ADDRESS: GOLDDE 0x004ec750 */
 int gm_InitGameData(char* dir)
 {
@@ -18,7 +19,7 @@ int gm_InitGameData(char* dir)
 	unsigned int* dst;
 	FILE* f;
 	unsigned short entry;
-	char category;
+	unsigned char* objp;
 	int count;
 	unsigned short* slot;
 	int left;
@@ -42,8 +43,8 @@ int gm_InitGameData(char* dir)
 		src += 0xbd;
 		dst += 0xaa4;
 	} while ((int) src < (int) &g_868118 + 0xbd * 4 * 5);
-	(*(char**)&lpGebaeudePROT) = m_alloc(0xca78, "f3_gm:lpGebaeudePROT");
-	if ((*(char**)&lpGebaeudePROT) == 0) {
+	(*(char**) &lpGebaeudePROT) = m_alloc(0xca78, "f3_gm:lpGebaeudePROT");
+	if ((*(char**) &lpGebaeudePROT) == 0) {
 		return -1;
 	}
 	lpGebaeudeINST = m_alloc(0xa900, "f3_gm:lpGebaeudeINST");
@@ -56,7 +57,7 @@ int gm_InitGameData(char* dir)
 	if (f == 0) {
 		return -3;
 	}
-	fread((*(char**)&lpGebaeudePROT), 0x24d, 0x58, f);
+	fread((*(char**) &lpGebaeudePROT), 0x24d, 0x58, f);
 	fclose(f);
 	lpObjektePROT = m_alloc(0xb9dc, "f3_gm:lpObjektePROT");
 	if (lpObjektePROT == 0) {
@@ -80,20 +81,21 @@ int gm_InitGameData(char* dir)
 	do {
 		count = 0;
 		left = 0x40;
-		slot = ((BUILDING_PROTOTYPE*)(*(char**)&lpGebaeudePROT))[row].components;
+		slot = ((BUILDING_PROTOTYPE*) (*(char**) &lpGebaeudePROT))[row].components;
 		do {
 			entry = *slot;
 			if (entry != 0xffff) {
 				idx = entry & 0x7fff;
-				category = ((OBJECT_PROTOTYPE*)lpObjektePROT)[idx].kind;
-				if ((category == 2 || category == 6) && idx != 0xfd && (entry & 0x8000) != 0) {
+				objp = &((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind;
+				if ((*objp == 2 || *objp == 6) && idx != 0xfd && (entry & 0x8000) != 0) {
 					count++;
 				}
 			}
 			slot++;
 			left--;
 		} while (left != 0);
-		((BUILDING_PROTOTYPE*)(*(char**)&lpGebaeudePROT))[row].count_021 += (char) count;
+		objp = &((BUILDING_PROTOTYPE*) (*(char**) &lpGebaeudePROT))[row].count_021;
+		*objp += (char) count;
 		row++;
 	} while (row < 0x58);
 	srv_SeedRandomWithTime();

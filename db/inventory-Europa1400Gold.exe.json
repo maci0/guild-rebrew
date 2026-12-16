@@ -23548,7 +23548,7 @@
   },
   {
     "va": 5312128,
-    "size": 1152,
+    "size": 1149,
     "name": "fcn.00510e80",
     "extent_history": [
       {
@@ -23557,6 +23557,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.300256+00:00"
+      },
+      {
+        "old_size": 1152,
+        "new_size": 1149,
+        "reason": "The local pipeline measured this function at 1149 bytes; the stored 1152-byte extent adds trailing padding (909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T06:40:28.317728+00:00"
       }
     ]
   },
@@ -26747,8 +26754,17 @@
   },
   {
     "va": 5561552,
-    "size": 992,
-    "name": "fcn.0054dcd0"
+    "size": 984,
+    "name": "fcn.0054dcd0",
+    "extent_history": [
+      {
+        "old_size": 992,
+        "new_size": 984,
+        "reason": "The local pipeline measured this function at 984 bytes; the stored 992-byte extent adds trailing padding (9090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T06:47:57.435769+00:00"
+      }
+    ]
   },
   {
     "va": 5562544,
@@ -27187,7 +27203,7 @@
   },
   {
     "va": 5588336,
-    "size": 1280,
+    "size": 1272,
     "name": "fcn.00554570",
     "extent_history": [
       {
@@ -27196,6 +27212,13 @@
         "reason": "split merged 0x5540e0 (2448B) at 0x554570: he_RunUpgradeDummy (1168B, ret at 0x55456f) and he_RunHireWorkerJob twin (1272B body + 8 NOP padding = 1280B to 0x554a70)",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-04T08:53:51.506383+00:00"
+      },
+      {
+        "old_size": 1280,
+        "new_size": 1272,
+        "reason": "The local pipeline measured this function at 1272 bytes; the stored 1280-byte extent adds trailing padding (9090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T06:48:28.524248+00:00"
       }
     ]
   },
@@ -27619,7 +27642,7 @@
   },
   {
     "va": 5630496,
-    "size": 651,
+    "size": 672,
     "name": "fcn.0055ea20",
     "extent_history": [
       {
@@ -27628,20 +27651,25 @@
         "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-08T21:23:55.478235+00:00"
-      }
-    ]
-  },
-  {
-    "va": 5631148,
-    "size": 154,
-    "name": "fcn.0055ecac",
-    "extent_history": [
+      },
       {
-        "old_size": null,
-        "new_size": 154,
-        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "old_size": 651,
+        "new_size": 672,
+        "reason": "The local pipeline measured this function at 672 bytes; the stored 651-byte extent leaves out its own switch jump table (90aeeb5500aeeb5500a0ea5500efea5500c7eb5500). 0x0055ecac is inside that table; its function row was already retired.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
-        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+        "changed_at": "2026-12-16T06:48:51.510034+00:00"
+      },
+      {
+        "old_size": 672,
+        "new_size": 672,
+        "reason": "The local pipeline measured this function at 672 bytes; the stored 651-byte extent leaves out its own switch jump table (90aeeb5500aeeb5500a0ea5500efea5500c7eb5500). 0x0055ecac is inside that table; its function row was already retired.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T06:48:51.510034+00:00",
+        "retired": {
+          "va": 5631148,
+          "size": 154,
+          "name": "fcn.0055ecac"
+        }
       }
     ]
   },
@@ -27709,8 +27737,17 @@
   },
   {
     "va": 5639152,
-    "size": 2096,
-    "name": "fcn.00560bf0"
+    "size": 2088,
+    "name": "fcn.00560bf0",
+    "extent_history": [
+      {
+        "old_size": 2096,
+        "new_size": 2088,
+        "reason": "The local pipeline measured this function at 2088 bytes; the stored 2096-byte extent adds trailing padding (9090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-16T06:49:17.526853+00:00"
+      }
+    ]
   },
   {
     "va": 5641248,

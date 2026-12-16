@@ -34,12 +34,10 @@ void d2_DestroyForm(int);
 #else
 #define FIRE_CONFIRM_ACTION 2
 #endif
-
 /* ADDRESS: GOLDTL 0x005c3cc0 */
 /* ADDRESS: GOLDDE 0x005a6100 */
 void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 {
-	BUILDING_RECORD* b;
 	int id;
 	int win;
 	int base;
@@ -50,8 +48,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 	int n;
 	float p;
 
-	b = e;
-	id = b->entity_id.s32;
+	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Brand_loeschen");
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 1);
@@ -65,7 +62,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		cur = gm_SearchTable67(id);
-		if ((b->state_flags.u8[1] & 4) || cur == 0) {
+		if ((e->state_flags.u16 & 0x0400) || cur == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		n = 1;
@@ -88,14 +85,14 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 				goto next;
 			}
 			if (d2_CheckActionBlocker(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), n)) {
-				gm_ModifyHealth(gm_EntityIdField[gm_LocalPlayerSlot * 135], -n);
+				gm_ModifyHealth(((int*) &gm_EntityIdField)[gm_LocalPlayerSlot * 135], -n);
 				d2_SetFormVisibility(win, 0);
 				if ((float) gm_RandomFloat01() < p) {
 					HE_ACTION_RECORD* ent;
 					ent = he_StartHandlungSearch(1, 0, 0x4f);
 					if (ent != 0) {
 						do {
-							if (ent->f_ac.s32 == b->entity_id.s32) {
+							if (ent->f_ac.s32 == e->entity_id.s32) {
 								ent->pending_command_id = cm_SendSetHE(-1, (int) ent);
 								d2_ShowModalMessageBox((*(int*) FIRE_SUCCESS_SLOT), 4);
 								break;

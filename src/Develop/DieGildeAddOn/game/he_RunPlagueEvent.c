@@ -10,7 +10,6 @@ extern char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
 extern unsigned char g_slot_table[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char g_entity_base[];
 unsigned short gm_RandomMod(int n);
 float gm_RandomFloat01Squared(void);
 int cm_GetCommandStatus(unsigned int id);
@@ -95,7 +94,7 @@ void he_RunPlagueEvent(char* ev)
 		}
 		gm_AddTime(ev + 0x52, 0, 1, 0);
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
-		return;
+		break;
 	case 1:
 		slot_no = *(unsigned int*) (ev + 0xb0);
 		n = 0x100;
@@ -137,7 +136,7 @@ void he_RunPlagueEvent(char* ev)
 		gm_AddTime(ev + 0x52, 0, count > 0 ? 5 : 0x14, 0);
 		((HE_ACTION_RECORD*) ev)->f_cc.u32 = rec->entity_id.u32;
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
-		return;
+		break;
 	case 2:
 		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_cc.u32);
 		gm_AddTime(ev + 0x52, 0, 5, 0);
@@ -155,7 +154,7 @@ void he_RunPlagueEvent(char* ev)
 			}
 		}
 		if (rec->slot_index.u16 != 0xffff) {
-			slot = (char*) g_entity_base + rec->slot_index.u16 * 0x21c;
+			slot = (char*) gm_EntitySlotTable + rec->slot_index.u16 * 0x21c;
 			i = 0;
 			left = 0;
 			found = 0;
@@ -164,7 +163,7 @@ void he_RunPlagueEvent(char* ev)
 				picks[n] = -1;
 			}
 			nent = 0;
-			ent = (char*) g_entity_base + 0x16c;
+			ent = (char*) gm_EntitySlotTable + 0x16c;
 			do {
 				if (nent >= 16) {
 					break;
@@ -179,7 +178,7 @@ void he_RunPlagueEvent(char* ev)
 				}
 				ent += 0x21c;
 				i++;
-			} while ((int) ent < (int) ((char*) g_entity_base + 0x5b56c));
+			} while ((int) ent < (int) ((char*) gm_EntitySlotTable + 0x6556c));
 			if (nent == 0) {
 				goto after_scan;
 			}
@@ -188,7 +187,7 @@ void he_RunPlagueEvent(char* ev)
 				f = 1.0f;
 			}
 			f = f * nent;
-			if (f >= 1.0f) {
+			if (f > 1.0f) {
 			}
 			else {
 				f = 1.0f;
@@ -196,7 +195,7 @@ void he_RunPlagueEvent(char* ev)
 			count = f;
 			for (n = 0; n < count; n++) {
 				left = 1;
-				scores[n] = gm_ApplyPlagueInfection((char*) g_entity_base + picks[n] * 0x21c);
+				scores[n] = gm_ApplyPlagueInfection((char*) gm_EntitySlotTable + picks[n] * 0x21c);
 			}
 			p = found;
 			if (found && !gm_RandomMod(8)) {
@@ -213,7 +212,7 @@ void he_RunPlagueEvent(char* ev)
 				if (scores[n] < g_6640b4) {
 					he_ResolveAccidentOutcome(
 						ev,
-						(char*) g_entity_base + picks[n] * 0x21c,
+						(char*) gm_EntitySlotTable + picks[n] * 0x21c,
 						slot,
 						(char*) rec,
 						1,
@@ -230,7 +229,8 @@ void he_RunPlagueEvent(char* ev)
 		if (state <= 0) {
 			gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 			if (!rec) {
-				break;
+				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
+				return;
 			}
 			count = 0;
 			for (i = 0; i < 4; i++) {
@@ -246,12 +246,13 @@ void he_RunPlagueEvent(char* ev)
 			return;
 		}
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
-		return;
+		break;
 	case 3:
 		gm_AddTime(ev + 0x52, 0, 5, 0);
 		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 		if (!rec) {
-			break;
+			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
+			return;
 		}
 		for (i = 0; i < 4; i++) {
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
@@ -262,9 +263,7 @@ void he_RunPlagueEvent(char* ev)
 				return;
 			}
 		}
-		break;
-	default:
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 		return;
 	}
-	*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 }

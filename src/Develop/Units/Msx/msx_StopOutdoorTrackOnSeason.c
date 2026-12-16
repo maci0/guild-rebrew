@@ -119,16 +119,15 @@ void msx_StopOutdoorTrackOnSeason(void)
 check:
 	interior = d2_InteriorBuilding;
 	cc = sv_SelectedBuilding;
-	lastv = msx_LastVisitedBuilding;
 	if ((unsigned int) (now - msx_LastLocationCheckTick) > 0x9c40 && tp_msx_CurrentTrack != tp_msx_MusicTrack) {
 		visited = d2_VisitedBuilding;
-		if (visited != 0 && lastv != visited) {
+		if (visited != 0 && msx_LastVisitedBuilding != visited) {
 			goto restart;
 		}
-		if (interior != 0 && lastv != interior) {
+		if (interior != 0 && msx_LastVisitedBuilding != interior) {
 			goto restart;
 		}
-		if (visited == 0 && interior == 0 && lastv != 0) {
+		if (visited == 0 && interior == 0 && msx_LastVisitedBuilding != 0) {
 			goto restart;
 		}
 	}
@@ -136,10 +135,10 @@ check:
 	if (msx_LastSelectedBuilding == cc) {
 		return;
 	}
-	if (lastv == 0) {
+	if (msx_LastVisitedBuilding == 0) {
 		return;
 	}
-	bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *lastv];
+	bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *msx_LastVisitedBuilding];
 	if (bp->category != 2) {
 		return;
 	}
@@ -178,10 +177,8 @@ restart:
 	msx_LastLocationCheckTick = now - 0x3a98;
 	return;
 noptr:
-	if (msx_PauseStartTime != 0) {
-		if ((unsigned int) (msx_PauseLengthMs + msx_PauseStartTime) >= (unsigned int) now) {
-			return;
-		}
+	if (msx_PauseStartTime != 0 && (unsigned int) (msx_PauseLengthMs + msx_PauseStartTime) >= (unsigned int) now) {
+		return;
 	}
 	visited = d2_VisitedBuilding;
 	msx_PauseStartTime = 0;

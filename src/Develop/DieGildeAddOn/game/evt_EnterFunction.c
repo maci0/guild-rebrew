@@ -3,12 +3,10 @@ extern char str_Could_not_allocate_symbol_out_of_memory[43];
 extern char str_evt_EnterFunction_Callstack_overflow[41];
 extern char str_evt_EnterFunction_Unknown_function[39];
 
-void evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(char* context, unsigned int depth, const char* message);
+int evt_EvaluateExpression(char* pEnd);
 char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
-void evt_RequestScriptExit(char*);
-void* evt_EvaluateExpression(int);
-
-extern void* evt_CommandLineArgs;
+int evt_RequestScriptExit(char* context);
 
 /* Script call frame: one slot per nested function call. */
 typedef struct EvtCallFrame {
@@ -49,94 +47,91 @@ typedef struct EvtSymbol {
  * their parameters by type code (1 int, 2 byte, 6 string, 7 float) and resets
  * the interpreter's depth to the function's stack size. */
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4226a0: paired native operands (D18) */
-#define ADDR_14CB540 0x14704c0
-#else
-#define ADDR_14CB540 0x14cb540
-#endif
+extern int* evt_CommandLineArgs;
+extern char evt_StringArguments[];
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDE 0x004226a0 */
 void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 {
-	EvtSymbol* sym;
+	int frameIndex;
 	int args[8];
 	char storage[8][0x60];
-	int pos;
-	int k;
-	int off;
-	char* sp;
+	int argumentIndex;
+	int expression;
+	EvtSymbol* symbol;
 
-	pos = 0;
+	frameIndex = 0;
 	if (script_function == 0) {
-		evt_LogScriptError(context, context->depth, str_evt_EnterFunction_Unknown_function);
+		evt_LogScriptError((char*) context, (unsigned int) context->depth, str_evt_EnterFunction_Unknown_function);
 		return;
 	}
-	while (pos < 0x10) {
-		if (context->frames[pos].code == 0) {
+	while (frameIndex < 16) {
+		if (context->frames[frameIndex].code == 0) {
 			break;
 		}
-		pos++;
+		frameIndex++;
 	}
-	if (pos >= 0x10) {
-		evt_LogScriptError(context, context->depth, str_evt_EnterFunction_Callstack_overflow);
+	if (frameIndex >= 16) {
+		evt_LogScriptError((char*) context, (unsigned int) context->depth, str_evt_EnterFunction_Callstack_overflow);
 		return;
 	}
-	if (pos > 0) {
-		context->depth++;
-		for (k = 0; k < script_function->argc; k++) {
-			sym = evt_EvaluateExpression(0);
-			if (script_function->types[k] == 6) {
-				strcpy(storage[k], (char*) sym);
+	if (frameIndex > 0) {
+		context->depth = context->depth + 1;
+		for (argumentIndex = 0; argumentIndex < script_function->argc; argumentIndex++) {
+			expression = evt_EvaluateExpression(0);
+			if (script_function->types[argumentIndex] == 6) {
+				strcpy(storage[argumentIndex], (char*) expression);
 			}
 			else {
-				args[k] = (int) sym;
+				args[argumentIndex] = expression;
 			}
 		}
 		if (script_function->argc == 0) {
-			context->depth++;
+			context->depth = context->depth + 1;
 		}
 		context->frame->depth = context->depth;
 	}
 	else {
-		off = 0;
-		for (k = 0; k < script_function->argc; k++) {
-			if (script_function->types[k] == 6) {
-				strcpy((char*) storage + off, (char*) ADDR_14CB540 + off);
+		for (argumentIndex = 0; argumentIndex < script_function->argc; argumentIndex++) {
+			if (script_function->types[argumentIndex] == 6) {
+				strcpy(storage[argumentIndex], evt_StringArguments + argumentIndex * 0x60);
 			}
 			else {
-				args[k] = ((int*) evt_CommandLineArgs)[k];
+				args[argumentIndex] = evt_CommandLineArgs[argumentIndex];
 			}
-			off += 0x60;
 		}
 	}
-
-	context->frames[pos].code = (char*) script_function;
-	context->frame = &context->frames[pos];
-	context->frames[pos].splice = context->splice;
-	for (k = 0, sp = (char*) storage; k < script_function->argc; k++, sp += 0x60) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable(
+	context->frame = &context->frames[frameIndex];
+	context->frames[frameIndex].splice = context->splice;
+	context->frames[frameIndex].code = (char*) script_function;
+	for (argumentIndex = 0; argumentIndex < script_function->argc; argumentIndex++) {
+		symbol = (EvtSymbol*) evt_AllocateLocalVariable(
 			(char*) context,
-			script_function->types[k],
+			script_function->types[argumentIndex],
 			1,
-			(char*) script_function->params[k]
+			(char*) script_function->params[argumentIndex]
 		);
-		if (sym == 0) {
-			evt_LogScriptError(context, context->depth, str_Could_not_allocate_symbol_out_of_memory);
+		if (symbol == 0) {
+			evt_LogScriptError(
+				(char*) context,
+				(unsigned int) context->depth,
+				str_Could_not_allocate_symbol_out_of_memory
+			);
 			evt_RequestScriptExit((char*) context);
 			return;
 		}
-		switch (sym->kind) {
+		switch (symbol->kind) {
 		case 2:
-			*sym->data = args[k];
+			*(char*) (symbol->data) = (char) args[argumentIndex];
 			break;
 		case 1:
-			*(int*) sym->data = args[k];
+			*(int*) (symbol->data) = args[argumentIndex];
 			break;
 		case 7:
-			*(float*) sym->data = args[k];
+			*(float*) (symbol->data) = (float) args[argumentIndex];
 			break;
 		case 6:
-			strcpy(sym->data, sp);
+			strcpy(symbol->data, storage[argumentIndex]);
 			break;
 		default:
 			break;

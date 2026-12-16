@@ -33,12 +33,12 @@ int FindStraftatIndexById(int a)
 #undef TABLE_START
 #undef TABLE_END
 
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 typedef Rec2d_9a3800 Rec2d;
 typedef Pair_99f800 Pair;
 
@@ -54,14 +54,12 @@ typedef struct {
 extern Rec2d cm_CrimeRecords[512];
 extern Pair cm_CrimeEvidenceLinks[0x800];
 
-
 /* ADDRESS: GOLDTL 0x004f6040 */
 /* ADDRESS: GOLDDE 0x004e1e20 */
 int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 {
 	int list[0x200];
 	ENTITY_SLOT* e;
-	char* p;
 
 	int n;
 	int m;
@@ -90,13 +88,12 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 			}
 		}
 	}
-	p = list;
 	for (i = 0; i < 0x200; i++) {
-		v = *(int*) p;
+		v = list[i];
 		if (v != -1) {
 			c = 1;
 			n++;
-			*(int*) p = -1;
+			list[i] = -1;
 			for (j = i + 1; j < 0x200; j++) {
 				if (list[j] == v) {
 					c++;
@@ -120,7 +117,6 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 				}
 			}
 		}
-		p += 4;
 	}
 	return n <= 0x20 ? n : 0x20;
 }

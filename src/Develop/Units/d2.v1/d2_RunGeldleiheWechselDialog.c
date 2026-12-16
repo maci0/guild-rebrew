@@ -125,18 +125,17 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	int selected;
 	int cb;
 	int label2;
-	int buttons[2];
-	int btn1;
+	int buttons[8];
 	int btn0;
+	int btn1;
+	char text[8];
 	int saved_sel;
 	int arg;
 	int row;
 	int s;
 	unsigned char town;
-	char* pTown;
 	ListRow list1[16];
 	ListRow list2[16];
-	char text[0x20];
 	selected = -1;
 	for (i = 0; i < 16; i++) {
 		list2[i].sel = -1;
@@ -144,9 +143,9 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 		list1[i].sel = -1;
 		list1[i].id = 0;
 	}
-	for (i = 0, pTown = gm_TownTable + 0x54; pTown < gm_TownTable + 0x54 + 0xbd0; i++, pTown += 0x2f4) {
-		if (*(pTown - 0x54) != 0) {
-			list1[i].id = *(unsigned short*) pTown;
+	for (i = 0; i < 4; i++) {
+		if (gm_TownTable[i * 0x2f4] != 0) {
+			list1[i].id = *(unsigned short*) (gm_TownTable + i * 0x2f4 + 0x54);
 			*(unsigned char*) &list1[i].idx = i;
 		}
 	}

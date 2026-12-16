@@ -1,13 +1,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 
 #include <string.h>
 extern char str_Taschendieb[12];
 extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
 
-extern int gm_GameTime;
+extern pos14_7f4c00 gm_GameTime;
 
 typedef struct BuildingRow552 {
 	unsigned char kind;
@@ -44,10 +45,9 @@ int he_FreeAction(int);
 /* ADDRESS: GOLDDE 0x00538e10 */
 void he_RunTaschendieb(int event)
 {
-	volatile int _t_9;
 	int acting_entity;
 	int elapsed_minutes_or_credit_amount;
-	short slot_offset_or_attempts_or_tech_bonus;
+	int slot_offset_or_attempts_or_tech_bonus;
 	unsigned char* target_building_or_prototype;
 	int building_type_or_search_result;
 	int skill_gap_or_type_or_query;
@@ -90,11 +90,7 @@ void he_RunTaschendieb(int event)
 			((HE_ACTION_RECORD*) event)->f_d0.u8[2] = ((HE_ACTION_RECORD*) event)->f_d0.u8[2] + 1;
 		}
 		((HE_ACTION_RECORD*) event)->action_state = 0x1e0 < elapsed_minutes_or_credit_amount;
-		action_time_fields = (int*) (event + 0x52);
-		*action_time_fields = *(int*) ADDR_7F4C00;
-		action_time_fields[1] = *(int*) &gm_GameTimeHour;
-		action_time_fields[2] = gm_GameTimeSliceDword;
-		*(unsigned short*) (action_time_fields + 3) = gm_GameTimeTailWord;
+		*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
 		gm_AddTime((void*) (event + 0x52), 0, 6, 0);
 		((HE_ACTION_RECORD*) event)->f_d0.u8[2] = (((HE_ACTION_RECORD*) event)->f_d0.u8[2] % 6);
 	}
@@ -105,10 +101,8 @@ void he_RunTaschendieb(int event)
 	case 0:
 		if (thief_entity_or_converted_amount != 0 &&
 			*(int*) (*(int*) ((char*) thief_entity_or_converted_amount + 0x184) + 0x128) == 0) {
-			{
-				int targetId = *(int*) (event + 0xac + thief_index_or_remaining_count * 4);
-				target_building_or_prototype = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, targetId);
-			}
+			target_building_or_prototype = (unsigned char*)
+				gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac + thief_index_or_remaining_count * 4));
 			i = 0;
 			building_types_or_candidates[0] = 10;
 			building_types_or_candidates[1] = 5;
@@ -131,16 +125,16 @@ void he_RunTaschendieb(int event)
 					building_or_skill_or_search_budget = 0x20;
 					do {
 						slot_offset_or_attempts_or_tech_bonus = gm_RandomMod(0x300) & 0xffff;
-						slot_offset_or_attempts_or_tech_bonus *= 0x21c;
 						building_or_skill_or_search_budget -= 1;
-						if (*(unsigned short*) (slot_offset_or_attempts_or_tech_bonus + ADDR_7F4CA0) != 0xffff &&
-							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus + ADDR_7F4CA8) > 0 &&
-							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus + ADDR_7F4CA2) < 10 &&
-							*(char*) (slot_offset_or_attempts_or_tech_bonus + ADDR_7F4E05) != 2 &&
-							*(char*) (slot_offset_or_attempts_or_tech_bonus + ADDR_7F4E05) != 1 &&
-							*(int*) (slot_offset_or_attempts_or_tech_bonus + ADDR_7F4CA4) !=
+						if (*(unsigned short*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA0) !=
+								0xffff &&
+							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA8) > 0 &&
+							*(unsigned char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA2) < 10 &&
+							*(char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4E05) != 2 &&
+							*(char*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4E05) != 1 &&
+							*(int*) (slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA4) !=
 								*(int*) (source_entity + 4) &&
-							(victim_entity_or_total_yield = slot_offset_or_attempts_or_tech_bonus + ADDR_7F4CA0,
+							(victim_entity_or_total_yield = slot_offset_or_attempts_or_tech_bonus * 0x21c + ADDR_7F4CA0,
 							 gm_AccumulateTyped2(victim_entity_or_total_yield) < elapsed_minutes_or_credit_amount)) {
 							victim_entity_or_total_yield = 0;
 						}
@@ -150,9 +144,8 @@ void he_RunTaschendieb(int event)
 					} while (building_or_skill_or_search_budget);
 					*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
 					if (victim_entity_or_total_yield != 0) {
-						_t_9 = *(unsigned char*) (victim_entity_or_total_yield + 0x82) -
-							   thief_entity_or_converted_amount->slot_name.u8[2];
-						skill_gap_or_type_or_query = _t_9;
+						skill_gap_or_type_or_query = *(unsigned char*) (victim_entity_or_total_yield + 0x82) -
+													 thief_entity_or_converted_amount->slot_name.u8[2];
 						if (skill_gap_or_type_or_query > (gm_RandomMod(0x7e) & 0xffff)) {
 							if (*(char*) (victim_entity_or_total_yield + 2) == 6 ||
 								*(char*) (victim_entity_or_total_yield + 2) == 7) {

@@ -6,7 +6,7 @@ extern signed char g_76fa60[];
 
 int plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
 char* plt_FindRecord(void*, unsigned int, unsigned int);
-char* plt_SetPlantMapSlot(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode);
 char* plt_FindPlantInfo(int);
 char* gm_StartFilteredEntitySearch(int, ...);
 void d3_SelectSceneContext(int, int);
@@ -29,8 +29,9 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 	found = (char*) 0x0;
 	needs_create = 0;
 
-	if (g_1460ae0 != -1)
+	if (g_1460ae0 != -1) {
 		g_6f0748 = *(int*) (cmd + 0x10);
+	}
 	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 	if (entity != 0) {
 		rec = plt_FindPlantInfo((int) *(unsigned short*) (cmd + 0x1a));
@@ -63,8 +64,10 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 			);
 			if (found != (char*) 0x0 && *(int*) (found + 0x10) == *(int*) (cmd + 0x1d)) {
 				d3_SelectSceneContext(
-					(int) g_76fa60[ ((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c] ],
-					1);
+					(int) g_76fa60
+						[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
+					1
+				);
 				d3_DestroyObject(*(void**) (found + 0x14));
 				*(void**) (found + 0x14) = 0;
 				init_SetPflanzenMap(found, 0);
@@ -82,8 +85,10 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 
 		if (needs_create != 0) {
 			d3_SelectSceneContext(
-				(int) g_76fa60[ ((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c] ],
-				1);
+				(int)
+					g_76fa60[((unsigned char*) g_7e3f30 + *(unsigned char*) entity)[*(unsigned char*) entity * 0x24c]],
+				1
+			);
 			found = plt_SetPlantMapSlot(
 				*(void**) (entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),

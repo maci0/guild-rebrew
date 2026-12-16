@@ -50,10 +50,8 @@ extern char str_NACHRICHTEN_HS_72[19];
 #define ENTFUEHREN_PLAYER_ID_BASE ((int) gm_EntityIdField)
 #define ENTFUEHREN_PLAYER_ID_END ((int) (gm_EntityIdField + 0x65400))
 #if defined(REBREW_GOLD)
-#define dbl_1_0_alt (*(double*) 0x5eb8a8)
-#define dbl_0_7 (*(double*) 0x5ee150)
-#define flt_0_5 (*(float*) 0x5eb7ac)
-#define flt_1_0 (*(float*) 0x5eb780)
+extern float flt_0_5;
+extern float flt_1_0;
 #endif
 
 /* queued scene action handed to the packet builder */
@@ -77,6 +75,7 @@ typedef struct {
  * the matching partner, then queue the packet for the selected house. */
 /* ADDRESS: GOLDTL 0x00568ed0 */
 /* ADDRESS: GOLDDE 0x0054ef10 */
+/* ADDRESS: GOLD 0x00560bf0 */
 void he_RunEntfuehren(char* action)
 {
 	char buf[0x200];
@@ -191,7 +190,7 @@ void he_RunEntfuehren(char* action)
 			countf = cnt;
 			chance = ((float) gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1) * 0.01f + dbl_1_0_alt) *
 					 ((countf * 0.1f + flt_1_0) * (total / countf));
-			if ((float) (chance / (float) *(unsigned char*) (obj + 0x83)) > (gm_RandomFloat01() + flt_0_5)) {
+			if (chance / (float) *(unsigned char*) (obj + 0x83) > gm_RandomFloat01() + flt_0_5) {
 				sel = 1;
 			}
 			if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {

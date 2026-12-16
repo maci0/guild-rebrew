@@ -4,15 +4,9 @@ extern int d2_ShowCenteredText(char* text, int x, int y, int color, int flags);
 extern int d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx);
 extern float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 #include "d2_gui.h"
+extern void d2_SetElementValue(int id, ...);
 extern int d2_SetElementEnabled(int element, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_s_1N7[8];
-extern char str_1N5[5];
-extern char str_1N7[5];
-/* Draw the trade-good detail window: create the frame and the four value
- * labels, format the two lines of text into the message buffer, draw the
- * unit icon plus its 0xca-wide gauges, then create the element and kick off
- * its animation. */
 /* ADDRESS: GOLDTL 0x005ca740 */
 /* ADDRESS: GOLDDE 0x005ac1d0 */
 int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
@@ -61,20 +55,20 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 			cardRow[10],
 			d2_CurrentWindowId
 		);
-		if (a5 && *(unsigned char*) (cardRow[0] + 0xd)) {
+		if (*(unsigned char*) (cardRow[0] + 0xd) != 0 && a5 != 0) {
 			io_FormatTextBuffer(
 				buf,
-				str_s_1N7,
-				((*(unsigned char*) (cardRow[0] + 9) != 0) ? 10 : 0) + 0x114 + *(unsigned char*) (cardRow[0] + 0xd),
+				"%s %1N7",
+				((*(unsigned char*) (cardRow[0] + 9) != 0) ? 0x11e : 0x114) + *(unsigned char*) (cardRow[0] + 0xd),
 				*(unsigned short*) cardRow[0]
 			);
 		}
 		else {
-			io_FormatTextBuffer(buf, (const char*) str_1N7, *(unsigned short*) cardRow[0]);
+			io_FormatTextBuffer(buf, "%1N7", *(unsigned short*) cardRow[0]);
 		}
 		second_line_text_flags = textFlags;
 		d2_ShowCenteredText(buf, card_center_x, cardRow[5], 0xca, textFlags);
-		io_FormatTextBuffer(buf, (const char*) str_1N5, *(unsigned short*) cardRow[0]);
+		io_FormatTextBuffer(buf, "%1N5", *(unsigned short*) cardRow[0]);
 		d2_ShowCenteredText(buf, card_center_x, cardRow[5] + 0xe, 0xca, second_line_text_flags);
 		if (*(unsigned char*) (cardRow[0] + 2) != 6) {
 			favor_gauge_id = d2_AddWindowValueGauge(
@@ -102,9 +96,9 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 			d2_SetElementEnabled(cardRow[2], 0);
 		}
 		if (cardRow[0xc]) {
-			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].associated_object)) = cardRow[0];
-			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].flags_1d0)) = 3;
 			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].value_05c)) = 1;
+			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].flags_1d0)) = 3;
+			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].associated_object)) = cardRow[0];
 		}
 		kind = *(unsigned char*) (cardRow[0] + 2);
 		if (kind != 5 && kind != 6 && kind != 7) {

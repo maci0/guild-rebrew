@@ -35,7 +35,7 @@ void io_FormatTextBuffer(char* buf, char* fmt, ...);
 unsigned short gm_RandomMod(int n);
 float gm_RandomFloat01(void);
 int gm_GetBuildingTechEffect(Home* h, int a, int b);
-void he_HandleAccidentOutcome(char* s, Player* p, Player* q, Home* h, float v, int f);
+void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home, float health, int silent);
 void gm_AddTime(Clock* c, int a, int b, int d);
 
 /* One step of the accident simulation: walks twelve players in a
@@ -101,10 +101,10 @@ void RunSimUnfall(char* s)
 				y = MINV(MAXV(2.0f - x, 0.0f), 2.0f);
 				f = gm_ApplyEntityHealthDelta(idx, -50 - gm_RandomMod((y * 255.0f + 1.0f)));
 				he_HandleAccidentOutcome(
-					s,
-					p,
-					&((Player*) gm_EntitySlotTable)[((Player*) gm_EntitySlotTable)[idx].home->x27],
-					((Player*) gm_EntitySlotTable)[idx].home,
+					(int) s,
+					(char*) p,
+					(char*) &((Player*) gm_EntitySlotTable)[((Player*) gm_EntitySlotTable)[idx].home->x27],
+					(char*) ((Player*) gm_EntitySlotTable)[idx].home,
 					f,
 					0
 				);

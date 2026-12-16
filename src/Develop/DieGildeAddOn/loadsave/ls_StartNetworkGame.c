@@ -24,8 +24,8 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 void d2_ShowNetworkLoadStatus(unsigned int message);
-void gm_InitCityAndTradeState(char town_index);
-void gm_RestockTownMarket(char town_index);
+void gm_InitCityAndTradeState(int town_index);
+void gm_RestockTownMarket(int town_index);
 int ls_WaitAndLoadNetSave(void);
 void main_PumpWindowMessages(void);
 void cm_StepCommandQueue(void);
@@ -213,7 +213,7 @@ int ls_StartNetworkGame(char* path)
 			cm_SendRandomMarktSlotDelta(town_index);
 			p += 0x2f4;
 			town_index++;
-		} while ((int) p < 0x868c30);
+		} while ((int) p < (int) (gm_TownTable + 0xbd0));
 		cm_SetGameSpeedSetting(2);
 	}
 	d2_SuppressOverlay = 0;

@@ -2450,6 +2450,7 @@ unsigned int nt_SentPacketCount = 0;
 short nt_ServerPort = 0;
 int nt_WsaInitialized = 0;
 int plt_NextDynamicMapEntryId = 0;
+int plt_NextPlantSlotId = 0;
 char* sb_BankListHead = 0;
 int sb_DummyVoice = 0;
 char* sb_DummyVoice_sample = 0;
@@ -3313,6 +3314,7 @@ char s_662d1c[1] = "";
 char s_6750e8[1] = "";
 char s_6752a8[1] = "";
 char s_675504[1] = "";
+char s_675908[1] = "";
 char s_675ae8[1] = "";
 char s_675af4[1] = "";
 char s_675afc[1] = "";
@@ -3362,7 +3364,14 @@ char s_6a3004[1] = "";
 char s_6a300c[1] = "";
 char s_6a301c[1] = "";
 char s_6a41a4[1] = "";
+char s_6a5930[1] = "";
+char s_6a594c[1] = "";
+char s_6a5960[1] = "";
+char s_6a5968[1] = "";
+char s_6a597c[1] = "";
 char s_6a59fc[1] = "";
+char s_6a5b54[1] = "";
+char s_6a625c[1] = "";
 char s_6a6310[1] = "";
 char s_6a6318[1] = "";
 char s_6a632c[1] = "";
@@ -3844,11 +3853,6 @@ int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, 
 	return 0;
 }
 
-int __cdecl ai_RunBuyObject(int unused, void* m, void* ev)
-{
-	return 0;
-}
-
 int __cdecl ai_RunDummyVergnuegen(void)
 {
 	return 0;
@@ -3934,16 +3938,6 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 	return 0;
 }
 
-int __cdecl ai_StartEducationObject(int kind, char* e, int busy, void* out1, void* out2)
-{
-	return 0;
-}
-
-int __cdecl ai_StartErpressen(int a1, int a2, int k, void* out1, void* out2)
-{
-	return 0;
-}
-
 int __cdecl ai_StartGraveyardOwner(void)
 {
 	return 0;
@@ -3969,17 +3963,7 @@ int __cdecl ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq
 	return 0;
 }
 
-int __cdecl ai_StartSabotieren(int who, char* entity, int busy, void* out1, void* out2)
-{
-	return 0;
-}
-
 int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
-{
-	return 0;
-}
-
-int __cdecl ai_StartStudium(int a1, char* actor, int a3, void* o1, void* o2)
 {
 	return 0;
 }
@@ -4304,10 +4288,6 @@ void __cdecl d2_AddCouncilSeatMarker(int a1, void* ctx)
 {
 }
 
-void __cdecl d2_AddDisplayCounter(int key, int amt)
-{
-}
-
 int __cdecl d2_AddRawWindowElement(int a, int b, int c, int d, int e)
 {
 	return 0;
@@ -4374,7 +4354,7 @@ void __cdecl d2_ClearStatusTextSlots(void)
 {
 }
 
-void __cdecl d2_CloseActionPopup(void* a)
+void __cdecl d2_CloseActionPopup(int a)
 {
 }
 
@@ -5864,10 +5844,6 @@ void __cdecl he_FreeActionThunk(void)
 {
 }
 
-void __cdecl he_HandleAccidentOutcome(char* s, void* p, void* q, void* h, float v, int f)
-{
-}
-
 void __cdecl he_InitAngriff(void)
 {
 }
@@ -5909,10 +5885,6 @@ void __cdecl he_RunAction0x93(void)
 }
 
 void __cdecl he_RunAssassinAction(void)
-{
-}
-
-void __cdecl he_RunBardeEvent(void)
 {
 }
 
@@ -6005,10 +5977,6 @@ void __cdecl he_RunHauchDesVerfalls(void)
 }
 
 void __cdecl he_RunHeimsuchung(void)
-{
-}
-
-void __cdecl he_RunHireWorkerJob(void)
 {
 }
 
@@ -6437,11 +6405,6 @@ int __cdecl nt_Recv(void)
 
 void __cdecl ob_HandleBepflanzung(char* gebaeude)
 {
-}
-
-char* __cdecl plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
-{
-	return (void*) 0;
 }
 
 void __cdecl plt_TableLookup(unsigned int a, unsigned short* b)

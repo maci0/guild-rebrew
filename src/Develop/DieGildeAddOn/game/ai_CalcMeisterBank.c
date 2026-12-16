@@ -13,7 +13,7 @@ typedef struct Stat {
 struct unit* he_StartHandlungSearch(int n, ...);
 int he_fn_Handlung(void);
 unsigned short gm_RandomMod(unsigned short n);
-int gm_QueryEntitySum(int, int);
+int gm_QueryEntitySum(int, char);
 void cm_BeginPacketFieldDelta(char*, int);
 void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 void cm_SendLogAction(char*);
@@ -31,6 +31,7 @@ typedef struct Master47de Master47de;
    the entity's total. */
 /* ADDRESS: GOLDTL 0x00482b60 */
 /* ADDRESS: GOLDDE 0x00471b10 */
+/* ADDRESS: GOLD 0x00483690 */
 void ai_CalcMeisterBank(Master47de* master)
 {
 	ENTITY_SLOT* e;
@@ -41,7 +42,6 @@ void ai_CalcMeisterBank(Master47de* master)
 	int sum;
 	int d;
 	int t;
-	int r;
 	int total;
 
 	e = (ENTITY_SLOT*) master;
@@ -122,11 +122,10 @@ void ai_CalcMeisterBank(Master47de* master)
 stock_done:
 	sum = 0;
 	for (i = 1; i < 4; i++) {
-		o = (BUILDING_RECORD*) e->home_building.p;
-		r = gm_QueryEntitySum(o->object_list_head.s32, i);
+		t = gm_QueryEntitySum(((BUILDING_RECORD*) e->home_building.p)->object_list_head.s32, i);
 		total = e->ai_spending_budget;
-		if (r <= (total * 3 / 0x14) - 1) {
-			d = total * 5 / 0x14 - r;
+		if (t < total * 3 / 0x14) {
+			d = total * 5 / 0x14 - t;
 			sum += d;
 			cm_SendLogAction("Bankmeister");
 			o = (BUILDING_RECORD*) e->home_building.p;
@@ -140,8 +139,8 @@ stock_done:
 			);
 			cm_SendTraceEnd("Bankmeister");
 		}
-		else if (r > total * 6 / 0x14) {
-			d = r - total * 4 / 0x14;
+		else if (t > total * 6 / 0x14) {
+			d = t - total * 4 / 0x14;
 			sum -= d;
 			cm_SendLogAction("Bankmeister");
 			o = (BUILDING_RECORD*) e->home_building.p;

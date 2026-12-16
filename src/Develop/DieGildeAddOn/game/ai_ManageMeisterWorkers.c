@@ -10,7 +10,9 @@
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
-	char pad3[0x165 - 3];
+	char pad3[1];
+	int entity_id;
+	char pad8[0x165 - 8];
 	unsigned char role;
 	char pad166[0x16c - 0x166];
 	char* home;
@@ -25,9 +27,10 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 
-int gm_RandomMod(int);
+int gm_RandomMod(unsigned short);
 int gm_CheckEntityType(unsigned char*);
 char* he_StartHandlungSearch(int, int, int, int, int);
 float gm_GetHireWage(unsigned char*, int, int, int);
@@ -69,6 +72,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	int n;
 	int tick;
 	int i;
+	Ent* e;
 
 	if ((*(short*) &gm_GameTimeHour) != 7 && (*(short*) &gm_GameTimeHour) != 0xc &&
 		(*(short*) &gm_GameTimeHour) != 0x12) {
@@ -87,21 +91,21 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		return;
 	}
 	ent = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)];
-	for (p = ADDR_7F4E05; p < ADDR_85A205; p += 0x21c) {
-		rec = (char*) (p - 0x165);
-		if (*(unsigned short*) rec == 0xffff) {
+	for (p = 0; p < 0x300; p++) {
+		e = &((Ent*) gm_EntitySlotTable)[p];
+		if (e->id == 0xffff) {
 			continue;
 		}
-		if (*(char**) (rec + 0x16c) != meister->home_building.p) {
+		if (e->home != meister->home_building.p) {
 			continue;
 		}
-		if (rec[0x165] == 0) {
+		if (e->role == 0) {
 			continue;
 		}
-		if (rec[0x165] != (char) ((BUILDING_PROTOTYPE*) ent)->role_230) {
+		if (e->role != ((BUILDING_PROTOTYPE*) ent)->role_230) {
 			continue;
 		}
-		if (*(int*) (rec + 0x174) < 4) {
+		if (e->slots < 4) {
 			continue;
 		}
 		memset(msg, 0, sizeof(msg));
@@ -114,7 +118,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		msg[0x36] = 2;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
-		*(int*) (msg + 0x58) = *(int*) (rec + 4);
+		*(int*) (msg + 0x58) = e->entity_id;
 		cm_SendCopyEntityData(msg);
 	}
 	n = 0;

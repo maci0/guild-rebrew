@@ -59,7 +59,7 @@ void he_RunPacht(char* e);
 void he_RunTitleGrantEvent(void);
 void gm_SimulateWirtshaus(char* action);
 void he_InitAction0x6bGedicht(void);
-void he_RunBardeEvent(void);
+void he_RunBardeEvent(char* obj);
 void he_InitAction0x6d(void);
 void he_RunCityPopulationEvent(void);
 void he_RunAction0x6f(char* e);
