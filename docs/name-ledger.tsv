@@ -8117,3 +8117,40 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00591ea0	d2_RunGebHotkeysDialog.b3	d2_RunGebHotkeysDialog.scroll_text_id	inferred	high	GOLDDE.0x00577b50,GOLD.0x00589940	CreateWindowScrollbar writes the lower button at y + 42, upper button at y and ShowTxt ID in that order.
 2026-12-16	GOLDTL.0x00419640	d3snd_AcquireAmbientVoice.r	d3snd_AcquireAmbientVoice.selected_slot_address	inferred	high	GOLD.0x00418080,GOLDDE.0x00417380	The function returns the chosen slot base on success and zero on failure. Each voice handle is 0x34 bytes past that base.
 2026-12-16	GOLDTL.0x00419640	d3snd_AcquireAmbientVoice.name	d3snd_AcquireAmbientVoice.sample_name	inferred	high	GOLD.0x00418080,GOLDDE.0x00417380	The 25-byte table supplies the sample name for both cache comparisons and voice preparation.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.Ent	d2_ShowChooseProfessionDialog2.ProfessionActorView	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The actor supplies the wealth ID and payload handle.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.Req	d2_ShowChooseProfessionDialog2.ProfessionRequestView	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The request supplies the prompt ID, sex flag and header handle.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.Font	d2_ShowChooseProfessionDialog2.ProfessionLayoutView	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The dialog reads a signed width from the file object table for centering.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.msg	d2_ShowChooseProfessionDialog2.ProfessionChoiceMessage	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The selection sends a 0xf8-byte message through cm_SendCopyEntityData.
+2026-12-16	GOLDTL.0x005db8e0	msg.f8	ProfessionChoiceMessage.request_handle	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Copied from request +4.
+2026-12-16	GOLDTL.0x005db8e0	msg.f58	ProfessionChoiceMessage.actor_handle	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Copied from actor +4.
+2026-12-16	GOLDTL.0x005db8e0	msg.b5c	ProfessionChoiceMessage.stat_id	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Low byte returned by gm_GetRangeStatId.
+2026-12-16	GOLDTL.0x005db8e0	msg.f60	ProfessionChoiceMessage.wealth_amount	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Truncated 1.5 percent of actor wealth, also printed in the prompt.
+2026-12-16	GOLDTL.0x005db8e0	Font.w	ProfessionLayoutView.item_width	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Subtracted from column width before halving the difference.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.e	d2_ShowChooseProfessionDialog2.actor_view	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Accesses the actor ID and handle.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.p	d2_ShowChooseProfessionDialog2.request_view	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Supplies the request prompt and handle.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.colw	d2_ShowChooseProfessionDialog2.column_width	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Five columns divide the available width.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.rowh	d2_ShowChooseProfessionDialog2.row_height	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Three rows divide the available height.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.dlg	d2_ShowChooseProfessionDialog2.form_index	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Returned by d2_LoadForm and passed to d2_DestroyForm.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.n	d2_ShowChooseProfessionDialog2.wealth_amount	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The prompt and payload use the same truncated wealth fraction.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.m	d2_ShowChooseProfessionDialog2.message	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Sent to cm_SendCopyEntityData on selection.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.id	d2_ShowChooseProfessionDialog2.control_id	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Indexes controls using the return from d2_AddElementToWindow.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.x0	d2_ShowChooseProfessionDialog2.item_inset	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Half the unused column width offsets both coordinates.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.d	d2_ShowChooseProfessionDialog2.text_dest	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Writes the control text through its terminator.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.s	d2_ShowChooseProfessionDialog2.text_src	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Reads a string from the table of fifteen pointers.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.c	d2_ShowChooseProfessionDialog2.text_byte	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Copied until the null byte.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.i	d2_ShowChooseProfessionDialog2.item_number	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	One-based item number for the grid. The dialog returns a separate click flag.
+2026-12-16	GOLDTL.0x005db8e0	d2_ShowChooseProfessionDialog2.result	d2_ShowChooseProfessionDialog2.action_index	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The action index selects the stat range. Gold previously used i for this loop and result for the click flag.
+2026-12-16	GOLD.0x005cf3b0	d2_ShowChooseProfessionDialog2.g_14a5adc	d2_ShowChooseProfessionDialog2.PROFESSION_TEXT_TABLE	inferred	high		Gold reads fifteen text pointers at 0x143a97c. No storage owner inferred.
+2026-12-16	GOLDTL.0x005db8e0	d2_LoadForm.arg1	d2_LoadForm.x	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The loader takes two coordinates and the form resource name.
+2026-12-16	GOLDTL.0x005db8e0	d2_LoadForm.arg2	d2_LoadForm.y	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The loader takes two coordinates and the form resource name.
+2026-12-16	GOLDTL.0x005db8e0	d2_LoadForm.arg3	d2_LoadForm.form_name	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The loader takes two coordinates and the form resource name.
+2026-12-16	GOLDTL.0x005db8e0	d2_CenterDialogWindows.arg1	d2_CenterDialogWindows.form_index	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Centers windows for the loaded form.
+2026-12-16	GOLDTL.0x005db8e0	d2_SetForm.arg1	d2_SetForm.form_index	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Indexes d2_Forms and then its wins array.
+2026-12-16	GOLDTL.0x005db8e0	d2_SetForm.arg2	d2_SetForm.window_index	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Indexes d2_Forms and then its wins array.
+2026-12-16	GOLDTL.0x005db8e0	io_AppendText.arg1	io_AppendText.format_selector	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The first argument selects the prompt format.
+2026-12-16	GOLDTL.0x005db8e0	main_RunFrameLoop.arg1	main_RunFrameLoop.handler_fn	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The dialog passes its address and main_LoopFlags.
+2026-12-16	GOLDTL.0x005db8e0	main_RunFrameLoop.arg2	main_RunFrameLoop.flags	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The dialog passes its address and main_LoopFlags.
+2026-12-16	GOLDTL.0x005db8e0	gm_GetRangeStatId.arg1	gm_GetRangeStatId.range	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The switch selects the range and subtracts level minus one.
+2026-12-16	GOLDTL.0x005db8e0	gm_GetRangeStatId.arg2	gm_GetRangeStatId.level	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The switch selects the range and subtracts level minus one.
+2026-12-16	GOLDTL.0x005db8e0	cm_SendCopyEntityData.arg1	cm_SendCopyEntityData.packet	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	The sender stages the complete 0xf8-byte payload.
+2026-12-16	GOLDTL.0x005db8e0	d2_DestroyForm.arg1	d2_DestroyForm.form_index	inferred	high	GOLD.0x005cf3b0,GOLDDE.0x005bce80	Releases the form returned by d2_LoadForm.

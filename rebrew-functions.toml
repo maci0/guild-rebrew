@@ -983959,32 +983959,32 @@ name = "d2_ShowChooseProfessionDialog2"
 kind = "FUNCTION"
 symbol = "_d2_ShowChooseProfessionDialog2"
 size = 637
-status = "NEAR_MATCHING"
-similarity = 92.857142
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:32+00:00"
+status = "RELOC"
+similarity = 96.703296
+updated_by = "test"
+updated_at = "2026-12-16T15:38:46+00:00"
 
 ["GOLDDE.0x005bce80".verification]
-source_hash = "0ae9cb590ae3df103817073d7dadf79d485597f77e203ad422304a6809b6f8d8"
+source_hash = "49ebbd3b7563bdafe1a2b51976d42a6c878e8d1306315a76096457dc719a4ae0"
 reference_hash = "d010c2ea54007a7fb50b48ce0d02c213ace7c34d60ff79e9a9a3ddd0925fa8db"
 reference_size = "637"
-headers_hash = "1d27c05f83af76cf70892535ce475381ef48a39b1a4120842c2b785cddb40c3a"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "bc6bc9942186d10845c3c0e2f24b36e80f4a9e87556019161eb8df7ef82eaad8"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5bce80"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "471be36feb8b4add73c91d4674cf2059685c2a47db62780c54a8310375842b0f"
-aligned_pairs = 169
+input_hash = "3fdc124dd89dd7cc69a06b3106ea8240201338a75fce27dc83cb1f888038a62f"
+aligned_pairs = 176
 target_instructions = 182
 candidate_instructions = 182
-hunks = 12
-similarity = 92.857142
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:32+00:00"
+hunks = 5
+similarity = 96.703296
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T15:38:46+00:00"
 
 [["GOLDDE.0x005bce80".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -984015,6 +984015,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:32.566959+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x005bce80".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T15:38:46.484300+00:00"
+updated_by = "test"
 ["GOLDDE.0x005c5c30"]
 file = "src/Develop/Units/d2.v1/d2_ShowCreditsScreen.c"
 name = "d2_ShowCreditsScreen"
