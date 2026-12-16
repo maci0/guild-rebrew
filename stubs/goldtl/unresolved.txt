@@ -2826,6 +2826,7 @@ msx_OpenStream.c.obj : error LNK2001: unresolved external symbol _imp_AIL_open_s
 msx_CloseStream.c.obj : error LNK2001: unresolved external symbol _imp_AIL_close_stream
 msx_GetStreamStatus.c.obj : error LNK2001: unresolved external symbol _imp_AIL_stream_status
 txt_text_index.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices
+txt_ParseTextVariants.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices
 txt_OpenText.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices
 txt_text_index.c.obj : error LNK2001: unresolved external symbol _txt_LabelNames
 txt_OpenText.c.obj : error LNK2001: unresolved external symbol _txt_LabelNames
@@ -13602,7 +13603,6 @@ d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol ___strupr
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _d2_InitScreenControls
 d2_RunChooseCityDialog.c.obj : error LNK2001: unresolved external symbol _d2_InitScreenControls
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _s_6a3a54
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _s_6a3a54
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _g_14ac5e4
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _g_14ac614
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _g_14ac618
@@ -15426,10 +15426,11 @@ d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _g_14ac
 d2_RunSaveGameDialog.c.obj : error LNK2001: unresolved external symbol _s_6acfb4
 d2_RunSaveGameDialog.c.obj : error LNK2001: unresolved external symbol _s_6acfcc
 d2_RunSaveGameDialog.c.obj : error LNK2001: unresolved external symbol _s_6acfdc
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _s_6acfdc
 d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _g_14ac604
 dialog_5e3b.c.obj : error LNK2001: unresolved external symbol _g_14ac604
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _s_6acff0
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_Gamedata_network_s_SAV
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_menu_loadgame_new
 io_SaveIniSettings.c.obj : error LNK2001: unresolved external symbol _str_cur_res
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniOpponentG
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_IniOpponentF

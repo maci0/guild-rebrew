@@ -3017,8 +3017,9 @@ d2_ShowMoneyExchangeDialog.c.obj : error LNK2001: unresolved external symbol _d2
 d2_ShowMoneyExchangeDialog.c.obj : error LNK2001: unresolved external symbol _str_kredit
 d2_ShowMoneyExchangeDialog.c.obj : error LNK2001: unresolved external symbol _d2_ExchSameCurrencyText
 d2_ShowMoneyExchangeDialog.c.obj : error LNK2001: unresolved external symbol _d2_ExchTooltipText
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _s_6a3a54
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _s_6acff0
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_Gamedata_network_s_SAV
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_menu_loadgame_new
 d2_ShowObjectTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a9a28
 d2_ShowObjectTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a9a30
 d2_ShowObjectTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a9a38
@@ -3044,6 +3045,7 @@ d2_ShowSchneidereiPlauschDialog.c.obj : error LNK2001: unresolved external symbo
 d2_ShowSellGebaeudeDialog.c.obj : error LNK2001: unresolved external symbol _txt_SellBuildingConfirmMsg
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _s_6a3a4c
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol ___strupr
+d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _s_6a3a54
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _g_14ac5e4
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _g_14ac614
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _g_14ac618

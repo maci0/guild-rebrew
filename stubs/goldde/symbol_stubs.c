@@ -2842,6 +2842,7 @@ char str_GOTO_TARGET_i[16] = {0};
 char str_GUTE_GUNST[11] = {0};
 char str_Game[5] = {0};
 char str_Gamedata_Saves_Autosave_SAV[1] = {0};
+char str_Gamedata_network_s_SAV[1] = {0};
 char str_Gesetze_Gesetzbuch_Info[1] = {0};
 char str_GetCharacterHandle_not_found[1] = {0};
 char str_GetObjectHandle_not_found[1] = {0};
@@ -3316,6 +3317,7 @@ char str_fmt_i_pct[5] = {0};
 char str_fmt_s_bmp_maps_s_bmp[1] = {0};
 char str_fmt_s_i[1] = {0};
 char str_forms[7] = {0};
+char str_gamedata_network[1] = {0};
 char str_gamedata_network_s_SAV[1] = {0};
 char str_gamedata_network_s_SRV[1] = {0};
 char str_gate[5] = {0};
@@ -3388,6 +3390,7 @@ char str_main[5] = {0};
 char str_main_Menue_Could_not_load_3D_scene[38] = {0};
 char str_menu_choose_opponents[1] = {0};
 char str_menu_choosecharacter_intro[1] = {0};
+char str_menu_loadgame_new[1] = {0};
 char str_menu_options[13] = {0};
 char str_menu_options_advance_gfx[25] = {0};
 char str_menu_options_game[18] = {0};
@@ -3915,7 +3918,6 @@ char s_6acf98[1] = "";
 char s_6acfb4[1] = "";
 char s_6acfcc[1] = "";
 char s_6acfdc[1] = "";
-char s_6acff0[1] = "";
 char s_6ad004[1] = "";
 char s_6ad2e8[1] = "";
 char s_6ad2f8[1] = "";
@@ -4494,7 +4496,15 @@ void __cdecl plt_TableLookup(unsigned int a, unsigned short* b)
 {
 }
 
-int __cdecl shp_CreateSpriteFromSurface(int a, int b, int c, int d, int h, int e, int f)
+int __cdecl shp_CreateSpriteFromSurface(
+	int originX,
+	int originY,
+	int width,
+	int height,
+	int surface,
+	int mode,
+	int alpha
+)
 {
 	return 0;
 }

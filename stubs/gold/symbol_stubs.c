@@ -3274,6 +3274,7 @@ int txt_EntryCount = 0;
 int txt_EntryVariantKinds[1] = {0};
 char txt_FullLabelNames[1] = {0};
 char* txt_HoverEnterBuildingHint = 0;
+int txt_LabelEntryIndices[1] = {0};
 char* txt_NoEntityName = 0;
 int txt_NoWorkerSelectedMsg = 0;
 char* txt_TargetBuildingPrompt = 0;

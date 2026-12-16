@@ -12176,9 +12176,9 @@ d2_ShowMeisterbriefDialog.c.obj : error LNK2001: unresolved external symbol _str
 d2_ShowMeisterbriefPendingDialog.c.obj : error LNK2001: unresolved external symbol _str_berufe_meisterbrief_1
 d2_ShowMissionDialog.c.obj : error LNK2001: unresolved external symbol _main_ExitToGameLoop
 d2_ShowMissionForEntity.c.obj : error LNK2001: unresolved external symbol _d2_ShowMissionSpecDialog
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_menu_loadgame_new
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network
 d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_Gamedata_network_s_SAV
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_gamedata_network
+d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _str_menu_loadgame_new
 d2_ShowObjectTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a9a28
 d2_ShowObjectTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a9a30
 d2_ShowObjectTooltip.c.obj : error LNK2001: unresolved external symbol _d2_FormPageWindows
@@ -13443,6 +13443,7 @@ vfs_text.c.obj : error LNK2001: unresolved external symbol _txt_TextRecords
 txt_ParseRandomText.c.obj : error LNK2001: unresolved external symbol _str_txt_ParseRandomText_Syntax_error
 txt_ParseRandomText.c.obj : error LNK2001: unresolved external symbol _str_random_text_tag
 txt_ParseTextVariants.c.obj : error LNK2001: unresolved external symbol _txt_FullLabelNames
+txt_ParseTextVariants.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices
 txt_ParseTextVariants.c.obj : error LNK2001: unresolved external symbol _txt_TextBufferSize
 txt_ReleaseTextBank.c.obj : error LNK2001: unresolved external symbol _txt_TextBankBuffers
 txt_ResetHistoryTextBanks.c.obj : error LNK2001: unresolved external symbol _str_historie_prefix

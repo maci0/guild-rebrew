@@ -46,9 +46,9 @@ extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern char s_6acfdc[];
-extern char s_6acff0[];
-extern char s_6a3a54[];
+extern char str_menu_loadgame_new[];
+extern char str_gamedata_network[];
+extern char str_Gamedata_network_s_SAV[];
 extern int vfs_RootDir;
 extern char* g_14ac64c;
 extern char* g_14ac604;
@@ -98,13 +98,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #endif
 
 #if defined(REBREW_GOLD)
-extern char str_menu_loadgame_new[];
-extern char str_gamedata_network[];
-extern char str_Gamedata_network_s_SAV[];
 #define g_14ac64c (*(char**) 0x14414ec)
-#define s_6a3a54 str_menu_loadgame_new
-#define s_6acff0 str_gamedata_network
-#define s_6acfdc str_Gamedata_network_s_SAV
 #endif
 
 /* ADDRESS: GOLDDE 0x005c24f0 */
@@ -127,7 +121,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	(void) preview;
 
 	wait = main_LoopFlags;
-	dlg = d2_LoadForm(0, 0, s_6acfdc);
+	dlg = d2_LoadForm(0, 0, str_menu_loadgame_new);
 	d2_PositionFormWindows(dlg, 1);
 	d2_CenterForm(dlg, 2);
 	d2_SetForm(dlg, 0);
@@ -137,7 +131,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	io_AppendText((char*) (0x1c58));
 	d2_SetForm(0, 0);
 	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x82, &a, &b, &c);
-	d2_PopulateSaveSlotList(dlg, 1, slots, recs, s_6acff0, 1);
+	d2_PopulateSaveSlotList(dlg, 1, slots, recs, str_gamedata_network, 1);
 	d2_SetElementEnabled(slots[0].h, 0);
 	sel = d2_GetFormWindow(dlg, 1);
 	while (main_RunFrameLoop((void*) d2_ShowNetworkLoadGame, wait) != 0) {
@@ -155,7 +149,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 					}
 				}
 				flag = 0;
-				sprintf(tmp, s_6a3a54, slots[i].rec.name);
+				sprintf(tmp, str_Gamedata_network_s_SAV, slots[i].rec.name);
 				if (vfs_LookupPath(tmp, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &st)) {
 					flag = 1;
 				}

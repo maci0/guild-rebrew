@@ -125,7 +125,7 @@ int txt_ParseTextVariants(char* text, int index)
 		txt_TextRecords[txt_EntryCount],
 		"%s+%i",
 		txt_FullLabelNames[index - 1],
-		txt_EntryCount - ((int*) ((char*) txt_FullLabelNames + 1142972))[index]
+		txt_EntryCount - txt_LabelEntryIndices[index - 1]
 	);
 	txt_TextBufferSize = txt_TextBufferSize + 1;
 	txt_EntryCount = txt_EntryCount + 1;
