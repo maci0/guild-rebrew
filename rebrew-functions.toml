@@ -794090,29 +794090,29 @@ name = "d3_UpdateControllableBoxHighlights"
 symbol = "_d3_UpdateControllableBoxHighlights"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 76.056338
+similarity = 83.802816
 
 ["GOLD.0x0052f100".verification]
-source_hash = "fbbe86d75d2b6ab47ce607db9adef0c29109b7d99333745f29dca23caf3fc5f4"
+source_hash = "d97e04b4c0919642ab97a6950ccc405059af027fa54dd41927ff34d193bfb829"
 reference_hash = "17c1f8b87ee1228de15470a9e88384da8d7239250e2b1d27f3bc10cbb2041c00"
 reference_size = "482"
-headers_hash = "3e5c56229710d7bb0996d8c2989d33fbd7b7ea6eb05b30d358978380cd59383e"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "7dfcbd587991744bbd71ea8a0d52a87fe371ebd013226a72d23b33279df181b2"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x52f100"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "0e52482587e521ddee72ad25ce8d8f8cb64353f63e67b75ac23b3cee036e8b70"
-aligned_pairs = 108
+input_hash = "d34e9b95b0fa1ba88d921b4137bdb03858a40c6ff054387616bbf07d07fbb9e6"
+aligned_pairs = 119
 target_instructions = 142
 candidate_instructions = 142
-hunks = 24
-similarity = 76.056338
-writer = "verify"
+hunks = 21
+similarity = 83.802816
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:27+00:00"
+writer = "test"
+measured_at = "2026-12-16T11:42:05+00:00"
 
 [["GOLD.0x0052f100".binding_history]]
 action = "retire"
@@ -794362,29 +794362,29 @@ name = "d3_UpdateSelectionBoxHighlights"
 symbol = "_d3_UpdateSelectionBoxHighlights"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 76.388888
+similarity = 84.027777
 
 ["GOLD.0x0052ef10".verification]
-source_hash = "fbbe86d75d2b6ab47ce607db9adef0c29109b7d99333745f29dca23caf3fc5f4"
+source_hash = "d97e04b4c0919642ab97a6950ccc405059af027fa54dd41927ff34d193bfb829"
 reference_hash = "f41ab89513ad90b62866fd15c7c8126248a5ed4a9acae129a85bec3317cb62e9"
 reference_size = "486"
-headers_hash = "3e5c56229710d7bb0996d8c2989d33fbd7b7ea6eb05b30d358978380cd59383e"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "7dfcbd587991744bbd71ea8a0d52a87fe371ebd013226a72d23b33279df181b2"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x52ef10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "7297fbf15d13167739535a4cbdb411126cc3c7045c920dbfbb015f5d97891ae5"
-aligned_pairs = 110
+input_hash = "15c02a4f063acc1a3e7830e42312277d531457b26792c0415318714fc97c59ea"
+aligned_pairs = 121
 target_instructions = 144
 candidate_instructions = 144
-hunks = 25
-similarity = 76.388888
-writer = "verify"
+hunks = 21
+similarity = 84.027777
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:27+00:00"
+writer = "test"
+measured_at = "2026-12-16T11:41:23+00:00"
 
 [["GOLD.0x0052ef10".binding_history]]
 action = "retire"
