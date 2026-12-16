@@ -8,7 +8,7 @@
 #include <windows.h>
 
 char dd_SelectDirectDrawDriver(int, int, HWND, int);
-int dd_GetBitDepthFlag(int param);
+int dd_GetBitDepthFlag(int bits_per_pixel);
 void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device);
 
 extern char str_D_develop_Units_dd_vesa_Dd_vesa_c[];
@@ -218,7 +218,7 @@ int __stdcall dd_EnumDevicesCallback(
 
 /* Inferred from the DirectDraw4 enumeration and resolution-flag callback. */
 /* ADDRESS: GOLD 0x0041d230 */
-char dd_EnumerateDisplayModes(int mode, int depth, HWND owner, int dialogOption)
+char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption)
 {
 	char created_here;
 	void* direct_draw;
@@ -229,14 +229,14 @@ char dd_EnumerateDisplayModes(int mode, int depth, HWND owner, int dialogOption)
 	dd_HasMode1024x768 = 0;
 	dd_HasMode1152x864 = 0;
 	if (direct_draw == 0) {
-		dd_SelectDirectDrawDriver(mode, depth, owner, dialogOption);
+		dd_SelectDirectDrawDriver(mode, bpp, owner, dialogOption);
 		direct_draw = dd_DD;
 		created_here = 1;
 	}
 	if (direct_draw != 0) {
 		d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int(__stdcall*)(int, int)))(
 			*(void***) direct_draw
-		)[8])(direct_draw, 2, 0, depth, dd_CollectSupportedDisplayModes);
+		)[8])(direct_draw, 2, 0, bpp, dd_EnumVideoModesCallback);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(str_D_develop_Units_dd_vesa_Dd_vesa_c, 0x4b9, str_dd_DD_EnumDisplayModes_bpp);
 		}

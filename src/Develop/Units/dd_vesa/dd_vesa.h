@@ -10,7 +10,7 @@ void dd_BeginLines(void);
 void dd_BuildGlyphIndexTable(unsigned char* table);
 void* dd_LockPrimarySurface(void* surface);
 void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
-int __stdcall dd_CollectSupportedDisplayModes(int obj, int key);
+int __stdcall dd_EnumVideoModesCallback(int surface_desc, int requested_bpp);
 void dd_DrawLine(int a, int b, int c, int d, int e);
 void dd_ReleaseDisplayResources(void);
 void dd_ReleaseSurface(void* a);
