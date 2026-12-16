@@ -6876,3 +6876,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00429ce0	EVT_SCRIPT_SIZE_INFO.c	EVT_SCRIPT_SIZE_INFO.skript_text_laenge	inferred	high	-	evt_ParseScript copies 0x30 bytes per variable and 0x14c per function. The three script text offsets agree with EVT_SCRIPT_RECORD.
 2026-12-16	GOLDTL.0x00429ce0	EVT_VAR_INFO.n	EVT_VAR_INFO.elementzahl	inferred	high	-	evt_AllocateLocalVariable stores the element count at offset 0x24.
 2026-12-16	GOLDTL.0x00429ce0	evt_CalcScriptMemSize.n	evt_CalcScriptMemSize.size_bytes	inferred	high	-	The return value sums allocation extents in bytes.
+2026-12-16	GOLDTL.0x004c4450	sub_4c4450	cm_GetCommandStatus	inferred	high	GOLD.0x004c3ae0,GOLDDE.0x004b1e60	The aging dialog polls the copy command handle. Calls at GoldTL 0x58f97a, Gold 0x5873da and GoldDE 0x57563a resolve to the existing status reader.

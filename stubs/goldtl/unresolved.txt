@@ -14494,7 +14494,6 @@ d2_ShowHauntingDialog.c.obj : error LNK2001: unresolved external symbol _g_14b55
 d2_ShowHauntingDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5574
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_774654
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_7e46ac
-d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _sub_4c4450
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _word_7f4c0c
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_7f4c08
 d2_RunAlternLassenDialog.c.obj : error LNK2001: unresolved external symbol _dword_7f4c04

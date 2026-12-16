@@ -6485,11 +6485,6 @@ void __cdecl sub_47d950(int a, int b, int c)
 {
 }
 
-int __cdecl sub_4c4450(int a)
-{
-	return 0;
-}
-
 void __cdecl tb_ShutdownTimer(void)
 {
 }

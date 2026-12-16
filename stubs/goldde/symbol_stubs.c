@@ -1685,7 +1685,6 @@ int g_14b5aec = 0;
 int g_14b5af8 = 0;
 int g_14b5afc = 0;
 int g_14b5b38 = 0;
-int g_14b5b3c = 0;
 int g_14b5b94 = 0;
 int g_14b5bb8 = 0;
 int g_14b5bc0 = 0;
@@ -1729,8 +1728,6 @@ int g_14b5f10 = 0;
 char* g_14b5f14 = 0;
 float g_14cbc6c = 0;
 float g_14cbc78 = 0;
-int g_14ce72c = 0;
-int g_14ce744 = 0;
 int g_14ce77c = 0;
 float g_14ce890[3] = {0};
 short g_14ce8c0 = 0;
@@ -1816,7 +1813,6 @@ int g_6b5c48 = 0;
 int g_6b5c80 = 0;
 int g_6b5c84 = 0;
 int g_6b8010 = 0;
-float g_6b8308 = 0;
 float g_6b86c8 = 0;
 float g_6b86cc = 0;
 int g_6f0468 = 0;
@@ -2616,8 +2612,6 @@ char str_2i_2i_3i_ms[1] = {0};
 char str_42[1] = {0};
 char str_50[1] = {0};
 char str_6776b8[1] = {0};
-char str_67d43c[1] = {0};
-char str_67d444[1] = {0};
 char str_6A[1] = {0};
 char str_7A[1] = {0};
 char str_8A[4] = {0};
@@ -4506,11 +4500,6 @@ int __cdecl shp_CreateSpriteFromSurface(int a, int b, int c, int d, int h, int e
 }
 
 int __cdecl sub_472380(void* a, int b, int c, int d)
-{
-	return 0;
-}
-
-int __cdecl sub_4c4450(int a)
 {
 	return 0;
 }

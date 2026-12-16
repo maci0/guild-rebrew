@@ -48,7 +48,7 @@ int ai_FindEntityInFavorRange(
 	int* resultId
 );
 extern int cm_SendCopyEntityData(char*);
-extern int sub_4c4450(int);
+extern int cm_GetCommandStatus(int);
 extern int main_RunFrameLoop(int, int);
 extern int io_FormatTextBuffer(char*, int, ...);
 extern void d2_DestroyForm(int);
@@ -168,7 +168,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 							((HE_MESSAGE_89*) msg)->f_58 = selected;
 						}
 						r = cm_SendCopyEntityData(msg);
-						while (r != -1 && sub_4c4450(r) == 0) {
+						while (r != -1 && cm_GetCommandStatus(r) == 0) {
 							main_RunFrameLoop(0, 0x20007);
 						}
 						dword_7e46ac = 0x677c7;

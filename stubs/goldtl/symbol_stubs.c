@@ -4492,11 +4492,6 @@ int __cdecl sub_472380(void* a, int b, int c, int d)
 	return 0;
 }
 
-int __cdecl sub_4c4450(int a)
-{
-	return 0;
-}
-
 void __stdcall thunk_FUN_005ebbac(float* out, float* in)
 {
 }
