@@ -9,8 +9,8 @@ WEAPON_SPEC* gm_LookupWeaponSpec(int lookup_key);
 int* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 int d3_CreateSmokeEmitter(
 	int attached_scene_object,
-	float* pos,
-	int n,
+	float* emitter_position,
+	int particle_count,
 	float base_particle_scale,
 	float unused_particle_parameter,
 	float vertical_peak_reference,
@@ -24,8 +24,8 @@ int d3_CreateSmokeEmitter(
 );
 int d3_SpawnRockDebrisEffect(
 	int attached_scene_object,
-	float* pos,
-	int n,
+	float* emitter_position,
+	int particle_count,
 	float base_particle_scale,
 	float particle_scale_variation,
 	float gravity,
@@ -38,8 +38,8 @@ int d3_SpawnRockDebrisEffect(
 );
 int d3_CreateExplosionEmitter(
 	int attached_scene_object,
-	float* pos,
-	int n,
+	float* emitter_position,
+	int particle_count,
 	float radial_extent,
 	float vertical_extent,
 	float third_shape_parameter,

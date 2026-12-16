@@ -45,9 +45,45 @@ void d3snd_PlayObjectSound(int, int, int, int);
 void* d3_FindSceneObject(void* rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 void cm_SendCopyEntityData(void*);
-void d3_CreateSmokeEmitter(int, float*, int, float, float, float, float, float, float, float*, int, int, int);
-void d3_SpawnRockDebrisEffect(int, float*, int, float, float, float, float, float, float, float, float, int);
-void d3_CreateExplosionEmitter(int, float*, int, float, float, float, float, int);
+void d3_CreateSmokeEmitter(
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float base_particle_scale,
+	float unused_particle_parameter,
+	float vertical_peak_reference,
+	float initial_vertical_direction,
+	float intensity_scale,
+	float direction_jitter_width,
+	float* direction,
+	int duration_ticks,
+	int spawn_interval_ticks,
+	int color
+);
+void d3_SpawnRockDebrisEffect(
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float base_particle_scale,
+	float particle_scale_variation,
+	float gravity,
+	float opacity_fade_rate,
+	float bounce_floor_height,
+	float horizontal_launch_speed,
+	float minimum_vertical_launch_speed,
+	float vertical_launch_speed_spread,
+	int packed_particle_color
+);
+void d3_CreateExplosionEmitter(
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float radial_extent,
+	float vertical_extent,
+	float third_shape_parameter,
+	float base_particle_scale,
+	int duration_ticks
+);
 unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #pragma pack(push, 1)

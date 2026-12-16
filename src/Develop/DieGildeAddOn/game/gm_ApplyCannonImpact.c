@@ -60,35 +60,44 @@ typedef struct CANNON_VEC3 {
 
 int d3_TransformPoint(char* src, char* pos, float* out);
 int d3_CreateSmokeEmitter(
-	int a1,
-	float* pos,
-	int n,
-	float a4,
-	float a5,
-	float a6,
-	float a7,
-	float a8,
-	float a9,
-	float* a10,
-	int a11,
-	int a12,
-	int a13
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float base_particle_scale,
+	float unused_particle_parameter,
+	float vertical_peak_reference,
+	float initial_vertical_direction,
+	float intensity_scale,
+	float direction_jitter_width,
+	float* direction,
+	int duration_ticks,
+	int spawn_interval_ticks,
+	int color
 );
 int d3_SpawnRockDebrisEffect(
-	int a1,
-	float* pos,
-	int n,
-	float a4,
-	float a5,
-	float a6,
-	float a7,
-	float a8,
-	float a9,
-	float a10,
-	float a11,
-	int a12
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float base_particle_scale,
+	float particle_scale_variation,
+	float gravity,
+	float opacity_fade_rate,
+	float bounce_floor_height,
+	float horizontal_launch_speed,
+	float minimum_vertical_launch_speed,
+	float vertical_launch_speed_spread,
+	int packed_particle_color
 );
-int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
+int* d3_CreateExplosionEmitter(
+	int attached_scene_object,
+	float* emitter_position,
+	int particle_count,
+	float radial_extent,
+	float vertical_extent,
+	float third_shape_parameter,
+	float base_particle_scale,
+	int duration_ticks
+);
 int sb_PrepareVoice(int a1, char* name);
 void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
 int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
