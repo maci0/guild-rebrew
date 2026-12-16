@@ -51,17 +51,17 @@ typedef struct {
 	unsigned char pad64[0x94];
 } D2_HANDEL_SUCHEN_REQ;
 
-extern int g_6ed938;
+extern int d2_CurrentWindowId;
 extern unsigned char g_f8f128[];
 extern D2_CONTROL* d2_Controls;
 extern char* g_143c860[];
-extern int g_f8a668;
+extern int d2_DialogButtonAction;
 extern int g_5fe710;
 extern unsigned char g_770b84[];
 extern POS14 g_770ae0;
 extern int g_14401c4;
 extern int g_14673a0;
-extern int g_6f22a0;
+extern int d2_DialogCloseRequested;
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 int d2_CheckOwnerBlocked(void* entity);
@@ -131,16 +131,16 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	total = d2_LoadForm(0, 0, (char*) 0x62a634);
 	d2_CenterTopLevelWindows(total);
 	d2_SetForm(total, 0);
-	d2_DrawWindowFrame(g_6ed938, 0x70f, 0x741);
+	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(total, 3);
 	io_AppendText((char*) 0x1806);
 	d2_OpenPlayerBar(gebaeude, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterTopLevelWindows(total);
 	d2_SetForm(total, 2);
-	x = *(short*) (g_f8f128 + g_6ed938 * 0x3c4) / 2 - 0xa8;
+	x = *(short*) (g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2 - 0xa8;
 	for (i = 0; i < 3; i++) {
-		h = d2_AddElementToWindow((short) (x + 0x28), (short) (i * 0x50 + 0x19), ids[i] + 0xdf, g_6ed938);
+		h = d2_AddElementToWindow((short) (x + 0x28), (short) (i * 0x50 + 0x19), ids[i] + 0xdf, d2_CurrentWindowId);
 		d2_Controls[h].f4c = 1;
 		d2_Controls[h].f1c0 = 3;
 		d2_Controls[h].f1cc = 100;
@@ -186,7 +186,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 			}
 			d2_SetControlText(handles[i], text);
 		}
-		if (g_f8a668 != -1) {
+		if (d2_DialogButtonAction != -1) {
 			for (sel = 0; sel < 3; sel++) {
 				if (handles[sel] == g_5fe710) {
 					goto found;
@@ -238,7 +238,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		skip_req:;
 		}
 		else if (g_14673a0 != 0) {
-			g_6f22a0 = 1;
+			d2_DialogCloseRequested = 1;
 		}
 		sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	}

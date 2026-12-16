@@ -1547,7 +1547,6 @@ int g_6ed91c = 0;
 void* g_6ed928 = 0;
 void* g_6ed930 = 0;
 signed char g_6ed934 = 0;
-int g_6ed938 = 0;
 int g_6ed94c = 0;
 void* g_6ed964 = 0;
 int g_6ed968 = 0;
@@ -1579,7 +1578,6 @@ int g_6f1bcc = 0;
 int g_6f1bf8 = 0;
 int g_6f1bfc = 0;
 int g_6f1c00 = 0;
-int g_6f22a0 = 0;
 unsigned int g_6f231c = 0;
 int g_6f23fc = 0;
 int g_6f2448 = 0;
@@ -1809,7 +1807,6 @@ unsigned char g_f8a52d[1] = {0};
 int g_f8a630 = 0;
 unsigned int g_f8a640 = 0;
 int g_f8a64c = 0;
-int g_f8a668 = 0;
 short g_f8a674 = 0;
 short g_f8a676 = 0;
 int g_f8ab80[1] = {0};
@@ -3733,7 +3730,7 @@ char __cdecl SaveBMP24(char* a, int b, int c, unsigned char* d)
 	return 0;
 }
 
-int* __cdecl SpeechQueued(int* a1, int* a2, int* a3, int* a4, int* a5)
+int* __cdecl SpeechQueued(int* code, int* bank, int* sample_name, int* variation, int* delay)
 {
 	return (void*) 0;
 }
@@ -5314,7 +5311,7 @@ void __cdecl d3_RenderSortedTrianglesSW(void)
 {
 }
 
-void __cdecl d3_ReplaceObjectModel(char* e, int v)
+void __cdecl d3_ReplaceObjectModel(char* object, int model_name)
 {
 }
 
@@ -5387,7 +5384,7 @@ void __cdecl d3_TraverseSceneObjects(int a, int b, int c, int d)
 {
 }
 
-char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
+char __cdecl d3_UpdateBloodSprayParticles(char* emitter, int timeNow)
 {
 	return 0;
 }
@@ -5460,7 +5457,7 @@ char* __cdecl ecmd_RunScriptInt(int* script_name, int* argument)
 	return (void*) 0;
 }
 
-void __cdecl evt_EnterFunction(int a0, int a1)
+void __cdecl evt_EnterFunction(int context, int script_function)
 {
 }
 

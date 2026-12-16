@@ -9,15 +9,15 @@ typedef struct {
 	char name[0x207];
 } FileSlot;
 
-extern int g_6ed938;
+extern int d2_CurrentWindowId;
 extern char* g_14414f4;
 extern char* d2_Controls;
 extern char* d2_CurrentWindow;
 extern int g_14673a0;
 extern int io_LeftButtonPressed;
-extern int g_6f22a0;
+extern int d2_DialogCloseRequested;
 extern int g_5fe710;
-extern int g_f8a668;
+extern int d2_DialogButtonAction;
 
 int d2_LoadForm(short x, short y, char* name);
 void d2_CenterTopLevelWindows(int k);
@@ -70,7 +70,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) title);
 	d2_SetForm(dlg, 0);
-	d2_AddSpinControl(0x140, 0x100, g_6ed938, d2_GetWindowChildByIndex(dlg, 1), 0x18, &w, &h, &field);
+	d2_AddSpinControl(0x140, 0x100, d2_CurrentWindowId, d2_GetWindowChildByIndex(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
 	count = vfs_ListFilesByExtension(a4, a5, recs);
 	flag = mode & 1;
@@ -83,7 +83,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	}
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {
-		recs[i].id = d2_ShowTxt(0, (short) (i * 24), recs[i].name, g_6ed938);
+		recs[i].id = d2_ShowTxt(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
 		SELECT_SHOWN = 1;
 		SELECT_VALUE = 1;
 		SELECT_WIDTH = SELECT_WINDOW_WIDTH;
@@ -94,14 +94,14 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	d2_AssignElementFont(field, 0x54);
 	while (main_RunFrameLoop((int) d2_OpenFileSelector, wait) != 0) {
 		if (g_14673a0 != 0) {
-			g_6f22a0 = 1;
+			d2_DialogCloseRequested = 1;
 		}
 		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < count; i++) {
 				if (g_5fe710 == recs[i].id) {
 					if (flag) {
 						sprintf(out, "%s\\%s%s", a4, recs[i].name, a5);
-						g_6f22a0 = 1;
+						d2_DialogCloseRequested = 1;
 						result = 1;
 					}
 					else {
@@ -111,11 +111,11 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 				}
 			}
 		}
-		if (g_f8a668 != -1 && g_5fe710 == ok) {
+		if (d2_DialogButtonAction != -1 && g_5fe710 == ok) {
 			if (!flag) {
 				sprintf(out, "%s\\%s%s", a4, d2_GetControlValue(list), a5);
 			}
-			g_6f22a0 = 1;
+			d2_DialogCloseRequested = 1;
 			result = 1;
 		}
 	}

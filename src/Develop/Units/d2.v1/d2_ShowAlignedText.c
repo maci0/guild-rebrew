@@ -6,7 +6,7 @@ typedef struct {
 	char pad_060[0x28c];
 } D2_CONTROL_T;
 
-extern int g_6ed938;
+extern int d2_CurrentWindowId;
 extern int g_6ed968;
 extern int g_6ed96c;
 extern int g_6ed970;
@@ -26,11 +26,11 @@ void d2_ShowCenteredTxt(int text, int x, int y, int w, int font)
 	int r;
 
 	d2_SetCurrentFont(font);
-	if (g_f8f148[g_6ed938 * 241] != 0) {
+	if (g_f8f148[d2_CurrentWindowId * 241] != 0) {
 		d2_RenderWrappedText(x - w / 2, y, w, 0x140, 0, text, 8);
 		d2_ClearPaintboxRect(g_6ed970, g_6ed974, g_6ed968, g_6ed96c);
 	}
-	r = d2_ShowTxt(x - w / 2, y, (char*) text, g_6ed938);
+	r = d2_ShowTxt(x - w / 2, y, (char*) text, d2_CurrentWindowId);
 	((D2_CONTROL_T*) d2_Controls)[r].value_5c = 1;
 	((D2_CONTROL_T*) d2_Controls)[r].width = (short) w;
 	d2_AssignElementFont(r, font);
@@ -41,7 +41,7 @@ void d2_ShowRightAlignedTxt(int text_address, int right_x, int y, int width, int
 {
 	int control_id;
 
-	control_id = d2_ShowTxt(right_x - width, y, (char*) text_address, g_6ed938);
+	control_id = d2_ShowTxt(right_x - width, y, (char*) text_address, d2_CurrentWindowId);
 	*(int*) (((unsigned char*) d2_Controls) + control_id * 0x2ec + 0x60) = 1;
 	*(short*) (((unsigned char*) d2_Controls) + control_id * 0x2ec + 0x14) = (short) width;
 	d2_AssignElementFont(control_id, font_id);
@@ -52,7 +52,7 @@ void d2_ShowTxtLeftAligned(int text_address, int left_x, int y, unsigned short w
 {
 	int control_id;
 
-	control_id = d2_ShowTxt(left_x, y, (char*) text_address, g_6ed938);
+	control_id = d2_ShowTxt(left_x, y, (char*) text_address, d2_CurrentWindowId);
 	*(int*) (((unsigned char*) d2_Controls) + control_id * 0x2ec + 0x60) = 0;
 	*(unsigned short*) (((unsigned char*) d2_Controls) + control_id * 0x2ec + 0x14) = width;
 	d2_AssignElementFont(control_id, font_id);
