@@ -39,7 +39,7 @@ extern char s_6a9680[];
 extern char s_67d444[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void gm_RankPlayers(int*, Entry*);
+void gm_RankPlayers(int* pn, void* rowsArg);
 int d2_TutorialAllowsFlag(int);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_LoadForm(int, int, char*);

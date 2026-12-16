@@ -68,6 +68,8 @@ int ai_ScoreVerpruegeln = 0;
 const char ai_SlotSearchStepTable[1] = {0};
 const int ai_SmallCellSearchSteps[1] = {0};
 const int ai_SmallPrimeSteps[1] = {0};
+int ai_StartBuergermeister = 0;
+int ai_StartZunftPreismanipulation = 0;
 int ai_SupplyCandidates[1] = {0};
 int ai_TickEnabled = 0;
 int ai_TrackedGoodPlanCount = 0;
@@ -488,6 +490,7 @@ char* d2_VisitedBuilding = 0;
 int d2_VoteRow0Count = 0;
 int d2_VoteRow1Count = 0;
 int d2_VoteRow2Count = 0;
+int d2_WareInputLanes[4] = {0};
 int d2_WareOutputLanes[2] = {0};
 int d2_WareProdSlots[16] = {0};
 int d2_WinBorderPergaResourceId = 0;
@@ -910,7 +913,9 @@ const float flt_0_008 = 0;
 const float flt_0_01 = 0;
 const float flt_0_0125 = 0;
 const float flt_0_015 = 0;
+const float flt_0_01_over_32767 = 0;
 const float flt_0_02 = 0;
+const float flt_0_025 = 0;
 float flt_0_0254 = 0;
 const float flt_0_03 = 0;
 const float flt_0_04 = 0;
@@ -946,10 +951,12 @@ float flt_1_0 = 0;
 const float flt_1_0000ep10 = 0;
 const float flt_1_1 = 0;
 const float flt_1_25 = 0;
+const float flt_1em7 = 0;
 const float flt_2048000_0 = 0;
 const float flt_20_0 = 0;
 const float flt_240000_0 = 0;
 const float flt_24_0 = 0;
+const float flt_2500_0 = 0;
 const float flt_252_0 = 0;
 const float flt_255_0 = 0;
 const float flt_2_5 = 0;
@@ -983,8 +990,10 @@ const float flt_half_pi = 0;
 const float flt_inv_120_0 = 0;
 float flt_inv_148 = 0;
 const float flt_inv_252 = 0;
+const float flt_inv_32767 = 0;
 const float flt_inv_42 = 0;
 const float flt_inv_60 = 0;
+const float flt_inv_65534 = 0;
 const float flt_inv_90_0 = 0;
 const float flt_neg_0_5 = 0;
 const float flt_neg_14400_0 = 0;
@@ -1034,6 +1043,7 @@ float g_100d0f4 = 0;
 int g_100d10c = 0;
 int g_100e724 = 0;
 int g_100e764 = 0;
+int g_100f1a0 = 0;
 char g_1016198[1] = {0};
 char g_10161b4[1] = {0};
 int g_102cbc4[8] = {0};
@@ -1060,9 +1070,12 @@ int g_14408cc = 0;
 char* g_14408e0 = 0;
 char* g_14408e8 = 0;
 char* g_1440ab4 = 0;
+char* g_14413f0[1] = {0};
+char* g_14414e0 = 0;
 char* g_14414f4 = 0;
 char* g_1441500[1] = {0};
 int g_144a17c = 0;
+int g_144a9dc[1] = {0};
 char* g_144aabc = 0;
 char* g_144aac0 = 0;
 char* g_144aac4 = 0;
@@ -1079,6 +1092,7 @@ int g_144abec = 0;
 int g_144abf0 = 0;
 int g_144abf4 = 0;
 char* g_144adb0 = 0;
+char g_1460400[1] = {0};
 int g_1460ae0 = 0;
 unsigned int g_1463568 = 0;
 unsigned char g_1463578 = 0;
@@ -1541,10 +1555,12 @@ int g_6ed91c = 0;
 void* g_6ed928 = 0;
 void* g_6ed930 = 0;
 signed char g_6ed934 = 0;
+int g_6ed938 = 0;
 int g_6ed968 = 0;
 int g_6ed96c = 0;
 int g_6ed970 = 0;
 int g_6ed974 = 0;
+char* g_6ed980 = 0;
 unsigned char g_6ed98c = 0;
 void* g_6ed994[1] = {0};
 void* g_6ed998 = 0;
@@ -1612,7 +1628,7 @@ char g_75e360[1] = {0};
 unsigned char g_75e5a3 = 0;
 char g_75e640[1] = {0};
 char g_75e760[1] = {0};
-int g_766320 = 0;
+short g_766320[1] = {0};
 int g_76f920 = 0;
 unsigned char g_76f924 = 0;
 int g_76f9b8 = 0;
@@ -1677,6 +1693,7 @@ short g_7f4c0c = 0;
 char g_7f4ca2[1] = {0};
 char g_7f4cf4[1] = {0};
 char g_7f4e06[1] = {0};
+int g_7f4e0c[1] = {0};
 void* g_7f4e1c[1] = {0};
 char g_85a0a2[1] = {0};
 char g_85a224[1] = {0};
@@ -1799,9 +1816,11 @@ int g_f8a64c = 0;
 short g_f8a674 = 0;
 short g_f8a676 = 0;
 int g_f8ab80[1] = {0};
+char* g_f8f080 = 0;
 int g_f8f084 = 0;
 short g_f8f128[1] = {0};
 char g_f8f12a[1] = {0};
+int g_f8f134[1] = {0};
 int g_f8f148[1] = {0};
 char g_f8f368[1] = {0};
 int g_f8f384[1] = {0};
@@ -2093,7 +2112,7 @@ int gm_SeasonTable[1] = {0};
 char gm_SeasonalMarketTables[1] = {0};
 signed char gm_SelectedMissionIndex = 0;
 char gm_SimCityStatsRecord[1] = {0};
-int gm_SlotTableKindView[768] = {0};
+char gm_SlotTableKindView[1] = {0};
 char gm_SmallEntityTable[1] = {0};
 int gm_SnowProbability = 0;
 int gm_SyncGameTime = 0;
@@ -2702,6 +2721,7 @@ char str_Locations_Friedhof_Graves[1] = {0};
 char str_Locations_Friedhof_RentAGrave[1] = {0};
 char str_Locations_Friedhof_RentAGrave2[1] = {0};
 char str_Locations_Friedhof_Seance2[1] = {0};
+char str_Locations_zigeuner_blutrache[29] = {0};
 char str_Loesegeld[9] = {0};
 char str_MAIN_PLAYER_SPECS[1] = {0};
 char str_MAIN_RECIPES_SPECS[1] = {0};
@@ -2949,6 +2969,8 @@ char str_d3e_RegisterEvent_eventtable[1] = {0};
 char str_d3e_RegisterSceneEvent_eventtable[35] = {0};
 char str_d3s_Cache[1] = {0};
 char str_d3sndw_Init[1] = {0};
+char str_d3t_RainDropList[17] = {0};
+char str_d3t_SnowFlakeList[18] = {0};
 char str_dd_DD_EnumDisplayModes_bpp[1] = {0};
 char str_dollar_A[3] = {0};
 const char str_dot_BIN5[1] = {0};
@@ -3901,17 +3923,12 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 	return 0;
 }
 
-int __cdecl ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3, unsigned int* a4)
-{
-	return 0;
-}
-
 int __cdecl ai_StartBuergermeisterKerker(void)
 {
 	return 0;
 }
 
-int __cdecl ai_StartBuergermeisterRathaus(int a1, char* e, char* q, void* o1, void* o2)
+int __cdecl ai_StartBuergermeisterRathaus(int method_or_building_id, char* e, char* q, void* o1, void* o2)
 {
 	return 0;
 }
@@ -3956,11 +3973,6 @@ int __cdecl ai_StartUseObjectAps(int kind, char* actor, int busy, void* out1, vo
 	return 0;
 }
 
-int __cdecl ai_StartUseObjectMilitary(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut)
 {
 	return 0;
@@ -3972,16 +3984,6 @@ int __cdecl ai_StartUseSeance(void)
 }
 
 int __cdecl ai_StartWohnsitzBauen(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartWohnsitzUpgraden(int unused, char* e, int y, void* out1, void* out2)
-{
-	return 0;
-}
-
-unsigned int __cdecl ai_StartZunftPreismanipulation(int a0, unsigned short* actorEntity, int* a2, char* a3)
 {
 	return 0;
 }
@@ -4030,7 +4032,7 @@ int __cdecl amt_CountTownHallSeats(void)
 	return 0;
 }
 
-int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
+int __cdecl amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 {
 	return 0;
 }
@@ -4116,11 +4118,6 @@ void __cdecl ch_SetBodyAttachment(char* e, int slot, int v)
 {
 }
 
-void* __cdecl ch_SpawnEntityCharacter(void* a, void* b, int c, int d, int e, unsigned long f)
-{
-	return (void*) 0;
-}
-
 int __cdecl cm_EnqueueStagedPacket(void* a)
 {
 	return 0;
@@ -4151,11 +4148,6 @@ int __cdecl cm_RunDummyBeruf(void)
 }
 
 int __cdecl cm_RunDummyUnversehrtheit(void)
-{
-	return 0;
-}
-
-int __cdecl cm_SendRawEntityPacket(void* a, int b, char* c)
 {
 	return 0;
 }
@@ -4372,10 +4364,6 @@ void __cdecl d2_DestroyCombatHud(void)
 {
 }
 
-void __cdecl d2_DrawCityCoatOfArms(void)
-{
-}
-
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 {
 }
@@ -4383,10 +4371,6 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 int __cdecl d2_DrawPersonCard(int a, int b, int c, int d, void* e, int f)
 {
 	return 0;
-}
-
-void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
-{
 }
 
 void __cdecl d2_DrawWindowBackground(int a, int b)
@@ -4484,10 +4468,6 @@ int __cdecl d2_PopulateNetLobbyPlayerList(void)
 	return 0;
 }
 
-void __cdecl d2_PopulateSaveSlotList(int a, int b, void* c, void* d, char* e, int f)
-{
-}
-
 void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, void* r)
 {
 	return (void*) 0;
@@ -4541,6 +4521,10 @@ int __cdecl d2_RunBeweiseSichtenDialog(char* a, char* b)
 }
 
 void __cdecl d2_RunBlutracheDialog(char* entity)
+{
+}
+
+void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
 {
 }
 
@@ -4635,11 +4619,6 @@ void __cdecl d2_RunMetalProduktionDialog(char* a)
 {
 }
 
-int __cdecl d2_RunMissionDialog(void)
-{
-	return 0;
-}
-
 int __cdecl d2_RunOfficeListDialog(int a, char* b, char* c, int d, void* e)
 {
 	return 0;
@@ -4716,10 +4695,6 @@ int __cdecl d2_RunStadtwacheDispatchDialog(int unused, char* param)
 	return 0;
 }
 
-void __cdecl d2_RunStammtischDialog(char* a, char* b)
-{
-}
-
 void __cdecl d2_RunStraftatAccuseDialog(void)
 {
 }
@@ -4777,10 +4752,6 @@ int __cdecl d2_SetBackdropResource(int a)
 }
 
 void __cdecl d2_SetLabelText(int a, char* b)
-{
-}
-
-void __cdecl d2_SetValueGaugeFlags(int a, int b)
 {
 }
 
@@ -4929,6 +4900,10 @@ void __cdecl d2_UpdateProduktionPanels(int a, int b, int c, char* d)
 {
 }
 
+void __cdecl d2_UpdateProduktionSlotTile(int a, int b, int* c, int d, int e, int f)
+{
+}
+
 void __cdecl d2_UpdateVoteTallyIcons(int a1, int reset, int row)
 {
 }
@@ -4961,7 +4936,7 @@ char __cdecl d3_ApplyLightingVectorsToObject(char* e)
 	return 0;
 }
 
-void __cdecl d3_ApplyObjectAnimation(int a0, char* a1, int a2)
+void __cdecl d3_ApplyObjectAnimation(int object, char* name, int flags)
 {
 }
 
@@ -4983,10 +4958,6 @@ char __cdecl d3_BindAnimTrackNodes(char* obj)
 }
 
 void __cdecl d3_BlendSceneLightingPreset(int a, float b, float c, int d)
-{
-}
-
-void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m)
 {
 }
 
@@ -5083,7 +5054,7 @@ void __cdecl d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, fl
 {
 }
 
-int* __cdecl d3_CreateParticleSystem(int a0, char* a1, int a2, float a3, char* a4, void* a5)
+int* __cdecl d3_CreateParticleSystem(int n, const char* name, int f, float a, int b, void* cb)
 {
 	return (void*) 0;
 }
@@ -5199,7 +5170,7 @@ int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
 	return 0;
 }
 
-void* __cdecl d3_LoadOrReuseTexture(char* a, int b, unsigned int c, unsigned int d)
+void* __cdecl d3_LoadOrReuseTexture(char* name, int style, unsigned int flags, unsigned int control)
 {
 	return (void*) 0;
 }
@@ -5295,10 +5266,6 @@ void __cdecl d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, uns
 {
 }
 
-void __cdecl d3_SetRainEffectOptions(int* a, int b, ...)
-{
-}
-
 void __cdecl d3_SetSkyLayerTexture(void* a1, int assetName)
 {
 }
@@ -5307,15 +5274,7 @@ void __cdecl d3_SetSkyLayerTransition(int h, int s, int a, float b)
 {
 }
 
-void __cdecl d3_SetSnowEffectOptions(int* a, int b, ...)
-{
-}
-
 void __cdecl d3_SetViewport(float a, float b, float c, float d, int e, int f, int g, int h, int i)
-{
-}
-
-void __cdecl d3_ShowPflanzenMapEntries(int a)
 {
 }
 
@@ -5425,9 +5384,9 @@ void __cdecl evt_EnterFunction(int context, int script_function)
 {
 }
 
-void* __cdecl evt_EvaluateExpression(int a)
+int __cdecl evt_EvaluateExpression(char* pEnd)
 {
-	return (void*) 0;
+	return 0;
 }
 
 void __cdecl evt_GetLoadAndRunGfxScriptFunc(void)
@@ -5469,6 +5428,10 @@ void __cdecl fcn_004c2d20(void)
 {
 }
 
+void __cdecl fcn_004fb890(int* a)
+{
+}
+
 int __cdecl fcn_005135c0(int arg1, int arg2)
 {
 	return 0;
@@ -5483,12 +5446,25 @@ void __cdecl fcn_00521180(int a0, int a1)
 {
 }
 
+void __cdecl fcn_00521440(int a, int b, int c)
+{
+}
+
 void __cdecl fcn_0058d800(int a0, int a1)
 {
 }
 
 void __cdecl fcn_0058dde0(int a0, int a1, int a2, int a3)
 {
+}
+
+void __cdecl fcn_005be500(int a, int b, int c, int d, void* e, int f)
+{
+}
+
+char* __cdecl fcn_005c1280(void* a, int b, int c, int d)
+{
+	return (void*) 0;
 }
 
 void __cdecl gfx_UnpackPixelRgb(int a, unsigned char* b, unsigned char* c, unsigned char* d)
@@ -5604,11 +5580,6 @@ unsigned int __cdecl gm_FindEntityCandidatesInRange(
 	return 0;
 }
 
-unsigned short* __cdecl gm_FindMostWantedCrimeTarget(void* a, int b, int* c, int* d)
-{
-	return (void*) 0;
-}
-
 void __cdecl gm_FormatEntityTitleAndName(int id, int a, int b, char* out)
 {
 }
@@ -5654,10 +5625,6 @@ void __cdecl gm_PlayerActionCleanupNoop(unsigned short* a)
 int __cdecl gm_QuerySeason(int* clock)
 {
 	return 0;
-}
-
-void __cdecl gm_RankPlayers(int* a, char* b)
-{
 }
 
 void __cdecl gm_RefreshLocalMarketStock(int season)
@@ -5976,10 +5943,6 @@ void __cdecl he_RunMeisterpruefungPrompt(char* u)
 }
 
 void __cdecl he_RunObjektReparatur(char* e)
-{
-}
-
-void __cdecl he_RunOfficeAudit(void)
 {
 }
 

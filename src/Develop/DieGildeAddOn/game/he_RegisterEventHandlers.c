@@ -73,7 +73,7 @@ void he_BroadcastLeaderboard(void);
 void he_RunPoliticians(void);
 void he_FreeActionHandler123InitThunk(void);
 void he_InitOfficeAudit(char* action);
-void he_RunOfficeAudit(void);
+void he_RunOfficeAudit(char* action);
 void he_StartMeisterpruefungNotice(void);
 void he_AllocAction0x7f(char* o);
 void he_StartCountdownAction(unsigned char* e);

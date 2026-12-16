@@ -5,7 +5,7 @@ char* gm_SearchTable67(int);
 int gm_CheckEntityType(char*);
 char* gm_QueryEntities(int, int, int, int);
 char* gm_SetupEntityQuery(char*);
-void cm_SendRawEntityPacket(char*, int, char*);
+int cm_SendRawEntityPacket(char* rec, int size, char* src);
 
 /* ADDRESS: GOLD 0x004e48b0 */
 /* ADDRESS: GOLDTL 0x004e6240 */

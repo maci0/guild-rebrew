@@ -59,7 +59,7 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 #include "Develop/Units/d3/d3_object.h"
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, char* context);
-void d3_ClearMatchingAuxSlot(void);
+char d3_ClearMatchingAuxSlot(char* this, int id);
 
 /* ADDRESS: GOLDDE 0x00432770 */
 void d3_CleanupObjectResources(D3_OBJECT_VIEW_TL* o)

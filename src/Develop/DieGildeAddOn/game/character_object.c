@@ -1,8 +1,7 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include <stdio.h>
-
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include <stdio.h>
 
 /* Steps a play-motion event: loads the motion on the first step, fires the
  * follow-up command at its trigger frame and finishes once it has run out. */
@@ -18,7 +17,8 @@ void ch_TakingObject(char* ev)
 	if (*(int*) (ev + 0xc) == 0) {
 		if (ev[0xf0] != 0) {
 			*(char**) (ev + 0x170) = ch_LoadCharacterMotion(obj, ev + 0xf0, 1);
-		} else {
+		}
+		else {
 			ch_SetBodyAttachment(obj, *(int*) (ev + 0x38), ev + 0x130);
 			ch_RemoveQueueEntry(ev);
 			return;
@@ -48,6 +48,7 @@ void ch_TakingObject(char* ev)
 
 /* Steps a drop-object event: plays the drop motion and releases the object
  * at the motion's trigger frame. */
+/* ADDRESS: GOLD 0x00405fb0 */
 /* ADDRESS: GOLDTL 0x00406b50 */
 /* ADDRESS: GOLDDE 0x00405cf0 */
 void ch_DroppingObject(char* ev)
@@ -78,7 +79,11 @@ void ch_DroppingObject(char* ev)
 		if (*(int*) (obj + 0x80) == 0 && ch_IsAnimationFinished(obj)) {
 			if (*(int*) (ev + 0x30) != 99999999) {
 				ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-				sprintf(msg, "ch_DroppingObject(): object not dropped yet (should be in frame:%i)!", *(int*) (ev + 0x30));
+				sprintf(
+					msg,
+					"ch_DroppingObject(): object not dropped yet (should be in frame:%i)!",
+					*(int*) (ev + 0x30)
+				);
 			}
 			ch_CheckAniMorph(obj);
 			ch_RemoveQueueEntry(ev);

@@ -2,12 +2,12 @@
 extern signed char gm_SelectedMissionIndex;
 
 int d2_RunActiveHistoryMissionDialog(void);
-int d2_RunMissionDialog(void);
+int d2_RunMissionDialog();
 
 int d2_WaitHistoryMissionDialog(void);
 int d2_ShowMissionDialog(void);
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 
 #ifdef REBREW_GOLD
 #define VA_4B60C0 0x4b5ef0
@@ -16,7 +16,6 @@ int d2_ShowMissionDialog(void);
 #define VA_4B60C0 0x4b60c0
 #define VA_4B62C0 0x4b62c0
 #endif
-
 
 int d2_DispatchMissionDialog(void);
 int d2_DispatchMissionBriefing(void);
@@ -27,8 +26,9 @@ int d2_FinishHistoryMissionDialog(void);
 /* ADDRESS: GOLDDE 0x004a4350 */
 int d2_DispatchMissionDialog(void)
 {
-	if (gm_SelectedMissionIndex == 5)
+	if (gm_SelectedMissionIndex == 5) {
 		return d2_RunActiveHistoryMissionDialog();
+	}
 	return d2_RunMissionDialog();
 }
 
@@ -37,8 +37,9 @@ int d2_DispatchMissionDialog(void)
 /* ADDRESS: GOLDDE 0x004a4550 */
 int d2_DispatchMissionBriefing(void)
 {
-	if (gm_SelectedMissionIndex == 5)
+	if (gm_SelectedMissionIndex == 5) {
 		return d2_WaitHistoryMissionDialog();
+	}
 	return d2_ShowMissionDialog();
 }
 
@@ -48,8 +49,9 @@ int d2_DispatchMissionBriefing(void)
 int d2_HandleMissionTurnEnd(void)
 {
 	if (nt_ClientSocket != -1) {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == gm_ActiveMissionEntityId)
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == gm_ActiveMissionEntityId) {
 			return d2_DispatchMissionDialog();
+		}
 		return d2_DispatchMissionBriefing();
 	}
 	return d2_FinishHistoryMissionDialog();
