@@ -33,7 +33,7 @@ extern char str_PrepareFloorWater_removed_region[69];
  * pointer ebx and spills the counter.
  */
 char* d3_FindTextureByName(const char* name);
-int d3_LoadOrReuseTexture(char* name, unsigned int flags, unsigned int a3, unsigned int a4);
+int d3_LoadOrReuseTexture(char* name, unsigned int style, unsigned int flags, unsigned int control);
 void d3_LoadTextureSurfaceTl(void* obj);
 void d3_AddRefTexture(void* tex, char all);
 

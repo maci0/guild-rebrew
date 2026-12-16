@@ -1,18 +1,18 @@
 #include "Develop/Units/d3/d3_mesh.h"
 typedef struct {
-	unsigned char a;
+	unsigned char alpha;
 	unsigned char b;
 	unsigned char c0 : 1;
-	unsigned char c1 : 1;
+	unsigned char force_full_resolution : 1;
 	unsigned char c2 : 6;
 	unsigned char d;
-} Col44f250;
+} D3_FAST_CHUNK_TEXTURE_STYLE;
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 void* vfs_OpenFastChunk(unsigned int asset_path);
 void vfs_ReadDwordTL(void* file, void* destination);
-void* d3_LoadOrReuseTexture(void* a0, Col44f250 a1, unsigned int a2, unsigned int a3);
+void* d3_LoadOrReuseTexture(void* name, D3_FAST_CHUNK_TEXTURE_STYLE style, unsigned int flags, unsigned int control);
 
 extern char* d3_TextureBank;
 
@@ -43,7 +43,7 @@ int d3_LoadFastChunk(
 	unsigned int unused_texture_byte;
 	unsigned char secondary_flags_high_bits;
 	unsigned char secondary_flags_low_byte[31];
-	Col44f250 texture_tint;
+	D3_FAST_CHUNK_TEXTURE_STYLE texture_tint;
 	unsigned char texture_load_flags;
 	unsigned char low_flag_bit_or_secondary_flags;
 	unsigned char texture_flag_nibble;
@@ -142,14 +142,14 @@ int d3_LoadFastChunk(
 				vfs_ReadByte(inputStream, &secondary_flags_high_bits);
 				vfs_ReadByte(inputStream, secondary_flags_low_byte);
 				*(unsigned int*) &texture_tint = 0;
-				texture_tint.a = 0xff;
+				texture_tint.alpha = 0xff;
 				if (tint_mode > 0) {
-					texture_tint.a = tint_value;
+					texture_tint.alpha = tint_value;
 					if (tint_mode == 2) {
 						texture_tint.c0 = 1;
 					}
 				}
-				texture_tint.c1 = packed_texture_flags & 1;
+				texture_tint.force_full_resolution = packed_texture_flags & 1;
 				low_flag_bit_or_secondary_flags = (packed_texture_flags >> 1) & 1;
 				texture_flag_nibble = (packed_texture_flags >> 2) & 0xf;
 				texture_load_flags = (packed_texture_flags >> 6) & 1;

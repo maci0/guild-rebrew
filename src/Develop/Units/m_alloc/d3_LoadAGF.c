@@ -1,7 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include <string.h>
+
 #include <math.h>
+#include <string.h>
 extern char str_rb[3];
 extern char str_d3_io_LoadAGI_obj[19];
 extern char str_d3_io_LoadAGF_poi[19];
@@ -19,35 +20,35 @@ void CloseVfsStream(void*);
 void d3_FinalizeStockObjectMesh(void*, int);
 void d3_LoadFlInfoChunks(void*, void*);
 char d3_CheckVfsHeaderFlag(char*);
-int d3_LoadOrReuseTexture(char*, int, int, int);
+int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
 /* Texture record of the .BGF chunk block, native stride 0xe0. */
 typedef struct BGF_TEX {
-	char name_000[0x40];
-	char name_040[0x40];
-	char name_080[0x40];
-	unsigned char typ_0c0;
-	unsigned char idx_0c1;
-	unsigned char f_0c2;
-	unsigned char f_0c3;
+	char primary_name[0x40];
+	char fallback_name[0x40];
+	char preferred_name[0x40];
+	unsigned char tint_mode;
+	unsigned char tint_alpha;
+	unsigned char full_resolution_flags;
+	unsigned char load_flag_bit_6_source;
 	unsigned char f_0c4;
-	unsigned char f_0c5;
-	unsigned char f_0c6;
-	unsigned char f_0c7;
-	unsigned char f_0c8;
-	unsigned char f_0c9;
+	unsigned char load_flag_bit_1_source;
+	unsigned char load_flag_bits_2_to_5_source;
+	unsigned char color_byte;
+	unsigned char control_high_source;
+	unsigned char control_low_source;
 	char unbekannt_0ca[2];
-	float f_0cc;
-	float f_0d0;
-	float f_0d4;
-	float f_0d8;
-	float f_0dc;
+	float u_scale;
+	float v_scale;
+	float u_offset;
+	float v_offset;
+	float uv_rotation;
 } BGF_TEX;
 
 /* Polygon record, native stride 0x38. */
 typedef struct BGF_POL {
 	float uv[6];
 	int ecken[3];
-	int idx_024;
+	int texture_bank_index;
 	int material;
 	char unbekannt_02c[0x0c];
 } BGF_POL;
@@ -119,15 +120,14 @@ BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044b480 */
 /* ADDRESS: GOLDDE 0x00441920 */
-BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
-	int namecount)
+BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int namecount)
 {
 	char buf[0x120];
 	BGF_HEADER hdr;
 	BGF_OBJ* obj;
 	BGF_TEX* tex;
 	void* stream;
-	void* r;
+	void* loaded_texture;
 	char* seen;
 	char* snapshot;
 	char* list;
@@ -145,9 +145,9 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 	int newn;
 	int copyoff;
 	int idx;
-	int info;
-	int c1;
-	int c2;
+	int texture_style;
+	int texture_load_flags;
+	int texture_control;
 	float ax;
 	float ay;
 	float az;
@@ -225,8 +225,11 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 			j = 0;
 			off2 = 0;
 			while (j < hdr.anzahl_poi) {
-				if (i != j && CompareVector3WithinTolerance((float*) ((char*) hdr.poi + off),
-					(float*) ((char*) hdr.poi + off2), 0.001f)) {
+				if (i != j && CompareVector3WithinTolerance(
+								  (float*) ((char*) hdr.poi + off),
+								  (float*) ((char*) hdr.poi + off2),
+								  0.001f
+							  )) {
 					for (k = 0; k < hdr.anzahl_pol; k++) {
 						for (m = 0; m < 3; m++) {
 							n = hdr.pol[k].ecken[m];
@@ -239,9 +242,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 						}
 					}
 					hdr.anzahl_poi--;
-					memcpy((char*) hdr.poi + off2,
-						(char*) hdr.poi + off2 + 0x18,
-						(hdr.anzahl_poi - j) * 0x18);
+					memcpy((char*) hdr.poi + off2, (char*) hdr.poi + off2 + 0x18, (hdr.anzahl_poi - j) * 0x18);
 				}
 				else {
 					j++;
@@ -286,8 +287,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 					if (n < hdr.anzahl_tex) {
 						off2 = off + 0xe0;
 						for (j = n; j < hdr.anzahl_tex; j++) {
-							if (memcmp((char*) hdr.tex + off,
-								(char*) hdr.tex + off2, 0xe0) == 0) {
+							if (memcmp((char*) hdr.tex + off, (char*) hdr.tex + off2, 0xe0) == 0) {
 								for (k = 0; k < hdr.anzahl_pol; k++) {
 									if (hdr.pol[k].material == j) {
 										hdr.pol[k].material = n - 1;
@@ -324,8 +324,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 					}
 				}
 				n--;
-				memcpy((char*) hdr.tex + off,
-					(char*) hdr.tex + off + 0xe0, (n - i) * 0xe0);
+				memcpy((char*) hdr.tex + off, (char*) hdr.tex + off + 0xe0, (n - i) * 0xe0);
 				memcpy(list + i, list + i + 1, n - i);
 			}
 			else {
@@ -431,16 +430,12 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 		for (m = 0; m < 3; m++) {
 			ax = obj->polys[i].uv[m * 2];
 			ay = obj->polys[i].uv[m * 2 + 1];
-			fu = ax * tex->f_0cc + *(float*) 0x6628cc
-				- tex->f_0cc * *(float*) 0x6628cc;
-			uv_v = (double) ay * tex->f_0d0 + *(float*) 0x6628cc
-				- tex->f_0d0 * *(float*) 0x6628cc;
-			fw = tex->f_0dc;
-			obj->polys[i].uv[m * 2] = cos(fw) * fu
-				- sin(fw) * uv_v + tex->f_0d4;
-			fk = (double) tex->f_0dc + *(float*) 0x6628fc;
-			obj->polys[i].uv[m * 2 + 1] = cos(fk) * uv_v
-				+ sin(fk) * fu + tex->f_0d8;
+			fu = ax * tex->u_scale + *(float*) 0x6628cc - tex->u_scale * *(float*) 0x6628cc;
+			uv_v = (double) ay * tex->v_scale + *(float*) 0x6628cc - tex->v_scale * *(float*) 0x6628cc;
+			fw = tex->uv_rotation;
+			obj->polys[i].uv[m * 2] = cos(fw) * fu - sin(fw) * uv_v + tex->u_offset;
+			fk = (double) tex->uv_rotation + *(float*) 0x6628fc;
+			obj->polys[i].uv[m * 2 + 1] = cos(fk) * uv_v + sin(fk) * fu + tex->v_offset;
 		}
 	}
 
@@ -472,34 +467,36 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 
 	list = m_alloc(obj->anzahl_polys, str_d3_io_LoadAGF_texref);
 	for (i = 0; i < obj->anzahl_texnamen; i++) {
-		info = 0;
-		((unsigned char*) &info)[0] = 0xff;
+		texture_style = 0;
+		((unsigned char*) &texture_style)[0] = 0xff;
 		tex = hdr.tex + i;
-		if (tex->typ_0c0 != 0) {
-			((unsigned char*) &info)[0] = tex->idx_0c1;
-			if (tex->typ_0c0 == 2) {
-				((unsigned char*) &info)[2] |= 1;
+		if (tex->tint_mode != 0) {
+			((unsigned char*) &texture_style)[0] = tex->tint_alpha;
+			if (tex->tint_mode == 2) {
+				((unsigned char*) &texture_style)[2] |= 1;
 			}
 		}
-		((unsigned char*) &info)[1] = tex->f_0c7;
-		((unsigned char*) &info)[2] = (((unsigned char*) &info)[2] & 0xfd)
-			| ((tex->f_0c2 & 1) << 1);
-		c2 = (tex->f_0c8 << 4) | tex->f_0c9;
-		c1 = (((tex->f_0c3 << 4) | tex->f_0c6) << 1) | tex->f_0c5;
-		c1 <<= 1;
-		if (tex->name_080[0] != 0) {
-			c1 |= 1;
+		((unsigned char*) &texture_style)[1] = tex->color_byte;
+		((unsigned char*) &texture_style)[2] =
+			(((unsigned char*) &texture_style)[2] & 0xfd) | ((tex->full_resolution_flags & 1) << 1);
+		texture_control = (tex->control_high_source << 4) | tex->control_low_source;
+		texture_load_flags = (((tex->load_flag_bit_6_source << 4) | tex->load_flag_bits_2_to_5_source) << 1) |
+							 tex->load_flag_bit_1_source;
+		texture_load_flags <<= 1;
+		if (tex->preferred_name[0] != 0) {
+			texture_load_flags |= 1;
 		}
-		r = (void*) d3_LoadOrReuseTexture(obj->texnamen + i * 0x40, info, c1, c2);
-		if (r != 0) {
-			idx = ((int) r - *(int*) AGF_TEXTURES) / 0x70;
+		loaded_texture =
+			(void*) d3_LoadOrReuseTexture(obj->texnamen + i * 0x40, texture_style, texture_load_flags, texture_control);
+		if (loaded_texture != 0) {
+			idx = ((int) loaded_texture - *(int*) AGF_TEXTURES) / 0x70;
 		}
 		else {
 			idx = -1;
 		}
 		for (k = 0; k < obj->anzahl_polys; k++) {
 			if (list[k] == 0 && obj->polys[k].material == i) {
-				obj->polys[k].idx_024 = idx;
+				obj->polys[k].texture_bank_index = idx;
 				list[k] = 1;
 			}
 		}
