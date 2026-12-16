@@ -166703,26 +166703,26 @@ name = "sbs_CreateSB"
 similarity = 98.113207
 
 ["GOLDTL.0x00423d50".verification]
-source_hash = "bad31df410978d2b9038efbdeffbc2d75032791cd4aa031669c9bd5d066c6b62"
+source_hash = "6aa05e91d36ba4d2f2e97aab5270dd1b75c6dfbd09e93d8b38b9ee5033a80fa9"
 reference_hash = "2533f4ab21424abfa6ceeb24331440f37e1f5ce8fbbf4eaee3dbc6e70bf0b278"
 reference_size = "136"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "ad238801d48edc62ae1157a4457860b476cb9a290acff1fc6ac8b636dd330194"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x423d50"
 context_hash = ""
 defines = "(none)"
-input_hash = "d7656d4f31c896b7b3046ece4cc3dba04f565b5c51476d830d444fcecf34a737"
+input_hash = "e68c9642e3c139ba7f38aa98488d57bc1321117a856ae843e6eb591f55d9c4b6"
 aligned_pairs = 52
 target_instructions = 53
 candidate_instructions = 53
 hunks = 1
 similarity = 98.113207
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:14:45+00:00"
 
 ["GOLDTL.0x00423de0"]
 size = 48
@@ -166879,26 +166879,26 @@ name = "sbs_RemoveSetSamples"
 similarity = 100.0
 
 ["GOLDTL.0x00424130".verification]
-source_hash = "189bd7446866fdf8b30c2e31ba5abbbcecf8256d21545efe4efdc6aece311f4f"
+source_hash = "0f292f695337a81c79c1eff51c52c58cac2d29bc5aa8958860cde34f5e89ef26"
 reference_hash = "329020272a4dda91df395ed6681b2c9954a9023d6277dc9c4fdfcd9ee54da46c"
 reference_size = "305"
-headers_hash = "1163a75bd954e1b09826b793940ce16c6e01c6682a0ee048e8196f7510fc0757"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "28fa07138a02a722be65a0dc142e2a065d9fd71d9d2ec2cef0c03ea2b644e533"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x424130"
 context_hash = ""
 defines = "(none)"
-input_hash = "20279fb6152d39a092eb46fabec21d0683a71d778cfe0c63546ec90ad53c9fd8"
+input_hash = "13cd0e28029a9b128656a1df861834df6ddc816b6aaf01d32a29cdc064aad1f9"
 aligned_pairs = 116
 target_instructions = 116
 candidate_instructions = 116
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:20:50+00:00"
 
 ["GOLDTL.0x004245b0"]
 size = 264
@@ -166912,26 +166912,26 @@ name = "sbs_UnloadSoundBanks"
 similarity = 100.0
 
 ["GOLDTL.0x004245b0".verification]
-source_hash = "a54323b267c8add5fce86cdd0cd81f80b22ce8a1d03d510c6ac3974dfb973571"
+source_hash = "3364b8adda28ce387e26a34deed3d74713f22c5a456261d9cdcbebfde480c6dc"
 reference_hash = "d4b7eb3e68eb2e943411fe6c4a945cb06bdc33a27eb236c89783224f73c5a61a"
 reference_size = "264"
-headers_hash = "3078aae67e510ad83ec08de02c40eae2a8ec27d108bd51800f17b87e7bfe47b7"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "28fa07138a02a722be65a0dc142e2a065d9fd71d9d2ec2cef0c03ea2b644e533"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4245b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ba44a6bd3b803cb9bc4a750d3d2d8f7916a7535b78d53b740be0fda586fc52a5"
+input_hash = "7f1600ad715bf46fe0e4c64c6028987fff53f430bc69e880ad16ea7fef93a219"
 aligned_pairs = 104
 target_instructions = 104
 candidate_instructions = 104
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:15:53+00:00"
 
 ["GOLDTL.0x004246c0"]
 size = 27
@@ -167351,26 +167351,26 @@ name = "sbs_DestroySB"
 similarity = 100.0
 
 ["GOLDTL.0x00425810".verification]
-source_hash = "e7fd84946193c3004585ab76f9974e5c9573084a35cc36e01e3224537ce6d766"
+source_hash = "c9ef6a372583f3a16d2dab55f2b643b66910e86691e1fd1dd6ec4f0e3acb3dbe"
 reference_hash = "939aa6361731c4b31033a2ff897757c1b2590a5384901591d0bd1a7b4d60e0ef"
 reference_size = "59"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "7c75e7e2a848dd094c71a2dade8c12607afbf135a58b8f78b2b10f3714cf041d"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x425810"
 context_hash = ""
 defines = "(none)"
-input_hash = "8101e2b643df443d4e89a0c29ac7008cabf29055c470384a9d3353ed1cc20562"
+input_hash = "f1f2f9a1149554f7b34e5059e0a8b4a3cdfb25da176a2e7b31220a9a7a8737aa"
 aligned_pairs = 21
 target_instructions = 21
 candidate_instructions = 21
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:16:33+00:00"
 
 ["GOLDTL.0x00425860"]
 size = 22
@@ -167417,26 +167417,26 @@ name = "sb_ShutdownAudio"
 similarity = 100.0
 
 ["GOLDTL.0x00425880".verification]
-source_hash = "258413134a4b429de6811c889ab3f3f919e98dd95bb107f8eaad6004be89deee"
+source_hash = "13843d58dfdce72f4e724930178c3434d0ac980a5c8ce71b41ed242a9262bf4d"
 reference_hash = "b9d08a4ed4d63f4eaca71cd954570581488f8ed5e0808ec896866c9e4f2e8257"
 reference_size = "66"
-headers_hash = "e41ed2540641b1ad06ce992265df12105c254908875bdf04583e09d4b4bdbab3"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "df62f03353f19cd1664fe495b3abc0211b8f90f670037e4f0fd7c501f9aab35d"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x425880"
 context_hash = ""
 defines = "(none)"
-input_hash = "d596ea8c71340dffe9e88cbb0052b159d074fb95787192bb276b197017c75a1f"
+input_hash = "e1c40016ad8ee92045639912fb94fd25324866d3f03e5cf28726d00ab4f3a67b"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:21:41+00:00"
 
 ["GOLDTL.0x00425940"]
 size = 38
@@ -681261,33 +681261,32 @@ file = "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c"
 symbol = "_msx_StopOutdoorTrackOnSeason"
 name = "msx_StopOutdoorTrackOnSeason"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
-status = "NEAR_MATCHING"
-blocker = "not reconstructed: 289-instruction client state machine over ~30 globals; Kuna leaves arguments undefined (v16, v32) at the vararg call sites. One function, stored extent 1008 is exact (inventory split 927/81 is wrong: 0x4c2bff is reachable from 0x4c29b4 and reuses the live edi/[esp+0x10] frame). Ends in a conditional void tail-call pair (0x4c2c46 jmp 0x4c2100 / 0x4c2c4b jmp 0x4c2430)."
-similarity = 92.041522
+updated_by = "test"
+updated_at = "2026-12-16T10:13:25+00:00"
+status = "RELOC"
+similarity = 90.311418
 
 ["GOLDTL.0x004c2860".verification]
-source_hash = "c8faa1a42b9c1ffa5cf20ea1fa30eb76be83965238e5013d21393080d3a6ce37"
+source_hash = "73e6719aeed58c58df29df9c07be10a8a746416caa521f57a53bf9447c69db44"
 reference_hash = "f5c186e0706585297bb58f0260ab2dd1588419ca6ae2604ee9174fc5fc4b2ae0"
 reference_size = "1008"
-headers_hash = "b6965c2c5f81994a21c29e7fac78ea8f8a655d6e07ad58eac0d7b7e6f07c5968"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "cef95a08de26285a5d7a4a7ac8091d519dca4c3eac1bb7b66c59c1e00663007b"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c2860"
 context_hash = ""
 defines = "(none)"
-input_hash = "456398328ada3da3841e07967fea6059c8b81afaf49ee2995d8c2e6e6ebdff54"
-aligned_pairs = 266
+input_hash = "d94c65997fbbb0979b72d67b48fd875a83b74ba271cede29956215e18e778be6"
+aligned_pairs = 261
 target_instructions = 289
 candidate_instructions = 289
-hunks = 18
-similarity = 92.041522
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:21+00:00"
+hunks = 22
+similarity = 90.311418
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T10:18:34+00:00"
 
 [["GOLDTL.0x004c2860".status_history]]
 old_status = "STUB"
@@ -681300,6 +681299,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:21.923516+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004c2860".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T10:13:25.233851+00:00"
+updated_by = "test"
 ["GOLDTL.0x00559aa0"]
 size = 1001
 file = "src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c"
@@ -843525,18 +843530,18 @@ status = "RELOC"
 similarity = 90.311418
 
 ["GOLD.0x004c2000".verification]
-source_hash = "9011853ca3c6dc9e0b4512507e0cac98abe533a1f550e170a7bc0f16c9bc3591"
+source_hash = "73e6719aeed58c58df29df9c07be10a8a746416caa521f57a53bf9447c69db44"
 reference_hash = "92c61cf2fb132148875d8241c826eb3313b6971fa53d4be79e3ad7b27de987dc"
 reference_size = "1008"
 headers_hash = "cef95a08de26285a5d7a4a7ac8091d519dca4c3eac1bb7b66c59c1e00663007b"
-compiler_hash = "76c8bf08160190ccc8ec37079a0c1bcccb22a22affd1d10b4e22001bd8d19c31"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4c2000"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "35934b9f3b2eff0a69fd621d06278b0c48d5b267a4e1d419982937a1b5f1969a"
+input_hash = "1fd8c280a887fe11864a1f1224dea8e2a707f7f13f9846dad83cdfa934366950"
 aligned_pairs = 261
 target_instructions = 289
 candidate_instructions = 289
@@ -843544,7 +843549,7 @@ hunks = 22
 similarity = 90.311418
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-16T06:46:09+00:00"
+measured_at = "2026-12-16T10:20:03+00:00"
 
 [["GOLD.0x004c2000".binding_history]]
 action = "retire"
@@ -1027375,39 +1027380,44 @@ name = "msx_StopOutdoorTrackOnSeason"
 kind = "FUNCTION"
 symbol = "_msx_StopOutdoorTrackOnSeason"
 size = 1008
-status = "NEAR_MATCHING"
-similarity = 92.041522
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
+status = "RELOC"
+similarity = 90.311418
+updated_by = "test"
+updated_at = "2026-12-16T10:13:47+00:00"
 
 ["GOLDDE.0x004b0380".verification]
-source_hash = "c8faa1a42b9c1ffa5cf20ea1fa30eb76be83965238e5013d21393080d3a6ce37"
+source_hash = "73e6719aeed58c58df29df9c07be10a8a746416caa521f57a53bf9447c69db44"
 reference_hash = "792f4bf0297143f6729e13d87dd097be109f138fc41efe5e4d68a56dddb38330"
 reference_size = "1008"
-headers_hash = "b6965c2c5f81994a21c29e7fac78ea8f8a655d6e07ad58eac0d7b7e6f07c5968"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "cef95a08de26285a5d7a4a7ac8091d519dca4c3eac1bb7b66c59c1e00663007b"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4b0380"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "56e301f1c3046ad7ae4526c86db83e4c40b3103b8651e8795358aa7535d0a8ed"
-aligned_pairs = 266
+input_hash = "d532467e65eba70e744e2a1507bf86a379f7111ddb20a215be6cf0723935620b"
+aligned_pairs = 261
 target_instructions = 289
 candidate_instructions = 289
-hunks = 18
-similarity = 92.041522
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:30+00:00"
-
+hunks = 22
+similarity = 90.311418
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T10:19:12+00:00"
 
 [["GOLDDE.0x004b0380".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:30.376092+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x004b0380".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T10:13:47.667110+00:00"
+updated_by = "test"
 ["GOLDDE.0x005a7590"]
 file = "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c"
 name = "ob_HandleBepflanzung"

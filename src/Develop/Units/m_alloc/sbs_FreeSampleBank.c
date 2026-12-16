@@ -1,46 +1,49 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <string.h>
 
-
 /* ADDRESS: GOLDTL 0x00424040 */
-int sbs_FreeSampleBank(char* name)
+int sbs_FreeSampleBank(char* set_name)
 {
-	char* e;
-	int ret;
-	char* prev;
-	volatile int r;
-	int t;
+	char* sample_set;
+	int release_all_result;
+	char* previous_set;
+	volatile int saved_remove_result;
+	int remove_result;
 
-	ret = 0;
-	prev = 0;
+	release_all_result = 0;
+	previous_set = 0;
 
-	if (name != 0) {
-		t = sbs_RemoveSetSamples(name, 0);
-		r = t;
-		if (t != 0) {
-			return t;
+	if (set_name != 0) {
+		remove_result = sbs_RemoveSetSamples(set_name, 0);
+		saved_remove_result = remove_result;
+		if (remove_result != 0) {
+			return remove_result;
 		}
-		for (e = *(char**) (sbs_BankManager + 0x3c); e != 0; e = *(char**) (e + 0x3c)) {
-			if (strcmp(e, name) == 0) {
-				if (prev != 0) {
-					*(char**) (prev + 0x3c) = *(char**) (e + 0x3c);
+		for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
+			 sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p) {
+			if (strcmp(((SBS_SET_RECORD*) sample_set)->set_name, set_name) == 0) {
+				if (previous_set != 0) {
+					((SBS_SET_RECORD*) previous_set)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
 				}
 				else {
-					*(char**) (sbs_BankManager + 0x3c) = *(char**) (e + 0x3c);
+					((SBS_SET_RECORD*) sbs_BankManager)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
 				}
-				m_FreeTracked(e);
+				m_FreeTracked(sample_set);
 				sbs_BankCount++;
-				return r;
+				return saved_remove_result;
 			}
-			prev = e;
+			previous_set = sample_set;
 		}
-		return r;
+		return saved_remove_result;
 	}
-	for (e = *(char**) (sbs_BankManager + 0x3c); e != 0; e = *(char**) (sbs_BankManager + 0x3c), sbs_BankCount++) {
-		if (sbs_FreeSampleBank(e) != 0) {
+	for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
+		 sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p, sbs_BankCount++) {
+		if (sbs_FreeSampleBank(sample_set) != 0) {
 			return -1;
 		}
 	}
-	return ret;
+	return release_all_result;
 }

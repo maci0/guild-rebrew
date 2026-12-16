@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-void sbs_DestroySB(void);
+int sbs_DestroySB(void);
 
 /* ADDRESS: GOLDTL 0x00425880 */
 void sb_ShutdownAudio(void)

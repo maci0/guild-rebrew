@@ -4,54 +4,55 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-SBS_SET_RECORD* sbs_FindSet(char* name);
+char* sbs_FindSet(char* set_name);
 
 /* ADDRESS: GOLDTL 0x00424130 */
-int sbs_RemoveSetSamples(char* set, char* name)
+int sbs_RemoveSetSamples(char* set_name, char* sample_name)
 {
-	SBS_SET_RECORD* scope;
-	SBS_SAMPLE_ENTRY* e;
-	SBS_SAMPLE_ENTRY* prev;
-	char* next;
-	int r;
+	SBS_SET_RECORD* sample_set;
+	SBS_SAMPLE_ENTRY* sample_entry;
+	SBS_SAMPLE_ENTRY* previous_sample;
+	char* next_sample;
+	int result;
 
-	r = 0;
-	prev = 0;
-	scope = sbs_FindSet(set);
-	if (scope != 0) {
-		if (name != 0) {
-			for (e = (SBS_SAMPLE_ENTRY*) scope->first_sample.p; e != 0; e = (SBS_SAMPLE_ENTRY*) e->next_sample) {
-				if (strcmp((char*) e, name) == 0) {
-					if (prev != 0) {
-						prev->next_sample = e->next_sample;
+	result = 0;
+	previous_sample = 0;
+	sample_set = (SBS_SET_RECORD*) sbs_FindSet(set_name);
+	if (sample_set != 0) {
+		if (sample_name != 0) {
+			for (sample_entry = (SBS_SAMPLE_ENTRY*) sample_set->first_sample.p; sample_entry != 0;
+				 sample_entry = (SBS_SAMPLE_ENTRY*) sample_entry->next_sample) {
+				if (strcmp(sample_entry->sample_name, sample_name) == 0) {
+					if (previous_sample != 0) {
+						previous_sample->next_sample = sample_entry->next_sample;
 					}
 					else {
-						scope->first_sample.p = e->next_sample;
+						sample_set->first_sample.p = sample_entry->next_sample;
 					}
-					scope->total_sample_file_bytes -= e->file_size_bytes;
-					*(int*) (sbs_BankManager + 0x34) -= e->file_size_bytes;
-					m_FreeTracked(e);
+					sample_set->total_sample_file_bytes -= sample_entry->file_size_bytes;
+					((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -= sample_entry->file_size_bytes;
+					m_FreeTracked(sample_entry);
 					sbs_BankCount++;
 					break;
 				}
-				prev = e;
+				previous_sample = sample_entry;
 			}
 		}
 		else {
-			e = (SBS_SAMPLE_ENTRY*) scope->first_sample.p;
-			while (e != 0) {
-				next = e->next_sample;
-				scope->total_sample_file_bytes -= e->file_size_bytes;
-				*(int*) (sbs_BankManager + 0x34) -= e->file_size_bytes;
-				m_FreeTracked(e);
+			sample_entry = (SBS_SAMPLE_ENTRY*) sample_set->first_sample.p;
+			while (sample_entry != 0) {
+				next_sample = sample_entry->next_sample;
+				sample_set->total_sample_file_bytes -= sample_entry->file_size_bytes;
+				((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -= sample_entry->file_size_bytes;
+				m_FreeTracked(sample_entry);
 				sbs_BankCount++;
-				e = next;
+				sample_entry = (SBS_SAMPLE_ENTRY*) next_sample;
 			}
-			scope->first_sample.p = 0;
+			sample_set->first_sample.p = 0;
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

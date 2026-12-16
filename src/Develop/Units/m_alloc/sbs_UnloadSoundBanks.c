@@ -1,49 +1,56 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004245b0 */
-int sbs_UnloadSoundBanks(char* name)
+int sbs_UnloadSoundBanks(char* sample_name)
 {
-	char* e;
-	char* prev;
-	char* next;
-	int r;
+	char* sample_entry;
+	char* previous_sample;
+	char* next_sample;
+	int result;
 
-	r = 0;
-	prev = 0;
+	result = 0;
+	previous_sample = 0;
 	if (sbs_BankManager != 0) {
-		if (name != 0) {
-			for (e = *(char**) (sbs_BankManager + 0x38); e != 0; e = *(char**) (e + 0x104)) {
-				if (strcmp(e, name) == 0) {
-					if (prev != 0) {
-						*(char**) (prev + 0x104) = *(char**) (e + 0x104);
+		if (sample_name != 0) {
+			for (sample_entry = ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p; sample_entry != 0;
+				 sample_entry = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample) {
+				if (strcmp(((SBS_SAMPLE_ENTRY*) sample_entry)->sample_name, sample_name) == 0) {
+					if (previous_sample != 0) {
+						((SBS_SAMPLE_ENTRY*) previous_sample)->next_sample =
+							((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample;
 					}
 					else {
-						*(char**) (sbs_BankManager + 0x38) = *(char**) (e + 0x104);
+						((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p =
+							((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample;
 					}
-					*(int*) (sbs_BankManager + 0x34) -= *(int*) (e + 0x100);
-					m_FreeTracked(e);
+					((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -=
+						((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
+					m_FreeTracked(sample_entry);
 					sbs_BankCount++;
 					break;
 				}
-				prev = e;
+				previous_sample = sample_entry;
 			}
 		}
 		else {
-			e = *(char**) (sbs_BankManager + 0x38);
-			while (e != 0) {
-				next = *(char**) (e + 0x104);
-				*(int*) (sbs_BankManager + 0x34) -= *(int*) (e + 0x100);
-				m_FreeTracked(e);
+			sample_entry = ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p;
+			while (sample_entry != 0) {
+				next_sample = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample;
+				((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes -=
+					((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
+				m_FreeTracked(sample_entry);
 				sbs_BankCount++;
-				e = next;
+				sample_entry = next_sample;
 			}
 		}
 	}
 	else {
-		r = -1;
+		result = -1;
 	}
-	return r;
+	return result;
 }

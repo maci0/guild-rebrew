@@ -7,6 +7,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/client_types.h"
 
+#include <stdio.h>
 #include <string.h>
 extern float flt_240000_0;
 #ifdef REBREW_GOLD
@@ -38,20 +39,19 @@ extern char str_Random_decision_interrupt_running_track_s_propab[];
 /* ADDRESS: GOLD 0x004c2000 */
 void msx_StopOutdoorTrackOnSeason(void)
 {
-	int now;
-	unsigned short roll;
-	int slot;
-	int j;
-	int kind;
-	int thr;
-	char* cc;
-	char* visited;
-	char* interior;
-	char* lastv;
+	int now_ms;
+	unsigned short interrupt_roll;
+	int group_index;
+	int id_index;
+	int location_id;
+	int interrupt_threshold;
+	char* selected_building;
+	char* visited_building;
+	char* interior_building;
 	Chan_14cc460* current_track;
-	BUILDING_PROTOTYPE* bp;
+	BUILDING_PROTOTYPE* building_prototype;
 
-	now = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
+	now_ms = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
 	if (gm_InWorldHud == 0) {
 		return;
 	}
@@ -60,20 +60,20 @@ void msx_StopOutdoorTrackOnSeason(void)
 	}
 	if (msx_LastMusicSeason != gm_GetSeason((int*) &gm_GameTime)) {
 		if (msx_LastMusicSeason != 0) {
-			slot = msx_FindGroupByKey(0x2694);
+			group_index = msx_FindGroupByKey(0x2694);
 			msx_LastMusicSeason = gm_GetSeason((int*) &gm_GameTime);
-			if (slot < 0) {
+			if (group_index < 0) {
 				return;
 			}
-			if (msx_LocationTrackGroups[slot].active != 0) {
+			if (msx_LocationTrackGroups[group_index].active != 0) {
 				sprintf(
 					msx_SeasonTrackLogBuf,
 					str_Outdoortrack_s_stopped_because_of_seasonchange,
-					msx_LocationTrackGroups[slot].name
+					msx_LocationTrackGroups[group_index].name
 				);
 				current_track = tp_msx_CurrentTrack;
-				msx_LocationTrackGroups[slot].score -= 0x1e;
-				msx_LocationTrackGroups[slot].active = 0;
+				msx_LocationTrackGroups[group_index].score -= 0x1e;
+				msx_LocationTrackGroups[group_index].active = 0;
 				if (current_track != 0) {
 					msx_StopTrack((Chan_14cc460*) current_track, 1);
 					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
@@ -85,7 +85,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 			else {
 				current_track = tp_msx_CurrentTrack;
 			}
-			msx_LocationTrackGroups[slot].name[0] = 0;
+			msx_LocationTrackGroups[group_index].name[0] = 0;
 			if (current_track != 0) {
 				sprintf(msx_SeasonTrackLogBuf, str_Track_still_running_after_seasonchange_is_s, (char*) current_track);
 			}
@@ -99,96 +99,96 @@ void msx_StopOutdoorTrackOnSeason(void)
 		if (current_track->active != 0 || current_track->queued != 0) {
 			goto check;
 		}
-		slot = msx_FindActiveGroup();
-		if (slot >= 0) {
-			msx_LocationTrackGroups[slot].active = 0;
+		group_index = msx_FindActiveGroup();
+		if (group_index >= 0) {
+			msx_LocationTrackGroups[group_index].active = 0;
 			if (current_track->length_ms - current_track->position_ms < 0x4e20) {
-				msx_LocationTrackGroups[slot].name[0] = 0;
+				msx_LocationTrackGroups[group_index].name[0] = 0;
 			}
-			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[slot].name);
+			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[group_index].name);
 			current_track = tp_msx_CurrentTrack;
 		}
 		strcpy(msx_LastOutdoorTrackName, (char*) current_track);
 		tp_msx_CurrentTrack = 0;
-		msx_PauseStartTime = now;
-		msx_PauseLengthMs = ((flt_1_0 - msx_MusicFrequency) * flt_240000_0);
-		sprintf(msx_SeasonTrackLogBuf, str_Pause_starting_at_d_pauseLength_is_d, now, msx_PauseLengthMs);
+		msx_PauseStartTime = now_ms;
+		msx_PauseLengthMs = (int) ((flt_1_0 - msx_MusicFrequency) * flt_240000_0);
+		sprintf(msx_SeasonTrackLogBuf, str_Pause_starting_at_d_pauseLength_is_d, now_ms, msx_PauseLengthMs);
 		return;
 	}
 	goto noptr;
 check:
-	interior = d2_InteriorBuilding;
-	cc = sv_SelectedBuilding;
-	if ((unsigned int) (now - msx_LastLocationCheckTick) > 0x9c40 && tp_msx_CurrentTrack != tp_msx_MusicTrack) {
-		visited = d2_VisitedBuilding;
-		if (visited != 0 && msx_LastVisitedBuilding != visited) {
+	interior_building = d2_InteriorBuilding;
+	selected_building = sv_SelectedBuilding;
+	if ((unsigned int) (now_ms - msx_LastLocationCheckTick) > 0x9c40 && tp_msx_CurrentTrack != tp_msx_MusicTrack) {
+		visited_building = d2_VisitedBuilding;
+		if (visited_building != 0 && msx_LastVisitedBuilding != visited_building) {
 			goto restart;
 		}
-		if (interior != 0 && msx_LastVisitedBuilding != interior) {
+		if (interior_building != 0 && msx_LastVisitedBuilding != interior_building) {
 			goto restart;
 		}
-		if (visited == 0 && interior == 0 && msx_LastVisitedBuilding != 0) {
+		if (visited_building == 0 && interior_building == 0 && msx_LastVisitedBuilding != 0) {
 			goto restart;
 		}
 	}
-	visited = d2_VisitedBuilding;
-	if (msx_LastSelectedBuilding == cc) {
+	visited_building = d2_VisitedBuilding;
+	if (msx_LastSelectedBuilding == selected_building) {
 		return;
 	}
 	if (msx_LastVisitedBuilding == 0) {
 		return;
 	}
-	bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *msx_LastVisitedBuilding];
-	if (bp->category != 2) {
+	building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *msx_LastVisitedBuilding];
+	if (building_prototype->category != 2) {
 		return;
 	}
 restart:
-	slot = msx_FindActiveGroup();
-	msx_LastVisitedBuilding = visited;
-	if (visited == 0) {
-		msx_LastVisitedBuilding = interior;
+	group_index = msx_FindActiveGroup();
+	msx_LastVisitedBuilding = visited_building;
+	if (visited_building == 0) {
+		msx_LastVisitedBuilding = interior_building;
 	}
-	msx_LastSelectedBuilding = cc;
-	thr = msx_LocationTrackGroups[slot].score;
-	roll = gm_RandomMod(0x80);
-	if ((int) roll < thr) {
-		j = 0;
-		kind = msx_LastVisitedBuilding != 0
-				   ? ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *msx_LastVisitedBuilding].category
-				   : 0x2694;
-		for (; msx_LocationTrackGroups[slot].ids[j] != 0; j++) {
-			if (msx_LocationTrackGroups[slot].ids[j] == kind) {
+	msx_LastSelectedBuilding = selected_building;
+	interrupt_threshold = msx_LocationTrackGroups[group_index].score;
+	interrupt_roll = gm_RandomMod(0x80);
+	if ((int) interrupt_roll < interrupt_threshold) {
+		id_index = 0;
+		location_id = msx_LastVisitedBuilding != 0
+						  ? ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *msx_LastVisitedBuilding].category
+						  : 0x2694;
+		for (; msx_LocationTrackGroups[group_index].ids[id_index] != 0; id_index++) {
+			if (msx_LocationTrackGroups[group_index].ids[id_index] == location_id) {
 				break;
 			}
 		}
-		if (msx_LocationTrackGroups[slot].ids[j] == 0) {
+		if (msx_LocationTrackGroups[group_index].ids[id_index] == 0) {
 			sprintf(
 				msx_SeasonTrackLogBuf,
 				str_Random_decision_interrupt_running_track_s_propab,
-				msx_LocationTrackGroups[slot].name,
-				thr
+				msx_LocationTrackGroups[group_index].name,
+				interrupt_threshold
 			);
-			msx_LastLocationCheckTick = now;
-			visited = msx_LastVisitedBuilding;
+			msx_LastLocationCheckTick = now_ms;
+			visited_building = msx_LastVisitedBuilding;
 			goto play;
 		}
 		return;
 	}
-	msx_LastLocationCheckTick = now - 0x3a98;
+	msx_LastLocationCheckTick = now_ms - 0x3a98;
 	return;
 noptr:
-	if (msx_PauseStartTime != 0 && (unsigned int) (msx_PauseLengthMs + msx_PauseStartTime) >= (unsigned int) now) {
+	if (msx_PauseStartTime != 0 && (unsigned int) (msx_PauseLengthMs + msx_PauseStartTime) >= (unsigned int) now_ms) {
 		return;
 	}
-	visited = d2_VisitedBuilding;
+	visited_building = d2_VisitedBuilding;
 	msx_PauseStartTime = 0;
-	if (visited == 0) {
-		visited = d2_InteriorBuilding;
+	if (visited_building == 0) {
+		visited_building = d2_InteriorBuilding;
 	}
-	msx_LastVisitedBuilding = visited;
-	msx_LastLocationCheckTick = now;
+	msx_LastVisitedBuilding = visited_building;
+	msx_LastLocationCheckTick = now_ms;
 play:
-	if (visited != 0) {
+	if (visited_building != 0) {
 		msx_StartLocationTrack();
 	}
 	else {
