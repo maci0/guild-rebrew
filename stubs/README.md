@@ -91,7 +91,11 @@ uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLD \
 ```
 
 For GoldTL use `stubs/goldtl/`, target `europa1400gold_tl`, `--module GOLDTL`
-and `--reference original/Europa1400Gold_TL.exe`. Relink the client afterwards.
+and `--reference original/Europa1400Gold_TL.exe`. For the [German client](../docs/build.md#link-the-german-client),
+use `stubs/goldde/`, `build/goldde`, target `gildegold_tl`, `--module GOLDDE`
+and `--reference original/de/GildeGold_TL.exe`. Keep the first log line per
+decorated symbol for the German scaffold (`awk '!seen[$NF]++'`).
+Run clang-format on the generated C file and relink.
 
 The generator refuses a name that a conditional macro may alias and asks for a
 `specials.toml` entry; review the ABI and add one. It also refuses one C name

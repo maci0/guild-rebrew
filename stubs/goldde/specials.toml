@@ -1,0 +1,15 @@
+# The shared callers declare a cdecl function with one character pointer.
+[specials.ch_EnsureCharacterMeshes]
+impl = "void ch_EnsureCharacterMeshes(char* character) { (void) character; }"
+
+[specials.d2_CreateGuiWindow]
+impl = "int __cdecl d2_CreateGuiWindow(void* a, char* b)\n{\n\treturn 0;\n}\n"
+
+[specials.d2_EqualizeWindowButtonWidths]
+impl = "int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d)\n{\n\treturn 0;\n}\n"
+
+[specials.d2_FreeOverlaySprite]
+impl = "int __cdecl d2_FreeOverlaySprite(int a)\n{\n\treturn 0;\n}\n"
+
+[specials.d2_WindowScrollChangedNoop]
+impl = "void d2_WindowScrollChangedNoop(int index) { (void) index; }"

@@ -244,8 +244,23 @@ there, so `rebrew status` and the commands in these recipes read the same file.
 | `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh` |
 | `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
 | `build/consolidation-baseline-pp/` | English clients | [client recipe](../stubs/README.md#build) | |
+| `build/goldde/` | German client | [German client recipe](#link-the-german-client) | |
 
-The client tree is inside `build/`, so deleting `build/` deletes it too.
+Both client trees live inside `build/`.
+
+## Link the German client
+
+Supply `original/de/GildeGold_TL.exe` and prepare the pinned VC6 SP5 Processor Pack image.
+
+```sh
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build/goldde \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLDDE=ON
+uv run --frozen cmake --build build/goldde --config Release --target gildegold_tl --parallel "$(nproc)"
+```
+
+The comparison link writes `GildeGold_TL.exe` and `GildeGold_TL.map` to `build/goldde/`. Its unresolved game providers use the German comparison scaffold.
 
 ## Build the server
 

@@ -1,10 +1,10 @@
-# Europa1400Gold.exe and Europa1400Gold_TL.exe comparison targets, included from CMakeLists.txt.
+# Client comparison targets, included from CMakeLists.txt.
 
 # ---------------------------------------------------------------------------
 # Client comparison link helpers
 # ---------------------------------------------------------------------------
 
-# Both clients link the shared table definitions after their selected sources.
+# Clients link the shared table definitions after their selected sources.
 function(rebrew_add_client target output source_var)
   add_executable(${target} WIN32 ${${source_var}})
   target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
@@ -316,8 +316,17 @@ if(REBREW_BUILD_GOLDTL)
   endif()
 endif()
 
+if(REBREW_BUILD_GOLDDE)
+  rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDE)
+  list(FILTER GOLDDE_SOURCES EXCLUDE REGEX "/crt_region/")
+  rebrew_append_client_zlib(GOLDDE_SOURCES)
+  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../goldtl/matrix_reflect.c)
+  rebrew_add_client(gildegold_tl GildeGold_TL GOLDDE_SOURCES)
+  target_link_libraries(gildegold_tl PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
+endif()
+
 # The pinned SDK must be the selected input at configure time and at each link.
-foreach(_client europa1400gold europa1400gold_tl)
+foreach(_client europa1400gold europa1400gold_tl gildegold_tl)
   if(TARGET ${_client})
     get_target_property(_client_libs ${_client} LINK_LIBRARIES)
     list(FIND _client_libs "${MSS32_ARCHIVE}" _mss32_lib_index)
@@ -337,22 +346,27 @@ foreach(_client europa1400gold europa1400gold_tl)
       if(_client STREQUAL "europa1400gold")
         set(_client_reference_target "Europa1400Gold.exe")
         set(_client_stub_dir gold)
-      else()
+      elseif(_client STREQUAL "europa1400gold_tl")
         set(_client_reference_target "Europa1400Gold_TL.exe")
         set(_client_stub_dir goldtl)
+      else()
+        set(_client_reference_target "GildeGold_TL.exe")
+        set(_client_stub_dir goldde)
       endif()
-      # Bind native addresses without allocating duplicate storage.
-      find_program(_REBREW_LLVM_MC llvm-mc REQUIRED)
-      set(_client_native_addresses "${PROJECT_SOURCE_DIR}/stubs/${_client_stub_dir}/native-addresses.s")
-      set(_client_native_address_obj "${CMAKE_CURRENT_BINARY_DIR}/${_client_stub_dir}-native-addresses.obj")
-      add_custom_command(OUTPUT "${_client_native_address_obj}"
-        COMMAND "${_REBREW_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
-          "${_client_native_addresses}" -o "${_client_native_address_obj}"
-        DEPENDS "${_client_native_addresses}" "${_REBREW_LLVM_MC}"
-        COMMENT "Bind ${_client_stub_dir} native addresses"
-        VERBATIM)
-      set_source_files_properties("${_client_native_address_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-      target_sources(${_client} PRIVATE "${_client_native_address_obj}")
+      if(NOT _client STREQUAL "gildegold_tl")
+        # Bind native addresses without allocating duplicate storage.
+        find_program(_REBREW_LLVM_MC llvm-mc REQUIRED)
+        set(_client_native_addresses "${PROJECT_SOURCE_DIR}/stubs/${_client_stub_dir}/native-addresses.s")
+        set(_client_native_address_obj "${CMAKE_CURRENT_BINARY_DIR}/${_client_stub_dir}-native-addresses.obj")
+        add_custom_command(OUTPUT "${_client_native_address_obj}"
+          COMMAND "${_REBREW_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
+            "${_client_native_addresses}" -o "${_client_native_address_obj}"
+          DEPENDS "${_client_native_addresses}" "${_REBREW_LLVM_MC}"
+          COMMENT "Bind ${_client_stub_dir} native addresses"
+          VERBATIM)
+        set_source_files_properties("${_client_native_address_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+        target_sources(${_client} PRIVATE "${_client_native_address_obj}")
+      endif()
       rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"
