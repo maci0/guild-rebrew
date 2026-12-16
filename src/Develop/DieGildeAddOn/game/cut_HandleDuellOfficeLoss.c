@@ -1,11 +1,18 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/game_player.h"
+#define DUEL_ENTITY_TABLE 0x770b80
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 
 char* gm_LookupEntityRecordById(int id);
-float gm_GetEntitySkill(char* entity, int skill_index);
 int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out);
-int amt_SendOfficeCommand(unsigned char id, unsigned char* ea, unsigned char* eb, int x1, int x2);
+int amt_SendOfficeCommand(
+	unsigned char id,
+	unsigned char* owner_entity,
+	unsigned char* setter_entity,
+	int office_status,
+	int validation_mode
+);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
@@ -13,92 +20,125 @@ extern char str_empty[];
 /* ADDRESS: GOLD 0x004debe0 */
 void cut_HandleDuellOfficeLoss(char* duel)
 {
-	int slot[6];
-	int role[6];
-	char buf[0x400];
-	char* first;
-	char* second;
-	char* w;
-	char* p;
-	int textId;
+	int office_slot[6];
+	int office_role[6];
+	char announcement[0x400];
+	char* first_entity;
+	char* second_entity;
+	char* losing_entity;
+	char* recipient_kind;
+	int gender_text_id;
 
-	first = gm_LookupEntityRecordById(*(int*) (duel + 0x34));
-	second = gm_LookupEntityRecordById(*(int*) (duel + 0x38));
-	if (first != 0 && second != 0) {
-		w = second;
-		if (!(gm_GetEntitySkill(first, 3) > gm_GetEntitySkill(second, 3))) {
-			w = first;
+	first_entity = gm_LookupEntityRecordById(*(int*) (duel + 0x34));
+	second_entity = gm_LookupEntityRecordById(*(int*) (duel + 0x38));
+	if (first_entity != 0 && second_entity != 0) {
+		losing_entity = second_entity;
+		if (!(gm_GetEntitySkill(first_entity, 3) > gm_GetEntitySkill(second_entity, 3))) {
+			losing_entity = first_entity;
 		}
-		if (*(unsigned char*) (w + 0x166) != 0) {
-			if (srv_GetEntityOfficeSlot((unsigned char*) w, role, slot) != 0) {
-				if (*(int*) (duel + 0xc) == *(int*) (0x770b84 + gm_LocalPlayerSlot * 0x21c)) {
-					amt_SendOfficeCommand((unsigned char) slot[0], 0, 0, 4, 0xff);
-					p = (char*) 0x770b82;
+		if (((ENTITY_SLOT*) losing_entity)->f_166.u8 != 0) {
+			if (srv_GetEntityOfficeSlot((unsigned char*) losing_entity, office_role, office_slot) != 0) {
+				if (*(int*) (duel + 0xc) ==
+					*(int*) (DUEL_ENTITY_TABLE + 4 + gm_LocalPlayerSlot * (int) sizeof(ENTITY_SLOT))) {
+					amt_SendOfficeCommand((unsigned char) office_slot[0], 0, 0, 4, 0xff);
+					recipient_kind = (char*) (DUEL_ENTITY_TABLE + 2);
 					do {
-						if (*p == 6 || *p == 7) {
-							if (*(unsigned char*) (w + 9) != 0) {
-								textId = 0x10c9;
-							} else {
-								textId = 0x10c8;
+						if (*recipient_kind == 6 || *recipient_kind == 7) {
+							if (((ENTITY_SLOT*) losing_entity)->gender.u8 != 0) {
+								gender_text_id = 0x10c9;
 							}
-							io_FormatTextBuffer(buf, 0x10c7, *(unsigned short*) w, textId);
-							he_PostEntityMessage(*(int*) (p + 2), -1, buf, 0, 0x5fe, str_empty);
+							else {
+								gender_text_id = 0x10c8;
+							}
+							io_FormatTextBuffer(
+								announcement,
+								0x10c7,
+								((ENTITY_SLOT*) losing_entity)->entity_index.u16,
+								gender_text_id
+							);
+							he_PostEntityMessage(
+								((ENTITY_SLOT*) (recipient_kind - 2))->entity_id.s32,
+								-1,
+								announcement,
+								0,
+								0x5fe,
+								str_empty
+							);
 						}
-						p += 0x21c;
-					} while ((int) p < 0x7d5f82);
+						recipient_kind += sizeof(ENTITY_SLOT);
+					} while ((int) recipient_kind < DUEL_ENTITY_TABLE + 768 * (int) sizeof(ENTITY_SLOT) + 2);
 				}
 			}
 		}
 	}
 }
+#undef DUEL_ENTITY_TABLE
 #else
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 char* gm_LookupEntityRecordById(int id);
 int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out);
-int amt_SendOfficeCommand(unsigned char id, unsigned char* ea, unsigned char* eb, int x1, int x2);
+int amt_SendOfficeCommand(
+	unsigned char id,
+	unsigned char* owner_entity,
+	unsigned char* setter_entity,
+	int office_status,
+	int validation_mode
+);
 void io_FormatTextBuffer(void* out, int id, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
-extern char g_7f4ca2[];
 extern char str_empty[];
 
 /* ADDRESS: GOLDDE 0x004ccf10 */
 void cut_HandleDuellOfficeLoss(char* duel)
 {
-	int slot[6];
-	int role[6];
-	char buf[0x400];
-	char* first;
-	char* second;
-	char* w;
-	char* p;
-	int textId;
+	int office_slot[6];
+	int office_role[6];
+	char announcement[0x400];
+	char* first_entity;
+	char* second_entity;
+	char* losing_entity;
+	char* recipient_kind;
+	int gender_text_id;
 
-	first = gm_LookupEntityRecordById(*(int*) (duel + 0x34));
-	second = gm_LookupEntityRecordById(*(int*) (duel + 0x38));
-	if (first != 0 && second != 0) {
-		w = second;
-		if (!(gm_GetEntitySkill(first, 3) > gm_GetEntitySkill(second, 3))) {
-			w = first;
+	first_entity = gm_LookupEntityRecordById(*(int*) (duel + 0x34));
+	second_entity = gm_LookupEntityRecordById(*(int*) (duel + 0x38));
+	if (first_entity != 0 && second_entity != 0) {
+		losing_entity = second_entity;
+		if (!(gm_GetEntitySkill(first_entity, 3) > gm_GetEntitySkill(second_entity, 3))) {
+			losing_entity = first_entity;
 		}
-		if (*(unsigned char*) (w + 0x166) != 0) {
-			if (srv_GetEntityOfficeSlot((unsigned char*) w, role, slot) != 0) {
-				if (*(int*) (duel + 0xc) == *(int*) (g_7f4ca2 + 2 + gm_LocalPlayerSlot * 0x21c)) {
-					amt_SendOfficeCommand((unsigned char) slot[0], 0, 0, 4, 0xff);
-					p = g_7f4ca2;
+		if (((ENTITY_SLOT*) losing_entity)->f_166.u8 != 0) {
+			if (srv_GetEntityOfficeSlot((unsigned char*) losing_entity, office_role, office_slot) != 0) {
+				if (*(int*) (duel + 0xc) == ((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32) {
+					amt_SendOfficeCommand((unsigned char) office_slot[0], 0, 0, 4, 0xff);
+					recipient_kind = gm_EntitySlotTable + 2;
 					do {
-						if (*p == 6 || *p == 7) {
-							if (*(unsigned char*) (w + 9) != 0) {
-								textId = 0x10c9;
-							} else {
-								textId = 0x10c8;
+						if (*recipient_kind == 6 || *recipient_kind == 7) {
+							if (((ENTITY_SLOT*) losing_entity)->gender.u8 != 0) {
+								gender_text_id = 0x10c9;
 							}
-							io_FormatTextBuffer(buf, 0x10c7, *(unsigned short*) w, textId);
-							he_PostEntityMessage(*(int*) (p + 2), -1, buf, 0, 0x5fe, str_empty);
+							else {
+								gender_text_id = 0x10c8;
+							}
+							io_FormatTextBuffer(
+								announcement,
+								0x10c7,
+								((ENTITY_SLOT*) losing_entity)->entity_index.u16,
+								gender_text_id
+							);
+							he_PostEntityMessage(
+								((ENTITY_SLOT*) (recipient_kind - 2))->entity_id.s32,
+								-1,
+								announcement,
+								0,
+								0x5fe,
+								str_empty
+							);
 						}
-						p += 0x21c;
-					} while ((int) p < (int) (g_7f4ca2 + 0x65400));
+						recipient_kind += sizeof(ENTITY_SLOT);
+					} while ((int) recipient_kind < (int) gm_EntitySlotTable + 768 * (int) sizeof(ENTITY_SLOT) + 2);
 				}
 			}
 		}
