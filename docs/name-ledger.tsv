@@ -7793,3 +7793,10 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.rowstride	shp_GrabBit16.pitch_bytes	inferred	high	GOLD.0x0047ab20	The row pointer advances by twice the source pitch.
 2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.dst	shp_GrabBit16.write_cursor	inferred	high	GOLD.0x0047ab20	Starts at the header end and advances by the copied row size.
 2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.row	shp_GrabBit16.source_row	inferred	high	GOLD.0x0047ab20	The copy reads one source scanline per iteration.
+2026-12-16	GOLDTL.0x00496e60	ai_StartAmtsbewerbung.items	ai_StartAmtsbewerbung.selection.office_candidates	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	Two 12-byte records passed to amt_SelectOfficeCandidates.
+2026-12-16	GOLDTL.0x00496e60	ai_StartAmtsbewerbung.v	ai_StartAmtsbewerbung.office_type	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	OFFICE_PICK.type becomes the office application argument.
+2026-12-16	GOLDTL.0x00496e60	ai_StartAmtsbewerbung.r	ai_StartAmtsbewerbung.selection_result	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	Holds the method selection result or the office candidate count in disjoint paths.
+2026-12-16	GOLDTL.0x00496e60	ai_StartAmtsbewerbung.a	ai_StartAmtsbewerbung.selection.privilege_request	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	Second output of ai_SelectBestMethod and input of ai_SelectPrivilegeAction.
+2026-12-16	GOLDTL.0x00496e60	ai_StartAmtsbewerbung.b	ai_StartAmtsbewerbung.selection.method_request	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	First message for ai_SelectBestMethod and output of ai_SelectPrivilegeAction.
+2026-12-16	GOLDTL.0x00496e60	amt_SelectOfficeCandidates.p	amt_SelectOfficeCandidates.who	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	The local prototype follows the actor and output array in aemter.c.
+2026-12-16	GOLDTL.0x00496e60	amt_SelectOfficeCandidates.out	amt_SelectOfficeCandidates.picks	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	The local prototype follows the actor and output array in aemter.c.

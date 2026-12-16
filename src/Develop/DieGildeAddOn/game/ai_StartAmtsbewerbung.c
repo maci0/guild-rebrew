@@ -1,6 +1,7 @@
-#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 typedef struct Msg {
@@ -13,11 +14,17 @@ typedef struct Msg {
 	float f;
 } Msg;
 
-extern int amt_SelectOfficeCandidates(void* p, int n, void* out);
+typedef struct {
+	int type;
+	float score;
+	unsigned char rank;
+	char pad9[3];
+} OFFICE_PICK;
+
+extern int amt_SelectOfficeCandidates(char* who, int n, OFFICE_PICK* picks);
 extern int ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Msg* out);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 extern unsigned short gm_RandomMod(unsigned short n);
-
 
 #pragma optimize("y", off)
 
@@ -26,23 +33,25 @@ extern unsigned short gm_RandomMod(unsigned short n);
 /* ADDRESS: GOLDDE 0x00485900 */
 int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {
-	char items[0x18];
-	Msg b;
-	Msg a;
-	int r;
-	int v;
+	struct {
+		OFFICE_PICK office_candidates[2];
+		Msg privilege_request;
+		Msg method_request;
+	} selection;
+	int selection_result;
+	int office_type;
 
 	if (busy) {
 		return 0;
 	}
 	if (*(unsigned char*) (actor + 0xd) < 2) {
 		char* entity = actor;
-		b.type = 0xd;
-		b.a = 2;
-		b.b = 1;
-		b.f = 0.44f;
-		busy = sizeof(a);
-		actor = (char*) &a;
+		selection.method_request.type = 0xd;
+		selection.method_request.a = 2;
+		selection.method_request.b = 1;
+		selection.method_request.f = 0.44f;
+		busy = sizeof(selection.privilege_request);
+		actor = (char*) &selection.privilege_request;
 		/* Native fill core at 0x496ea7-0x496ec7. */
 		__asm {
 			mov edi, actor
@@ -61,12 +70,18 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 			add ecx, ebx
 			rep stosb
 		}
-		r = ai_SelectBestMethod(10, *(unsigned short*) entity, 1, &b, &a);
-		if (r) {
-			*out1 = b;
-			*out2 = a;
+		selection_result = ai_SelectBestMethod(
+			10,
+			*(unsigned short*) entity,
+			1,
+			&selection.method_request,
+			&selection.privilege_request
+		);
+		if (selection_result) {
+			*out1 = selection.method_request;
+			*out2 = selection.privilege_request;
 		}
-		return r;
+		return selection_result;
 	}
 	if (gm_GameTimeHour < 0xd) {
 		return 0;
@@ -77,21 +92,24 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 	if (gm_EstimateEntityDeathAge(actor) - *(unsigned short*) (actor + 0xa) < 3) {
 		return 0;
 	}
-	r = amt_SelectOfficeCandidates(actor, 2, items);
-	if (r == 0) {
-		if (gm_RandomMod(4) != 0) return 0;
-		a.type = 0x10;
-		a.a = 0x12;
-		a.b = 0;
-		if (ai_SelectPrivilegeAction(actorKind, actor, 0, &a, &b)) {
-			*out2 = b;
-			*out1 = a;
+	selection_result = amt_SelectOfficeCandidates(actor, 2, selection.office_candidates);
+	if (selection_result == 0) {
+		if (gm_RandomMod(4) != 0) {
+			return 0;
+		}
+		selection.privilege_request.type = 0x10;
+		selection.privilege_request.a = 0x12;
+		selection.privilege_request.b = 0;
+		if (ai_SelectPrivilegeAction(actorKind, actor, 0, &selection.privilege_request, &selection.method_request)) {
+			*out1 = selection.privilege_request;
+			*out2 = selection.method_request;
 			return 0x27;
 		}
-	} else {
-		v = *(int*) (items + gm_RandomMod(r) * 0xc);
-		if (v != 0 && v <= 0x1b) {
-			out1->a = v;
+	}
+	else {
+		office_type = selection.office_candidates[gm_RandomMod(selection_result)].type;
+		if (office_type != 0 && office_type <= 0x1b) {
+			out1->a = office_type;
 			out1->type = 10;
 			return 10;
 		}

@@ -662010,32 +662010,32 @@ symbol = "_ai_StartAmtsbewerbung"
 name = "ai_StartAmtsbewerbung"
 kind = "FUNCTION"
 updated_by = "test"
-updated_at = "2026-11-30T01:44:03+00:00"
-status = "NEAR_MATCHING"
+updated_at = "2026-12-16T12:06:45+00:00"
+status = "RELOC"
 blocker = "Application code — pending per-function decompilation"
-similarity = 97.222222
+similarity = 100.0
 
 ["GOLDTL.0x00496e60".verification]
-source_hash = "260bff931c3b29639f96c56513aaba36a0ec4cba72c46dc8ac2182be8853be2d"
+source_hash = "fea014fabec35b27f8880ff965deaef8f8214715a7e10c5eb5be6b8bd85c1898"
 reference_hash = "fc3058c7238ddc6fe6a8bfb1951ecdecec80e0f391e5521d57b634acd16ed520"
 reference_size = "406"
-headers_hash = "831630be70604de1359e6719adaa5e815a2d6d22c3144ca0b47009812718bff8"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "262d2b71467ec1cccb5f84526908025093b198b8d2fc7ca81cdcc59c1518cf3c"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x496e60"
 context_hash = ""
 defines = "(none)"
-input_hash = "01a9a4e8ffd52275a3860d1108d5456515b83acbc3ccd2eee2f4c9474bcc4635"
-aligned_pairs = 140
+input_hash = "78873b8c827046be8e3f6d6939626effc518990f8e03c0a13e8174695e5ad8d2"
+aligned_pairs = 144
 target_instructions = 144
 candidate_instructions = 144
-hunks = 4
-similarity = 97.222222
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:25+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:06:45+00:00"
 
 [["GOLDTL.0x00496e60".status_history]]
 old_status = "STUB"
@@ -662059,6 +662059,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-30T01:44:03.978271+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00496e60".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:06:45.424731+00:00"
 updated_by = "test"
 ["GOLDTL.0x0058ee70"]
 size = 419
@@ -784609,35 +784615,35 @@ updated_by = "test"
 ["GOLD.0x00497480"]
 size = 406
 updated_by = "test"
-updated_at = "2026-12-08T21:37:11+00:00"
+updated_at = "2026-12-16T12:07:04+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
 name = "ai_StartAmtsbewerbung"
 symbol = "_ai_StartAmtsbewerbung"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 97.222222
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00497480".verification]
-source_hash = "260bff931c3b29639f96c56513aaba36a0ec4cba72c46dc8ac2182be8853be2d"
+source_hash = "fea014fabec35b27f8880ff965deaef8f8214715a7e10c5eb5be6b8bd85c1898"
 reference_hash = "0c8b03ce193b459588feb04a4a1de1aae80ef4606e1952c89a22f8f39f907f3f"
 reference_size = "406"
-headers_hash = "831630be70604de1359e6719adaa5e815a2d6d22c3144ca0b47009812718bff8"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "262d2b71467ec1cccb5f84526908025093b198b8d2fc7ca81cdcc59c1518cf3c"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x497480"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "22126fdafc79714e5005793d1f06eb3821c6288216a3d50df17d3e0520883fcd"
-aligned_pairs = 140
+input_hash = "cf9a895051863dde272011e864e4b699e716b877b121eb9af2e29bebceff5269"
+aligned_pairs = 144
 target_instructions = 144
 candidate_instructions = 144
-hunks = 4
-similarity = 97.222222
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:29+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:07:04+00:00"
 
 [["GOLD.0x00497480".binding_history]]
 action = "retire"
@@ -784704,6 +784710,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
 name = "ai_StartAmtsbewerbung"
 symbol = "_ai_StartAmtsbewerbung"
 kind = "FUNCTION"
+
+[["GOLD.0x00497480".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:07:04.885505+00:00"
+updated_by = "test"
 ["GOLD.0x004044a0"]
 size = 404
 updated_by = "test"
@@ -885351,13 +885363,16 @@ source_hash = "6475ec1c693e2019b46951ce02d88ae9ef065a6fa5d7fcc2f8fd145d5d902850"
 evidence = "GoldTL native 0x440105–0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. The inline sequence remains unchanged. The C change reorders field initialization. The assembly is unchanged. The surrounding C changed. The reviewed assembly block is unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLDTL]
-source_hash = "38750792e1304598a8bfcf016a248cd06b931de69654bb29295ab0be56bf3658"
-evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction."
+source_hash = "f327b8e2f05f81f67b55191f349503233339d1ef67ed622f0728bac278d62623"
+evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction. Reviewed 2026-12-16. Inferred original inline fill at 0x496ea7 through 0x496ec7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLD]
-source_hash = "38750792e1304598a8bfcf016a248cd06b931de69654bb29295ab0be56bf3658"
-evidence = "Native Gold 0x00497480 carries the rep stosb / rep stosd / rep stosb alignment-split fill at 0x004974d9-0x004974e7, the same core this __asm block reproduces for GOLDTL 0x496ea7-0x496ec7"
+source_hash = "f327b8e2f05f81f67b55191f349503233339d1ef67ed622f0728bac278d62623"
+evidence = "Native Gold 0x00497480 carries the rep stosb / rep stosd / rep stosb alignment-split fill at 0x004974d9-0x004974e7, the same core this __asm block reproduces for GOLDTL 0x496ea7-0x496ec7 Reviewed 2026-12-16. Inferred original inline fill at 0x4974c7 through 0x4974e7. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 
+[source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLDDE]
+source_hash = "f327b8e2f05f81f67b55191f349503233339d1ef67ed622f0728bac278d62623"
+evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 through 0x485967. All three clients home the 24-byte count and destination, reload EBX and EDI, align with LEA ECX,[EDI+EDI*2] and AND ECX,3, then run three REP passes with the residual count in EBX. This fixed register and alignment pattern recurs in ai_RegisterSocialMethods. The 14 fill instructions are unchanged."
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c".ai_RegisterSocialMethods.GOLD]
 source_hash = "abf2d032f844c0d4d9a256f46bffc4e5c8289b05039f8d4b696b51dcc1414c66"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -967817,37 +967832,43 @@ kind = "FUNCTION"
 symbol = "_ai_StartAmtsbewerbung"
 size = 406
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-status = "NEAR_MATCHING"
-similarity = 97.222222
+status = "RELOC"
+similarity = 100.0
 updated_by = "test"
-updated_at = "2026-11-30T01:44:08+00:00"
+updated_at = "2026-12-16T12:07:24+00:00"
 
 ["GOLDDE.0x00485900".verification]
-source_hash = "260bff931c3b29639f96c56513aaba36a0ec4cba72c46dc8ac2182be8853be2d"
+source_hash = "fea014fabec35b27f8880ff965deaef8f8214715a7e10c5eb5be6b8bd85c1898"
 reference_hash = "2a34930f8fc780b88e77010a9ec7dbcf2b0762e40b6992d2ef20eb71dd8c4b4e"
 reference_size = "406"
-headers_hash = "831630be70604de1359e6719adaa5e815a2d6d22c3144ca0b47009812718bff8"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "262d2b71467ec1cccb5f84526908025093b198b8d2fc7ca81cdcc59c1518cf3c"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x485900"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "0fbc8767b840ae97900b7a94bfaeda3d60c43a47bcc41db8b81b137effde869b"
-aligned_pairs = 140
+input_hash = "40f07a707fe888955562474d30ce71270d2cf86a0f1d8b46e7df23340dfdc890"
+aligned_pairs = 144
 target_instructions = 144
 candidate_instructions = 144
-hunks = 4
-similarity = 97.222222
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:37+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:07:24+00:00"
 
 [["GOLDDE.0x00485900".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-30T01:44:08.826525+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x00485900".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:07:24.363488+00:00"
 updated_by = "test"
 ["GOLDDE.0x0048b740"]
 file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
