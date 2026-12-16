@@ -676488,38 +676488,43 @@ file = "src/Develop/Units/d3/d3snd_AcquireAmbientVoice.c"
 symbol = "_d3snd_AcquireAmbientVoice"
 name = "d3snd_AcquireAmbientVoice"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 95.44688
+updated_by = "test"
+updated_at = "2026-12-16T15:25:18+00:00"
+status = "RELOC"
+similarity = 97.979797
 
 ["GOLDTL.0x00419640".verification]
-source_hash = "bc2d003da5752f898bae41e2c58d04cae07480544e98504f3dcf91638382ef88"
+source_hash = "8c8adcabdaca0543cf8e09a726eb4e4aabdbf0afc250e19dbaac3e259076fbb5"
 reference_hash = "6e2484f0fa9abeced1c41202e9da0ee60cc1bd252507ee5675ff97af63837d4a"
 reference_size = "845"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x419640"
 context_hash = ""
 defines = "(none)"
-input_hash = "89eb9fe8576b40e490001e636e9c42ce5a3348b0d6a0fa3e1f1ff072e66a3b03"
-aligned_pairs = 283
+input_hash = "af59e12fe838d757c4ff7b6b733016df3b4169cb7e03209d127e130f5749ceeb"
+aligned_pairs = 291
 target_instructions = 297
-candidate_instructions = 296
-hunks = 8
-similarity = 95.44688
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:39+00:00"
+candidate_instructions = 297
+hunks = 6
+similarity = 97.979797
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T15:25:18+00:00"
 
 [["GOLDTL.0x00419640".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T21:00:25.005661+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00419640".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T15:25:18.053871+00:00"
 updated_by = "test"
 ["GOLDTL.0x00558680"]
 size = 845
@@ -1079502,32 +1079507,39 @@ name = "d3snd_AcquireAmbientVoice"
 kind = "FUNCTION"
 symbol = "_d3snd_AcquireAmbientVoice"
 size = 845
-status = "SIZE_MISMATCH"
-similarity = 95.44688
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+status = "RELOC"
+similarity = 97.979797
+updated_by = "test"
+updated_at = "2026-12-16T15:25:43+00:00"
 
 ["GOLDDE.0x00417380".verification]
-source_hash = "bc2d003da5752f898bae41e2c58d04cae07480544e98504f3dcf91638382ef88"
+source_hash = "8c8adcabdaca0543cf8e09a726eb4e4aabdbf0afc250e19dbaac3e259076fbb5"
 reference_hash = "7ccdeed4a0186a89ddfdfadb7657187d77362d8ad9a534572029b2e4808e2cd2"
 reference_size = "845"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x417380"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "da445eddbcb07b4e99a6d9a382cea830b39a3db7ab830b92763164b5b203f280"
-aligned_pairs = 283
+input_hash = "a0b49bd184e3d3178c391e8d2c8b7783ea8cef3571d7f679bcc8147142801a55"
+aligned_pairs = 291
 target_instructions = 297
-candidate_instructions = 296
-hunks = 8
-similarity = 95.44688
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:45+00:00"
+candidate_instructions = 297
+hunks = 6
+similarity = 97.979797
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T15:25:43+00:00"
+
+
+[["GOLDDE.0x00417380".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T15:25:43.866624+00:00"
+updated_by = "test"
 ["GOLDDE.0x004b0f80"]
 file = "src/Develop/Units/d3/d3snd_FreeObjectSoundBanks.c"
 name = "d3snd_FreeObjectSoundBanks"
