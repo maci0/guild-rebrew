@@ -31,67 +31,73 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win);
 void d2_AssignElementFont(int id, int value);
 void d2_SetControlText(int id, char* text);
 /* ADDRESS: GOLD 0x005aa850 */
-void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
+void d2_InitWorkerOverlaySlots(char* window_context, char* building)
 {
-	int workerIcons[4];
-	char buf[512];
-	int* p;
-	int i;
-	char* name;
-	int id;
+	int worker_icons[4];
+	char label_text[512];
+	int* label_cursor;
+	int cart_index;
+	char* display_entity;
+	int element_id;
 
 	g_6f40a0 = 0;
-	p = &g_6f40bc[0];
+	label_cursor = &g_6f40bc[0];
 	do {
-		p[-3] = -1;
-		p[0] = -1;
-		p++;
-	} while ((int) p < 0x6f40c8);
-	d2_SetForm(*(int*) (windowContext + 0x234), 1);
+		label_cursor[-3] = -1;
+		label_cursor[0] = -1;
+		label_cursor++;
+	} while ((int) label_cursor < 0x6f40c8);
+	d2_SetForm(*(int*) (window_context + 0x234), 1);
 	io_AppendText("$C");
 	io_AppendText((char*) 0x1a1f);
-	d2_SetForm(*(int*) (windowContext + 0x234), 3);
-	g_6f40a0 = gm_CollectEntityCarts(entityName, (void**) g_6f40a4);
+	d2_SetForm(*(int*) (window_context + 0x234), 3);
+	g_6f40a0 = gm_CollectEntityCarts(building, (void**) g_6f40a4);
 	if (g_6f40a0 > 3) {
 		g_6f40a0 = 3;
 	}
-	for (i = 0; i < g_6f40a0; i++) {
-		workerIcons[0] = gm_FindHeadIconIndex("arbeiter_MANN");
-		workerIcons[1] = gm_FindHeadIconIndex("handwerker_MANN");
-		workerIcons[2] = gm_FindHeadIconIndex("handwerker2_MANN");
-		workerIcons[3] = gm_FindHeadIconIndex("handwerker3_MANN");
-		d2_AddElementToWindow(0xe, i * 0x6e + 8, 0x5db, d2_CurrentWindowId);
+	for (cart_index = 0; cart_index < g_6f40a0; cart_index++) {
+		worker_icons[0] = gm_FindHeadIconIndex("arbeiter_MANN");
+		worker_icons[1] = gm_FindHeadIconIndex("handwerker_MANN");
+		worker_icons[2] = gm_FindHeadIconIndex("handwerker2_MANN");
+		worker_icons[3] = gm_FindHeadIconIndex("handwerker3_MANN");
+		d2_AddElementToWindow(0xe, cart_index * 0x6e + 8, 0x5db, d2_CurrentWindowId);
 		d2_AddElementToWindow(
 			0x10,
-			i * 0x6e + 10,
-			workerIcons[*(int*) (g_6f40a4[i] + 2) & 3] + 0x639,
+			cart_index * 0x6e + 10,
+			worker_icons[*(int*) (g_6f40a4[cart_index] + 2) & 3] + 0x639,
 			d2_CurrentWindowId
 		);
-		d2_AddElementToWindow(0x50, i * 0x78, *(unsigned short*) g_6f40a4[i] + 0x4b1, d2_CurrentWindowId);
-		if (*(int*) (g_6f40a4[i] + 0x24) != 0) {
-			name = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) (g_6f40a4[i] + 0x24) + 0xb4));
-			if (name != 0) {
-				io_FormatTextBuffer(buf, 0x1a3e, name);
+		d2_AddElementToWindow(
+			0x50,
+			cart_index * 0x78,
+			*(unsigned short*) g_6f40a4[cart_index] + 0x4b1,
+			d2_CurrentWindowId
+		);
+		if (*(int*) (g_6f40a4[cart_index] + 0x24) != 0) {
+			display_entity =
+				(char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) (g_6f40a4[cart_index] + 0x24) + 0xb4));
+			if (display_entity != 0) {
+				io_FormatTextBuffer(label_text, 0x1a3e, display_entity);
 			}
 		}
 		else {
-			name = (char*) gm_EntityAccumulate(g_6f40a4[i]);
-			if (*name == 'D') {
-				name = gm_MarketEntity;
+			display_entity = (char*) gm_EntityAccumulate(g_6f40a4[cart_index]);
+			if (*display_entity == 'D') {
+				display_entity = gm_MarketEntity;
 			}
-			io_FormatTextBuffer(buf, 0x1a3e, name);
+			io_FormatTextBuffer(label_text, 0x1a3e, display_entity);
 		}
-		id = d2_ShowTxt(0, i * 0x78 + 0x48, buf, d2_CurrentWindowId);
-		g_6f40bc[i] = id;
-		d2_AssignElementFont(id, 0x56);
-		if (entityName != name) {
-			id = d2_AddElementToWindow(0, i * 0x78 + 0x5a, 5, d2_CurrentWindowId);
-			g_6f40b0[i] = id;
-			d2_Controls[id].field_004c = 1;
-			d2_Controls[g_6f40b0[i]].field_02e8 = name;
-			d2_AssignElementFont(g_6f40b0[i], 0x56);
-			d2_SetControlText(g_6f40b0[i], g_1440ab4);
-			d2_Controls[g_6f40b0[i]].field_01c0 = 3;
+		element_id = d2_ShowTxt(0, cart_index * 0x78 + 0x48, label_text, d2_CurrentWindowId);
+		g_6f40bc[cart_index] = element_id;
+		d2_AssignElementFont(element_id, 0x56);
+		if (building != display_entity) {
+			element_id = d2_AddElementToWindow(0, cart_index * 0x78 + 0x5a, 5, d2_CurrentWindowId);
+			g_6f40b0[cart_index] = element_id;
+			d2_Controls[element_id].field_004c = 1;
+			d2_Controls[g_6f40b0[cart_index]].field_02e8 = display_entity;
+			d2_AssignElementFont(g_6f40b0[cart_index], 0x56);
+			d2_SetControlText(g_6f40b0[cart_index], g_1440ab4);
+			d2_Controls[g_6f40b0[cart_index]].field_01c0 = 3;
 		}
 	}
 }
@@ -125,115 +131,99 @@ int io_AppendText(char*, ...);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5986b0: addresses read from its body (D18) */
-#define ADDR_777CDC 0x72027c
-#define ADDR_777CE8 0x720288
-#define ADDR_777CC4 0x720264
+#define WORKER_LABEL_IDS 0x72027c
+#define WORKER_LABEL_IDS_END 0x720288
+#define WORKER_CART_RECORDS 0x720264
 #else
-#define ADDR_777CDC 0x777cdc
-#define ADDR_777CE8 0x777ce8
-#define ADDR_777CC4 0x777cc4
+#define WORKER_LABEL_IDS 0x777cdc
+#define WORKER_LABEL_IDS_END 0x777ce8
+#define WORKER_CART_RECORDS 0x777cc4
 #endif
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5986b0: paired native operands (D18) */
-#define ADDR_777CD0 0x720270
+#define WORKER_OVERLAY_IDS 0x720270
 #else
-#define ADDR_777CD0 0x777cd0
+#define WORKER_OVERLAY_IDS 0x777cd0
 #endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
 /* ADDRESS: GOLDDE 0x005986b0 */
-void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
+void d2_InitWorkerOverlaySlots(char* window_context, char* building)
 {
-	int _dummy_11;
-	char _pad_22[8];
-	int workerIcons[4];
-	char buf[512];
-	int* p;
-	int i;
-	register int y;
-	int x;
-	int sx;
-	int zx;
-	int v;
-	char* name;
+	int worker_icons[4];
+	char label_text[512];
+	int* label_cursor;
+	int cart_index;
+	int cart_count;
+	int cart_record;
+	int label_id;
+	int overlay_id;
+	char* display_entity;
 
-	p = (int*) ADDR_777CDC;
+	label_cursor = (int*) WORKER_LABEL_IDS;
 	d2_WorkerOverlayCartCount = 0;
 	do {
-		p[-3] = -1;
-		p[0] = -1;
-		p++;
-	} while ((int) p < ADDR_777CE8);
-	d2_SetForm(*(int*) (windowContext + 0x234), 1);
+		label_cursor[-3] = -1;
+		label_cursor[0] = -1;
+		label_cursor++;
+	} while ((int) label_cursor < WORKER_LABEL_IDS_END);
+	d2_SetForm(*(int*) (window_context + 0x234), 1);
 	io_AppendText(str_dollar_C);
 	io_AppendText((char*) (0x1a1f));
-	d2_SetForm(*(int*) (windowContext + 0x234), 3);
-	v = gm_CollectEntityCarts(entityName, (void**) ADDR_777CC4);
-	d2_WorkerOverlayCartCount = v;
-	if (v > 3) {
+	d2_SetForm(*(int*) (window_context + 0x234), 3);
+	cart_count = gm_CollectEntityCarts(building, (void**) WORKER_CART_RECORDS);
+	d2_WorkerOverlayCartCount = cart_count;
+	if (cart_count > 3) {
 		d2_WorkerOverlayCartCount = 3;
 	}
-	i ^= i;
-	if (i < d2_WorkerOverlayCartCount) {
-		x = 0x5a;
-		y = 10;
-		sx = 0x48;
-		zx = 0;
+	cart_index = 0;
+	if (cart_index < d2_WorkerOverlayCartCount) {
 		do {
-			workerIcons[0] = gm_FindHeadIconIndex("arbeiter_MANN");
-			workerIcons[1] = gm_FindHeadIconIndex("handwerker_MANN");
-			workerIcons[2] = gm_FindHeadIconIndex("handwerker2_MANN");
-			workerIcons[3] = gm_FindHeadIconIndex("handwerker3_MANN");
-			d2_AddElementToWindow(0xe, y - 2, 0x5db, d2_CurrentWindowId);
+			worker_icons[0] = gm_FindHeadIconIndex("arbeiter_MANN");
+			worker_icons[1] = gm_FindHeadIconIndex("handwerker_MANN");
+			worker_icons[2] = gm_FindHeadIconIndex("handwerker2_MANN");
+			worker_icons[3] = gm_FindHeadIconIndex("handwerker3_MANN");
+			d2_AddElementToWindow(0xe, cart_index * 0x6e + 8, 0x5db, d2_CurrentWindowId);
 			d2_AddElementToWindow(
 				0x10,
-				y,
-				workerIcons[*(int*) (*(volatile int*) (i * 4 + ADDR_777CC4) + 2) & 3] + 0x639,
+				cart_index * 0x6e + 10,
+				worker_icons[*(int*) (*(volatile int*) (cart_index * 4 + WORKER_CART_RECORDS) + 2) & 3] + 0x639,
 				d2_CurrentWindowId
 			);
 			d2_AddElementToWindow(
 				0x50,
-				zx,
-				*(unsigned short*) (*(volatile int*) (i * 4 + ADDR_777CC4)) + 0x4b1,
+				cart_index * 0x78,
+				*(unsigned short*) (*(volatile int*) (cart_index * 4 + WORKER_CART_RECORDS)) + 0x4b1,
 				d2_CurrentWindowId
 			);
-			v = *(volatile int*) (i * 4 + ADDR_777CC4);
-			if (*(int*) (v + 0x24) != 0) {
-				name = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (*(int*) (v + 0x24) + 0xb4));
-				if (name != 0) {
-					io_FormatTextBuffer(buf, 0x1a3e, name);
+			cart_record = *(volatile int*) (cart_index * 4 + WORKER_CART_RECORDS);
+			if (*(int*) (cart_record + 0x24) != 0) {
+				display_entity =
+					gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (*(int*) (cart_record + 0x24) + 0xb4));
+				if (display_entity != 0) {
+					io_FormatTextBuffer(label_text, 0x1a3e, display_entity);
 				}
 			}
 			else {
-				name = gm_EntityAccumulate(v);
-				if (*name == 'D') {
-					name = gm_MarketEntity;
+				display_entity = gm_EntityAccumulate(cart_record);
+				if (*display_entity == 'D') {
+					display_entity = gm_MarketEntity;
 				}
-				io_FormatTextBuffer(buf, 0x1a3e, name);
+				io_FormatTextBuffer(label_text, 0x1a3e, display_entity);
 			}
-			v = d2_ShowTxt(0, sx, buf, d2_CurrentWindowId);
-			*(int*) (i * 4 + ADDR_777CDC) = v;
-			d2_SetElementFont(v, 0x56);
-			if (entityName != (name)) {
-				v = d2_AddElementToWindow(0, x, 5, d2_CurrentWindowId);
-				*(int*) (i * 4 + ADDR_777CD0) = v;
-				*(volatile unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v].value_05c)) = 1;
-				; /*
-									 .associated_object) = name;
-			*/
-				d2_SetElementFont(
-					(((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (i * 4 + ADDR_777CD0)].associated_object = name,
-					 *(volatile int*) (i * 4 + ADDR_777CD0)),
-					0x56
-				);
-				d2_SetControlText(*(volatile int*) (i * 4 + ADDR_777CD0), g_14abc14);
-				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (i * 4 + ADDR_777CD0)].flags_1d0) =
-					3;
+			label_id = d2_ShowTxt(0, cart_index * 0x78 + 0x48, label_text, d2_CurrentWindowId);
+			*(int*) (cart_index * 4 + WORKER_LABEL_IDS) = label_id;
+			d2_SetElementFont(label_id, 0x56);
+			if (building != display_entity) {
+				overlay_id = d2_AddElementToWindow(0, cart_index * 0x78 + 0x5a, 5, d2_CurrentWindowId);
+				*(int*) (cart_index * 4 + WORKER_OVERLAY_IDS) = overlay_id;
+				((volatile D2_CONTROL_TL*) d2_Controls)[overlay_id].value_05c = 1;
+				((volatile D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (cart_index * 4 + WORKER_OVERLAY_IDS)]
+					.associated_object = display_entity;
+				d2_SetElementFont(*(volatile int*) (cart_index * 4 + WORKER_OVERLAY_IDS), 0x56);
+				d2_SetControlText(*(volatile int*) (cart_index * 4 + WORKER_OVERLAY_IDS), g_14abc14);
+				((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (cart_index * 4 + WORKER_OVERLAY_IDS)].flags_1d0 = 3;
 			}
-			i++;
-			y += 0x6e;
-			sx += 0x78;
-			zx += 0x78;
-			x += 0x78;
-		} while (i < d2_WorkerOverlayCartCount);
+			cart_index++;
+		} while (cart_index < d2_WorkerOverlayCartCount);
 	}
 }
 #endif

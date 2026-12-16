@@ -7705,3 +7705,19 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x004245b0	sbs_UnloadSoundBanks.prev	sbs_UnloadSoundBanks.previous_sample	inferred	high	-	Root sample removal follows the next pointer and subtracts the file size.
 2026-12-16	GOLDTL.0x004245b0	sbs_UnloadSoundBanks.next	sbs_UnloadSoundBanks.next_sample	inferred	high	-	Root sample removal follows the next pointer and subtracts the file size.
 2026-12-16	GOLDTL.0x004245b0	sbs_UnloadSoundBanks.r	sbs_UnloadSoundBanks.result	inferred	high	-	Root sample removal follows the next pointer and subtracts the file size.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.windowContext	d2_InitWorkerOverlaySlots.window_context	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	Form ID at 0x234 selects forms 1 and 3.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.entityName	d2_InitWorkerOverlaySlots.building	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	RunPersonalbuchDialog passes the building to collect carts.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.workerIcons	d2_InitWorkerOverlaySlots.worker_icons	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	Four head icon lookups supply the image index.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.buf	d2_InitWorkerOverlaySlots.label_text	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	Formatted text passed to d2_ShowTxt.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.p	d2_InitWorkerOverlaySlots.label_cursor	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	Clears paired label and overlay IDs three words apart.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.i	d2_InitWorkerOverlaySlots.cart_index	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	Indexes up to three collected carts.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.name	d2_InitWorkerOverlaySlots.display_entity	inferred	high	GOLD.0x005aa850,GOLDDE.0x005986b0	Search or market fallback supplies the label and associated object.
+2026-12-16	GOLD.0x005aa850	d2_InitWorkerOverlaySlots.id	d2_InitWorkerOverlaySlots.element_id	inferred	high	-	Text and overlay creation each return an element ID.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.v	d2_InitWorkerOverlaySlots.cart_count	inferred	high	GOLDDE.0x005986b0	CollectEntityCarts result capped at three.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.v	d2_InitWorkerOverlaySlots.cart_record	inferred	high	GOLDDE.0x005986b0	Cart array entry read at offset 0x24.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.v	d2_InitWorkerOverlaySlots.label_id	inferred	high	GOLDDE.0x005986b0	ShowTxt result passed to SetElementFont.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.v	d2_InitWorkerOverlaySlots.overlay_id	inferred	high	GOLDDE.0x005986b0	AddElementToWindow result indexes the control array.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.ADDR_777CDC	d2_InitWorkerOverlaySlots.WORKER_LABEL_IDS	inferred	high	GOLDDE.0x005986b0	Stores three ShowTxt results.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.ADDR_777CE8	d2_InitWorkerOverlaySlots.WORKER_LABEL_IDS_END	inferred	high	GOLDDE.0x005986b0	Exclusive end of three label IDs.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.ADDR_777CC4	d2_InitWorkerOverlaySlots.WORKER_CART_RECORDS	inferred	high	GOLDDE.0x005986b0	Output array of CollectEntityCarts.
+2026-12-16	GOLDTL.0x005b5eb0	d2_InitWorkerOverlaySlots.ADDR_777CD0	d2_InitWorkerOverlaySlots.WORKER_OVERLAY_IDS	inferred	high	GOLDDE.0x005986b0	Three control IDs immediately precede the label IDs.

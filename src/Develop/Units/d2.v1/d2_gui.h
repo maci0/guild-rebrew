@@ -458,7 +458,7 @@ void d2_InitDefaultBookmarks(void);
 void d2_InitDefaultMenueProfile(void);
 void d2_InitNetLobbyButtons(void);
 void d2_InitOverlayState(void);
-void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName);
+void d2_InitWorkerOverlaySlots(char* window_context, char* building);
 int d2_IsTutorialActionAllowed(int mask);
 int d2_IsTutorialInactive(void);
 extern char d2_KanoneHitTable[];

@@ -672885,33 +672885,32 @@ file = "src/Develop/Units/d2.v1/d2_InitWorkerOverlaySlots.c"
 symbol = "_d2_InitWorkerOverlaySlots"
 name = "d2_InitWorkerOverlaySlots"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:23+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 95.530726
+updated_by = "test"
+updated_at = "2026-12-16T10:37:22+00:00"
+status = "RELOC"
+similarity = 97.206703
 
 ["GOLDTL.0x005b5eb0".verification]
-source_hash = "2351470c9621a9ce07da5affb2a6f64a3f6029c96810a33e88f829672fa3e053"
+source_hash = "b317a10088d9b4e5cc112744139a362850c9b70de84be5bd56d65f261d1f00a3"
 reference_hash = "fd91d701459ca14f7ea8d4cc782f59c196996be1002f812b66fa9093aa6d4337"
 reference_size = "640"
-headers_hash = "c672330ae7138a0689b9783ccc28d25dc0f5625eb22d06d76822413ab7a937bf"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "a48c664a35c19be6e817f77c6165a242317649edc5e4c7d548817701d3a77403"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b5eb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "6176e1439b553b09f14fa885da1af69f4ac1d61ba3d50ac87e73fbe97f3eb10d"
-aligned_pairs = 171
+input_hash = "9522c6229c40677e748f1ee73c4ee1108528d32487a970ab6b4c54288f46b44a"
+aligned_pairs = 174
 target_instructions = 179
 candidate_instructions = 179
-hunks = 10
-similarity = 95.530726
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:23+00:00"
+hunks = 5
+similarity = 97.206703
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T10:37:22+00:00"
 
 [["GOLDTL.0x005b5eb0".status_history]]
 old_status = "STUB"
@@ -672924,6 +672923,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:23.805109+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x005b5eb0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T10:37:22.698764+00:00"
+updated_by = "test"
 ["GOLDTL.0x00450e90"]
 size = 652
 file = "src/Develop/Units/d3/d3_SelectActiveObjectLights.c"
@@ -817706,18 +817711,18 @@ status = "RELOC"
 similarity = 91.304347
 
 ["GOLD.0x005aa850".verification]
-source_hash = "212073e413fb49c61e8e8895a70ec78ca2f0ae21e87e63ab98e05ecc40aa2927"
+source_hash = "b317a10088d9b4e5cc112744139a362850c9b70de84be5bd56d65f261d1f00a3"
 reference_hash = "1da7dd1af0d9938456ba81ff865f1de59f3a57bc6bfc46aa6115a105177b5098"
 reference_size = "657"
-headers_hash = "0ad69638ed2eee0c9dc663be1493342fd83ab580023a71ecf9b68ad25a6d3cf3"
-compiler_hash = "3ca8a3e23fcc51c6524e233db7685cd2619a8014616c860896bf5f721527c9bd"
+headers_hash = "a48c664a35c19be6e817f77c6165a242317649edc5e4c7d548817701d3a77403"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5aa850"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "08fb4c97ddd898b6596b368de7c393e2d09e900de08fc8f38ab13cf3c8d8885a"
+input_hash = "9fc7b4a6b7cb7fcd3fda7d1670b04a53d4b255de239ad567492b8078ee58d5b4"
 aligned_pairs = 168
 target_instructions = 184
 candidate_instructions = 184
@@ -817725,7 +817730,7 @@ hunks = 16
 similarity = 91.304347
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-15T13:57:16+00:00"
+measured_at = "2026-12-16T10:38:15+00:00"
 
 [["GOLD.0x005aa850".binding_history]]
 action = "retire"
@@ -980003,39 +980008,44 @@ name = "d2_InitWorkerOverlaySlots"
 kind = "FUNCTION"
 symbol = "_d2_InitWorkerOverlaySlots"
 size = 640
-status = "NEAR_MATCHING"
-similarity = 95.530726
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:32+00:00"
+status = "RELOC"
+similarity = 97.206703
+updated_by = "test"
+updated_at = "2026-12-16T10:37:46+00:00"
 
 ["GOLDDE.0x005986b0".verification]
-source_hash = "2351470c9621a9ce07da5affb2a6f64a3f6029c96810a33e88f829672fa3e053"
+source_hash = "b317a10088d9b4e5cc112744139a362850c9b70de84be5bd56d65f261d1f00a3"
 reference_hash = "d7e620f9bfc8cb7f8f6cfe0c012f59eabea07b8706e99151f5f08fc116d65327"
 reference_size = "640"
-headers_hash = "c672330ae7138a0689b9783ccc28d25dc0f5625eb22d06d76822413ab7a937bf"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "a48c664a35c19be6e817f77c6165a242317649edc5e4c7d548817701d3a77403"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5986b0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "bc10ba520434c5e53214bd4498c62804bf82d8edf38ae30c59cb3b78797ac5fb"
-aligned_pairs = 171
+input_hash = "c38902643668c416e4b6514c2e39c84925a35fbd1f0dfee97a5b7097b2d75128"
+aligned_pairs = 174
 target_instructions = 179
 candidate_instructions = 179
-hunks = 10
-similarity = 95.530726
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:32+00:00"
-
+hunks = 5
+similarity = 97.206703
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T10:37:46+00:00"
 
 [["GOLDDE.0x005986b0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:32.309152+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x005986b0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T10:37:46.027567+00:00"
+updated_by = "test"
 ["GOLDDE.0x005ae560"]
 file = "src/Develop/Units/d2.v1/d2_LayoutOfficeCandidateList.c"
 name = "d2_LayoutOfficeCandidateList"
