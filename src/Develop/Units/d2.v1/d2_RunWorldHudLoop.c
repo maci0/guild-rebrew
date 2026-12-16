@@ -62,20 +62,20 @@ void io_SetMouseCursorPos(int x, int y);
 /* ADDRESS: GOLDDE 0x0057f660 */
 void d2_RunWorldHudLoop(void)
 {
-	int v7;
+	int season;
 	int savedRight;
 	int savedBottom;
-	int v5;
-	int v6;
-	int v10;
-	int v11;
-	BUILDING_RECORD* v8;
+	int savedLeft;
+	int savedTop;
+	int uiFlags;
+	int entityTypeMatch;
+	BUILDING_RECORD* building;
 	int v9;
 	int state;
 	int i;
 	char c;
 
-	v7 = gm_GetSeason((char*) &gm_GameTime);
+	season = gm_GetSeason((char*) &gm_GameTime);
 	g_677508 = -1;
 	d3_ResetWorldSceneState();
 	if (d3_FloorGeometryDirty) {
@@ -84,8 +84,8 @@ void d2_RunWorldHudLoop(void)
 	}
 	savedRight = d2_MouseRightBoundary;
 	savedBottom = d2_MouseBottomBoundary;
-	v5 = io_MouseLeftBound;
-	v6 = d2_MouseTopBoundary;
+	savedLeft = io_MouseLeftBound;
+	savedTop = d2_MouseTopBoundary;
 	d3snd_AmbientEnabled = 1;
 	gm_InWorldHud = 1;
 	if (gm_ClientModeFlags & 4) {
@@ -103,13 +103,14 @@ void d2_RunWorldHudLoop(void)
 		}
 	}
 	if ((gm_ClientModeFlags & 1) && gm_TurnTickCounter == 1) {
-		v8 = gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
-		while (v8) {
-			if (((int) v8) != *(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
-				d3_SnapCameraToEntity((int) v8);
+		building = gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
+		while (building) {
+			if (((int) building) !=
+				*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
+				d3_SnapCameraToEntity((int) building);
 				break;
 			}
-			v8 = gm_FindNextFilteredEntity();
+			building = gm_FindNextFilteredEntity();
 		}
 	}
 	snd_PlayMarketAmbient();
@@ -124,48 +125,48 @@ void d2_RunWorldHudLoop(void)
 		d3_UpdateCameraController();
 
 		if (state == 0) {
-			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingOpenHours) ||
-				*(float*) (v7 * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
-				v8 = gm_StartFilteredEntitySearch(1, 6);
-				while (v8) {
-					if (v8->smoke_script_id != -1) {
-						v9 = (int) evt_FindScriptById(v8->smoke_script_id);
+			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (season * 4 + (int) gm_BuildingOpenHours) ||
+				*(float*) (season * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
+				building = gm_StartFilteredEntitySearch(1, 6);
+				while (building) {
+					if (building->smoke_script_id != -1) {
+						v9 = (int) evt_FindScriptById(building->smoke_script_id);
 						if (v9) {
 							evt_RequestScriptExit(v9);
 						}
-						v8->smoke_script_id = -1;
+						building->smoke_script_id = -1;
 					}
-					v8 = gm_FindNextFilteredEntity();
+					building = gm_FindNextFilteredEntity();
 				}
 				state = 1;
 			}
 		}
 		else if (state == 1) {
-			if ((float) (gm_GameTimeHour & 0xffff) >= *(float*) (v7 * 4 + (int) gm_BuildingOpenHours) &&
-				(float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingCloseHours)) {
-				v8 = gm_StartFilteredEntitySearch(1, 6);
-				while (v8) {
-					if (v8->smoke_script_id == -1) {
-						gm_UpdateBuildingSmokeEffect((int) v8);
+			if ((float) (gm_GameTimeHour & 0xffff) >= *(float*) (season * 4 + (int) gm_BuildingOpenHours) &&
+				(float) (gm_GameTimeHour & 0xffff) < *(float*) (season * 4 + (int) gm_BuildingCloseHours)) {
+				building = gm_StartFilteredEntitySearch(1, 6);
+				while (building) {
+					if (building->smoke_script_id == -1) {
+						gm_UpdateBuildingSmokeEffect((int) building);
 					}
-					v8 = gm_FindNextFilteredEntity();
+					building = gm_FindNextFilteredEntity();
 				}
 				state = 2;
 			}
 		}
 		else if (state == 2) {
-			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingOpenHours) ||
-				*(float*) (v7 * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
-				v8 = gm_StartFilteredEntitySearch(1, 6);
-				while (v8) {
-					if (v8->smoke_script_id != -1) {
-						v9 = (int) evt_FindScriptById(v8->smoke_script_id);
+			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (season * 4 + (int) gm_BuildingOpenHours) ||
+				*(float*) (season * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
+				building = gm_StartFilteredEntitySearch(1, 6);
+				while (building) {
+					if (building->smoke_script_id != -1) {
+						v9 = (int) evt_FindScriptById(building->smoke_script_id);
 						if (v9) {
 							evt_RequestScriptExit(v9);
 						}
-						v8->smoke_script_id = -1;
+						building->smoke_script_id = -1;
 					}
-					v8 = gm_FindNextFilteredEntity();
+					building = gm_FindNextFilteredEntity();
 				}
 				state = 3;
 			}
@@ -178,14 +179,14 @@ void d2_RunWorldHudLoop(void)
 			d2_ShowBuildingMenu();
 		}
 		if (d2_SelectedBuilding) {
-			v10 = ((int (*)(int a, int b, int c, int d))
-					   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
+			uiFlags = ((int (*)(int a, int b, int c, int d))
+						   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
 			v9 = d2_SelectedBuilding;
 			if (v9 && sv_HoveredBuilding == v9 &&
-				(io_LeftButtonDragLock || (io_LeftButtonClicked && d2_CursorStateId == 0xb)) && (v10 & 1) &&
+				(io_LeftButtonDragLock || (io_LeftButtonClicked && d2_CursorStateId == 0xb)) && (uiFlags & 1) &&
 				!(*(unsigned char*) (v9 + 0x5a) & 1)) {
-				v11 = gm_CheckEntityType((void*) v9);
-				if (v11 && d2_DispatchTutorialEvent(0x1b, v9, 0, 0) == 1) {
+				entityTypeMatch = gm_CheckEntityType((void*) v9);
+				if (entityTypeMatch && d2_DispatchTutorialEvent(0x1b, v9, 0, 0) == 1) {
 					d2_EnterGebaeudeInterior(v9);
 				}
 				else if (
@@ -247,7 +248,7 @@ void d2_RunWorldHudLoop(void)
 #endif
 	d2_MouseRightBoundary = savedRight;
 	d2_MouseBottomBoundary = savedBottom;
-	io_MouseLeftBound = v5;
-	d2_MouseTopBoundary = v6;
+	io_MouseLeftBound = savedLeft;
+	d2_MouseTopBoundary = savedTop;
 	main_RunFrameLoop(0, 0x67fff);
 }

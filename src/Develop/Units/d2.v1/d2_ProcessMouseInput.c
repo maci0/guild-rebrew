@@ -140,7 +140,7 @@ void d2_ProcessMouseInput(void)
 	int v8;
 	int v2;
 	int radio_group_matched;
-	unsigned int* v1;
+	unsigned int* form_record;
 	int* v5;
 	MouseRect* rect;
 
@@ -182,10 +182,10 @@ void d2_ProcessMouseInput(void)
 				MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
 				MOUSE_BUTTON = MOUSE_ACTION;
 				MOUSE_HANDLED = 1;
-				v1 = (unsigned int*) MOUSE_FIELD(v4, 0x40, 0x50);
-				if (v1 != 0) {
-					if (v1[0x67] != 0 && v1[0x66] == 0) {
-						MOUSE_FORM_ID = *v1;
+				form_record = (unsigned int*) MOUSE_FIELD(v4, 0x40, 0x50);
+				if (form_record != 0) {
+					if (form_record[0x67] != 0 && form_record[0x66] == 0) {
+						MOUSE_FORM_ID = *form_record;
 					}
 				}
 				else {

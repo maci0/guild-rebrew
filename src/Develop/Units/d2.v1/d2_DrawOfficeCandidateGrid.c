@@ -14,16 +14,16 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDE 0x005ab9a0 */
 int d2_DrawOfficeCandidateGrid(
-	int a0,
+	int unused_window_id,
 	int layout_mode,
 	int target_filter_address,
 	int candidate_count,
 	int candidate_grid_address,
-	unsigned short* a5
+	unsigned short* reference_entity
 )
 {
 	char v1;
-	unsigned short* v3;
+	unsigned short* entity;
 	int valid_layout;
 	int v5;
 	int card_center_x;
@@ -137,12 +137,12 @@ start_candidate_cards:
 				d2_CurrentWindowId
 			);
 			if (layout_mode != 8) {
-				v3 = (unsigned short*) card_record_cursor[-6];
-				v1 = *(char*) ((int) v3 + 9);
+				entity = (unsigned short*) card_record_cursor[-6];
+				v1 = *(char*) ((int) entity + 9);
 				v12 = -(unsigned int) v1 & 10;
 				v12 += 0x114;
-				v12 += (unsigned int) *(unsigned char*) ((int) v3 + 0xd);
-				io_FormatTextBuffer(caption, (int) str_s_1N7, v12, *v3);
+				v12 += (unsigned int) *(unsigned char*) ((int) entity + 0xd);
+				io_FormatTextBuffer(caption, (int) str_s_1N7, v12, *entity);
 				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1], 0xca, 0x56);
 				io_FormatTextBuffer(caption, (int) str_1N5, *(unsigned short*) card_record_cursor[-6]);
 				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1] + 0xf, 0xca, 0x56);
@@ -174,8 +174,8 @@ start_candidate_cards:
 				io_FormatTextBuffer(caption, "%s", v10);
 				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1] + 0xf, 0xca, 0x56);
 			}
-			v3 = a5;
-			if ((unsigned short*) card_record_cursor[-6] != a5 &&
+			entity = reference_entity;
+			if ((unsigned short*) card_record_cursor[-6] != reference_entity &&
 				*(char*) &((unsigned short*) card_record_cursor[-6])[1] != 6) {
 				v5 = d2_AddWindowValueGauge(
 					card_center_x - 0x23,
@@ -192,7 +192,7 @@ start_candidate_cards:
 					d2_SetElementValue(v5, 0, 100, 0);
 				}
 				else {
-					v5 = gm_CalcEntityFavor(*v3, *(unsigned short*) card_record_cursor[-6], 1);
+					v5 = gm_CalcEntityFavor(*entity, *(unsigned short*) card_record_cursor[-6], 1);
 					d2_SetElementValue(card_record_cursor[-4], 0, 100, v5);
 				}
 				d2_SetElementEnabled(card_record_cursor[-4], 1);
@@ -202,7 +202,8 @@ start_candidate_cards:
 				((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-4]].value_05c = 1;
 #endif
 			}
-			if (v3 != 0 && *(char*) &v3[1] == 6 && *(int*) (card_record_cursor[-6] + 0x210) == *(int*) &v3[2]) {
+			if (entity != 0 && *(char*) &entity[1] == 6 &&
+				*(int*) (card_record_cursor[-6] + 0x210) == *(int*) &entity[2]) {
 				d2_AddElementToWindow(
 					(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + card_left_x,
 					v10,
