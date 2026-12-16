@@ -23,11 +23,11 @@ int sbs_RenameCurrentSet(char* newSetName)
 int sbs_RenameNamedSet(char* setName, char* newSetName)
 {
 	int result = 0;
-	char* p;
+	char* sample_set;
 
-	p = sbs_FindSet(setName);
-	if (p != 0) {
-		strncpy(p, newSetName, 0x32);
+	sample_set = sbs_FindSet(setName);
+	if (sample_set != 0) {
+		strncpy(sample_set, newSetName, 0x32);
 		sbs_BankCount++;
 	}
 	else {

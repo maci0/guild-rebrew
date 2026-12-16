@@ -661157,26 +661157,26 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 99.212598
 
 ["GOLDTL.0x00424420".verification]
-source_hash = "1e2dc52576b701b87a0e435c81294c332c39d4a23406c5788f833f12224c2e50"
+source_hash = "5a6fad49ed10c0e968a39cc0ac83400f744da4b1717299e74fcd8d18f49e0ebe"
 reference_hash = "9c8915bda7ce5350cccb047b4012e37c45abc18b001fe00e851414e31ace31f5"
 reference_size = "389"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "28fa07138a02a722be65a0dc142e2a065d9fd71d9d2ec2cef0c03ea2b644e533"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x424420"
 context_hash = ""
 defines = "(none)"
-input_hash = "92d6df5236456558a4dc32b83e8f928f3fad9306c6c476c3225c4f5e0f682334"
+input_hash = "c59230dae9f1e36c4e1de5542e4bc966528d105670201c7d25d660da4e4d097b"
 aligned_pairs = 126
 target_instructions = 127
 candidate_instructions = 127
 hunks = 1
 similarity = 99.212598
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-16T09:46:37+00:00"
 
 [["GOLDTL.0x00424420".status_history]]
 old_status = "STUB"
@@ -662506,38 +662506,44 @@ file = "src/Develop/Units/m_alloc/sbs_AddSampleToSet.c"
 symbol = "_sbs_AddSampleToSet"
 name = "sbs_AddSampleToSet"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-16T09:52:48+00:00"
+status = "RELOC"
 blocker = "Application code — pending per-function decompilation"
-similarity = 95.714285
+similarity = 99.285714
 
 ["GOLDTL.0x00424270".verification]
-source_hash = "6b6a083ea574bcc3ac3b8de2541a97296ab0d995955fc6c4ed96038dfc9c371d"
+source_hash = "59411185ae14062c2b6a5c292d49e94e6d8f642c26e1464215b8dcf8711a0bfb"
 reference_hash = "f5a027146ea18246ccfc6dbc901458af4d03bcd6d8fc8162d9e590558e5981d0"
 reference_size = "418"
-headers_hash = "0b7ec0ca01ca1c3862187dd94974969716c3a5bb53397ce54095c4ac04e9a658"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a059cd5b868c96f7ce7288ebf9abdcab692862676ca312afa70ab60630679c7c"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x424270"
 context_hash = ""
 defines = "(none)"
-input_hash = "196522d3f20be65b15bad0d569f5f62df94b7f2105f40f4ea82ff7088f9258f7"
-aligned_pairs = 134
+input_hash = "7796e6a9a77a545903c962f4f0938d8dcf1f35827b1d0156674496fc8e35a4e7"
+aligned_pairs = 139
 target_instructions = 140
 candidate_instructions = 140
-hunks = 8
-similarity = 95.714285
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:22+00:00"
+hunks = 1
+similarity = 99.285714
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T09:52:48+00:00"
 
 [["GOLDTL.0x00424270".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T03:01:40.438741+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00424270".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T09:52:48.060464+00:00"
 updated_by = "test"
 ["GOLDTL.0x004d52a0"]
 size = 418
@@ -885271,12 +885277,12 @@ source_hash = "71ce247208ff24bf9dc207e2cac7781810670bf57e5936d5a446f5d8be329003"
 evidence = "0x60 PUSHAD/PUSHAW at 0x41bb96 and 0x41bbb5 with full register save/restore around 16-bit and/shr mask operations; MSVC 6 does not emit PUSHAD, so the original source used an asm statement. Reconstructed as a normal C function with one inline __asm block (PUSHA/POPA opcodes via _emit 0x66/0x60/0x61, callee-saved saves via _emit because naming registers changes the compiler prologue). EXACT 317/317, reloc 0. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
-source_hash = "d8f49110226b605cd2eaad78f3112beed15d0144274b17b7b392e31c93e4ac3f"
-evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. Reviewed 2026-12-16 at 0x4242e4 and 0x424389. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence."
+source_hash = "b32314e1c040e70d9cf84b6ca865b47ca0a5b6fe8cb6c6bf68b4dffa80ed832b"
+evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. Reviewed 2026-12-16 at 0x4242e4 and 0x424389. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x4242e4 and 0x424389 after scoping the C operands to each branch. Both counts use EBP+8. The destinations use EBP-4 and EBP-8 respectively. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSample.c".sbs_AddSample.GOLDTL]
-source_hash = "7967d486b6ecd72805f989ad8f433e728027903cc16107d5de12101822647870"
-evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d. The surrounding C changed. The reviewed assembly block is unchanged. Reviewed 2026-12-16 at 0x424483 and 0x424520. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence."
+source_hash = "3ec636d3b3b6ab90d931f498cbc15fa81f3a21d97c6f305797839d6c134a41b1"
+evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d. The surrounding C changed. The reviewed assembly block is unchanged. Reviewed 2026-12-16 at 0x424483 and 0x424520. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x424483 and 0x424520 after scoping the C operands to each branch. The count and destination occupy opposite stack slots in the two branches. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c".d3_BuildTerrainTileMeshes.GOLDTL]
 source_hash = "ecd95950c04d042cf53db5d36a278e191fcb7f6b7b9cc5035e5805bf7ef551e0"

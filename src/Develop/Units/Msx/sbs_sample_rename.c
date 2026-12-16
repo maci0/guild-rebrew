@@ -7,34 +7,34 @@
 char* sbs_FindRootSample(int);
 
 /* ADDRESS: GOLDTL 0x00423f60 */
-int sbs_RenameRootSample(int sampleNameAddress, char* src)
+int sbs_RenameRootSample(int sampleNameAddress, char* new_sample_name)
 {
 	char* dest;
 
 	dest = sbs_FindRootSample(sampleNameAddress);
 	if (dest != 0) {
-		strcpy(dest, src);
+		strcpy(dest, new_sample_name);
 		return 0;
 	}
 	return -1;
 }
 
 /* ADDRESS: GOLDTL 0x00423f90 */
-int sbs_RenameSetSample(int dir, const char* name, const char* src)
+int sbs_RenameSetSample(char* set_name, const char* sample_name, const char* new_sample_name)
 {
-	char buf[0x100];
-	char* p;
-	int r;
+	char name_buffer[0x100];
+	char* sample_entry;
+	int result;
 
-	r = -1;
-	p = sbs_GetFirstSetSample(dir, buf, 0x100);
-	while (p != 0) {
-		if (strcmp(p, name) == 0) {
-			strcpy(p, src);
-			r = 0;
+	result = -1;
+	sample_entry = sbs_GetFirstSetSample(set_name, name_buffer, 0x100);
+	while (sample_entry != 0) {
+		if (strcmp(sample_entry, sample_name) == 0) {
+			strcpy(sample_entry, new_sample_name);
+			result = 0;
 			break;
 		}
-		p = sbs_GetNextSample(p, buf, 0x100);
+		sample_entry = sbs_GetNextSample(sample_entry, name_buffer, 0x100);
 	}
-	return r;
+	return result;
 }

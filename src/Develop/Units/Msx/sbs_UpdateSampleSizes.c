@@ -6,53 +6,56 @@
 #include <string.h>
 
 char* sbs_GetFirstSet(char* dst, int n);
-int sbs_GetFileSize(char* name);
+long sbs_GetFileSize(char* path);
 
 /* Loads every sample of the bank, substituting the language for "%lang". */
 /* ADDRESS: GOLDTL 0x00425980 */
 int sbs_UpdateSampleSizes(char* lang)
 {
-	char* v;
-	char name[0x100];
-	char vname[0x100];
-	char* s;
-	char* p;
+	char* sample_set;
+	char sample_path[0x100];
+	char set_name[0x100];
+	char* sample_entry;
+	char* language_marker;
 
 	if (sbs_BankManager != 0) {
-		s = sbs_GetFirstRootSample(name, 0x100);
+		sample_entry = (char*) sbs_GetFirstRootSample((int) sample_path, 0x100);
 		((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes = 0;
-		while (s != 0) {
-			p = strstr(name, "%lang");
-			if (p != 0) {
-				*p = 0;
-				strcat(name, lang);
-				strcat(name, s + (p - name) + 5);
+		while (sample_entry != 0) {
+			language_marker = strstr(sample_path, "%lang");
+			if (language_marker != 0) {
+				*language_marker = 0;
+				strcat(sample_path, lang);
+				strcat(sample_path, sample_entry + (language_marker - sample_path) + 5);
 			}
-			((SBS_SAMPLE_ENTRY*) s)->file_size_bytes = sbs_GetFileSize(name);
-			if (((SBS_SAMPLE_ENTRY*) s)->file_size_bytes == 0) {
+			((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes = sbs_GetFileSize(sample_path);
+			if (((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes == 0) {
 				return -1;
 			}
-			((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes += ((SBS_SAMPLE_ENTRY*) s)->file_size_bytes;
-			s = sbs_GetNextSample(s, name, 0x100);
+			((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes +=
+				((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
+			sample_entry = sbs_GetNextSample(sample_entry, sample_path, 0x100);
 		}
-		for (v = sbs_GetFirstSet(vname, 0x100); v != 0; v = sbs_GetNextSet(v, vname, 0x100)) {
-			s = sbs_GetFirstSetSample(vname, name, 0x100);
-			((SBS_SET_RECORD*) v)->total_sample_file_bytes = 0;
-			while (s != 0) {
-				p = strstr(name, "%lang");
-				if (p != 0) {
-					*p = 0;
-					strcat(name, lang);
-					strcat(name, s + (p - name) + 5);
+		for (sample_set = sbs_GetFirstSet(set_name, 0x100); sample_set != 0;
+			 sample_set = sbs_GetNextSet(sample_set, set_name, 0x100)) {
+			sample_entry = sbs_GetFirstSetSample(set_name, sample_path, 0x100);
+			((SBS_SET_RECORD*) sample_set)->total_sample_file_bytes = 0;
+			while (sample_entry != 0) {
+				language_marker = strstr(sample_path, "%lang");
+				if (language_marker != 0) {
+					*language_marker = 0;
+					strcat(sample_path, lang);
+					strcat(sample_path, sample_entry + (language_marker - sample_path) + 5);
 				}
-				((SBS_SAMPLE_ENTRY*) s)->file_size_bytes = sbs_GetFileSize(name);
-				if (((SBS_SAMPLE_ENTRY*) s)->file_size_bytes == 0) {
+				((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes = sbs_GetFileSize(sample_path);
+				if (((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes == 0) {
 					return -1;
 				}
 				((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes +=
-					((SBS_SAMPLE_ENTRY*) s)->file_size_bytes;
-				((SBS_SET_RECORD*) v)->total_sample_file_bytes += ((SBS_SAMPLE_ENTRY*) s)->file_size_bytes;
-				s = sbs_GetNextSample(s, name, 0x100);
+					((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
+				((SBS_SET_RECORD*) sample_set)->total_sample_file_bytes +=
+					((SBS_SAMPLE_ENTRY*) sample_entry)->file_size_bytes;
+				sample_entry = sbs_GetNextSample(sample_entry, sample_path, 0x100);
 			}
 		}
 		return 0;

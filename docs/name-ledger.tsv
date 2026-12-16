@@ -7640,3 +7640,36 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.found	cut_ShowSessionDialog.foundCount	inferred	high	GOLDDE.0x004c8e70	The count bounds the resolved candidate loop.
 2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.n	cut_ShowSessionDialog.candidateCount,gauge	inferred	high	GOLDDE.0x004c8e70	Split the office candidate count from the progress gauge handle.
 2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.0x4dc230	cut_ShowSessionDialog.d2_RunCouncilVoteDialog	inferred	high	GOLDDE.0x004c8e70	Both frame loop calls resolve to the edition-specific vote dialog.
+2026-12-16	GOLDTL.0x00423920	sbs_GetFileSize.f	sbs_GetFileSize.sample_file	inferred	high	-	fopen supplies the stream and ftell supplies the byte count.
+2026-12-16	GOLDTL.0x00423920	sbs_GetFileSize.r	sbs_GetFileSize.file_size	inferred	high	-	fopen supplies the stream and ftell supplies the byte count.
+2026-12-16	GOLDTL.0x004239e0	sbs_GetLastRootSample.p	sbs_GetLastRootSample.bank_manager	inferred	high	-	The set head supplies the first sample. The loop follows next_sample to the tail.
+2026-12-16	GOLDTL.0x004239e0	sbs_GetLastRootSample.result	sbs_GetLastRootSample.last_sample	inferred	high	-	The set head supplies the first sample. The loop follows next_sample to the tail.
+2026-12-16	GOLDTL.0x00423cc0	sbs_GetSetFileSize.s	sbs_GetSetFileSize.sample_name	inferred	high	-	The root lookup uses a name and returns the stored file size or zero.
+2026-12-16	GOLDTL.0x00423cc0	sbs_GetSetFileSize.r	sbs_GetSetFileSize.file_size	inferred	high	-	The root lookup uses a name and returns the stored file size or zero.
+2026-12-16	GOLDTL.0x00423d20	sbs_GetSetSampleSize.set_id	sbs_GetSetSampleSize.set_name_address	inferred	high	-	The two name addresses select a sample. The result reads file_size_bytes.
+2026-12-16	GOLDTL.0x00423d20	sbs_GetSetSampleSize.name	sbs_GetSetSampleSize.sample_name_address	inferred	high	-	The two name addresses select a sample. The result reads file_size_bytes.
+2026-12-16	GOLDTL.0x00423d20	sbs_GetSetSampleSize.r	sbs_GetSetSampleSize.file_size	inferred	high	-	The two name addresses select a sample. The result reads file_size_bytes.
+2026-12-16	GOLDTL.0x00423c50	sbs_FindSetSample.id	sbs_FindSetSample.set_name_address	inferred	high	-	Set lookup compares a name. The inner search compares the entry name.
+2026-12-16	GOLDTL.0x00423c50	sbs_FindSetSample.name	sbs_FindSetSample.sample_name	inferred	high	-	Set lookup compares a name. The inner search compares the entry name.
+2026-12-16	GOLDTL.0x00423c50	sbs_FindSetSample.r	sbs_FindSetSample.sample_entry	inferred	high	-	Set lookup compares a name. The inner search compares the entry name.
+2026-12-16	GOLDTL.0x00423c50	sbs_FindSetSample.e	sbs_FindSetSample.sample_set	inferred	high	-	Set lookup compares a name. The inner search compares the entry name.
+2026-12-16	GOLDTL.0x00423b80	sbs_GetAudioFormat.r	sbs_GetAudioFormat.audio_format	inferred	high	-	Extension tests select WAV, MP3 or unknown.
+2026-12-16	GOLDTL.0x00425980	sbs_UpdateSampleSizes.s	sbs_UpdateSampleSizes.sample_entry	inferred	high	-	Traversal resolves the language marker and accumulates file sizes by set.
+2026-12-16	GOLDTL.0x00425980	sbs_UpdateSampleSizes.v	sbs_UpdateSampleSizes.sample_set	inferred	high	-	Traversal resolves the language marker and accumulates file sizes by set.
+2026-12-16	GOLDTL.0x00425980	sbs_UpdateSampleSizes.name	sbs_UpdateSampleSizes.sample_path	inferred	high	-	Traversal resolves the language marker and accumulates file sizes by set.
+2026-12-16	GOLDTL.0x00425980	sbs_UpdateSampleSizes.vname	sbs_UpdateSampleSizes.set_name	inferred	high	-	Traversal resolves the language marker and accumulates file sizes by set.
+2026-12-16	GOLDTL.0x00425980	sbs_UpdateSampleSizes.p	sbs_UpdateSampleSizes.language_marker	inferred	high	-	Traversal resolves the language marker and accumulates file sizes by set.
+2026-12-16	GOLDTL.0x00423f20	sbs_RenameNamedSet.p	sbs_RenameNamedSet.sample_set	inferred	high	-	The named set lookup supplies the destination of the name copy.
+2026-12-16	GOLDTL.0x00423f90	sbs_RenameSetSample.dir	sbs_RenameSetSample.set_name	inferred	high	-	The set enumerator fills the name buffer. A matching sample receives the new name.
+2026-12-16	GOLDTL.0x00423f90	sbs_RenameSetSample.name	sbs_RenameSetSample.sample_name	inferred	high	-	The set enumerator fills the name buffer. A matching sample receives the new name.
+2026-12-16	GOLDTL.0x00423f90	sbs_RenameSetSample.src	sbs_RenameSetSample.new_sample_name	inferred	high	-	The set enumerator fills the name buffer. A matching sample receives the new name.
+2026-12-16	GOLDTL.0x00423f90	sbs_RenameSetSample.buf	sbs_RenameSetSample.name_buffer	inferred	high	-	The set enumerator fills the name buffer. A matching sample receives the new name.
+2026-12-16	GOLDTL.0x00423f90	sbs_RenameSetSample.p	sbs_RenameSetSample.sample_entry	inferred	high	-	The set enumerator fills the name buffer. A matching sample receives the new name.
+2026-12-16	GOLDTL.0x00423f90	sbs_RenameSetSample.r	sbs_RenameSetSample.result	inferred	high	-	The set enumerator fills the name buffer. A matching sample receives the new name.
+2026-12-16	GOLDTL.0x00423f60	sbs_RenameRootSample.src	sbs_RenameRootSample.new_sample_name	inferred	high	-	The root sample name is the destination of strcpy.
+2026-12-16	GOLDTL.0x00424420	sbs_AddSample.bankName	sbs_AddSample.sample_path	inferred	high	-	The root list tail receives a new entry. Its path goes to the file size lookup and the byte count goes to offset 0x100.
+2026-12-16	GOLDTL.0x00424420	sbs_AddSample.root_sample	sbs_AddSample.last_sample	inferred	high	-	The root list tail receives a new entry. Its path goes to the file size lookup and the byte count goes to offset 0x100.
+2026-12-16	GOLDTL.0x00424420	sbs_AddSample.path_or_size	sbs_AddSample.file_size	inferred	high	-	The root list tail receives a new entry. Its path goes to the file size lookup and the byte count goes to offset 0x100.
+2026-12-16	GOLDTL.0x00424270	sbs_AddSampleToSet.set_name	sbs_AddSampleToSet.set_name_address	inferred	high	-	Set lookup compares a name. The sample path supplies the file size. Each branch clears the allocated entry.
+2026-12-16	GOLDTL.0x00424270	sbs_AddSampleToSet.sampleName	sbs_AddSampleToSet.sample_path	inferred	high	-	Set lookup compares a name. The sample path supplies the file size. Each branch clears the allocated entry.
+2026-12-16	GOLDTL.0x00424270	sbs_AddSampleToSet.fill	sbs_AddSampleToSet.clear_target	inferred	high	-	Set lookup compares a name. The sample path supplies the file size. Each branch clears the allocated entry.

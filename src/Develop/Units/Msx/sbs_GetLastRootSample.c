@@ -5,18 +5,18 @@
 /* ADDRESS: GOLDTL 0x004239e0 */
 int* sbs_GetLastRootSample(void)
 {
-	int* p;
-	int* result;
+	int* bank_manager;
+	int* last_sample;
 
-	result = 0;
-	p = (int*) sbs_BankManager;
-	if (p != 0) {
-		result = (int*) ((SBS_SET_RECORD*) p)->first_sample.p;
-		if (result != 0) {
-			while (((SBS_SAMPLE_ENTRY*) result)->next_sample != 0) {
-				result = (int*) ((SBS_SAMPLE_ENTRY*) result)->next_sample;
+	last_sample = 0;
+	bank_manager = (int*) sbs_BankManager;
+	if (bank_manager != 0) {
+		last_sample = (int*) ((SBS_SET_RECORD*) bank_manager)->first_sample.p;
+		if (last_sample != 0) {
+			while (((SBS_SAMPLE_ENTRY*) last_sample)->next_sample != 0) {
+				last_sample = (int*) ((SBS_SAMPLE_ENTRY*) last_sample)->next_sample;
 			}
 		}
 	}
-	return result;
+	return last_sample;
 }

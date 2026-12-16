@@ -4,15 +4,15 @@ extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x00423920 */
 long sbs_GetFileSize(char* path)
 {
-	FILE* f;
-	long r;
+	FILE* sample_file;
+	long file_size;
 
-	r = 0;
-	f = fopen(path, str_rb);
-	if (f != 0) {
-		fseek(f, 0, 2);
-		r = ftell(f);
-		fclose(f);
+	file_size = 0;
+	sample_file = fopen(path, str_rb);
+	if (sample_file != 0) {
+		fseek(sample_file, 0, 2);
+		file_size = ftell(sample_file);
+		fclose(sample_file);
 	}
-	return r;
+	return file_size;
 }

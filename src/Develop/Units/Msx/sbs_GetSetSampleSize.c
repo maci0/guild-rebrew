@@ -2,15 +2,15 @@
 #include "Develop/Units/Msx/sbs_sample_entry.h"
 
 /* ADDRESS: GOLDTL 0x00423d20 */
-int sbs_GetSetSampleSize(int set_id, int name)
+int sbs_GetSetSampleSize(int set_name_address, int sample_name_address)
 {
-	int r;
+	int file_size;
 	SBS_SAMPLE_ENTRY* sample_entry;
 
-	r = 0;
-	sample_entry = (SBS_SAMPLE_ENTRY*) sbs_FindSetSample(set_id, (const char*) name);
+	file_size = 0;
+	sample_entry = (SBS_SAMPLE_ENTRY*) sbs_FindSetSample(set_name_address, (const char*) sample_name_address);
 	if (sample_entry != 0) {
-		r = sample_entry->file_size_bytes;
+		file_size = sample_entry->file_size_bytes;
 	}
-	return r;
+	return file_size;
 }

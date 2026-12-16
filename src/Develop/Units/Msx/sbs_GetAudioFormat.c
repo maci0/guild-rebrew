@@ -3,16 +3,16 @@
 /* ADDRESS: GOLDTL 0x00423b80 */
 int sbs_GetAudioFormat(const char* name)
 {
-	int r;
+	int audio_format;
 
-	r = 0;
+	audio_format = 0;
 	if (name != 0) {
 		if (strstr(name, ".wav") || strstr(name, ".WAV")) {
-			r = 1;
+			audio_format = 1;
 		}
 		else if (strstr(name, ".mp3") || strstr(name, ".MP3")) {
-			r = 2;
+			audio_format = 2;
 		}
 	}
-	return r;
+	return audio_format;
 }

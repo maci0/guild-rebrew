@@ -1,38 +1,35 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
 extern char str_sbs_AddSample[14];
 
-int sbs_FindRootSample(unsigned int sample_name);
-int sbs_GetLastRootSample(void);
-char* m_alloc(unsigned int size, char* file);
-int sbs_GetFileSize(unsigned int path);
-char* strncpy(char* dst, const char* src, unsigned int n);
+char* sbs_FindRootSample(char* sample_name);
+int* sbs_GetLastRootSample(void);
+long sbs_GetFileSize(char* path);
 
 /* ADDRESS: GOLDTL 0x00424420 */
-unsigned int sbs_AddSample(unsigned int bankName)
+unsigned int sbs_AddSample(char* sample_path)
 {
-	char* root_sample;
+	SBS_SAMPLE_ENTRY* last_sample;
 	char* new_sample;
-	unsigned int path_or_size;
-	int clear_bytes;
-	char* clear_target;
+	long file_size;
 
 	if (sbs_BankManager == 0) {
 		return 0xffffffff;
 	}
-	root_sample = (char*) sbs_FindRootSample(bankName);
-	if (root_sample != 0) {
+	if (sbs_FindRootSample(sample_path) != 0) {
 		return 0xffffffff;
 	}
-	root_sample = (char*) sbs_GetLastRootSample();
-	path_or_size = bankName;
-	if (root_sample != 0) {
-		new_sample = m_alloc(0x108, str_sbs_AddSample);
-		*(char**) (root_sample + 0x104) = new_sample;
+	last_sample = (SBS_SAMPLE_ENTRY*) sbs_GetLastRootSample();
+	if (last_sample != 0) {
+		new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), str_sbs_AddSample);
+		last_sample->next_sample = new_sample;
 		if (new_sample != 0) {
-			clear_bytes = 0x108;
-			clear_target = new_sample;
+			int clear_bytes = sizeof(SBS_SAMPLE_ENTRY);
+			char* clear_target = new_sample;
 			__asm {
 				mov edi, clear_target
 				mov ebx, clear_bytes
@@ -50,22 +47,26 @@ unsigned int sbs_AddSample(unsigned int bankName)
 				add ecx, ebx
 				rep stosb
 			}
-			strncpy(*(char**) (root_sample + 0x104), (char*) bankName, 0x100);
-			path_or_size = sbs_GetFileSize(path_or_size);
-			*(unsigned int*) (*(char**) (root_sample + 0x104) + 0x100) = path_or_size;
-			*(int*) (sbs_BankManager + 0x34) =
-				*(int*) (sbs_BankManager + 0x34) + *(int*) (*(char**) (root_sample + 0x104) + 0x100);
+			strncpy(
+				((SBS_SAMPLE_ENTRY*) last_sample->next_sample)->sample_name,
+				sample_path,
+				sizeof(last_sample->sample_name)
+			);
+			file_size = sbs_GetFileSize(sample_path);
+			((SBS_SAMPLE_ENTRY*) last_sample->next_sample)->file_size_bytes = file_size;
+			((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes +=
+				((SBS_SAMPLE_ENTRY*) last_sample->next_sample)->file_size_bytes;
 			sbs_BankCount = sbs_BankCount + 1;
 			return 0;
 		}
 	}
 	else {
-		new_sample = m_alloc(0x108, str_sbs_AddSample);
-		*(char**) (sbs_BankManager + 0x38) = new_sample;
-		new_sample = *(char**) (sbs_BankManager + 0x38);
+		new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), str_sbs_AddSample);
+		((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p = new_sample;
+		new_sample = ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p;
 		if (new_sample != 0) {
-			clear_bytes = 0x108;
-			clear_target = new_sample;
+			int clear_bytes = sizeof(SBS_SAMPLE_ENTRY);
+			char* clear_target = new_sample;
 			__asm {
 				mov edi, clear_target
 				mov ebx, clear_bytes
@@ -83,11 +84,15 @@ unsigned int sbs_AddSample(unsigned int bankName)
 				add ecx, ebx
 				rep stosb
 			}
-			strncpy(*(char**) (sbs_BankManager + 0x38), (char*) bankName, 0x100);
-			path_or_size = sbs_GetFileSize(path_or_size);
-			*(unsigned int*) (*(char**) (sbs_BankManager + 0x38) + 0x100) = path_or_size;
-			*(int*) (sbs_BankManager + 0x34) =
-				*(int*) (sbs_BankManager + 0x34) + *(int*) (*(char**) (sbs_BankManager + 0x38) + 0x100);
+			strncpy(
+				((SBS_SAMPLE_ENTRY*) ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p)->sample_name,
+				sample_path,
+				sizeof(last_sample->sample_name)
+			);
+			file_size = sbs_GetFileSize(sample_path);
+			((SBS_SAMPLE_ENTRY*) ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p)->file_size_bytes = file_size;
+			((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes +=
+				((SBS_SAMPLE_ENTRY*) ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p)->file_size_bytes;
 			sbs_BankCount = sbs_BankCount + 1;
 			return 0;
 		}

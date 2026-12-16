@@ -3,22 +3,23 @@
 
 #include <string.h>
 
-char* sbs_FindSet(int id);
+char* sbs_FindSet(int set_name_address);
 
 /* ADDRESS: GOLDTL 0x00423c50 */
-char* sbs_FindSetSample(int id, const char* name)
+char* sbs_FindSetSample(int set_name_address, const char* sample_name)
 {
-	char* r;
-	char* e;
+	char* sample_entry;
+	char* sample_set;
 
-	r = 0;
-	e = sbs_FindSet(id);
-	if (e != 0) {
-		for (r = ((SBS_SET_RECORD*) e)->first_sample.p; r != 0; r = ((SBS_SAMPLE_ENTRY*) r)->next_sample) {
-			if (strcmp(r, name) == 0) {
+	sample_entry = 0;
+	sample_set = sbs_FindSet(set_name_address);
+	if (sample_set != 0) {
+		for (sample_entry = ((SBS_SET_RECORD*) sample_set)->first_sample.p; sample_entry != 0;
+			 sample_entry = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample) {
+			if (strcmp(sample_entry, sample_name) == 0) {
 				break;
 			}
 		}
 	}
-	return r;
+	return sample_entry;
 }
