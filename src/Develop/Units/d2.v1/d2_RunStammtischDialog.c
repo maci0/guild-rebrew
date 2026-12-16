@@ -1,108 +1,111 @@
-extern int g_772514;
-extern unsigned char *g_772500;
-extern unsigned char *g_77255c;
-extern int g_14ce8e0;
-extern int g_774654;
-extern char g_6aa924[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
-void * memset(void *, int, unsigned int);
-void * d2_LoadForm(int, int, char *);
-void d2_CenterDialogWindows(void *);
-void d2_SetForm(void *, int);
+extern char* d2_CurrentWindow;
+
+void* memset(void*, int, unsigned int);
+void* d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(void*);
+void d2_SetForm(void*, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int gm_LookupEntityRecordById(int);
 void d2_ClearWindowChildren(int, int);
 int io_AppendText(int, ...);
-void d2_BuildPersonStatusDesc(void *);
-void d2_DrawPersonCard(int, int, int, int, void *, int);
-int main_RunFrameLoop(void (*)(int, int *), unsigned int);
-void d2_DestroyForm(void *);
+void d2_BuildPersonStatusDesc(void*);
+void d2_DrawPersonCard(int, int, int, int, void*, int);
+int main_RunFrameLoop(void (*)(int, int*), unsigned int);
+void d2_DestroyForm(void*);
 
 typedef struct PersonCard {
-    int entity;
-    int unknown_04[3];
-    int x;
-    int y;
-    int unknown_18[6];
-    int active;
-    int unknown_34;
+	int entity;
+	int unknown_04[3];
+	int x;
+	int y;
+	int unknown_18[6];
+	int active;
+	int unknown_34;
 } PersonCard;
 
 /* ADDRESS: GOLDDE 0x00586cc0 */
 /* ADDRESS: GOLDTL 0x005a1e40 */
-void d2_RunStammtischDialog(int gebaeude, int *objekt)
+void d2_RunStammtischDialog(int gebaeude, int* objekt)
 {
-    int changed;
-    void *dlg;
-    int *src;
-    PersonCard sel[4];
-    PersonCard *p;
-    register int n;
-    register int *q;
-    int ent;
-    int i;
+	int changed;
+	void* dlg;
+	int* src;
+	PersonCard sel[4];
+	PersonCard* p;
+	register int n;
+	register int* q;
+	int ent;
+	int i;
 
-    memset(sel, 0, sizeof(sel));
-    dlg = d2_LoadForm(0, 0, g_6aa924);
-    d2_CenterDialogWindows(dlg);
-    d2_SetForm(dlg, 0);
-    d2_InitWindowBounds(g_772514);
-    d2_SetOverlayAnimation(0, 0);
-    src = objekt + 7;
-    do {
-        q = src;
-        n = 0;
-        changed = 0;
-        p = sel;
-        i = 4;
-        do {
-            ent = gm_LookupEntityRecordById(*q);
-            if (ent != p->entity)
-                changed = 1;
-            if (ent != 0) {
-                p->entity = ent;
-                n++;
-                p++;
-            }
-            q++;
-        } while (--i);
-        if (n < 4) {
-            p = &sel[n];
-            i = 4 - n;
-            do {
-                p->entity = 0;
-                p++;
-            } while (--i);
-        }
-        if (changed) {
-            d2_SetForm(dlg, 1);
-            d2_ClearWindowChildren(g_772514, 1);
-            io_AppendText(0x188c, gebaeude);
-            if (n == 0) {
-                io_AppendText(0x188e);
-            } else {
-                int width = *(int *)(g_77255c + 0xc) - *(short *)(g_772500 + 0x1ebd8) * 2;
-                int remainder_half;
-                changed = width / 3;
-                remainder_half = (width % 3) / 2;
-                for (i = 0; i < n; i++) {
-                    int col = i % 2;
-                    int x = (col + 1) * changed + (remainder_half + (*(short *)(g_772500 + 0x1ebd8) + 10) * col) - 10;
-                    sel[i].active = 1;
-                    sel[i].x = x;
-                    sel[i].y = (i / 2) * 130 + 100;
-                    d2_BuildPersonStatusDesc(&sel[i]);
-                    d2_DrawPersonCard(sel[i].x, sel[i].y, g_772514, 0x54, &sel[i], 1);
-                }
-            }
-            d2_SetForm(dlg, 2);
-            d2_ClearWindowChildren(g_772514, 1);
-            if (n == 4)
-                io_AppendText(0x1892);
-        }
-        if (g_14ce8e0)
-            g_774654 = 1;
-    } while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
-    d2_DestroyForm(dlg);
+	memset(sel, 0, sizeof(sel));
+	dlg = d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
+	d2_CenterDialogWindows(dlg);
+	d2_SetForm(dlg, 0);
+	d2_InitWindowBounds(d2_CurrentWindowId);
+	d2_SetOverlayAnimation(0, 0);
+	src = objekt + 7;
+	do {
+		q = src;
+		n = 0;
+		changed = 0;
+		p = sel;
+		i = 4;
+		do {
+			ent = gm_LookupEntityRecordById(*q);
+			if (ent != p->entity) {
+				changed = 1;
+			}
+			if (ent != 0) {
+				p->entity = ent;
+				n++;
+				p++;
+			}
+			q++;
+		} while (--i);
+		if (n < 4) {
+			p = &sel[n];
+			i = 4 - n;
+			do {
+				p->entity = 0;
+				p++;
+			} while (--i);
+		}
+		if (changed) {
+			d2_SetForm(dlg, 1);
+			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
+			io_AppendText(0x188c, gebaeude);
+			if (n == 0) {
+				io_AppendText(0x188e);
+			}
+			else {
+				int width = *(int*) (d2_CurrentWindow + 0xc) - *(short*) (d2_FileObjTable + 0x1ebd8) * 2;
+				int remainder_half;
+				changed = width / 3;
+				remainder_half = (width % 3) / 2;
+				for (i = 0; i < n; i++) {
+					int col = i % 2;
+					int x = (col + 1) * changed +
+							(remainder_half + (*(short*) (d2_FileObjTable + 0x1ebd8) + 10) * col) - 10;
+					sel[i].active = 1;
+					sel[i].x = x;
+					sel[i].y = (i / 2) * 130 + 100;
+					d2_BuildPersonStatusDesc(&sel[i]);
+					d2_DrawPersonCard(sel[i].x, sel[i].y, d2_CurrentWindowId, 0x54, &sel[i], 1);
+				}
+			}
+			d2_SetForm(dlg, 2);
+			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
+			if (n == 4) {
+				io_AppendText(0x1892);
+			}
+		}
+		if (io_RightButtonReleased) {
+			d2_DialogCloseRequested = 1;
+		}
+	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
+	d2_DestroyForm(dlg);
 }

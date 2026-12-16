@@ -1,94 +1,95 @@
-extern int* d2_CurrentWindow;
-extern int g_772514;
-extern int cut_EventLoopFlags;
-extern int g_100f1dc;
-extern int g_67d370;
-extern int g_774654;
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
-int amt_FindOfficeSlotByKey(char* key, void* out);
+extern int* d2_CurrentWindow;
+extern int cut_EventLoopFlags;
+
+int d2_RunCouncilVoteDialog(ENTITY_SLOT* voter, ENTITY_SLOT* first, char* second, int* out);
+int amt_FindOfficeSlotByKey(unsigned char key, void* out);
 int amt_GetRoleTemplate(int role, void* out);
 int amt_CollectOfficeCandidates(int key, int max, void* out);
 char* gm_LookupEntityRecordById(int id);
-int ai_SelectOfficeCandidate(char* officeKey, int referenceId, int* entityIds, void* out);
+int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* entityIds, int* out);
 int d2_LoadForm(int x, int y, char* name);
 void d2_CenterForm(int form, int flags);
 void d2_SetForm(int form, int flag);
 int io_AppendText(char* fmt, ...);
 int d2_GetWindowListItem(int form, int a, int b);
 int d2_AddWindowValueGauge(int x, int y, int len, int val, int max, int res, int flags, int id);
-int d2_UpdateProgressBar(int h, int total, int reset);
 int main_RunFrameLoop(void* callback, int flags);
 void d2_DestroyForm(int form);
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDE 0x004c8e70 */
-int cut_ShowSessionDialog(char* a0, unsigned short* a1, int* entityIds, int* a3)
+int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entityIds, int* out)
 {
-	char info[0x18];
-	char buf[24];
-	void* ents[4];
-	int handles[4];
-	int ret;
-	int n;
+	char officeSlot[0x18];
+	char roleTemplate[24];
+	void* candidates[4];
+	int candidateHandles[4];
+	int selectionOut;
+	int candidateCount;
+	int gauge;
 	int i;
-	int found;
-	int gui;
+	int foundCount;
+	int form;
 	int result;
 
-	*a3 = 0;
-	if (amt_FindOfficeSlotByKey(a0, info) == 0) {
+	*out = 0;
+	if (amt_FindOfficeSlotByKey(officeKey, officeSlot) == 0) {
 		return -1;
 	}
-	if (amt_GetRoleTemplate(*(int*) (info + 8) & 0xff, buf) == 0) {
+	if (amt_GetRoleTemplate(*(int*) (officeSlot + 8) & 0xff, roleTemplate) == 0) {
 		return -1;
 	}
-	n = amt_CollectOfficeCandidates(*(int*) (info + 8) & 0xff, 2, ents);
+	candidateCount = amt_CollectOfficeCandidates(*(int*) (officeSlot + 8) & 0xff, 2, candidates);
 	i = 0;
-	found = 0;
+	foundCount = 0;
 	for (; i < 4; i++) {
-		char* e;
+		char* candidate;
 
-		e = gm_LookupEntityRecordById(entityIds[i]);
-		if (e != 0) {
-			ents[found] = e;
-			found++;
+		candidate = gm_LookupEntityRecordById(entityIds[i]);
+		if (candidate != 0) {
+			candidates[foundCount] = candidate;
+			foundCount++;
 		}
 	}
-	if (found == 0) {
+	if (foundCount == 0) {
 		return -1;
 	}
-	result = ai_SelectOfficeCandidate(a0, (int) a1, entityIds, &ret);
-	gui = d2_LoadForm(0, 0, "cutscenes\\sitzungen");
-	d2_CenterForm(gui, 1);
-	d2_SetForm(gui, 0);
-	if (n < 2) {
-		io_AppendText((char*) 0x12dc, a1[0], a1[0], (*(int*) (info + 8) & 0xff) + 0x253);
+	result = ai_SelectOfficeCandidate(officeKey, referenceId, entityIds, &selectionOut);
+	form = d2_LoadForm(0, 0, "cutscenes\\sitzungen");
+	d2_CenterForm(form, 1);
+	d2_SetForm(form, 0);
+	if (candidateCount < 2) {
+		io_AppendText((char*) 0x12dc, referenceId[0], referenceId[0], (*(int*) (officeSlot + 8) & 0xff) + 0x253);
 	}
 	else {
-		io_AppendText((char*) 0x12dd, a1[0], a1[0], (*(int*) (info + 8) & 0xff) + 0x253);
+		io_AppendText((char*) 0x12dd, referenceId[0], referenceId[0], (*(int*) (officeSlot + 8) & 0xff) + 0x253);
 	}
-	for (i = 0; i < found; i++) {
-		handles[i] = d2_GetWindowListItem(gui, 0, io_AppendText("%ia[%1N3]$A", *(unsigned short*) ents[i]));
+	for (i = 0; i < foundCount; i++) {
+		candidateHandles[i] =
+			d2_GetWindowListItem(form, 0, io_AppendText("%ia[%1N3]$A", *(unsigned short*) candidates[i]));
 	}
-	for (i = found; i < 4; i++) {
-		handles[i] = -1;
+	for (i = foundCount; i < 4; i++) {
+		candidateHandles[i] = -1;
 	}
-	n = d2_AddWindowValueGauge((d2_CurrentWindow[3] - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, g_772514);
-	d2_UpdateProgressBar(n, 0x5dc, 1);
-	g_100f1dc = -1;
-	while (main_RunFrameLoop((void*) 0x4dc230, cut_EventLoopFlags) != 0) {
-		if (d2_UpdateProgressBar(n, 0, 0) == 0) {
-			g_774654 = 1;
+	gauge = d2_AddWindowValueGauge((d2_CurrentWindow[3] - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	d2_UpdateProgressBar(gauge, 0x5dc, 1);
+	d2_DialogButtonAction = -1;
+	while (main_RunFrameLoop((void*) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
+		if (d2_UpdateProgressBar(gauge, 0, 0) == 0) {
+			d2_DialogCloseRequested = 1;
 		}
-		else if (g_100f1dc != -1) {
-			for (i = 0; i < found; i++) {
-				if (g_67d370 == handles[i]) {
-					result = *(int*) ((char*) ents[i] + 4);
-					g_774654 = 1;
+		else if (d2_DialogButtonAction != -1) {
+			for (i = 0; i < foundCount; i++) {
+				if (d2_CurrentElementId == candidateHandles[i]) {
+					result = *(int*) ((char*) candidates[i] + 4);
+					d2_DialogCloseRequested = 1;
 					break;
 				}
 			}
 		}
 	}
-	d2_DestroyForm(gui);
+	d2_DestroyForm(form);
 	return result;
 }

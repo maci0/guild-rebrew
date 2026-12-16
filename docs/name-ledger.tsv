@@ -7616,3 +7616,27 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x0042ea10	d2_RunWorldHudLoop:tb_SetCallbackPaused.a1	tb_SetCallbackPaused.callback	inferred	high	GOLDDE.0x00427d00,GOLDTL.0x0042df30	Validated calls identify tb_SetCallbackPaused argument 1. Kept differing type views.
 2026-12-16	GOLDDE.0x00444db0	d3_LoadFastChunk:vfs_OpenFastChunk.a0	vfs_OpenFastChunk.asset_path	inferred	high	GOLDTL.0x0044f190	Validated calls identify vfs_OpenFastChunk argument 1. Kept differing type views.
 2026-12-16	GOLDTL.0x00472250	d2_ShowCharacterActionDebug:d2_GetWindowListItem	d2_GetWindowListItem(group,item,index)	inferred	high	GOLD.0x00475b70,GOLDDE.0x00465570	Both debug calls validate. The definition takes three integers. The third indexes the window child array.
+2026-12-16	GOLDTL.0x00772514	g_772514	d2_CurrentWindowId	inferred	high	GOLDDE.0x0071b834	Gauge, window and HUD calls use the current window ID.
+2026-12-16	GOLDTL.0x00774654	g_774654	d2_DialogCloseRequested	inferred	high	GOLDDE.0x0071d770,GOLD.0x006f22a0	Timeout, selection and right button release set the close flag.
+2026-12-16	GOLDTL.0x0100f1dc	g_100f1dc	d2_DialogButtonAction	inferred	high	GOLDDE.0x00fb66d4,GOLD.0x00f8a668	Dialog polling compares the action with -1.
+2026-12-16	GOLDTL.0x0067d370	g_67d370	d2_CurrentElementId	inferred	high	GOLDDE.0x00627b78,GOLD.0x005fe710	Input handling compares the selected element with control handles.
+2026-12-16	GOLDTL.0x00774970	g_774970	gm_LocalPlayerSlot	inferred	high	GOLDDE.0x0071da90,GOLD.0x006f25b8	The treasury and entity lookup share this unsigned slot.
+2026-12-16	GOLDTL.0x00773d75	g_773d75	gm_ActiveTownIndex	inferred	high	GOLDDE.0x0071d095,GOLD.0x006f1bc5	Text, amount conversion and credit transfer read the town byte.
+2026-12-16	GOLDTL.0x007f4ca4	g_7f4ca4	gm_EntityIdField	inferred	high	GOLDDE.0x0079cd44,GOLD.0x00770b84	The bribe reads the player ID at a 0x21c stride from the field view.
+2026-12-16	GOLDTL.0x014ce8e0	g_14ce8e0	io_RightButtonReleased	inferred	high	GOLDDE.0x014737e0,GOLD.0x014673a0	Both dialogs use the right button release to close.
+2026-12-16	GOLDTL.0x00772500	g_772500	d2_FileObjTable	inferred	high	GOLDDE.0x0071b820	Card widths read a short at table offset 0x1ebd8.
+2026-12-16	GOLDTL.0x0077255c	g_77255c	d2_CurrentWindow	inferred	high	GOLDDE.0x0071b87c	The card layout reads the window width at offset 12.
+2026-12-16	GOLDTL.0x006aa924	g_6aa924	locations\Wirtshaus\Stammtisch	inferred	high	GOLDDE.0x00654a9c	Both native form strings match through the terminator.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.a0	cut_ShowSessionDialog.officeKey	inferred	high	GOLDDE.0x004c8e70	Slot lookup and candidate selection use the key.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.a1	cut_ShowSessionDialog.referenceId	inferred	high	GOLDDE.0x004c8e70	Candidate selection reads the reference entity index.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.a3	cut_ShowSessionDialog.out	inferred	high	GOLDDE.0x004c8e70	The caller stores this cleared output at offset 0x98.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.e	cut_ShowSessionDialog.candidate	inferred	high	GOLDDE.0x004c8e70	The lookup resolves an entity from the candidate list.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.ents	cut_ShowSessionDialog.candidates	inferred	high	GOLDDE.0x004c8e70	The dialog compacts resolved candidates.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.handles	cut_ShowSessionDialog.candidateHandles	inferred	high	GOLDDE.0x004c8e70	Element IDs select candidates by list index.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.ret	cut_ShowSessionDialog.selectionOut	inferred	high	GOLDDE.0x004c8e70	The selection helper receives its address as its last argument.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.info	cut_ShowSessionDialog.officeSlot	inferred	high	GOLDDE.0x004c8e70	Slot lookup fills this record.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.buf	cut_ShowSessionDialog.roleTemplate	inferred	high	GOLDDE.0x004c8e70	The role template lookup fills this buffer.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.gui	cut_ShowSessionDialog.form	inferred	high	GOLDDE.0x004c8e70	The loaded form is centered and destroyed.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.found	cut_ShowSessionDialog.foundCount	inferred	high	GOLDDE.0x004c8e70	The count bounds the resolved candidate loop.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.n	cut_ShowSessionDialog.candidateCount,gauge	inferred	high	GOLDDE.0x004c8e70	Split the office candidate count from the progress gauge handle.
+2026-12-16	GOLDTL.0x004dc3a0	cut_ShowSessionDialog.0x4dc230	cut_ShowSessionDialog.d2_RunCouncilVoteDialog	inferred	high	GOLDDE.0x004c8e70	Both frame loop calls resolve to the edition-specific vote dialog.

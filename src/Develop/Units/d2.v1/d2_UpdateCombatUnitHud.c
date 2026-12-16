@@ -156,6 +156,8 @@ void d2_UpdateCombatUnitHud(void)
 	}
 }
 #else
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 typedef struct {
 	int icon;
 	int frame;
@@ -176,11 +178,7 @@ typedef struct {
 	unsigned char pad_03c[0x2b8];
 } D2_CONTROL_VIEW;
 
-extern int g_100f1dc;
-extern int g_67d370;
-extern int* d2_Controls;
 extern int cut_CombatSelectedUnitCount;
-extern int g_772514;
 extern GUI_ENTRY g_9b4840[6];
 extern int d2_WindowElementIdView[];
 extern char str_fmt_i[];
@@ -190,7 +188,6 @@ extern char str_empty[];
 void ResetDisplayCounters(void);
 void d2_SetSlotVisibility(int slot, int flag);
 void d2_AddDisplayCounter(int key, int amt);
-void d2_SetElementValue(int id, ...);
 float gm_GetEntityHealthRatio(char* ent);
 void io_FormatTextBuffer(char* output, char* format_selector, ...);
 void d2_SetLabelText(int i, const char* s);
@@ -213,10 +210,10 @@ void d2_UpdateCombatUnitHud(void)
 	unsigned short* item;
 	int i;
 
-	if (g_100f1dc != -1) {
+	if (d2_DialogButtonAction != -1) {
 		q = g_9b4840;
 		do {
-			if (q->win != -1 && g_67d370 == q->icon) {
+			if (q->win != -1 && d2_CurrentElementId == q->icon) {
 				if (((D2_CONTROL_VIEW*) d2_Controls)[q->icon].value_038 != 0) {
 					*(char*) ((int) q->unit + 0x188) = 1;
 				}
@@ -265,8 +262,8 @@ void d2_UpdateCombatUnitHud(void)
 						goto have_label;
 					}
 				relabel:
-					g_772514 = g_9b4840[i].win;
-					g_9b4840[i].name = d2_AddElementToWindow(0x54, 0xf, *r + 0xdf, g_772514);
+					d2_CurrentWindowId = g_9b4840[i].win;
+					g_9b4840[i].name = d2_AddElementToWindow(0x54, 0xf, *r + 0xdf, d2_CurrentWindowId);
 					d2_SetElementScale(g_9b4840[i].name, -2);
 				have_label:
 					if (g_9b4840[i].label != -1) {

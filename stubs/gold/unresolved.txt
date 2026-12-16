@@ -925,6 +925,7 @@ cm_CrimeGridCellToWorld.c.obj : error LNK2001: unresolved external symbol _tp_ch
 cm_ExChrGotoBuilding.c.obj : error LNK2001: unresolved external symbol _tp_ch_PathGrid
 ch_BackupGrid.c.obj : error LNK2001: unresolved external symbol _tp_ch_PathGrid
 ch_MarkGridDiamond.c.obj : error LNK2001: unresolved external symbol _tp_ch_PathGrid
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
 ls_SaveNetworkGame.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
 ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
 d3_SnapCameraToEntity.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
@@ -1143,6 +1144,7 @@ cm_DispatchCartTransfer.c.obj : error LNK2001: unresolved external symbol _gm_Lo
 cm_ExBlockCharacter.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
 cm_ExSendCutCommand51.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
 cm_ExUpdateCutsceneEntitySlot.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveTownIndex
 ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_ActiveTownIndex
 gm_LoadCityMap.c.obj : error LNK2001: unresolved external symbol _gm_ActiveTownIndex
 d2_LoadCityMapImage.c.obj : error LNK2001: unresolved external symbol _gm_ActiveTownIndex
@@ -1768,6 +1770,7 @@ cm_ExSendCutCommand51.c.obj : error LNK2001: unresolved external symbol _cut_Par
 cm_ExUpdateCutsceneEntitySlot.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
 cm_ExSendCutInfo.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
 cut_AreAllPlayersDone.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
 d2_ShowNewCartDialog.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
 d2_ShowWirtshausDiceStep.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
 d2_ShowCombatEndCutscene.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
@@ -3302,6 +3305,7 @@ GOLD.he_RunCaptiveReleaseOffer.c.obj : error LNK2001: unresolved external symbol
 he_FreeAction.c.obj : error LNK2001: unresolved external symbol _d2_CloseActionPopup
 he_HandleDeathPactPrompt.c.obj : error LNK2001: unresolved external symbol _d2_CloseActionPopup
 he_RunDuellIntro.c.obj : error LNK2001: unresolved external symbol _d2_CloseActionPopup
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _d2_DialogButtonAction
 d2_duell_prompts.c.obj : error LNK2001: unresolved external symbol _d2_DialogButtonAction
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_DialogButtonAction
 gm_HandleErpressung.c.obj : error LNK2001: unresolved external symbol _d2_DialogButtonAction
@@ -3625,7 +3629,6 @@ ai_RunChangeProfession.c.obj : error LNK2001: unresolved external symbol _amt_Ex
 RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_773da8
 RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_773d75
 gm_DamageRandomBuilding.c.obj : error LNK2001: unresolved external symbol _g_773d75
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_773d75
 RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_7f4c0c
 RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_7f4c08
 RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_7f4c04
@@ -3853,6 +3856,7 @@ ShowPersonTooltip.c.obj : error LNK2001: unresolved external symbol _d2_ResetUiI
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _d2_ResetUiInputAndBounds
 gm_RunGebaeudeVisit.c.obj : error LNK2001: unresolved external symbol _d2_ResetUiInputAndBounds
 d2_ChooseWappen.c.obj : error LNK2001: unresolved external symbol _d2_ResetUiInputAndBounds
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 d3_EndCameraAndUiMode.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 d3_SelectTavernCardTableCity.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 d2_duell_prompts.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
@@ -4063,6 +4067,7 @@ ShowPersonTooltip.c.obj : error LNK2001: unresolved external symbol _d2_DialogCl
 amt_HandleOfficeSupport.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 cut_PromptProzessChoice.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 cut_RunCombatStartDialog.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _io_RightButtonReleased
 gm_HandleVerhoerMode2.c.obj : error LNK2001: unresolved external symbol _io_RightButtonReleased
 d3_SelectTavernCardTableCity.c.obj : error LNK2001: unresolved external symbol _io_RightButtonReleased
 d2_UpdateSelectedControl.c.obj : error LNK2001: unresolved external symbol _io_RightButtonReleased
@@ -5576,6 +5581,7 @@ amt_AssignSpecialOffices.c.obj : error LNK2001: unresolved external symbol _g_5e
 amt_AssignSpecialOffices.c.obj : error LNK2001: unresolved external symbol _g_6f0720
 amt_CalcTotalOfficeSalaries.c.obj : error LNK2001: unresolved external symbol _amt_OfficePayLawMultipliers
 amt_ProcessPrivilegeIncome.c.obj : error LNK2001: unresolved external symbol _amt_OfficePayLawMultipliers
+d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _d2_CurrentElementId
 gm_HandleVerhoerMode2.c.obj : error LNK2001: unresolved external symbol _d2_CurrentElementId
 d2_UpdateSelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_CurrentElementId
 d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_CurrentElementId
@@ -11872,12 +11878,6 @@ d2_RunRaeuberInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_14
 d2_RunSchmiedeInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_14ad0e8
 d2_RunSteinbruchInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_14ad0e8
 d2_RunHolzfaellerInteriorHud.c.obj : error LNK2001: unresolved external symbol _g_14ad288
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_7f4ca4
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_67d370
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_100f1dc
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_774654
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_14ce8e0
-d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_774970
 d2_RunKerkermeisterBribeDialog.c.obj : error LNK2001: unresolved external symbol _g_14ab9f4
 d2_RunKerkermeisterMenu.c.obj : error LNK2001: unresolved external symbol _g_14ab9e0
 d2_RunKircheAltarMenu.c.obj : error LNK2001: unresolved external symbol _str_contact_ABLASS

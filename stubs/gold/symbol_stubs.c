@@ -1032,7 +1032,6 @@ float g_100d0f4 = 0;
 int g_100d10c = 0;
 int g_100e724 = 0;
 int g_100e764 = 0;
-int g_100f1dc = 0;
 char g_1016198[1] = {0};
 char g_10161b4[1] = {0};
 int g_102cbc4[8] = {0};
@@ -1361,7 +1360,6 @@ int g_14b5ed8[1] = {0};
 char g_14b5f00[1] = {0};
 char* g_14b5f04 = 0;
 float g_14ce890[3] = {0};
-int g_14ce8e0 = 0;
 char g_5c0d90[1] = {0};
 float g_5eb780 = 0;
 float g_5eb788 = 0;
@@ -1526,7 +1524,6 @@ int g_6653bc = 0;
 int g_677508 = 0;
 char g_67ac98[1] = {0};
 char g_67b04c[1] = {0};
-int g_67d370 = 0;
 char g_68de84[1] = {0};
 int g_68ff80[29] = {0};
 int g_6995bc[1] = {0};
@@ -1646,8 +1643,6 @@ char g_773d75 = 0;
 int g_773d7c = 0;
 int g_773d8c = 0;
 int g_773da8 = 0;
-int g_774654 = 0;
-unsigned short g_774970 = 0;
 char g_774e80[1] = {0};
 int g_7763a4 = 0;
 int g_7763a8 = 0;
@@ -1685,7 +1680,6 @@ int g_7f4c08 = 0;
 int g_7f4c0a = 0;
 short g_7f4c0c = 0;
 char g_7f4ca2[1] = {0};
-int g_7f4ca4 = 0;
 char g_7f4cf4[1] = {0};
 char g_7f4e06[1] = {0};
 void* g_7f4e1c[1] = {0};
@@ -4375,7 +4369,7 @@ void __cdecl d2_CreateRightAlignedText(char* a, int b, int c, int d, int e)
 {
 }
 
-int __cdecl d2_CreateWindow(int x, int y, int w, int h, int a5)
+int __cdecl d2_CreateWindow(int x, int y, int w, int h, int flags)
 {
 	return 0;
 }
@@ -4500,7 +4494,7 @@ void __cdecl d2_PopulateSaveSlotList(int a, int b, void* c, void* d, char* e, in
 {
 }
 
-void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, void* r)
+void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, void* r)
 {
 	return (void*) 0;
 }

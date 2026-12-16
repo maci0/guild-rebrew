@@ -8,7 +8,6 @@ GOLD 0x0045d870 Inherited at 3f5c02b58: d3_AddSkyLayer stores STUB and measures 
 GOLD 0x0045f640 Inherited at 3f5c02b58: d3_ShutdownSurfaceCache stores STUB and measures STUB size 124 on both trees
 GOLD 0x00479cf0 Inherited at 3f5c02b58: shp_BuildLightTable stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 GOLD 0x004c9280 Inherited at 3f5c02b58: cm_ExAllocCutscene stores STUB and measures STUB size 190 on both trees
-GOLD 0x004cf9c0 Inherited at 3f5c02b58: d2_UpdateCombatUnitHud stores STUB and measures STUB size 586 on both trees
 GOLD 0x005519d0 Inherited at 3f5c02b58: gm_SimulatePoliticians stores STUB and measures STUB size 1001 on both trees
 GOLD 0x00564780 Inherited at 3f5c02b58: he_RunFireEvent stores STUB and measures STUB size 896 on both trees
 GOLD 0x00564c50 Inherited at 3f5c02b58: he_RunHausbrand stores STUB and measures STUB size 2304 on both trees
