@@ -515,14 +515,14 @@ after:
 				if ((int) *(unsigned char*) (*(int*) ((char*) p2 + 0x14) + i * *p2 + j) != plantable_kind) {
 					continue;
 				}
-				if (plt_CheckZoneAvailability(n, j, i, ((PLANT_INFO_VIEW*) plant_info)->f_42.u8) == 0) {
+				if (plt_CheckZoneAvailability(n, j, i, ((PLANT_INFO_VIEW*) plant_info)->footprint_width.u8) == 0) {
 					continue;
 				}
 				cm_SendChainRecordLookup(
 					*(int*) (meister->home_building.p + 1),
 					j,
 					i,
-					((PLANT_INFO_VIEW*) plant_info)->f_0,
+					((PLANT_INFO_VIEW*) plant_info)->id,
 					0,
 					-1
 				);

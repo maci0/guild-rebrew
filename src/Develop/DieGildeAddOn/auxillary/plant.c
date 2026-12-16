@@ -13,11 +13,11 @@
  * reference shows (four zero bytes at 0x1002d874). */
 /* SIZE 0x46 */
 typedef struct {
-	unsigned short id;  /* +0x00 */
-	char name[0x40];    /* +0x02 */
-	unsigned char f42;  /* +0x42 */
-	unsigned char f43;  /* +0x43 */
-	unsigned short f44; /* +0x44 */
+	unsigned short id;                  /* +0x00 */
+	char name[0x40];                    /* +0x02 */
+	unsigned char footprint_width;      /* +0x42 */
+	unsigned char growth_stage_divisor; /* +0x43 */
+	unsigned short f44;                 /* +0x44 */
 } PLANT_INFO;
 
 PLANT_INFO plt_PlantInfo[4] = {
@@ -122,24 +122,24 @@ int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 {
 	int i;
 	char* rec;
-	int center;
+	int half_width;
 	i = 0;
 	rec = base + 8;
 	while (i < 64) {
 		if (*(rec + 5) == (char) 0xff) {
 			goto next;
 		}
-		center = (signed char) *(rec + 4) / 2;
-		if (map_x < (int) (unsigned char) *rec - center) {
+		half_width = (signed char) *(rec + 4) / 2;
+		if (map_x < (int) (unsigned char) *rec - half_width) {
 			goto next;
 		}
-		if (map_x > (int) (unsigned char) *rec + center) {
+		if (map_x > (int) (unsigned char) *rec + half_width) {
 			goto next;
 		}
-		if (map_y < (int) (unsigned char) *(rec + 1) - center) {
+		if (map_y < (int) (unsigned char) *(rec + 1) - half_width) {
 			goto next;
 		}
-		if (map_y <= (int) (unsigned char) *(rec + 1) + center) {
+		if (map_y <= (int) (unsigned char) *(rec + 1) + half_width) {
 			return (int) (base + i * 24);
 		}
 	next:
@@ -158,7 +158,7 @@ int plt_FindCoveringPlant(char* base, int map_x, int map_y)
 /* ADDRESS: GOLDTL 0x004bccf0 */
 /* ADDRESS: GOLDDE 0x004aab70 */
 /* ADDRESS: SERVERDE 0x10013ab0 */
-int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int map_y, int zone_type)
+int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int map_y, int footprint_width)
 {
 	int i;
 	int j;
@@ -181,9 +181,13 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int m
 	if (found_free == 0) {
 		return 0;
 	}
-	for (j = 0; j < zone_type; j++) {
-		for (i = 0; i < zone_type; i++) {
-			if (plt_FindCoveringPlant((char*) zone_table, map_x + i - zone_type / 2, map_y + j - zone_type / 2)) {
+	for (j = 0; j < footprint_width; j++) {
+		for (i = 0; i < footprint_width; i++) {
+			if (plt_FindCoveringPlant(
+					(char*) zone_table,
+					map_x + i - footprint_width / 2,
+					map_y + j - footprint_width / 2
+				)) {
 				return 0;
 			}
 		}
@@ -197,7 +201,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int map_x, unsigned int m
 
 /* ADDRESS: SERVER 0x100150a0 */
 /* ADDRESS: SERVERDE 0x10013b60 */
-int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int zone_type, int extra)
+int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int plant_id, int extra)
 {
 	char* map;
 	char* rec;
@@ -205,7 +209,7 @@ int plt_SetPlantMap(int zone_table, unsigned int map_x, unsigned int map_y, int 
 	int i;
 	unsigned char marker;
 
-	map = (char*) plt_FindPlantInfo(zone_type);
+	map = (char*) plt_FindPlantInfo(plant_id);
 	if (zone_table == 0) {
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c",
@@ -262,12 +266,12 @@ store_new:
 	plt_NextDynamicMapEntryId++;
 apply:
 	rec = (char*) zone_table + i * 24;
-	*(short*) (rec + 0xa) = (short) zone_type;
+	*(short*) (rec + 0xa) = (short) plant_id;
 	if (extra != 0) {
 		goto set_xy;
 	}
 	*(int*) (rec + 0x10) = -1;
-	if (zone_type != 0) {
+	if (plant_id != 0) {
 		*(char*) (rec + 0xd) = 1;
 	}
 	else {

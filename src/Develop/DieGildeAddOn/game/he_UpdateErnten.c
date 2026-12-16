@@ -102,7 +102,8 @@ void he_UpdateErnten(char* harvest_action)
 										3,
 										spname,
 										harvest_plant->f_14,
-										(int) harvest_plant->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8
+										(int) harvest_plant->f_d.c /
+											(int) ((PLANT_INFO_VIEW*) plantInfo)->growth_stage_divisor.u8
 									);
 									script->f_c94 = (int) worker_script_target;
 									*(int*) (worker_script_target + 0x28) = script->f_100;
@@ -163,7 +164,8 @@ void he_UpdateErnten(char* harvest_action)
 										3,
 										spname,
 										harvest_plant->f_14,
-										(int) harvest_plant->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8
+										(int) harvest_plant->f_d.c /
+											(int) ((PLANT_INFO_VIEW*) plantInfo)->growth_stage_divisor.u8
 									);
 									script->f_c94 = (int) worker_script_target;
 									*(int*) (worker_script_target + 0x28) = script->f_100;
@@ -207,14 +209,16 @@ void he_UpdateErnten(char* harvest_action)
 						for (;;) {
 							if (*p != -1 && *(int*) (p - 0xd) != ((HE_ACTION_RECORD*) harvest_action)->f_b8 &&
 								*p >= harvest_plant->f_d.c && harvest_plant->f_a.s16 == *(short*) (p - 3)) {
-								if (harvest_plant->f_8.u8 <
-										(unsigned char) p[-5] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 &&
+								if (harvest_plant->f_8.u8 < (unsigned char) p[-5] + 2 +
+																((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 &&
 									(int) harvest_plant->f_8.u8 >
-										((unsigned char) p[-5] - ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 - 2) &&
-									harvest_plant->f_9.u8 <
-										(unsigned char) p[-4] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 &&
+										((unsigned char) p[-5] - ((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 -
+										 2) &&
+									harvest_plant->f_9.u8 < (unsigned char) p[-4] + 2 +
+																((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 &&
 									(int) harvest_plant->f_9.u8 >
-										((unsigned char) p[-4] - ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 - 2)) {
+										((unsigned char) p[-4] - ((PLANT_INFO_VIEW*) plantInfo)->footprint_width.u8 -
+										 2)) {
 									rec2 = plant_map + k * 0x18;
 									if (rec2 != 0) {
 										int id;

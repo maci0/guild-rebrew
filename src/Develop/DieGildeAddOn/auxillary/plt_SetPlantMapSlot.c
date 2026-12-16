@@ -1,15 +1,14 @@
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#include "Develop/DieGildeAddOn/game/plant_info.h"
 #include "Develop/Units/d3/d3_object.h"
 
-#include "Develop/DieGildeAddOn/game/plant_info.h"
-
 typedef struct PLANT_SLOT {
-	int counter;
+	int slot_id;
 	char pad4[4];
-	unsigned char a;
-	unsigned char b;
+	unsigned char map_x;
+	unsigned char map_y;
 	unsigned short id;
-	unsigned char d;
+	unsigned char footprint_width;
 	char state;
 	char pad_e[2];
 	int owner;
@@ -18,75 +17,77 @@ typedef struct PLANT_SLOT {
 
 /* ADDRESS: GOLDTL 0x004bcda0 */
 /* ADDRESS: GOLDDE 0x004aac20 */
-char* plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, int id, unsigned int mode)
+char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
 {
 	PLANT_SLOT* table;
 	PLANT_SLOT* slot;
-	char* info; char* cursor;
+	char* info;
+	char* cursor;
 	int i;
 
 	info = plt_FindPlantInfo(id);
 	table = tab;
 	i = 0;
 	if (table != 0) {
-	for (slot = table; i < 0x40; i++, slot++) {
-		if ((unsigned int) slot->a != a2) {
-			continue;
-		}
-		if ((unsigned int) slot->b != a3) {
-			continue;
-		}
-		if (slot->state == (char) 0xff) {
-			continue;
-		}
-		goto selected;
-	}
-	{
-		i = 0;
-		cursor = (char*) table + 13;
-		do {
-			if (*cursor == (char) 0xff) {
-				break;
+		for (slot = table; i < 0x40; i++, slot++) {
+			if ((unsigned int) slot->map_x != map_x) {
+				continue;
 			}
-			i++;
-			cursor += sizeof(PLANT_SLOT);
-			if (i >= 0x40) {
-				return 0;
+			if ((unsigned int) slot->map_y != map_y) {
+				continue;
 			}
-		} while (i < 0x40);
-		table[i].counter = plt_NextPlantSlotId;
-		plt_NextPlantSlotId += 1;
-
-	}
-selected:
-	slot = &table[i];
-	slot->id = id;
-	if (mode == 0) {
-		slot->owner = -1;
-		if (id != 0) {
-			slot->state = 1;
-		} else {
-			slot->state = 0xff;
+			if (slot->state == (char) 0xff) {
+				continue;
+			}
+			goto selected;
+		}
+		{
+			i = 0;
+			cursor = (char*) table + 13;
+			do {
+				if (*cursor == (char) 0xff) {
+					break;
+				}
+				i++;
+				cursor += sizeof(PLANT_SLOT);
+				if (i >= 0x40) {
+					return 0;
+				}
+			} while (i < 0x40);
+			table[i].slot_id = plt_NextPlantSlotId;
+			plt_NextPlantSlotId += 1;
+		}
+	selected:
+		slot = &table[i];
+		slot->id = id;
+		if (mode == 0) {
+			slot->owner = -1;
+			if (id != 0) {
+				slot->state = 1;
+			}
+			else {
+				slot->state = 0xff;
+				if (slot->object != 0) {
+					d3_DestroyObject(slot->object);
+					slot->object = 0;
+				}
+			}
+		}
+		else {
 			if (slot->object != 0) {
 				d3_DestroyObject(slot->object);
 				slot->object = 0;
 			}
+			init_SetPflanzenMap((char*) slot, mode);
 		}
-	} else {
-		if (slot->object != 0) {
-			d3_DestroyObject(slot->object);
-			slot->object = 0;
+		slot->map_x = map_x;
+		slot->map_y = map_y;
+		if (info != 0) {
+			slot->footprint_width = ((PLANT_INFO_VIEW*) info)->footprint_width.u8;
+			return (char*) slot;
 		}
-		init_SetPflanzenMap(slot, mode);
-	}
-	slot->a = a2;
-	slot->b = a3;
-	if (info != 0) {
-		slot->d = ((PLANT_INFO_VIEW*) info)->f_42.u8;
-		return (char*) slot;
-	}
-	slot->d = 0;
-	i = (int) slot;
+		slot->footprint_width = 0;
+		i = (int) slot;
 	}
 	return (char*) i;
 }

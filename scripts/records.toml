@@ -2443,6 +2443,12 @@ tables = ["plt_PlantInfo"]
 header = "src/Develop/DieGildeAddOn/auxillary/plant.c"
 struct = "PLANT_INFO"
 
+[records.plant_info.field_names]
+"0x0" = "id"
+"0x42" = "footprint_width"
+"0x43" = "growth_stage_divisor"
+"0x44" = "growth_limit"
+
 [records.preset_character]
 struct_name = "PRESET_CHARACTER_VIEW"
 header = "src/Develop/DieGildeAddOn/game/preset_character.h"

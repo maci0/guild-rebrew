@@ -5,18 +5,18 @@
 #pragma pack(push, 1)
 /* SIZE 0x46 */
 typedef struct PLANT_INFO_VIEW {
-    unsigned short f_0; /* +0x000 */
-    unsigned char pad_2[0x40]; /* +0x002 */
-    union { /* +0x042 */
-        char c;
-        unsigned char u8;
-    } f_42;
-    union { /* +0x043 */
-        char c;
-        unsigned char u8;
-    } f_43;
-    unsigned char f_44; /* +0x044 */
-    unsigned char pad_45[0x1]; /* +0x045 */
+	unsigned short id;         /* +0x000 */
+	unsigned char pad_2[0x40]; /* +0x002 */
+	union {                    /* +0x042 */
+		char c;
+		unsigned char u8;
+	} footprint_width;
+	union { /* +0x043 */
+		char c;
+		unsigned char u8;
+	} growth_stage_divisor;
+	unsigned char growth_limit; /* +0x044 */
+	unsigned char pad_45[0x1];  /* +0x045 */
 } PLANT_INFO_VIEW;
 #pragma pack(pop)
 

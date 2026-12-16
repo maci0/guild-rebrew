@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-typedef struct
-{
+typedef struct {
 	char pad0[0xa];
 	unsigned short id;
 	char padc;
@@ -10,7 +9,6 @@ typedef struct
 } plt_UpdatePlantStages_Entry;
 /* SIZE 0x18 */
 
-
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 void d3_ShowPflanzenMapEntries(plt_UpdatePlantStages_Entry* tab);
 
@@ -18,10 +16,10 @@ void d3_ShowPflanzenMapEntries(plt_UpdatePlantStages_Entry* tab);
 /* ADDRESS: GOLDDE 0x004aad30 */
 void plt_UpdatePlantStages(plt_UpdatePlantStages_Entry* tab)
 {
-	unsigned char* r;
+	unsigned char* plant_info;
 	int i;
 	int id;
-	char c;
+	char growth;
 
 	for (i = 0; i < 64; i++) {
 		if (tab[i].state != -1) {
@@ -30,12 +28,14 @@ void plt_UpdatePlantStages(plt_UpdatePlantStages_Entry* tab)
 				tab[i].obj = 0;
 			}
 			id = tab[i].id;
-			r = (unsigned char*) plt_FindPlantInfo(id);
-			if (r == 0)
-				r = (unsigned char*) plt_FindPlantInfo(id);
-			c = tab[i].state;
-			if (c < r[0x44])
-				tab[i].state = c + 1;
+			plant_info = (unsigned char*) plt_FindPlantInfo(id);
+			if (plant_info == 0) {
+				plant_info = (unsigned char*) plt_FindPlantInfo(id);
+			}
+			growth = tab[i].state;
+			if (growth < plant_info[0x44]) {
+				tab[i].state = growth + 1;
+			}
 		}
 	}
 	d3_ShowPflanzenMapEntries(tab);
