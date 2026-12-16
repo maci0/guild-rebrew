@@ -8281,3 +8281,26 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLD.0x005d81d0	d2_ShowSchneidereiPlauschDialog.d2_GetFormWindow	d2_ShowSchneidereiPlauschDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5d8262 call 0x475fe0 with the form and window index.
 2026-12-17	GOLD.0x005d81d0	d2_ShowSchneidereiPlauschDialog.dlg	d2_ShowSchneidereiPlauschDialog.form_id	inferred	high		d2_LoadForm returns this handle for d2_DestroyForm.
 2026-12-17	GOLD.0x00589940	d2_RunGebHotkeysDialog.d2_GetFormWindow	d2_RunGebHotkeysDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5899c1 call 0x475fe0 with the form and window index.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.0x14a79c0	d2_RunRoomUpgradeDialog.UPGRADE_TYPE_NAMES	inferred	high	GOLDDE.0x005a4e80	Both clients read the first four bytes of an eight-byte row for text 0x17d3. d3_DrawBuildingUpgradeLabel uses the same bases.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.0x14ab260	d2_RunRoomUpgradeDialog.ROOM_LIMIT_MESSAGE	inferred	high	GOLDDE.0x005a4e80	The modal box uses this slot when queued and existing rooms reach capacity.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.0x14ab264	d2_RunRoomUpgradeDialog.ROOM_IN_PROGRESS_LABEL	inferred	high	GOLDDE.0x005a4e80	The active action sets this label and updates the adjacent progress control.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.0x14ab268	d2_RunRoomUpgradeDialog.ROOM_INSTALLED_LABEL	inferred	high	GOLDDE.0x005a4e80	An entity query finds the room before disabling its button and updating this label.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.coord_y	d2_RunRoomUpgradeDialog.down_button_id	inferred	high	GOLDDE.0x005a4e80	Scrollbar output 6 receives the button for resource 4.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.coord_x	d2_RunRoomUpgradeDialog.up_button_id	inferred	high	GOLDDE.0x005a4e80	Scrollbar output 7 receives the button for resource 3.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.child	d2_RunRoomUpgradeDialog.count_label_id	inferred	high	GOLDDE.0x005a4e80	Scrollbar output 8 receives the count label. Its font is set to 0x56.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.han	d2_RunRoomUpgradeDialog.form_id	inferred	high	GOLDDE.0x005a4e80	d2_LoadForm returns the form used through d2_DestroyForm.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.nslots	d2_RunRoomUpgradeDialog.room_count	inferred	high	GOLDDE.0x005a4e80	Counts room candidates in the 32 three-word rows.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.slots	d2_RunRoomUpgradeDialog.room_slots	inferred	high	GOLDDE.0x005a4e80	Each row holds type, button ID and label ID.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.sel	d2_RunRoomUpgradeDialog.room_index	inferred	high	GOLDDE.0x005a4e80	Indexes three-word candidate rows.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.handle	d2_RunRoomUpgradeDialog.room_button_id	inferred	high	GOLDDE.0x005a4e80	The second row word indexes the button in d2_Controls.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.removed	d2_RunRoomUpgradeDialog.duration_minutes	inferred	high	GOLDDE.0x005a4e80	Elapsed minutes from action start to end form the progress denominator.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.val	d2_RunRoomUpgradeDialog.room_price	inferred	high	GOLDDE.0x005a4e80	The difficulty-scaled credit price is checked and transferred.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.owner	d2_RunRoomUpgradeDialog.building_id	inferred	high	GOLDDE.0x005a4e80	The packed building ID at +1 selects actions and is sent at message offset 0x58.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.total	d2_RunRoomUpgradeDialog.active_upgrade_count	inferred	high	GOLDDE.0x005a4e80	Counts type 0x1f actions against room capacity.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.others	d2_RunRoomUpgradeDialog.installed_room_count	inferred	high	GOLDDE.0x005a4e80	Counts room entities against the same capacity.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.id	d2_RunRoomUpgradeDialog.room_type	inferred	high	GOLDDE.0x005a4e80	The masked type indexes the definition and price tables.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.ep	d2_RunRoomUpgradeDialog.slot_cursor	inferred	high	GOLDDE.0x005a4e80	Walks the three-word room slots during initialization and click handling.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.price.scale	d2_RunRoomUpgradeDialog.price_multiplier	inferred	high	GOLDDE.0x005a4e80	Difficulty times 0.25 plus 0.5 scales the credit price.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.cnt	d2_RunRoomUpgradeDialog.row_y	inferred	high	GOLDDE.0x005a4e80	The button and label share a vertical origin advancing by 0x3c per room.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.progress.cnt	d2_RunRoomUpgradeDialog.elapsed_minutes	inferred	high	GOLDDE.0x005a4e80	The progress numerator counts minutes from the action start until now.
+2026-12-17	GOLDTL.0x005c2a40	d2_RunRoomUpgradeDialog.progress.scale	d2_RunRoomUpgradeDialog.duration	inferred	high	GOLDDE.0x005a4e80	The progress denominator is the floating-point action duration.

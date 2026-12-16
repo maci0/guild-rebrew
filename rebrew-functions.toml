@@ -692510,29 +692510,29 @@ updated_by = "verify"
 updated_at = "2026-12-13T04:22:23+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 94.238683
+similarity = 97.325102
 
 ["GOLDTL.0x005c2a40".verification]
-source_hash = "09be0d314632580151e4faa535e59655b6ec518abda58788225c1adeed97c982"
+source_hash = "eb05fd7e67777699992b41f703fe68cfc7124be24c17b96e36e9b9ec09e34352"
 reference_hash = "a11102ead04fcb96580d8ada63dcf842a2b6681090efbcb7bc19d3e6b62ab2e9"
 reference_size = "1683"
-headers_hash = "836e8d2f0f89f6a0ade4333d8d8b024b4fffbcdd3a602728ce6865e190b2720a"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "bd794d444e3a13256a46788ae23f021da9cf50690ca99221ec39809170e9553d"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c2a40"
 context_hash = ""
 defines = "(none)"
-input_hash = "06f5b6ee2feeee7ef4dea84a228bcdc9478d7f3a125a9febd3f7864b6662cc12"
-aligned_pairs = 458
+input_hash = "bb2f583851b34935f82aeee99a78456443ff6cd2baa40bb14ab4406ee66095a6"
+aligned_pairs = 473
 target_instructions = 486
 candidate_instructions = 486
-hunks = 28
-similarity = 94.238683
-writer = "verify"
+hunks = 16
+similarity = 97.325102
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:23+00:00"
+writer = "test"
+measured_at = "2026-12-16T16:22:18+00:00"
 
 [["GOLDTL.0x005c2a40".status_history]]
 old_status = "STUB"
@@ -982387,32 +982387,31 @@ kind = "FUNCTION"
 symbol = "_d2_RunRoomUpgradeDialog"
 size = 1683
 status = "NEAR_MATCHING"
-similarity = 94.238683
+similarity = 97.325102
 updated_by = "verify"
 updated_at = "2026-12-13T04:22:32+00:00"
 
 ["GOLDDE.0x005a4e80".verification]
-source_hash = "09be0d314632580151e4faa535e59655b6ec518abda58788225c1adeed97c982"
+source_hash = "eb05fd7e67777699992b41f703fe68cfc7124be24c17b96e36e9b9ec09e34352"
 reference_hash = "da856c8bdb45ed16a8aced20408fe80e26e4888ba0550027bd16c0246eb7cee6"
 reference_size = "1683"
-headers_hash = "836e8d2f0f89f6a0ade4333d8d8b024b4fffbcdd3a602728ce6865e190b2720a"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "bd794d444e3a13256a46788ae23f021da9cf50690ca99221ec39809170e9553d"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5a4e80"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "4612fed040fbe7a1e83c9b8ab924c1f8267039cd7ff07fdd7e113a3a269e2378"
-aligned_pairs = 458
+input_hash = "523569e08b8add7518322aa03a40f04d1ea05d549bb192dcaec30a57394aced8"
+aligned_pairs = 473
 target_instructions = 486
 candidate_instructions = 486
-hunks = 28
-similarity = 94.238683
-writer = "verify"
+hunks = 16
+similarity = 97.325102
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:32+00:00"
-
+writer = "test"
+measured_at = "2026-12-16T16:22:42+00:00"
 
 [["GOLDDE.0x005a4e80".status_history]]
 old_status = "SIZE_MISMATCH"
