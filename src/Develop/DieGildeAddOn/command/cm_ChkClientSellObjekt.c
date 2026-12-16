@@ -18,7 +18,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	int target_building;
 	int resolved_owner_id;
 	int item_or_target_slot;
-	int source_inventory_head;
+	int* source_inventory_head_ptr;
 	unsigned short target_object_type;
 	char* owner_object;
 
@@ -34,15 +34,15 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			return 1;
 		}
 		if (source_building != 0) {
-			source_inventory_head = ((BUILDING_RECORD*) source_building)->object_list_head.s32;
+			source_inventory_head_ptr = &((BUILDING_RECORD*) source_building)->object_list_head.s32;
 		}
 		else if (owner_object != 0) {
-			source_inventory_head = (int) ((OBJECT_INSTANCE*) owner_object)->children;
+			source_inventory_head_ptr = &((OBJECT_INSTANCE*) owner_object)->children;
 		}
 		else {
-			source_inventory_head = ((ENTITY_SLOT*) owner_slot)->linked_list_head;
+			source_inventory_head_ptr = &((ENTITY_SLOT*) owner_slot)->linked_list_head;
 		}
-		item_or_target_slot = gm_QueryEntities(source_inventory_head, 1, 0, request->item_id);
+		item_or_target_slot = gm_QueryEntities(*source_inventory_head_ptr, 1, 0, request->item_id);
 		if (item_or_target_slot == 0) {
 			return 1;
 		}
