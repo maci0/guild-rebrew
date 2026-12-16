@@ -698964,33 +698964,32 @@ file = "src/Develop/Units/d2.v1/d2_RunAlchemistryWorkshopDialog.c"
 symbol = "_d2_RunAlchemistryWorkshopDialog"
 name = "d2_RunAlchemistryWorkshopDialog"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-08T15:10:02+00:00"
-status = "NEAR_MATCHING"
-blocker = "6 bytes differ: prev/stamp stack slots swapped ([esp+0x60]/0x68 native vs 0x5c/0x6c candidate) and ModRM reg-field order in two indexed stores at offset 0x699/0x6a3 ([ecx+eax] native vs [eax+ecx]); decl/assign swaps and pointer-arith rewrites measured, none fix slots without regressing other targets"
-similarity = 95.51478
+updated_by = "test"
+updated_at = "2026-12-16T12:56:41+00:00"
+status = "RELOC"
+similarity = 96.126401
 
 ["GOLDTL.0x00585910".verification]
-source_hash = "065e560a8cca9603bec785a34f47b0269069f1c52bb380d1af4a260b8f617376"
+source_hash = "e7e431d931a3b9e4fed77f81039874f28bc805f26fa9ba9b694d5ea26e943724"
 reference_hash = "8a8a121bd036c0ce247c7b04d415a997a627a83ec6bfee890fb98cbee392a914"
 reference_size = "3288"
-headers_hash = "69fcd3c16614a78cc0edbaf39f5fe258202607ea81a4b188c5fbe14d22c9fe9e"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4d3b5c5d7d9de757789f7f669f86cc4fde469819910ae9ff98bc63e69b4c0ff7"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x585910"
 context_hash = ""
 defines = "(none)"
-input_hash = "7704d651afe32819223ddfaa68ba4308b4be01701e99732eb7345bcd3824f957"
-aligned_pairs = 937
+input_hash = "a9cd628f630920763729d8a45df839fd27d2cfdce0ee3b989416753fcbe05418"
+aligned_pairs = 943
 target_instructions = 981
 candidate_instructions = 981
-hunks = 45
-similarity = 95.51478
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:28+00:00"
+hunks = 39
+similarity = 96.126401
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:56:41+00:00"
 
 [["GOLDTL.0x00585910".status_history]]
 old_status = "STUB"
@@ -699026,6 +699025,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-08T14:50:00.125618+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00585910".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:56:41.686155+00:00"
 updated_by = "test"
 ["GOLDTL.0x0052ea30"]
 size = 3289
@@ -1051542,32 +1051547,32 @@ name = "d2_RunAlchemistryWorkshopDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunAlchemistryWorkshopDialog"
 size = 3288
-status = "NEAR_MATCHING"
-similarity = 95.51478
+status = "RELOC"
+similarity = 96.126401
 updated_by = "test"
-updated_at = "2026-12-08T14:50:19+00:00"
+updated_at = "2026-12-16T12:57:06+00:00"
 
 ["GOLDDE.0x0056b5d0".verification]
-source_hash = "065e560a8cca9603bec785a34f47b0269069f1c52bb380d1af4a260b8f617376"
+source_hash = "e7e431d931a3b9e4fed77f81039874f28bc805f26fa9ba9b694d5ea26e943724"
 reference_hash = "74db0f2459f69f68d02d96e3d539dceb0f0ac325454be73cee8e2f948a18fba4"
 reference_size = "3288"
-headers_hash = "69fcd3c16614a78cc0edbaf39f5fe258202607ea81a4b188c5fbe14d22c9fe9e"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4d3b5c5d7d9de757789f7f669f86cc4fde469819910ae9ff98bc63e69b4c0ff7"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x56b5d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "eff868de7bd68b0be0bb8e08f9be7362aff269052a286cf8c329d059cf4ac899"
-aligned_pairs = 937
+input_hash = "50dea06e49582d7883aa2187ef3686c5b39b39f24e1631e48f384e0f5cc8d4cc"
+aligned_pairs = 943
 target_instructions = 981
 candidate_instructions = 981
-hunks = 45
-similarity = 95.51478
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:40+00:00"
+hunks = 39
+similarity = 96.126401
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:57:06+00:00"
 
 [["GOLDDE.0x0056b5d0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -1051591,6 +1051596,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-08T14:50:19.440290+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x0056b5d0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:57:06.256023+00:00"
 updated_by = "test"
 ["GOLDDE.0x0056a570"]
 file = "src/Develop/Units/d2.v1/d2_RunAlchemyDialog.c"
