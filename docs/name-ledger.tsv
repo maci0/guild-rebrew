@@ -7815,3 +7815,15 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.n	d2_ShowLagerInventoryDebug.slots_remaining	inferred	high	-	Counts down from 85 for each town.
 2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.id	d2_ShowLagerInventoryDebug.object_id	inferred	high	-	Indexes lpObjektePROT and supplies the item price lookup.
 2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.win	d2_ShowLagerInventoryDebug.window	inferred	high	-	Window record passed to d2_UpdateWindowDrag.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f20	PARTICLE_EMITTER.expiredCount	inferred	high	GOLDDE.0x00448510	Increments as particles expire and controls the completion test against the spawn limit.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f40	PARTICLE_EMITTER.radiusSpanReciprocal	inferred	high	GOLDDE.0x00448510	Reciprocal of the absolute difference between radius endpoints.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f68	PARTICLE_EMITTER.startRadius	inferred	high	GOLDDE.0x00448510	Initial position scales the sampled direction by this radius.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f6c	PARTICLE_EMITTER.endRadius	inferred	high	GOLDDE.0x00448510	Second spawn radius endpoint. Its order relative to the first sets the velocity sign.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f74	PARTICLE_EMITTER.radialSpeedVector[0]	inferred	high	GOLDDE.0x00448510	First component of the vector whose magnitude sets radial speed.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f78	PARTICLE_EMITTER.radialSpeedVector[1]	inferred	high	GOLDDE.0x00448510	Second component of the vector whose magnitude sets radial speed.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.f7c	PARTICLE_EMITTER.radialSpeedVector[2]	inferred	high	GOLDDE.0x00448510	Third component of the vector whose magnitude sets radial speed.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.fe4	PARTICLE_EMITTER.basePointSize	inferred	high	GOLDDE.0x00448510	Added to the sinusoidal point size at spawn and on each update.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.d4	PARTICLE_EMITTER.animationAndSpawnFlags	inferred	high	GOLDDE.0x00448510	Low five bits divide age for animation. High bits select spawn behavior.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.d5	PARTICLE_EMITTER.completionAndSpawnFlags	inferred	high	GOLDDE.0x00448510	Bit zero gates completion. Bit one allows spawning and is cleared after the update.
+2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.sub	PARTICLE_EMITTER.textureInfo	inferred	high	GOLDDE.0x00448510	Frame count comes from the referenced EMITTER_TEXTURE_INFO.
+2026-12-16	GOLDTL.0x00452c60	EMITTER_TEXTURE_INFO.n	EMITTER_TEXTURE_INFO.frameCount	inferred	high	GOLDDE.0x00448510	Positive texture count bounds the initial and subsequent animation frames by modulo.

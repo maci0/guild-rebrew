@@ -40,13 +40,13 @@ typedef struct EMITTER_PARTICLE {
 
 typedef struct PARTICLE_EMITTER {
 	char pad00[0x20];
-	int f20;
+	int expiredCount;
 	int lastUpdateTick;
 	EMITTER_PARTICLE* particles;
 	char pad2c[0x0c];
 	float fadeInReciprocal;
 	float fadeOutReciprocal;
-	float f40;
+	float radiusSpanReciprocal;
 	char pad44[4];
 	float positionAmplitudeX;
 	float positionAmplitudeY;
@@ -56,12 +56,10 @@ typedef struct PARTICLE_EMITTER {
 	float positionPhaseRateY;
 	float positionPhaseRateZ;
 	float sizePhaseRate;
-	float f68;
-	float f6c;
+	float startRadius;
+	float endRadius;
 	char pad70[4];
-	float f74;
-	float f78;
-	float f7c;
+	float radialSpeedVector[3];
 	float baseVelocityX;
 	float baseVelocityY;
 	float baseVelocityZ;
@@ -86,18 +84,18 @@ typedef struct PARTICLE_EMITTER {
 	char baseGreen;
 	char baseRed;
 	char colorRandomMask;
-	char d4;
-	char d5;
+	char animationAndSpawnFlags;
+	char completionAndSpawnFlags;
 	char padD6[2];
 	int count;
-	void* sub;
+	void* textureInfo;
 	char padE0[4];
-	float fe4;
+	float basePointSize;
 } PARTICLE_EMITTER;
 
 typedef struct EMITTER_TEXTURE_INFO {
 	char pad00[0x5c];
-	unsigned char n;
+	unsigned char frameCount;
 } EMITTER_TEXTURE_INFO;
 
 #pragma data_seg(".text")
@@ -126,6 +124,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 {
 	EMITTER_PARTICLE* particle;
 	int spawned_count;
+	char active_flags;
 	int frame_count;
 	int slot_index;
 	int spawn_limit;
@@ -142,18 +141,23 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 	if (emitter->lastUpdateTick == tick) {
 		return 1;
 	}
-	direction_length = sqrt(emitter->f74 * emitter->f74 + emitter->f78 * emitter->f78 + emitter->f7c * emitter->f7c);
+	direction_length = sqrt(
+		emitter->radialSpeedVector[0] * emitter->radialSpeedVector[0] +
+		emitter->radialSpeedVector[1] * emitter->radialSpeedVector[1] +
+		emitter->radialSpeedVector[2] * emitter->radialSpeedVector[2]
+	);
 	radial_speed = direction_length;
-	if (emitter->f68 > emitter->f6c) {
+	if (emitter->startRadius > emitter->endRadius) {
 		radial_speed = -radial_speed;
 	}
-	spawn_limit = (emitter->d4 & 0x80) ? (int) (emitter->count * emitter->particleCapacityFraction) : emitter->count;
-	if (emitter->sub != 0 && ((EMITTER_TEXTURE_INFO*) emitter->sub)->n > 0) {
-		frame_count = ((EMITTER_TEXTURE_INFO*) emitter->sub)->n;
+	spawn_limit = (emitter->animationAndSpawnFlags & 0x80) ? (int) (emitter->count * emitter->particleCapacityFraction)
+														   : emitter->count;
+	if (emitter->textureInfo != 0 && ((EMITTER_TEXTURE_INFO*) emitter->textureInfo)->frameCount > 0) {
+		frame_count = ((EMITTER_TEXTURE_INFO*) emitter->textureInfo)->frameCount;
 	}
 	emitter->fadeInReciprocal = 1.0f / emitter->fadeInEndAge;
 	emitter->fadeOutReciprocal = 1.0f / (emitter->lifetimeEndAge - emitter->fadeOutStartAge);
-	emitter->f40 = 1.0f / (float) fabs(emitter->f6c - emitter->f68);
+	emitter->radiusSpanReciprocal = 1.0f / (float) fabs(emitter->endRadius - emitter->startRadius);
 	particle = emitter->particles;
 	spawned_count = 0;
 	for (slot_index = 0; slot_index < emitter->count; slot_index++, particle++) {
@@ -161,7 +165,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			if (spawned_count >= spawn_limit) {
 				continue;
 			}
-			if ((emitter->d4 & 0x80) && !(emitter->d5 & 2)) {
+			if ((emitter->animationAndSpawnFlags & 0x80) && !(emitter->completionAndSpawnFlags & 2)) {
 				continue;
 			}
 			spawned_count++;
@@ -180,17 +184,17 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			scratch_vector[1] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA - 0.5f;
 			scratch_vector[2] = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA - 0.5f;
 			d3_NormalizeVector(scratch_vector);
-			if (!(emitter->d4 & 0x60)) {
+			if (!(emitter->animationAndSpawnFlags & 0x60)) {
 				particle->birthTick = tick;
-				particle->positionX = scratch_vector[0] * (emitter->f68 * 1.0f);
-				particle->positionY = scratch_vector[1] * (emitter->f68 * 1.0f);
-				particle->positionZ = scratch_vector[2] * (emitter->f68 * 1.0f);
+				particle->positionX = scratch_vector[0] * (emitter->startRadius * 1.0f);
+				particle->positionY = scratch_vector[1] * (emitter->startRadius * 1.0f);
+				particle->positionZ = scratch_vector[2] * (emitter->startRadius * 1.0f);
 			}
 			else {
 				r = (float) rand() * *(float*) RANDOM_UNIT_SCALE_VA;
 				particle->birthTick = (int) ((double) tick - emitter->lifetimeEndAge * r);
-				min_spawn_radius = GOLDTL_MIN(emitter->f68, emitter->f6c);
-				max_spawn_radius = GOLDTL_MAX(emitter->f68, emitter->f6c);
+				min_spawn_radius = GOLDTL_MIN(emitter->startRadius, emitter->endRadius);
+				max_spawn_radius = GOLDTL_MAX(emitter->startRadius, emitter->endRadius);
 				r = min_spawn_radius + (max_spawn_radius - min_spawn_radius) * r;
 				particle->positionX = scratch_vector[0] * r;
 				particle->positionY = scratch_vector[1] * r;
@@ -212,11 +216,14 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			scratch_vector[1] = sin(particle->positionPhaseY);
 			scratch_vector[2] = sin(particle->positionPhaseZ);
 			scratch_vector[3] = sin(particle->sizePhase);
+			/* The native update stores the point size before the active flag. */
+			active_flags = *(volatile char*) &particle->flags | 1;
 			particle->renderPositionX = scratch_vector[0] * emitter->positionAmplitudeX + particle->positionX;
 			particle->renderPositionY = scratch_vector[1] * emitter->positionAmplitudeY + particle->positionY;
 			particle->renderPositionZ = scratch_vector[2] * emitter->positionAmplitudeZ + particle->positionZ;
-			particle->pointSize = scratch_vector[3] * emitter->sizeAmplitude + emitter->fe4;
-			particle->flags = particle->flags | 1;
+			*(volatile float*) &particle->pointSize =
+				scratch_vector[3] * emitter->sizeAmplitude + emitter->basePointSize;
+			*(volatile char*) &particle->flags = active_flags;
 		}
 		else {
 			unsigned int tick_delta;
@@ -229,19 +236,19 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			}
 			age = (tick - particle->birthTick);
 			particle->lastUpdateTick = tick;
-			if (emitter->d4 & 0x1f) {
-				particle->animationFrame = ((age / (emitter->d4 & 0x1f)) % frame_count);
+			if (emitter->animationAndSpawnFlags & 0x1f) {
+				particle->animationFrame = ((age / (emitter->animationAndSpawnFlags & 0x1f)) % frame_count);
 			}
 			particle->positionPhaseX += elapsed_ticks * emitter->positionPhaseRateX;
 			particle->positionPhaseY += elapsed_ticks * emitter->positionPhaseRateY;
 			particle->positionPhaseZ += elapsed_ticks * emitter->positionPhaseRateZ;
 			particle->sizePhase += elapsed_ticks * emitter->sizePhaseRate;
-			particle->positionPhaseX = fmod(particle->positionPhaseX, 6.283185307179586);
-			particle->positionPhaseY = fmod(particle->positionPhaseY, 6.283185307179586);
-			particle->positionPhaseZ = fmod(particle->positionPhaseZ, 6.283185307179586);
-			particle->sizePhase = fmod(particle->sizePhase, 6.283185307179586);
+			particle->positionPhaseX = fmod(particle->positionPhaseX, 6.2831854820251465);
+			particle->positionPhaseY = fmod(particle->positionPhaseY, 6.2831854820251465);
+			particle->positionPhaseZ = fmod(particle->positionPhaseZ, 6.2831854820251465);
+			particle->sizePhase = fmod(particle->sizePhase, 6.2831854820251465);
 			particle->opacityPhase =
-				fmod(particle->opacityPhase + elapsed_ticks * emitter->opacityPhaseRate, 6.283185307179586);
+				fmod(particle->opacityPhase + elapsed_ticks * emitter->opacityPhaseRate, 6.2831854820251465);
 			particle->velocityX += elapsed_ticks * emitter->accelerationX;
 			particle->velocityY += elapsed_ticks * emitter->accelerationY;
 			particle->velocityZ += elapsed_ticks * emitter->accelerationZ;
@@ -258,7 +265,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			particle->renderPositionX = scratch_vector[0] * emitter->positionAmplitudeX + particle->positionX;
 			particle->renderPositionY = scratch_vector[1] * emitter->positionAmplitudeY + particle->positionY;
 			particle->renderPositionZ = scratch_vector[2] * emitter->positionAmplitudeZ + particle->positionZ;
-			particle->pointSize = scratch_vector[3] * emitter->sizeAmplitude + emitter->fe4;
+			particle->pointSize = scratch_vector[3] * emitter->sizeAmplitude + emitter->basePointSize;
 			particle->opacity = (float) sin(particle->opacityPhase) * emitter->opacityAmplitude + emitter->baseOpacity;
 			if ((emitter->positionLimitZ < flt_0_0 && particle->renderPositionZ < emitter->positionLimitZ) ||
 				(emitter->positionLimitZ > flt_0_0 && particle->renderPositionZ > emitter->positionLimitZ)) {
@@ -285,18 +292,18 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			}
 			else {
 				particle->flags = particle->flags & 0xfe;
-				emitter->f20++;
+				emitter->expiredCount++;
 			}
 		}
 	}
-	if (emitter->d4 & 0x20) {
-		emitter->d4 = emitter->d4 & 0xdf;
+	if (emitter->animationAndSpawnFlags & 0x20) {
+		emitter->animationAndSpawnFlags = emitter->animationAndSpawnFlags & 0xdf;
 	}
-	if (emitter->d5 & 2) {
-		emitter->d5 = emitter->d5 & 0xfd;
+	if (emitter->completionAndSpawnFlags & 2) {
+		emitter->completionAndSpawnFlags = emitter->completionAndSpawnFlags & 0xfd;
 	}
 	emitter->lastUpdateTick = tick;
-	return ((emitter->d5 & 1) && emitter->f20 >= spawn_limit) ? 0 : 1;
+	return ((emitter->completionAndSpawnFlags & 1) && emitter->expiredCount >= spawn_limit) ? 0 : 1;
 }
 
 /* Emitter update, drift variant: spawn random-angle particles aimed along a
