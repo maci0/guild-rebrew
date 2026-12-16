@@ -88,7 +88,7 @@ void d2_ClearPaintbox(void)
 }
 
 /* ADDRESS: GOLD 0x00476750 */
-void d2_ClearPaintboxRect(int a, int b, int c, int d)
+void d2_ClearPaintboxRect(int x, int y, int width, int height)
 {
 	char* window;
 	int paintbox;
@@ -103,7 +103,7 @@ void d2_ClearPaintboxRect(int a, int b, int c, int d)
 		ReportClientMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	d2_ClearSurfaceClippedRect(a, b, c, d, paintbox);
+	d2_ClearSurfaceClippedRect(x, y, width, height, (char*) paintbox);
 }
 
 #else
@@ -127,7 +127,7 @@ void d2_ClearPaintbox(void)
 
 /* ADDRESS: GOLDTL 0x00472ea0 */
 /* ADDRESS: GOLDDE 0x00466060 */
-void d2_ClearPaintboxRect(int a, int b, int c, int d)
+void d2_ClearPaintboxRect(int x, int y, int width, int height)
 {
 	Win* w;
 
@@ -140,7 +140,7 @@ void d2_ClearPaintboxRect(int a, int b, int c, int d)
 		ReportClientMessage(s_67d818);
 		return;
 	}
-	d2_ClearSurfaceRect(a, b, c, d, w->surface);
+	d2_ClearSurfaceRect(x, y, width, height, w->surface);
 }
 
 /* ADDRESS: GOLDTL 0x00472f10 */

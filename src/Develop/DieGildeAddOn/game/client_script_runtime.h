@@ -27,7 +27,7 @@ int CallUserFunctionExtended(int** pp, int** pp2, int** pp3);
 char* RunScriptInt2(int* a, int* b, int* c);
 int ecmd_GetSubObjectHandle(int* parent, char** name);
 int ecmd_ReplaceObject(char** a, int* v);
-char* ecmd_RunScriptInt(int* a, int* b);
+char* ecmd_RunScriptInt(int* script_name, int* argument);
 int evt_ExecuteStatements(char* g);
 int evt_TrySkipIfFalseBlock(void);
 

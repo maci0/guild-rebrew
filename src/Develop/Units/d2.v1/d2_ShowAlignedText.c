@@ -16,7 +16,7 @@ extern char* d2_Controls;
 
 void d2_SetCurrentFont(int font);
 void d2_RenderWrappedText(int x, int y, int w, int h, int zero, int text, int flags);
-void d2_ClearPaintboxRect(int a, int b, int c, int d);
+void d2_ClearPaintboxRect(int x, int y, int width, int height);
 int d2_ShowTxt(int x, int y, char* text, int window);
 void d2_AssignElementFont(int elem, int font);
 

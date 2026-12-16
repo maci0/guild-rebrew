@@ -102,7 +102,7 @@ void cm_RequestUpdateStraftatState(int actorId, int targetId, int actionId, int 
 void cm_RequestUseGate(int actorId, int buildingId, int value);
 void cm_RequestWalkOnPath(int entity_id, int cell_x, int cell_y, int target_id);
 void cm_ResetCommandQueue(void);
-int cm_ResolveSpecialEntityId(int a1, int value);
+int cm_ResolveSpecialEntityId(int unused_packet, int value);
 int cm_RunApsSparen(void);
 int cm_RunDummyBeruf(void);
 int cm_RunDummyUnversehrtheit(void);

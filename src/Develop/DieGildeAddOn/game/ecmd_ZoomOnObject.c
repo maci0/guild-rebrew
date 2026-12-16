@@ -14,11 +14,12 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 
 /* ADDRESS: GOLDTL 0x0040f910 */
 /* ADDRESS: GOLDDE 0x0040e710 */
-int ecmd_ZoomOnObject(int* a0, int* a1)
+int ecmd_ZoomOnObject(int* duration, int* object_name)
 {
 	int handle;
 
-	if (*(int*) ((int) &d3_CameraAnimating + ZOOM_TASK) != 0 && *(int*) (*(int*) ((int) &d3_CameraAnimating + ZOOM_TASK) + 0x44) == (int) ecmd_ZoomOnObject) {
+	if (*(int*) ((int) &d3_CameraAnimating + ZOOM_TASK) != 0 &&
+		*(int*) (*(int*) ((int) &d3_CameraAnimating + ZOOM_TASK) + 0x44) == (int) ecmd_ZoomOnObject) {
 		if (*(int*) &d3_CameraAnimating != 0 || *(int*) ((int) &d3_CameraAnimating + 0x4) != 0) {
 			*(int*) (*(int*) ((int) &d3_CameraAnimating + ZOOM_SCRIPT) + 0xc60) = (int) ecmd_ZoomOnObject;
 			return 0;
@@ -28,9 +29,9 @@ int ecmd_ZoomOnObject(int* a0, int* a1)
 	if (*(int*) (*(int*) ((int) &d3_CameraAnimating + ZOOM_SCRIPT) + 0xc84) == 1) {
 		*(int*) (*(int*) ((int) &d3_CameraAnimating + ZOOM_SCRIPT) + 0xc60) = (int) ecmd_ZoomOnObject;
 	}
-	handle = d3_FindSceneObject(0, 0x160, 0, *a1);
+	handle = d3_FindSceneObject(0, 0x160, 0, *object_name);
 	if (handle != 0) {
-		d3_AnimateCameraToNode(handle, *a0 / 17);
+		d3_AnimateCameraToNode(handle, *duration / 17);
 	}
 	return 1;
 }

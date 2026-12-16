@@ -1038,7 +1038,7 @@ int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request);
 int gm_UseSkillModifier82Stats3And5(char* e, char* request);
 int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target);
 extern char gm_WeaponSpecs[];
-int gs_AddBeweis(int a, int b);
+int gs_AddBeweis(int evidence_key, int owner);
 int gs_AllocEvidenceSlot(int owner, int key);
 int gs_ClearStraftatenByIds(int target, int count, int* ids);
 int gs_CollectStraftatenByState(int state, int* out);

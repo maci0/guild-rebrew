@@ -1,31 +1,38 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_method_result.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 /* ADDRESS: GOLDDE 0x0048d180 */
-int ai_StartDunkleEcke(int a1, unsigned short* e, int a3, AM_METHOD_RESULT* o1, AM_METHOD_RESULT* o2)
+int ai_StartDunkleEcke(
+	int action,
+	unsigned short* actor,
+	int busy,
+	AM_METHOD_RESULT* firstResult,
+	AM_METHOD_RESULT* secondResult
+)
 {
-	AM_METHOD_RESULT b1;
-	AM_METHOD_RESULT b2;
-	int r;
+	AM_METHOD_RESULT candidateFirst;
+	AM_METHOD_RESULT candidateSecond;
+	int statLevel;
 
-	r = gm_CheckStatLevel(*e, 4);
-	if ((a1 == 0x32 || a1 == 0x25 || a1 == 0) && a3 == 0) {
-		memset(&b1, 0, sizeof(b1));
-		memset(&b2, 0, sizeof(b2));
-		if (r != 0 && gm_GetOppositeStatIndex(r) > 2) {
-			if (o1->type == 4 && o2->type == 1) {
+	statLevel = gm_CheckStatLevel(*actor, 4);
+	if ((action == 0x32 || action == 0x25 || action == 0) && busy == 0) {
+		memset(&candidateFirst, 0, sizeof(candidateFirst));
+		memset(&candidateSecond, 0, sizeof(candidateSecond));
+		if (statLevel != 0 && gm_GetOppositeStatIndex(statLevel) > 2) {
+			if (firstResult->type == 4 && secondResult->type == 1) {
 				return 0x32;
 			}
-			if (ai_FindDunkleEckeTarget(e, &b1, &b2) != 0) {
-				*o1 = b1;
-				*o2 = b2;
+			if (ai_FindDunkleEckeTarget(actor, &candidateFirst, &candidateSecond) != 0) {
+				*firstResult = candidateFirst;
+				*secondResult = candidateSecond;
 				return 0x32;
 			}
 		}
-		if (ai_FindDunkleEckeStraftat(e, &b1, &b2) != 0) {
-			*o1 = b1;
-			*o2 = b2;
+		if (ai_FindDunkleEckeStraftat(actor, &candidateFirst, &candidateSecond) != 0) {
+			*firstResult = candidateFirst;
+			*secondResult = candidateSecond;
 			return 0x32;
 		}
 	}

@@ -9,7 +9,7 @@
 /* ADDRESS: GOLD 0x004c4450 */
 /* ADDRESS: GOLDTL 0x004c4dc0 */
 /* ADDRESS: GOLDDE 0x004b27d0 */
-int cm_ResolveSpecialEntityId(int a1, int value)
+int cm_ResolveSpecialEntityId(int unused_packet, int value)
 {
 	if (value == -2) {
 		return cm_LastEntityId;
