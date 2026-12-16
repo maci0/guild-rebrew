@@ -27,7 +27,7 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
-int d2_GetFormWindow(int, int);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int main_RunFrameLoop(void*, int);
@@ -74,7 +74,7 @@ int d2_RunLoadNetworkGameDialog(void)
 		0x214,
 		0x168,
 		d2_CurrentWindowId,
-		d2_GetFormWindow(h, 1),
+		D2_GET_FORM_WINDOW(h, 1),
 		0x82,
 		&down_button_id,
 		&up_button_id,

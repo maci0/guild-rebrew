@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_window_scrollbar.h"
+
 #include <stdio.h>
 
 /* SIZE 0x210 */
@@ -20,7 +22,6 @@ typedef struct {
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
 
-
 /* SIZE 0x2f4 */
 #if !defined(REBREW_GOLD)
 typedef struct {
@@ -33,8 +34,8 @@ typedef struct {
 } Ctl;
 #endif
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
@@ -62,8 +63,7 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
-int d2_GetFormWindow(int, int);
-void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 void d2_SetElementEnabled(int, int);
 int main_RunFrameLoop(void*, int);
@@ -94,10 +94,8 @@ extern Blob g_766320;
 #define ls_SavePreviewPixels ((unsigned short*) 0x766320)
 void d2_FreeWindowSlot(int);
 void d2_ApplyElementEnabled(int, int);
-int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
-#define d2_CreateWindowScrollbar d2_AddSpinControl
 #else
 #define SAVE_MENU_COPY_PREVIEW(src) ((*(Blob*) ls_SavePreviewPixels) = *(src))
 #define SAVE_MENU_WINDOW_STATE(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x224])
@@ -112,12 +110,12 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 int d2_RunSaveGameDialog(Blob* src)
 {
 	int i;
-	int dlg;
-	int sel;
+	int form_id;
+	int slot_list_window;
 	int wait;
-	int b;
-	int a;
-	int c;
+	int up_button_id;
+	int down_button_id;
+	int count_label_id;
 	int st;
 	char tmp[0x104];
 	char buf[0x104];
@@ -127,25 +125,34 @@ int d2_RunSaveGameDialog(Blob* src)
 	int h;
 
 	wait = main_LoopFlags;
-	dlg = d2_LoadForm(0, 0, s_6acfdc);
-	d2_PositionFormWindows(dlg, 1);
-	d2_CenterForm(dlg, 2);
-	d2_SetForm(dlg, 0);
+	form_id = d2_LoadForm(0, 0, s_6acfdc);
+	d2_PositionFormWindows(form_id, 1);
+	d2_CenterForm(form_id, 2);
+	d2_SetForm(form_id, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
 	io_AppendText((char*) (0x1c58));
 	d2_SetForm(0, 0);
-	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x82, &a, &b, &c);
-	d2_PopulateSaveSlotList(dlg, 1, slots, recs, s_6acfcc, 0);
+	D2_WINDOW_SCROLLBAR(
+		0x214,
+		0x168,
+		d2_CurrentWindowId,
+		D2_GET_FORM_WINDOW(form_id, 1),
+		0x82,
+		&down_button_id,
+		&up_button_id,
+		&count_label_id
+	);
+	d2_PopulateSaveSlotList(form_id, 1, slots, recs, s_6acfcc, 0);
 	d2_SetElementEnabled(slots[0].h, 0);
 	d2_SetElementEnabled(slots[1].h, 0);
-	sel = d2_GetFormWindow(dlg, 1);
+	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
 	while (main_RunFrameLoop((void*) d2_RunSaveGameDialog, wait) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_LeftButtonPressed != 0 && SAVE_MENU_WINDOW_STATE(sel) == 0) {
+		if (io_LeftButtonPressed != 0 && SAVE_MENU_WINDOW_STATE(slot_list_window) == 0) {
 			for (i = 2; i < 16; i++) {
 				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].f8) {
 					if (d2_HoveredWindow == -1) {
@@ -161,11 +168,15 @@ int d2_RunSaveGameDialog(Blob* src)
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(SAVE_MENU_CONTROL_X(slots[i].h), SAVE_MENU_CONTROL_Y(slots[i].h), slots[i].rec.text)) {
+				if (!d2_EditSlotTextInput(
+						SAVE_MENU_CONTROL_X(slots[i].h),
+						SAVE_MENU_CONTROL_Y(slots[i].h),
+						slots[i].rec.text
+					)) {
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
-				if (!flag || d2_ConfirmTextIdMessageBox(g_14ac64c, 0x101)) {
+				if (!flag || d2_ConfirmTextIdMessageBox((int) g_14ac64c, 0x101)) {
 					sprintf(buf, s_6ad004, i);
 					SAVE_MENU_COPY_PREVIEW(src);
 					ls_SaveSlotIndex = i;
@@ -178,6 +189,6 @@ int d2_RunSaveGameDialog(Blob* src)
 			}
 		}
 	}
-	d2_DestroyForm(dlg);
+	d2_DestroyForm(form_id);
 	return 0;
 }

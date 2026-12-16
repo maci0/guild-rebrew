@@ -8259,3 +8259,25 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLD.0x005839c0	d2_RenderCandidateStatCards.j	d2_RenderCandidateStatCards.stat_index	inferred	high	GOLDTL.0x0058bfd0,GOLDDE.0x00571c90	The group supplies 0x44-byte records. Each accepted row uses three words, name and role text, and five stat bars. The scroll position is restored after rendering.
 2026-12-17	GOLD.0x005839c0	d2_RenderCandidateStatCards.buf	d2_RenderCandidateStatCards.display_text	inferred	high	GOLDTL.0x0058bfd0,GOLDDE.0x00571c90	The group supplies 0x44-byte records. Each accepted row uses three words, name and role text, and five stat bars. The scroll position is restored after rendering.
 2026-12-17	GOLD.0x005839c0	d2_RenderCandidateStatCards.buf2	d2_RenderCandidateStatCards.role_text	inferred	high	GOLDTL.0x0058bfd0,GOLDDE.0x00571c90	The group supplies 0x44-byte records. Each accepted row uses three words, name and role text, and five stat bars. The scroll position is restored after rendering.
+2026-12-17	GOLD.0x005bc820	d2_CreateGebaeudeListPanel.d2_GetFormWindow	d2_CreateGebaeudeListPanel.d2_GetWindowChildByIndex	inferred	high		Gold 0x5bc8b5 call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x00475fe0	d2_GetWindowChildByIndex.a	d2_GetWindowChildByIndex.form_id	inferred	high		The first argument selects the form with stride 0x2ac.
+2026-12-17	GOLD.0x00475fe0	d2_GetWindowChildByIndex.b	d2_GetWindowChildByIndex.window_index	inferred	high		The second argument indexes the window array after a bounds check at form offset 0x184.
+2026-12-17	GOLD.0x005bcb10	d2_InitMeisterListeDialog.d2_GetFormWindow	d2_InitMeisterListeDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5bcb86 call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x005bcdc0	d2_OpenPlayerStats.d2_GetFormWindow	d2_OpenPlayerStats.d2_GetWindowChildByIndex	inferred	high		Gold 0x5bcfff, 0x5bd009 call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x005bcdc0	d2_OpenPlayerStats.v4	d2_OpenPlayerStats.meister_list_form	inferred	high		d2_RunMeisterListeDialog returns the form used to scroll windows 3 and 2.
+2026-12-17	GOLD.0x005d4400	d2_RunLoadNetworkGameDialog.d2_GetFormWindow	d2_RunLoadNetworkGameDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5d4494 call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x005d4720	d2_RunSaveGameDialog.d2_GetFormWindow	d2_RunSaveGameDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5d47ad, 0x5d480f call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x005d4720	d2_RunSaveGameDialog.a	d2_RunSaveGameDialog.down_button_id	inferred	high		Scrollbar output 6 receives the control ID for button resource 4.
+2026-12-17	GOLD.0x005d4720	d2_RunSaveGameDialog.b	d2_RunSaveGameDialog.up_button_id	inferred	high		Scrollbar output 7 receives the control ID for button resource 3.
+2026-12-17	GOLD.0x005d4720	d2_RunSaveGameDialog.c	d2_RunSaveGameDialog.count_label_id	inferred	high		Scrollbar output 8 receives the control ID for the count label.
+2026-12-17	GOLD.0x005d4720	d2_RunSaveGameDialog.sel	d2_RunSaveGameDialog.slot_list_window	inferred	high		Window 1 holds the save slot list and supplies the click state.
+2026-12-17	GOLD.0x005d4720	d2_RunSaveGameDialog.dlg	d2_RunSaveGameDialog.form_id	inferred	high		d2_LoadForm returns this handle for d2_DestroyForm.
+2026-12-17	GOLD.0x005d4a70	d2_ShowNetworkLoadGame.d2_GetFormWindow	d2_ShowNetworkLoadGame.d2_GetWindowChildByIndex	inferred	high		Gold 0x5d4afd, 0x5d4b50 call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x005d4a70	d2_ShowNetworkLoadGame.a	d2_ShowNetworkLoadGame.down_button_id	inferred	high		Scrollbar output 6 receives the control ID for button resource 4.
+2026-12-17	GOLD.0x005d4a70	d2_ShowNetworkLoadGame.b	d2_ShowNetworkLoadGame.up_button_id	inferred	high		Scrollbar output 7 receives the control ID for button resource 3.
+2026-12-17	GOLD.0x005d4a70	d2_ShowNetworkLoadGame.c	d2_ShowNetworkLoadGame.count_label_id	inferred	high		Scrollbar output 8 receives the control ID for the count label.
+2026-12-17	GOLD.0x005d4a70	d2_ShowNetworkLoadGame.sel	d2_ShowNetworkLoadGame.slot_list_window	inferred	high		Window 1 holds the save slot list and supplies the click state.
+2026-12-17	GOLD.0x005d4a70	d2_ShowNetworkLoadGame.dlg	d2_ShowNetworkLoadGame.form_id	inferred	high		d2_LoadForm returns this handle for d2_DestroyForm.
+2026-12-17	GOLD.0x005d81d0	d2_ShowSchneidereiPlauschDialog.d2_GetFormWindow	d2_ShowSchneidereiPlauschDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5d8262 call 0x475fe0 with the form and window index.
+2026-12-17	GOLD.0x005d81d0	d2_ShowSchneidereiPlauschDialog.dlg	d2_ShowSchneidereiPlauschDialog.form_id	inferred	high		d2_LoadForm returns this handle for d2_DestroyForm.
+2026-12-17	GOLD.0x00589940	d2_RunGebHotkeysDialog.d2_GetFormWindow	d2_RunGebHotkeysDialog.d2_GetWindowChildByIndex	inferred	high		Gold 0x5899c1 call 0x475fe0 with the form and window index.

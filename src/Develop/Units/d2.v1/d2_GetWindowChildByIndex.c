@@ -1,7 +1,8 @@
 /* ADDRESS: GOLD 0x00475fe0 */
-int d2_GetWindowChildByIndex(int a, int b)
+int d2_GetWindowChildByIndex(int form_id, int window_index)
 {
-	if (b > *(int*) (0xfb11a4 + a * 171 * 4) || b < 0)
+	if (window_index > *(int*) (0xfb11a4 + form_id * 171 * 4) || window_index < 0) {
 		return -1;
-	return *(int*) (0xfb1024 + (b + a * 171) * 4);
+	}
+	return *(int*) (0xfb1024 + (window_index + form_id * 171) * 4);
 }

@@ -58,7 +58,7 @@ int d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
-int d2_GetFormWindow(int, int);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 void d2_CreateButtonRow(int, int, int*, int, int, int);
 void d2_ResetSelectionAndInput(void);
 void d2_ClearRadioGroup(int);
@@ -153,7 +153,7 @@ void d2_RunGebHotkeysDialog(void)
 		0x214,
 		0x168,
 		*&d2_CurrentWindowId,
-		d2_GetFormWindow(form_id, redraw),
+		D2_GET_FORM_WINDOW(form_id, redraw),
 		0x38,
 		&lower_scroll_button_id,
 		&upper_scroll_button_id,

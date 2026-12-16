@@ -10994,15 +10994,7 @@ d2_OpenInputIcon.c.obj : error LNK2001: unresolved external symbol _str_d2_OpenI
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
 d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
-d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_RunSaveGameDialog.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_ShowNetworkLoadGame.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_ShowSchneidereiPlauschDialog.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_InitMeisterListeDialog.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
-d2_RunLoadNetworkGameDialog.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
 d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsBuildingCount
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsBuildingCount
 d2_CreateGebaeudeTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a99f4

@@ -9,7 +9,7 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
-int d2_GetFormWindow(int, int);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 
 /* ADDRESS: GOLDTL 0x005c86b0 */
@@ -45,7 +45,7 @@ int d2_CreateGebaeudeListPanel(void)
 		0x206,
 		0x167,
 		d2_CurrentWindowId,
-		d2_GetFormWindow(h, 2),
+		D2_GET_FORM_WINDOW(h, 2),
 		0x40,
 		&down_button_id,
 		&up_button_id,

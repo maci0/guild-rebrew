@@ -35,7 +35,7 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_GetFormWindow(int, int);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_FindNextFilteredEntity(void);
@@ -76,7 +76,7 @@ int d2_InitMeisterListeDialog(void)
 		0x206,
 		0x167,
 		d2_CurrentWindowId,
-		d2_GetFormWindow(h, 2),
+		D2_GET_FORM_WINDOW(h, 2),
 		0x3e,
 		&d2_ScrollbarDownButtonId,
 		&d2_ScrollbarUpButtonId,

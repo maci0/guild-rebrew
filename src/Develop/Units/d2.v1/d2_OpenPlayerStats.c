@@ -8,9 +8,9 @@
  * matches the live handle, and the frame is re-run while 0x5373e0 accepts
  * this function.
  */
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern char d2_RadioGroups[];
 #endif
@@ -18,7 +18,8 @@ extern int d2_ScrollbarUpButtonId;
 extern int d2_ScrollbarDownButtonId;
 extern int d2_PlayerStatsBuildingCount;
 extern int d2_DialogCloseRequested;
-int d2_TutorialAllowsFlag(int); void d2_DispatchTutorialInput(int, int, int, int);
+int d2_TutorialAllowsFlag(int);
+void d2_DispatchTutorialInput(int, int, int, int);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -34,7 +35,7 @@ void d2_SetFormVisibility(int, int);
 void d2_PopulateInventoryGrid(int, char*, int, int, int);
 void d2_SetGroupVisibility(int, int);
 void d2_ShowBuildingStatsDetail(int);
-int d2_GetFormWindow(int, int);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 void d2_ScrollWindow(int, int, int);
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, char);
@@ -44,9 +45,10 @@ void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 int gm_FindBuildingOwner(int);
 int main_RunFrameLoop(int, int);
-void d2_ClearRadioGroup(int); void d2_DestroyForm(int);
-#include "Develop/Units/d2.v1/d2_gui.h"
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Panel_player_stats[19];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
 #define PLAYER_STATS_BUTTON_TEXT 0x145a1f4
@@ -78,7 +80,7 @@ void d2_OpenPlayerStats(void)
 	int vars[3];
 	int firstWindow;
 	int v3;
-	int v4;
+	int meister_list_form;
 	int i;
 	int n;
 	int h;
@@ -95,68 +97,88 @@ void d2_OpenPlayerStats(void)
 	}
 	d2_DispatchTutorialInput(0x13, 0, 0, 0);
 	vars[1] = 0;
-	vars[0] =d2_LoadForm(0, 0, str_Panel_player_stats);
+	vars[0] = d2_LoadForm(0, 0, str_Panel_player_stats);
 	d2_CenterDialogWindows(vars[0]);
 	d2_SetForm(vars[0], 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(vars[0], 3);
-	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, out, 3, *(int*) PLAYER_STATS_BUTTON_TEXT,
-	    *(int*) (PLAYER_STATS_BUTTON_TEXT + 4), *(int*) (PLAYER_STATS_BUTTON_TEXT + 8));
+	d2_CreateButtonRow(
+		*&d2_CurrentWindowId,
+		0,
+		out,
+		3,
+		*(int*) PLAYER_STATS_BUTTON_TEXT,
+		*(int*) (PLAYER_STATS_BUTTON_TEXT + 4),
+		*(int*) (PLAYER_STATS_BUTTON_TEXT + 8)
+	);
 	firstWindow = d2_RunGeldInfoDialog();
 	v3 = d2_CreateGebaeudeListPanel();
-	v4 = d2_RunMeisterListeDialog();
+	meister_list_form = d2_RunMeisterListeDialog();
 	vars[2] = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
 	vars[1] = vars[2] * 0x8c;
-	*(int*) (vars[1] + (unsigned long)&d2_RadioGroups) = *(int*) (vars[1] + (unsigned long)&d2_RadioGroups) | 1;
+	*(int*) (vars[1] + (unsigned long) &d2_RadioGroups) = *(int*) (vars[1] + (unsigned long) &d2_RadioGroups) | 1;
 	d2_SelectRadioGroup(vars[2], d2_PlayerStatsActiveTab);
-	if (v4 == -1) {
+	if (meister_list_form == -1) {
 		d2_SetElementEnabled(out[2], 0);
 	}
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		state = *(int*) (vars[1] + (unsigned long)&d2_RadioGroupItems);
+		state = *(int*) (vars[1] + (unsigned long) &d2_RadioGroupItems);
 		if (state == 0) {
 			d2_SetFormVisibility(firstWindow, 1);
 			d2_SetFormVisibility(v3, 0);
-			d2_SetFormVisibility(v4, 0);
-		} else if (state == 1) {
+			d2_SetFormVisibility(meister_list_form, 0);
+		}
+		else if (state == 1) {
 			d2_SetFormVisibility(v3, 1);
 			d2_SetFormVisibility(firstWindow, 0);
-			d2_SetFormVisibility(v4, 0);
-		} else if (state == 2) {
-			d2_SetFormVisibility(v4, 1);
+			d2_SetFormVisibility(meister_list_form, 0);
+		}
+		else if (state == 2) {
+			d2_SetFormVisibility(meister_list_form, 1);
 			d2_SetFormVisibility(v3, 0);
 			d2_SetFormVisibility(firstWindow, 0);
 		}
 		if (firstWindow != -1) {
 			d2_SetForm(firstWindow, 1);
-			d2_PopulateInventoryGrid(*(int*) (ADDR_7F4E18 + (*&gm_LocalPlayerSlot) * 0x21c), (char*) ADDR_776AA0, firstWindow, 1, 0);
+			d2_PopulateInventoryGrid(
+				*(int*) (ADDR_7F4E18 + (*&gm_LocalPlayerSlot) * 0x21c),
+				(char*) ADDR_776AA0,
+				firstWindow,
+				1,
+				0
+			);
 		}
 		if (v3 != -1 && *&d2_DialogButtonAction != -1) {
 			for (i = 0; i < d2_PlayerStatsBuildingCount; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
 					d2_SetGroupVisibility(vars[0], 0);
 #if defined(REBREW_GOLD)
-					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].unknown_2e8));
+					d2_ShowBuildingStatsDetail(
+						*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].unknown_2e8)
+					);
 #else
-					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_TL*) (*(int*) &d2_Controls))[d2_CurrentElementId].associated_object));
+					d2_ShowBuildingStatsDetail(
+						*(int*) (&((D2_CONTROL_TL*) (*(int*) &d2_Controls))[d2_CurrentElementId].associated_object)
+					);
 #endif
 					d2_SetGroupVisibility(vars[0], 1);
 					break;
 				}
 			}
 		}
-		if (v4 != -1) {
-			d2_SetForm(v4, 0);
+		if (meister_list_form != -1) {
+			d2_SetForm(meister_list_form, 0);
 			if (*&d2_DialogButtonAction != -1) {
-				t1 = d2_GetFormWindow(v4, 3);
-				t2 = d2_GetFormWindow(v4, 2);
+				t1 = D2_GET_FORM_WINDOW(meister_list_form, 3);
+				t2 = D2_GET_FORM_WINDOW(meister_list_form, 2);
 				if (d2_CurrentElementId == d2_ScrollbarDownButtonId) {
 					d2_ScrollWindow(0, 0x3e, t1);
 					d2_ScrollWindow(0, 0x3e, t2);
-				} else if (d2_CurrentElementId == d2_ScrollbarUpButtonId) {
+				}
+				else if (d2_CurrentElementId == d2_ScrollbarUpButtonId) {
 					d2_ScrollWindow(0, -0x3e, t1);
 					d2_ScrollWindow(0, -0x3e, t2);
 				}
@@ -167,8 +189,7 @@ void d2_OpenPlayerStats(void)
 				if (h != -1) {
 					cur = d2_GetControlValue(h);
 					if (*(int*) (t1 - 4) != cur) {
-						n = gm_ConvertUnitsToAmount(d2_GetControlValue(*(int*) (t1 - 0x10)),
-							gm_ActiveTownIndex);
+						n = gm_ConvertUnitsToAmount(d2_GetControlValue(*(int*) (t1 - 0x10)), gm_ActiveTownIndex);
 						obj = *(int*) t1;
 						cm_BeginPacketFieldDelta(obj, *(int*) (obj + 1));
 						delta = *(unsigned short*) t1 - *(unsigned short*) &cm_PacketDeltaBase + 0x39;
@@ -186,7 +207,7 @@ void d2_OpenPlayerStats(void)
 			}
 		}
 	} while (main_RunFrameLoop((int) d2_OpenPlayerStats, 0x657c7) != 0);
-	d2_PlayerStatsActiveTab = *(int*) (vars[1] + (unsigned long)&d2_RadioGroupItems);
+	d2_PlayerStatsActiveTab = *(int*) (vars[1] + (unsigned long) &d2_RadioGroupItems);
 	d2_ClearRadioGroup(vars[2]);
 	d2_DestroyForm(vars[0]);
 	if (firstWindow != -1) {
@@ -195,8 +216,8 @@ void d2_OpenPlayerStats(void)
 	if (v3 != -1) {
 		d2_DestroyForm(v3);
 	}
-	if (v4 != -1) {
-		d2_DestroyForm(v4);
+	if (meister_list_form != -1) {
+		d2_DestroyForm(meister_list_form);
 	}
 	d2_DispatchTutorialInput(0x13, 0, 1, 0);
 }
