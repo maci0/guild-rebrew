@@ -30,7 +30,7 @@ extern void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self);
 extern char d3_FreeObjectLightNodes(char* node, void* context);
 extern void d3_UpdateObjectLighting(char* node);
 /* ADDRESS: GOLD 0x00453890 */
-void fcn_00453890(byte mode)
+void d3_UpdateSceneLighting(byte mode)
 {
 	d3_SceneRenderLock = d3_SceneRenderLock + 1;
 	LightingUpdateCount = LightingUpdateCount + 1;

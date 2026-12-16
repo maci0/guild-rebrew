@@ -49,7 +49,14 @@ extern float g_6b8308;
 #endif
 
 void d3_TransformPoint(char* object, float* in, float* out);
-int d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3, unsigned int* a4, float* a5);
+int d3_GetFloorHeight(
+	int* floor,
+	float* worldPos,
+	unsigned int coarse,
+	unsigned int* gridX,
+	unsigned int* gridZ,
+	float* heightOut
+);
 /* ADDRESS: GOLDTL 0x0043ed30 */
 /* ADDRESS: GOLDDE 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */

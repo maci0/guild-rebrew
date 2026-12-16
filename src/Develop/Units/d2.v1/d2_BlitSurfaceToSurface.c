@@ -1,7 +1,7 @@
 #include <string.h>
 
-int d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);
-void d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
+int d2_BuildQuadVertices(int x, int y, int w, int h, void* out);
+void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cull);
 
 typedef struct BlitSurf BlitSurf;
 typedef struct BlitSurf {

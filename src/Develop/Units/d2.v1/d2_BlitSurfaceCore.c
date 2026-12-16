@@ -1,8 +1,10 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+
 #include <string.h>
-extern int tp_d2_QuadVertexBuffer; extern int d2_RenderToSurface;
-int d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);
-void d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
+extern int tp_d2_QuadVertexBuffer;
+extern int d2_RenderToSurface;
+int d2_BuildQuadVertices(int x, int y, int w, int h, void* out);
+void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cull);
 
 typedef struct BlitSurf BlitSurf;
 typedef struct BlitSurf {
