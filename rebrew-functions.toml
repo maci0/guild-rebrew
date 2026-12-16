@@ -645209,33 +645209,32 @@ file = "src/Develop/DieGildeAddOn/game/gm_PickUniqueOfferId.c"
 symbol = "_gm_PickUniqueOfferId"
 name = "gm_PickUniqueOfferId"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:40+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 85.714285
+updated_by = "test"
+updated_at = "2026-12-16T12:47:39+00:00"
+status = "RELOC"
+similarity = 98.113207
 
 ["GOLDTL.0x005b5660".verification]
-source_hash = "1b50ab49cdf61f5ee0995cdedcae8eb17ad5f50c9fe4c555dd8f4c45391b287d"
+source_hash = "eea5fe04fbb9f87c3ab6516c61e8148f6ece6a05b74a1b20e30ef2d1750c8451"
 reference_hash = "aabc847ade7a29d0e9d054ac6664ff63a87ec12fad00e4e4a5a25a89b4efb9b6"
 reference_size = "127"
 headers_hash = "ebb118a6eb4dc0036a24ac70dbb76a42e088354d0959499a8f2d4a8ebbd99645"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b5660"
 context_hash = ""
 defines = "(none)"
-input_hash = "00ec99cecd33800fd88817b330cd69d7530ffd4072b2265925cb809a24a8cfb7"
-aligned_pairs = 45
+input_hash = "119113f8e11d36e18d461fa60c633bae7bb129dbafe8f4291f1e8e7165e1c88a"
+aligned_pairs = 52
 target_instructions = 53
-candidate_instructions = 52
-hunks = 2
-similarity = 85.714285
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:40+00:00"
+candidate_instructions = 53
+hunks = 1
+similarity = 98.113207
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:47:39+00:00"
 
 [["GOLDTL.0x005b5660".status_history]]
 old_status = "STUB"
@@ -645248,6 +645247,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:40.659881+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x005b5660".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:47:39.780592+00:00"
+updated_by = "test"
 ["GOLDTL.0x00490c10"]
 size = 118
 file = "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x07.c"
@@ -734380,36 +734385,36 @@ changed_at = "2026-12-10T17:42:14.861955+00:00"
 updated_by = "test"
 ["GOLD.0x005a9fe0"]
 size = 127
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:43+00:00"
+updated_by = "test"
+updated_at = "2026-12-16T12:48:25+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_PickUniqueOfferId.c"
 name = "gm_PickUniqueOfferId"
 symbol = "_gm_PickUniqueOfferId"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 85.714285
+status = "RELOC"
+similarity = 98.113207
 
 ["GOLD.0x005a9fe0".verification]
-source_hash = "1b50ab49cdf61f5ee0995cdedcae8eb17ad5f50c9fe4c555dd8f4c45391b287d"
+source_hash = "eea5fe04fbb9f87c3ab6516c61e8148f6ece6a05b74a1b20e30ef2d1750c8451"
 reference_hash = "e2470a77b0d23cafa6e0948e147f3fb5638dd89cfd0a64cd6839e11c13804002"
 reference_size = "127"
 headers_hash = "ebb118a6eb4dc0036a24ac70dbb76a42e088354d0959499a8f2d4a8ebbd99645"
-compiler_hash = "781014587af6ffba3d9a6b849c13663eb85d7a0f6d9ef7965f10a4d553b63fdd"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5a9fe0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "0698584e999e5c97ab57e67b7912350c97a0897ca4f16ed1fa45defe7a945202"
-aligned_pairs = 45
+input_hash = "67fe8184f3054e4a52ddf99a53159cf03cbf303b2c72b754bbf54368c523bcac"
+aligned_pairs = 52
 target_instructions = 53
-candidate_instructions = 52
-hunks = 2
-similarity = 85.714285
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:43+00:00"
+candidate_instructions = 53
+hunks = 1
+similarity = 98.113207
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:48:25+00:00"
 
 [["GOLD.0x005a9fe0".binding_history]]
 action = "retire"
@@ -734482,6 +734487,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:43.236932+00:00"
 updated_by = "verify"
+
+[["GOLD.0x005a9fe0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:48:25.632716+00:00"
+updated_by = "test"
 ["GOLD.0x00577f90"]
 size = 129
 updated_by = "test"
@@ -1003770,39 +1003781,44 @@ name = "gm_PickUniqueOfferId"
 kind = "FUNCTION"
 symbol = "_gm_PickUniqueOfferId"
 size = 127
-status = "NEAR_MATCHING"
-similarity = 85.714285
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:46+00:00"
+status = "RELOC"
+similarity = 98.113207
+updated_by = "test"
+updated_at = "2026-12-16T12:48:08+00:00"
 
 ["GOLDDE.0x00597e60".verification]
-source_hash = "1b50ab49cdf61f5ee0995cdedcae8eb17ad5f50c9fe4c555dd8f4c45391b287d"
+source_hash = "eea5fe04fbb9f87c3ab6516c61e8148f6ece6a05b74a1b20e30ef2d1750c8451"
 reference_hash = "9c6bf0e2d579a08dbeb37f344b0c9853c213a2f91ba6099878f002f7d2ddf223"
 reference_size = "127"
 headers_hash = "ebb118a6eb4dc0036a24ac70dbb76a42e088354d0959499a8f2d4a8ebbd99645"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x597e60"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "b315c06b7f8c863567edbc43ba1cec5fc84c3a60e9da0214a195ab15374553a1"
-aligned_pairs = 45
+input_hash = "5d3d6b5c9a2cb4228739b92148e41ca103bd8551f5c97b1101de5b4519c648e9"
+aligned_pairs = 52
 target_instructions = 53
-candidate_instructions = 52
-hunks = 2
-similarity = 85.714285
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:46+00:00"
-
+candidate_instructions = 53
+hunks = 1
+similarity = 98.113207
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:48:08+00:00"
 
 [["GOLDDE.0x00597e60".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:46.160839+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x00597e60".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:48:08.295034+00:00"
+updated_by = "test"
 ["GOLDDE.0x004db340"]
 file = "src/Develop/DieGildeAddOn/game/gm_PickUnusedPresetCharacter.c"
 name = "gm_PickUnusedPresetCharacter"

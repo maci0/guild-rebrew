@@ -7841,3 +7841,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x004fb2c0	gm_UpdateCityStats.v	gm_UpdateCityStats.population_change_ratio	inferred	high	-	One plus the summary result scales the previous population.
 2026-12-16	GOLDTL.0x004fb2c0	gm_UpdateCityStats.buf	gm_UpdateCityStats.city_stats	inferred	high	-	Ten floats copied to gm_CityStatsBuffer.
 2026-12-16	GOLDTL.0x004fb2c0	gm_UpdateCityStats.d	gm_UpdateCityStats.projected_population	inferred	high	-	Scales the previous population before smoothing the target.
+2026-12-16	GOLDTL.0x005b5660	gm_PickUniqueOfferId.idx	gm_PickUniqueOfferId.offer_index	inferred	high	GOLD.0x005a9fe0, GOLDDE.0x00597e60	Random start advances one record modulo the offer count after a duplicate.
+2026-12-16	GOLDTL.0x005b5660	gm_PickUniqueOfferId.tries	gm_PickUniqueOfferId.remaining	inferred	high	GOLD.0x005a9fe0, GOLDDE.0x00597e60	Counts down from the offer count to zero after duplicate IDs.
+2026-12-16	GOLDTL.0x005b5660	gm_PickUniqueOfferId.o	gm_PickUniqueOfferId.offer	inferred	high	GOLD.0x005a9fe0, GOLDDE.0x00597e60	Points at the 28-byte offer whose ID is tested and returned.

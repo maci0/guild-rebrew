@@ -6,28 +6,29 @@ unsigned short gm_RandomMod(unsigned short);
 /* ADDRESS: GOLDDE 0x00597e60 */
 unsigned short gm_PickUniqueOfferId(int count, unsigned short* ids)
 {
-	char _pad_7[4];
-	register int _dummy_reg_1 = 0;
-	int _dummy_83;
-	unsigned int idx;
+	int offer_index;
 	int i;
-	int tries;
-	Offer* o;
+	int duplicate;
+	int remaining;
+	Offer* offer;
 
-	idx = gm_RandomMod(gm_SpecialObjectOfferCount);
-	for (tries = (int) gm_SpecialObjectOfferCount; tries; tries--) {
-		o = &gm_SpecialObjectOffers[idx];
+	offer_index = gm_RandomMod(gm_SpecialObjectOfferCount);
+	remaining = gm_SpecialObjectOfferCount;
+	while (remaining) {
+		offer = &gm_SpecialObjectOffers[offer_index];
+		duplicate = 0;
 		for (i = 0; i < count; i++) {
-			if (*(ids + i) == (*o).id) {
+			if (ids[i] == offer->id) {
+				duplicate = 1;
 				break;
 			}
 		}
-		if (i >= count) {
-			return (*o).id;
+		if (!duplicate) {
+			return offer->id;
 		}
-		(idx) = (17 + idx) % gm_SpecialObjectOfferCount;
+		/* Reload the stack counter before signed division. */
+		remaining = *(volatile int*) &remaining - 1;
+		offer_index = (offer_index + 1) % gm_SpecialObjectOfferCount;
 	}
-	goto ret_false;
-ret_false:
 	return 0;
 }
