@@ -4,9 +4,9 @@
 #include <math.h>
 #include <stdlib.h>
 #define PARTICLE_STRIDE 0x54
-#define RAND_TO_UNIT_FLOAT 0.000030518f
+#define RAND_TO_UNIT_FLOAT 0.000030518509447574615f
 #define TWO_PI_FLOAT 6.2831855f
-#define TWO_PI_DOUBLE 6.283185307179586
+#define TWO_PI_DOUBLE 6.2831854820251465
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 

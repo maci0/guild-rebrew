@@ -1,10 +1,10 @@
-#include <string.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 
 #pragma pack(push, 2)
-typedef struct
-{
+typedef struct {
 	int a;
 	unsigned short b;
 	short b2;
@@ -24,20 +24,22 @@ float gm_GetCityStatsSummary(char* p);
 /* ADDRESS: GOLDTL 0x004fb2c0 */
 int gm_UpdateCityStats(void)
 {
-	float buf[10];
-	float v;
-	double d;
+	float city_stats[10];
+	float population_change_ratio;
+	double projected_population;
 
-	v = gm_GetCityStatsSummary((char*) buf);
+	population_change_ratio = gm_GetCityStatsSummary((char*) city_stats);
 	if (gm_CityPopulation == 0.0f) {
-		memcpy(gm_CityStatsBuffer, buf, 40);
-		d = ((double) v + 1.0) * gm_PrevCityPopulation;
-		gm_TargetCityPopulation = d;
-		gm_CityPopulation = (d * 0.95);
-	} else {
-		memcpy(gm_CityStatsBuffer, buf, 40);
-		d = ((double) v + 1.0) * gm_PrevCityPopulation;
-		gm_TargetCityPopulation = ((d - gm_TargetCityPopulation) * flt_0_5 + gm_TargetCityPopulation);
+		memcpy(gm_CityStatsBuffer, city_stats, 40);
+		projected_population = ((double) population_change_ratio + 1.0) * gm_PrevCityPopulation;
+		gm_TargetCityPopulation = projected_population;
+		gm_CityPopulation = (projected_population * 0.75);
+	}
+	else {
+		memcpy(gm_CityStatsBuffer, city_stats, 40);
+		projected_population = ((double) population_change_ratio + 1.0) * gm_PrevCityPopulation;
+		gm_TargetCityPopulation =
+			((projected_population - gm_TargetCityPopulation) * flt_0_5 + gm_TargetCityPopulation);
 	}
 	gm_LastCityPopTime = *(Blob14*) &gm_GameTime;
 	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;

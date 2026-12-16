@@ -7827,3 +7827,17 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.d5	PARTICLE_EMITTER.completionAndSpawnFlags	inferred	high	GOLDDE.0x00448510	Bit zero gates completion. Bit one allows spawning and is cleared after the update.
 2026-12-16	GOLDTL.0x00452c60	PARTICLE_EMITTER.sub	PARTICLE_EMITTER.textureInfo	inferred	high	GOLDDE.0x00448510	Frame count comes from the referenced EMITTER_TEXTURE_INFO.
 2026-12-16	GOLDTL.0x00452c60	EMITTER_TEXTURE_INFO.n	EMITTER_TEXTURE_INFO.frameCount	inferred	high	GOLDDE.0x00448510	Positive texture count bounds the initial and subsequent animation frames by modulo.
+2026-12-16	GOLDTL.0x0040dcd0	LookAtCharacter.e	LookAtCharacter.actor	inferred	high	GOLD.0x0040cda0,GOLDDE.0x0040cad0	Owns the current rotation and receives action 7.
+2026-12-16	GOLDTL.0x0040dcd0	LookAtCharacter.v	LookAtCharacter.turn_angles	inferred	high	GOLD.0x0040cda0,GOLDDE.0x0040cad0	The yaw occupies the second component of the input rotation.
+2026-12-16	GOLDTL.0x0040dcd0	LookAtCharacter.u	LookAtCharacter.wrapped_turn	inferred	high	GOLD.0x0040cda0,GOLDDE.0x0040cad0	First output of d3_WrapEulerAnglesPi.
+2026-12-16	GOLDTL.0x0040dcd0	LookAtCharacter.w	LookAtCharacter.wrapped_rotation	inferred	high	GOLD.0x0040cda0,GOLDDE.0x0040cad0	Second output wraps the current object rotation.
+2026-12-16	GOLDTL.0x0040dcd0	LookAtCharacter.d	LookAtCharacter.yaw_radians	inferred	high	GOLD.0x0040cda0,GOLDDE.0x0040cad0	The yaw result is converted to degrees for action 7.
+2026-12-16	GOLDTL.0x00406db0	ch_ExecTurnTowards.a	ch_ExecTurnTowards.wrapped_rotation	inferred	high	GOLD.0x00406210,GOLDDE.0x00405f50	Second output of d3_WrapEulerAnglesPi.
+2026-12-16	GOLDTL.0x00406db0	ch_ExecTurnTowards.b	ch_ExecTurnTowards.wrapped_turn	inferred	high	GOLD.0x00406210,GOLDDE.0x00405f50	First output of d3_WrapEulerAnglesPi.
+2026-12-16	GOLDTL.0x00406db0	ch_ExecTurnTowards.pos	ch_ExecTurnTowards.target_position	inferred	high	GOLD.0x00406210,GOLDDE.0x00405f50	Transformed target position passed to the yaw calculation.
+2026-12-16	GOLDTL.0x00406db0	ch_ExecTurnTowards.rot	ch_ExecTurnTowards.turn_angles	inferred	high	GOLD.0x00406210,GOLDDE.0x00405f50	Yaw occupies the second component of the input rotation.
+2026-12-16	GOLDTL.0x00406db0	ch_ExecTurnTowards.angle	ch_ExecTurnTowards.yaw_radians	inferred	high	GOLD.0x00406210,GOLDDE.0x00405f50	Action 7 receives the converted angle in degrees.
+2026-12-16	GOLDTL.0x00406db0	ch_ExecTurnTowards.obj	ch_ExecTurnTowards.actor	inferred	high	GOLD.0x00406210,GOLDDE.0x00405f50	Owns the rotation and receives the queued turn.
+2026-12-16	GOLDTL.0x004fb2c0	gm_UpdateCityStats.v	gm_UpdateCityStats.population_change_ratio	inferred	high	-	One plus the summary result scales the previous population.
+2026-12-16	GOLDTL.0x004fb2c0	gm_UpdateCityStats.buf	gm_UpdateCityStats.city_stats	inferred	high	-	Ten floats copied to gm_CityStatsBuffer.
+2026-12-16	GOLDTL.0x004fb2c0	gm_UpdateCityStats.d	gm_UpdateCityStats.projected_population	inferred	high	-	Scales the previous population before smoothing the target.
