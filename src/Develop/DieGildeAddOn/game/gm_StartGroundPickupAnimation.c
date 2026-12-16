@@ -8,7 +8,7 @@ extern blk24 ch_PickupAnimName;
 
 ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* d3_FindSceneObject(int, int, int, int*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
 void d3_ApplyWorldTransformToObject(int, char*, char*);
 void d3_SetObjectVisible(int, int);
 char* ch_CreateAction(int, int, int);

@@ -22,7 +22,7 @@ extern float d3_FogDistanceScale;
 int gm_GetSeason(char*);
 int gm_GetBuildingTypeCategory(int);
 unsigned short* gm_QueryEntities(int, int, ...);
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char d3_SetSubtreeVisible(int, unsigned char);
 int gm_CheckEntityType(char*);
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));

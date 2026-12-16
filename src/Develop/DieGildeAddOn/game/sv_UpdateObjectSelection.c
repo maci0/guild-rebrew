@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
 /* SIZE 0x2c */
@@ -44,13 +45,13 @@ extern int sv_SelectedInteriorItem;
 extern char sv_EntityGreyTintFlags[];
 extern int he_StreifeTargetGroup;
 extern unsigned short* sv_SelectedObjekt;
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_dummy_s[9];
 
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
-int d3_FindSceneObject(char*, int, char*, char*);
+int d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);

@@ -6,7 +6,7 @@ extern char d3_Universes[];
 
 void ReportClientMessage(const char* msg);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* d3_FindSceneObject(char* a, int b, char* c, char* d);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_TransformPoint(char* src, char* pos, float* out);
 char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"

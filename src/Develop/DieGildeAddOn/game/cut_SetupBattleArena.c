@@ -29,7 +29,7 @@ int cut_SpawnCombatActor(int, char*);
 void SelectTextureSet(int, int, int, int);
 void d3_TraverseSceneObjects(int, int, int, int);
 int sprintf(char*, const char*, ...);
-int d3_FindSceneObject(int, int, int, char*);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_SetObjectVisible(int, int);
 void gm_ShuffleBytes(int, void*);
 void d3_SetSubtreeVisible(int, int);

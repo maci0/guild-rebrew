@@ -10,7 +10,7 @@ char* gm_SearchTable67(int);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 char* ch_CreateAction(char*, int, int);
 
 #if defined(REBREW_GOLD)

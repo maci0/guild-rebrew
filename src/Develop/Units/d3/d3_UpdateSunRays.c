@@ -24,7 +24,7 @@ void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 /* Gold and TL name the scene lookup, the sun-ray teardown and the state flag differently. */
 #if defined(REBREW_GOLD)
 extern int SonnenstrahlenAktiv;
-D3_OBJECT_VIEW_GOLD* d3_FindSceneObjectGold(char*, int, char*, char*);
+D3_OBJECT_VIEW_GOLD* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_DestroySonnenstrahlen(char*);
 
 /* ADDRESS: GOLD 0x004172e0 */
@@ -113,7 +113,7 @@ extern float flt_0_0;
 extern float flt_128_0;
 extern float flt_0_002;
 extern double dbl_two_pi;
-D3_OBJECT_VIEW_TL* d3_FindSceneObject(char*, int, char*, char*);
+D3_OBJECT_VIEW_TL* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_DestroySunRayObject(char*);
 
 /* ADDRESS: GOLDTL 0x00418860 */

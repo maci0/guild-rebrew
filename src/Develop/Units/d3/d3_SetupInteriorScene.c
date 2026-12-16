@@ -25,7 +25,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 void* gm_QueryEntities(int, int, int, ...);
-Contact* d3_FindSceneObject(int, int, int, char*);
+Contact* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_SetObjectVisible(Contact*, int);
 void evt_StartShopIntroScript(Player*, void*);
 void d3_TraverseSceneObjects(int, int, int, void*);
@@ -34,8 +34,8 @@ int gm_CheckEntityType(Player*);
 void d3_VisitSceneObjects(int, int, int, void*, Player*);
 void d3_UpdateSceneDetailLevel(int, char);
 void d3_UpdateTerrainSeasonTextures(void);
-#include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x005016c0 */
@@ -44,7 +44,7 @@ void d3_SetupInteriorScene(Player* p, void* unit)
 	Office* o;
 	Contact* c;
 
-	o = &((Office*)lpGebaeudePROT)[p->office];
+	o = &((Office*) lpGebaeudePROT)[p->office];
 	if (unit == 0) {
 		unit = gm_QueryEntities(p->home, 2, 6, 0, 0xfd);
 	}
@@ -64,12 +64,14 @@ void d3_SetupInteriorScene(Player* p, void* unit)
 	if (c != 0) {
 		if (p->slot == gm_LocalPlayerSlot) {
 			d3_SetObjectVisible(c, 0);
-		} else {
+		}
+		else {
 			d3_SetObjectVisible(c, 1);
 			evt_StartShopIntroScript(p, unit);
 		}
 		c->shown = 1;
-	} else if (o->kind == 5 && p->slot != gm_LocalPlayerSlot) {
+	}
+	else if (o->kind == 5 && p->slot != gm_LocalPlayerSlot) {
 		evt_StartShopIntroScript(p, unit);
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x20, d3snd_PlayNamedSceneSound);

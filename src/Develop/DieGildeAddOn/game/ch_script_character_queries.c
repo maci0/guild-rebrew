@@ -1,7 +1,7 @@
 extern char evt_CurrentScript[];
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-int d3_FindSceneObject(int, int, int, int);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040cd00 */

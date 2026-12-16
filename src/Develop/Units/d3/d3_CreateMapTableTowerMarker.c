@@ -7,7 +7,7 @@ struct vec4 {
 	float w;
 };
 
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 char* d3_CreateSceneModelObject(int, struct vec4*, char*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);
 

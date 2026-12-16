@@ -24,7 +24,7 @@ void gv_Free3Fields(char* p);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
-char* d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
+char* d3_FindSceneObject(char* rootObj, int flags, char* ptr, char* name);
 char d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDE 0x004ab060 */

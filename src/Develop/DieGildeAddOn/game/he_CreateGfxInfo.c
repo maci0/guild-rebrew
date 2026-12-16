@@ -7,7 +7,7 @@ extern unsigned char io_OptShowGebInfo;
 extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
 void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */

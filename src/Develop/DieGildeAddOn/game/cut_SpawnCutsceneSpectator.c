@@ -2,13 +2,12 @@
 
 extern char* cut_CutsceneSpectators[];
 
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 char* gm_SelectEntityHeadSet(int);
 int cut_RandMod(int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_SetToDummy(char*, char*);
-
 
 /* ADDRESS: GOLDTL 0x004da2b0 */
 char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
@@ -26,19 +25,24 @@ char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 	pos[3] = 0.0f;
 	sprintf(name, "%s_%02i", prefix, idx + 1);
 	w = d3_FindSceneObject(0, 0x100, 0, name);
-	if (w == 0)
+	if (w == 0) {
 		goto fail;
+	}
 	d3_TransformPoint(w, w + 0x4c, pos);
 	r = gm_SelectEntityHeadSet(*entity);
 	if (r == 0) {
 		k = cut_RandMod(3);
-		if (k == 1)
+		if (k == 1) {
 			strcpy(name, "buerger_MANN");
-		else if (k == 2)
+		}
+		else if (k == 2) {
 			strcpy(name, "buerger2_MANN");
-		else
+		}
+		else {
 			strcpy(name, "handwerker3_MANN");
-	} else {
+		}
+	}
+	else {
 		strcpy(name, r + 4);
 	}
 	o = cut_CreateCharacterAtPosition(name, pos);

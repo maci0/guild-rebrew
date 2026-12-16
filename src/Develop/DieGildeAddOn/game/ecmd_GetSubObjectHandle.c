@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 extern char* evt_CurrentScript;
-int d3_FindSceneObject(int a, int b, int c, char* name);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040d590 */

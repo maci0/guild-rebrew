@@ -42,7 +42,7 @@ void he_FreeAction(void*);
 void d3_SelectSceneContext(int, int);
 int sb_PrepareVoice(int, char*);
 void d3snd_PlayObjectSound(int, int, int, int);
-void* d3_FindSceneObject(void*, int, int, char*);
+void* d3_FindSceneObject(void* rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 void cm_SendCopyEntityData(void*);
 void d3_CreateSmokeEmitter(int, float*, int, float, float, float, float, float, float, float*, int, int, int);

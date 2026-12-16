@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int d3_FindSceneObject(int, int, int, int);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
 void d3_AnimateCameraToNode(int, int);
 
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define ZOOM_TASK 0x21f8
 #define ZOOM_SCRIPT 0x21d4
 #define d3_FindSceneObject(a, b, c, d) ((int) d3_FindSceneObjectGold((char*) (a), (b), (char*) (c), (char*) (d)))

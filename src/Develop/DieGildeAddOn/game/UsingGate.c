@@ -13,23 +13,22 @@ extern char tp_ch_PathGrid[];
 int d3_GetContextIndex(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
-#define GATE_SCENE_MAP(room) (((char**)0xfd7c50)[(room) * 248])
+#define GATE_SCENE_MAP(room) (((char**) 0xfd7c50)[(room) * 248])
 int d3_GetSceneContextIndex(char*);
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
-#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
+#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*) (object))
 #define d3_FindSceneObject d3_FindSceneObjectGold
-#define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), pos, x, y, height)
+#define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*) (map), pos, x, y, height)
 #else
-#define GATE_SCENE_MAP(room) (((struct room_4066d0*)tp_ch_PathGrid)[room].map)
+#define GATE_SCENE_MAP(room) (((struct room_4066d0*) tp_ch_PathGrid)[room].map)
 #endif
-
 
 /* Steps a change-room event: puts the character's exit object into the new
  * room and queues the walk-in events. */
@@ -66,7 +65,8 @@ void UsingGate(char* ev)
 		d3_TransformPoint(door, door + 0x4c, pos);
 		if (d3sm_3D2SuperMap(map, pos, &col, &row, &height)) {
 			ch_InsertAction(obj, ev, 0x2d, col, row, room);
-		} else {
+		}
+		else {
 			sprintf(msg, "UsingGate: d3sm_3D2SuperMap() failed... scene:%s   object:%s", *(int*) (obj + 0x88), door);
 		}
 	}

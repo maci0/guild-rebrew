@@ -31,7 +31,7 @@ char* gm_QueryEntities(int, int, ...);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 char* ch_UseGate(char*, char*, char*, int, int, int);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);

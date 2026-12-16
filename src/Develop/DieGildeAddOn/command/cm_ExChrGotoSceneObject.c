@@ -14,7 +14,7 @@ int gm_LookupEntityRecordById(int);
 void d3_UpdateEntityTextureVariant(char*);
 char* ch_CreateAction(char*, int, ...);
 void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, char*);
 
 /* ADDRESS: GOLD 0x004c99b0 */

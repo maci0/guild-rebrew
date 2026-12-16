@@ -5,7 +5,7 @@
 extern char* d3_CombatFlagObjects[];
 extern char str_empty[];
 
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* gm_LookupEntityRecordIn32SlotTable(int);
 void io_FormatTextBuffer(char*, int, int);
 void d2_ShowStatusBanner(char*);

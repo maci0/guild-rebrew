@@ -38,7 +38,7 @@ void gm_AdjustGebaeudeCondition(char*, int);
 int d3snd_QueueSound(int, int, char*, int, int);
 void gm_AddTime(char*, int, int, int);
 char* gm_LookupEntityRecordById(int);
-char* d3_FindSceneObject(char*, int, int, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 int ch_StartMovement(int, int, int, char*, int, char*);
 int cm_SendSetHE(int, char*);
@@ -73,7 +73,7 @@ void cm_RequestPlayAnimation(int, char*, int);
 #define str_Brand_Betroffen ((char*) 0x627ad8)
 #define str_Stichflamme_s ((char*) 0x627ae8)
 #define str_Brand_l ((char*) 0x627af8)
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 

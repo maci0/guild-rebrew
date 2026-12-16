@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad0[0x247];
 	unsigned char x247;
 	char pad248[5];
@@ -24,7 +23,7 @@ extern char s_6ab214[];
 extern char s_6aa34c[];
 extern char s_6a9924[];
 
-int d3_FindSceneObject(int, int, int, char*);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_SetSubtreeVisible(int, int);
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -54,7 +53,7 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 	f = 0;
 	e = 0;
 	d2_ClearStatusTextSlots();
-	t = &((Shop*)lpGebaeudePROT)[building[0]];
+	t = &((Shop*) lpGebaeudePROT)[building[0]];
 	if (t->x247 >= 2) {
 		r = d3_FindSceneObject(0, 0xc0, 0, s_6ab260);
 		if (r != 0) {

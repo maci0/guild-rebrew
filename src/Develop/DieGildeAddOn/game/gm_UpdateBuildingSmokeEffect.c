@@ -14,7 +14,7 @@ extern int g_6b8010;
 
 int gm_GetSeason(int*);
 char d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(char*, int, int, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName);
 void* evt_LoadGfxScript(char*);
 int evt_CallScriptFunction(void*, int, int, int, int);
 void* evt_FindScriptById(int);

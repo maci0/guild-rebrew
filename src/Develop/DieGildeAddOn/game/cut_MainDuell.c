@@ -65,7 +65,7 @@ int io_AppendText(char*, ...);
 int sprintf(char* out, char* fmt, ...);
 int d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 int sb_CheckVoicePlaying(int* a);
-char* d3_FindSceneObject(int o, int flags, int ptr, char* name);
+char* d3_FindSceneObject(int rootObj, int flags, int ptr, char* name);
 char* ch_CreateAction(char* e, int kind, int p);
 char* ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int d3snd_PlaySoundEffect(int a, int b, int c, int d);

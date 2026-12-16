@@ -12,7 +12,7 @@ struct vec4 {
 extern float d3_ZeroVec4[4];
 
 int sprintf(char*, const char*, ...);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, struct vec4*);
 char* d3_CreateSceneModelObject(int, struct vec4*, struct vec4*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);

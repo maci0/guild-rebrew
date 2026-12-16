@@ -9683,3 +9683,249 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x004675f0	d2_UpdateProgressOverlay:d2_CreateValueGauge.b	d2_CreateValueGauge.maxValue	inferred	high	GOLDDE.0x0045b020,GOLD.0x0046a4b0	Gauge constructor uses length, current and maximum values, image resource and orientation bits.
 2026-12-17	GOLDTL.0x004675f0	d2_UpdateProgressOverlay:d2_CreateValueGauge.c	d2_CreateValueGauge.resourceId	inferred	high	GOLDDE.0x0045b020,GOLD.0x0046a4b0	Gauge constructor uses length, current and maximum values, image resource and orientation bits.
 2026-12-17	GOLDTL.0x004675f0	d2_UpdateProgressOverlay:d2_CreateValueGauge.d	d2_CreateValueGauge.flags	inferred	high	GOLDDE.0x0045b020,GOLD.0x0046a4b0	Gauge constructor uses length, current and maximum values, image resource and orientation bits.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoSceneObject:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoSceneObject:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoSceneObject:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoSceneObject:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoBuilding:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoBuilding:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoBuilding:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrGotoBuilding:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrWalkToDummy:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrWalkToDummy:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrWalkToDummy:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	cm_ExChrWalkToDummy:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	DropObject:d3_FindSceneObjectGold.o	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	DropObject:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	DropObject:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	DropObject:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	DropObject:d3_FindSceneObject.d	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	DropObjectLeft:d3_FindSceneObjectGold.o	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	DropObjectLeft:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	DropObjectLeft:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	DropObjectLeft:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	DropObjectLeft:d3_FindSceneObject.d	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ObjectFlight:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ObjectFlight:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ObjectFlight:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ObjectFlight:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	ObjectFlight:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	ObjectFlight:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	ObjectFlight:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	ObjectFlight:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	UsingGate:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	UsingGate:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	UsingGate:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	UsingGate:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	UsingGate:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	UsingGate:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	UsingGate:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	UsingGate:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ch_CreateCharacterAtSceneObject:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ch_CreateCharacterAtSceneObject:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ch_CreateCharacterAtSceneObject:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ch_CreateCharacterAtSceneObject:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	ch_CreateCharacterAtSceneObject:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	ch_CreateCharacterAtSceneObject:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	ch_CreateCharacterAtSceneObject:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	ch_CreateCharacterAtSceneObject:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ch_IsEntityNearBuildingDoor:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ch_IsEntityNearBuildingDoor:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ch_IsEntityNearBuildingDoor:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ch_IsEntityNearBuildingDoor:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ch_Move2Universe:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ch_Move2Universe:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ch_Move2Universe:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ch_Move2Universe:d3_FindSceneObject.d	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ch_SpawnEntityCharacter:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ch_SpawnEntityCharacter:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ch_SpawnEntityCharacter:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ch_SpawnEntityCharacter:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ch_script_character_queries:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ch_script_character_queries:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ch_script_character_queries:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ch_script_character_queries:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	cut_MainDuell:d3_FindSceneObject.o	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cut_RunAuction:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cut_RunAuction:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	cut_RunAuction:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	cut_SetupBattleArena:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cut_SetupBattleArena:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	cut_SetupBattleArena:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	cut_SetupBattleArena:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	cut_SpawnCutsceneSpectator:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	cut_SpawnCutsceneSpectator:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	cut_SpawnCutsceneSpectator:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	cut_SpawnCutsceneSpectator:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	ecmd_GetSubObjectHandle:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ecmd_GetSubObjectHandle:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ecmd_GetSubObjectHandle:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ecmd_ZoomOnObject:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	ecmd_ZoomOnObject:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	ecmd_ZoomOnObject:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	ecmd_ZoomOnObject:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	ecmd_ZoomOnObject:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	ecmd_ZoomOnObject:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	ecmd_ZoomOnObject:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	ecmd_ZoomOnObject:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	gm_IsEntityAtBuilding:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	gm_IsEntityAtBuilding:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	gm_IsEntityAtBuilding:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	gm_IsEntityAtBuilding:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	gm_PickRandomBuildingPoint:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	gm_PickRandomBuildingPoint:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	gm_PickRandomBuildingPoint:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	gm_PickRandomBuildingPoint:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundCollectAction:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundCollectAction:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundCollectAction:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundCollectAction:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundPickupAnimation:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundPickupAnimation:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundPickupAnimation:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	gm_StartGroundPickupAnimation:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateBuildingSmokeEffect:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateBuildingSmokeEffect:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateBuildingSmokeEffect:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateBuildingSmokeEffect:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateTaskProgress:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateTaskProgress:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateTaskProgress:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	gm_UpdateTaskProgress:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	he_CreateEventGfxInfo:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	he_CreateEventGfxInfo:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	he_CreateEventGfxInfo:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	he_CreateEventGfxInfo:d3_FindSceneObjectGold.o	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	he_CreateGfxInfo:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	he_CreateGfxInfo:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	he_CreateGfxInfo:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	he_CreateGfxInfo:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	he_RunHausbrand:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	he_RunHausbrand:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	he_RunHausbrand:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	he_RunHausbrand:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	he_RunHausbrand:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	he_RunHausbrand:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	he_RunHausbrand:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	he_RunHausbrand:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	he_RunSabotage:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	he_RunSabotage:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	he_RunSabotage:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	he_RunSabotage:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	init_LoadGebaeudeScene:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	init_LoadGebaeudeScene:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	init_LoadGebaeudeScene:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	init_LoadGebaeudeScene:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	rd_ConnectBuildingToSupermap:d3_FindSceneObject.o	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	sonnenstrahlen:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	sonnenstrahlen:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	sonnenstrahlen:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	sonnenstrahlen:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	sonnenstrahlen:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	sonnenstrahlen:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	sonnenstrahlen:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	sonnenstrahlen:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	spiel:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	spiel:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	spiel:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	spiel:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	spiel:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	spiel:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	spiel:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	spiel:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	sv_UpdateObjectSelection:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	sv_UpdateObjectSelection:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	sv_UpdateObjectSelection:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	sv_UpdateObjectSelection:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d2_BuildCityScrollMap:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d2_BuildCityScrollMap:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d2_BuildCityScrollMap:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d2_BuildCityScrollMap:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	d2_BuildCityScrollMap:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	d2_BuildCityScrollMap:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	d2_BuildCityScrollMap:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	d2_BuildCityScrollMap:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d2_ChooseCharacterModel:d3_FindSceneObject.dev	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	d2_ChooseCharacterModel:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	d2_ChooseCharacterModel:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	d2_ChooseCharacterModel:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	d2_ChooseCharacterModel:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d2_OpenContactEinkaufPanel:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d2_OpenContactEinkaufPanel:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d2_OpenContactEinkaufPanel:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d2_OpenContactEinkaufPanel:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d2_RunRaeuberlagerMenu:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d2_RunRaeuberlagerMenu:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d2_RunRaeuberlagerMenu:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d2_RunRaeuberlagerMenu:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d2_RunWirtshausTableMenu:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d2_RunWirtshausTableMenu:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d2_RunWirtshausTableMenu:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d2_RunWirtshausTableMenu:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d2_ShowCityTradeInfoDialog:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d2_ShowCityTradeInfoDialog:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d2_ShowCityTradeInfoDialog:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d2_ShowCityTradeInfoDialog:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	GetObjectHandle:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	GetObjectHandle:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	GetObjectHandle:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	GetObjectHandle:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_CountBuildStageMeshes:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_CountBuildStageMeshes:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_CountBuildStageMeshes:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_CountBuildStageMeshes:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_CreateMapTableTowerMarker:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_CreateMapTableTowerMarker:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_CreateMapTableTowerMarker:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_CreateMapTableTowerMarker:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_FreeEventGfxSlot:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_FreeEventGfxSlot:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_FreeEventGfxSlot:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_FreeEventGfxSlot:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_ReparentObject:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_ReparentObject:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_ReparentObject:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_ReparentObject:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_SetupInteriorScene:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_SetupInteriorScene:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_SetupInteriorScene:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_SetupInteriorScene:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_ShowMapTableTowerMarkers:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_ShowMapTableTowerMarkers:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_ShowMapTableTowerMarkers:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_ShowMapTableTowerMarkers:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMapMarker:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMapMarker:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMapMarker:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMapMarker:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMarkerObject:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMarkerObject:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMarkerObject:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_SpawnCityMarkerObject:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_StartCameraFlight:d3_FindSceneObject.a1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_StartCameraFlight:d3_FindSceneObject.a2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_StartCameraFlight:d3_FindSceneObject.a3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildStageMeshes:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildStageMeshes:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildStageMeshes:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildStageMeshes:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildingView:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildingView:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildingView:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateBuildingView:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateConquerFlag:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateConquerFlag:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateConquerFlag:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateConquerFlag:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	d3_UpdateSunRays:d3_FindSceneObjectGold.unnamed1	d3_FindSceneObjectGold.rootObj	inferred	high	-	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLD.0x00449690	d3_UpdateSunRays:d3_FindSceneObjectGold.unnamed2	d3_FindSceneObjectGold.flags	inferred	high	-	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLD.0x00449690	d3_UpdateSunRays:d3_FindSceneObjectGold.unnamed3	d3_FindSceneObjectGold.matchPtr	inferred	high	-	Callback compares state slot one to the current object.
+2026-12-17	GOLD.0x00449690	d3_UpdateSunRays:d3_FindSceneObjectGold.unnamed4	d3_FindSceneObjectGold.matchName	inferred	high	-	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateSunRays:d3_FindSceneObject.unnamed1	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateSunRays:d3_FindSceneObject.unnamed2	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateSunRays:d3_FindSceneObject.unnamed3	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3_UpdateSunRays:d3_FindSceneObject.unnamed4	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.a	d3_FindSceneObject.rootObj	inferred	high	GOLDDE.0x0043d390	Lookup temporarily detaches the root sibling before traversal.
+2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
+2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
+2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.d	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.

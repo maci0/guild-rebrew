@@ -32,7 +32,7 @@ void ch_SetPosition(int, void*, int);
 char* ch_SelectRandomDummy(void);
 void ReportClientMessage(const char* msg);
 int main_RunFrameLoop(void*, int);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 
 /* lpGebaeudePROT row (0x24d bytes); only the leading type byte is read here. */
 typedef struct {

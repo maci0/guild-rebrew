@@ -19,7 +19,7 @@ int d2_AddElementToWindow(int, int, int, int);
 void d2_ProjectMapCoordToScreen(char*, int, int);
 void d2_FormatPriceText(int, int);
 void d2_PositionControl(int, int, int);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_SelectSceneContext(int, int);
 void d2_UpdateWindowScroll(int);
 
@@ -44,7 +44,7 @@ typedef struct ScrollSlot {
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 void d2_MoveElement(short, short, int);
 void d2_FormatCityScrollEntryText(int, int);
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define CITY_GRID (*(char**) 0xfd7c50)
 #define CITY_BASE_X 0x7e422c
 #define CITY_BASE_Y 0x7e4230

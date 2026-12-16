@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 
@@ -11,7 +11,7 @@ extern volatile int gm_GameTicks;
 int SonnenstrahlenAktiv = 0;
 int SonnenstrahlenStartZeit = 0xffffffff;
 int SonnenstrahlenPhase = 0;
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* d3_CreateSceneModelObject(char*, float*, float*, char*);
 /* ADDRESS: GOLDDE 0x004164d0 */
 void StopSonnenstrahlen(char* objekt, int phase)

@@ -18,7 +18,7 @@ extern unsigned char g_slot_table[];
 
 char* gm_SearchTable67(int id);
 unsigned short* gm_LookupEntityRecordById(int id);
-int d3_FindSceneObject(int a, int b, int c, char* name);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 void he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 
 #if defined(REBREW_GOLD)
@@ -33,7 +33,7 @@ void he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 #define str_ob_TRIBUENE ((char*) 0x006267a8)
 #define str_he_schlaege ((char*) 0x0062679c)
 #define str_he_ausrufezeichen ((char*) 0x00626788)
-char* d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* ptr, char* name);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 

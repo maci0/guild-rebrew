@@ -9,7 +9,7 @@ extern char d2_Windows[];
 extern double dbl_0_35;
 extern char str_dummy_Kartentisch_RECHTS_UNTEN[];
 
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_AnimateCameraToNode(int, int);
 int main_RunFrameLoop(void*, int);
 int d2_LoadForm(int, int, char*);

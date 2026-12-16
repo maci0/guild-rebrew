@@ -2109,7 +2109,7 @@ int gm_FreeObjectListRecursive(LinkedNode** head)
 #include "../../Units/d3/d3_object.h"
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_PreloadCharacterMotions(char*, int, ...);
@@ -2120,7 +2120,7 @@ char SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
 void ch_SetVisible(char*, int);
 #endif
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* d3_SpawnModelObject(char*, float*, float*, char*);
 #define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) g_slot_table + 4))

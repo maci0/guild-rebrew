@@ -1,4 +1,4 @@
-void* d3_FindSceneObject(int a, int b, int c, int d);
+void* d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
 void* sb_PrepareVoice(int a, int b);
 int d3snd_AttachSoundSource(void* a, void* b, int c, int d);
 

@@ -3,7 +3,7 @@
 extern char d3_Universes[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-char* d3_FindSceneObject(char*, int, int, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 

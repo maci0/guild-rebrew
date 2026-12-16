@@ -4,7 +4,7 @@
 #include <string.h>
 extern char str_contact_TRANSPORT[], str_contact_LAGER[], str_ob_MEISTERBRIEF[];
 
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_SetSubtreeVisible(void*, int);
 int main_GetLanguage(void);
 int main_RunFrameLoop(int, int);

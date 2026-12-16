@@ -10,7 +10,7 @@ extern int crt_CtypeTablePtr;
 void d3_VisitSceneObjects(int, int, int, int, void*);
 void d3_SetSubtreeVisible(int, int);
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObject(int, int, int, char*);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_RemoveSubTreeFromCellTree(int, int);
 int gm_SearchTable67(int);
 int atoi(char*);

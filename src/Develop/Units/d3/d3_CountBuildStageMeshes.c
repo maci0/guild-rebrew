@@ -17,7 +17,7 @@ struct list {
 #include "Develop/Units/d3/client_scene_loader.h"
 
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObject(int, int, int, char*);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_VisitSceneObjects(int, int, int, void*, struct list*);
 
 /* ADDRESS: GOLDDE 0x0055a0d0 */

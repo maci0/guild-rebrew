@@ -22,7 +22,7 @@ typedef struct Figure {
 extern float d3_UnitAxisVectors[3];
 extern int g_14abee0[];
 
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void d3_TransformDirection(char*, char*, float*);
@@ -34,9 +34,9 @@ void ch_PreloadCharacterMotions(Figure*, int, char*);
 void RegisterStatusText(Model*, int, int);
 
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
-#define g_14abee0 ((int*)0x1440d80)
+#define g_14abee0 ((int*) 0x1440d80)
 #endif
 
 /* ADDRESS: GOLDDE 0x00522890 */
@@ -59,8 +59,8 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		pos[0] = 0.0f;
 		pos[1] = 0.0f;
 		pos[2] = 0.0f;
-		d3_TransformDirection(h, ((char*)d3_UnitAxisVectors), at);
-		pos[1] = d3_SignedPlanarAngle(((char*)d3_UnitAxisVectors), at);
+		d3_TransformDirection(h, ((char*) d3_UnitAxisVectors), at);
+		pos[1] = d3_SignedPlanarAngle(((char*) d3_UnitAxisVectors), at);
 		d3_SetObjectRotation(f->model, pos);
 		ch_PlaceOnGround(f, 0);
 #if defined(REBREW_GOLD)

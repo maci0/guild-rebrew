@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 #if defined(REBREW_GOLD)
 	char pad0[0x211];
 	unsigned char flags_211;
@@ -24,15 +23,15 @@ extern char str_dummy_s[9];
 
 char* _strupr(char*);
 int sprintf(char*, const char*, ...);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char* src, char* pos, float* out);
 Obj* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_ApplyObjectAnimation(Obj*, char*, int);
 #if defined(REBREW_GOLD)
 char d3_UpdateObjectLighting(char*);
 #define MARKER_FORMAT str_dummy_s
-#define MARKER_MODEL ((char*)0x6251c4)
-#define MARKER_ANIMATION ((char*)0x6251a4)
+#define MARKER_MODEL ((char*) 0x6251c4)
+#define MARKER_ANIMATION ((char*) 0x6251a4)
 #else
 #define MARKER_FORMAT "dummy_%s"
 #define MARKER_MODEL "sp_STADTPUNKT_K"
@@ -71,7 +70,7 @@ char* d3_SpawnCityMarkerObject(char* name)
 	o->x220 = 4;
 	o->x224 = 1;
 	o->flags_212 = (o->flags_212 & 0xf7) | 4;
-	d3_UpdateObjectLighting((char*)o);
+	d3_UpdateObjectLighting((char*) o);
 #else
 	o->a0 = 1;
 	o->x220 = 4;

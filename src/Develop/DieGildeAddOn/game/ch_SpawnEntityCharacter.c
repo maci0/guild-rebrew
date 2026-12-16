@@ -3,7 +3,7 @@
 #include <string.h>
 
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObject(int, int, int, int*);
+int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
 void d3_TransformPoint(char*, char*, int*);
 int gm_SelectEntityHeadSet(int);
 char* ch_CreateAtPosition(char*, float*);

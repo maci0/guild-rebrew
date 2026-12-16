@@ -42,7 +42,7 @@ char* gm_FindOrCreateEntitySlot(char*, char*);
 int cut_AssignTargetOrder(char*, char*, char*, int, int);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
 int gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
-char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, float*, float*);
 int gm_EntitiesDifferByOwnerPtr(char*, char*);
 int cm_SendCutCommand51(int, void*);

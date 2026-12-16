@@ -13,7 +13,7 @@ void* ch_CreateAtPosition(char* name, void* pos);
 void ch_CreateAction(void* obj, int mode, int value);
 void* evt_LoadGfxScript(char* script);
 void evt_CallScriptFunction(void* obj, int argc, ...);
-void* d3_FindSceneObject(void* dev, int flags, void* ptr, char* name);
+void* d3_FindSceneObject(void* rootObj, int flags, void* ptr, char* name);
 void d3_TransformPoint(void* dev, void* pos, void* out);
 int d2_CreateElement(int x, int y, int resourceId);
 void d2_DestroyElement(int kind);
@@ -23,7 +23,7 @@ int main_RunFrameLoop(int handler_fn, int flags);
 #if defined(REBREW_GOLD)
 int d2_CreateElementAt(short, short, int);
 void d2_DestroyGuiElement(int);
-char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define d2_CreateElement d2_CreateElementAt
 #define d2_DestroyElement d2_DestroyGuiElement
