@@ -53,7 +53,7 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetElementFont(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int d2_GetControlValue(int);

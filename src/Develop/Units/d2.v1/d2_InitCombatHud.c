@@ -9,7 +9,7 @@ extern char str_dollar_C[];
 int d2_LoadForm(int, int, int);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
-int d2_AddWindowTextButton(int, int, int, unsigned int, unsigned int);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, unsigned int text, unsigned int windowId);
 void d2_CenterElement(int);
 int d2_AddWindowValueGauge(
 	int x,

@@ -39,7 +39,7 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int gm_GetBuildingSlotCapacity(char*);
 int d2_GetControlValue(int);

@@ -29,7 +29,7 @@ int d2_ShowModalMessageBox(char*, int);
 int d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
 #define MEISTER_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
 #define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
 #define MEISTER_ADD_GAUGE d2_AddWindowSlider

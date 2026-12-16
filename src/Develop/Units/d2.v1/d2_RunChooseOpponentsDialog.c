@@ -25,9 +25,9 @@ int sprintf(char*, const char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifndef REBREW_GOLD
-void d2_SetValueGaugeFlags(int, int);
+void d2_SetValueGaugeFlags(int slot, int flags);
 void d2_SetValueGaugeLabel(int, char*);
-void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
 #endif
 int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void (*)(int), int);

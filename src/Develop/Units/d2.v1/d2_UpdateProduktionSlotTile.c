@@ -57,7 +57,7 @@ void d2_PositionControl(int, int, int);
 int sprintf(char*, const char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
 void d2_AssignElementFont(int, int);
 void d2_MoveElement(int, int, int);
 void d2_DestroyGuiElement(int);

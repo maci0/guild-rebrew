@@ -3,7 +3,7 @@
 #ifndef REBREW_GOLD
 #endif
 
-int d2_AddWindowTextButton(char*, int, int, int, int);
+int d2_AddWindowTextButton(char* offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementFont(int, int);
 
 #ifdef REBREW_GOLD

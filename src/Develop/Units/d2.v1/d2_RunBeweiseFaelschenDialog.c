@@ -68,7 +68,7 @@ void d2_CreateGuiWindow(int, int, int, int, int);
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #else
-void d2_SetValueGaugeStepLabels(int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3);
 #endif
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);

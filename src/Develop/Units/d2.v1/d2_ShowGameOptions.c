@@ -18,7 +18,7 @@ void d2_SetSlotVisibility(int, int);
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #else
 void d2_SetValueGaugeLabel(int, int);
-void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
 #endif
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int main_RunFrameLoop(void*, int);

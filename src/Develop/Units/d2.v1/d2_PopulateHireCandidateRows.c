@@ -5,7 +5,7 @@ void d2_FormatCandidateRolePair(char*, char*);
 int d2_EqualizeWindowButtonWidths(int x, int y, char* text, int window_id);
 void d2_DrawSegmentedBar(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int d2_AddWindowTextButton(int, int, int, int, int);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementWidth(int, int);
 void d2_UpdateWindowScroll(int);
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
@@ -33,7 +33,7 @@ extern int gm_PowerOfTwoMasks[];
 #include "Develop/Units/d2.v1/gold_window.h"
 int d2_ShowTxt(short, short, char*, int);
 int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-int d2_AddWindowTextButton(int, int, int, int, int);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementWidth(int, int);
 #define d2_EqualizeWindowButtonWidths d2_ShowTxt
 #define d2_CreateWindowScrollbar d2_AddSpinControl

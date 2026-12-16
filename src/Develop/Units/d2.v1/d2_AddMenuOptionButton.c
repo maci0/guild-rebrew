@@ -1,6 +1,6 @@
 extern char d2_Controls[];
 
-int d2_AddWindowTextButton(int, int, int, int, int);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementWidth(int, int);
 
 /* ADDRESS: GOLDDE 0x005c5060 */

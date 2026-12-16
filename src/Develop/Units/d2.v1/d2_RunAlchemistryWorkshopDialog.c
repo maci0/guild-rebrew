@@ -53,7 +53,7 @@ int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
 void io_FormatTextBuffer(char*, char*, ...);
-int d2_AddWindowTextButton(int, int, int, char*, int);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, char* text, int windowId);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(void*, int);

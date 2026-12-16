@@ -14,7 +14,7 @@ extern int d2_ProgressOverlayStepCounter;
 
 void d2_UpdateHudVisibility(int show);
 void d2_MarkDialogFormControls(int v);
-int d2_CreateValueGauge(int x, int y, int w, int a, int b, int c, int d);
+int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_PROGRESS_SURF {

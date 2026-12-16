@@ -14,7 +14,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #endif
 
 int d2_MeasureTextWidth(char* s, int font);
-int d2_AddWindowTextButton(int a1, int a2, int a3, int a4, int i);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif

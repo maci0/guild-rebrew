@@ -124,7 +124,7 @@ void d2_CreateGuiWindow(int, int, int, int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_CreateGauge(void*, int, int);
-void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
 void d2_DestroyElement(int);
 
 int d2_CanCloseWindowDuringTutorial(void);

@@ -27,7 +27,7 @@ void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetControlText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifndef REBREW_GOLD
-void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
 #endif
 int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"

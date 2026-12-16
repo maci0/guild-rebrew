@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -29,8 +30,8 @@ typedef struct Chat {
 
 extern unsigned char d2_ChatFilterChannelFlags[8];
 extern int g_14ac628;
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_empty[];
 extern char lb_QuickChatBuffer[];
 
@@ -39,7 +40,7 @@ void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int d2_AddWindowTextButton(int, int, int, int, int);
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementFont(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
@@ -74,7 +75,8 @@ void d2_RunChatConsole(void)
 	n = 0;
 	for (i = 0; i < 768; i++) {
 		if (((House*) gm_EntitySlotTable)[i].kind == 7) {
-			ids[n] = d2_AddElementToWindow(n * 0x30 + 0x64, 4, ((House*) gm_EntitySlotTable)[i].f54, d2_CurrentWindowId);
+			ids[n] =
+				d2_AddElementToWindow(n * 0x30 + 0x64, 4, ((House*) gm_EntitySlotTable)[i].f54, d2_CurrentWindowId);
 			((Ctl*) d2_Controls)[ids[n]].f58 = 1;
 			((Ctl*) d2_Controls)[ids[n]].house = &((House*) gm_EntitySlotTable)[i];
 			d2_SetElementValue(ids[n], d2_ChatFilterChannelFlags[n]);
@@ -94,7 +96,8 @@ void d2_RunChatConsole(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_SelectControl(edit);
-		if ((d2_DialogButtonAction != -1 || io_LastKeyScancode == 0x1c) && (d2_CurrentElementId == win || io_LastKeyScancode == 0x1c)) {
+		if ((d2_DialogButtonAction != -1 || io_LastKeyScancode == 0x1c) &&
+			(d2_CurrentElementId == win || io_LastKeyScancode == 0x1c)) {
 			for (i = 0; i < 8; i++) {
 				if (ids[i] != -1 && d2_GetControlValue(ids[i]) != 0) {
 					chat.names[i] = ((Ctl*) d2_Controls)[ids[i]].house->f4;

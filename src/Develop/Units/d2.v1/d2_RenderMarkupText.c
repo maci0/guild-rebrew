@@ -148,7 +148,7 @@ int d2_SetFieldTextId(int a, int b);
 int d2_AddElementToWindow(int x, int y, int img, int a1);
 void d2_SetControlText(int img, char* text);
 int d2_AddWindowText(int x, int y, int img, int a1);
-int d2_AddWindowTextButton(int x, int y, int name, int table, int a1);
+int d2_AddWindowTextButton(int x, int y, int resourceId, int text, int windowId);
 int _isctype(int c, int type);
 int d2_GetResourceData(int table, int index);
 
