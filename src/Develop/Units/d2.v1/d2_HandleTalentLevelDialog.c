@@ -29,7 +29,7 @@ void d2_CloseActionPopup(Panel* p);
 void he_FreeAction(Panel* p);
 void d2_CreateActionPopupSlot(Panel* p, int a1, int a2, char* fmt, int a4);
 void d2_CenterDialogWindows(int dlg);
-void d2_SetForm(int dlg, int a1);
+void d2_SetForm(int dlg, int window_index);
 int io_AppendText(char*, ...);
 void d3snd_QueueSound(int code, int bank, char* fmt, int variation, int delay);
 

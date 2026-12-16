@@ -1,8 +1,9 @@
-#include <string.h>
-#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <stdio.h>
+#include <string.h>
 extern char d3_Universes[];
 extern const float d3_ZeroVec4[4];
 extern int d3_CurrentContextIndex;
@@ -22,7 +23,7 @@ void d2_ReleaseOverlaySprite(unsigned char*);
 int init_GetGebaeudeSceneName(int idx, char* out);
 void d3_SelectSceneContext(int a, int b);
 char d3_LoadScene(const char* filename, void* stream, int progress);
-void d3_UpdateSceneDetailLevel(char* a1, unsigned char a2);
+void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
 void gv_Free3Fields(int);
 void d3sm_Rebuild(int, int);
 void d3_TraverseSceneObjects(int, int, int, void*);
@@ -80,7 +81,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		tb_SetCallbackPaused((void*) ADDR_538060, 1);
 		restore = 1;
 	}
-	p = (char*) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[prototypeIndex].category + d3_BuildingCategorySceneIndices);
+	p = (char*) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[prototypeIndex].category + d3_BuildingCategorySceneIndices);
 	if (*p == (char) 0xff) {
 		if (gm_InWorldHud != 0 && (d2_SceneOverlayModalCount <= 0 || d2_InsideBuildingActive != 0)) {
 			flags = (main_LoopFlags & 0xfffffff7) | 0x80;
@@ -165,14 +166,15 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 			if (CompareVector3WithinTolerance((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
 				char* d;
 
-				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0)
-					&& (d = ch_SelectRandomDummy()) == 0
-					&& (d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0
-					&& (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0)
+				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0) &&
+					(d = ch_SelectRandomDummy()) == 0 && (d = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) == 0 &&
+					(d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) == 0) {
 					continue;
+				}
 				d3_TransformPoint(d, d + 0x4c, (float*) pos);
 				ch_SetPosition((int) e, pos, 1);
-			} else {
+			}
+			else {
 				ch_SetPosition((int) e, e + 0x38, 1);
 			}
 		}

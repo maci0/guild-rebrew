@@ -48,7 +48,7 @@ extern char str_empty[];
 extern char* d2_ObjektNameTable[];
 
 int d2_FindResourceByName(const char* name);
-int d2_DrawSpriteFromSet(int x, int y, int a3, D2_SPRITE_SET* s, int idx);
+int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* s, int idx);
 void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src);
 int d2_LockSurface(void* s);
 void d2_ReadSurfacePixel(int x, int y, void* s, unsigned char* dst);

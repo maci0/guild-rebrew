@@ -1,8 +1,7 @@
-int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
+int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestSetEntityLevel(int, int);
 void gm_ModifyHealth(int, int);
-
 
 /* ADDRESS: GOLD 0x0049f7f0 */
 /* ADDRESS: GOLDTL 0x0049f230 */

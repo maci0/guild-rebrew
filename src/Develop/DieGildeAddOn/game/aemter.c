@@ -311,7 +311,7 @@ typedef struct {
 int gm_MapZunftToBuildingCategory(int k);
 void gm_GenerateShuffledIndices(int a1, int* arr);
 char* gm_FindSlotById(int market_table_index, int item_id);
-float gm_CalcMarketSlotPriceByObjektId(int a1, int id);
+float gm_CalcMarketSlotPriceByObjektId(int market_index, int id);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int d2_ShowModalMessageBox(char* text, int arg);
 #endif

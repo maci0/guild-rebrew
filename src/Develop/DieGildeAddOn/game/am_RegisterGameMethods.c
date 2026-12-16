@@ -1,16 +1,16 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+
+#include <string.h>
 
 int am_StartDummyRechtschaffenheit(int a1, int a2, int a3);
 int am_RunDummyRechtschaffenheit(void);
 int am_RunDummySicherheit(void);
 int am_RunDummyFortpflanzung(void);
 int cm_RunDummyUnversehrtheit(void);
-int ai_StartDummyBeruf(int a1, int a2, int a3);
+int ai_StartDummyBeruf(int action_kind, int unused_entity, int busy);
 int cm_RunDummyBeruf(void);
 int ai_StartDummyVergnuegen(int mode, int unused, int flag);
 int ai_RunDummyVergnuegen(void);
@@ -32,22 +32,44 @@ int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq);
 int ai_RunSecurityObject(char* e, int* p);
 int ai_StartUseParfuem(int a1, int a2, int a3, unsigned char* a4);
 int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData);
-int ai_ScoreUseTrank(float* firstScore, float* secondScore, int idx, unsigned char* entity,
-	int extra, int* firstResult, int* secondResult);
-int cm_StartUseTrank(int a1, int a2, int a3, unsigned char* a4);
+int ai_ScoreUseTrank(
+	float* firstScore,
+	float* secondScore,
+	int idx,
+	unsigned char* entity,
+	int extra,
+	int* firstResult,
+	int* secondResult
+);
+int cm_StartUseTrank(int unused1, int unused2, int action_type, unsigned char* state);
 int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out);
 int ai_RunObjektKaufen(int* a, char* e, int* b);
-int ai_ScorePamphlete(float* firstScore, float* secondScore, int a3, unsigned char* entity,
-	int skip, int* firstResult, int* secondResult);
-int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7);
-int ai_RunBeleidigen(int a1, int a2, int a3);
+int ai_ScorePamphlete(
+	float* firstScore,
+	float* secondScore,
+	int a3,
+	unsigned char* entity,
+	int skip,
+	int* firstResult,
+	int* secondResult
+);
+int ai_ScoreBeleidigen(float* o1, float* o2, int method_index, char* e, int skip, int first_result, int second_result);
+int ai_RunBeleidigen(int actor, int request, int context);
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 int am_RunBuergermeisterUpgrade(void);
 int ai_StartBuergermeisterKerker(void);
 int ai_StartBaumeister(void);
 int ai_RunDunkleEcke(char* e, char* a, char* b);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
-int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, unsigned char* e, int skip, int* a6, int* a7);
+int ai_ScoreChangeProfession(
+	float* firstScore,
+	float* secondScore,
+	int a3,
+	unsigned char* e,
+	int skip,
+	int* firstResult,
+	int* secondResult
+);
 int ai_RunChangeProfession(char* a, char* b, int c);
 int ai_RunZunftAufruhr(int a, char* e);
 int ai_StartZunftLevel3(int a1, char* e, int a3, char* out);

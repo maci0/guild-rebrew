@@ -5,7 +5,7 @@ extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
 extern char d3_ActiveBombs[];
 extern char* ch_ContextCharacters[32];
 
-WEAPON_SPEC* gm_LookupWeaponSpec(int a1);
+WEAPON_SPEC* gm_LookupWeaponSpec(int lookup_key);
 int* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 int d3_CreateSmokeEmitter(
 	int attached_scene_object,
@@ -47,7 +47,7 @@ int d3_CreateExplosionEmitter(
 	int duration_ticks
 );
 unsigned int cut_RandMod(unsigned int n);
-void d3_ScheduleActionTimer(char* owner, int duration, int a3);
+void d3_ScheduleActionTimer(char* owner, int duration, int timer_arg);
 int cut_HandleUnitDefeat(char* e);
 int ch_QueuePlayAnimation(char* e, const char* name, int param);
 char d3_DestroyObject(void* object);

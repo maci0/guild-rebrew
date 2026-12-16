@@ -15,7 +15,7 @@ void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
-int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
+int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00487700 */

@@ -2,8 +2,7 @@
 /* SIZE 0x21c */
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef struct
-{
+typedef struct {
 	char pad0[9];
 	unsigned char b9;
 	char pada[0x164 - 0xa];
@@ -21,7 +20,7 @@ extern char str_s_s[];
 extern char str_SEANCE_FORMEL_PART_i_0_i[];
 
 int d2_LoadForm(int, int, char*);
-void d2_SetOverlayAnimation(int a1, int idx);
+void d2_SetOverlayAnimation(int unused_arg, int idx);
 void d2_SetForm(int, int);
 int evt_LoadGfxScript(char* name);
 char* gm_FindOrAllocHeadSet(int, int);
@@ -33,7 +32,11 @@ int main_RunFrameLoop(void*, int);
 int io_AppendText(char*, ...);
 void d2_DestroyForm(int);
 
-typedef struct { char pad[0x48]; int x48; int x4c; } S58;
+typedef struct {
+	char pad[0x48];
+	int x48;
+	int x4c;
+} S58;
 
 /* ADDRESS: GOLDTL 0x0058e220 */
 /* ADDRESS: GOLDDE 0x00573ee0 */
@@ -62,12 +65,17 @@ char* d2_RunSeance(char* a1, char* scriptSubjectArg)
 	h = evt_LoadGfxScript(str_LOCATIONS_KRYPTA_SEANCE_KRYPTA_esc);
 	if (h != 0) {
 		subjectFields = &((S58*) scriptSubjectArg)->x48;
-		p = gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, gm_EntitySlotTable[gm_LocalPlayerSlot].b164);
-		if (p == 0)
+		p = gm_FindOrAllocHeadSet(
+			gm_EntitySlotTable[gm_LocalPlayerSlot].b9,
+			gm_EntitySlotTable[gm_LocalPlayerSlot].b164
+		);
+		if (p == 0) {
 			gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, 0);
+		}
 		q = gm_FindOrAllocHeadSet(subjectFields[1], subjectFields[0]);
-		if (q == 0)
+		if (q == 0) {
 			q = gm_FindOrAllocHeadSet(subjectFields[1], 0);
+		}
 		sprintf(text, str_s_s, p + 4, q + 4);
 		evt_RunScriptLine(h, text);
 	}
@@ -80,14 +88,17 @@ char* d2_RunSeance(char* a1, char* scriptSubjectArg)
 			wait[i] = d3snd_QueueSound(-7, 0, name, -1, 0x64);
 		}
 		for (j = 0; j < 8; j++) {
-			while (sb_CheckVoicePlaying(wait[j]) == 0)
+			while (sb_CheckVoicePlaying(wait[j]) == 0) {
 				main_RunFrameLoop(0, 0x743c7);
+			}
 			d2_SetForm(w, 0);
 			io_AppendText((char*) (snd[j]));
-			while (sb_CheckVoicePlaying(wait[j]) != 0)
+			while (sb_CheckVoicePlaying(wait[j]) != 0) {
 				main_RunFrameLoop(0, 0x743c7);
+			}
 		}
-	} else {
+	}
+	else {
 		t0 = gm_GameTicks;
 		wait[0] = 0x47;
 		wait[1] = 0xf8;
@@ -104,7 +115,8 @@ char* d2_RunSeance(char* a1, char* scriptSubjectArg)
 				d2_SetForm(w, 0);
 				if (i >= 8) {
 					d2_DialogCloseRequested = 1;
-				} else {
+				}
+				else {
 					d2_SetForm(w, 0);
 					io_AppendText((char*) (snd[i]));
 					i++;

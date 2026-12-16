@@ -7,12 +7,12 @@ int amt_GetRoleTemplate(int kind, int* out);
 int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned int gm_FindEntityCandidatesInRange(
-	unsigned short* a0,
-	unsigned int a1,
-	unsigned int* a2,
-	float a3,
-	float a4,
-	unsigned short* a5
+	unsigned short* actor,
+	unsigned int requestedCount,
+	unsigned int* queryFlags,
+	float minimumScore,
+	float maximumScore,
+	unsigned short* outIds
 );
 void cm_BeginPacketFieldDelta(char* obj, int id);
 void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);

@@ -20,7 +20,7 @@ int gm_HasActiveSpecialObject(int entity, int objId);
 void gm_ModifyHealth(int id, int amount);
 void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int id, int a1, char* buf, int flags, int a4, char* text);
-int gm_TryRecordCrime(int a0, int a1, int a2, int a3, int a4);
+int gm_TryRecordCrime(int law_index, int comparison_value, int actorId, int targetId, int locationId);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int he_DetectNearbyPatrolAction(int* query);
 int he_StartHandlungSearch(int a0, int a1, int a2);

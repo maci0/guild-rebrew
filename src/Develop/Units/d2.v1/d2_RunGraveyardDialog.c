@@ -25,7 +25,7 @@ void io_FormatTextBuffer(void* dest, int id, ...);
 int d2_CreateRentAGraveDialog(View* view, char* text);
 void d2_RunRentAGraveMenu(unsigned char* input, View* view);
 void d2_DestroyForm(int a);
-void d2_OpenRentAGraveDialog(unsigned char* a1);
+void d2_OpenRentAGraveDialog(unsigned char* dialog_context);
 int d2_ShowModalMessageBox(int a, int b);
 
 /* ADDRESS: GOLD 0x005874a0 */

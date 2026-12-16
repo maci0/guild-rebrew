@@ -29,7 +29,7 @@ int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetElementEnabledVisibility(int idx, int flag);
-int d2_AddWindowSlider(int x, int y, int barLength, int a4, int maxValue, int resourceId, int flags, int win_id);
+int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win_id);
 /* ADDRESS: GOLD 0x005c2b60 */
 void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 {

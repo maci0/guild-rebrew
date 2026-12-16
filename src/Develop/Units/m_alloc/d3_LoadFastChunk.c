@@ -11,7 +11,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 void* vfs_OpenFastChunk(unsigned int asset_path);
-void vfs_ReadDwordTL(void* a0, void* a1);
+void vfs_ReadDwordTL(void* file, void* destination);
 void* d3_LoadOrReuseTexture(void* a0, Col44f250 a1, unsigned int a2, unsigned int a3);
 
 extern char* d3_TextureBank;

@@ -16,7 +16,7 @@ int gm_GetTypeProductValue(int k);
 void cm_RequestMoveCredits(int dst_id, int src_id, char kind, int amount);
 void cm_SendCopyEntityData(char* packet);
 void cm_SendTraceEnd(char* name);
-int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
+int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 /* ADDRESS: GOLDTL 0x0049d640 */
 /* ADDRESS: GOLDDE 0x0048c080 */
 int RunBuergermeister(char* objekt, char* ziel, char* aktion)

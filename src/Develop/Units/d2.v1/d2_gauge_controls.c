@@ -1,5 +1,4 @@
-typedef struct
-{
+typedef struct {
 	char pad0[0x18];
 	int x18;
 	char pad1c[0x40];
@@ -10,8 +9,7 @@ typedef struct
 } Ctl;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
+typedef struct {
 	int x;
 	int y;
 	int x8;
@@ -49,11 +47,10 @@ typedef struct D2_CONTROL_TL {
 	char pad50[0x5c - 0x50];
 	int value_06c;
 	char pad60[0x2e8 - 0x60];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 #endif
-typedef struct
-{
+typedef struct {
 	char pad0[0x18];
 	int x18;
 	char pad1c[0x30];
@@ -64,8 +61,7 @@ typedef struct
 	char* x2f0;
 } D2_GAUGE_CTL;
 
-typedef struct
-{
+typedef struct {
 	int x;
 	int y;
 	unsigned char* obj;
@@ -90,9 +86,9 @@ int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
 void gm_FormatEntityTitleAndName(int, int, int, char*);
 void d2_SetLabelText(int, char*);
-int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void io_FormatTextBuffer(char*, char*, ...);
-int gm_GetEntityRelation(int a1, int a2);
+int gm_GetEntityRelation(int row, int column);
 
 #if defined(REBREW_GOLD)
 #define GAUGE_LABEL (*(char**) 0x1440ac8)
@@ -148,14 +144,14 @@ void d2_CreateGauge(int x, int y, Gauge* s)
 void d2_UpdateGauge(int eArg, int gArg, int full)
 {
 	char buf[0x80];
-	BUILDING_PROTOTYPE *rec;
+	BUILDING_PROTOTYPE* rec;
 	unsigned char* e;
 	D2_GAUGE* g;
 
 	e = (unsigned char*) eArg;
 	g = (D2_GAUGE*) gArg;
 
-	rec = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[**(unsigned char**) (e + 0x16c)];
+	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[**(unsigned char**) (e + 0x16c)];
 	d2_SetForm(g->win, 3);
 	g->x1c = d2_AddElementToWindow(g->x + 2, g->y, *(int*) (e + 0x18c), d2_CurrentWindowId);
 	gm_FormatEntityTitleAndName(*(unsigned short*) e, 1, 1, buf);
@@ -167,18 +163,23 @@ void d2_UpdateGauge(int eArg, int gArg, int full)
 	g->state = 1;
 	((D2_CONTROL_TL*) d2_Controls)[g->icon].associated_object = (char*) e;
 	if (*(int*) (e + 0x174) != 0 && e[0x164] == 0) {
-		if (g->obj[0x165] == rec->role_230)
+		if (g->obj[0x165] == rec->role_230) {
 			io_FormatTextBuffer(buf, str_i_s, *(int*) (e + 0x174), 0x1a39);
-		else if (g->obj[0x165] == rec->role_22f)
+		}
+		else if (g->obj[0x165] == rec->role_22f) {
 			io_FormatTextBuffer(buf, str_i_s, *(int*) (e + 0x174), 0x1a3a);
+		}
 		d2_SetLabelText(g->value, buf);
 		((D2_CONTROL_TL*) d2_Controls)[g->value].value_06c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[g->value].width = 0xa0;
-	} else if (e[0x164] == 0) {
-		if (g->obj[0x165] == rec->role_230)
+	}
+	else if (e[0x164] == 0) {
+		if (g->obj[0x165] == rec->role_230) {
 			io_FormatTextBuffer(buf, "%s", 0x1a3b);
-		else if (g->obj[0x165] == rec->role_22f)
+		}
+		else if (g->obj[0x165] == rec->role_22f) {
 			io_FormatTextBuffer(buf, "%s", 0x1a3c);
+		}
 		d2_SetLabelText(g->value, buf);
 		((D2_CONTROL_TL*) d2_Controls)[g->value].value_06c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[g->value].width = 0xa0;
@@ -187,6 +188,13 @@ void d2_UpdateGauge(int eArg, int gArg, int full)
 		d2_DrawSegmentedBar(g->x, g->y + 0x64, e[0x83], 0x4df);
 		d2_DrawSegmentedBar(g->x, g->y + 0x74, e[0x82], 0x4df);
 	}
-	if (g->bar != -1)
-		d2_SetElementValue(g->bar, 0, 0x64, (int) ((float) ((gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) g->obj) + 128.0) * 100.0) / 255.0));
+	if (g->bar != -1) {
+		d2_SetElementValue(
+			g->bar,
+			0,
+			0x64,
+			(int) ((float) ((gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) g->obj) + 128.0) * 100.0) /
+				   255.0)
+		);
+	}
 }

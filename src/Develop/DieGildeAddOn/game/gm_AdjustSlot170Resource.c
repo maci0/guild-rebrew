@@ -5,7 +5,7 @@ typedef struct {
 
 extern volatile int gm_GameTicks;
 
-char* gm_FindSlot170Entry(int a1);
+char* gm_FindSlot170Entry(int lookup_key);
 
 /* ADDRESS: GOLDDE 0x004dcfd0 */
 int gm_ExecCannonFire(int* a, int flag)
@@ -35,7 +35,7 @@ int gm_ExecCannonFire(int* a, int flag)
 				e = p + i * 0x68;
 				*(SLOT170_ACTION_BLK*) (e + 0x18) = blk;
 				*(int*) (p + 4) |= 2;
-				*(int*) (e + 0x78) = *(int*) ((char*)&gm_GameTicks);
+				*(int*) (e + 0x78) = *(int*) ((char*) &gm_GameTicks);
 				*(int*) (e + 0x74) = 1;
 				*(int*) (e + 0x7c) = 0;
 				if (flag != 0) {

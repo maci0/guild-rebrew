@@ -46,7 +46,7 @@ int d2_AddElementToWindow(short x, short y, int a3, int win);
 #else
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
-int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void d2_SetElementEnabled(int i, int flag);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "d2_gui.h"
 #include "d2_win.h"
-#include "Develop/Units/d2.v1/d2_cannon_state.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
@@ -18,8 +18,14 @@ typedef struct D2_WIN {
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
 #endif
-typedef struct { char pad00[0x5c]; int f5c; char pad60[0x1d0-0x60]; int f1d0; char pad1d4[0x2f4-0x1d4]; } GUI_ROW_5893D0;
-int d2_CreateElement(int x, int y, int a3);
+typedef struct {
+	char pad00[0x5c];
+	int f5c;
+	char pad60[0x1d0 - 0x60];
+	int f1d0;
+	char pad1d4[0x2f4 - 0x1d4];
+} GUI_ROW_5893D0;
+int d2_CreateElement(int x, int y, int resourceId);
 int d2_PositionControl(int x, int y, int win);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 int d2_LoadForm(int a0, int a1, char* text);
@@ -31,7 +37,8 @@ void d2_SetValueGaugeLabel(int id, int value);
 void d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
 float gm_GetNormalizedWeatherStrength(int a0);
-extern int gm_GameTicks; extern int d2_CurrentWindowId;
+extern int gm_GameTicks;
+extern int d2_CurrentWindowId;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
 #define ADDR_9A9218 0xb48689

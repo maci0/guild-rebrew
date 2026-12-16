@@ -26,9 +26,9 @@ int ai_FindEntityInFavorRange(
 );
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int d2_LoadForm(int a1, int a2, char* text);
-void d2_CenterDialogWindows(int a1);
+void d2_CenterDialogWindows(int form_index);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
-void d2_SetForm(int a1, int a2);
+void d2_SetForm(int form_index, int window_index);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int a1, int a2, int a3);
 int main_RunFrameLoop(void* handler_fn, int flags);

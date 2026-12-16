@@ -13,7 +13,7 @@ extern int cut_CombatDefenderEntity;
 extern int cut_BombSampleBank;
 extern char* ch_ContextCharacters[32];
 
-int gm_LookupWeaponSpec(int a1);
+int gm_LookupWeaponSpec(int lookup_key);
 int d3_CreateSmokeEmitter(
 	int attached_scene_object,
 	float* v,
