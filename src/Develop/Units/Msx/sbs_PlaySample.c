@@ -99,8 +99,11 @@ int sbs_PlaySample(char* name, char* ext)
 				found = ((SBS_SAMPLE_ENTRY*) found)->next_sample;
 			}
 			if (found != 0) {
-				result = sbs_PlaySample(found, ext);
-				return result;
+				int child_result;
+
+				child_result = sbs_PlaySample(found, ext);
+				result = child_result;
+				return child_result;
 			}
 			return result;
 		}

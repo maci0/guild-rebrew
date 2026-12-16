@@ -674022,38 +674022,43 @@ file = "src/Develop/Units/Msx/sbs_PlaySample.c"
 symbol = "_sbs_PlaySample"
 name = "sbs_PlaySample"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:55:22+00:00"
-status = "SIZE_MISMATCH"
-blocker = "faithful body 612B vs native 689B, 49/704; inline strstr/strcat path assembly and nested list walk differ"
-similarity = 96.760259
+updated_by = "test"
+updated_at = "2026-12-16T09:17:30+00:00"
+status = "RELOC"
+similarity = 96.969696
 
 ["GOLDTL.0x00425550".verification]
-source_hash = "5dc817100b8a639a499a1464b0da839994c71cb97dfc2208c66db6561dd6a10d"
+source_hash = "47ba69fc458bd7711f53586b2808654390afc22f670ee4ad9c6a540d142f2bd3"
 reference_hash = "1b6590d87b4f451eb18eadaefaa45dcaa1fb7e366f9c82dd2dce8dddb8fb99ab"
 reference_size = "672"
-headers_hash = "8373ac6380c9081467cd9abe41cc37774382ac8045f67cba86f66cacc87e851d"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "85c083e8e1414f1b112f09869e627385aa9885c56d8e8ae4f6c02f9c9ba5ad81"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x425550"
 context_hash = ""
 defines = "(none)"
-input_hash = "93db06194ff903ff92cc409fb7bcf1a95662e1be020e824c6b7fa0064ef38e4b"
+input_hash = "fbf6487d984147d6afbc6adf98dc8e055351bdb26868d5070f00941ac3e1fd7c"
 aligned_pairs = 224
 target_instructions = 231
-candidate_instructions = 232
-hunks = 8
-similarity = 96.760259
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:20+00:00"
+candidate_instructions = 231
+hunks = 7
+similarity = 96.969696
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T09:17:30+00:00"
 
 [["GOLDTL.0x00425550".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T21:02:38.705770+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00425550".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T09:17:30.813738+00:00"
 updated_by = "test"
 ["GOLDTL.0x005da560"]
 size = 701
