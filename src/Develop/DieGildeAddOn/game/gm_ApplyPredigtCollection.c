@@ -38,7 +38,7 @@ float gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
 int gm_GetBuildingTechEffect(char* a, int b, int c);
 float gm_RandomFloat01(void);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void cm_RequestChangeFloat(int entity_id, int offset, float a3);
+void cm_RequestChangeFloat(int entity_id, int offset, float delta);
 float gm_CalcSkillDuelScore(PREDIGT_ENTITY* a, PREDIGT_ENTITY* b, int k);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 

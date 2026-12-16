@@ -8,14 +8,14 @@ typedef unsigned int u32;
 void* gm_LookupEntityRecordById(int a1);
 void* he_StartHandlungSearch(int n, ...);
 void* he_fn_Handlung(void);
-void he_NotifyObjektMessage(void* a1);
-void gm_AddTime(void* clock, int a2, int a3, int a4);
+void he_NotifyObjektMessage(void* noticeEntity);
+void gm_AddTime(void* clock, int hours_to_add, int minutes_to_add, int seconds_to_add);
 void gm_ModifyHealth(int id, int amount);
 int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId);
 int gm_RandomMod(int);
 int gm_HasActiveSpecialObject(char* entity, int objId);
-void he_NotifyAction0x35Blocked(void* a1, void* a2);
-void he_NotifyAction0x35Success(void* a1);
+void he_NotifyAction0x35Blocked(void* firstEntity, void* secondEntity);
+void he_NotifyAction0x35Success(void* recipient);
 
 #include "Develop/client_types.h"
 

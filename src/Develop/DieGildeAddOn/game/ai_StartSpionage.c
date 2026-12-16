@@ -6,13 +6,13 @@ extern float g_664188;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int gm_RandomMod(int a0);
+int gm_RandomMod(int modulus);
 int gm_GetSeasonTreasury(short* ent, unsigned char player);
 int ai_SelectRankedCandidates(
 	short* actor,
 	int requested_count,
 	int* filter_flags,
-	int a3,
+	int minimum_score,
 	float maximum_score,
 	int* candidate_slots
 );

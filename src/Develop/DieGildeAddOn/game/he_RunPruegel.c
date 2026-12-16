@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 int cm_GetCommandStatus(int command_handle);
 int cm_GetCommandResult(int slot_idx);
-int gm_GetEntityTableEntry(int a0);
+int gm_GetEntityTableEntry(int entity);
 int cm_RequestTransferCurrencyNoKill(
 	int destination_entity_id,
 	int source_entity_id,
@@ -14,19 +14,19 @@ int gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argu
 int ch_StartMovement(int who, int key, int target, int name, int mode, int text);
 int gm_LookupEntityRecordById(int a0);
 void gm_AddTime(int* p, int hours_to_add, int minutes_to_add, int seconds_to_add);
-int gm_CompareGameTime(int a0, int a1);
+int gm_CompareGameTime(int first_time, int second_time);
 int gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2);
 int gm_HasActiveSpecialObject(int entity, int objId);
 void gm_ModifyHealth(int id, int amount);
 void io_FormatTextBuffer(char* buf, int id, ...);
-void he_PostEntityMessage(int id, int a1, char* buf, int flags, int a4, char* text);
+void he_PostEntityMessage(int id, int message_arg, char* buf, int flags, int message_value, char* text);
 int gm_TryRecordCrime(int law_index, int comparison_value, int actorId, int targetId, int locationId);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int he_DetectNearbyPatrolAction(int* query);
 int he_StartHandlungSearch(int a0, int a1, int a2);
 int cm_RequestLinkEvidence(int evidenceKey, int ownerId);
 void cm_RequestKillSpieler(int entityId, int flag);
-void he_FreeAction(int a0);
+void he_FreeAction(int action);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_NACHRICHTEN_HS_17[19];
 extern char str_Pruegel[7];

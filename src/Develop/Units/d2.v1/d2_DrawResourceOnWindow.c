@@ -6,7 +6,7 @@ typedef struct {
 } D2_WINDOW_SURFACE_SLOT;
 
 int d2_GetResourceData(int a);
-void d2_DrawSpriteFromSet(int x, int y, int a3, int set, int idx);
+void d2_DrawSpriteFromSet(int x, int y, int unused, int set, int idx);
 
 extern int d2_Windows[96];
 /* ADDRESS: GOLDTL 0x00472fa0 */

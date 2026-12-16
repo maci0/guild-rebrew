@@ -7,13 +7,23 @@ typedef struct GM_MSG33_REQUEST {
 	unsigned short f4;
 } GM_MSG33_REQUEST;
 
-int gm_RandomMod(int a0);
+int gm_RandomMod(int modulus);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_HasActiveSpecialObject(void* p, int n);
 int gm_DeductRandomBuildingGood(void* q, int* out, float f);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 void io_FormatTextBuffer(char* out, int fmt, ...);
-void he_MessageBoxQuickjump(int id, int a1, char* s, int flag, int a4, int x, int y, int name, int text2);
+void he_MessageBoxQuickjump(
+	int id,
+	int message_arg,
+	char* s,
+	int flag,
+	int message_value,
+	int x,
+	int y,
+	int name,
+	int text2
+);
 
 /* ADDRESS: GOLDTL 0x004bae40 */
 /* ADDRESS: GOLDDE 0x004a8ee0 */

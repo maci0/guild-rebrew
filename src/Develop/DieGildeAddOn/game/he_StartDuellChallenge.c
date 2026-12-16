@@ -18,7 +18,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 void gm_TryRecordCrime(int a, int b, int c, int d, int e);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void gm_GenerateShuffledIndices(int n, int* out);
-void cm_RequestClearEvidenceLink(int key, int owner, int a3);
+void cm_RequestClearEvidenceLink(int key, int owner, int reserved_value);
 int gm_IncrementMissionActionCount(char* entity_id, int kind);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void cm_RequestModifyHealth(int entityId, int delta);

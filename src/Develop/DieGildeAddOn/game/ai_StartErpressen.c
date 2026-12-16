@@ -13,7 +13,7 @@ typedef struct Msg {
 } Msg;
 /* SIZE 0x18 */
 
-int ai_SelectPrivTarget(int a1, int entity, int a3, Msg* a, Msg* b);
+int ai_SelectPrivTarget(int forwarded_arg, int entity, int unused, Msg* a, Msg* b);
 
 /* ADDRESS: GOLDTL 0x0049d0d0 */
 /* ADDRESS: GOLDDE 0x0048bb10 */

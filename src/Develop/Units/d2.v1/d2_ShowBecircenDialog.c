@@ -21,7 +21,7 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_DestroyForm(int dlg);
 int d2_GetControlValue(int h);
 int d2_CheckActionBlocker(void* tbl, int player);
-int gm_CalcBecircenFavor(void* tbl, int a0, int player);
+int gm_CalcBecircenFavor(void* tbl, int second_entity, int player);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 
 #if defined(REBREW_GOLD)

@@ -3,7 +3,7 @@ extern char str_empty[];
 int sprintf(char* buf, const char* fmt, ...);
 
 char* gm_LookupEntityRecordById(int a1);
-int amt_IsNextOfficeStep(char* a1, int role);
+int amt_IsNextOfficeStep(char* entity, int role);
 int ai_CompareOfficeCandidates(
 	unsigned short* subjectEntity,
 	unsigned short* candidateA,

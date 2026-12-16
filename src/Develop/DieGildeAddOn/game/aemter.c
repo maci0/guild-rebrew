@@ -160,7 +160,7 @@ void* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);
 void io_FormatTextBuffer(char* buf, int id, ...);
-void he_PostEntityMessage(int id, int a2, void* p, int flags, int a5, void* p6);
+void he_PostEntityMessage(int id, int message_arg, void* p, int flags, int message_value, void* p6);
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 char* gm_AddObjekt(void);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -309,7 +309,7 @@ typedef struct {
 } slot80;
 
 int gm_MapZunftToBuildingCategory(int k);
-void gm_GenerateShuffledIndices(int a1, int* arr);
+void gm_GenerateShuffledIndices(int count, int* arr);
 char* gm_FindSlotById(int market_table_index, int item_id);
 float gm_CalcMarketSlotPriceByObjektId(int market_index, int id);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);

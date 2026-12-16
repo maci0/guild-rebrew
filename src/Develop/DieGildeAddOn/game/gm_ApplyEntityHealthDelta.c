@@ -7,8 +7,7 @@ void* memset(void*, int, unsigned int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* SIZE 0x21c */
-typedef struct
-{
+typedef struct {
 	unsigned short id;
 	unsigned char kind;
 	char pad3;
@@ -28,13 +27,11 @@ typedef struct
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/client_types.h"
 
-
 /* SIZE 0xe */
-
 
 #include "Develop/client_types.h"
 #if defined(REBREW_SERVERDE)
-#define SIM_HEALTH_CLOCK (*(pos14_7f4c00*)&gm_CurrentYear)
+#define SIM_HEALTH_CLOCK (*(pos14_7f4c00*) &gm_CurrentYear)
 #define SIM_HEALTH_SLOTS g_slot_table
 #else
 extern pos14_7f4c00 gm_GameTime;
@@ -42,12 +39,11 @@ extern pos14_7f4c00 gm_GameTime;
 #define SIM_HEALTH_SLOTS gm_EntitySlotTable
 #endif
 
-
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
 void cm_SendCopyEntityData(char* msg);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
-void cm_RequestChangeFloat(int a1, int a2, float a3);
+void cm_RequestChangeFloat(int entity_id, int offset, float delta);
 
 /* ADDRESS: GOLDTL 0x004ff210 */
 /* ADDRESS: GOLDDE 0x004eac20 */
@@ -58,9 +54,10 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 	char msg[0xf8];
 	HEALTH_DELTA_ENTITY_VIEW* e;
 
-	e = &((HEALTH_DELTA_ENTITY_VIEW*)SIM_HEALTH_SLOTS)[id];
-	if (e->id == 0xffff || e->kind == 10 || e->alive == 0)
+	e = &((HEALTH_DELTA_ENTITY_VIEW*) SIM_HEALTH_SLOTS)[id];
+	if (e->id == 0xffff || e->kind == 10 || e->alive == 0) {
 		return -1.0f;
+	}
 	if (e->kind != 0x14) {
 		res = (e->age <= e->span ? (e->hi - e->lo) / e->span * e->age + e->lo : e->hi) + ((float) e->bonus + delta);
 		res = (res > 0.0 ? res : 0.0);

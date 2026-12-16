@@ -12,7 +12,7 @@ int gm_GetEntityRelation(int row, int column);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void he_FreeAction(int a0);
+void he_FreeAction(int action);
 
 /* ADDRESS: GOLD 0x0055de60 */
 /* ADDRESS: GOLDTL 0x00566110 */

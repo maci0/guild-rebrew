@@ -34,10 +34,10 @@ int ai_FindEntityInFavorRange(
 );
 extern int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 extern int gm_SumQueryEntryValues(int a0, unsigned char a1);
-extern unsigned short gm_RandomMod(int a0);
+extern unsigned short gm_RandomMod(int modulus);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
-extern float gm_GetCityStatsSummary(float* a0);
+extern float gm_GetCityStatsSummary(float* city_stats_out);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
 /* ADDRESS: GOLDDE 0x0048c7c0 */

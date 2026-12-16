@@ -7,8 +7,8 @@ extern char str_Expecting_semicolon[];
 #include <string.h>
 extern void evt_ReadToken(int stream, void* out);
 extern int evt_FindSymbol(int ctx, char* text);
-extern int evt_AllocVariable(int a0, unsigned int type, int count);
-extern void evt_LogScriptError(int a0, int pos, char* text);
+extern int evt_AllocVariable(int script, unsigned int type, int count);
+extern void evt_LogScriptError(int script, int pos, char* text);
 extern int evt_ParseFunctionArgs(int script, void* rec);
 
 /* ADDRESS: GOLDTL 0x00427830 */

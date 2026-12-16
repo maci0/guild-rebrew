@@ -4,9 +4,9 @@ extern int* evt_ScriptErrorLog;
 extern int evt_ScriptErrorCount;
 
 int evt_ParseScript(int script);
-int evt_FindDefinition(int a0, char* name);
-void evt_LogScriptError(int a0, int pos, char* msg);
-void evt_RequestScriptExit(int a0);
+int evt_FindDefinition(int script, char* name);
+void evt_LogScriptError(int script, int pos, char* msg);
+void evt_RequestScriptExit(int script);
 void evt_EnterFunction(int context, int script_function);
 int sprintf(char* a0, const char* a1, ...);
 char* strcpy(char* a0, const char* a1);

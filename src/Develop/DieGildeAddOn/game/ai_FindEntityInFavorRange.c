@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char* g_entity_ptr;
 
-unsigned short gm_RandomMod(int a0);
+unsigned short gm_RandomMod(int modulus);
 float gm_CalcEntityFavor(int entityId, int targetId, int flags);
 
 /* ADDRESS: GOLDTL 0x004a5e60 */

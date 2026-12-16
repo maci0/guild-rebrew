@@ -41,7 +41,7 @@ int gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
 char* gm_FindBuildingOwner(char* p);
 void io_FormatTextBuffer(char* buf, int a, int b, int c, char* p);
 void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, char* fmt);
-void he_FreeAction(char* a0);
+void he_FreeAction(char* action);
 
 /* Placement step for the transport/warehouse action: validates the current
    map cell, advances the hauled amount along the way, places the icon and
@@ -49,7 +49,7 @@ void he_FreeAction(char* a0);
 /* ADDRESS: GOLD 0x00571940 */
 /* ADDRESS: GOLDTL 0x00579de0 */
 /* ADDRESS: GOLDDE 0x0055fc40 */
-void he_RunGrabpflege(char* a0)
+void he_RunGrabpflege(char* action)
 {
 	Place579* place;
 	char text[1024];
@@ -66,12 +66,12 @@ void he_RunGrabpflege(char* a0)
 	win = gm_GetSeason((int*) &gm_GameTime);
 	value = *&gm_GameTime.b & 0xffff;
 	if (((float) value >= gm_BuildingCloseHours[win] || (float) value < gm_BuildingOpenHours[win]) &&
-		((Place579*) a0)->status != -1 && ((Place579*) a0)->status != -2) {
-		((Place579*) a0)->posBC = gm_GameTime;
-		gm_AddTime(&((Place579*) a0)->pos52, 0, 5, 0);
+		((Place579*) action)->status != -1 && ((Place579*) action)->status != -2) {
+		((Place579*) action)->posBC = gm_GameTime;
+		gm_AddTime(&((Place579*) action)->pos52, 0, 5, 0);
 		return;
 	}
-	place = (Place579*) a0;
+	place = (Place579*) action;
 	if (place->idx == 0xffff || place->xc == -1) {
 		goto end;
 	}
@@ -119,12 +119,12 @@ void he_RunGrabpflege(char* a0)
 	if (slot != 0 && v > 0) {
 		gv_RequestUpdateProductionProgress(rec, place->xb0, place->xb4, v);
 		if (!entity) {
-			he_FreeAction(a0);
+			he_FreeAction(action);
 			return;
 		}
 		fig = gm_FindBuildingOwner(rec);
 		io_FormatTextBuffer(text, 0x4126, 0x411e, entity->entity_index.u16, rec);
-		row = (int) (((HE_ACTION_RECORD*) a0)->house) * 0x21c;
+		row = (int) (((HE_ACTION_RECORD*) action)->house) * 0x21c;
 		if ((gm_EntitySlotTable[row + 2] == 6 || gm_EntitySlotTable[row + 2] == 7) &&
 			(!fig || !(((ENTITY_SLOT*) fig)->f_1b4.u8 & 1))) {
 			he_MessageBoxQuickjump(
@@ -144,5 +144,5 @@ void he_RunGrabpflege(char* a0)
 		((void (*)(int a, int b, int id, int d)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, 0);
 	}
 end:
-	he_FreeAction(a0);
+	he_FreeAction(action);
 }

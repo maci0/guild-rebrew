@@ -50,7 +50,13 @@ float amt_ScoreOfficeCandidate(
 	int doubleFavor
 );
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
-int amt_SendOfficeCommand(unsigned char id, char* a2, char* a3, int a4, int a5);
+int amt_SendOfficeCommand(
+	unsigned char id,
+	char* owner_entity,
+	char* setter_entity,
+	int office_status,
+	int validation_mode
+);
 void cm_SendCopyEntityData(char* msg);
 void amt_SendSpecialOfficeSlot(int slot);
 

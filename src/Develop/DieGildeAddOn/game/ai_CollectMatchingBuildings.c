@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
 
-unsigned short gm_RandomMod(int a0);
+unsigned short gm_RandomMod(int modulus);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, int flags);
 

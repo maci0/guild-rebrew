@@ -22,7 +22,7 @@ struct D2_DEATH_PACT_MSG {
 	int f58;
 	char pad5c[0x9c];
 };
-void d2_InitPlayerBar(void* a1, int a2);
+void d2_InitPlayerBar(void* unused, int entity_filter_mode);
 int d2_LoadForm(int a1, int a2, char* path);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_CenterDialogWindows(int form_index);
