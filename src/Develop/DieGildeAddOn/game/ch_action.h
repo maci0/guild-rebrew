@@ -51,11 +51,18 @@ int ch_FindNearbyWalkers(char* self, char** out);
 void ch_RunQueuedAniScript(char* task);
 #endif
 char* ch_AttachEntityGfxScript(char* ent, int script_id);
-int ch_ReplanBlockedPath(int a0, int a1, int* a2);
-int ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6);
+int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers);
+int ch_ConvertGridPointToCharacterGrid(
+	int grid_x,
+	int grid_y,
+	int grid_z,
+	int grid_context,
+	int out_grid_x,
+	int out_grid_y
+);
 int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
-int ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy);
-void ch_CollectContextCharacters(char* b);
+int ch_WorldToGridCoordinates(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z);
+void ch_CollectContextCharacters(char* building);
 char* ch_QueueWalkToDummy(char* owner, char* e);
 char ch_FindWalkableCell(char* map, float* from, float* to, int x, int y, int* outX, int* outY, int maxRows, int flags);
 char* ch_AttachAni(char* obj, char* name, unsigned char force);

@@ -7,7 +7,7 @@ char* ch_CreateAction(char* e, int kind, ...);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040cad0 */
-int LookAtCharacter(char** a, char** b)
+int LookAtCharacter(char** character, char** target_character)
 {
 	float yaw_radians;
 	float turn_angles[3];
@@ -15,16 +15,16 @@ int LookAtCharacter(char** a, char** b)
 	float wrapped_turn[3];
 	char* actor;
 
-	if (*a == 0 || *b == 0) {
+	if (*character == 0 || *target_character == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 1;
 	}
-	yaw_radians = d3_ComputeYawToTarget(*(int*) (*a + 0x34), *(char**) (*b + 0x34) + 0x4c);
+	yaw_radians = d3_ComputeYawToTarget(*(int*) (*character + 0x34), *(char**) (*target_character + 0x34) + 0x4c);
 	turn_angles[0] = 0.0f;
 	turn_angles[1] = yaw_radians;
 	turn_angles[2] = 0.0f;
-	d3_WrapEulerAnglesPi(turn_angles, *(char**) (*a + 0x34) + 0x84, wrapped_turn, wrapped_rotation);
-	actor = *a;
+	d3_WrapEulerAnglesPi(turn_angles, *(char**) (*character + 0x34) + 0x84, wrapped_turn, wrapped_rotation);
+	actor = *character;
 	turn_angles[0] += *(float*) (*(char**) (actor + 0x34) + 0x84);
 	turn_angles[1] += *(float*) (*(char**) (actor + 0x34) + 0x88);
 	turn_angles[2] += *(float*) (*(char**) (actor + 0x34) + 0x8c);

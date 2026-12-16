@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* evt_CurrentScript;
 void d3_TransformPoint(char* src, char* pos, float* out);
@@ -8,36 +6,38 @@ void d3_TransformPoint(char* src, char* pos, float* out);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040c9b0 */
-char* DummyBlocked(char** a, int* range)
+char* DummyBlocked(char** dummy, int* range)
 {
-	float pos[4];
-	char* result;
-	char* e;
-	char* t;
-	int i;
+	float dummy_position[4];
+	char* blocking_character;
+	char* character;
+	char* action;
+	int slot_index;
 
-	result = 0;
-	if (*a == 0) {
+	blocking_character = 0;
+	if (*dummy == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	i = 0;
-	d3_TransformPoint(*a, *a + 0x4c, pos);
-	for (; i < 0x300; i++) {
-		e = ((char**)ch_CharacterSlots)[i];
-		if (e != 0 && *(char**) (e + 0x88) == ((char*)d3_ActiveScene) && *(int*) (e + 0x2c) == evt_ActiveContextId) {
-			if (CompareVector3WithinTolerance((float*) (*(char**) (e + 0x34) + 0x4c), pos, *range)) {
-				result = ((char**)ch_CharacterSlots)[i];
+	slot_index = 0;
+	d3_TransformPoint(*dummy, *dummy + 0x4c, dummy_position);
+	for (; slot_index < 0x300; slot_index++) {
+		character = ((char**) ch_CharacterSlots)[slot_index];
+		if (character != 0 && *(char**) (character + 0x88) == ((char*) d3_ActiveScene) &&
+			*(int*) (character + 0x2c) == evt_ActiveContextId) {
+			if (CompareVector3WithinTolerance((float*) (*(char**) (character + 0x34) + 0x4c), dummy_position, *range)) {
+				blocking_character = ((char**) ch_CharacterSlots)[slot_index];
 				break;
 			}
-			t = *(char**) (((char**)ch_CharacterSlots)[i] + 0x128);
-			if (t != 0 && t[9] == 0x2d && CompareVector3WithinTolerance((float*) (t + 0x134), pos, *range)) {
-				result = ((char**)ch_CharacterSlots)[i];
+			action = *(char**) (((char**) ch_CharacterSlots)[slot_index] + 0x128);
+			if (action != 0 && action[9] == 0x2d &&
+				CompareVector3WithinTolerance((float*) (action + 0x134), dummy_position, *range)) {
+				blocking_character = ((char**) ch_CharacterSlots)[slot_index];
 				break;
 			}
 		}
 	}
-	return result;
+	return blocking_character;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

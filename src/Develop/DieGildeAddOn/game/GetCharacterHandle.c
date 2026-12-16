@@ -1,23 +1,21 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 extern char str_GetCharacterHandle_not_found[];
 
-
-
 int ch_FindCharacterByName(int);
 int sprintf(char*, char*, ...);
 extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040c060 */
-int GetCharacterHandle(int* id)
+int GetCharacterHandle(int* character_name)
 {
-	char buf[0x80];
-	int r;
+	char error_message[0x80];
+	int character_handle;
 
-	r = ch_FindCharacterByName(*id);
-	if (r == 0) {
-		sprintf(buf, str_GetCharacterHandle_not_found, *id);
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
+	character_handle = ch_FindCharacterByName(*character_name);
+	if (character_handle == 0) {
+		sprintf(error_message, str_GetCharacterHandle_not_found, *character_name);
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), error_message);
 	}
-	return r;
+	return character_handle;
 }

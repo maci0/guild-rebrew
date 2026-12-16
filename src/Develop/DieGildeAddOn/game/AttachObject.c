@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
-
-
 #include <string.h>
 
 void ch_SetBodyAttachment(char* e, int slot, int v);
@@ -9,20 +7,22 @@ void ch_SetBodyAttachment(char* e, int slot, int v);
 /* `slot` is left unset for an unknown name; the reference reads it from the
  * homed parameter slot. */
 /* ADDRESS: GOLDDE 0x0040ce00 */
-int AttachObject(char** a, const char* name, int* v)
+int AttachObject(char** character, const char* name, int* model_name)
 {
 	int slot;
 
-	if (*a == 0) {
+	if (*character == 0) {
 		return 0;
 	}
 	if (strcmp(name, "d3_LeftHand") == 0) {
 		slot = 1;
-	} else if (strcmp(name, "d3_RightHand") == 0) {
+	}
+	else if (strcmp(name, "d3_RightHand") == 0) {
 		slot = 2;
-	} else if (strcmp(name, "d3_Head") == 0) {
+	}
+	else if (strcmp(name, "d3_Head") == 0) {
 		slot = 3;
 	}
-	ch_SetBodyAttachment(*a, slot, *v);
+	ch_SetBodyAttachment(*character, slot, *model_name);
 	return 1;
 }

@@ -6,23 +6,23 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040c5a0 */
-int SitDownAtOnce(char** a, char** v)
+int SitDownAtOnce(char** character, char** animation_name)
 {
-	char* r;
+	char* action;
 
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) SitDownAtOnce) {
-		if (*(int*) (*a + 0x128) != 0) {
+		if (*(int*) (*character + 0x128) != 0) {
 			*(void**) (evt_CurrentScript + 0xc60) = (void*) SitDownAtOnce;
 		}
 		return 0;
 	}
-	if (*a == 0) {
+	if (*character == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 1;
 	}
-	r = CreateAnimationEvent(*a, *v);
-	if (r != 0) {
-		*(int*) (r + 0x18c) |= 1;
+	action = CreateAnimationEvent(*character, *animation_name);
+	if (action != 0) {
+		*(int*) (action + 0x18c) |= 1;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(void**) (evt_CurrentScript + 0xc60) = (void*) SitDownAtOnce;

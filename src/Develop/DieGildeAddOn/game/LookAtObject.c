@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
-
-
 extern char* evt_CurrentScript;
 extern float flt_rad_to_deg;
 void d3_TransformPoint(char* src, char* pos, float* out);
@@ -10,17 +8,17 @@ char* ch_CreateAction(char* e, int kind, ...);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040cbc0 */
-int LookAtObject(char** a, char** b)
+int LookAtObject(char** character, char** target_object)
 {
-	float pos[4];
-	float f;
+	float target_position[4];
+	float yaw_degrees;
 
-	if (*a == 0 || *b == 0) {
+	if (*character == 0 || *target_object == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 1;
 	}
-	d3_TransformPoint(*b, *b + 0x4c, pos);
-	f = d3_ComputeYawToTarget(*(int*) (*a + 0x34), pos) * flt_rad_to_deg;
-	ch_CreateAction(*a, 7, (int) f, 0);
+	d3_TransformPoint(*target_object, *target_object + 0x4c, target_position);
+	yaw_degrees = d3_ComputeYawToTarget(*(int*) (*character + 0x34), target_position) * flt_rad_to_deg;
+	ch_CreateAction(*character, 7, (int) yaw_degrees, 0);
 	return 0;
 }
