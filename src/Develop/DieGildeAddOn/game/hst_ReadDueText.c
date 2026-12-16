@@ -12,35 +12,41 @@ void hst_ParseText_Real(int out, int src);
 /* ADDRESS: GOLD 0x004b3280 */
 /* ADDRESS: GOLDTL 0x004b33c0 */
 /* ADDRESS: GOLDDE 0x004a16e0 */
-int hst_ReadDueText(int a0, char* textOut)
+int hst_ReadDueText(int date_text, char* textOut)
 {
-	int v5;
-	int v4[4];
+	int result;
+	int parsed_date[4];
 	int diff;
 
 	do {
-		if (hst_HistoryTextActive == 0)
+		if (hst_HistoryTextActive == 0) {
 			goto inactive;
-		if (((int (*)(int pos, int n, int* out, int a1)) hst_ParseDate)(hst_HistoryTextCursor, 3, v4, a0) == 0)
+		}
+		if (((int (*)(int pos, int flags, int* out, int date_text))
+				 hst_ParseDate)(hst_HistoryTextCursor, 3, parsed_date, date_text) == 0) {
 			goto parse_err;
-		diff = gm_GameTime - v4[0];
+		}
+		diff = gm_GameTime - parsed_date[0];
 		if (diff == 1) {
-			v5 = 1;
+			result = 1;
 			hst_ParseText_Real((int) textOut, hst_HistoryTextCursor + 1);
-			if (*textOut == 0)
-				v5 = 6;
-		} else {
+			if (*textOut == 0) {
+				result = 6;
+			}
+		}
+		else {
 			if (diff <= 1) {
-				v5 = 2;
+				result = 2;
 				continue;
 			}
-			v5 = 0;
+			result = 0;
 		}
 		hst_HistoryTextCursor += 3;
-		if (hst_HistoryTextSize < hst_HistoryTextCursor)
+		if (hst_HistoryTextSize < hst_HistoryTextCursor) {
 			hst_HistoryTextActive = 0;
-	} while (v5 == 0 || v5 == 6);
-	return v5;
+		}
+	} while (result == 0 || result == 6);
+	return result;
 inactive:
 	return 3;
 parse_err:

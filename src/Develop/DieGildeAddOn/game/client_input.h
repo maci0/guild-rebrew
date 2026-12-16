@@ -1,8 +1,8 @@
 #ifndef CLIENT_INPUT_H
 #define CLIENT_INPUT_H
 
-#include <windows.h>
 #include <dinput.h>
+#include <windows.h>
 
 /* Inferred subsystem header. These are the observed COM interface prefixes,
  * not complete allocations or complete DirectInput vtables. The used methods
@@ -13,33 +13,37 @@ typedef struct INPUT_SYSTEM INPUT_SYSTEM;
 
 /* Observed device vtable prefix: 0x38 bytes on x86. */
 typedef struct INPUT_DEVICE_VTABLE {
-    HRESULT (__stdcall* QueryInterface)(INPUT_DEVICE*, REFIID, void**);
-    ULONG (__stdcall* AddRef)(INPUT_DEVICE*);
-    ULONG (__stdcall* Release)(INPUT_DEVICE*);
-    HRESULT (__stdcall* GetCapabilities)(INPUT_DEVICE*, LPDIDEVCAPS);
-    HRESULT (__stdcall* EnumObjects)(INPUT_DEVICE*, LPDIENUMDEVICEOBJECTSCALLBACKA, void*, DWORD);
-    HRESULT (__stdcall* GetProperty)(INPUT_DEVICE*, REFGUID, LPDIPROPHEADER);
-    HRESULT (__stdcall* SetProperty)(INPUT_DEVICE*, REFGUID, LPCDIPROPHEADER);
-    HRESULT (__stdcall* Acquire)(INPUT_DEVICE*);
-    HRESULT (__stdcall* Unacquire)(INPUT_DEVICE*);
-    HRESULT (__stdcall* GetDeviceState)(INPUT_DEVICE*, DWORD, void*);
-    HRESULT (__stdcall* GetDeviceData)(INPUT_DEVICE*, DWORD, LPDIDEVICEOBJECTDATA, LPDWORD, DWORD);
-    HRESULT (__stdcall* SetDataFormat)(INPUT_DEVICE*, LPCDIDATAFORMAT);
-    HRESULT (__stdcall* SetEventNotification)(INPUT_DEVICE*, HANDLE);
-    HRESULT (__stdcall* SetCooperativeLevel)(INPUT_DEVICE*, HWND, DWORD);
+	HRESULT(__stdcall* QueryInterface)(INPUT_DEVICE*, REFIID, void**);
+	ULONG(__stdcall* AddRef)(INPUT_DEVICE*);
+	ULONG(__stdcall* Release)(INPUT_DEVICE*);
+	HRESULT(__stdcall* GetCapabilities)(INPUT_DEVICE*, LPDIDEVCAPS);
+	HRESULT(__stdcall* EnumObjects)(INPUT_DEVICE*, LPDIENUMDEVICEOBJECTSCALLBACKA, void*, DWORD);
+	HRESULT(__stdcall* GetProperty)(INPUT_DEVICE*, REFGUID, LPDIPROPHEADER);
+	HRESULT(__stdcall* SetProperty)(INPUT_DEVICE*, REFGUID, LPCDIPROPHEADER);
+	HRESULT(__stdcall* Acquire)(INPUT_DEVICE*);
+	HRESULT(__stdcall* Unacquire)(INPUT_DEVICE*);
+	HRESULT(__stdcall* GetDeviceState)(INPUT_DEVICE*, DWORD, void*);
+	HRESULT(__stdcall* GetDeviceData)(INPUT_DEVICE*, DWORD, LPDIDEVICEOBJECTDATA, LPDWORD, DWORD);
+	HRESULT(__stdcall* SetDataFormat)(INPUT_DEVICE*, LPCDIDATAFORMAT);
+	HRESULT(__stdcall* SetEventNotification)(INPUT_DEVICE*, HANDLE);
+	HRESULT(__stdcall* SetCooperativeLevel)(INPUT_DEVICE*, HWND, DWORD);
 } INPUT_DEVICE_VTABLE;
 
 /* Observed input-system vtable prefix: 0x10 bytes on x86. */
 typedef struct INPUT_SYSTEM_VTABLE {
-    HRESULT (__stdcall* QueryInterface)(INPUT_SYSTEM*, REFIID, void**);
-    ULONG (__stdcall* AddRef)(INPUT_SYSTEM*);
-    ULONG (__stdcall* Release)(INPUT_SYSTEM*);
-    HRESULT (__stdcall* CreateDevice)(INPUT_SYSTEM*, REFGUID, INPUT_DEVICE**, IUnknown*);
+	HRESULT(__stdcall* QueryInterface)(INPUT_SYSTEM*, REFIID, void**);
+	ULONG(__stdcall* AddRef)(INPUT_SYSTEM*);
+	ULONG(__stdcall* Release)(INPUT_SYSTEM*);
+	HRESULT(__stdcall* CreateDevice)(INPUT_SYSTEM*, REFGUID, INPUT_DEVICE**, IUnknown*);
 } INPUT_SYSTEM_VTABLE;
 
 /* Each recovered interface view is one 4-byte vtable pointer. */
-struct INPUT_DEVICE { INPUT_DEVICE_VTABLE* vtbl; };
-struct INPUT_SYSTEM { INPUT_SYSTEM_VTABLE* vtbl; };
+struct INPUT_DEVICE {
+	INPUT_DEVICE_VTABLE* vtbl;
+};
+struct INPUT_SYSTEM {
+	INPUT_SYSTEM_VTABLE* vtbl;
+};
 
 extern HWND io_InputHwnd;
 extern HANDLE io_MouseEventHandle;
@@ -50,9 +54,9 @@ extern INPUT_SYSTEM* io_DirectInput;
 
 int io_AcquireKeyboard(int acquire);
 int io_AcquireMouse(int acquire);
-int io_ReadRegistryDword(int a1, int a2);
+int io_ReadRegistryDword(int key, int value_name);
 #ifndef REBREW_SERVER
-int io_TryReadRegistryDword(int a1, int value, int* out);
+int io_TryReadRegistryDword(int key, int value_name, int* out);
 #endif
 
 #endif

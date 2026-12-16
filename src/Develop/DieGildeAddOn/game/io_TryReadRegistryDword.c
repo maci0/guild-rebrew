@@ -1,12 +1,12 @@
-typedef int (__stdcall* IO_REG_READ2_FN)(int, int, int, int, int*, int*);
+typedef int(__stdcall* IO_REG_READ2_FN)(int, int, int, int, int*, int*);
 
-int io_TryReadRegistryDword(int a1, int value, int* out)
+int io_TryReadRegistryDword(int key, int value_name, int* out)
 {
-	int local;
+	int size_bytes;
 
-	local = 4;
-	if ((*(IO_REG_READ2_FN*) 0x662004)(a1, value, 0, 0, &value, &local) == 0) {
-		*out = value;
+	size_bytes = 4;
+	if ((*(IO_REG_READ2_FN*) 0x662004)(key, value_name, 0, 0, &value_name, &size_bytes) == 0) {
+		*out = value_name;
 		return 1;
 	}
 	return 0;

@@ -7,7 +7,7 @@ int evt_ParseScript(int a0);
 int evt_FindDefinition(int a0, char* a1);
 void evt_LogScriptError(int a0, int a1, char* a2);
 void evt_RequestScriptExit(int a0);
-void evt_EnterFunction(int a0, int a1);
+void evt_EnterFunction(int context, int script_function);
 int sprintf(char* a0, const char* a1, ...);
 char* strcpy(char* a0, const char* a1);
 

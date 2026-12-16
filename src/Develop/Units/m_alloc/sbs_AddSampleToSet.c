@@ -5,33 +5,33 @@
 extern char str_sbs_AddSampleToV[17];
 
 #include "Develop/Units/m_alloc/m_alloc.h"
-char* sbs_FindSet(int id);
-int sbs_GetFileSize(unsigned int a0);
+char* sbs_FindSet(int set_name);
+int sbs_GetFileSize(unsigned int path);
 
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x00424270 */
-unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
+unsigned int sbs_AddSampleToSet(unsigned int set_name, unsigned int sampleName)
 {
-	char* p;
-	char* v3;
-	char* v2;
+	char* new_sample;
+	char* last_sample;
+	char* sample_set;
 	char* fill;
 
-	v2 = sbs_FindSet(a0);
-	if (v2) {
-		if (!sbs_FindSetSample(a0, sampleName)) {
-			v3 = sbs_GetLastSetSample(a0);
-			p = m_alloc(0x108, str_sbs_AddSampleToV);
-			if (v3) {
-				*(char**) (v3 + 0x104) = p;
-				if (*(char**) (v3 + 0x104)) {
-					fill = p;
-					a0 = 0x108;
+	sample_set = sbs_FindSet(set_name);
+	if (sample_set) {
+		if (!sbs_FindSetSample(set_name, (const char*) sampleName)) {
+			last_sample = sbs_GetLastSetSample(set_name);
+			new_sample = m_alloc(0x108, str_sbs_AddSampleToV);
+			if (last_sample) {
+				*(char**) (last_sample + 0x104) = new_sample;
+				if (*(char**) (last_sample + 0x104)) {
+					fill = new_sample;
+					set_name = 0x108;
 					/* Native fill core at 0x4242e4-0x424304. */
 					__asm {
 			mov edi, fill
-			mov ebx, a0
+			mov ebx, set_name
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -46,23 +46,23 @@ unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
 			add ecx, ebx
 			rep stosb
 					}
-					strncpy(*(char**) (v3 + 0x104), (char*) sampleName, 0x100);
-					*(int*) (*(char**) (v3 + 0x104) + 0x100) = sbs_GetFileSize(sampleName);
-					*(int*) (v2 + 0x34) += *(int*) (*(char**) (v3 + 0x104) + 0x100);
-					*(int*) (sbs_BankManager + 0x34) += *(int*) (*(char**) (v3 + 0x104) + 0x100);
+					strncpy(*(char**) (last_sample + 0x104), (char*) sampleName, 0x100);
+					*(int*) (*(char**) (last_sample + 0x104) + 0x100) = sbs_GetFileSize(sampleName);
+					*(int*) (sample_set + 0x34) += *(int*) (*(char**) (last_sample + 0x104) + 0x100);
+					*(int*) (sbs_BankManager + 0x34) += *(int*) (*(char**) (last_sample + 0x104) + 0x100);
 					sbs_BankCount++;
 					return 0;
 				}
 			}
 			else {
-				*(char**) (v2 + 0x38) = p;
-				if (*(char**) (v2 + 0x38)) {
-					fill = p;
-					a0 = 0x108;
+				*(char**) (sample_set + 0x38) = new_sample;
+				if (*(char**) (sample_set + 0x38)) {
+					fill = new_sample;
+					set_name = 0x108;
 					/* Native fill core at 0x424389-0x4243a9. */
 					__asm {
 			mov edi, fill
-			mov ebx, a0
+			mov ebx, set_name
 			xor eax, eax
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -77,10 +77,10 @@ unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
 			add ecx, ebx
 			rep stosb
 					}
-					strncpy(*(char**) (v2 + 0x38), (char*) sampleName, 0x100);
-					*(int*) (*(char**) (v2 + 0x38) + 0x100) = sbs_GetFileSize(sampleName);
-					*(int*) (v2 + 0x34) += *(int*) (*(char**) (v2 + 0x38) + 0x100);
-					*(int*) (sbs_BankManager + 0x34) += *(int*) (*(char**) (v2 + 0x38) + 0x100);
+					strncpy(*(char**) (sample_set + 0x38), (char*) sampleName, 0x100);
+					*(int*) (*(char**) (sample_set + 0x38) + 0x100) = sbs_GetFileSize(sampleName);
+					*(int*) (sample_set + 0x34) += *(int*) (*(char**) (sample_set + 0x38) + 0x100);
+					*(int*) (sbs_BankManager + 0x34) += *(int*) (*(char**) (sample_set + 0x38) + 0x100);
 					sbs_BankCount++;
 					return 0;
 				}

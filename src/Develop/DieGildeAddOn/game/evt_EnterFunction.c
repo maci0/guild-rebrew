@@ -12,37 +12,37 @@ extern void* evt_CommandLineArgs;
 
 /* Script call frame: one slot per nested function call. */
 typedef struct EvtCallFrame {
-	char* code;                 /* 0x00, function descriptor being entered */
-	int depth;                  /* 0x04 */
-	int flags;                  /* 0x08 */
-	int splice;                 /* 0x0c */
+	char* code; /* 0x00, function descriptor being entered */
+	int depth;  /* 0x04 */
+	int flags;  /* 0x08 */
+	int splice; /* 0x0c */
 	char pad_10[0xa0];
-} EvtCallFrame;                 /* 0xb0 */
+} EvtCallFrame; /* 0xb0 */
 
 typedef struct EvtFunction {
 	char pad_00[0x20];
-	int stack_depth;            /* 0x20 */
-	char argc;                  /* 0x24 */
+	int stack_depth; /* 0x20 */
+	char argc;       /* 0x24 */
 	char pad_25[3];
-	int types[8];               /* 0x28, parameter type codes */
-	int params[8][8];           /* 0x48, per-parameter descriptors, stride 0x20 */
+	int types[8];     /* 0x28, parameter type codes */
+	int params[8][8]; /* 0x48, per-parameter descriptors, stride 0x20 */
 } EvtFunction;
 
 typedef struct EvtContext {
 	char pad_00[0x118];
-	int depth;                  /* 0x118, call depth */
+	int depth; /* 0x118, call depth */
 	char pad_11c[0x0c];
-	EvtCallFrame frames[16];    /* 0x128, 0x128..0xc27 */
-	EvtCallFrame* frame;        /* 0xc28, frame being filled */
+	EvtCallFrame frames[16]; /* 0x128, 0x128..0xc27 */
+	EvtCallFrame* frame;     /* 0xc28, frame being filled */
 	char pad_c2c[0x0c];
-	int splice;                 /* 0xc38 */
+	int splice; /* 0xc38 */
 } EvtContext;
 
 typedef struct EvtSymbol {
-	signed int kind : 4;         /* 0x00, signed low nibble */
+	signed int kind : 4; /* 0x00, signed low nibble */
 	unsigned int unknown_bits : 28;
 	char pad_04[0x28];
-	char* data;                 /* 0x2c */
+	char* data; /* 0x2c */
 } EvtSymbol;
 
 /* Enters a script function: finds a free call frame, binds the arguments to
@@ -56,7 +56,7 @@ typedef struct EvtSymbol {
 #endif
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDE 0x004226a0 */
-void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
+void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 {
 	EvtSymbol* sym;
 	int args[8];
@@ -67,40 +67,40 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 	char* sp;
 
 	pos = 0;
-	if (fn == 0) {
-		evt_LogScriptError(ip, ip->depth, str_evt_EnterFunction_Unknown_function);
+	if (script_function == 0) {
+		evt_LogScriptError(context, context->depth, str_evt_EnterFunction_Unknown_function);
 		return;
 	}
 	while (pos < 0x10) {
-		if (ip->frames[pos].code == 0) {
+		if (context->frames[pos].code == 0) {
 			break;
 		}
 		pos++;
 	}
 	if (pos >= 0x10) {
-		evt_LogScriptError(ip, ip->depth, str_evt_EnterFunction_Callstack_overflow);
+		evt_LogScriptError(context, context->depth, str_evt_EnterFunction_Callstack_overflow);
 		return;
 	}
 	if (pos > 0) {
-		ip->depth++;
-		for (k = 0; k < fn->argc; k++) {
+		context->depth++;
+		for (k = 0; k < script_function->argc; k++) {
 			sym = evt_EvaluateExpression(0);
-			if (fn->types[k] == 6) {
+			if (script_function->types[k] == 6) {
 				strcpy(storage[k], (char*) sym);
 			}
 			else {
 				args[k] = (int) sym;
 			}
 		}
-		if (fn->argc == 0) {
-			ip->depth++;
+		if (script_function->argc == 0) {
+			context->depth++;
 		}
-		ip->frame->depth = ip->depth;
+		context->frame->depth = context->depth;
 	}
 	else {
 		off = 0;
-		for (k = 0; k < fn->argc; k++) {
-			if (fn->types[k] == 6) {
+		for (k = 0; k < script_function->argc; k++) {
+			if (script_function->types[k] == 6) {
 				strcpy((char*) storage + off, (char*) ADDR_14CB540 + off);
 			}
 			else {
@@ -110,14 +110,19 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 		}
 	}
 
-	ip->frames[pos].code = (char*) fn;
-	ip->frame = &ip->frames[pos];
-	ip->frames[pos].splice = ip->splice;
-	for (k = 0, sp = (char*) storage; k < fn->argc; k++, sp += 0x60) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, fn->types[k], 1, (char*) fn->params[k]);
+	context->frames[pos].code = (char*) script_function;
+	context->frame = &context->frames[pos];
+	context->frames[pos].splice = context->splice;
+	for (k = 0, sp = (char*) storage; k < script_function->argc; k++, sp += 0x60) {
+		sym = (EvtSymbol*) evt_AllocateLocalVariable(
+			(char*) context,
+			script_function->types[k],
+			1,
+			(char*) script_function->params[k]
+		);
 		if (sym == 0) {
-			evt_LogScriptError(ip, ip->depth, str_Could_not_allocate_symbol_out_of_memory);
-			evt_RequestScriptExit((char*) ip);
+			evt_LogScriptError(context, context->depth, str_Could_not_allocate_symbol_out_of_memory);
+			evt_RequestScriptExit((char*) context);
 			return;
 		}
 		switch (sym->kind) {
@@ -137,7 +142,7 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 			break;
 		}
 	}
-	ip->depth = fn->stack_depth;
-	ip->frame->depth = fn->stack_depth;
-	ip->frame->flags = 0;
+	context->depth = script_function->stack_depth;
+	context->frame->depth = script_function->stack_depth;
+	context->frame->flags = 0;
 }

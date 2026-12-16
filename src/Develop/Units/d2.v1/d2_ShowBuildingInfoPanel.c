@@ -3,7 +3,6 @@
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
-
 #ifdef REBREW_GOLD
 /* SIZE 0x2ec */
 typedef struct {
@@ -64,7 +63,7 @@ int d2_LoadForm(short a, int b, char* s);
 int d2_LoadForm(int a, int b, char* s);
 #endif
 void d2_SetForm(int h, int mode);
-void io_FormatEntityNameMarkup(int id, int a, int b, char* out);
+void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int x, int y, int kind, int owner);
 int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
@@ -142,8 +141,8 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 		else {
 			kind = gm_GetBuildingTypeCategory(*building);
 			t = (unsigned char*) &*(((BUILDING_PROTOTYPE*) lpGebaeudePROT) + (*building));
-			r = ((unsigned char (*)(int, unsigned char*, int, int)
-			) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, building, 0, 0);
+			r = ((unsigned char (*)(int, unsigned char*, int, int))
+					 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, building, 0, 0);
 			if (*(unsigned short*) (building + 0x27) == gm_LocalPlayerSlot ||
 				*(unsigned short*) (building + 0x25) == gm_LocalPlayerSlot || (r & 0x10) != 0) {
 				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);

@@ -40,7 +40,7 @@ extern char str_Y_Z_s[];
 int gm_GetEntityMood(char* a);
 void d2_SetForm(int h, int mode);
 int io_AppendText(char*, ...);
-void io_FormatEntityNameMarkup(int id, int a, int b, char* out);
+void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
 char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 int gm_GetElapsedMinutes(void* a, void* b);
 void gm_AddTime(void* p, int a, int b, int c);

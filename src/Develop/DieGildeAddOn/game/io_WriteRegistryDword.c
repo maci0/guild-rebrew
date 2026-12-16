@@ -1,6 +1,6 @@
-extern int (__stdcall *imp_RegSetValueExA)(int, int, int, int, int*, int);
+extern int(__stdcall* imp_RegSetValueExA)(int, int, int, int, int*, int);
 
-int io_WriteRegistryDword(int a1, int a2, int a3)
+int io_WriteRegistryDword(int key, int value_name, int data)
 {
-	return imp_RegSetValueExA(a1, a2, 0, 4, &a3, 4);
+	return imp_RegSetValueExA(key, value_name, 0, 4, &data, 4);
 }

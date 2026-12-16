@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 char* evt_FindDefinition(char* c, const char* name);
-void evt_EnterFunction(char* c, char* d);
+void evt_EnterFunction(char* context, char* script_function);
 void evt_RunGfxScript(char* c);
 void evt_LogScriptError(char* c, int h, const char* msg);
 

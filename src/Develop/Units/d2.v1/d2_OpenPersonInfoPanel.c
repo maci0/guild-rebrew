@@ -1,9 +1,8 @@
 #include <stdio.h>
 
 /* SIZE 0x3cc */
-#include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+#include "Develop/Units/d2.v1/d2_window_view.h"
 
 /* SIZE 0x2f4 */
 typedef struct {
@@ -28,14 +27,14 @@ extern char str_panel_infopanel_personen[];
 extern char str_s_i_pct[];
 
 #if defined(REBREW_GOLD)
-int d2_LoadForm(short a, int b, char* s);   /* Gold computes the x position in 16 bits */
+int d2_LoadForm(short a, int b, char* s); /* Gold computes the x position in 16 bits */
 #else
 int d2_LoadForm(int a, int b, char* s);
 #endif
 void d2_SetForm(int h, int mode);
 int gm_GetEntityRelation(int a, int b);
 int gm_MapEntityToCategorySlot(int k);
-void io_FormatEntityNameMarkup(int id, int a, int b, char* out);
+void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int x, int y, int kind, int owner);
 int d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
@@ -50,7 +49,7 @@ typedef struct D2_CONTROL_TL {
 	char pad00[0x5c];
 	int value_05c;
 	char pad60[0x2f0 - 0x60];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 #endif
 
@@ -70,8 +69,8 @@ typedef struct {
 } D2_INFOPANEL_CTL_GOLD;
 
 extern D2_INFOPANEL_WIN_GOLD g_f8f128[];
-extern int g_623870;      /* GOLD 0x00623870: the panel's value gauge */
-extern char* g_144adb0;   /* GOLD 0x0144adb0: text shown after the person count */
+extern int g_623870;    /* GOLD 0x00623870: the panel's value gauge */
+extern char* g_144adb0; /* GOLD 0x0144adb0: text shown after the person count */
 #endif
 
 /* ADDRESS: GOLDDE 0x00517140 */
@@ -145,7 +144,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
 		io_AppendText(str_s_i_pct, buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
-		x = (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
+		x = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
 		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
@@ -164,11 +163,11 @@ void d2_OpenPersonInfoPanel(char* e)
 		io_AppendText(buf);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
-	x = (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
+	x = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
 	if (e != 0) {
 		d2_PersonPanelPortraitId = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
-		(*(char**)&((D2_CONTROL_TL*)d2_Controls)[d2_PersonPanelPortraitId].associated_object) = e;
-		(*&((D2_CONTROL_TL*)d2_Controls)[d2_PersonPanelPortraitId].value_05c) = 1;
+		(*(char**) &((D2_CONTROL_TL*) d2_Controls)[d2_PersonPanelPortraitId].associated_object) = e;
+		(*&((D2_CONTROL_TL*) d2_Controls)[d2_PersonPanelPortraitId].value_05c) = 1;
 	}
 	else {
 		d2_AddElementToWindow(x, 0x38, 0x521, d2_CurrentWindowId);

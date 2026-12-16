@@ -15,7 +15,7 @@ int CreateObjectAtDummy(int* a1, char** dummy);
 
 int DeleteRain(int* arg);
 int GetSampleHandle(int* a, int* b);
-int* SpeechQueued(int* a1, int* a2, int* a3, int* a4, int* a5);
+int* SpeechQueued(int* code, int* bank, int* sample_name, int* variation, int* delay);
 
 int GetRndObjectHandle(char** name);
 
@@ -32,7 +32,7 @@ int evt_ExecuteStatements(char* g);
 int evt_TrySkipIfFalseBlock(void);
 
 #ifndef REBREW_SERVER
-int evt_LoadAndRunGfxScript(int a1, int a2, int a3);
+int evt_LoadAndRunGfxScript(int a1, int a2, int script_name);
 #endif
 
 #ifndef REBREW_SERVER
