@@ -642810,38 +642810,37 @@ changed_at = "2026-10-20T05:02:26.042129+00:00"
 updated_by = "test"
 ["GOLDTL.0x0047d240"]
 size = 86
-file = "src/Develop/DieGildeAddOn/game/ai_IsEntityTurnActive.c"
+file = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 symbol = "_ai_IsEntityTurnActive"
 name = "ai_IsEntityTurnActive"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-12T17:27:16+00:00"
-status = "NEAR_MATCHING"
-blocker = "Quick-win wall, measured. Best body at SIZE_MISMATCH 43/86, obj 91: guard fcn_0047d220(p)==0 -> 0; byte g_6a375c gate; g_14cbca0 != -1 ? (p[4] % g_6a375c == g_14cbcb4) : (p[4] % g_6a375c == g_774948); return 1. Remaining delta is a conforming-C wall: the reference loads p into ecx, calls fcn_0047d220, then reads [ecx+4] after the call, so it assumes a call preserves ecx, which no C compiler may assume. The 96-byte extent also includes 10 nop bytes after the 86-byte body. cflags variants measured no better (/G6 /G5 /GB 43, /Oy- 20, /O1 21)."
-blocker_delta = 43
-similarity = 65.714285
+updated_by = "test"
+updated_at = "2026-12-16T14:31:41+00:00"
+status = "RELOC"
+similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsEntityTurnActive.c"
 
 ["GOLDTL.0x0047d240".verification]
-source_hash = "f94cb1fbc1ca48e73234afa052cda689a44f8b1024a3c65f6f29bc5477a6fac9"
+source_hash = "77b7fd13d6c6100e460750ae38f480a27745f41975755de7b27ef97c73ce3f3d"
 reference_hash = "432ed0d70cd4d1c04e40fadc73d5d24de585d3eaf9137699901d8374ab614bc0"
 reference_size = "86"
-headers_hash = "08edce39cf4ec07dcedd5c8743bfd54a7b6852caf4beb0f00f8bc82c2b846693"
-compiler_hash = "d9348d48dd22f082e34dc733a34fa7fb638d38b2c77bfb5ebb092d0ac6d44dd8"
+headers_hash = "53d783776917399df837c768afaddffbd0d207eba3f7732ed1df164926cfedd8"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47d240"
 context_hash = ""
 defines = "(none)"
-input_hash = "f2447ec18a79b12ea8e9705119be0039ac87defc5b926f8917ff72a9f25411b7"
-aligned_pairs = 23
+input_hash = "6e742e3a2a66901836412e142f2d7c4a83c2a1aaeeaa0df2d6f21590b3ad9381"
+aligned_pairs = 35
 target_instructions = 35
 candidate_instructions = 35
-hunks = 8
-similarity = 65.714285
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T17:27:16+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T14:31:41+00:00"
 
 [["GOLDTL.0x0047d240".status_history]]
 old_status = "STUB"
@@ -642854,6 +642853,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-12T17:27:16.890966+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0047d240".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T14:31:41.881297+00:00"
+updated_by = "test"
 ["GOLDTL.0x0050e720"]
 size = 82
 file = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
@@ -963243,44 +963248,50 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDE.0x0046c200"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsEntityTurnActive.c"
+file = "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c"
 name = "ai_IsEntityTurnActive"
 kind = "FUNCTION"
 symbol = "_ai_IsEntityTurnActive"
 size = 86
-status = "NEAR_MATCHING"
-similarity = 65.714285
-updated_by = "verify"
-updated_at = "2026-12-12T17:27:25+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-16T14:32:03+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsEntityTurnActive.c"
 
 ["GOLDDE.0x0046c200".verification]
-source_hash = "f94cb1fbc1ca48e73234afa052cda689a44f8b1024a3c65f6f29bc5477a6fac9"
+source_hash = "77b7fd13d6c6100e460750ae38f480a27745f41975755de7b27ef97c73ce3f3d"
 reference_hash = "b9423d628394aa9a5ae7e793f24aec2ff498e84ca56024483cf3f76446c942e9"
 reference_size = "86"
-headers_hash = "08edce39cf4ec07dcedd5c8743bfd54a7b6852caf4beb0f00f8bc82c2b846693"
-compiler_hash = "d9348d48dd22f082e34dc733a34fa7fb638d38b2c77bfb5ebb092d0ac6d44dd8"
+headers_hash = "53d783776917399df837c768afaddffbd0d207eba3f7732ed1df164926cfedd8"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x46c200"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "8cf35d712b4e83f0b5eae99fe43a8cc8552e919149a764a93d4ef87320f5294f"
-aligned_pairs = 23
+input_hash = "7df2208332d492dd4c19f3222e59fef1047e0bebe99a63bde09ec169440f0a64"
+aligned_pairs = 35
 target_instructions = 35
 candidate_instructions = 35
-hunks = 8
-similarity = 65.714285
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T17:27:25+00:00"
-
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T14:32:03+00:00"
 
 [["GOLDDE.0x0046c200".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-12T17:27:25.242860+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x0046c200".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T14:32:03.605910+00:00"
+updated_by = "test"
 ["GOLDDE.0x00483c10"]
 file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 name = "ai_IsMethodActive"

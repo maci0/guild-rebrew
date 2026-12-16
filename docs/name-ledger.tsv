@@ -7898,3 +7898,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.d	ai_StartKreditNehmen.threshold_scale	inferred	high	GOLDDE.0x0048d330	Square the fraction of the ten-hour window remaining to scale all three thresholds.
 2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.d	ai_StartKreditNehmen.best_score	inferred	high	GOLDDE.0x0048d330	Compare each score with the running maximum before updating the selected offer.
 2026-12-16	GOLDTL.0x00662a94	g_662a94	flt_neg_1_0	inferred	high	GOLDDE.0x006159b4	Both loan rejection operands load the registered float with bits 0xbf800000. Reuse its name in the loan routine.
+2026-12-16	GOLDTL.0x0047d240	ai_IsEntityTurnActive.turn_slice	ai_IsEntityTurnActive.client_socket	inferred	high	GOLDDE.0x0046c200	The -1 check on nt_ClientSocket selects the local shard or the main player turn index.
