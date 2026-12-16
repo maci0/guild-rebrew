@@ -1,8 +1,8 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 extern int gm_LocalPlayerSlot;
 extern int d2_RoundSummaryPendingFlag;
 extern int gm_RoundSummaryShown;
@@ -21,15 +21,25 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 
 int io_AppendText(char*, ...);
-char* d2_StartScreenFade(int, int, int, int, char*, int, int);
-void d2_ReleaseOverlaySprite(unsigned char*);
+#ifndef REBREW_GOLD
+char* d2_StartScreenFade(
+	int left,
+	int top,
+	int width,
+	int height,
+	char* textureName,
+	int duration_ticks,
+	int fade_flags
+);
+#endif
+void d2_ReleaseOverlaySprite(unsigned char* sprite);
 int main_RunFrameLoop(int, int);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
-void d2_SetOverlayAnimation(int, int);
-void d2_CenterDialogWindows(int);
-void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int unused_arg, int resource_id);
+void d2_CenterDialogWindows(int dialog);
+void d2_SetForm(int dialog, int windowIndex);
 void gm_PackGameTime(void*, void*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 int gm_FindNextFilteredEntity(void);
@@ -49,21 +59,20 @@ int gm_CheckAndCollectEntityDebt(char*, int);
 void cut_ExecuteCutscene(void*);
 void gm_ResetDynastySlot(int);
 
-
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
 #if defined(REBREW_GOLD)
 void d2_CenterTopLevelWindows(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_StartScreenFade ((char* (*)(int,int,int,int,char*,int,int))0x4767c0)
-#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*))0x476850)
-#define gm_FindNextFilteredEntity ((int (*)(void))0x501030)
-#define d2_ToggleActionPopupBar ((void (*)(int))0x53dc50)
-#define d2_SetBackdropResource ((void (*)(int))0x46cfc0)
-#define d2_UpdateScrollPerga ((void (*)(void))0x52fb00)
-#define d2_ScreenHeight (*(short*)0xfb9070)
-#define d2_ViewportWidth (*(short*)0xfb9072)
-#define gm_GameTime ((char*)0x770ae0)
+#define d2_StartScreenFade ((char* (*)(int, int, int, int, char*, int, int) ) 0x4767c0)
+#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) 0x476850)
+#define gm_FindNextFilteredEntity ((int (*)(void)) 0x501030)
+#define d2_ToggleActionPopupBar ((void (*)(int)) 0x53dc50)
+#define d2_SetBackdropResource ((void (*)(int)) 0x46cfc0)
+#define d2_UpdateScrollPerga ((void (*)(void)) 0x52fb00)
+#define d2_ScreenHeight (*(short*) 0xfb9070)
+#define d2_ViewportWidth (*(short*) 0xfb9072)
+#define gm_GameTime ((char*) 0x770ae0)
 extern char str_BLACK[6];
 extern char str_RollenKurz_s_01[16];
 extern unsigned char g_slot_table[];

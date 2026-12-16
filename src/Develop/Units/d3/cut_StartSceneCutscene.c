@@ -21,7 +21,15 @@ int gm_GetSeason(int*);
 void d3_ApplySceneLightingPreset(void);
 #include "Develop/Units/d3/d3_d3d.h"
 void d2_ReleaseOverlaySprite(int);
-void d2_StartScreenFade(int, int, int, int, char*, int, int);
+void d2_StartScreenFade(
+	int left,
+	int top,
+	int width,
+	int height,
+	char* textureName,
+	int duration_ticks,
+	int fade_flags
+);
 
 /* ADDRESS: GOLDTL 0x004e4730 */
 /* ADDRESS: GOLDDE 0x004d10d0 */

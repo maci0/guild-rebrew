@@ -1,14 +1,16 @@
-#include <stdio.h>
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+
+/* Timer callbacks for conditional clock suspension. */
+#include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+#include <stdio.h>
+#include <string.h>
+
 extern char* lpObjektePROT;
-extern char gm_ClientModeFlags;
 extern char d3_Universes[];
 extern char s_67d67c[];
 extern char s_6a1c1c[];
@@ -24,7 +26,7 @@ int d3sm_GetSceneSuperMap(char*);
 void d3sm_Rebuild(char*, int);
 char d3_TraverseSceneObjects(int, void*, int, void (*)(void));
 int CompareVector3WithinTolerance(float*, float*, float);
-char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* ch_SelectRandomDummy(void);
 void d3_TransformPoint(char*, float*, float*);
 void ch_SetPosition(char*, float*, int);
@@ -32,7 +34,7 @@ void ch_SetPosition(char*, float*, int);
 #include "Develop/Units/d3/d3_object.h"
 void ReportClientMessage(const char*);
 void gm_AdvanceGameClock(void);
-char* d2_StartScreenFade(int, int, int, int, int, int, int);
+char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
 extern char ch_WalkPathState[];
 #define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
@@ -42,60 +44,61 @@ extern char ch_WalkPathState[];
 void init_LoadObjektScene(int objectTypeIndex)
 {
 	char path[0x100];
-	char buf[0x10];
-	int saved;
-	int progress;
-	int paused;
-	int type;
+	char placementPosition[0x10];
+	int savedContext;
+	int progressCallback;
+	int clockPausedHere;
+	int contextIndex;
 	int slot;
 	char* name;
-	char* obj;
-	char* found;
-	void** p;
+	char* character;
+	char* placementNode;
+	void** characterSlot;
 
-	saved = d3_CurrentContextIndex;
+	savedContext = d3_CurrentContextIndex;
 	name = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[objectTypeIndex]);
-	progress = 0;
-	paused = 0;
+	progressCallback = 0;
+	clockPausedHere = 0;
 	if (gm_InWorldHud && d2_SceneOverlayModalCount <= 0) {
 		unsigned int flags;
-		unsigned char* ch;
+		unsigned char* fadeSprite;
 
 		flags = (main_LoopFlags & 0xfffffff7) | 0x100080;
-		ch = (unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x32, 1);
-		while ((*ch & 4) == 0) {
+		fadeSprite =
+			(unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) s_67d67c, 0x32, 1);
+		while ((*fadeSprite & 4) == 0) {
 			main_RunFrameLoop(0, flags);
 		}
-		d2_ReleaseOverlaySprite((char*) ch);
-		progress = (int) d2_UpdateProgressOverlay;
+		d2_ReleaseOverlaySprite((char*) fadeSprite);
+		progressCallback = (int) d2_UpdateProgressOverlay;
 	}
 	if ((gm_ClientModeFlags & 8) && !tb_IsCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock)) {
 		tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 1);
-		paused = 1;
+		clockPausedHere = 1;
 	}
 	if (init_SceneContextIndices[objectTypeIndex] == -1) {
-		type = d3_FindFreeSceneContext();
-		if (type == -1) {
+		contextIndex = d3_FindFreeSceneContext();
+		if (contextIndex == -1) {
 			ReportClientMessage(s_6a1c30);
 		}
-		d3_SelectSceneContext(type, 0);
+		d3_SelectSceneContext(contextIndex, 0);
 		sprintf(path, s_6a1c1c, name + 1);
 		strupr(path);
-		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progress)) {
+		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) d3_ResolveSceneObjectProtoId);
 			d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
-			init_SceneContextIndices[objectTypeIndex] = type;
-			d3_SelectSceneContext(saved, 0);
+			init_SceneContextIndices[objectTypeIndex] = contextIndex;
+			d3_SelectSceneContext(savedContext, 0);
 		}
 	}
 	else {
 		if (d3_Universes[(signed char) init_SceneContextIndices[objectTypeIndex] * 0xf7 * 4 + 0x3d5] != 0) {
-			type = (signed char) init_SceneContextIndices[objectTypeIndex];
-			d3_SelectSceneContext(type, 0);
+			contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
+			d3_SelectSceneContext(contextIndex, 0);
 			sprintf(path, s_6a1c1c, name + 1);
 			strupr(path);
-			if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progress)) {
+			if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 				gv_Free3Fields((int*) *(int*) (d3_ActiveScene + 0xb0));
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
@@ -103,42 +106,43 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), d3_CurrentFloor);
 				d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) d3_ResolveSceneObjectProtoId);
 				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
-				p = ch_CharacterSlots;
+				characterSlot = ch_CharacterSlots;
 				do {
-					obj = *p;
-					if (obj != 0 && *(int*) (obj + 0x88) == (int) (d3_Universes + type * 0xf7 * 4)) {
-						if (CompareVector3WithinTolerance((float*) (obj + 0x38), d3_ZeroVec4, 0.5f) != 0) {
-							if ((*(int*) (obj + 0x124) != 0 && (found = d3_FindSceneObject(0, 0x100, 0, s_68b0f4)) != 0
-								) ||
-								(found = ch_SelectRandomDummy()) != 0 ||
-								((found = d3_FindSceneObject(0, 0x100, 0, s_675908)) != 0 ||
-								 (found = d3_FindSceneObject(0, 0x100, 0, s_68b1e0)) != 0)) {
+					character = *characterSlot;
+					if (character != 0 &&
+						*(int*) (character + 0x88) == (int) (d3_Universes + contextIndex * 0xf7 * 4)) {
+						if (CompareVector3WithinTolerance((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
+							if ((*(int*) (character + 0x124) != 0 &&
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, s_68b0f4)) != 0) ||
+								(placementNode = ch_SelectRandomDummy()) != 0 ||
+								((placementNode = d3_FindSceneObject(0, 0x100, 0, s_675908)) != 0 ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, s_68b1e0)) != 0)) {
 								{
 									float* dst;
 									float* src;
 
-									dst = (float*) buf;
-									src = (float*) (found + 0x4c);
-									d3_TransformPoint(found, src, dst);
+									dst = (float*) placementPosition;
+									src = (float*) (placementNode + 0x4c);
+									d3_TransformPoint(placementNode, src, dst);
 								}
-								ch_SetPosition(obj, (float*) buf, 1);
+								ch_SetPosition(character, (float*) placementPosition, 1);
 							}
 						}
 						else {
-							ch_SetPosition(obj, (float*) (obj + 0x38), 1);
-							ch_PlaceOnGround(obj, 1);
+							ch_SetPosition(character, (float*) (character + 0x38), 1);
+							ch_PlaceOnGround(character, 1);
 						}
 					}
-					p++;
-				} while ((int) p < OBJ_SCENE_CHARACTER_END);
-				type = (signed char) init_SceneContextIndices[objectTypeIndex];
-				d3_Universes[type * 0xf7 * 4 + 0x3d5] = 0;
-				d3_SelectSceneContext(saved, 0);
+					characterSlot++;
+				} while ((int) characterSlot < OBJ_SCENE_CHARACTER_END);
+				contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
+				d3_Universes[contextIndex * 0xf7 * 4 + 0x3d5] = 0;
+				d3_SelectSceneContext(savedContext, 0);
 			}
 		}
 	}
 	if (gm_ClientModeFlags & 8) {
-		if (paused) {
+		if (clockPausedHere) {
 			tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
 		}
 	}

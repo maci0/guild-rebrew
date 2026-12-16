@@ -32,7 +32,15 @@ void d2_DrawValueGauge(int slotIndex, int surface);
 void dd_PresentDrawingBuffer(void);
 #else
 void d2_DestroyElement(int h);
-void d2_StartScreenFade(int a, int b, int w, int h, char* s, int c, int d);
+void d2_StartScreenFade(
+	int left,
+	int top,
+	int width,
+	int height,
+	char* textureName,
+	int duration_ticks,
+	int fade_flags
+);
 void d2_RenderAllElements(int v);
 void d3_PresentFrame(void);
 #endif

@@ -40,7 +40,15 @@ struct Handler {
 	int unused;
 };
 
-char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+char* d2_StartScreenFade(
+	int left,
+	int top,
+	int width,
+	int height,
+	char* textureName,
+	int duration_ticks,
+	int fade_flags
+);
 int main_PumpWindowMessages(void);
 int main_RunFrameLoop(int, int);
 void d3_SelectSceneContext(int, int);

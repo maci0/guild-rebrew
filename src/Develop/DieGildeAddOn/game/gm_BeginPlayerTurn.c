@@ -103,7 +103,7 @@ extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
 extern unsigned int(__stdcall* imp_timeGetTime)(void);
 extern int main_LoopFlags;
-void* d2_StartScreenFade(int, int, int, int, int, int, int);
+void* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 int main_RunFrameLoop(int, int);
 void d2_SetBackdropResource(int);
 void d2_ClearBackdropResource(void);

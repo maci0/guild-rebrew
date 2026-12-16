@@ -31,7 +31,15 @@ extern char str_BLACK[];
 
 int d2_ClearSurface(int);
 void d2_ReleaseOverlaySprite(unsigned char*);
-void d2_StartScreenFade(int, int, int, int, char*, int, int);
+void d2_StartScreenFade(
+	int left,
+	int top,
+	int width,
+	int height,
+	char* textureName,
+	int duration_ticks,
+	int fade_flags
+);
 int gm_QueryEntities(int, int, int, int);
 int gm_CheckEntityType(unsigned char*);
 void init_LoadGebaeudeScene(int);

@@ -11,7 +11,7 @@ extern double dbl_6629c8;
 
 int gm_LookupEntityRecordById(int id);
 void main_RunFrameLoop(int handler_fn, int flags);
-int d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g);
+int d2_StartScreenFade(int left, int top, int width, int height, char* textureName, int duration_ticks, int fade_flags);
 void tb_OpenFunction(char* a, int b);
 void d2_SetOverlayAnimation(int a, int b);
 void d2_ClearBackdropResource(void);
