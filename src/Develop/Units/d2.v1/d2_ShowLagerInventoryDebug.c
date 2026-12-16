@@ -9,24 +9,8 @@ void d2_CloseWindow(int);
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-
-typedef struct {
-	unsigned short f00;
-	char pad02[2];
-	int f04;
-	char pad08[8];
-	int f10;
-	int f14;
-	int f18;
-	int f1c;
-	float f20;
-	float f24;
-	char pad28[0x10];
-	float f38;
-	char pad3c[0x44];
-} Rec80;
-/* SIZE 0x80 */
 
 extern char str_N_s_A[];
 extern char str_sep_equals_dollar_A[];
@@ -35,64 +19,68 @@ extern char str_s_3T_i_5T_2f_7T_T_9T_T_i_i_i_i_A[];
 /* ADDRESS: GOLDTL 0x005b39c0 */
 void d2_ShowLagerInventoryDebug(void)
 {
-	Rec80* rec;
-	char* save;
-	char* p;
-	char* base;
-	int idx;
-	int n;
-	int id;
-	int slot;
-	int v1c;
-	D2_WIN* win;
+	MARKET_STOCK_SLOT* stock_slot;
+	char* town_slot_start;
+	char* slot_cursor;
+	char* town;
+	int window_id;
+	int slots_remaining;
+	int object_id;
+	char* prototype;
+	int fourth_stat;
+	int third_stat;
+	D2_WIN* window;
 
-	idx = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*) d2_Windows)[idx].slot, 0x54);
+	window_id = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
+	d2_SetElementFont(((D2_WIN*) d2_Windows)[window_id].slot, 0x54);
 	if (main_RunFrameLoop((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0) {
-		win = &((D2_WIN*) d2_Windows)[idx];
+		window = &((D2_WIN*) d2_Windows)[window_id];
 		do {
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-			d2_CurrentWindowId = idx;
+			d2_CurrentWindowId = window_id;
 			io_AppendText(str_dollar_C);
-			save = (char*) 0x85abac;
-			base = gm_TownTable;
+			/* First stock slot + 0x1c. The linked market table is a stub. */
+			town_slot_start = (char*) 0x85abac;
+			town = gm_TownTable;
 			do {
-				if (*base == 0) {
+				if (*town == 0) {
 					break;
 				}
-				io_AppendText(str_N_s_A, base);
+				io_AppendText(str_N_s_A, town);
 				io_AppendText(str_sep_equals_dollar_A);
-				n = 0x55;
-				p = save;
+				slots_remaining = 0x55;
+				slot_cursor = town_slot_start;
 				do {
-					rec = (Rec80*) (p - 0x1c);
-					if (*(volatile unsigned short*) (p - 0x1c) != 0 && rec->f04 != 0) {
-						id = *(unsigned short*) (p - 0x1c);
-						slot = (int) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id]);
-						v1c = rec->f1c;
+					stock_slot = (MARKET_STOCK_SLOT*) (slot_cursor - 0x1c);
+					if (*(volatile unsigned short*) (slot_cursor - 0x1c) != 0 && stock_slot->active != 0) {
+						object_id = stock_slot->objekt_id;
+						prototype = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[object_id];
+						third_stat = ((SEASON_SLOT*) stock_slot)->unk_1c;
+						fourth_stat = ((SEASON_SLOT*) stock_slot)->unk_18;
+
 						io_AppendText(
 							str_s_3T_i_5T_2f_7T_T_9T_T_i_i_i_i_A,
-							slot + 1,
-							(int) rec->f20,
-							rec->f24,
-							(int) rec->f38,
-							(int) eval_ObjektPreis2Credits(id, 100),
-							rec->f14,
-							rec->f10,
-							v1c,
-							rec->f18
+							prototype + 1,
+							(int) stock_slot->basis,
+							stock_slot->price_factor,
+							(int) stock_slot->price,
+							(int) eval_ObjektPreis2Credits(object_id, 100),
+							stock_slot->unk_010,
+							stock_slot->unk_014,
+							third_stat,
+							fourth_stat
 						);
 					}
-					p += 0x80;
-					n--;
-				} while (n);
-				base += 0x2f4;
-				save += 0x2a90;
-			} while ((int) base < 0x868c30);
-			d2_UpdateWindowDrag(win);
-		} while (main_RunFrameLoop((void*) 0x5b39c0, 0x657c7) != 0);
+					slot_cursor += 0x80;
+					slots_remaining--;
+				} while (slots_remaining);
+				town += 0x2f4;
+				town_slot_start += 0x2a90;
+			} while ((int) town < 0x868c30);
+			d2_UpdateWindowDrag(window);
+		} while (main_RunFrameLoop((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0);
 	}
-	d2_CloseWindow(idx);
+	d2_CloseWindow(window_id);
 }

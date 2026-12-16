@@ -661512,33 +661512,32 @@ file = "src/Develop/Units/d2.v1/d2_ShowLagerInventoryDebug.c"
 symbol = "_d2_ShowLagerInventoryDebug"
 name = "d2_ShowLagerInventoryDebug"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:23+00:00"
-status = "NEAR_MATCHING"
-blocker = "register allocation only: slot pointer 0x85abac now materialises in esi, every field address, both strides, varargs lane order and store order match. Residual 6 bytes in 3 instructions: the f10/f14 argument loads swap edx/ecx, and the post-loop win-pointer reload uses eax where the reference uses edx (gap diagnostic: events at ref_off 245-247 and 347). Shapes that moved the base: (a) an inner cursor p = save with the record derived as (Rec80*)(p - 0x1c) and p advanced 0x80, which materialises f18's address as the base; (b) a first read of the f1c field before the call, which pins the base at the source literal 0x85abac. The reference's in-memory guard compare plus fresh zero-extending id load is reproduced by reading the guard through a volatile lvalue; with (b) plus that guard the object is 404 bytes and match is 398/404."
-similarity = 94.262295
+updated_by = "test"
+updated_at = "2026-12-16T12:15:21+00:00"
+status = "RELOC"
+similarity = 92.62295
 
 ["GOLDTL.0x005b39c0".verification]
-source_hash = "3d7e3f0571d32631fc93bb909caff467be7150d9b62c04f8d1b0eb1bb1c6fcf0"
+source_hash = "681cea6118a0acdadc085702bca776a44bb77f44a7fbbb749843c21efdf09b40"
 reference_hash = "cf4df8ff217d84f424fdb230af74e573b862be9ae55da58555c3c5a6fb22319f"
 reference_size = "404"
-headers_hash = "0601ed544a03b9d5512c1f89f1c0b72aac29d51a91fee9e0403efabdbb60321e"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "065643618543dc3b68c00228d0c64235a7e8dfbb6092726ba7a3e37708afea15"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b39c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "f517cefabc9deaabe7326924171dc77e15cca2547fb9a0a06c1fce56bfbc1d06"
-aligned_pairs = 115
+input_hash = "5f60b5e206d60a264f21601039825a81bcf5bdfd75dc20fb52abad7f855c7f60"
+aligned_pairs = 113
 target_instructions = 122
 candidate_instructions = 122
-hunks = 7
-similarity = 94.262295
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:23+00:00"
+hunks = 9
+similarity = 92.62295
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:15:21+00:00"
 
 [["GOLDTL.0x005b39c0".status_history]]
 old_status = "STUB"
@@ -661563,6 +661562,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:23.789895+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x005b39c0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:15:21.609765+00:00"
+updated_by = "test"
 ["GOLDTL.0x005efeda"]
 size = 354
 updated_by = "rehome"

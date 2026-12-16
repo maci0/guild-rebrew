@@ -7800,3 +7800,18 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00496e60	ai_StartAmtsbewerbung.b	ai_StartAmtsbewerbung.selection.method_request	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	First message for ai_SelectBestMethod and output of ai_SelectPrivilegeAction.
 2026-12-16	GOLDTL.0x00496e60	amt_SelectOfficeCandidates.p	amt_SelectOfficeCandidates.who	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	The local prototype follows the actor and output array in aemter.c.
 2026-12-16	GOLDTL.0x00496e60	amt_SelectOfficeCandidates.out	amt_SelectOfficeCandidates.picks	inferred	high	GOLD.0x00497480,GOLDDE.0x00485900	The local prototype follows the actor and output array in aemter.c.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.Rec80.f00	d2_ShowLagerInventoryDebug.MARKET_STOCK_SLOT.objekt_id	inferred	high	-	Reused the season_slots.h stock view at +0x00 with matching width and type.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.Rec80.f04	d2_ShowLagerInventoryDebug.MARKET_STOCK_SLOT.active	inferred	high	-	Reused the season_slots.h stock view at +0x04 with matching width and type.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.Rec80.f20	d2_ShowLagerInventoryDebug.MARKET_STOCK_SLOT.basis	inferred	high	-	Reused the season_slots.h stock view at +0x20 with matching width and type.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.Rec80.f24	d2_ShowLagerInventoryDebug.MARKET_STOCK_SLOT.price_factor	inferred	high	-	Reused the season_slots.h stock view at +0x24 with matching width and type.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.Rec80.f38	d2_ShowLagerInventoryDebug.MARKET_STOCK_SLOT.price	inferred	high	-	Reused the season_slots.h stock view at +0x38 with matching width and type.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.slot	d2_ShowLagerInventoryDebug.prototype	inferred	high	-	The object ID indexes the 65-byte prototype and its name starts at byte one.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.v1c	d2_ShowLagerInventoryDebug.third_stat	inferred	high	-	The third of four trailing integer fields reads +0x1c. Its economic meaning remains unknown.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.rec	d2_ShowLagerInventoryDebug.stock_slot	inferred	high	-	Market stock record with stride 0x80.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.save	d2_ShowLagerInventoryDebug.town_slot_start	inferred	high	-	First cursor in each market table, 0x2a90 bytes apart.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.p	d2_ShowLagerInventoryDebug.slot_cursor	inferred	high	-	Advances by the stock record size from offset 0x1c.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.base	d2_ShowLagerInventoryDebug.town	inferred	high	-	Town text pointer with stride 0x2f4.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.idx	d2_ShowLagerInventoryDebug.window_id	inferred	high	-	Returned by d2_CreateWindow and passed to d2_CloseWindow.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.n	d2_ShowLagerInventoryDebug.slots_remaining	inferred	high	-	Counts down from 85 for each town.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.id	d2_ShowLagerInventoryDebug.object_id	inferred	high	-	Indexes lpObjektePROT and supplies the item price lookup.
+2026-12-16	GOLDTL.0x005b39c0	d2_ShowLagerInventoryDebug.win	d2_ShowLagerInventoryDebug.window	inferred	high	-	Window record passed to d2_UpdateWindowDrag.
