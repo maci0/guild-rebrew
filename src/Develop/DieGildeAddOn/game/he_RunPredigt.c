@@ -1,22 +1,13 @@
-/* Drive the merchant trade page: validate the sell request, place the item
- * and report the trade result. */
-
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/predigt_collection.h"
 typedef struct {
-	unsigned short id;
+	unsigned short entity_index;
 	char kind;
 	char pad3;
-	int h;
+	int entity_id;
 	char pad8[0x21c - 8];
 } PredigtEntityRecord;
-
-typedef struct {
-	int a;
-	int b;
-	char* who;
-} PredigtCollectionResult;
 
 extern PredigtEntityRecord gm_EntitySlotTable[];
 extern unsigned char gm_ActiveTownIndex;
@@ -34,7 +25,6 @@ extern char str_empty[];
 void cm_BeginPacketFieldDelta(int, int);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
-int gm_ApplyPredigtCollection(int, PredigtCollectionResult*);
 int io_FormatTextBuffer(char*, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -50,7 +40,7 @@ void he_RunPredigt(int action)
 	int preacher;
 	int collection_result;
 	int building_record;
-	PredigtCollectionResult pair;
+	PREDIGT_RESULT collection;
 	char announcement_text[256];
 	char building_kind;
 
@@ -90,9 +80,9 @@ void he_RunPredigt(int action)
 			unset_sermon_byte = 0xff;
 			unset_preacher_id = 0xffffffff;
 			preacher = gm_LookupEntityRecordById(*(int*) (preaching_object + 0x1e));
-			pair.who = 0;
+			collection.preacher = 0;
 			if (preacher) {
-				pair.who = (char*) preacher;
+				collection.preacher = (PREDIGT_ENTITY*) preacher;
 				he_NotifyThemaPredigt(
 					(char*) &gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
 					(char*) preacher,
@@ -105,13 +95,13 @@ void he_RunPredigt(int action)
 			cm_AppendPacketFieldDelta(1, 1, 0x1d, (int*) &unset_sermon_byte);
 			cm_AppendPacketFieldDelta(4, 1, 0x1e, (int*) &unset_preacher_id);
 			cm_RequestChangeAttribute();
-			collection_result = gm_ApplyPredigtCollection(building_record, &pair);
+			collection_result = gm_ApplyPredigtCollection((BUILDING_RECORD*) building_record, &collection);
 			if (collection_result) {
 				building_kind = gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].kind;
 				if (building_kind == 6 || building_kind == 7) {
-					io_FormatTextBuffer(announcement_text, 0x19a7, pair.a, pair.b);
+					io_FormatTextBuffer(announcement_text, 0x19a7, collection.donor_count, collection.total_donations);
 					he_PostEntityMessage(
-						gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].h,
+						gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].entity_id,
 						0xffffffff,
 						announcement_text,
 						0,
@@ -120,13 +110,13 @@ void he_RunPredigt(int action)
 					);
 				}
 				cm_RequestMoveCredits(
-					gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].h,
+					gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16].entity_id,
 					0xffffffff,
 					gm_ActiveTownIndex,
-					pair.b
+					collection.total_donations
 				);
 				cm_BeginPacketFieldDelta(building_record, ((BUILDING_RECORD*) building_record)->entity_id.s32);
-				cm_AppendPacketFieldDelta(4, 1, 0x69, &pair.b);
+				cm_AppendPacketFieldDelta(4, 1, 0x69, &collection.total_donations);
 				cm_RequestChangeAttribute();
 			}
 		}

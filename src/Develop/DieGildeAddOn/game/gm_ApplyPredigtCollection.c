@@ -1,117 +1,96 @@
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/DieGildeAddOn/game/predigt_collection.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-
-/* SIZE 0x21c */
-typedef struct {
-	unsigned short id;
-	unsigned char kind;
-	char pad3;
-	int h;
-	char pad8[4];
-	unsigned char side;
-	char padd[0x1b0 - 0xd];
-	unsigned char rank;
-	char pad1b1[0x1d0 - 0x1b1];
-	float mood;
-	char pad1d4[0x21c - 0x1d4];
-} PREDIGT_ENTITY;
-
-typedef struct {
-	char pad0[0x18];
-	int side;
-	char pad1c[0x2c - 0x1c];
-	float fb;
-} PREDIGT_LAW_STAT;
-
-typedef struct {
-	int count;
-	int total;
-	char* who;
-} PREDIGT_RESULT;
 
 extern PREDIGT_ENTITY gm_EntitySlotTable[];
 extern char gm_ActiveTownIndex;
 
-#include "Develop/DieGildeAddOn/game/spiel.h"
-float gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
 #include "Develop/DieGildeAddOn/game/game_law.h"
-int gm_GetBuildingTechEffect(char* a, int b, int c);
+#include "Develop/DieGildeAddOn/game/spiel.h"
+int gm_GetBuildingTechEffect(unsigned char* building, int kind, int flag);
 float gm_RandomFloat01(void);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void cm_RequestChangeFloat(int entity_id, int offset, float delta);
-float gm_CalcSkillDuelScore(PREDIGT_ENTITY* a, PREDIGT_ENTITY* b, int k);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 
 /* ADDRESS: GOLDTL 0x004fd4f0 */
 /* ADDRESS: GOLDDE 0x004e9020 */
 int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 {
-	float mult;
-	int count;
-	int total;
-	float sign;
-	int base;
-	int n;
-	PREDIGT_LAW_STAT st;
-	PREDIGT_ENTITY* me;
-	PREDIGT_ENTITY* ent;
-	float v;
-	float r;
-	int i;
-	int amt;
+	GM_LAW_ENTRY law;
+	union {
+		short richest_slot;
+		float multiplier;
+	} scratch;
+	int donor_count;
+	int total_donations;
+	float mood_delta;
+	/* Round wealth to single precision before both divisions. */
+	volatile float divisor;
+	int richest_wealth;
+	int skill_value;
 
-	total = 0;
-	count = 0;
-	gm_FindRichestEntity((int*) &mult, &base);
+	PREDIGT_ENTITY* building_entity;
+	PREDIGT_ENTITY* donor;
+	float donation_factor;
+	float rank_factor;
+	int i;
+	int donation;
+
+	total_donations = 0;
+	donor_count = 0;
+	gm_FindRichestEntity(&scratch.richest_slot, &richest_wealth);
 	if (building->slot_index.u16 == 0xffff) {
 		return 0;
 	}
-	me = &gm_EntitySlotTable[building->slot_index.u16];
-	gm_GetEntitySkill(me, 4);
-	gm_GetLawEntry(2, &st);
-	mult = gm_GetBuildingTechEffect((char*) building, 9, 1) * 0.0125f + 1.0f;
+	building_entity = &gm_EntitySlotTable[building->slot_index.u16];
+	gm_GetEntitySkill((char*) building_entity, 4);
+	gm_GetLawEntry(2, &law);
+	scratch.multiplier = gm_GetBuildingTechEffect((unsigned char*) building, 9, 1) * 0.0125f + 1.0f;
 	for (i = 0; i < 768; i++) {
-		ent = &gm_EntitySlotTable[i];
-		if (ent->id == 0xffff || ent->kind == 6 || ent->kind == 7 || ent->kind == 8 || ent->kind >= 10) {
+		donor = &gm_EntitySlotTable[i];
+		if (donor->entity_index == 0xffff || donor->kind == 6 || donor->kind == 7 || donor->kind == 8 ||
+			donor->kind >= 10) {
 			continue;
 		}
-		if (ent->h == me->h) {
+		if (donor->entity_id == building_entity->entity_id) {
 			continue;
 		}
-		r = ent->rank * 0.25f;
-		if (ent->side == me->side) {
-			v = r * mult;
-			sign = 0.05f;
+		rank_factor = donor->rank * 0.25f;
+		if (donor->side == building_entity->side) {
+			donation_factor = rank_factor * scratch.multiplier;
+			mood_delta = 0.05f;
 		}
 		else {
-			if (st.side == 2) {
-				v = r * mult * 0.8;
+			if (law.value == 2) {
+				donation_factor = rank_factor * (double) scratch.multiplier * 0.8;
 			}
-			else if (me->side == st.side) {
-				v = r * mult * 0.7;
+			else if (building_entity->side == law.value) {
+				donation_factor = rank_factor * (double) scratch.multiplier * 0.7;
 			}
 			else {
-				v = r * mult * 0.6;
+				donation_factor = rank_factor * (double) scratch.multiplier * 0.6;
 			}
-			sign = -0.05f;
+			mood_delta = -0.05f;
 		}
-		if (!(v >= gm_RandomFloat01() * 2.0)) {
+		if (!(donation_factor >= gm_RandomFloat01() * 2.0f)) {
 			continue;
 		}
-		st.fb = base;
-		amt = ((MAX(gm_CalcPersonWealth(ent->id) / st.fb * 160.0f, 0.0f) + 160.0f) * v);
-		total += amt;
-		cm_RequestTransferCurrencyNoKill(-1, ent->h, gm_ActiveTownIndex, amt);
-		count++;
-		if (ent->mood < 0.95f && ent->mood > 0.05f) {
-			cm_RequestChangeFloat(ent->h, 0x1d0, sign);
+		divisor = richest_wealth;
+		donation =
+			((MAX(gm_CalcPersonWealth(donor->entity_index) / divisor * 160.0f, 0.0f) + 160.0f) * donation_factor);
+		total_donations += donation;
+		cm_RequestTransferCurrencyNoKill(-1, donor->entity_id, gm_ActiveTownIndex, donation);
+		donor_count++;
+		if (donor->mood < 0.95f && donor->mood > 0.05f) {
+			cm_RequestChangeFloat(donor->entity_id, 0x1d0, mood_delta);
 		}
-		if (out->who != 0) {
-			n = (gm_CalcSkillDuelScore(me, ent, 4) * 10.0f + 1.0f);
-			cm_RequestCopyEntityData(*(int*) (out->who + 4), ent->h, n, 1);
+		if (out->preacher != 0) {
+			skill_value = (gm_CalcSkillDuelScore((char*) building_entity, (char*) donor, 4) * 10.0f + 1.0f);
+			cm_RequestCopyEntityData(out->preacher->entity_id, donor->entity_id, skill_value, 1);
 		}
 	}
-	out->count = count;
-	out->total = total;
+	out->donor_count = donor_count;
+	out->total_donations = total_donations;
 	return 1;
 }
