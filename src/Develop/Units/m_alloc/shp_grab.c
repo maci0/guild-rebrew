@@ -277,132 +277,132 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 {
 	char* shapeBuf;
 	unsigned int* result;
-	unsigned short y0;
-	unsigned short* q;
-	unsigned short* p;
-	unsigned short x0;
-	unsigned short x1;
-	unsigned short y1;
-	int j;
-	char* dst;
-	char* row;
-	int i;
-	int rowstride;
-	int bytes;
+	unsigned short max_y;
+	unsigned short* pixel;
+	unsigned short* scanline;
+	unsigned short max_x;
+	unsigned short min_x;
+	unsigned short min_y;
+	int column;
+	char* write_cursor;
+	char* source_row;
+	int row_index;
+	int pitch_bytes;
+	int row_bytes;
 	unsigned int totalBytes;
 
-	x0 = 0;
-	y0 = 0;
-	y1 = height;
-	x1 = width;
+	max_x = 0;
+	max_y = 0;
+	min_y = height;
+	min_x = width;
 	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
-	i = 0;
+	row_index = 0;
 	if (height > 0) {
 #if defined(REBREW_GOLD)
 		do {
-			j = 0;
+			column = 0;
 			if (width > 0) {
-				q = (unsigned short*) (srcBuf + ((y + i) * SHP_PITCH(srcPitch) + x) * 2);
+				pixel = (unsigned short*) (srcBuf + ((y + row_index) * SHP_PITCH(srcPitch) + x) * 2);
 				do {
-					if (*q != 0) {
-						if (j > x0) {
-							x0 = j;
+					if (*pixel != 0) {
+						if (column > max_x) {
+							max_x = column;
 						}
-						if (j < x1) {
-							x1 = j;
+						if (column < min_x) {
+							min_x = column;
 						}
-						if (i > y0) {
-							y0 = i;
+						if (row_index > max_y) {
+							max_y = row_index;
 						}
-						if (i < y1) {
-							y1 = i;
+						if (row_index < min_y) {
+							min_y = row_index;
 						}
 					}
-					j++;
-					q++;
-				} while (j < width);
+					column++;
+					pixel++;
+				} while (column < width);
 			}
-			i++;
-		} while (i < height);
+			row_index++;
+		} while (row_index < height);
 #else
-		p = (unsigned short*) (srcBuf + (y * srcPitch + x) * 2);
+		scanline = (unsigned short*) (srcBuf + (y * srcPitch + x) * 2);
 		do {
-			j = 0;
+			column = 0;
 			if (width > 0) {
-				q = p;
+				pixel = scanline;
 				do {
-					if (*q != 0) {
-						if (j > x0) {
-							x0 = j;
+					if (*pixel != 0) {
+						if (column > max_x) {
+							max_x = column;
 						}
-						if (j < x1) {
-							x1 = j;
+						if (column < min_x) {
+							min_x = column;
 						}
-						if (i > y0) {
-							y0 = i;
+						if (row_index > max_y) {
+							max_y = row_index;
 						}
-						if (i < y1) {
-							y1 = i;
+						if (row_index < min_y) {
+							min_y = row_index;
 						}
 					}
-					j++;
-					q++;
-				} while (j < width);
+					column++;
+					pixel++;
+				} while (column < width);
 			}
-			i++;
-			p += srcPitch;
-		} while (i < height);
+			row_index++;
+			scanline += srcPitch;
+		} while (row_index < height);
 #endif
 	}
-	if (x0 < x1 || y0 < y1) {
-		x0 = 0;
-		x1 = 0;
-		y1 = 0;
-		y0 = 0;
+	if (max_x < min_x || max_y < min_y) {
+		max_x = 0;
+		min_x = 0;
+		min_y = 0;
+		max_y = 0;
 	}
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_4.u16 = x1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 = x0 + 1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_8.u16 = y1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16 = y0 + 1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_e.u16 = x1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_10.u16 = y1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_12.u16 = x0 + 1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_14.u16 = y0 + 1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_16.u16 = x1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_18.u16 = y1;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_1a.u16 = x0;
-	((SHP_SHAPE_HEADER*) shapeBuf)->f_1c.u16 = y0;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_4.u16 = min_x;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 = max_x + 1;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_8.u16 = min_y;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16 = max_y + 1;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_e.u16 = min_x;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_10.u16 = min_y;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_12.u16 = max_x + 1;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_14.u16 = max_y + 1;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_16.u16 = min_x;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_18.u16 = min_y;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_1a.u16 = max_x;
+	((SHP_SHAPE_HEADER*) shapeBuf)->f_1c.u16 = max_y;
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32 = 0x32;
 	SHP_PACK_RGB(SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
-	dst = shapeBuf + ((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32;
-	i = 0;
+	write_cursor = shapeBuf + ((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32;
+	row_index = 0;
 	if (((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16 > 0) {
 #if defined(REBREW_GOLD)
-		bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
-		rowstride = SHP_PITCH(srcPitch) * 2;
-		row = (char*) (srcBuf + (y * SHP_PITCH(srcPitch) + x) * 2);
+		row_bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+		pitch_bytes = SHP_PITCH(srcPitch) * 2;
+		source_row = (char*) (srcBuf + (y * SHP_PITCH(srcPitch) + x) * 2);
 		do {
-			memcpy(dst, row, bytes);
-			dst += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+			memcpy(write_cursor, source_row, row_bytes);
+			write_cursor += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
 			((SHP_SHAPE_HEADER*) shapeBuf)->f_2e.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16;
 			((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
-			bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
-			i++;
-			row += rowstride;
-		} while (i < ((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16);
+			row_bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+			row_index++;
+			source_row += pitch_bytes;
+		} while (row_index < ((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16);
 #else
-		rowstride = srcPitch * 2;
-		bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
-		row = (char*) (srcBuf + (y * srcPitch + x) * 2);
+		pitch_bytes = srcPitch * 2;
+		row_bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+		source_row = (char*) (srcBuf + (y * srcPitch + x) * 2);
 		do {
-			memcpy(dst, row, bytes);
-			((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+			memcpy(write_cursor, source_row, row_bytes);
+			row_bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+			write_cursor += row_bytes;
 			((SHP_SHAPE_HEADER*) shapeBuf)->f_2e.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16;
-			bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
-			dst += bytes;
-			i++;
-			row += rowstride;
-		} while (i < ((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16);
+			((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
+			row_index++;
+			source_row += pitch_bytes;
+		} while (row_index < ((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16);
 #endif
 	}
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_2a.u32 = 0;

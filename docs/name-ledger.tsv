@@ -7781,3 +7781,15 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x0057ceb0	gm_CheckEntityObjectSlots.n	gm_CheckEntityObjectSlots.slotCount	inferred	high	GOLD.0x00574970,GOLDDE.0x00562ce0	The yield unit passes the owner ID to the record lookup and the owner, populated slot count and counts output to the slot check.
 2026-12-16	GOLDTL.0x0057ceb0	gm_CheckEntityObjectSlots.cnt	gm_CheckEntityObjectSlots.counts	inferred	high	GOLD.0x00574970,GOLDDE.0x00562ce0	The yield unit passes the owner ID to the record lookup and the owner, populated slot count and counts output to the slot check.
 2026-12-16	GOLDTL.0x0057ceb0	gm_LookupEntityRecordById.a1	gm_LookupEntityRecordById.entity_id	inferred	high	GOLD.0x00574970,GOLDDE.0x00562ce0	The yield unit passes the owner ID to the record lookup and the owner, populated slot count and counts output to the slot check.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.x0	shp_GrabBit16.max_x	inferred	high	GOLD.0x0047ab20	Largest nonzero pixel column.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.y0	shp_GrabBit16.max_y	inferred	high	GOLD.0x0047ab20	Largest nonzero pixel row.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.x1	shp_GrabBit16.min_x	inferred	high	GOLD.0x0047ab20	Smallest nonzero pixel column.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.y1	shp_GrabBit16.min_y	inferred	high	GOLD.0x0047ab20	Smallest nonzero pixel row.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.p	shp_GrabBit16.scanline	inferred	high	-	The TL scan advances the 16-bit pointer by the source pitch.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.q	shp_GrabBit16.pixel	inferred	high	GOLD.0x0047ab20	Each scan tests the next 16-bit pixel against zero.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.j	shp_GrabBit16.column	inferred	high	GOLD.0x0047ab20	Inner scan counter runs to width.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.i	shp_GrabBit16.row_index	inferred	high	GOLD.0x0047ab20	Outer scan and copy loops advance one row at a time.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.bytes	shp_GrabBit16.row_bytes	inferred	high	GOLD.0x0047ab20	Two bytes per pixel times the stored width.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.rowstride	shp_GrabBit16.pitch_bytes	inferred	high	GOLD.0x0047ab20	The row pointer advances by twice the source pitch.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.dst	shp_GrabBit16.write_cursor	inferred	high	GOLD.0x0047ab20	Starts at the header end and advances by the copied row size.
+2026-12-16	GOLDTL.0x004781e0	shp_GrabBit16.row	shp_GrabBit16.source_row	inferred	high	GOLD.0x0047ab20	The copy reads one source scanline per iteration.
