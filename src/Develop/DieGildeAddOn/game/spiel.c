@@ -1207,46 +1207,37 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
 	return 0;
 }
 
-/* Rebuilds the market slots for the given season: clears the slot
- * flags, marks every slot whose item some market entity's inventory holds
- * (and every slot whose item is in that item's four-entry list at
- * def+0x2e), allocates missing objects and refreshes the per-item counts
- * for the ids list.
- *
- * Byte-exact.  `gm_MarketSlots` is the array symbol (`(char*) &gm_MarketSlots`,
- * not a pointer load), 0x55 slots of 0x80 bytes per season.  Every walk is
- * a counted index loop; msvc6 strength-reduces them into the reference's
- * down-counters and pointer walks, and the ids walk folds its first
- * `ids[i] != 0` test into the reference's `mov eax,0x92` head.  With the
- * canonical node cleanup declarations, `slots` and `query` have the native
- * [esp+0x10]/[esp+0x14] homes without a dummy query initialization.
- * First-reference order matters; see archived docs/msvc6-allocator.md "Frame slots".
- * The previous body spelled the walks as cursors and sat at 25 linked
- * bytes of ebx/edi role swap. */
-
+/* Mark available market items and their four related IDs, allocate missing
+ * objects and refresh counts. Each market has 85 slots of 0x80 bytes.
+ * Gold needs the inventory initializer for the native stack slots. Both
+ * servers rely on first-use order without it. See docs/msvc6-allocator.md. */
 /* ADDRESS: SERVERDE 0x10014830 */
 void gm_ObjectsAvailble(int season)
 {
-	unsigned int ids[8];
-	char* slots;
+	unsigned int counted_item_ids[8];
+	char* market_slots;
 	void* entity;
-	void* query;
+#if defined(REBREW_GOLD)
+	void* inventory = 0;
+#else
+	void* inventory;
+#endif
 	unsigned short* result;
-	unsigned short* r2;
-	char* def;
-	int i;
-	int j;
-	int k;
-	int count;
+	unsigned short* child_match;
+	char* item_def;
+	int item_index;
+	int related_slot;
+	int related_index;
+	int match_count;
 
-	ids[0] = 0x92;
-	ids[1] = 0x93;
-	ids[2] = 0x94;
-	ids[3] = 0x95;
-	ids[4] = 0x96;
-	ids[5] = 0x97;
-	ids[6] = 0x2db;
-	ids[7] = 0;
+	counted_item_ids[0] = 0x92;
+	counted_item_ids[1] = 0x93;
+	counted_item_ids[2] = 0x94;
+	counted_item_ids[3] = 0x95;
+	counted_item_ids[4] = 0x96;
+	counted_item_ids[5] = 0x97;
+	counted_item_ids[6] = 0x2db;
+	counted_item_ids[7] = 0;
 
 	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
 	if (g_active_player_count == 0) {
@@ -1256,27 +1247,33 @@ void gm_ObjectsAvailble(int season)
 		return;
 	}
 
-	slots = (char*) &gm_MarketSlots + season * 0x2a90;
+	market_slots = (char*) &gm_MarketSlots + season * 0x2a90;
 	if (season != g_current_season) {
 		return;
 	}
-	for (i = 0; i < 0x55; i++) {
-		*(int*) (slots + i * 0x80 + 4) = 0;
+	for (item_index = 0; item_index < 0x55; item_index++) {
+		*(int*) (market_slots + item_index * 0x80 + 4) = 0;
 	}
 
 	entity = gm_StartFilteredEntitySearch(1, 6);
 	while (entity != 0) {
 		if (*(char*) (g_entity_type_table + *(unsigned char*) entity * 0x24d) != '\n') {
-			query = gm_ff_Objekt(*(int*) ((char*) entity + 0x5d), 1, 0, 0xff);
-			for (i = 0; query != 0 && i < 0x55; i++) {
-				if (*(unsigned short*) (slots + i * 0x80) != 0 &&
-					gm_ff_Objekt(*(int*) ((char*) query + 0x14), 1, 0, *(unsigned short*) (slots + i * 0x80)) != 0) {
-					*(int*) (slots + i * 0x80 + 4) = 1;
-					def = g_item_def_table + *(unsigned short*) (slots + i * 0x80) * 0x41;
-					for (j = 0; j < 0x55; j++) {
-						for (k = 0; k < 4; k++) {
-							if (*(unsigned short*) (slots + j * 0x80) == *(unsigned short*) (def + 0x2e + k * 2)) {
-								*(int*) (slots + j * 0x80 + 4) = 1;
+			inventory = gm_ff_Objekt(*(int*) ((char*) entity + 0x5d), 1, 0, 0xff);
+			for (item_index = 0; inventory != 0 && item_index < 0x55; item_index++) {
+				if (*(unsigned short*) (market_slots + item_index * 0x80) != 0 &&
+					gm_ff_Objekt(
+						*(int*) ((char*) inventory + 0x14),
+						1,
+						0,
+						*(unsigned short*) (market_slots + item_index * 0x80)
+					) != 0) {
+					*(int*) (market_slots + item_index * 0x80 + 4) = 1;
+					item_def = g_item_def_table + *(unsigned short*) (market_slots + item_index * 0x80) * 0x41;
+					for (related_slot = 0; related_slot < 0x55; related_slot++) {
+						for (related_index = 0; related_index < 4; related_index++) {
+							if (*(unsigned short*) (market_slots + related_slot * 0x80) ==
+								*(unsigned short*) (item_def + 0x2e + related_index * 2)) {
+								*(int*) (market_slots + related_slot * 0x80 + 4) = 1;
 							}
 						}
 					}
@@ -1286,37 +1283,47 @@ void gm_ObjectsAvailble(int season)
 		entity = gm_FindNextFilteredEntity();
 	}
 
-	for (i = 0; i < 0x55; i++) {
+	for (item_index = 0; item_index < 0x55; item_index++) {
 		result = (unsigned short*) gm_ff_Objekt(
 			*(int*) ((char*) g_active_player_count + 0x5d),
 			1,
 			0,
-			*(unsigned short*) (slots + i * 0x80 + 0x3c)
+			*(unsigned short*) (market_slots + item_index * 0x80 + 0x3c)
 		);
 		if (result != 0) {
 			result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
-			if (*(int*) (slots + i * 0x80 + 4) != 0) {
-				if (gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, *(unsigned short*) (slots + i * 0x80)) == 0) {
-					gm_AllocObjekt(*(int*) ((char*) result + 2), *(unsigned short*) (slots + i * 0x80), 1);
+			if (*(int*) (market_slots + item_index * 0x80 + 4) != 0) {
+				if (gm_ff_Objekt(
+						*(int*) ((char*) result + 0x14),
+						1,
+						0,
+						*(unsigned short*) (market_slots + item_index * 0x80)
+					) == 0) {
+					gm_AllocObjekt(
+						*(int*) ((char*) result + 2),
+						*(unsigned short*) (market_slots + item_index * 0x80),
+						1
+					);
 				}
 			}
 		}
 	}
 
-	for (i = 0; ids[i] != 0; i++) {
-		count = 0;
-		result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, ids[i]);
+	for (item_index = 0; counted_item_ids[item_index] != 0; item_index++) {
+		match_count = 0;
+		result = (unsigned short*)
+			gm_ff_Objekt(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, counted_item_ids[item_index]);
 		if (result != 0) {
-			r2 = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
-			if (r2 != 0) {
-				r2 = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) r2 + 0x14), 1, 5);
-				while (r2 != 0) {
-					count++;
-					r2 = (unsigned short*) gm_NextEntityQueryMatch();
+			child_match = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
+			if (child_match != 0) {
+				child_match = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) child_match + 0x14), 1, 5);
+				while (child_match != 0) {
+					match_count++;
+					child_match = (unsigned short*) gm_NextEntityQueryMatch();
 				}
 				result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 4, 0x11);
-				if (result != 0 && *(unsigned char*) ((char*) result + 0x1c) != count) {
-					*(unsigned char*) ((char*) result + 0x1c) = (unsigned char) count;
+				if (result != 0 && *(unsigned char*) ((char*) result + 0x1c) != match_count) {
+					*(unsigned char*) ((char*) result + 0x1c) = (unsigned char) match_count;
 				}
 			}
 		}

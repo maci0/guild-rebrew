@@ -553230,26 +553230,26 @@ name = "gm_ObjectsAvailble"
 similarity = 98.689956
 
 ["SERVER.0x10015f70".verification]
-source_hash = "00f0c9db03aac52295b3e8e24ae7a2b5cd7e9bea844b81aa5e597beb3fea1b9e"
+source_hash = "9ab2f6e353c84bcebc7d78bcbde87306615be1e339ed600dc4e52244ff130db8"
 reference_hash = "7767d5dddf150be81a4037ee640770a2c1531c28ba44bdb95c0a4cb8ebee7bab"
 reference_size = "714"
-headers_hash = "6bfca1616b7c386305a24772847494a968f31bfa66332da19b9e6ed833adb7f1"
-compiler_hash = "74c6e990a1fbfd834c85a84e2454dfe31e42be907a656ae9da7ea492a77ff1e5"
+headers_hash = "8639177e4d9ed1d6dd7c37dd836257a110852137b4a0a6c3b6d1f23f1dc45a4f"
+compiler_hash = "4d34f5c424490ea0428d65015bd57fe13b5c7208584a03e8bd831a4137c457f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x10015f70"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "7bfabb0baa78d8d41e6e7ccd392b17bd6325b69e875083fde033fc034ede51e9"
+input_hash = "f428c2398fccc157d6bfb16a2b8df6a62095bb50f7b8330b482506b8d5635a2a"
 aligned_pairs = 226
 target_instructions = 229
 candidate_instructions = 229
 hunks = 3
 similarity = 98.689956
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:54:13+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:59:08+00:00"
 
 [["SERVER.0x10015f70".status_history]]
 old_status = "RELOC"
@@ -895484,26 +895484,26 @@ status = "RELOC"
 similarity = 99.549549
 
 ["GOLD.0x004ff190".verification]
-source_hash = "00f0c9db03aac52295b3e8e24ae7a2b5cd7e9bea844b81aa5e597beb3fea1b9e"
+source_hash = "9ab2f6e353c84bcebc7d78bcbde87306615be1e339ed600dc4e52244ff130db8"
 reference_hash = "9558d6e32d75056f3bb2109a45327062b07a6b5191f504f5718f7f31c1f1c981"
 reference_size = "692"
-headers_hash = "6bfca1616b7c386305a24772847494a968f31bfa66332da19b9e6ed833adb7f1"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "8639177e4d9ed1d6dd7c37dd836257a110852137b4a0a6c3b6d1f23f1dc45a4f"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4ff190"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f9ea3d3ee7b6e5b805e39dfad7f6514dfe86dc538c3321d7173a69696602bf98"
+input_hash = "885ff671bfe4aab1849605e888e9ec837690f72a2221a307cf637704c6f2192b"
 aligned_pairs = 221
 target_instructions = 222
 candidate_instructions = 222
 hunks = 1
 similarity = 99.549549
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:31+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:58:44+00:00"
 
 [["GOLD.0x004ff190".binding_history]]
 action = "retire"
@@ -1100029,26 +1100029,26 @@ updated_at = "2026-12-09T03:52:36+00:00"
 similarity = 99.549549
 
 ["SERVERDE.0x10014830".verification]
-source_hash = "00f0c9db03aac52295b3e8e24ae7a2b5cd7e9bea844b81aa5e597beb3fea1b9e"
+source_hash = "9ab2f6e353c84bcebc7d78bcbde87306615be1e339ed600dc4e52244ff130db8"
 reference_hash = "585a90ccfa4c62153022b9a742cee40a2b93981bad9f0584487caa7a75bf7122"
 reference_size = "692"
-headers_hash = "c4edd6ad930fe9a697481ffc23369b4efed65918d3b6d2a221c08bc9c2bd45a1"
-compiler_hash = "8a8dc4e891c57d196638c3be766247803e0227cea7dae73b0edc8276c3f758d7"
+headers_hash = "680ca814db41fa7adf711d644907d142cd5f95497c9d5f0965ee9e3c99d33148"
+compiler_hash = "e45cbbd859028bc06e6a61c96729f2fa81a7af2ab2709acd6bf66ac9a412f9a9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVERDE"
 va = "0x10014830"
 context_hash = ""
 defines = "REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "ecf005b7c032214bada0d868c4f074d3f49e205a1cd617414d551eb4096fc281"
+input_hash = "289e6fbe8f238656389e794a1500a4f6aa0e4c1dc1fcd69438cdec5bea036609"
 aligned_pairs = 221
 target_instructions = 222
 candidate_instructions = 222
 hunks = 1
 similarity = 99.549549
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:58+00:00"
+writer = "test"
+measured_at = "2026-12-16T10:59:28+00:00"
 
 [["SERVERDE.0x10014830".status_history]]
 old_status = "RELOC"
