@@ -1,4 +1,4 @@
-int d2_CreateElementCore(int x, int y, int a3);
+int d2_CreateElementCore(int x, int y, int resourceId);
 
 /* ADDRESS: GOLDTL 0x00469c30 */
 /* ADDRESS: GOLDDE 0x0045d550 */

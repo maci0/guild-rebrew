@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+
 #include <string.h>
 
 typedef struct Msg {
@@ -12,7 +13,7 @@ typedef struct Msg {
 } Msg;
 /* SIZE 0x18 */
 
-int ai_SelectPrivTarget(int a1, int a2, int a3, Msg* a, Msg* b);
+int ai_SelectPrivTarget(int a1, int entity, int a3, Msg* a, Msg* b);
 
 /* ADDRESS: GOLDTL 0x0049d0d0 */
 /* ADDRESS: GOLDDE 0x0048bb10 */

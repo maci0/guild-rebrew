@@ -98,7 +98,7 @@ int cm_ProcessCommandQueue(void);
 /* Network functions (local externs -- signatures differ from net.h) */
 int srv_LoadBuf(void);
 int SendBroadcastPacket(unsigned char* data, int size);
-int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
+int sim_AdvanceGameClock(int* clock_state, int hours_to_add, int minutes_to_add, int seconds_to_add);
 
 /* ServerMainThread: the main server orchestration loop.
  * PHASE 0: read game.ini config, init logging/sockets/game data.

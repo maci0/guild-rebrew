@@ -23,7 +23,7 @@ typedef struct Rect4 {
 extern char* d2_Controls;
 #endif
 
-void* d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, Rect4* r);
+void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect4* r);
 void d2_SetQuadVertexColor(void* p, int r, int g, int b);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -45,24 +45,34 @@ void d2_DrawBitmapElement(int slot, int surface)
 	y1 = *(short*) (e + 0x16);
 	if (*(short*) (e + 0x12) + y1 > *(short*) (e + 0x24)) {
 		y1 = *(short*) (e + 0x24) - *(short*) (e + 0x12);
-	} else if (*(short*) (e + 0x12) < *(short*) (e + 0x22)) {
+	}
+	else if (*(short*) (e + 0x12) < *(short*) (e + 0x22)) {
 		y0 = *(short*) (e + 0x22) - *(short*) (e + 0x12);
 	}
 	for (i = y0; i < y1; i++) {
-		memcpy(*(short**) ((char*) surface + 0x1c) + (*(short*) (e + 0x12) + i) * *(int*) ((char*) surface + 0x10) + *(short*) (e + 0x10),
-		    *(short**) (e + 0x7c) + *(short*) (e + 0x14) * i,
-		    *(short*) (e + 0x14) * 2);
+		memcpy(
+			*(short**) ((char*) surface + 0x1c) + (*(short*) (e + 0x12) + i) * *(int*) ((char*) surface + 0x10) +
+				*(short*) (e + 0x10),
+			*(short**) (e + 0x7c) + *(short*) (e + 0x14) * i,
+			*(short*) (e + 0x14) * 2
+		);
 	}
 #else
 	Rect4 rc;
 	void* p;
 
 	rc.left = 0;
-	rc.right = *(int*) (((Slot*)d2_Controls)[slot].surf + 0x54);
+	rc.right = *(int*) (((Slot*) d2_Controls)[slot].surf + 0x54);
 	rc.top = 0;
-	rc.bottom = *(int*) (((Slot*)d2_Controls)[slot].surf + 0x58);
-	p = d2_QueueTexturedQuad(((Slot*)d2_Controls)[slot].x, ((Slot*)d2_Controls)[slot].y, ((Slot*)d2_Controls)[slot].w, ((Slot*)d2_Controls)[slot].h,
-		*(int*) (((Slot*)d2_Controls)[slot].surf + 0x20), &rc);
+	rc.bottom = *(int*) (((Slot*) d2_Controls)[slot].surf + 0x58);
+	p = d2_QueueTexturedQuad(
+		((Slot*) d2_Controls)[slot].x,
+		((Slot*) d2_Controls)[slot].y,
+		((Slot*) d2_Controls)[slot].w,
+		((Slot*) d2_Controls)[slot].h,
+		*(int*) (((Slot*) d2_Controls)[slot].surf + 0x20),
+		&rc
+	);
 	if (p) {
 		d2_SetQuadVertexColor(p, 0xff, 0xff, 0xff);
 	}

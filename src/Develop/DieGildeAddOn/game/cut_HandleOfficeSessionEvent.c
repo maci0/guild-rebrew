@@ -3,9 +3,14 @@ extern char str_empty[];
 int sprintf(char* buf, const char* fmt, ...);
 
 char* gm_LookupEntityRecordById(int a1);
-int amt_IsNextOfficeStep(char* a1, int a2);
-int ai_CompareOfficeCandidates(unsigned short* a1, unsigned short* a2, unsigned short* a3, int* a4);
-int ai_SelectOfficeCandidate(char a1, unsigned short* a2, int* a3, int* a4);
+int amt_IsNextOfficeStep(char* a1, int role);
+int ai_CompareOfficeCandidates(
+	unsigned short* subjectEntity,
+	unsigned short* candidateA,
+	unsigned short* candidateB,
+	int* comparisonOut
+);
+int ai_SelectOfficeCandidate(char a1, unsigned short* referenceId, int* candidateIds, int* unusedOut);
 
 /* ADDRESS: GOLDTL 0x004dc6e0 */
 /* ADDRESS: GOLD 0x004dae90 */
@@ -39,7 +44,12 @@ void cut_HandleOfficeSessionEvent(char* obj, int* request)
 		if (firstEntity == 0 || secondEntity == 0) {
 			return;
 		}
-		r = ai_CompareOfficeCandidates((unsigned short*) entity, (unsigned short*) firstEntity, (unsigned short*) secondEntity, &tmp);
+		r = ai_CompareOfficeCandidates(
+			(unsigned short*) entity,
+			(unsigned short*) firstEntity,
+			(unsigned short*) secondEntity,
+			&tmp
+		);
 		*(int*) (obj + 0x98) = tmp;
 		*(int*) (obj + 0x94) = r;
 		obj += 0x14;

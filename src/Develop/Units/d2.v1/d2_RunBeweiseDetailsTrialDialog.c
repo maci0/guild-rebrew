@@ -21,7 +21,7 @@ int d2_SetForm(int k, int i);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 int io_AppendText(char* format_selector, ...);
-void d2_ShowTxtLeftAligned(int param_1, int param_2, int param_3, unsigned short param_4, int param_5);
+void d2_ShowTxtLeftAligned(int text_address, int left_x, int param_3, unsigned short width, int font_id);
 int gm_GetLawEntry(int idx, void* dst);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int gm_CheckPrivilege(int index, char* a2, int a3);

@@ -13,7 +13,7 @@ extern void d3_SetObjectVisible(int a0, int a1);
 extern int d3_CreateSceneModelObject(int a0, int a1, int a2, int a3);
 extern int d2_CreateRenderableForm(int a0, int a1, int a2);
 extern void d3_SetFogEnabled(int a0);
-extern void sb_PlayVoice(int a0, char* a1, int a2, int a3, int a4, int a5, int a6);
+extern void sb_PlayVoice(int a0, char* a1, int loop, int pan, int vol, int fade_in, int repeat_interval);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
 #define D2_BOOK_FORM_TABLE_BASE 0xfdd744
@@ -82,18 +82,20 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 							topPageTextureName
 						) == 0) {
 						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
-							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50
-							);
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
+											  0x50);
 						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
 							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + D2_BOOK_FORM_TABLE_BASE) + 0x20);
 					}
-					else if (strcmpi(
-								 *(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
-								 bottomPageTextureName
-							 ) == 0) {
+					else if (
+						strcmpi(
+							*(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
+							bottomPageTextureName
+						) == 0
+					) {
 						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
-							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50
-							);
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
+											  0x50);
 						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
 							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 4)) + 0x20);
 					}

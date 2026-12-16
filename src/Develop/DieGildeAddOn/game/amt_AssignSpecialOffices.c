@@ -43,11 +43,16 @@ extern unsigned char g_slot_table[];
 
 int amt_FindOfficeSlotByType(int id, int* out);
 char* amt_GetOfficeOverlord(int kind);
-float amt_ScoreOfficeCandidate(unsigned char* a1, unsigned short* a2, int a3, int a4);
+float amt_ScoreOfficeCandidate(
+	unsigned char* subjectEntity,
+	unsigned short* otherEntity,
+	int unusedOfficeId,
+	int doubleFavor
+);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int amt_SendOfficeCommand(unsigned char a1, char* a2, char* a3, int a4, int a5);
 void cm_SendCopyEntityData(char* msg);
-void amt_SendSpecialOfficeSlot(int a1);
+void amt_SendSpecialOfficeSlot(int slot);
 
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */

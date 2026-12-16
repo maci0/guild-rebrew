@@ -6,7 +6,7 @@
 
 char* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(int entityId, int targetId, int flags);
-int gm_HasActiveSpecialObject(char* a1, int a2);
+int gm_HasActiveSpecialObject(char* entity, int objId);
 
 /* ADDRESS: GOLDTL 0x00493a30 */
 /* ADDRESS: GOLDDE 0x00482880 */

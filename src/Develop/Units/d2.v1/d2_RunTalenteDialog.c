@@ -49,7 +49,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern s_1015f4c d2_WindowMetricsView[];
 
 char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
-int gm_CheckPrivilege(int a1, char* a2, int a3);
+int gm_CheckPrivilege(int index, char* a2, int a3);
 int d2_LoadForm(int a, int b, char* name);
 void d2_CenterDialogWindows(int h);
 void d2_DestroyForm(int h);

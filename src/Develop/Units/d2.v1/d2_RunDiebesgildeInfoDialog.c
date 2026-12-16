@@ -34,7 +34,7 @@ void* gm_NextEntityQueryMatch(void);
 int gm_EvalEntityInventoryValue(unsigned char* o, int* out);
 void cm_RequestFreeEntity(int);
 int d2_CreateRadioGroup(int n, ...);
-int cm_SendRemoveLinkedObject(int a1, int a2, int a3);
+int cm_SendRemoveLinkedObject(int entityId, int slotKind, int nodeId);
 int cm_GetCommandStatus(int);
 void cm_StepCommandQueue(void);
 int main_RunFrameLoop(void*, int);

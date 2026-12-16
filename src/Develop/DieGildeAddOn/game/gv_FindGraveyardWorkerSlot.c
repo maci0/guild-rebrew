@@ -1,7 +1,7 @@
 extern char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void gm_SameEntityId(void);
-void* gv_FindSlotEntryFiltered(void* a0, void* a1, void* a2, void* a3, int a4);
+void* gv_FindSlotEntryFiltered(void* predicate_context, void* building_record, void* slot_cursor, void* a3, int kind);
 
 /* ADDRESS: GOLD 0x004f25d0 */
 int gv_FindGraveyardWorkerSlot(void* a0, void** out_slot, void** out_val)

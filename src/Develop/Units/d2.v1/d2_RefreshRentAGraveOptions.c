@@ -47,7 +47,7 @@ typedef struct D2_CONTROL_TL {
 	char pad50[0x1c0 - 0x50];
 	int flags_1d0;
 	char pad1c4[0x2e8 - 0x1c4];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDDE 0x005721b0 */
@@ -63,18 +63,22 @@ void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 		ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, d2_GraveSlotIconIds[i], d2_CurrentWindowId);
 		((D2_CONTROL_TL*) d2_Controls)[ids[i]].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[ids[i]].flags_1d0 = 3;
-		((D2_CONTROL_TL*) d2_Controls)[ids[i]].associated_object = (char*) &((OBJECT_PROTOTYPE*)lpObjektePROT)[d2_GraveSlotObjektIds[i]];
+		((D2_CONTROL_TL*) d2_Controls)[ids[i]].associated_object =
+			(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_GraveSlotObjektIds[i]];
 	}
 	d2_SetElementEnabled(ids[1], (unsigned char) s[0x19]);
 	d2_SetElementEnabled(ids[2], (unsigned char) s[0x1a]);
 	d2_SetElementEnabled(ids[3], (unsigned char) s[0x1b]);
 	if (*sel == 3 && s[0x1b] == 1) {
 		((D2_CONTROL_TL*) d2_Controls)[ids[3]].value_03c = 1;
-	} else if (*sel == 2 && s[0x1a] == 1) {
+	}
+	else if (*sel == 2 && s[0x1a] == 1) {
 		((D2_CONTROL_TL*) d2_Controls)[ids[2]].value_03c = 1;
-	} else if (*sel == 1 && s[0x19] == 1) {
+	}
+	else if (*sel == 1 && s[0x19] == 1) {
 		((D2_CONTROL_TL*) d2_Controls)[ids[1]].value_03c = 1;
-	} else {
+	}
+	else {
 		((D2_CONTROL_TL*) d2_Controls)[ids[0]].value_03c = 1;
 		*sel = 0;
 	}
@@ -101,7 +105,8 @@ int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int
 			if (sel == -1) {
 				sel = i;
 			}
-		} else {
+		}
+		else {
 			d2_SetElementEnabled(controlIds[i], 0);
 			((D2_CONTROL_TL*) d2_Controls)[controlIds[i]].value_038 = 0;
 		}
@@ -121,7 +126,7 @@ int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_InitWindowBounds(int);
-int d2_RunFriedhofDialog(char* a1, int a2, int a3, int a4);
+int d2_RunFriedhofDialog(char* entity, int a2, int a3, int choice);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetFormVisibility(int k, int flag);
 int main_RunFrameLoop(void*, int);
@@ -173,7 +178,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 					}
 				}
 				continue;
-found:
+			found:
 				sel = i;
 				d2_RefreshRentAGraveOptions(p, d, 2, ids, &sel);
 				d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, a1, a2, ids, &sel));
@@ -214,14 +219,16 @@ void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == task) {
 				d2_SetFormVisibility(dlg, 0);
 				if (d2_ConfirmRentAGrave(a0, selected) == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 				d2_SetFormVisibility(dlg, 1);
-			} else {
+			}
+			else {
 				for (i = 0; i < 4; i++) {
 					if (d2_CurrentElementId == ids[i] && i != selected) {
 						sel = i;

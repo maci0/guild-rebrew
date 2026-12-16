@@ -27,7 +27,7 @@ extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
 int gm_GetSeason(int* p);
 int* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
 int sb_SetVoiceVolume(int* voice, int vol);
-void sb_StopVoice(int* voice, int a2);
+void sb_StopVoice(int* voice, int fade);
 int _ftol(void);
 int rand(void);
 

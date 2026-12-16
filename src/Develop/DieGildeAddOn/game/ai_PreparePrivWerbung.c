@@ -10,7 +10,7 @@ typedef struct Ent {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 unsigned short gm_RandomMod(int n);
-int ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
+int ai_SelectRankedCandidates(char* e, int n, int* lim, float minimum_score, float r, unsigned short* ids);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_RandomFloat01(void);
 
@@ -25,11 +25,11 @@ int ai_PreparePrivWerbung(int unused1, char* actor, int unused3, int unused4, ch
 	if (*(int*) (actor + 0x194) >= 3 && !(*(int*) (actor + 0x1c8) & 0x400)) {
 		mask = 0xf00500;
 		if (ai_SelectRankedCandidates(actor, 1, &mask, 0.0f, (float) gm_RandomMod(0x20) + 18.0f, &targetId) &&
-		    !(((Ent *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[targetId])->flags & 0x400)) {
-			duelScore = gm_CalcSkillDuelScore(actor, (char*) &((Ent*)gm_EntitySlotTable)[targetId], 3);
+			!(((Ent*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId])->flags & 0x400)) {
+			duelScore = gm_CalcSkillDuelScore(actor, (char*) &((Ent*) gm_EntitySlotTable)[targetId], 3);
 			if (gm_RandomFloat01() + duelScore >= 1.0f) {
 				out[0] = 7;
-				*(int*) (out + 4) = ((Ent *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[targetId])->seed;
+				*(int*) (out + 4) = ((Ent*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId])->seed;
 				return 1;
 			}
 		}

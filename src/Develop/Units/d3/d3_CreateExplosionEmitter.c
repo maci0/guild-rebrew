@@ -25,7 +25,7 @@ typedef struct {
 } ExplosionEmitterView;
 
 int* d3_CreateParticleSystem(int a0, char* a1, Bytes4 a2, float a3, char* a4, void (*a5)(void));
-void d3_SetEffectPosition(int* a0, float* a1);
+void d3_SetEffectPosition(int* a0, float* position);
 void d3_UpdateExplosionParticles(void);
 
 /* ADDRESS: GOLDTL 0x00417d00 */

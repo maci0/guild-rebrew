@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-void gv_RequestRentGrave(int actor_id, int x, int a3, int a4, int a5);
-void gv_SendMoveSlotEntry(int actor_id, int a2, int x, int a4, int a5, int a6);
+void gv_RequestRentGrave(int actor_id, int x, int slotType, int a4, int price);
+void gv_SendMoveSlotEntry(int actor_id, int dstWorktype, int x, int srcWorktype, int a5, int cost);
 
 /* ADDRESS: GOLD 0x00490b80 */
 /* ADDRESS: GOLDTL 0x00490130 */

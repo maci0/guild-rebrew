@@ -7,7 +7,7 @@ extern char str_Expecting_semicolon[];
 #include <string.h>
 extern void evt_ReadToken(int stream, void* out);
 extern int evt_FindSymbol(int a0, char* text);
-extern int evt_AllocVariable(int a0, unsigned int a1, int a2);
+extern int evt_AllocVariable(int a0, unsigned int a1, int count);
 extern void evt_LogScriptError(int a0, int a1, char* text);
 extern int evt_ParseFunctionArgs(int a0, void* rec);
 

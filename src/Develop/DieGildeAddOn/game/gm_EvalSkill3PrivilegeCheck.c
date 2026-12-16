@@ -4,7 +4,7 @@ extern float flt_neg_0_25;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 float gm_RandomFloat01(void);
-int gm_CheckPrivilege(int a1, char* a2, int a3);
+int gm_CheckPrivilege(int index, char* a2, int a3);
 
 /* ADDRESS: GOLDTL 0x00494740 */
 /* ADDRESS: GOLDDE 0x00483200 */

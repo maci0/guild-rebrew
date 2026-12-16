@@ -2,7 +2,13 @@
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
 int d2_AddSpinControl(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
-void* gv_FindSlotEntryFiltered(void* a0, void* a1, void* a2, int (*predicate)(void*, void*), int kind);
+void* gv_FindSlotEntryFiltered(
+	void* predicate_context,
+	void* building_record,
+	void* slot_cursor,
+	int (*predicate)(void*, void*),
+	int kind
+);
 int gv_GetEntryIndexByKind(int owner, void* item);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int he_HasActiveGrabpflege(char* p, int a, int b);

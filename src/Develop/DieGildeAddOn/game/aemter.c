@@ -279,7 +279,7 @@ typedef struct Rec_4eafe0 {
 int amt_VacateOfficeSlot(unsigned char id);
 int amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out);
 int amt_CollectOfficeGroup7_4eafe0(int all, int max, Rec_4eafe0* out);
-int amt_ApplyForOffice(char* a0, int a1);
+int amt_ApplyForOffice(char* entityRecord, int officeKind);
 void amt_FillOffice0x1c0x1dFromRichest(void);
 void amt_FillOffice0x22FromRichest(void);
 int he_StartHandlungSearch(int, int, int);
@@ -309,7 +309,7 @@ typedef struct {
 } slot80;
 
 int gm_MapZunftToBuildingCategory(int k);
-void gm_GenerateShuffledIndices(int a1, int* a2);
+void gm_GenerateShuffledIndices(int a1, int* arr);
 char* gm_FindSlotById(int market_table_index, int item_id);
 float gm_CalcMarketSlotPriceByObjektId(int a1, int a2);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);

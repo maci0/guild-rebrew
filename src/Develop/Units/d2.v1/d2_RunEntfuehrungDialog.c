@@ -27,16 +27,16 @@ int ai_FindEntityInFavorRange(
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int d2_LoadForm(int a1, int a2, char* text);
 void d2_CenterDialogWindows(int a1);
-void d2_SetOverlayAnimation(int a1, int a2);
+void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SetForm(int a1, int a2);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int a1, int a2, int a3);
 int main_RunFrameLoop(void* handler_fn, int flags);
-void d2_DestroyForm(int a1);
+void d2_DestroyForm(int dialogIndex);
 void io_FormatTextBuffer(char* buf, int id, ...);
-int d2_ShowModalMessageBox(void* a1, int a2);
+int d2_ShowModalMessageBox(void* a1, int flags);
 void cm_SendCopyEntityData(char* msg);
-void gm_TryRecordCrime(int a1, int a2, int a3, int a4, int a5);
+void gm_TryRecordCrime(int idx, int a2, int actorId, int targetId, int locationId);
 void sv_ClearObjectSelection(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ae6a0 */

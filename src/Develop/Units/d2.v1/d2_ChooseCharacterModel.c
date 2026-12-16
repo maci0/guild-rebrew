@@ -15,7 +15,7 @@ void* evt_LoadGfxScript(char* script);
 void evt_CallScriptFunction(void* obj, int argc, ...);
 void* d3_FindSceneObject(void* dev, int flags, void* ptr, char* name);
 void d3_TransformPoint(void* dev, void* pos, void* out);
-int d2_CreateElement(int x, int y, int a3);
+int d2_CreateElement(int x, int y, int resourceId);
 void d2_DestroyElement(int kind);
 int gm_FindHeadIconIndex(char* name);
 int main_RunFrameLoop(int handler_fn, int flags);

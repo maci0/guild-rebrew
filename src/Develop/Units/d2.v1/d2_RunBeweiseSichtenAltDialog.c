@@ -74,7 +74,7 @@ extern s_1015f4c d2_WindowMetricsView[];
 
 char* gm_LookupEntityRecordById(int id);
 int gs_CollectEvidenceIndicesForTarget(int id, int* ids, short kind);
-int gs_StartCourtTrial(char* e, char* who, int n, int a4);
+int gs_StartCourtTrial(char* e, char* who, int n, int flag);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);

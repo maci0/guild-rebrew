@@ -22,7 +22,7 @@ typedef struct F8_49dd90 {
 	int filterHi;
 } F8_49dd90;
 
-extern int gm_FindPublicTreasury(int a0);
+extern int gm_FindPublicTreasury(int building_slot);
 int ai_FindEntityInFavorRange(
 	unsigned short* entity,
 	int kind,

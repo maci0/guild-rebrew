@@ -42,7 +42,7 @@ extern int d3_LastReleaseRefCount;
 
 void d2_FreeAnimTrackList(void* p);
 
-void d2_CloseWindow(int a1);
+void d2_CloseWindow(int index);
 void d2_ReleaseSurface(void* o);
 #if defined(REBREW_GOLD)
 void d2_DestroySurface(void* o);

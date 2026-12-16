@@ -22,7 +22,7 @@ char* gm_GetGuildHall(int n);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, unsigned char b);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
-int ai_PrepareBuildSite(char* a1, char* e, int a3, Blk24* b1, Blk24* b2, int want);
+int ai_PrepareBuildSite(char* action, char* e, int a3, Blk24* b1, Blk24* b2, int want);
 
 /* The fallback's b1.kind is never written (as in the reference). The
  * pair structs are block-scoped: at function scope the b1.kind store is

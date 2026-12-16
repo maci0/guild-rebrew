@@ -71,7 +71,7 @@ int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned 
 char* he_StartHandlungSearch(int kind, int first, int id, int arg, int entity_id);
 char* gm_LookupEntityRecordById(int description_id);
 int d2_LoadForm(int x, int y, char* title);
-int d2_SetOverlayAnimation(int a1, int a2);
+int d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_CenterDialogWindows(int dlg);
 void d2_DestroyForm(int dlg);
 void d2_SetForm(int dlg, int page);

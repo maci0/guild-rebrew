@@ -14,7 +14,7 @@ extern volatile int gm_GameTicks;
 void d3_CalculateAnimNormals(char* anim, char* mesh);
 int d3_CreateObjectMesh(char* e);
 void d3_UpdateObjectAnimPose(int obj);
-void d3_InvalidateSubTreeFlags(int a1, int a2);
+void d3_InvalidateSubTreeFlags(int node, int clearBit);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */

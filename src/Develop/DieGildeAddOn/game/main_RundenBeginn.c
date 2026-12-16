@@ -15,7 +15,7 @@ int he_RegisterApEvent(int id, char* text, int kind, int arg);
 int gm_HasActiveSpecialObject(void* slot, int key);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void gm_BuildDealSummary(int id, char* out);
-int gm_GetBuildingTechEffect(int a1, int a2, int a3);
+int gm_GetBuildingTechEffect(int a1, int kind, int flag);
 void* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 void* gm_FindNextFilteredEntity(void);
 int he_SumEventValuesForSubject(int id);

@@ -10,7 +10,7 @@ extern double g_5eb7e8;
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
 float gm_RandomFloat01(void);
-int gm_HasActiveSpecialObject(char* a1, int a2);
+int gm_HasActiveSpecialObject(char* entity, int objId);
 
 typedef struct {
 	int a;

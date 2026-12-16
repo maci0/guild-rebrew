@@ -13,15 +13,15 @@ int io_AppendText(char*, ...);
 extern int d2_GetWindowListItem(int a0, int a1, int a2);
 extern void d2_DrawPanelFrame(int a0, int a1, int a2);
 extern int d2_CreateRadioGroup(int a0, int a1, int a2, int a3);
-extern int d2_SelectRadioGroup(int a0, int a1);
+extern int d2_SelectRadioGroup(int a0, int sel);
 
 extern int main_RunFrameLoop(void* handler_fn, int flags);
 extern void d2_DestroyForm(int a0);
 extern int d2_ClearRadioGroup(int a0);
 extern float eval_ObjektPreis2Credits(int a0, int a1);
-extern int gm_CheckEntityStock(char* a0, int a1, unsigned char a2);
-extern void d2_SetControlText(int a0, char* a1);
-extern void d2_CenterElement(int a0);
+extern int gm_CheckEntityStock(char* a0, int amount, unsigned char a2);
+extern void d2_SetControlText(int a0, char* text);
+extern void d2_CenterElement(int slot);
 extern void cm_RequestTransferCurrencyNoKill(
 	int destination_entity_id,
 	int source_entity_id,
