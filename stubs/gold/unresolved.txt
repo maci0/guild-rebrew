@@ -10993,13 +10993,7 @@ d2_CreateField.c.obj : error LNK2001: unresolved external symbol _str_d2_OpenInp
 d2_OpenInputIcon.c.obj : error LNK2001: unresolved external symbol _str_d2_OpenInputIcon_Too_many_inputs_on_screen
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
 d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
-d2_RunLoadNetworkGameDialog.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
-d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
-d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
-d2_InitMeisterListeDialog.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
-d2_InitNetLobbyScrollbar.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
-d2_RenderCandidateStatCards.c.obj : error LNK2001: unresolved external symbol _d2_CreateWindowScrollbar
 d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
 d2_RunSaveGameDialog.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_GetFormWindow

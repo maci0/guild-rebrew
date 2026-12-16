@@ -16,8 +16,8 @@ typedef struct {
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14ac644;
 
@@ -28,7 +28,7 @@ void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 int d2_GetFormWindow(int, int);
-void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+#include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -41,7 +41,8 @@ void d2_DestroyForm(int);
 #define g_14ac644 (*(int*) 0x14414e4)
 #define ls_NetworkSavePath ((char*) 0x75e360)
 #else
-#define NETWORK_MENU_HOVER_PARENT (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
+#define NETWORK_MENU_HOVER_PARENT                                                                                      \
+	(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
 #endif
 
@@ -51,9 +52,9 @@ int d2_RunLoadNetworkGameDialog(void)
 	int result;
 	int style;
 	int h;
-	int c;
-	int a;
-	int b;
+	int count_label_id;
+	int down_button_id;
+	int up_button_id;
 	SaveItem items[16];
 	char buf[0x4200];
 	int i;
@@ -69,7 +70,16 @@ int d2_RunLoadNetworkGameDialog(void)
 	d2_SetForm(0, 2);
 	io_AppendText((char*) (0x1c57));
 	d2_SetForm(0, 0);
-	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(h, 1), 0x82, &a, &b, &c);
+	D2_WINDOW_SCROLLBAR(
+		0x214,
+		0x168,
+		d2_CurrentWindowId,
+		d2_GetFormWindow(h, 1),
+		0x82,
+		&down_button_id,
+		&up_button_id,
+		&count_label_id
+	);
 	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/network", 1);
 	while (main_RunFrameLoop(d2_RunLoadNetworkGameDialog, style) != 0) {
 		if (io_RightButtonReleased != 0) {
@@ -77,15 +87,14 @@ int d2_RunLoadNetworkGameDialog(void)
 		}
 		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < 16; i++) {
-				if (items[i].used != 0 && items[i].slot != -1
-				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
-				        || (d2_HoveredWindow != -1
-				            && NETWORK_MENU_HOVER_PARENT == NETWORK_MENU_WINDOW(items[i].slot)))) {
+				if (items[i].used != 0 && items[i].slot != -1 &&
+					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
+					 (d2_HoveredWindow != -1 && NETWORK_MENU_HOVER_PARENT == NETWORK_MENU_WINDOW(items[i].slot)))) {
 					goto found;
 				}
 			}
 			continue;
-found:
+		found:
 			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
 				strcpy(ls_NetworkSavePath, items[i].name);
 				d2_DialogCloseRequested = 1;

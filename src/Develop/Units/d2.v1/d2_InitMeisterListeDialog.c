@@ -36,7 +36,7 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetFormWindow(int, int);
-void d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
+#include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_FindNextFilteredEntity(void);
 char* gm_FindBuildingOwner(unsigned char*);
@@ -72,7 +72,7 @@ int d2_InitMeisterListeDialog(void)
 		d2_MeisterListeRows[k].value = 0;
 	}
 	d2_SetForm(h, 0);
-	d2_CreateWindowScrollbar(
+	D2_WINDOW_SCROLLBAR(
 		0x206,
 		0x167,
 		d2_CurrentWindowId,

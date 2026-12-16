@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_window_scrollbar.h"
+
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -57,7 +59,6 @@ void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 int d2_GetFormWindow(int, int);
-int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void d2_CreateButtonRow(int, int, int*, int, int, int);
 void d2_ResetSelectionAndInput(void);
 void d2_ClearRadioGroup(int);
@@ -148,7 +149,7 @@ void d2_RunGebHotkeysDialog(void)
 	d2_SetForm(form_id, 2);
 	io_AppendText((char*) (0x205b));
 	d2_SetForm(form_id, 0);
-	d2_CreateWindowScrollbar(
+	D2_WINDOW_SCROLLBAR(
 		0x214,
 		0x168,
 		*&d2_CurrentWindowId,
