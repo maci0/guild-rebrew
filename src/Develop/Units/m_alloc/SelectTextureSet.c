@@ -46,7 +46,6 @@ typedef struct {
 	unsigned char flags;
 } SelectTexEnt;
 
-
 #else
 #include "Develop/Units/d3/client_scene_loader.h"
 
@@ -88,10 +87,9 @@ typedef struct {
 	unsigned char flags;
 } Ent;
 
-Tex* d3_LoadOrReuseTexture(Cell*, int, int, int);
-void d3_LoadTextureSurfaceTl(Tex*);
+Tex* d3_LoadOrReuseTexture(Cell* name, int style, int flags, int control);
+void d3_LoadTextureSurfaceTl(Tex* texture);
 void d3_ReleaseTexture(Tex*);
-
 
 #endif
 
@@ -156,14 +154,16 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 							sprintf(buf1, "SelectTextureSet: no polys w/ %s found to replace w/ %s in %s", t, d, e);
 						}
 						d3_ReleaseSceneResourceRef(t);
-					} else {
+					}
+					else {
 						sprintf(buf2, "SelectTextureSet: cannot replace %s with %s (new not found) in %s", t, d, e);
 						ok = 0;
 					}
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		ok = 0;
 	}
 	return ok;
@@ -209,14 +209,16 @@ char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 						o->tex[i] = r;
 						o->tex[m->count + i] = r;
 						d3_ReleaseTexture(t);
-					} else {
+					}
+					else {
 						sprintf(buf, "SelectTextureSet: cannot replace %s with %s (new not found) in %s", t, d, e);
 						ok = 0;
 					}
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		ok = 0;
 	}
 	return ok;

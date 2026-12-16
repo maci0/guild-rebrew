@@ -130,7 +130,7 @@ typedef struct Col {
 
 char* d3_FindTextureByName(const char*);
 int d3_ResolveTexturePath(char*);
-D3_ANIMATED_TEXTURE_RECORD* d3_LoadOrReuseTexture(char*, Col, unsigned int, unsigned int);
+D3_ANIMATED_TEXTURE_RECORD* d3_LoadOrReuseTexture(char* name, Col style, unsigned int flags, unsigned int control);
 
 /* ADDRESS: GOLDTL 0x0045c380 */
 /* ADDRESS: GOLDDE 0x00451330 */

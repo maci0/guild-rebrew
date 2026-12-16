@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
-int d3_LoadOrReuseTexture(int, int, int, int);
-void d3_LoadTextureSurfaceTl(int);
+int d3_LoadOrReuseTexture(int name, int style, int flags, int control);
+void d3_LoadTextureSurfaceTl(int texture);
 
 /* ADDRESS: GOLDDE 0x0044f190 */
 void d3_SetSkyLayerTexture(void* skyLayer, int assetName)

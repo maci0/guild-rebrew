@@ -1,22 +1,21 @@
-#include <stdio.h>
-
-#include "Develop/Units/d2.v1/gold_window.h"
-#include "Develop/Units/d2.v1/d2_win.h"
-#include "Develop/client_types.h"
-#include "Develop/Units/Error/error_message.h"
-#include "d2_plot_radius.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/client_types.h"
+#include "d2_plot_radius.h"
+
+#include <stdio.h>
 extern char str_d2_Plot_Window_is_not_a_paintbox[34];
 
 typedef D2_FORM_RECORD Obj;
-
 
 void ReportClientMessage(char*);
 void d2_LockSurface(void*);
 int d3_UnlockSurfaceHandle(void*);
 int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
 void d3_SafeReleaseSceneResource(void* tex);
-void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
+void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
 void d2_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
@@ -78,7 +77,7 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 {
 	D2_WIN* w;
 
-	w = &((D2_WIN*)d2_Windows)[d2_CurrentWindowId];
+	w = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
 	if (w->active == 0) {
 		return;
 	}
@@ -86,8 +85,8 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 		ReportClientMessage("d2_Plot:Window is not a paintbox!");
 		return;
 	}
-	if (x < (unsigned char) d2_PlotRadius || x > w->width - (unsigned char) d2_PlotRadius
-	    || y < (unsigned char) d2_PlotRadius || y > w->height - (unsigned char) d2_PlotRadius) {
+	if (x < (unsigned char) d2_PlotRadius || x > w->width - (unsigned char) d2_PlotRadius ||
+		y < (unsigned char) d2_PlotRadius || y > w->height - (unsigned char) d2_PlotRadius) {
 		return;
 	}
 	d2_LockSurface(w->surf);

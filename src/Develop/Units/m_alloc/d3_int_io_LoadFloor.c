@@ -74,8 +74,8 @@ int vfs_ReadDword(char*, float*);
 int ReadVfsFourDwords(char*, void*);
 int vfs_ReadVec3(char*, void*);
 int bio_rd_array_quick(char*, int, int*);
-int d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
-int d3_LoadTextureSurfaceTl(int);
+int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
+int d3_LoadTextureSurfaceTl(int texture);
 char* d3_LoadFloorPatch(char*);
 
 #if defined(REBREW_GOLD)

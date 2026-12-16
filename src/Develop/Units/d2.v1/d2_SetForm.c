@@ -1,12 +1,12 @@
-#include <stdio.h>
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-#include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
-#include "Develop/Units/Error/error_message.h"
 #include "d2_plot_radius.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <stdio.h>
 
 typedef D2_FORM_RECORD Obj;
 
@@ -32,7 +32,7 @@ extern char* d2_CurrentWindow;
 extern char s_67d7d0[];
 
 void d3_SafeReleaseSceneResource(void* tex);
-void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
+void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
 void d2_LockSurface(void*);
 int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
 void d2_UnlockSurface(void*);
@@ -43,7 +43,8 @@ int d2_SetForm(int k, int i)
 {
 	if (k) {
 		d2_CurrentFormIndex = k;
-	} else {
+	}
+	else {
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
@@ -61,7 +62,8 @@ int d2_SetForm(int k, int i)
 {
 	if (k) {
 		d2_CurrentFormIndex = k;
-	} else {
+	}
+	else {
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
@@ -69,7 +71,7 @@ int d2_SetForm(int k, int i)
 		return 0;
 	}
 	d2_CurrentWindowId = d2_Forms[k].wins[i];
-	(*(D2_WIN**)&d2_CurrentWindow) = &((D2_WIN*)d2_Windows)[d2_CurrentWindowId];
+	(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
 	return 1;
 }
 #endif

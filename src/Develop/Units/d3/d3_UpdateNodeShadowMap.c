@@ -85,13 +85,26 @@ typedef struct D3_SHADOW_MAP_COLOR {
 	unsigned char d;
 } D3_SHADOW_MAP_COLOR;
 
-D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(char* name, D3_SHADOW_MAP_COLOR c, unsigned int flags,
-                                 unsigned int flags2);
-void d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* t);
+D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
+	char* name,
+	D3_SHADOW_MAP_COLOR style,
+	unsigned int flags,
+	unsigned int control
+);
+void d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* texture);
 void d3_TransformPoint(char* object, float* in, float* out);
 void d3_TransformDirection(char* node, float* in, float* out);
-int d3_RenderProjectedShadow(char* a0, char* p2, char* p1, char* a2, float* va,
-                         float* vb, char* a1, D3_SHADOW_MAP_ITEM* rec, char* a3);
+int d3_RenderProjectedShadow(
+	char* a0,
+	char* p2,
+	char* p1,
+	char* a2,
+	float* va,
+	float* vb,
+	char* a1,
+	D3_SHADOW_MAP_ITEM* rec,
+	char* a3
+);
 int d3_SubmitShadowPatch(D3_SHADOW_MAP_ITEM* rec, unsigned int map);
 
 #include <string.h>
@@ -113,12 +126,8 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 	int r;
 
 	rec = 0;
-	if (*(int*) &d3_ShadowTextureSize != 0
-	    && node->f218 < 5
-	    && (node->f215 & 1) != 0
-	    && node->p1ec != 0
-	    && (other->f215 & 1) != 0
-	    && other->f94 != *(double*) &dbl_0_0) {
+	if (*(int*) &d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->f215 & 1) != 0 && node->p1ec != 0 &&
+		(other->f215 & 1) != 0 && other->f94 != *(double*) &dbl_0_0) {
 		m = node->p1ec;
 		i = 0;
 		do {
@@ -135,7 +144,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 				}
 			} while (++i < 4);
 			return 0;
-alloc:
+		alloc:
 			rec = &m->items[i];
 			rec->f8 = (char*) other;
 			rec->f10 = 0;
@@ -158,7 +167,8 @@ alloc:
 				if (t != 0 && t->f50 == 0) {
 					d3_LoadTextureSurfaceTl(t);
 				}
-			} else {
+			}
+			else {
 				D3_SHADOW_MAP_ENT* e;
 				unsigned int lim;
 				unsigned int off;
@@ -181,9 +191,13 @@ alloc:
 						lim = *&d3_ShadowMaxTextureSize;
 					}
 				}
-				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(rec,
-				    *(char*) &d3_ShadowFormatFlag, lim, *(unsigned int*) ((int) &d3_CurrentTick),
-				    (int) &rec->fc);
+				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(
+					(int) rec,
+					*(char*) &d3_ShadowFormatFlag,
+					lim,
+					*(unsigned int*) ((int) &d3_CurrentTick),
+					(int) &rec->fc
+				);
 			}
 		}
 		if (rec == 0) {
@@ -208,7 +222,8 @@ alloc:
 		if ((other->f215 & 4) != 0) {
 			tol = 0.01f;
 			d3_TransformDirection((char*) other, (float*) &d3_UnitAxisVectors, va);
-		} else {
+		}
+		else {
 			tol = 1.0f;
 			d3_TransformPoint((char*) node, (float*) ((char*) node + 0x4c), vc);
 			va[0] = vc[0] - vb[0];
@@ -248,12 +263,13 @@ alloc:
 			if (mx == rec->f18) {
 				goto end;
 			}
-		} else {
+		}
+		else {
 			if (b == 0) {
 				goto end;
 			}
 		}
-submit:
+	submit:
 		d3_RenderProjectedShadow((char*) node, (char*) q, p1, a2, va, vb, (char*) other, rec, a3);
 		d3_SubmitShadowPatch(rec, *(unsigned int*) ((int) &d3_CurrentTick + 0x2f8));
 	}
@@ -263,4 +279,3 @@ end:
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-

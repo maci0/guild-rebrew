@@ -14,8 +14,8 @@ typedef struct {
 /* SIZE 0x4 */
 
 int d3_ResolveTexturePath(char* name);
-int d3_LoadOrReuseTexture(char* name, D3_FLOOR_TINT tint, int a, int b);
-void d3_LoadTextureSurfaceTl(int anim);
+int d3_LoadOrReuseTexture(char* name, D3_FLOOR_TINT tint, int flags, int control);
+void d3_LoadTextureSurfaceTl(int texture);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
 /* ADDRESS: GOLDDE 0x00438390 */

@@ -14,7 +14,7 @@ typedef struct Sprite {
 } Sprite;
 /* SIZE 0x64 */
 
-void* d3_LoadTextureWithDefaultTint(int name, int tint_mode);
+void* d3_LoadTextureWithDefaultTint(int name, int force_full_resolution);
 
 #define OVERLAY_SPRITE_SLOT_COUNT 0x20
 

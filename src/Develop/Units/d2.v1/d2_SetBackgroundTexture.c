@@ -7,7 +7,7 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char s_67d54c[];
 
 void d3_SafeReleaseSceneResource(void* tex);
-void* d3_LoadTextureWithDefaultTint(const char* name, int flag);
+void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
 #include "Develop/Units/Error/error_message.h"
 typedef D2_FORM_RECORD Obj;
 

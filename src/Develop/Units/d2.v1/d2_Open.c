@@ -112,7 +112,7 @@ void d2_ClearSurface(int win);
 void d2_UnlockSurface(int win);
 void d2_WriteSurfacePixel(int x, int y, int r, int g, int b, int win);
 void d2_SelectFont(int handle);
-char* d3_LoadTextureWithDefaultTint(char* name, int screenWidth);
+char* d3_LoadTextureWithDefaultTint(char* name, int force_full_resolution);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 
