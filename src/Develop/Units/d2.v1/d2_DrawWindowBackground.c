@@ -48,7 +48,7 @@ void d2_SetQuadVertexColor(void* p, int r, int g, int b);
 void d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
 void d2_DrawSprite(int x, int y, int unused, int img);
 int d2_GetResourceData(int id);
-void d2_SetClipRect(int a, int b, int c, int d);
+void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawSpriteFromSet(int x, int y, int surf, int tex, int c);
 void d2_DrawSurfaceQuad(int x, int y, int w, int h, int bits, float alpha);
 

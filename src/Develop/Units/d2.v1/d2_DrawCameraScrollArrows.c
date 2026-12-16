@@ -24,8 +24,8 @@ extern int d2_DialogCenterY;
 #endif
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 extern int d2_GetResourceData(int resource_id);
-extern void d2_SetClipRect(int a0, int a1, int a2, int a3);
-extern void d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4);
+extern void d2_SetClipRect(int left, int top, int right, int bottom);
+extern void d2_DrawSpriteFromSet(int x, int y, int surface, int sprite_set, int sprite_index);
 
 /* ADDRESS: GOLDTL 0x00532bd0 */
 /* ADDRESS: GOLDDE 0x0051b4c0 */

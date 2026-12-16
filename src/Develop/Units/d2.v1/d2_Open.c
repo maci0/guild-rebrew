@@ -8,7 +8,7 @@
 
 void ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
-void d2_SetClipRect(int x, int y, int w, int h);
+void d2_SetClipRect(int left, int top, int right, int bottom);
 int gfx_CreateSurface(int* descriptor, int flags);
 int d2_QuerySurfaceDesc(char* surface, int* out);
 int d2_LockSurface(char* surface);
@@ -103,7 +103,7 @@ int ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
 int d2_Show(int idx, char* path);
 void d2_InitQuadVertexBuffer(void);
-int d2_SetClipRect(int windowHandle, int screenWidth, int a2, int projectName);
+int d2_SetClipRect(int left, int top, int right, int bottom);
 int shp_InitRenderState(int windowHandle, int screenWidth);
 int d2_CreateSurface(void* info, int kind);
 void d2_GetSurfaceDesc(int win, char* buf);

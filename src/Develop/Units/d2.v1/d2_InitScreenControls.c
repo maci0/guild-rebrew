@@ -21,7 +21,7 @@ extern int d2_GoldEventBarToggleButtonId;
 extern int* d2_GoldControlTable;
 extern char* d2_GoldHudAuxSurface;
 
-void d2_SetClipRect(int x, int y, int w, int h);
+void d2_SetClipRect(int left, int top, int right, int bottom);
 int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
 int d2_CreateGuiWindow(int x, int y, int w, int h, int flag);
 void d2_CenterWindow(int window, int flag);

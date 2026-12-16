@@ -1,7 +1,6 @@
 #include <stdlib.h>
 
-typedef struct
-{
+typedef struct {
 	unsigned short f0;
 	unsigned short w;
 	unsigned short f4;
@@ -9,8 +8,7 @@ typedef struct
 } D2_POPUP_GLYPH;
 /* SIZE 0x8 */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_POPUP_ELEMENT;
 /* SIZE 0x2f4 */
@@ -26,7 +24,7 @@ extern int d2_DefaultFontId;
 
 char* d2_GetResourceData(int id);
 D2_POPUP_GLYPH* d2_GetBankEntry(char* font, int c);
-void d2_SetClipRect(int a, int b, int c, int d);
+void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_SelectFont(int font);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
@@ -35,8 +33,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 
 #endif
 #if defined(REBREW_GOLD)
-typedef struct
-{
+typedef struct {
 	unsigned short f0;
 	unsigned short f2;
 	unsigned short f4;
@@ -45,8 +42,7 @@ typedef struct
 	unsigned short h;
 } D2_POPUP_GLYPH_GOLD;
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x10];
 	short x;
 	char pad12[0x2ec - 0x12];
@@ -114,7 +110,7 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	int y;
 	char buf[24];
 
-	e = &((D2_POPUP_ELEMENT*)d2_Controls)[*(int*) (f + 0x134)];
+	e = &((D2_POPUP_ELEMENT*) d2_Controls)[*(int*) (f + 0x134)];
 	font = d2_GetResourceData(d2_SliderInputResourceId);
 	g0 = d2_GetBankEntry(font, 0);
 	g1 = d2_GetBankEntry(font, 1);

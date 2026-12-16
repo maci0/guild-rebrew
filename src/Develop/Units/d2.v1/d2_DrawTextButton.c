@@ -15,7 +15,7 @@ typedef struct Glyph {
 void d2_SelectFont(int font);
 Glyph* d2_GetBankEntry(char* font, int c);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
-void d2_SetClipRect(int a, int b, int c, int d);
+void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #if defined(REBREW_GOLD)
 typedef struct GlyphGold {

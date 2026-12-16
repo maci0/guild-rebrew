@@ -30,7 +30,7 @@ int d2_MeasureTextWidth(char* s, int font);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, int flags);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 void d2_SelectFont(int font);
-void d2_SetClipRect(int a, int b, int c, int d);
+void d2_SetClipRect(int left, int top, int right, int bottom);
 D2_GLYPH* d2_GetBankEntry(char* font, int c);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
