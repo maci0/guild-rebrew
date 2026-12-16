@@ -8978,3 +8978,36 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x00476620	ls_CaptureSavePreview:d2_BlitSurfaceToSurface.arg6	d2_BlitSurfaceToSurface.dst_x	inferred	high	GOLDDE.0x004689d0	Clipping and pitch offsets use the first pair for source and the second for destination. Gold tests flag bit zero.
 2026-12-17	GOLDTL.0x00476620	ls_CaptureSavePreview:d2_BlitSurfaceToSurface.arg7	d2_BlitSurfaceToSurface.dst_y	inferred	high	GOLDDE.0x004689d0	Clipping and pitch offsets use the first pair for source and the second for destination. Gold tests flag bit zero.
 2026-12-17	GOLDTL.0x00476620	ls_CaptureSavePreview:d2_BlitSurfaceToSurface.arg8	d2_BlitSurfaceToSurface.dst	inferred	high	GOLDDE.0x004689d0	Clipping and pitch offsets use the first pair for source and the second for destination. Gold tests flag bit zero.
+2026-12-17	GOLD.0x0063343c	0x63343c	GOLD_D3_TICK_ADDRESS	inferred	high	-	Verified d3_CurrentTick supplies animation and cache timestamps.
+2026-12-17	GOLD.0x00633744	0x633744	GOLD_FLOOR_CACHE_CAPACITY	inferred	high	-	0x43f180 allocates this many 68-byte slots. 0x43faa0 scans them.
+2026-12-17	GOLD.0x0063374c	0x63374c	GOLD_FLOOR_CACHE_SLOTS_ADDRESS	inferred	high	-	0x43f180 stores the allocation pointer here. 0x43f270 frees the table.
+2026-12-17	GOLD.0x00fb9080	g_fb9080	SURFACE_CACHE_CAPACITY	inferred	high	-	0x45f600 allocates 20 bytes per slot. 0x45f640 scans to this limit.
+2026-12-17	GOLD.0x00fb907c	g_fb907c	SURFACE_CACHE_USED	inferred	high	-	0x45f780 increments on insertion into a free slot. 0x45f8c0 decrements on reuse.
+2026-12-17	GOLD.0x00633f08	g_633f08	SURFACE_CACHE_SLOTS	inferred	high	-	0x45f600 stores the allocation. 0x45f640 releases its interfaces and frees it.
+2026-12-17	GOLD.0x00fe7a0d	0xfe7a0d	SURFACE_FORMATS_COMPATIBLE	inferred	high	-	0x435c50 compares the selected formats. 0x45f8c0 allows a format-bit mismatch when set.
+2026-12-17	GOLD.0x0043faa0	d3_AcquireFloorTextureCacheSlot.i	d3_AcquireFloorTextureCacheSlot.slot_index	inferred	high	-	Index spans the 68-byte floor cache slots up to the capacity at 0x633744.
+2026-12-17	GOLD.0x0043fb00	d3_FindFloorTileCacheEntry.i	d3_FindFloorTileCacheEntry.slot_index	inferred	high	-	Index spans the 68-byte floor cache slots up to the capacity at 0x633744.
+2026-12-17	GOLD.0x0043f180	d3_InitFloorTileCache.i	d3_InitFloorTileCache.slot_index	inferred	high	-	The slot loop clears 25 patch bytes at offset 0x24 via two stack aliases.
+2026-12-17	GOLD.0x0043f180	d3_InitFloorTileCache.ps	d3_InitFloorTileCache.patch_size_ptr	inferred	high	-	The slot loop clears 25 patch bytes at offset 0x24 via two stack aliases.
+2026-12-17	GOLD.0x0043f180	d3_InitFloorTileCache.pp	d3_InitFloorTileCache.patch_data_ptr	inferred	high	-	The slot loop clears 25 patch bytes at offset 0x24 via two stack aliases.
+2026-12-17	GOLD.0x0043f180	d3_InitFloorTileCache.dst	d3_InitFloorTileCache.patch_data	inferred	high	-	The slot loop clears 25 patch bytes at offset 0x24 via two stack aliases.
+2026-12-17	GOLD.0x0045f640	d3_ShutdownSurfaceCache.i	d3_ShutdownSurfaceCache.slot_index	inferred	high	-	The five-word slot loop releases both interfaces via vtable offset 8.
+2026-12-17	GOLD.0x0045f640	d3_ShutdownSurfaceCache.comObj	d3_ShutdownSurfaceCache.interface_ptr	inferred	high	-	The five-word slot loop releases both interfaces via vtable offset 8.
+2026-12-17	GOLD.0x0045f6c0	d3_StoreSurfaceCacheSlot.t	d3_StoreSurfaceCacheSlot.texture_bytes	inferred	high	-	Byte offsets 0x60 and 0x64 supply the two interfaces. Slot replacement releases both.
+2026-12-17	GOLD.0x0045f6c0	d3_StoreSurfaceCacheSlot.comObj	d3_StoreSurfaceCacheSlot.interface_ptr	inferred	high	-	Byte offsets 0x60 and 0x64 supply the two interfaces. Slot replacement releases both.
+2026-12-17	GOLD.0x0045f780	d3_EvictOrCacheSurface.t	d3_EvictOrCacheSurface.texture_words	inferred	high	-	The full-cache scan minimizes slot word 3. The free scan uses capacity. Failure releases texture words 25 and 24.
+2026-12-17	GOLD.0x0045f780	d3_EvictOrCacheSurface.comObj	d3_EvictOrCacheSurface.interface_ptr	inferred	high	-	The full-cache scan minimizes slot word 3. The free scan uses capacity. Failure releases texture words 25 and 24.
+2026-12-17	GOLD.0x0045f780	d3_EvictOrCacheSurface.count	d3_EvictOrCacheSurface.slot_capacity	inferred	high	-	The full-cache scan minimizes slot word 3. The free scan uses capacity. Failure releases texture words 25 and 24.
+2026-12-17	GOLD.0x0045f780	d3_EvictOrCacheSurface.index	d3_EvictOrCacheSurface.slot_index	inferred	high	-	The full-cache scan minimizes slot word 3. The free scan uses capacity. Failure releases texture words 25 and 24.
+2026-12-17	GOLD.0x0045f780	d3_EvictOrCacheSurface.oldestTime	d3_EvictOrCacheSurface.oldest_tick	inferred	high	-	The full-cache scan minimizes slot word 3. The free scan uses capacity. Failure releases texture words 25 and 24.
+2026-12-17	GOLD.0x0045f780	d3_EvictOrCacheSurface.bestSlot	d3_EvictOrCacheSurface.oldest_slot	inferred	high	-	The full-cache scan minimizes slot word 3. The free scan uses capacity. Failure releases texture words 25 and 24.
+2026-12-17	GOLD.0x0045f850	d3_AllocTextureSurface.t	d3_AllocTextureSurface.texture_bytes	inferred	high	-	Texture byte 0x68 bit 3 selects zero or the default mip count.
+2026-12-17	GOLD.0x0045f850	d3_AllocTextureSurface.levels	d3_AllocTextureSurface.mip_levels	inferred	high	-	Texture byte 0x68 bit 3 selects zero or the default mip count.
+2026-12-17	GOLD.0x0045f8c0	d3_AcquireCachedSurface.t	d3_AcquireCachedSurface.texture_bytes	inferred	high	-	Slot scan reuses the count for occupancy and capacity. Texture byte 0x68 bit 2 selects the format.
+2026-12-17	GOLD.0x0045f8c0	d3_AcquireCachedSurface.count	d3_AcquireCachedSurface.cache_count	inferred	high	-	Slot scan reuses the count for occupancy and capacity. Texture byte 0x68 bit 2 selects the format.
+2026-12-17	GOLD.0x0045f8c0	d3_AcquireCachedSurface.index	d3_AcquireCachedSurface.slot_index	inferred	high	-	Slot scan reuses the count for occupancy and capacity. Texture byte 0x68 bit 2 selects the format.
+2026-12-17	GOLD.0x0045f8c0	d3_AcquireCachedSurface.mask	d3_AcquireCachedSurface.format_bit	inferred	high	-	Slot scan reuses the count for occupancy and capacity. Texture byte 0x68 bit 2 selects the format.
+2026-12-17	GOLD.0x0045f8c0	d3_AcquireCachedSurface.flags	d3_AcquireCachedSurface.texture_flags	inferred	high	-	Slot scan reuses the count for occupancy and capacity. Texture byte 0x68 bit 2 selects the format.
+2026-12-17	GOLD.0x0043f990	d3_ResetFloorTileCache.i	d3_ResetFloorTileCache.slot_index	inferred	high	-	Index spans the 68-byte floor cache slots up to the capacity at 0x633744.
+2026-12-17	GOLD.0x0043f270	SLOT_44	D3_FLOOR_CACHE_SLOT	inferred	high	-	Floor cache teardown indexes the 68-byte allocation from 0x43f180 and releases resource references.
+2026-12-17	GOLD.0x0043f270	d3_ShutdownFloorTileCache.i	d3_ShutdownFloorTileCache.slot_index	inferred	high	-	Index spans the 68-byte floor cache slots up to the capacity at 0x633744.

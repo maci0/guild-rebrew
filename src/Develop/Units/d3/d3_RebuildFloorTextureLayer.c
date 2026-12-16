@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_material.h"
+#include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/vfs/vfs.h"
@@ -615,7 +616,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 			if (texture) {
 				(*(int**) 0xfc2dc8)[0] = ((int) (texture - *(char**) 0xfb9074) >> 7) + 1;
-				*(int*) (texture + 0x54) = *(int*) 0x63343c;
+				*(int*) (texture + 0x54) = *(int*) GOLD_D3_TICK_ADDRESS;
 			}
 			else {
 				(*(int**) 0xfc2dc8)[0] = 0;

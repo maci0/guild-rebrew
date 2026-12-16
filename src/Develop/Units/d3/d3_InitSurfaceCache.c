@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
@@ -7,86 +8,93 @@ extern unsigned int g_fb9080;
 extern int g_fb91b4;
 extern int g_fb907c;
 extern void* g_633f08;
+#define SURFACE_CACHE_CAPACITY g_fb9080
+#define SURFACE_CACHE_USED g_fb907c
+#define SURFACE_CACHE_SLOTS g_633f08
+#define SURFACE_FORMATS_COMPATIBLE (*(unsigned char*) 0xfe7a0d)
+
 /* ADDRESS: GOLD 0x0045f600 */
 void d3_InitSurfaceCache(unsigned int capacity)
 {
 	unsigned int zero;
 
 	zero = 0;
-	g_fb9080 = capacity;
+	SURFACE_CACHE_CAPACITY = capacity;
 	g_fb91b4 = zero;
-	g_fb907c = zero;
+	SURFACE_CACHE_USED = zero;
 	if (capacity > zero) {
-		g_633f08 = m_alloc(capacity * 20, 0x5fd0b4);
+		SURFACE_CACHE_SLOTS = m_alloc(capacity * 20, 0x5fd0b4);
 	}
 	else {
-		g_633f08 = (void*) zero;
+		SURFACE_CACHE_SLOTS = (void*) zero;
 	}
 }
 
 /* ADDRESS: GOLD 0x0045f640 */
 void d3_ShutdownSurfaceCache(void)
 {
-	unsigned int i;
+	unsigned int slot_index;
 	unsigned int zero;
 	int* slot;
-	int* comObj;
+	int* interface_ptr;
 
 	zero = 0;
-	if (g_633f08 == (void*) zero) {
-		g_fb9080 = zero;
-		g_fb907c = zero;
+	if (SURFACE_CACHE_SLOTS == (void*) zero) {
+		SURFACE_CACHE_CAPACITY = zero;
+		SURFACE_CACHE_USED = zero;
 		return;
 	}
-	slot = (int*) g_633f08;
-	for (i = zero; i < g_fb9080; i++, slot += 5) {
+	slot = (int*) SURFACE_CACHE_SLOTS;
+	for (slot_index = zero; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot += 5) {
 		if ((unsigned int) slot[2] > zero) {
-			comObj = (int*) slot[1];
-			if ((unsigned int) comObj != zero) {
-				*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(int*))(*comObj + 8))(comObj);
+			interface_ptr = (int*) slot[1];
+			if ((unsigned int) interface_ptr != zero) {
+				*(unsigned int*) &dd_ComResult =
+					(*(unsigned int(__stdcall**)(int*))(*interface_ptr + 8))(interface_ptr);
 				slot[1] = zero;
 			}
-			comObj = (int*) slot[0];
-			if ((unsigned int) comObj != zero) {
-				*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(int*))(*comObj + 8))(comObj);
+			interface_ptr = (int*) slot[0];
+			if ((unsigned int) interface_ptr != zero) {
+				*(unsigned int*) &dd_ComResult =
+					(*(unsigned int(__stdcall**)(int*))(*interface_ptr + 8))(interface_ptr);
 				slot[0] = zero;
 			}
 			slot[2] = zero;
 		}
 	}
-	m_FreeTracked(g_633f08);
-	g_633f08 = (void*) zero;
-	g_fb9080 = zero;
-	g_fb907c = zero;
+	m_FreeTracked(SURFACE_CACHE_SLOTS);
+	SURFACE_CACHE_SLOTS = (void*) zero;
+	SURFACE_CACHE_CAPACITY = zero;
+	SURFACE_CACHE_USED = zero;
 }
 
 void d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 {
-	int* comObj;
-	unsigned char* t;
+	int* interface_ptr;
+	unsigned char* texture_bytes;
 
 	if ((unsigned int) slot[2] > 0) {
-		comObj = (int*) slot[1];
-		if (comObj != 0) {
-			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(int*))(*comObj + 8))(comObj);
+		interface_ptr = (int*) slot[1];
+		if (interface_ptr != 0) {
+			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(int*))(*interface_ptr + 8))(interface_ptr);
 			slot[1] = 0;
 		}
-		comObj = (int*) slot[0];
-		if (comObj != 0) {
-			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(int*))(*comObj + 8))(comObj);
+		interface_ptr = (int*) slot[0];
+		if (interface_ptr != 0) {
+			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(int*))(*interface_ptr + 8))(interface_ptr);
 			slot[0] = 0;
 		}
 	}
-	t = tex;
-	((unsigned char*) slot)[0x10] = ((t[0x68] >> 2) & 1);
-	slot[3] = *(int*) 0x63343c;
-	slot[2] = *(int*) (t + 0x74);
-	comObj = *(int**) (t + 0x60);
-	slot[0] = (int) comObj;
-	((unsigned char*) slot)[0x11] = ((t[0x68] >> 3) & 1);
-	if (comObj != 0) {
-		if (t[0x7c] == 8) {
-			d3d_LastResult = (*(int(__stdcall**)(int*, unsigned int))(*comObj + 0x7c))(comObj, 0);
+	texture_bytes = tex;
+	((unsigned char*) slot)[0x10] = ((texture_bytes[0x68] >> 2) & 1);
+	slot[3] = *(int*) GOLD_D3_TICK_ADDRESS;
+	slot[2] = *(int*) (texture_bytes + 0x74);
+	interface_ptr = *(int**) (texture_bytes + 0x60);
+	slot[0] = (int) interface_ptr;
+	((unsigned char*) slot)[0x11] = ((texture_bytes[0x68] >> 3) & 1);
+	if (interface_ptr != 0) {
+		if (texture_bytes[0x7c] == 8) {
+			d3d_LastResult = (*(int(__stdcall**)(int*, unsigned int))(*interface_ptr + 0x7c))(interface_ptr, 0);
 			if (d3d_LastResult != 0) {
 				d3d_LogResultError(
 					"D:\\develop\\Units\\d3\\ts_texture.c",
@@ -94,160 +102,162 @@ void d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 					"sce->surf->lpVtbl->SetPalette(sce->surf, NULL)"
 				);
 			}
-			slot[1] = *(int*) (t + 0x64);
+			slot[1] = *(int*) (texture_bytes + 0x64);
 			return;
 		}
-		slot[1] = *(int*) (t + 0x64);
+		slot[1] = *(int*) (texture_bytes + 0x64);
 		return;
 	}
-	slot[1] = *(int*) (t + 0x64);
+	slot[1] = *(int*) (texture_bytes + 0x64);
 }
 
 void d3_EvictOrCacheSurface(void* tex)
 {
-	unsigned int* t;
+	unsigned int* texture_words;
 	unsigned int* slot;
-	unsigned int* comObj;
-	unsigned int count;
-	unsigned int index;
-	unsigned int oldestTime;
-	unsigned int* bestSlot;
+	unsigned int* interface_ptr;
+	unsigned int slot_capacity;
+	unsigned int slot_index;
+	unsigned int oldest_tick;
+	unsigned int* oldest_slot;
 
-	count = g_fb9080;
-	if (g_fb907c == count) {
-		oldestTime = *(unsigned int*) 0x63343c;
-		bestSlot = 0;
-		slot = (unsigned int*) g_633f08;
-		if (count > 0) {
+	slot_capacity = SURFACE_CACHE_CAPACITY;
+	if (SURFACE_CACHE_USED == slot_capacity) {
+		oldest_tick = *(unsigned int*) GOLD_D3_TICK_ADDRESS;
+		oldest_slot = 0;
+		slot = (unsigned int*) SURFACE_CACHE_SLOTS;
+		if (slot_capacity > 0) {
 			unsigned int remaining;
 
-			remaining = count;
+			remaining = slot_capacity;
 			do {
-				if (slot[2] > 0 && slot[3] < oldestTime) {
-					oldestTime = slot[3];
-					bestSlot = slot;
+				if (slot[2] > 0 && slot[3] < oldest_tick) {
+					oldest_tick = slot[3];
+					oldest_slot = slot;
 				}
 				slot += 5;
 			} while (--remaining > 0);
 		}
-		if (bestSlot != 0) {
-			d3_StoreSurfaceCacheSlot((int*) bestSlot, tex);
+		if (oldest_slot != 0) {
+			d3_StoreSurfaceCacheSlot((int*) oldest_slot, tex);
 			return;
 		}
 	}
 	else {
-		slot = (unsigned int*) g_633f08;
-		index = 0;
-		if (count > 0) {
+		slot = (unsigned int*) SURFACE_CACHE_SLOTS;
+		slot_index = 0;
+		if (slot_capacity > 0) {
 			do {
 				if (slot[2] == 0) {
 					d3_StoreSurfaceCacheSlot((int*) slot, tex);
-					g_fb907c = g_fb907c + 1;
+					SURFACE_CACHE_USED = SURFACE_CACHE_USED + 1;
 					return;
 				}
-				index++;
+				slot_index++;
 				slot += 5;
-			} while (index < count);
+			} while (slot_index < slot_capacity);
 		}
 		return;
 	}
-	t = (unsigned int*) tex;
-	comObj = (unsigned int*) t[0x64 / 4];
-	if (comObj != 0) {
-		*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
-		t[0x64 / 4] = 0;
+	texture_words = (unsigned int*) tex;
+	interface_ptr = (unsigned int*) texture_words[0x64 / 4];
+	if (interface_ptr != 0) {
+		*(unsigned int*) &dd_ComResult =
+			(*(unsigned int(__stdcall**)(unsigned int*))(*interface_ptr + 8))(interface_ptr);
+		texture_words[0x64 / 4] = 0;
 	}
-	comObj = (unsigned int*) t[0x60 / 4];
-	if (comObj != 0) {
-		*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
-		t[0x60 / 4] = 0;
+	interface_ptr = (unsigned int*) texture_words[0x60 / 4];
+	if (interface_ptr != 0) {
+		*(unsigned int*) &dd_ComResult =
+			(*(unsigned int(__stdcall**)(unsigned int*))(*interface_ptr + 8))(interface_ptr);
+		texture_words[0x60 / 4] = 0;
 	}
 	return;
 }
 
 void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
-	unsigned char* t;
-	unsigned char levels;
+	unsigned char* texture_bytes;
+	unsigned char mip_levels;
 
-	t = tex;
-	if (t[0x68] & 8) {
-		levels = 0;
+	texture_bytes = tex;
+	if (texture_bytes[0x68] & 8) {
+		mip_levels = 0;
 	}
 	else {
-		levels = d3_DefaultMipLevels;
+		mip_levels = d3_DefaultMipLevels;
 	}
-	if (t[0x68] & 4) {
+	if (texture_bytes[0x68] & 4) {
 		d3d_CreateSquareTexture(
-			*(unsigned int*) (t + 0x74),
+			*(unsigned int*) (texture_bytes + 0x74),
 			(unsigned int*) 0xfe79ec,
-			(unsigned int*) (t + 0x60),
-			(unsigned int*) (t + 0x64),
+			(void**) (texture_bytes + 0x60),
+			(void**) (texture_bytes + 0x64),
 			0,
 			0,
-			*(unsigned int*) &levels
+			*(unsigned int*) &mip_levels
 		);
 	}
 	else {
 		d3d_CreateSquareTexture(
-			*(unsigned int*) (t + 0x74),
+			*(unsigned int*) (texture_bytes + 0x74),
 			(unsigned int*) 0xfe79c8,
-			(unsigned int*) (t + 0x60),
-			(unsigned int*) (t + 0x64),
+			(void**) (texture_bytes + 0x60),
+			(void**) (texture_bytes + 0x64),
 			paletteCount,
 			rgb,
-			*(unsigned int*) &levels
+			*(unsigned int*) &mip_levels
 		);
 	}
 }
 
 void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
-	unsigned char* t;
-	unsigned int count;
-	unsigned int index;
+	unsigned char* texture_bytes;
+	unsigned int cache_count;
+	unsigned int slot_index;
 	unsigned int* slot;
 	unsigned int width;
-	unsigned char flags;
-	unsigned char mask;
+	unsigned char texture_flags;
+	unsigned char format_bit;
 
-	t = (unsigned char*) tex;
-	count = g_fb907c;
-	index = 0;
-	if (count > 0) {
-		slot = (unsigned int*) g_633f08;
-		count = g_fb9080;
-		if (count > 0) {
-			width = *(unsigned int*) (t + 0x74);
+	texture_bytes = (unsigned char*) tex;
+	cache_count = SURFACE_CACHE_USED;
+	slot_index = 0;
+	if (cache_count > 0) {
+		slot = (unsigned int*) SURFACE_CACHE_SLOTS;
+		cache_count = SURFACE_CACHE_CAPACITY;
+		if (cache_count > 0) {
+			width = *(unsigned int*) (texture_bytes + 0x74);
 			do {
 				if (slot[2] == width) {
-					flags = t[0x68];
-					mask = (unsigned char) ((flags >> 2) & 1);
-					if (((unsigned char*) slot)[0x10] == mask) {
+					texture_flags = texture_bytes[0x68];
+					format_bit = (unsigned char) ((texture_flags >> 2) & 1);
+					if (((unsigned char*) slot)[0x10] == format_bit) {
 						goto found;
 					}
-					if (*(unsigned char*) 0xfe7a0d != 0) {
+					if (SURFACE_FORMATS_COMPATIBLE != 0) {
 						goto found;
 					}
 				}
 				goto next;
 			found:
-				if (((flags >> 3) & 1) == ((unsigned char*) slot)[0x11]) {
+				if (((texture_flags >> 3) & 1) == ((unsigned char*) slot)[0x11]) {
 					goto match;
 				}
 			next:
-				index++;
+				slot_index++;
 				slot += 5;
-			} while (index < count);
+			} while (slot_index < cache_count);
 		}
 	}
 	d3_AllocTextureSurface(tex, paletteCount, rgb);
 	return;
 match:
 	slot[2] = 0;
-	count = g_fb907c - 1;
-	g_fb907c = count;
-	*(unsigned int*) (t + 0x60) = slot[0];
-	*(unsigned int*) (t + 0x64) = slot[1];
-	d3d_SetTexturePaletteAndColorKey(0, (void*) *(unsigned int*) (t + 0x60), paletteCount, rgb);
+	cache_count = SURFACE_CACHE_USED - 1;
+	SURFACE_CACHE_USED = cache_count;
+	*(unsigned int*) (texture_bytes + 0x60) = slot[0];
+	*(unsigned int*) (texture_bytes + 0x64) = slot[1];
+	d3d_SetTexturePaletteAndColorKey(0, (void*) *(unsigned int*) (texture_bytes + 0x60), paletteCount, rgb);
 }

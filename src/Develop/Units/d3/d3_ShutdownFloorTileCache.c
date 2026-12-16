@@ -1,45 +1,46 @@
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-typedef struct SLOT_44 {
-    char* record;
-    char pad4[0x3c];
-    char flag;
-} SLOT_44;
+typedef struct D3_FLOOR_CACHE_SLOT {
+	char* record;
+	char pad4[0x3c];
+	char flag;
+} D3_FLOOR_CACHE_SLOT;
 
 /* ADDRESS: GOLD 0x0043f270 */
 void d3_ShutdownFloorTileCache(void)
 {
-    unsigned int i;
-    unsigned int count;
-    SLOT_44* table;
-    char* record;
+	unsigned int slot_index;
+	unsigned int count;
+	D3_FLOOR_CACHE_SLOT* table;
+	char* record;
 
-    count = *(unsigned int*) 0x633744;
-    table = *(SLOT_44**) 0x63374c;
-    i = 0;
-    if (i < count) {
-      do {
-        record = table[i].record;
-        if (record != 0) {
-            if (record[0] == 0x2a) {
-                while (*(int*) (record + 0x40) > 0) {
-                    d3_ReleaseSceneResourceRef((SCENE_RESOURCE*) record);
-                    table = *(SLOT_44**) 0x63374c;
-                    record = table[i].record;
-                }
-            }
-            table[i].record = 0;
-            table = *(SLOT_44**) 0x63374c;
-            table[i].flag = 0;
-            table = *(SLOT_44**) 0x63374c;
-        }
-        i++;
-        count = *(unsigned int*) 0x633744;
-      } while (i < count);
-    }
-    *(unsigned int*) 0x633744 = 0;
-    m_FreeTracked(table);
-    *(char**) 0x63374c = 0;
-    *(int*) 0x5fb970 = 0x43eab0;
+	count = GOLD_FLOOR_CACHE_CAPACITY;
+	table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+	slot_index = 0;
+	if (slot_index < count) {
+		do {
+			record = table[slot_index].record;
+			if (record != 0) {
+				if (record[0] == 0x2a) {
+					while (*(int*) (record + 0x40) > 0) {
+						d3_ReleaseSceneResourceRef((SCENE_RESOURCE*) record);
+						table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+						record = table[slot_index].record;
+					}
+				}
+				table[slot_index].record = 0;
+				table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+				table[slot_index].flag = 0;
+				table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+			}
+			slot_index++;
+			count = GOLD_FLOOR_CACHE_CAPACITY;
+		} while (slot_index < count);
+	}
+	GOLD_FLOOR_CACHE_CAPACITY = 0;
+	m_FreeTracked(table);
+	*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS = 0;
+	*(int*) 0x5fb970 = 0x43eab0;
 }

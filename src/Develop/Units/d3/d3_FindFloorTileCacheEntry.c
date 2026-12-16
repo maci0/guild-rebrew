@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/vfs/vfs.h"
+
 #include <string.h>
 
 /* Inferred from wrapped patch hashing and the 68-byte cache-entry scan. */
@@ -16,7 +18,7 @@ char* d3_FindFloorTileCacheEntry(
 	unsigned char patch[25];
 	volatile unsigned int patchSize;
 	volatile unsigned char* patchPtr;
-	unsigned int row, column, mask, side, key, count, i;
+	unsigned int row, column, mask, side, key, count, slot_index;
 	char* entries;
 	char* entry;
 	mask = dimension - 1;
@@ -33,12 +35,12 @@ char* d3_FindFloorTileCacheEntry(
 	if (checksum) {
 		*checksum = key;
 	}
-	count = *(unsigned int*) 0x633744;
-	entries = *(char**) 0x63374c;
-	for (i = 0; i < count; ++i) {
-		entry = entries + i * 68;
+	count = GOLD_FLOOR_CACHE_CAPACITY;
+	entries = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
+	for (slot_index = 0; slot_index < count; ++slot_index) {
+		entry = entries + slot_index * 68;
 		if (*(void**) entry != 0 && *(unsigned int*) (entry + 8) == extent && *(unsigned int*) (entry + 12) == key) {
-			*(int*) (entry + 4) = *(int*) 0x63343c;
+			*(int*) (entry + 4) = *(int*) GOLD_D3_TICK_ADDRESS;
 			return entry;
 		}
 	}

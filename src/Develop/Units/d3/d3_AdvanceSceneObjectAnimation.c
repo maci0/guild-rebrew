@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
@@ -97,7 +98,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				}
 				max = ((D3_ANIM*) owner)->frame_count;
 				SB(slot + 0x6d) = (flags & ~0x20);
-				((D3_ANIM*) owner)->last_used_tick = (*(int*) 0x63343c);
+				((D3_ANIM*) owner)->last_used_tick = (*(int*) GOLD_D3_TICK_ADDRESS);
 				d3_InvalidateSubTreeFlags(o, 1);
 
 				/* interval to clock fraction */
