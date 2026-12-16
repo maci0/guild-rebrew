@@ -55,7 +55,7 @@ typedef struct {
 extern char str_d3t_SnowInfo[];
 extern char str_d3t_SnowFlakeList[];
 extern char str_Schneeflocke[];
-int d3_LoadOrReuseTexture(char* name, LoadFlags flags, int a3, int a4);
+int d3_LoadOrReuseTexture(char* name, LoadFlags flags, int a3, int control);
 void d3_LoadTextureSurfaceTl(int h);
 
 /* ADDRESS: GOLDDE 0x00414460 */

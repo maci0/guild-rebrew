@@ -23,7 +23,7 @@ extern char gm_GameTime[];
 
 int d2_SetForm(int k, int i);
 int gm_CollectBuildingStock(char* o, void* out, int producers);
-int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
+int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 int d2_AddWindowImage(int x, int y, int a3, int win, int a5);
 int gm_GetElapsedMinutes(void* a, void* b);

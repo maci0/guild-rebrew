@@ -1,9 +1,8 @@
-#include "entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+#include "entity_record.h"
 
 unsigned short gm_RandomMod(int n);
-int ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
+int ai_SelectRankedCandidates(char* e, int n, int* lim, float minimum_score, float r, unsigned short* ids);
 
 /* ADDRESS: GOLD 0x004a95d0 */
 /* ADDRESS: GOLDTL 0x004a96f0 */
@@ -21,6 +20,6 @@ int ai_CheckAction031Predicate(int unused1, char* e, int unused3, int unused4, c
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id;
+	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id;
 	return 1;
 }

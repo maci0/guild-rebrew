@@ -71,7 +71,7 @@ int ls_LoadRoutePoints(int n);
 void d3_RefreshBuildingPennants(void);
 void d3_ResetWorldSceneState(void);
 int fcn_005135c0(int arg1, int arg2);
-int m_FreeTracked(int param_1);
+int m_FreeTracked(int ptr);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
 /* ADDRESS: GOLDDE 0x0050abf0 */

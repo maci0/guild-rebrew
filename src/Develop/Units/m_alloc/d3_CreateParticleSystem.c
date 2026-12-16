@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_particle_system.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char* d3_TextureBank;
-int d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
+int d3_LoadOrReuseTexture(char* name, int flags, int a3, int control);
 void d3_LoadTextureSurfaceTl(int h);
 
 /* ADDRESS: GOLDTL 0x004524e0 */

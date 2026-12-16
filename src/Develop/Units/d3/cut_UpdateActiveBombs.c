@@ -1,23 +1,53 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-extern volatile unsigned int gm_GameTicks;    /* 0x6b7fac */
-extern char* cut_BombSampleBank;           /* 0x772ec4 */
+extern volatile unsigned int gm_GameTicks;       /* 0x6b7fac */
+extern char* cut_BombSampleBank;                 /* 0x772ec4 */
 extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
 extern char d3_ActiveBombs[];
 extern char* ch_ContextCharacters[32];
 
 WEAPON_SPEC* gm_LookupWeaponSpec(int a1);
-int* sb_PlayVoice(char* bank, const char* name, int loop, int pan,
-                          int vol, int a, int b);
-int d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
-                         float a6, float a7, float a8, float a9, float* a10,
-                         int a11, int a12, int a13);
-int d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float a4, float a5,
-                         float a6, float a7, float a8, float a9, float a10,
-                         float a11, int a12);
-int d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5,
-                         float a6, float a7, int a8);
+int* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
+int d3_CreateSmokeEmitter(
+	int attached_scene_object,
+	float* pos,
+	int n,
+	float a4,
+	float a5,
+	float a6,
+	float initial_vertical_direction,
+	float a8,
+	float direction_jitter_width,
+	float* direction,
+	int duration_ticks,
+	int spawn_interval_ticks,
+	int color
+);
+int d3_SpawnRockDebrisEffect(
+	int attached_scene_object,
+	float* pos,
+	int n,
+	float a4,
+	float a5,
+	float a6,
+	float a7,
+	float a8,
+	float a9,
+	float a10,
+	float a11,
+	int packed_particle_color
+);
+int d3_CreateExplosionEmitter(
+	int attached_scene_object,
+	float* pos,
+	int n,
+	float radial_extent,
+	float vertical_extent,
+	float a6,
+	float base_particle_scale,
+	int duration_ticks
+);
 unsigned int cut_RandMod(unsigned int n);
-void d3_ScheduleActionTimer(char* a1, int a2, int a3);
+void d3_ScheduleActionTimer(char* owner, int duration, int a3);
 int cut_HandleUnitDefeat(char* e);
 int ch_QueuePlayAnimation(char* e, const char* name, int param);
 char d3_DestroyObject(void* object);

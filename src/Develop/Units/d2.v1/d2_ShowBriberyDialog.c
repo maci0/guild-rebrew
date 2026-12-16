@@ -26,7 +26,7 @@ void d2_SetOverlayAnimation(int a, int b);
 void d2_SetForm(int dlg, int flag);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int dlg, int a, int b);
-void cm_SendCopyEntityData(int a1);
+void cm_SendCopyEntityData(int packet);
 int main_RunFrameLoop(int handler_fn, int flags);
 void d2_DestroyForm(int dlg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

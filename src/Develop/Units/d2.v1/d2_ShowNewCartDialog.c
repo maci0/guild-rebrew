@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-extern int gm_CollectEntityCarts(int a0, int a1);
+extern int gm_CollectEntityCarts(int a0, int out);
 extern int io_FormatTextBuffer(char* a0, char* a1, ...);
 extern int d2_ShowModalMessageBox(char* a0, int a1);
 extern int d2_LoadForm(int a0, int a1, char* a2);
@@ -19,7 +19,7 @@ extern int main_RunFrameLoop(void* handler_fn, int flags);
 extern void d2_DestroyForm(int a0);
 extern int d2_ClearRadioGroup(int a0);
 extern float eval_ObjektPreis2Credits(int a0, int a1);
-extern int gm_CheckEntityStock(char* a0, int amount, unsigned char a2);
+extern int gm_CheckEntityStock(char* entity, int amount, unsigned char item_id);
 extern void d2_SetControlText(int a0, char* text);
 extern void d2_CenterElement(int slot);
 extern void cm_RequestTransferCurrencyNoKill(

@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
-#include <string.h>
+
 #include <math.h>
+#include <string.h>
 
 extern int* rd_SupermapSceneSource;
 extern int* rd_SupermapScenePtr;
@@ -18,11 +19,11 @@ extern char s_681664[];
 extern char s_681658[];
 extern char s_68149c[];
 
-char* d3sm_CreateMap(int* a1, int n, int a3);
+char* d3sm_CreateMap(int* floor, int n, int mode);
 void gv_Free3Fields(char* p);
-int lc_GetBauplatzPrefix(int a1, char* out);
+int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* cb)(char*, char*), char* ctx);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
 char* d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
 char d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
 /* ADDRESS: GOLDTL 0x004bd4e0 */

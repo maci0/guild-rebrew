@@ -10,7 +10,7 @@ int ai_CompareOfficeCandidates(
 	unsigned short* candidateB,
 	int* comparisonOut
 );
-int ai_SelectOfficeCandidate(char a1, unsigned short* referenceId, int* candidateIds, int* unusedOut);
+int ai_SelectOfficeCandidate(char officeKey, unsigned short* referenceId, int* candidateIds, int* unusedOut);
 
 /* ADDRESS: GOLDTL 0x004dc6e0 */
 /* ADDRESS: GOLD 0x004dae90 */

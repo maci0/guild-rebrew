@@ -1,15 +1,15 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <string.h>
 extern unsigned char g_entity_base[];
 
-
-void cm_SendCopyEntityData(int a1);
+void cm_SendCopyEntityData(int packet);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00488e10 */

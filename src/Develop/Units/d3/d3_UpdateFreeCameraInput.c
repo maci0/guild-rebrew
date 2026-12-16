@@ -34,7 +34,7 @@ extern int d3_SideViewCamera;
 extern char* d3_ActiveCamera;
 
 void io_SetMouseCursorPos(int x, int y);
-char d3_StepObjectBasisTransform(int obj, float* dir, float* pos, char* g, char* a5, char* a6);
+char d3_StepObjectBasisTransform(int obj, float* dir, float* pos, char* g, char* outA, char* outB);
 void d3_SetNodePosition(int h, char* p);
 void d3_SetObjectRotation(int h, char* p);
 void UpdateSceneLighting(int a);

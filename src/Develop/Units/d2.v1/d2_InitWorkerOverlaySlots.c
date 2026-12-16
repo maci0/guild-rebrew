@@ -117,7 +117,7 @@ int gm_FindHeadIconIndex(char* name);
 int d2_SetForm(int k, int i);
 int d2_AddElementToWindow(int x, int y, int id, int win);
 void d2_SetElementFont(int i, int v);
-void d2_SetControlText(int element, int a2);
+void d2_SetControlText(int element, int text);
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_EntityAccumulate(int entity);
 int gm_CollectEntityCarts(char* a, void** out);

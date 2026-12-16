@@ -6,11 +6,11 @@ extern char str_Entlassen[];
 extern char* cm_PacketDeltaBase;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int a0);
-void cm_BeginPacketFieldDelta(char* src, int a1);
-void cm_AppendCommandSyncField(int a0, int a1, int a2, int* a3);
+void cm_BeginPacketFieldDelta(char* src, int id);
+void cm_AppendCommandSyncField(int type, int count, int id, int* data);
 int gm_GetEntityRelation(int row, int column);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
-int gm_FindFallbackPublicBuilding(char* entity, int* a1, int* sub);
+int gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void he_FreeAction(int a0);
 

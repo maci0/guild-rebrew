@@ -1,7 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
-extern int d2_CloseWindow(int a1);
+#include <string.h>
+
+extern int d2_CloseWindow(int index);
 extern int d2_ReleaseSurface(void* o);
 /* ADDRESS: GOLDTL 0x00471e30 */
 /* ADDRESS: GOLDDE 0x00465330 */

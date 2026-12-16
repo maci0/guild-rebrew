@@ -18,13 +18,12 @@ typedef struct Elem {
 	char pad[0x10];
 } Elem;
 
-void* FindSlotEntryFiltered(int a, unsigned char* rec, void* prev,
-	void* filter, int mask);
+void* FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
 int gm_GetEntitySlotIndex(char* a, Elem* e);
 int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
 void io_FormatTextBuffer(void* dest, int id, ...);
 int d2_CreateRentAGraveDialog(View* view, char* text);
-void d2_RunRentAGraveMenu(unsigned char* a1, View* view);
+void d2_RunRentAGraveMenu(unsigned char* input, View* view);
 void d2_DestroyForm(int a);
 void d2_OpenRentAGraveDialog(unsigned char* a1);
 int d2_ShowModalMessageBox(int a, int b);
@@ -40,13 +39,16 @@ void d2_RunGraveyardDialog(unsigned char* input)
 	void* obj;
 
 	obj = FindSlotEntryFiltered(
-		((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), input, 0,
-		(void*) gm_SameEntityId, 0xff);
+		((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c),
+		input,
+		0,
+		(void*) gm_SameEntityId,
+		0xff
+	);
 	if (obj != 0) {
 		view.x20 = *(int*) obj;
 		view.x1c = (int) obj;
-		view.x24 = gm_GetEntitySlotIndex((char*) *(int*) (input + 0x65),
-			obj);
+		view.x24 = gm_GetEntitySlotIndex((char*) *(int*) (input + 0x65), obj);
 		io_FormatTextBuffer(text, 0x4107, ((char**) &he_GraveSlotTextIds)[*(int*) obj]);
 		if (d2_CreateRentAGraveDialog(&view, (char*) text) != 0) {
 			d2_RunRentAGraveMenu(input, &view);
@@ -56,8 +58,11 @@ void d2_RunGraveyardDialog(unsigned char* input)
 		}
 		return;
 	}
-	if (gv_FindEntityGraveSlot(((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c),
-			&rec, &obj) == 0) {
+	if (gv_FindEntityGraveSlot(
+			((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c),
+			&rec,
+			&obj
+		) == 0) {
 		d2_OpenRentAGraveDialog(input);
 		d3_EndCameraAndUiMode();
 		return;

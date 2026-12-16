@@ -21,13 +21,13 @@ struct s_1015f4c {
 #include "Develop/client_types.h"
 
 extern s_1015f4c d2_WindowMetricsView[];
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 char* gm_LookupEntityRecordById(int id);
 int gs_CollectEvidenceIndicesForTarget(int id, int* ids, short kind);
-int gs_StartCourtTrial(char* e, char* who, int n, int a4);
+int gs_StartCourtTrial(char* e, char* who, int n, int flag);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -102,9 +102,16 @@ int d2_RunBeweiseSichtenDialog(char* e, char* a2)
 			rows[i].x = 0x32;
 			rows[i].y = i * 0x69 + 10;
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, &rows[i], 1);
-			d2_CreateRightAlignedText(text, ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x - 0xf, i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
+			d2_CreateRightAlignedText(
+				text,
+				((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x - 0xf,
+				i * 0x69 + 10 + 0x2d,
+				0xc8,
+				0x55
+			);
 		}
-	} else {
+	}
+	else {
 		io_AppendText((char*) (0x1741), gm_LocalPlayerSlot);
 	}
 	d2_SetOverlayAnimation(0, 0);
@@ -112,7 +119,8 @@ int d2_RunBeweiseSichtenDialog(char* e, char* a2)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			sel = -1;
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == rows[i].id) {

@@ -1,4 +1,4 @@
-int aip_ExecDrohen(int a1, int unused_request, int target_request);
+int aip_ExecDrohen(int actor, int unused_request, int target_request);
 
 /* ADDRESS: GOLD 0x0049d020 */
 /* ADDRESS: GOLDTL 0x0049ca60 */

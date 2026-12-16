@@ -1,16 +1,17 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void gv_IsGraveSlotFree();
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-GV_SLOT_ENTRY* FindSlotEntryFiltered(char* a1, char* a2, int a3, int a4, int a5);
+GV_SLOT_ENTRY* FindSlotEntryFiltered(char* filter_arg, char* entity, int cursor, int filter, int type);
 int gm_GetSeasonTreasury(int a, char b);
 int gm_GetEntitySlotIndex(int a, int* b);
 int gm_RandomMod(int a);
-extern unsigned char* lpGebaeudeINST; extern float flt_0_22;
+extern unsigned char* lpGebaeudeINST;
+extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDE 0x0047ed40 */
 int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)
@@ -58,8 +59,8 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 	n = 0;
 	busy = 0;
 	do {
-		if (*rec != 0 && (rec[0x5a] & 1) == 0
-		    && ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) *rec].category == 0x1d) {
+		if (*rec != 0 && (rec[0x5a] & 1) == 0 &&
+			((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *rec].category == 0x1d) {
 			if (n < 8) {
 				cand[n] = (int) rec;
 				n++;
@@ -102,8 +103,8 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			out2[4] = gm_GetEntitySlotIndex(*(int*) (rec + 0x65), graveSlot);
 			return 0x3e;
 		}
-	} else if (n != 0
-	    && 0x23 <= (gm_RandomMod(8) & 0xffff) + *(unsigned short*) (actorEntity + 0xa)) {
+	}
+	else if (n != 0 && 0x23 <= (gm_RandomMod(8) & 0xffff) + *(unsigned short*) (actorEntity + 0xa)) {
 		graveSlot = (int*) cand[gm_RandomMod(n) & 0xffff];
 		targetSlot = FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_IsGraveSlotFree, 0xff);
 		if (targetSlot != 0) {

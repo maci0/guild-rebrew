@@ -15,7 +15,7 @@ extern pos14_7f4c00 gm_GameTime;
 int cm_GetCommandStatus(int id);
 void he_FreeAction(char* t);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-int cm_SendSetHE(int a1, char* e);
+int cm_SendSetHE(int mode, char* e);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void he_RegisterApEvent(int, char*, int, int);

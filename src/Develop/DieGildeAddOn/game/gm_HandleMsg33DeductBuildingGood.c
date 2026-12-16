@@ -13,7 +13,7 @@ int gm_HasActiveSpecialObject(void* p, int n);
 int gm_DeductRandomBuildingGood(void* q, int* out, float f);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 void io_FormatTextBuffer(char* out, int fmt, ...);
-void he_MessageBoxQuickjump(int a0, int a1, char* s, int flag, int a4, int a5, int a6, int a7, int a8);
+void he_MessageBoxQuickjump(int id, int a1, char* s, int flag, int a4, int x, int y, int name, int text2);
 
 /* ADDRESS: GOLDTL 0x004bae40 */
 /* ADDRESS: GOLDDE 0x004a8ee0 */

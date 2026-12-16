@@ -1,4 +1,4 @@
-int d2_CreateWindow(int x, int y, int w, int h, int a5);
+int d2_CreateWindow(int x, int y, int w, int h, int flags);
 void d2_SetElementFont(int i, int v);
 int main_RunFrameLoop(void* handler_fn, int flags);
 int io_AppendText(char*, ...);

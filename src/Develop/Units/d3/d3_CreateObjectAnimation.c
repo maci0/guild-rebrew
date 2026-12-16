@@ -3,7 +3,7 @@ extern volatile int gm_GameTicks;
 #include "Develop/Units/d3/d3_animation.h"
 extern char str_d3_int_CrObjAnimFrameData[26];
 extern char str_d3_int_CreateObjAnim[21];
-void d3_FreeObjectAnimation(char* a0);
+void d3_FreeObjectAnimation(char* object);
 char* m_alloc(unsigned int size, char* file);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
 void d3_BuildAnimSplineTangents(void* a0);

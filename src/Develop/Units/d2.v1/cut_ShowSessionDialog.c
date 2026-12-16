@@ -9,7 +9,7 @@ int amt_FindOfficeSlotByKey(char* key, void* out);
 int amt_GetRoleTemplate(int role, void* out);
 int amt_CollectOfficeCandidates(int key, int max, void* out);
 char* gm_LookupEntityRecordById(int id);
-int ai_SelectOfficeCandidate(char* a0, int a1, int* entityIds, void* out);
+int ai_SelectOfficeCandidate(char* officeKey, int referenceId, int* entityIds, void* out);
 int d2_LoadForm(int x, int y, char* name);
 void d2_CenterForm(int form, int flags);
 void d2_SetForm(int form, int flag);

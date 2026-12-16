@@ -1,16 +1,14 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 
-typedef struct
-{
+typedef struct {
 	int i[0x3cc / 4];
 } D2_CHILD_WIN;
 /* SIZE 0x3cc */
 
-typedef struct
-{
+typedef struct {
 	int i[0x2f4 / 4];
 } D2_CHILD_WIN_ENT;
 /* SIZE 0x2f4 */
@@ -24,7 +22,7 @@ extern Win_1015f40 d2_Windows[0x60];
 int d2_CreateGuiWindow(int x, int y, int width, int height, unsigned int flags);
 void d2_ReorderControlInWindow(int, GuiWin*);
 void d2_GetWindowBorderSize(void* context, int* out_v, int* out_h);
-int d2_CreateWindow(int x, int y, int w, int h, int a5);
+int d2_CreateWindow(int x, int y, int w, int h, int flags);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472a90 */
@@ -37,8 +35,13 @@ int d2_CreateChildWindow(short x, short y, short width, short height, unsigned i
 	if (p->active == 0) {
 		return -1;
 	}
-	idx = d2_CreateGuiWindow(p->x - *(int*) ((char*) p + 0x258) + x,
-		p->y - *(int*) ((char*) p + 0x248) + y, width, height, flags);
+	idx = d2_CreateGuiWindow(
+		p->x - *(int*) ((char*) p + 0x258) + x,
+		p->y - *(int*) ((char*) p + 0x248) + y,
+		width,
+		height,
+		flags
+	);
 	d2_ReorderControlInWindow(d2_Windows[idx].id, (void*) p);
 	p->list[p->count] = d2_Windows[idx].id;
 	d2_Controls[d2_Windows[idx].id].parent = (void*) p;
@@ -62,21 +65,24 @@ int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win)
 	D2_CHILD_WIN* w;
 	int id;
 
-	w = &((D2_CHILD_WIN*)d2_Windows)[win];
+	w = &((D2_CHILD_WIN*) d2_Windows)[win];
 	if (w->i[0x290 / 4] == 0) {
 		return -1;
 	}
 	id = d2_CreateWindow(w->i[0x4 / 4] - w->i[0x268 / 4] + x, w->i[0x8 / 4] - w->i[0x258 / 4] + y, cx, cy, flags);
-	((int*) w->i[0x28 / 4])[w->i[0x2c / 4]] = ((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4];
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].parent) = (int) w;
-	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_top) = w->i[0x8 / 4] + y;
-	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_bottom) = w->i[0x8 / 4] + y + cy;
-	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_left) = w->i[0x4 / 4] + x;
-	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_right) = w->i[0x4 / 4] + x + cx;
-	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].value_050) = (*&((D2_CONTROL_TL*)d2_Controls)[w->i[0x27c / 4]].value_050);
+	((int*) w->i[0x28 / 4])[w->i[0x2c / 4]] = ((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4];
+	(*(int*) &((D2_CONTROL_TL*) d2_Controls)[((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4]].parent) = (int) w;
+	(*&((D2_CONTROL_TL*) d2_Controls)[((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4]].clip_top) = w->i[0x8 / 4] + y;
+	(*&((D2_CONTROL_TL*) d2_Controls)[((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4]].clip_bottom) =
+		w->i[0x8 / 4] + y + cy;
+	(*&((D2_CONTROL_TL*) d2_Controls)[((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4]].clip_left) = w->i[0x4 / 4] + x;
+	(*&((D2_CONTROL_TL*) d2_Controls)[((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4]].clip_right) =
+		w->i[0x4 / 4] + x + cx;
+	(*&((D2_CONTROL_TL*) d2_Controls)[((D2_CHILD_WIN*) d2_Windows)[id].i[0x27c / 4]].value_050) =
+		(*&((D2_CONTROL_TL*) d2_Controls)[w->i[0x27c / 4]].value_050);
 	w->i[0x2c / 4]++;
-	if (y + ((D2_CHILD_WIN*)d2_Windows)[id].i[0x10 / 4] > w->i[0x254 / 4]) {
-		w->i[0x254 / 4] = y + ((D2_CHILD_WIN*)d2_Windows)[id].i[0x10 / 4];
+	if (y + ((D2_CHILD_WIN*) d2_Windows)[id].i[0x10 / 4] > w->i[0x254 / 4]) {
+		w->i[0x254 / 4] = y + ((D2_CHILD_WIN*) d2_Windows)[id].i[0x10 / 4];
 	}
 	return id;
 }

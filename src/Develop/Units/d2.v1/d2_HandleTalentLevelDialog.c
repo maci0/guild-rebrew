@@ -19,8 +19,8 @@ typedef struct {
 	int base;
 } Panel;
 
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
@@ -31,7 +31,7 @@ void d2_CreateActionPopupSlot(Panel* p, int a1, int a2, char* fmt, int a4);
 void d2_CenterDialogWindows(int dlg);
 void d2_SetForm(int dlg, int a1);
 int io_AppendText(char*, ...);
-void d3snd_QueueSound(int a0, int a1, char* fmt, int a3, int a4);
+void d3snd_QueueSound(int code, int bank, char* fmt, int variation, int delay);
 
 #ifdef REBREW_GOLD
 #define TALENT_DLG_CLOSE_ACTION 0
@@ -48,7 +48,7 @@ void d2_HandleTalentLevelDialog(Panel* p)
 	int v;
 
 	id = p->id;
-	rec = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
+	rec = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]);
 	if (gm_LocalPlayerSlot != p->id) {
 		return;
 	}
@@ -76,7 +76,8 @@ void d2_HandleTalentLevelDialog(Panel* p)
 		p->state = 0;
 		return;
 	}
-	if ((he_ActivePromptActorId != *(int*) (p->handle + 8) && d2_UiActionModalActive == 0) && d2_DialogButtonAction == -1) {
+	if ((he_ActivePromptActorId != *(int*) (p->handle + 8) && d2_UiActionModalActive == 0) &&
+		d2_DialogButtonAction == -1) {
 		return;
 	}
 	if (d2_DialogButtonAction == TALENT_DLG_CLOSE_ACTION) {
@@ -112,7 +113,8 @@ open:
 	if (p->sub < 6) {
 		io_AppendText((char*) (p->sub + 0x16e6));
 		d3snd_QueueSound(-8, 0, "_TALENT_STUFE", p->sub - 1, 0x64);
-	} else {
+	}
+	else {
 		io_AppendText((char*) ((int) p->kind + 0x16ec));
 		d3snd_QueueSound(-8, 0, "_TALENT_MAX", p->kind, 0x64);
 	}

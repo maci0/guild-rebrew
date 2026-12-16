@@ -1,6 +1,5 @@
 #include <math.h>
 
-
 typedef struct {
 	int o;
 	int d;
@@ -15,18 +14,49 @@ extern int cut_BombSampleBank;
 extern char* ch_ContextCharacters[32];
 
 int gm_LookupWeaponSpec(int a1);
-int d3_CreateSmokeEmitter(int a1, float* v, int n, float f1, float f2,
-    float f3, float f4, float f5, float f6, float* out, int a11, int a12,
-    int a13);
-int* d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float f1, float f2,
-    float f3, float f4, float f5, float f6, float f7, float f8, int a12);
-int d3_CreateExplosionEmitter(int a1, float* v, int n, float f1, float f2,
-    float f3, float f4, int a8);
-int sb_PlayVoice(char* bank, const char* name, int loop, int pan,
-    int vol, int a, int b);
+int d3_CreateSmokeEmitter(
+	int attached_scene_object,
+	float* v,
+	int n,
+	float f1,
+	float f2,
+	float f3,
+	float f4,
+	float f5,
+	float f6,
+	float* out,
+	int duration_ticks,
+	int spawn_interval_ticks,
+	int color
+);
+int* d3_SpawnRockDebrisEffect(
+	int attached_scene_object,
+	float* pos,
+	int n,
+	float f1,
+	float f2,
+	float f3,
+	float f4,
+	float f5,
+	float f6,
+	float f7,
+	float f8,
+	int packed_particle_color
+);
+int d3_CreateExplosionEmitter(
+	int attached_scene_object,
+	float* v,
+	int n,
+	float f1,
+	float f2,
+	float f3,
+	float f4,
+	int duration_ticks
+);
+int sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 void d3_GridPointToWorld(int g, int x, int z, float* out);
 unsigned int cut_RandMod(unsigned int n);
-void d3_ScheduleActionTimer(int a1, int a2, int a3);
+void d3_ScheduleActionTimer(int owner, int duration, int a3);
 int cut_HandleUnitDefeat(char* e);
 int ch_QueuePlayAnimation(char* e, const char* name, int param);
 void d3_DestroyObject(int p);
@@ -123,8 +153,8 @@ int d3_UpdateMineExplosions(void)
 					d3_BuildFloorGeometry(d3_CurrentFloor);
 					d3_UpdateFloorLighting(d3_CurrentFloor);
 				}
-				((int (*)(char*, char*, short, int, int, int, int)
-				) sb_PlayVoice)((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
+				((int (*)(char*, char*, short, int, int, int, int))
+					 sb_PlayVoice)((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
 				q = (int*) ch_ContextCharacters;
 				do {
 					e = (char*) *q;

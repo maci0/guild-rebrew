@@ -1,6 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void* d3_LoadOrReuseTexture(int a0, unsigned int a1, int a2, int a3);
-void d3_LoadTextureSurfaceTl(void* a0);
+void* d3_LoadOrReuseTexture(int name, unsigned int style, int flags, int control);
+void d3_LoadTextureSurfaceTl(void* texture);
 
 extern char str_d3_sky_CreateLayer[19];
 

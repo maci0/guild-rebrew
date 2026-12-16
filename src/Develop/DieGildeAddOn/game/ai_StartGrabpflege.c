@@ -17,7 +17,7 @@ struct unit* he_StartHandlungSearch(int n, ...);
 int gm_RandomMod(unsigned short n);
 unsigned char* gv_FindLowestCostSlot(char* e, unsigned char lim);
 int gm_GetEntitySlotIndex(char* a, void* e);
-void cm_SendCopyEntityData(int a1);
+void cm_SendCopyEntityData(int packet);
 
 /* ADDRESS: GOLDTL 0x004831f0 */
 /* ADDRESS: GOLDDE 0x004721a0 */

@@ -34,9 +34,9 @@ int d2_GetWindowListItem(int a1, int a2, int a3);
 int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int dialogIndex);
 void io_FormatTextBuffer(char* buf, int id, ...);
-int d2_ShowModalMessageBox(void* a1, int flags);
+int d2_ShowModalMessageBox(void* text, int flags);
 void cm_SendCopyEntityData(char* msg);
-void gm_TryRecordCrime(int idx, int a2, int actorId, int targetId, int locationId);
+void gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId);
 void sv_ClearObjectSelection(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ae6a0 */

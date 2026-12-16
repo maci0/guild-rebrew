@@ -160,7 +160,7 @@ void* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);
 void io_FormatTextBuffer(char* buf, int id, ...);
-void he_PostEntityMessage(int a1, int a2, void* p, int a4, int a5, void* p6);
+void he_PostEntityMessage(int id, int a2, void* p, int flags, int a5, void* p6);
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 char* gm_AddObjekt(void);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -235,9 +235,9 @@ typedef struct {
 	int ref;
 } EVT_ARG;
 
-void he_NotifyOfficeAction(void* a1, void* a2);
+void he_NotifyOfficeAction(void* setter, void* recipient);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
-void cm_SendCopyEntityData(int a1);
+void cm_SendCopyEntityData(int packet);
 int d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
 void lc_GetBauplatzPrefix(int, char*);
@@ -311,7 +311,7 @@ typedef struct {
 int gm_MapZunftToBuildingCategory(int k);
 void gm_GenerateShuffledIndices(int a1, int* arr);
 char* gm_FindSlotById(int market_table_index, int item_id);
-float gm_CalcMarketSlotPriceByObjektId(int a1, int a2);
+float gm_CalcMarketSlotPriceByObjektId(int a1, int id);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int d2_ShowModalMessageBox(char* text, int arg);
 #endif

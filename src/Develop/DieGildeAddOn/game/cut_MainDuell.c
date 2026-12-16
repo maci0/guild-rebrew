@@ -71,7 +71,7 @@ char* ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int d3snd_PlaySoundEffect(int a, int b, int c, int d);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cut_RunTurnRound(unsigned int* a0, int a1);
-int gm_FindPlayerById(int a1);
+int gm_FindPlayerById(int id);
 int cut_RandMod(int n);
 void cut_PlayDuelIntroMove(char* a, char* b, char* c);
 int srv_GetEntityOfficeSlot(char* ent, int* role, int* slot);

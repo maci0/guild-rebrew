@@ -13,7 +13,7 @@ void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_ShowModalMessageBox(int a, int b);
-void cm_SendCopyEntityData(int a1);
+void cm_SendCopyEntityData(int packet);
 void d3snd_PlayWorkerOrderVoice(void);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);

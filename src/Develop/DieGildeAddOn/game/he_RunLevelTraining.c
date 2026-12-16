@@ -20,7 +20,7 @@ void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 void cm_RequestSetEntityLevel(int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-int cm_SendSetHE(int a1, char* e);
+int cm_SendSetHE(int mode, char* e);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void he_RegisterApEvent(int, char*, int, int);

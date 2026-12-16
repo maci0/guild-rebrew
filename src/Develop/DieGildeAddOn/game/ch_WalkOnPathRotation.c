@@ -1,13 +1,12 @@
-#include <math.h>
-
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include <math.h>
+
 extern int sprintf(char* buf, const char* fmt, ...);
 
-
-void d3_SetObjectEulerRotation(int a1, int a2, int a3, int a4);
+void d3_SetObjectEulerRotation(int object, int x, int y, int z);
 
 /* ADDRESS: GOLDTL 0x0040a200 */
 /* ADDRESS: GOLDDE 0x00409100 */
@@ -33,12 +32,14 @@ void ch_WalkOnPathRotation(char* obj)
 		if (turnDelta <= 0.04 && turnDelta >= -0.04) {
 			angle = turnDelta + *(float*) (o + 0x88);
 			*(int*) (obj + 0x108) = 0;
-		} else {
+		}
+		else {
 			ticks = ch_UpdateTime - ch_LastUpdateTime;
 			turnStep = ticks * 0.9090909f;
 			if (*(int*) (inst + 4) & 8) {
 				turnStep *= 0.4f;
-			} else if (*(int*) (inst + 4) & 0x10) {
+			}
+			else if (*(int*) (inst + 4) & 0x10) {
 				turnStep *= 1.4f;
 			}
 			if (fabs(turnDelta) > 2.0943951f && !(*(int*) (inst + 4) & 8)) {
@@ -46,11 +47,14 @@ void ch_WalkOnPathRotation(char* obj)
 			}
 			if (fabs(turnDelta) > 1.5707964f) {
 				turnStep *= 0.19999998807907104f;
-			} else if (fabs(turnDelta) > 1.0471976f) {
+			}
+			else if (fabs(turnDelta) > 1.0471976f) {
 				turnStep *= 0.14f;
-			} else if (fabs(turnDelta) > 0.52359879f) {
+			}
+			else if (fabs(turnDelta) > 0.52359879f) {
 				turnStep *= 0.06f;
-			} else {
+			}
+			else {
 				turnStep *= 0.04f;
 			}
 			angle = (base - turnStep);
@@ -63,8 +67,7 @@ void ch_WalkOnPathRotation(char* obj)
 				*(int*) (obj + 0x108) = 0;
 			}
 		}
-		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &angle,
-		             *(int*) (o + 0x8c));
+		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &angle, *(int*) (o + 0x8c));
 		return;
 	}
 	if (*(float*) (obj + 0x108) > 0.0f) {
@@ -75,12 +78,14 @@ void ch_WalkOnPathRotation(char* obj)
 		if (turnDelta <= 0.04 && turnDelta >= -0.04) {
 			angle = turnDelta + *(float*) (o + 0x88);
 			*(int*) (obj + 0x108) = 0;
-		} else {
+		}
+		else {
 			ticks = ch_UpdateTime - ch_LastUpdateTime;
 			turnStep = ticks * 0.9090909f;
 			if (*(int*) (inst + 4) & 8) {
 				turnStep *= 0.4f;
-			} else if (*(int*) (inst + 4) & 0x10) {
+			}
+			else if (*(int*) (inst + 4) & 0x10) {
 				turnStep *= 0.8f;
 			}
 			if (fabs(turnDelta) > 2.0943951f && !(*(int*) (inst + 4) & 8)) {
@@ -88,11 +93,14 @@ void ch_WalkOnPathRotation(char* obj)
 			}
 			if (fabs(turnDelta) > 1.5707964f) {
 				turnStep *= 0.19999998807907104f;
-			} else if (fabs(turnDelta) > 1.0471976f) {
+			}
+			else if (fabs(turnDelta) > 1.0471976f) {
 				turnStep *= 0.14f;
-			} else if (fabs(turnDelta) > 0.52359879f) {
+			}
+			else if (fabs(turnDelta) > 0.52359879f) {
 				turnStep *= 0.06f;
-			} else {
+			}
+			else {
 				turnStep *= 0.04f;
 			}
 			angle = (base + turnStep);
@@ -105,8 +113,7 @@ void ch_WalkOnPathRotation(char* obj)
 				*(int*) (obj + 0x108) = 0;
 			}
 		}
-		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &angle,
-		             *(int*) (o + 0x8c));
+		d3_SetObjectEulerRotation((int) o, *(int*) (o + 0x84), *(int*) &angle, *(int*) (o + 0x8c));
 		return;
 	}
 	o = *(char**) (inst + 0x34);
@@ -117,7 +124,7 @@ void ch_WalkOnPathRotation(char* obj)
 	relative[1] = position[1] - *(float*) (obj + 0x128);
 	relative[2] = position[2] - *(float*) (obj + 0x12c);
 	if ((float) sqrt(relative[2] * relative[2] + relative[1] * relative[1] + relative[0] * relative[0]) >
-	    *(float*) (obj + 0x10c) * 1.4) {
+		*(float*) (obj + 0x10c) * 1.4) {
 		if (*(int*) (obj + 0xf8) >= *(int*) (obj + 0xf0) - 1) {
 			ch_SetPosition(inst, (float*) (obj + 0x124), 0);
 		}
@@ -125,10 +132,13 @@ void ch_WalkOnPathRotation(char* obj)
 		if (inst) {
 			*((unsigned char*) inst + 0x74) |= 8;
 		}
-		sprintf(buf,
-		        "ch_WalkOnPathRotation(): Have missed my treshhold... %s "
-		        "[%f %f]",
-		        *(char**) (*(char**) (obj + 0x14) + 0x34),
-		        *(float*) (obj + 0x124), *(float*) (obj + 0x12c));
+		sprintf(
+			buf,
+			"ch_WalkOnPathRotation(): Have missed my treshhold... %s "
+			"[%f %f]",
+			*(char**) (*(char**) (obj + 0x14) + 0x34),
+			*(float*) (obj + 0x124),
+			*(float*) (obj + 0x12c)
+		);
 	}
 }

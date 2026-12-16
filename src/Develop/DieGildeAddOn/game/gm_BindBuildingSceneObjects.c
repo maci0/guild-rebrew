@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_f3_init_Gebaeude_des_Typs_s_allokiert[38];
-int gm_AllocGebaeude(int a0, int a1);
+int gm_AllocGebaeude(int geb_type, int owner);
 char* strrchr(int a0, int a1);
 int strcmpi(const char* a0, const char* a1);
 char* strcpy(char* a0, const char* a1);

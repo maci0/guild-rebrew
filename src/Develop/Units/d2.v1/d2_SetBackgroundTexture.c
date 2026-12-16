@@ -1,16 +1,15 @@
-#include <stdio.h>
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <stdio.h>
 extern Win_1015f40 d2_Windows[0x60];
 extern char s_67d54c[];
 
 void d3_SafeReleaseSceneResource(void* tex);
-void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
+void* d3_LoadTextureWithDefaultTint(const char* name, int flag);
 #include "Develop/Units/Error/error_message.h"
 typedef D2_FORM_RECORD Obj;
-
 
 #include "d2_plot_radius.h"
 
@@ -25,7 +24,7 @@ void d2_SetBackgroundTexture(const char* name, int win)
 	char msg[0x400];
 	D2_WIN* w;
 
-	w = &((D2_WIN*)d2_Windows)[win];
+	w = &((D2_WIN*) d2_Windows)[win];
 	if (w->tex) {
 		d3_SafeReleaseSceneResource(w->tex);
 		w->tex = 0;

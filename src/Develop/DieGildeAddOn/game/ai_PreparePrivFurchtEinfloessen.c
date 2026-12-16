@@ -1,9 +1,8 @@
-#include "entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
+#include "entity_record.h"
 
 unsigned short gm_RandomMod(int n);
-int ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
+int ai_SelectRankedCandidates(char* e, int n, int* lim, float minimum_score, float r, unsigned short* ids);
 int he_HasNoActiveEvent04b(char* e, ENTITY_RECORD* t);
 
 /* ADDRESS: GOLDTL 0x004a9540 */
@@ -20,10 +19,10 @@ int ai_PreparePrivFurchtEinfloessen(int unused1, char* actor, int unused3, int u
 	if (!ai_SelectRankedCandidates(actor, 1, &filterMask, 0.0f, (float) gm_RandomMod(0x20) + 40.0f, &targetId)) {
 		return 0;
 	}
-	if (!he_HasNoActiveEvent04b(actor, ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[targetId]))) {
+	if (!he_HasNoActiveEvent04b(actor, ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId]))) {
 		return 0;
 	}
 	out[0] = 7;
-	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[targetId].entity_id;
+	*(int*) (out + 4) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[targetId].entity_id;
 	return 1;
 }

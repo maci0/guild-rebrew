@@ -19,10 +19,10 @@ void gm_TryRecordCrime(int a, int b, int c, int d, int e);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void gm_GenerateShuffledIndices(int n, int* out);
 void cm_RequestClearEvidenceLink(int key, int owner, int a3);
-int gm_IncrementMissionActionCount(char* a1, int kind);
+int gm_IncrementMissionActionCount(char* entity_id, int kind);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void cm_RequestModifyHealth(int entityId, int delta);
-int cm_SendSetHE(int a1, char* e);
+int cm_SendSetHE(int mode, char* e);
 
 /* ADDRESS: GOLD 0x00546e90 */
 /* ADDRESS: GOLDTL 0x0054ee10 */

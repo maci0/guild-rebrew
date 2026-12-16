@@ -46,7 +46,7 @@ void d2_CloseWindow(int index);
 void d2_ReleaseSurface(void* o);
 #if defined(REBREW_GOLD)
 void d2_DestroySurface(void* o);
-void d3_ReleaseSceneResource(void* a1);
+void d3_ReleaseSceneResource(void* resource);
 #endif
 
 #if defined(REBREW_GOLD)

@@ -17,7 +17,7 @@ void* cm_GetCommandResult(unsigned int id);
 unsigned int cm_SendSetHE(int state, void* ev);
 void cm_RequestKillSpieler(unsigned int h, int flag);
 void cm_SendCancelCharacterActions(unsigned int h);
-void ch_StartMovement(unsigned int h, unsigned int id, int target, int a4, int mode, char* tag);
+void ch_StartMovement(unsigned int h, unsigned int id, int target, int name, int mode, char* tag);
 void gm_AddTime(void* q, int hours_to_add, int minutes_to_add, int seconds_to_add);
 void* gm_LookupEntityRecordById(unsigned int slot_id);
 void gm_ResolveEntityById(char** out, int existing, int static_ptr, int id);
