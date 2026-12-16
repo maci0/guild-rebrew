@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 
-
 #include <string.h>
 
 /* SIZE 0x2f4 */
@@ -30,15 +29,16 @@ typedef struct {
 	int kind;
 } Device;
 
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 extern char* gm_CityEntity;
 
 void d3_SelectSceneContext(int, int);
 char d3_LoadCityScene(char*);
 void srv_InitBuildingTypeTable(void);
-void* d3_FindSceneObject(int, int, int, char*);
+void* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
 void d3_TraverseSceneObjects(int, int, int, void*);
 void gm_BindBuildingSceneObjects(void);
@@ -76,7 +76,8 @@ int gm_LoadCityMap(char* map)
 	/* The German build removes no language folder from the city scene. */
 	if (main_GetLanguage() != 0) {
 		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_GER");
-	} else {
+	}
+	else {
 		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_INT");
 	}
 	if (folder != 0) {
@@ -113,9 +114,9 @@ int gm_LoadCityMap(char* map)
 		ls_ID2Ptr();
 	}
 	cm_BeginCommandSync();
-	(*(Figure**)&gm_CityEntity) = cm_GetCommandResult(h);
-	strcpy((*(Figure**)&gm_CityEntity)->name, "STADT");
-	cm_RequestMoveCredits((*(Figure**)&gm_CityEntity)->id, -1, (*(char*)&gm_ActiveTownIndex), 200000000);
+	(*(Figure**) &gm_CityEntity) = cm_GetCommandResult(h);
+	strcpy((*(Figure**) &gm_CityEntity)->name, "STADT");
+	cm_RequestMoveCredits((*(Figure**) &gm_CityEntity)->id, -1, (*(char*) &gm_ActiveTownIndex), 200000000);
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
@@ -123,8 +124,8 @@ int gm_LoadCityMap(char* map)
 	}
 	cm_EndCommandSync();
 	for (i = 1; i < 4; i++) {
-		if (((Variant*)gm_TownTable)[i].used != 0) {
-			cm_RequestMoveCredits((*(Figure**)&gm_CityEntity)->id, -1, i, 200000000);
+		if (((Variant*) gm_TownTable)[i].used != 0) {
+			cm_RequestMoveCredits((*(Figure**) &gm_CityEntity)->id, -1, i, 200000000);
 		}
 	}
 	gm_InitChurchAndGuildStocks();
@@ -135,29 +136,32 @@ int gm_LoadCityMap(char* map)
 		cm_StepCommandQueue();
 	}
 	for (s = gm_StartFilteredEntitySearch(1, 5, 0x1c); s != 0; s = gm_FindNextFilteredEntity()) {
-		gm_AssignBuildingOwner(s, (*(Figure**)&gm_CityEntity)->slot, (*(Figure**)&gm_CityEntity)->slot);
+		gm_AssignBuildingOwner(s, (*(Figure**) &gm_CityEntity)->slot, (*(Figure**) &gm_CityEntity)->slot);
 	}
 	gm_UpdateAllTownSeasonPrices();
 	for (i = 0; i < 4; i++) {
-		if (((Variant*)gm_TownTable)[i].name[0] == 0) {
+		if (((Variant*) gm_TownTable)[i].name[0] == 0) {
 			break;
 		}
 		gm_InitTownGoodsTable(i);
 	}
 	cm_BeginCommandSync();
-	gm_UpdateMarketStockSlots((unsigned char) (*(char*)&gm_ActiveTownIndex));
+	gm_UpdateMarketStockSlots((unsigned char) (*(char*) &gm_ActiveTownIndex));
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
 	}
 	d3_SelectSceneContext(1, 0);
 	d3_SelectSceneContext(0, 0);
-	if (((Device*)d3_CurrentFloor)->kind == 0x80) {
-		((Scene*) d3_ActiveScene)->view = d3sm_CreateMap(((Device*)d3_CurrentFloor), 0x100, 2);
-	} else if (((Device*)d3_CurrentFloor)->kind == 0x40) {
-		((Scene*) d3_ActiveScene)->view = d3sm_CreateMap(((Device*)d3_CurrentFloor), 0x80, 2);
-	} else {
-		((Scene*) d3_ActiveScene)->view = d3sm_CreateMap(((Device*)d3_CurrentFloor), 0x100, 2);
+	if (((Device*) d3_CurrentFloor)->kind == 0x80) {
+		((Scene*) d3_ActiveScene)->view = d3sm_CreateMap(((Device*) d3_CurrentFloor), 0x100, 2);
+		return 0;
+	}
+	if (((Device*) d3_CurrentFloor)->kind == 0x40) {
+		((Scene*) d3_ActiveScene)->view = d3sm_CreateMap(((Device*) d3_CurrentFloor), 0x80, 2);
+	}
+	else {
+		((Scene*) d3_ActiveScene)->view = d3sm_CreateMap(((Device*) d3_CurrentFloor), 0x100, 2);
 	}
 	return 0;
 }
