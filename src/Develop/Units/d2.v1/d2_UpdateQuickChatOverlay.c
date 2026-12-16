@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Handler {
-	void(* fn)(void);
+	void (*fn)(void);
 	int arg;
 } Handler;
 /* SIZE 8 */
@@ -38,26 +38,27 @@ void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x00530130 */
 void d2_UpdateQuickChatOverlay(void)
 {
-	if (!QUICK_IN_CONSOLE &&
-	    QUICK_LAST_TICK > gm_GameTicks - 0x23a &&
-	    QUICK_LAST_TICK != -1) {
-		if (QUICK_FORM == -1) {
-			QUICK_FORM = d2_LoadForm(0, 0, QUICK_NAME);
-			QUICK_CENTER(QUICK_FORM, 3);
+	/* A single pass shares the failed load and missing form return at +0x7d. */
+	do {
+		if (!QUICK_IN_CONSOLE && QUICK_LAST_TICK > gm_GameTicks - 0x23a && QUICK_LAST_TICK != -1) {
 			if (QUICK_FORM == -1) {
-				return;
+				QUICK_FORM = d2_LoadForm(0, 0, QUICK_NAME);
+				QUICK_CENTER(QUICK_FORM, 3);
+				if (QUICK_FORM == -1) {
+					continue;
+				}
 			}
+			d2_SetForm(QUICK_FORM, 0);
+			io_AppendText((char*) ((int) QUICK_PREFIX));
+			io_AppendText((char*) ((int) QUICK_BUFFER));
+			return;
 		}
-		d2_SetForm(QUICK_FORM, 0);
-		io_AppendText((char*) ((int) QUICK_PREFIX));
-		io_AppendText((char*) ((int) QUICK_BUFFER));
-		return;
-	}
-	if (QUICK_FORM == -1) {
-		return;
-	}
-	QUICK_DESTROY(QUICK_FORM);
-	QUICK_FORM = -1;
+		if (QUICK_FORM == -1) {
+			return;
+		}
+		QUICK_DESTROY(QUICK_FORM);
+		QUICK_FORM = -1;
+	} while (0);
 }
 #undef QUICK_IN_CONSOLE
 #undef QUICK_LAST_TICK

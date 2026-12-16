@@ -647730,32 +647730,31 @@ symbol = "_d2_UpdateQuickChatOverlay"
 name = "d2_UpdateQuickChatOverlay"
 kind = "FUNCTION"
 updated_by = "test"
-updated_at = "2026-12-08T00:06:16+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+updated_at = "2026-12-16T20:30:40+00:00"
+status = "RELOC"
 similarity = 90.47619
 
 ["GOLDTL.0x00536b10".verification]
-source_hash = "2b2083d1b2979b9980f5d4d64901c9dd562c8c7530cf286efde5d552a2f75869"
+source_hash = "f9cc536245d24f1e50067a488509f2022dec3e2a9475a64beba3a2e179190ad1"
 reference_hash = "ce473045a2d2f9c10620cc0f6b99fb177c8563dd71a36c597009aa515c652541"
 reference_size = "156"
-headers_hash = "5fa83cc11e13ad8ab3efb3fc166d2b382e5ef452130e90f712f6c1291203809f"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a30e5cff24a1462985e7f723e2a563e20a4e9d191582fe9e287117dd2271afca"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x536b10"
 context_hash = ""
 defines = "(none)"
-input_hash = "d45a3bf7d2e4d3bfa4e518c8754ea7a2ec2b7c59b964958a0e62e07cbbb61cf9"
+input_hash = "cee8e2c1deb55ef13ca1d3c5d3177a42792654836493bceda6d5e0af8902cfb3"
 aligned_pairs = 38
 target_instructions = 42
 candidate_instructions = 42
 hunks = 5
 similarity = 90.47619
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:27+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T20:30:40+00:00"
 
 [["GOLDTL.0x00536b10".status_history]]
 old_status = "STUB"
@@ -647791,6 +647790,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-08T00:06:16.288576+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00536b10".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T20:30:40.276591+00:00"
 updated_by = "test"
 ["GOLDTL.0x00500bb0"]
 size = 145
@@ -740424,36 +740429,36 @@ symbol = "_SetEmitterAmplitude"
 kind = "FUNCTION"
 ["GOLD.0x00530130"]
 size = 156
-updated_by = "verify"
-updated_at = "2026-12-03T01:42:31+00:00"
+updated_by = "test"
+updated_at = "2026-12-16T20:31:01+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c"
 name = "d2_UpdateQuickChatOverlay"
 symbol = "_d2_UpdateQuickChatOverlay"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 94.117647
+status = "RELOC"
+similarity = 90.47619
 
 ["GOLD.0x00530130".verification]
-source_hash = "2b2083d1b2979b9980f5d4d64901c9dd562c8c7530cf286efde5d552a2f75869"
+source_hash = "f9cc536245d24f1e50067a488509f2022dec3e2a9475a64beba3a2e179190ad1"
 reference_hash = "bcf52123f3516895cd9ba897117e39a64a01b0f9fda1f8d96b336e7a2547392f"
 reference_size = "156"
-headers_hash = "5fa83cc11e13ad8ab3efb3fc166d2b382e5ef452130e90f712f6c1291203809f"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "a30e5cff24a1462985e7f723e2a563e20a4e9d191582fe9e287117dd2271afca"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x530130"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "cd9aceea9e5ed1d292179578d4521e3869d46927fa1b65afd43872963ed50396"
-aligned_pairs = 40
+input_hash = "3c8c867c49b630de677a595866930573d09404616065456ca9b670da709d14f3"
+aligned_pairs = 38
 target_instructions = 42
-candidate_instructions = 43
-hunks = 3
-similarity = 94.117647
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:31+00:00"
+candidate_instructions = 42
+hunks = 5
+similarity = 90.47619
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T20:31:01+00:00"
 
 [["GOLD.0x00530130".binding_history]]
 action = "retire"
@@ -740520,6 +740525,12 @@ file = "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c"
 name = "d2_UpdateQuickChatOverlay"
 symbol = "_d2_UpdateQuickChatOverlay"
 kind = "FUNCTION"
+
+[["GOLD.0x00530130".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T20:31:01.389109+00:00"
+updated_by = "test"
 ["GOLD.0x004fe140"]
 size = 145
 updated_by = "test"
@@ -1060792,32 +1060803,39 @@ name = "d2_UpdateQuickChatOverlay"
 kind = "FUNCTION"
 symbol = "_d2_UpdateQuickChatOverlay"
 size = 156
-status = "NEAR_MATCHING"
+status = "RELOC"
 similarity = 90.47619
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "test"
+updated_at = "2026-12-16T20:31:17+00:00"
 
 ["GOLDDE.0x0051e4d0".verification]
-source_hash = "2b2083d1b2979b9980f5d4d64901c9dd562c8c7530cf286efde5d552a2f75869"
+source_hash = "f9cc536245d24f1e50067a488509f2022dec3e2a9475a64beba3a2e179190ad1"
 reference_hash = "2d166d8a034d9602f9e299afdbb013b84e98d11b7aa2b8b302b4acebec0ad6ef"
 reference_size = "156"
-headers_hash = "5fa83cc11e13ad8ab3efb3fc166d2b382e5ef452130e90f712f6c1291203809f"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a30e5cff24a1462985e7f723e2a563e20a4e9d191582fe9e287117dd2271afca"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x51e4d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "830f814aaf3320a99cb76a9c4fccfbb9aca41ee7ed853e2838949ca2ea79c76e"
+input_hash = "a5866df46ad11750bdc621766f87f678db846d744b1fa344456df16ab0e10587"
 aligned_pairs = 38
 target_instructions = 42
 candidate_instructions = 42
 hunks = 5
 similarity = 90.47619
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:39+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T20:31:17+00:00"
+
+
+[["GOLDDE.0x0051e4d0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T20:31:17.770229+00:00"
+updated_by = "test"
 ["GOLDDE.0x0045cf50"]
 file = "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c"
 name = "d2_UpdateRadioGroup"
