@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_production_rows.h"
+#include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 typedef struct {
 	int x0;
 	int x4;
@@ -155,8 +157,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_ResetBuildingUiSlots(void);
 void d2_DrawPanelFrame(int, int, int);
-int d2_GetFormWindow(int, int, int, int*, int*, int*);
-void d2_CreateWindowScrollbar(int, int, int, int);
+#include "Develop/Units/d2.v1/d2_form_window.h"
 int gm_QueryEntities(int, int, ...);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
@@ -199,45 +200,29 @@ typedef struct {
 } Req_59c000;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5812a0: addresses read from its body (D18) */
-#define ADDR_7E35E0 0x78b960
-#define ADDR_779160 0x7214e0
 #define FRAME_TOKEN 0x5812a0
 #else
-#define ADDR_7E35E0 0x7e35e0
-#define ADDR_779160 0x779160
 #define FRAME_TOKEN 0x59c000
 #endif
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5812a0: paired native operands (D18) */
-#define ADDR_779164 0x7214e4
-#define ADDR_779174 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
-#define ADDR_77918C 0x72150c
-#define ADDR_779194 0x721514
-#define ADDR_7791B0 0x721530
-#define ADDR_7796E0 0x721a60
-#define ADDR_7798C0 0x721c40
-#define ADDR_7E30D0 0x78b450
-#define ADDR_7E30E0 0x78b460
-#define ADDR_7E35D0 0x78b950
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_7F4E1C 0x79cebc
-#define ADDR_7F4E28 0x79cec8
-#define ADDR_90D520 0x8b55c0
+#define PROD_ROW_INGREDIENT_IDS 0x7214e4
+#define PROD_ROW_INGREDIENT_AMOUNTS 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
+#define PROD_ROW_FILTER_INDEX 0x72150c
+#define METAL_ACTION_PRODUCTS 0x721c40
+#define PROD_ENTITY_ID_BASE 0x79cd44
+#define PROD_ENTITY_ACTION_BASE 0x79cebc
+#define PROD_ENTITY_SELECTED_BASE 0x79cec8
+#define METAL_PRODUCT_IDS 0x8b55c0
 #define ADDR_10162E8 0xfbb748
 #else
-#define ADDR_779164 0x779164
-#define ADDR_779174 0x779174
-#define ADDR_77918C 0x77918c
-#define ADDR_779194 0x779194
-#define ADDR_7791B0 0x7791b0
-#define ADDR_7796E0 0x7796e0
-#define ADDR_7798C0 0x7798c0
-#define ADDR_7E30D0 0x7e30d0
-#define ADDR_7E30E0 0x7e30e0
-#define ADDR_7E35D0 0x7e35d0
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_7F4E1C 0x7f4e1c
-#define ADDR_7F4E28 0x7f4e28
-#define ADDR_90D520 0x90d520
+#define PROD_ROW_INGREDIENT_IDS 0x779164
+#define PROD_ROW_INGREDIENT_AMOUNTS 0x779174
+#define PROD_ROW_FILTER_INDEX 0x77918c
+#define METAL_ACTION_PRODUCTS 0x7798c0
+#define PROD_ENTITY_ID_BASE 0x7f4ca4
+#define PROD_ENTITY_ACTION_BASE 0x7f4e1c
+#define PROD_ENTITY_SELECTED_BASE 0x7f4e28
+#define METAL_PRODUCT_IDS 0x90d520
 #define ADDR_10162E8 0x10162e8
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
@@ -245,20 +230,21 @@ typedef struct {
 int d2_RunMetalProduktionDialog(char* building)
 {
 	Req_59c000 req;
-	char buf[8];
-	int v15;
-	int v16;
-	int item;
-	int h;
+	int up_button_id;
+	int down_button_id;
+	int count_label_id;
+	char count_text[4];
+	int form_id;
 	int t;
 	int found;
 	int i;
 	int k;
 	int j;
 	int m;
-	int* rows;
-	int any;
-	int count;
+	int* existing_panel;
+	int* action_product_row;
+	int has_selected_worker;
+	int panel_count;
 	int q;
 	int sel;
 	int* p;
@@ -269,14 +255,14 @@ int d2_RunMetalProduktionDialog(char* building)
 	if (d2_CheckOwnerBlocked((int) building)) {
 		return 0;
 	}
-	h = d2_LoadForm(0, 0, "Handel\\Handel_PRODUKTION");
-	d2_CenterDialogWindows(h);
+	form_id = d2_LoadForm(0, 0, "Handel\\Handel_PRODUKTION");
+	d2_CenterDialogWindows(form_id);
 	d2_InitPlayerBar(building, 0);
-	d2_SetForm(h, 3);
+	d2_SetForm(form_id, 3);
 	io_AppendText((char*) (0xcb));
 	d2_ResetBuildingUiSlots();
-	count = 0;
-	d2_SetForm(h, 0);
+	panel_count = 0;
+	d2_SetForm(form_id, 0);
 	sel = d2_CurrentWindowId;
 	p = (int*) (sel * 0x3cc);
 	*(int*) (ADDR_10162E8 + (int) p) = 0xe;
@@ -284,11 +270,19 @@ int d2_RunMetalProduktionDialog(char* building)
 	*(int*) (ADDR_10162E8 + (int) p + 8) = 0xe;
 	*(int*) (ADDR_10162E8 + (int) p + 12) = 0xe;
 	d2_DrawPanelFrame(sel, 0x70b, 0x742);
-	item = d2_GetFormWindow(h, 2, 0x78, &v16, &v15, &item);
-	d2_CreateWindowScrollbar(0x270, 0x15e, d2_CurrentWindowId, item);
-	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[item].font) = 0x54;
+	D2_WINDOW_SCROLLBAR(
+		0x270,
+		0x15e,
+		d2_CurrentWindowId,
+		D2_GET_FORM_WINDOW(form_id, 2),
+		0x78,
+		&down_button_id,
+		&up_button_id,
+		&count_label_id
+	);
+	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[count_label_id].font) = 0x54;
 	do {
-		d2_SetForm(h, 2);
+		d2_SetForm(form_id, 2);
 		t = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 2, 6, 0, 0xff);
 		if (!t) {
 			return 0;
@@ -297,45 +291,45 @@ int d2_RunMetalProduktionDialog(char* building)
 		if (!q) {
 			return 0;
 		}
-		if ((d2_DialogButtonAction != -1) && (he_ActivePromptActorId == h)) {
-			any = 0;
-			p = (int*) ADDR_7E30E0;
+		if ((d2_DialogButtonAction != -1) && (he_ActivePromptActorId == form_id)) {
+			has_selected_worker = 0;
+			p = (int*) PROD_WORKER_SELECTED;
 			do {
-				if ((int) p >= ADDR_7E35E0) {
+				if ((int) p >= PROD_WORKER_SELECTED_END) {
 					break;
 				}
 				if (p[-4] == 0xffff) {
 					break;
 				}
 				if (*p) {
-					any = 1;
+					has_selected_worker = 1;
 				}
 				p += 10;
-			} while (!any);
-			if (count > 0) {
-				sel = count;
+			} while (!has_selected_worker);
+			if (panel_count > 0) {
+				sel = panel_count;
 				i = d2_CurrentElementId;
 				k = 0;
-				rows = (int*) ADDR_7798C0;
+				action_product_row = (int*) METAL_ACTION_PRODUCTS;
 				do {
-					if (i == *(int*) (ADDR_779194 + k)) {
-						if (any == 0) {
-							p = (int*) ADDR_7E30D0;
+					if (i == *(int*) (PROD_ROW_CONTROL + k)) {
+						if (has_selected_worker == 0) {
+							p = (int*) PROD_WORKER_IDS;
 							do {
 								if (*p == 0xffff) {
 									break;
 								}
-								row = *(char**) (*p * 0x21c + ADDR_7F4E1C);
+								row = *(char**) (*p * 0x21c + PROD_ENTITY_ACTION_BASE);
 								if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
-									(*(unsigned short*) (row + 0xac) == *(unsigned int*) (ADDR_779160 + k))) {
-									*(char*) (*p * 0x21c + ADDR_7F4E28) = 1;
+									(*(unsigned short*) (row + 0xac) == *(unsigned int*) (PROD_ROWS + k))) {
+									*(char*) (*p * 0x21c + PROD_ENTITY_SELECTED_BASE) = 1;
 								}
 								p += 10;
-							} while ((int) p < ADDR_7E35D0);
+							} while ((int) p < PROD_WORKER_END);
 						}
 						else {
 							found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (building + 1));
-							ep = rows;
+							ep = action_product_row;
 							while (found) {
 								if (*(unsigned short*) (found + 0xac) == *ep) {
 									goto located;
@@ -346,23 +340,25 @@ int d2_RunMetalProduktionDialog(char* building)
 							memset(&req, 0, sizeof(req));
 							req.flag4 = 4;
 							if (*(unsigned short*) (building + 0x27) != 0xffff) {
-								req.f8 = *(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c + ADDR_7F4CA4);
+								req.f8 = *(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c +
+														   PROD_ENTITY_ID_BASE);
 							}
 							else {
-								req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4);
+								req.f8 =
+									*(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID_BASE);
 							}
 							m = *(unsigned int*) (building + 1);
-							req.game_time = gm_GameTime;
-							req.game_time_hour = gm_GameTimeHour;
 							req.game_time_slice_dword = gm_GameTimeSliceDword;
-							req.game_time_tail_word = gm_GameTimeTailWord;
-							req.id = *(unsigned short*) (ADDR_779160 + k);
 							req.f12 = m;
+							req.game_time = gm_GameTime;
 							req.f16 = 0;
+							req.game_time_hour = gm_GameTimeHour;
+							req.game_time_tail_word = gm_GameTimeTailWord;
 							req.f20 = 0;
+							req.id = *(unsigned short*) (PROD_ROWS + k);
+							req.f68 = m;
 							req.flag36 = 1;
 							req.neg5c = -1;
-							req.f68 = m;
 							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m)) {
@@ -370,7 +366,7 @@ int d2_RunMetalProduktionDialog(char* building)
 							}
 							found = cm_GetCommandResult(m);
 						located:
-							p = (int*) ADDR_7E30D0;
+							p = (int*) PROD_WORKER_IDS;
 							do {
 								if (*p == 0xffff) {
 									break;
@@ -381,10 +377,10 @@ int d2_RunMetalProduktionDialog(char* building)
 										j = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xfd);
 									}
 									((void (*)(char*, int, int, int)) he_AssignActionSlot)(building, j, *p, found);
-									*(char*) (*p * 0x21c + ADDR_7F4E28) = 0;
+									*(char*) (*p * 0x21c + PROD_ENTITY_SELECTED_BASE) = 0;
 								}
 								p += 10;
-							} while ((int) p < ADDR_7E35D0);
+							} while ((int) p < PROD_WORKER_END);
 							if (!*(int*) (found + 0x70)) {
 								*(int*) (found + 0x70) = 1;
 								i = d2_CurrentElementId;
@@ -395,47 +391,47 @@ int d2_RunMetalProduktionDialog(char* building)
 						}
 					}
 					for (j = 0; j < 4; j++) {
-						if (i == *(int*) (ADDR_779164 + k + j * 4 + 0x38)) {
-							if (*(int*) (ADDR_77918C + k) == j) {
+						if (i == *(int*) (PROD_ROW_INGREDIENT_IDS + k + j * 4 + 0x38)) {
+							if (*(int*) (PROD_ROW_FILTER_INDEX + k) == j) {
 								d2_ProduktionCategoryFilter = 0;
 							}
 							else {
-								d2_ProduktionCategoryFilter = *(int*) (ADDR_779164 + k + j * 4);
+								d2_ProduktionCategoryFilter = *(int*) (PROD_ROW_INGREDIENT_IDS + k + j * 4);
 							}
 						}
 					}
 					k += 0x58;
-					rows += 0x16;
+					action_product_row += 0x0e;
 				} while (--sel);
 			}
 		}
 		if (io_RightButtonReleased) {
-			any = 0;
-			p = (int*) ADDR_7E30E0;
+			has_selected_worker = 0;
+			p = (int*) PROD_WORKER_SELECTED;
 			while (1) {
-				if ((int) p >= ADDR_7E35E0) {
+				if ((int) p >= PROD_WORKER_SELECTED_END) {
 					break;
 				}
 				if (p[-4] == 0xffff) {
 					break;
 				}
 				if (*p) {
-					any = 1;
+					has_selected_worker = 1;
 				}
 				p += 10;
-				if (any) {
+				if (has_selected_worker) {
 					break;
 				}
 			}
-			if (any) {
-				p = (int*) ADDR_7E30D0;
+			if (has_selected_worker) {
+				p = (int*) PROD_WORKER_IDS;
 				do {
 					if (*p == 0xffff) {
 						break;
 					}
-					*(char*) (*p * 0x21c + ADDR_7F4E28) = 0;
+					*(char*) (*p * 0x21c + PROD_ENTITY_SELECTED_BASE) = 0;
 					p += 10;
-				} while ((int) p < ADDR_7E35D0);
+				} while ((int) p < PROD_WORKER_END);
 			}
 			else {
 				d2_DialogCloseRequested = 1;
@@ -444,9 +440,9 @@ int d2_RunMetalProduktionDialog(char* building)
 		}
 		gm_CollectTradeItemsByKind(building);
 		i = 0;
-		if (count < 0x10) {
-			p = (int*) ADDR_90D520;
-			acc = (int*) (ADDR_779160 + count * 0x58);
+		if (panel_count < 0x10) {
+			p = (int*) METAL_PRODUCT_IDS;
+			acc = (int*) (PROD_ROWS + panel_count * 0x58);
 			do {
 				if (i >= (int) gm_CollectedTradeItemCount) {
 					break;
@@ -478,19 +474,19 @@ int d2_RunMetalProduktionDialog(char* building)
 					}
 				}
 				if (found) {
-					sel = count;
+					sel = panel_count;
 					found = 1;
 					m = 0;
-					rows = (int*) ADDR_779160;
+					existing_panel = (int*) PROD_ROWS;
 					while (1) {
 						if (m >= sel) {
 							break;
 						}
-						if (*rows == *p) {
+						if (*existing_panel == *p) {
 							found = 0;
 						}
 						m++;
-						rows += 0x16;
+						existing_panel += 0x16;
 						if (!found) {
 							break;
 						}
@@ -498,20 +494,20 @@ int d2_RunMetalProduktionDialog(char* building)
 					if (!found) {
 						goto nextcand;
 					}
-					if ((int) acc < ADDR_7796E0) {
+					if ((int) acc < (PROD_ROW_LAST + 1)) {
 						*acc = *p;
-						count++;
+						panel_count++;
 						acc += 0x16;
 					}
 				}
 			nextcand:
 				p++;
 				i++;
-			} while ((int) acc < ADDR_7796E0);
+			} while ((int) acc < (PROD_ROW_LAST + 1));
 		}
-		if (count > 0) {
-			acc = (int*) ADDR_7791B0;
-			sel = count;
+		if (panel_count > 0) {
+			acc = (int*) PROD_ROW_STOCK;
+			sel = panel_count;
 			do {
 				*acc = 0x7fffffff;
 				for (j = 0; j < 4; j++) {
@@ -540,13 +536,13 @@ int d2_RunMetalProduktionDialog(char* building)
 				acc += 0x16;
 			} while (--sel);
 		}
-		itoa(count, buf, 10);
-		d2_SetLabelText(item, buf);
-		d2_RenderProduktionStockRows(h, 2, count, q, 2);
+		itoa(panel_count, count_text, 10);
+		d2_SetLabelText(count_label_id, count_text);
+		d2_RenderProduktionStockRows(form_id, 2, panel_count, q, 2);
 		d2_SyncWareProduktionSlotGrid(building, q);
-		d2_RefreshWorkshopInventoryGrids(h, 1, 0, building);
+		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, building);
 	} while (main_RunFrameLoop(FRAME_TOKEN, 0x677c7));
-	d2_DestroyForm(h);
+	d2_DestroyForm(form_id);
 	d2_RestoreHudAfterDialog();
 	return 0;
 }
