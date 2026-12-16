@@ -2,7 +2,7 @@
 extern unsigned char g_entity_base[];
 extern char str_1N3[5];
 
-int main_RunFrameLoop(void* handler, int screen_id);
+int main_RunFrameLoop(void* handler, int flags);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Screen arm body for the "Gesetze\Auswahl2" dialog (laws selection).
  *

@@ -194,7 +194,7 @@ extern void cm_SaveGameAndWait(int, char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005309d0 */
-int main_RunFrameLoop(int a0, unsigned int flags)
+int main_RunFrameLoop(int handler_fn, unsigned int flags)
 {
 	/* stub */
 	return 0;
@@ -203,7 +203,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 #else
 /* ADDRESS: GOLDTL 0x005373e0 */
 /* ADDRESS: GOLDDE 0x0051ed60 */
-int main_RunFrameLoop(int a0, unsigned int flags)
+int main_RunFrameLoop(int handler_fn, unsigned int flags)
 {
 	int result;
 	float t;
@@ -220,8 +220,8 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 	main_LoopFlags = flags;
 	main_PumpWindowMessages();
 	io_PopQueuedInputState();
-	if (a0 != 0) {
-		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != a0) {
+	if (handler_fn != 0) {
+		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != handler_fn) {
 			io_ClearInputState();
 		}
 		if (gm_LocalPlayerSlot != 0xffff) {
@@ -246,9 +246,9 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 	if (d2_DialogCloseRequested == 0 && (flags & 0x100) && !(flags & 0x100000)) {
 		d2_UpdateBuildingCameraAndUi(flags);
 	}
-	main_FrameLoopArg0 = a0;
-	if (a0 != 0) {
-		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) == a0) {
+	main_FrameLoopArg0 = handler_fn;
+	if (handler_fn != 0) {
+		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) == handler_fn) {
 			result = 1;
 		}
 		else if (d2_DialogCloseRequested != 0) {
@@ -257,7 +257,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 		else {
 			result = 1;
 			for (addr = (int) main_FrameHandlerStack; addr < (int) main_FrameHandlerStack + 0x400; addr += 8) {
-				if (*(int*) addr == a0) {
+				if (*(int*) addr == handler_fn) {
 					ReportClientMessage(str_MASTER_Function_already_registrated);
 					result = 0;
 					break;
@@ -265,7 +265,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 			}
 			if (result != 0) {
 				main_FrameLoopDepth++;
-				*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) = a0;
+				*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) = handler_fn;
 			}
 		}
 		if (d2_DialogCloseRequested != 0 && result != 0) {

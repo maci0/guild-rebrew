@@ -1,17 +1,17 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char gm_EntitySlotTable[];
 
+#include <string.h>
+extern char gm_EntitySlotTable[];
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
 struct sel {
-	char* who;           /* 0x00 */
+	char* who; /* 0x00 */
 	char pad4[0x0c];
-	int x10;             /* 0x10 */
-	int x14;             /* 0x14 */
+	int x10; /* 0x10 */
+	int x14; /* 0x14 */
 	char pad18[0x18];
-	int used;            /* 0x30 */
+	int used; /* 0x30 */
 	char pad34[4];
 };
 /* SIZE 0x38 */
@@ -19,19 +19,19 @@ struct sel {
 /* Item record passed to cm_SendCopyEntityData. */
 typedef struct Rec {
 	char pad0[4];
-	unsigned char kind;  /* 0x04 */
+	unsigned char kind; /* 0x04 */
 	char pad5[3];
-	int x8;              /* 0x08 */
-	int xc;              /* 0x0c */
+	int x8; /* 0x08 */
+	int xc; /* 0x0c */
 	char pad10[0x18];
-	int x28;             /* 0x28 */
-	int x2c;             /* 0x2c */
-	int x30;             /* 0x30 */
-	short x34;           /* 0x34 */
-	unsigned char x36;   /* 0x36 */
+	int x28;           /* 0x28 */
+	int x2c;           /* 0x2c */
+	int x30;           /* 0x30 */
+	short x34;         /* 0x34 */
+	unsigned char x36; /* 0x36 */
 	char pad37[0x25];
-	int x5c;             /* 0x5c */
-	int x60;             /* 0x60 */
+	int x5c; /* 0x5c */
+	int x60; /* 0x60 */
 	char pad64[0x94];
 } Rec;
 /* SIZE 0xf8 */
@@ -62,7 +62,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int d2_GetWindowListItem(int h, int a, int b);
 void cm_SendCopyEntityData(Rec* r);
-int main_RunFrameLoop(void* fn, int id);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
 #pragma optimize("y", off)
@@ -109,15 +109,21 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 		for (j = 0; j < 3; j++, p += 4) {
 			int out1;
 			int out2;
-			if (gm_GetStraftatEvidenceOffer(*(int*) p, (*(unsigned short*) (building + 0x27)) * 540 + (int) gm_EntitySlotTable,
-				&out1, &out2, &idx[j])) {
+			if (gm_GetStraftatEvidenceOffer(
+					*(int*) p,
+					(*(unsigned short*) (building + 0x27)) * 540 + (char*) gm_EntitySlotTable,
+					&out1,
+					&out2,
+					&idx[j]
+				)) {
 				if (seen[j] != *(int*) p) {
 					changed = 1;
 				}
 				sel[j].who = ((out2 & 0xffff) * 540 + gm_EntitySlotTable);
 				seen[j] = *(int*) p;
 				vals[j] = out1;
-			} else if (seen[j] != -1) {
+			}
+			else if (seen[j] != -1) {
 				changed = 1;
 				sel[j].who = 0;
 				seen[j] = -1;
@@ -138,7 +144,8 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 				d2_DrawPersonCard(sel[j].x10, sel[j].x14, d2_CurrentWindowId, 0x54, &sel[j], 1);
 				if (seen[j] == -1) {
 					io_FormatTextBuffer(buf, 0x18a6);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(buf, 0x18a5, *(idx + j) * 5 + 0x13fd, vals[j]);
 				}
 				d2_ShowWrappedText(buf, x, line, 0xf0, 0x54);
@@ -156,7 +163,8 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 			io_AppendText(str_dollar_C);
 			if (found) {
 				io_AppendText((char*) (0x18a8));
-			} else if (*(int*) (entry + 0x28) < gm_GameTime) {
+			}
+			else if (*(int*) (entry + 0x28) < gm_GameTime) {
 				rc = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x18a7)));
 				y = rc;
 			}
@@ -194,7 +202,8 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 			rec.x60 = *(int*) (context + 2);
 			cm_SendCopyEntityData(&rec);
 			d2_DialogCloseRequested = 1;
-		} else if (io_RightButtonReleased != 0) {
+		}
+		else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(d2_RunDunkleEckeOwnerDialog, 0x677c7) != 0);

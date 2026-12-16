@@ -1,36 +1,37 @@
-#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdio.h>
 extern char str_AUFTRAEGE_ALLGEMEIN[20];
 extern char str_AUFTRAEGE_ERFOLG_HS_2d[26];
 extern char str_special_mission[16];
 extern volatile int gm_GameTicks;
 
-extern void *d2_LoadForm(int a, int b, const char *name);
-extern void d2_CenterDialogWindows(void *obj);
-extern void d2_SetForm(void *obj, int a);
+extern void* d2_LoadForm(int a, int b, const char* name);
+extern void d2_CenterDialogWindows(void* obj);
+extern void d2_SetForm(void* obj, int a);
 int io_AppendText(char*, ...);
-extern int d2_GetWindowListItem(void *obj, int a, int b);
-extern void *d3snd_PlaySoundEffect(int a, int b, const char *name, int c);
-extern int sb_CheckVoicePlaying(void *node);
-extern void sb_StopVoice(void *node, int a);
-extern void main_RunFrameLoop(int a, int b);
-extern void d2_DestroyForm(void *obj);
+extern int d2_GetWindowListItem(void* obj, int a, int b);
+extern void* d3snd_PlaySoundEffect(int a, int b, const char* name, int c);
+extern int sb_CheckVoicePlaying(void* node);
+extern void sb_StopVoice(void* node, int a);
+extern void main_RunFrameLoop(int handler_fn, int flags);
+extern void d2_DestroyForm(void* obj);
 
 /* ADDRESS: GOLDTL 0x004b5630 */
 /* ADDRESS: GOLDDE 0x004a38c0 */
 void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 {
 	char buf[256];
-	void *obj;
+	void* obj;
 	int tab;
-	void *node;
+	void* node;
 	unsigned i;
 	unsigned tickStart;
 
 	d3snd_StopTrackedVoices();
-	obj = d2_LoadForm(0, 0, (const char *) str_special_mission);
+	obj = d2_LoadForm(0, 0, (const char*) str_special_mission);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9b));
@@ -38,7 +39,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	io_AppendText((char*) ((int) str_dollar_C));
 	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
 	if (sbs_IsReady()) {
-		node = d3snd_PlaySoundEffect(-8, 0, (const char *) str_AUFTRAEGE_ALLGEMEIN, 0);
+		node = d3snd_PlaySoundEffect(-8, 0, (const char*) str_AUFTRAEGE_ALLGEMEIN, 0);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
@@ -50,7 +51,8 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 				}
 			} while (sb_CheckVoicePlaying(node));
 		}
-	} else {
+	}
+	else {
 		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
@@ -65,7 +67,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9c));
 	if (sbs_IsReady()) {
-		node = d3snd_PlaySoundEffect(-8, 0, (const char *) str_AUFTRAEGE_ALLGEMEIN, 1);
+		node = d3snd_PlaySoundEffect(-8, 0, (const char*) str_AUFTRAEGE_ALLGEMEIN, 1);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
@@ -77,7 +79,8 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 				}
 			} while (sb_CheckVoicePlaying(node));
 		}
-	} else {
+	}
+	else {
 		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
@@ -92,7 +95,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9d));
 	if (sbs_IsReady()) {
-		node = d3snd_PlaySoundEffect(-8, 0, (const char *) str_AUFTRAEGE_ALLGEMEIN, 2);
+		node = d3snd_PlaySoundEffect(-8, 0, (const char*) str_AUFTRAEGE_ALLGEMEIN, 2);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
@@ -104,7 +107,8 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 				}
 			} while (sb_CheckVoicePlaying(node));
 		}
-	} else {
+	}
+	else {
 		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
@@ -119,9 +123,9 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) ((int) str_dollar_C));
 	io_AppendText((char*) (0x1b9e));
-	io_AppendText((char*) (*(int *) (mission + 8) + 2));
+	io_AppendText((char*) (*(int*) (mission + 8) + 2));
 	if (sbs_IsReady()) {
-		sprintf(buf, (const char *) str_AUFTRAEGE_ERFOLG_HS_2d, *(unsigned *) (mission + 0x10));
+		sprintf(buf, (const char*) str_AUFTRAEGE_ERFOLG_HS_2d, *(unsigned*) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 		if (sb_CheckVoicePlaying(node)) {
 			while (main_RunFrameLoop(0, loopFlags | 0x80), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
@@ -134,7 +138,8 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 				sb_StopVoice(node, 1);
 			}
 		}
-	} else {
+	}
+	else {
 		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {

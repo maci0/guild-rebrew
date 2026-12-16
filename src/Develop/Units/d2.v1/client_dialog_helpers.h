@@ -120,7 +120,7 @@ void d2_SetForm(int dlg, int stage);
 int d2_GetWindowListItem(int dlg, int a, int b);
 void d2_CreateGuiWindow(int a, int b, int c, int d, int e);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* fn, int message);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int handle);
 /* inferred: two-argument form from d2_RunKreditFreigabeDialog */
 int d2_GetControlValue(int handle, int player);
@@ -138,12 +138,10 @@ int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amoun
 void io_FormatTextBuffer(char* out, int id, ...);
 
 /* inferred: seven stack arguments counted at row 0x00549c50 */
-void he_MessageBoxQuickjump(int handle, int arg, char* text, int a, int b,
-    int c, int d);
+void he_MessageBoxQuickjump(int handle, int arg, char* text, int a, int b, int c, int d);
 
 /* Dialog line with two text slots. */
-int he_PostEntityMessage(int id, int arg, char* text1, int flags, int value,
-    char* text2);
+int he_PostEntityMessage(int id, int arg, char* text1, int flags, int value, char* text2);
 
 /* Entity float value. */
 float gm_GetSeasonPrice(int id, unsigned char kind);
@@ -152,12 +150,9 @@ float gm_GetSeasonPrice(int id, unsigned char kind);
  * action code; ai_StartKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
  * ai_PrepareBuildSite checks whether the unit can start the action. Types and
  * argument shapes come from their own definitions; see conflicts above. */
-int ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1,
-    Cmd* out2);
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
-    char* out2);
-int ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd,
-    Cmd* out, int want);
+int ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
+int ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
 
 /* Entity season/kind value. The entity is a short* record and the second
  * argument is the active player byte. */

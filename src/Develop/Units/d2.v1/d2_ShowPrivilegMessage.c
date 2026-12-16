@@ -9,7 +9,7 @@ int d2_LoadForm(int a, int b, char* s);
 void d2_CenterDialogWindows(int h);
 void d2_SetForm(int h, int b);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* fn, int y);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
 /* ADDRESS: GOLDDE 0x004e63d0 */
@@ -19,9 +19,11 @@ void d2_ShowPrivilegMessage(char* x, int mode, int y)
 
 	if (mode == 0) {
 		h = d2_LoadForm(0, 0, str_privillegien_prv_small);
-	} else if (mode == 1) {
+	}
+	else if (mode == 1) {
 		h = d2_LoadForm(0, 0, str_privillegien_prv_big);
-	} else {
+	}
+	else {
 		h = d2_LoadForm(0, 0, str_privillegien_prv_very_big);
 	}
 	d2_CenterDialogWindows(h);

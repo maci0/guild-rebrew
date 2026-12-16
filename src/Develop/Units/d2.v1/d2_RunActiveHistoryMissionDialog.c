@@ -1,12 +1,12 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_MissionJobs[9];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern signed char gm_SelectedMissionIndex;
 extern int d2_HistoryMissionVoiceBank;
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char gm_EntitySlotTable[];
 
 int gm_LookupMissionSpec(int a);
@@ -19,7 +19,7 @@ int d2_GetWindowListItem(int a, int b, int c);
 int gm_AllocRandomMissionJob(int a, int b, int c);
 int cm_RequestSysMessage(int a, void* b);
 void cm_StepCommandQueue(void);
-int main_RunFrameLoop(void* a, int b);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int a);
 void sb_ReleaseSampleBank(int a);
 

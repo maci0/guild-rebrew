@@ -15,7 +15,7 @@ int d2_GetWindowListItem(int a, int b, int c);
 int gm_AmountToUnits(int a, unsigned char b);
 int gm_ConvertUnitsToAmount(int a, unsigned char index);
 void d2_SetOverlayAnimation(int a, int b);
-int main_RunFrameLoop(void* a, int b);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_GetControlValue(int a);
 int gm_QueryEntitySum(int a, unsigned char b);
 int gm_AccumulateTyped2(int a);

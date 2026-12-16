@@ -1,14 +1,14 @@
-#include "Develop/DieGildeAddOn/game/game_player.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
 
 int d2_LoadForm(int a, int b, char* name);
 void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* p, int a);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int gm_CountChildren(char* e, int* out_count);
 int d2_ShowModalMessageBox(char* text, int flags);
 int d2_DestroyForm(int k);

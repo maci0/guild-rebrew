@@ -1,9 +1,10 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 struct D2_DEATH_PACT_MSG {
@@ -29,7 +30,7 @@ void d2_SetForm(int a1, int a2);
 void d2_InitWindowBounds(int a1);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int a1, int a2, int a3);
-int main_RunFrameLoop(void* a1, int a2);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void cm_SendCopyEntityData(struct D2_DEATH_PACT_MSG* m);
 void d2_DestroyForm(int a1);
 int d3_EndCameraAndUiMode(void);
@@ -70,7 +71,8 @@ int d2_RunDeathPactDialog(char* gebaeude)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = one;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			sel = d2_CurrentElementId;
 			if (sel == id1) {
 				char* p;
@@ -89,7 +91,8 @@ int d2_RunDeathPactDialog(char* gebaeude)
 				} while ((int) p < ((int) g_entity_base + 0x188));
 				if (h == 0) {
 					d2_ShowModalMessageBox(*(int*) ADDR_14B556C, 0);
-				} else {
+				}
+				else {
 					memset(&m, 0, sizeof(m));
 					m.b4 = 0x8a;
 					m.b36 = 1;
@@ -101,7 +104,8 @@ int d2_RunDeathPactDialog(char* gebaeude)
 					cm_SendCopyEntityData(&m);
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (sel == id2) {
+			}
+			else if (sel == id2) {
 				d2_DialogCloseRequested = one;
 			}
 		}

@@ -80,7 +80,7 @@ void d2_SetElementEnabled(int button, int state);
 int d2_ClearWindowChildren(int win, int keep);
 void d2_InitWindowBounds(int win);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* fn, int msg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_CheckActionBlocker(char* house, int mode);
 void gm_ModifyHealth(int id, int amount);
 int d2_BuildPersonStatusDesc(SERMON_TARGET_SEL* sel);

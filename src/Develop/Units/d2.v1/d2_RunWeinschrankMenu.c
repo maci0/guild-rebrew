@@ -7,7 +7,7 @@
 
 extern char g_14abc4c[];
 extern char sv_ClickedObjekt[];
-int main_RunFrameLoop(int a, int b);
+int main_RunFrameLoop(int handler_fn, int flags);
 int RegisterStatusText(char* s, int a, int b);
 
 /* ADDRESS: GOLD 0x0059ae50 */

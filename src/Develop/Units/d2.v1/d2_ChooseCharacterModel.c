@@ -18,7 +18,7 @@ void d3_TransformPoint(void* dev, void* pos, void* out);
 int d2_CreateElement(int x, int y, int a3);
 void d2_DestroyElement(int kind);
 int gm_FindHeadIconIndex(char* name);
-int main_RunFrameLoop(int task, int time);
+int main_RunFrameLoop(int handler_fn, int flags);
 
 #if defined(REBREW_GOLD)
 int d2_CreateElementAt(short, short, int);

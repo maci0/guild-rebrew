@@ -1,6 +1,6 @@
 int d2_CreateWindow(int x, int y, int w, int h, int a5);
 void d2_SetElementFont(int i, int v);
-int main_RunFrameLoop(void* fn, int line);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int io_AppendText(char*, ...);
 float eval_ObjektPreis2Credits(int id, int pct);
 int d2_UpdateWindowDrag(void* win);
@@ -11,8 +11,7 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-typedef struct
-{
+typedef struct {
 	unsigned short f00;
 	char pad02[2];
 	int f04;

@@ -17,7 +17,7 @@ int d2_GetWindowListItem(int dlg, int a, int b);
 void d2_CreateGuiWindow(int a, int b, int c, int d);
 void io_FormatTextBuffer(char* out, int id, ...);
 int d2_ShowModalMessageBox(char* buf, int a);
-int main_RunFrameLoop(void* fn, int msg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_DestroyForm(int dlg);
 int d2_GetControlValue(int h);
 int d2_CheckActionBlocker(void* tbl, int player);

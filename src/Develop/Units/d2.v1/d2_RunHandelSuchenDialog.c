@@ -80,7 +80,7 @@ void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void fcn_0058d800(int a0, int a1);
 void fcn_0058dde0(int a0, int a1, int a2, int a3);
-int main_RunFrameLoop(int a0, unsigned int flags);
+int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 void fcn_004c2d20(void);
 void sv_ClearObjectSelection(void);

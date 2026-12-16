@@ -1,8 +1,8 @@
 #if defined(REBREW_GOLD)
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/crime_description.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern char str_privillegien_Beweise_Details[];
@@ -28,7 +28,7 @@ int gm_CheckPrivilege(int index, char* a2, int a3);
 int d2_GetWindowListItem(int group, int item, int index);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 int gs_StartCourtTrial(char* ent, char* other, int count, int flag);
-int main_RunFrameLoop(void* a0, unsigned int flags);
+int main_RunFrameLoop(void* handler_fn, unsigned int flags);
 void d2_FreeWindowSlot(int index);
 
 #if defined(REBREW_GOLD)

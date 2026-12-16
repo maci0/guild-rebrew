@@ -12,7 +12,7 @@ void* ahm_GetWorkshopOwner(struct BUILDING_RECORD* building);
 int gm_CheckEntityStock(void* tbl, int a2, char a3);
 int d2_ShowModalMessageBox(void* buf, int a2);
 void io_FormatTextBuffer(void* buf, int id, ...);
-int main_RunFrameLoop(int a1, int a2);
+int main_RunFrameLoop(int handler_fn, int flags);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 #if defined(REBREW_GOLD)

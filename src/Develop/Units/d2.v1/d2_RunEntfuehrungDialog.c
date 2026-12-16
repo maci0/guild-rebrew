@@ -31,7 +31,7 @@ void d2_SetOverlayAnimation(int a1, int a2);
 void d2_SetForm(int a1, int a2);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int a1, int a2, int a3);
-int main_RunFrameLoop(void* a1, int a2);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int a1);
 void io_FormatTextBuffer(char* buf, int id, ...);
 int d2_ShowModalMessageBox(void* a1, int a2);

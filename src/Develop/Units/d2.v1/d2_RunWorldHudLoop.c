@@ -40,7 +40,7 @@ BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void d3_SnapCameraToEntity(int a0);
 void gm_AdvanceGameClock(void);
 void tb_SetCallbackPaused(int a1, int a2);
-int main_RunFrameLoop(int a1, int a2);
+int main_RunFrameLoop(int handler_fn, int flags);
 void lc_PlayerInJail(void);
 void d3_UpdateCameraController(void);
 EVT_SCRIPT_RECORD* evt_FindScriptById(int a1);

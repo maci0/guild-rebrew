@@ -48,7 +48,7 @@ int cm_SendChainRecordLookup(
 	int action_serial
 );
 int cm_GetCommandStatus(int a);
-int main_RunFrameLoop(void* fn, int msg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int cm_GetCommandResult(int a);
 float eval_ObjektPreis2Credits(int, int);
 

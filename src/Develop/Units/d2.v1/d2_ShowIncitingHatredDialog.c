@@ -44,7 +44,7 @@ int io_AppendText(char*, ...);
 int d2_CheckActionBlocker(char* e, int a);
 int gm_CheckEntityStock(void* e, int a, char b);
 void d2_ShowModalMessageBox(char* text, int a);
-int main_RunFrameLoop(void* fn, int a);
+int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLDTL 0x005d78e0 */
 /* ADDRESS: GOLDDE 0x005b9140 */

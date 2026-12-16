@@ -62,7 +62,7 @@ void d2_SetForm(int h, int stage);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int h, int a, int b);
 void cm_SendCopyEntityData(void* p);
-int main_RunFrameLoop(void* fn, int msg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 void sv_ClearObjectSelection(void);
 

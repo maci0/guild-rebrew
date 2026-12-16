@@ -24,7 +24,7 @@ void cm_StepCommandQueue(void);
 void io_FormatTextBuffer(char* out, int id, ...);
 int d2_ShowModalMessageBox(char* text, int a);
 int d2_DestroyForm(int dlg);
-int main_RunFrameLoop(void* fn, int msg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_CheckActionBlocker(int a, int b);
 
 #if defined(REBREW_GOLD)

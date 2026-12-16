@@ -1,12 +1,12 @@
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern float flt_0_05;
 extern char str_misc_perga_rolle[];
 extern char str_sabotage[];
-#include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#include <string.h>
 
 int gm_CalcPersonWealth(unsigned short id);
 int gm_CalculateGebaeudeValue(void* obj, int n);
@@ -26,7 +26,7 @@ void d2_SetForm(int dlg, int flag);
 void d2_SetOverlayAnimation(int a, int b);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int dlg, int a, int b);
-int main_RunFrameLoop(void* fn, int key);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void cm_SendLogAction(char* s);
 void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
@@ -55,12 +55,22 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	memset(slots, 0, sizeof(slots));
 	idx = *(unsigned short*) ((int) &gm_LocalPlayerSlot);
 	slots[0] = 1;
-	value = ((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *&flt_0_02
-		+ (float) gm_CalculateGebaeudeValue(record, 100) * *&flt_0_05);
-	if (gm_CheckPrivilege(0x1b, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c), slots) & 2) {
+	value =
+		((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *&flt_0_02 +
+		 (float) gm_CalculateGebaeudeValue(record, 100) * *&flt_0_05);
+	if (gm_CheckPrivilege(
+			0x1b,
+			(void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),
+			slots
+		) &
+		2) {
 		value = value / 2;
 	}
-	if (gm_CheckEntityStock((void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c), value, gm_ActiveTownIndex) == 0) {
+	if (gm_CheckEntityStock(
+			(void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c),
+			value,
+			gm_ActiveTownIndex
+		) == 0) {
 		return 0;
 	}
 	entity = he_StartHandlungSearch(2, 2, *(unsigned short*) ((int) &gm_LocalPlayerSlot), 0, 0x19);
@@ -72,12 +82,18 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		}
 		entity = he_fn_Handlung();
 	}
-	if (he_HasNoActiveEvent04b(obj, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)) == 0) {
+	if (he_HasNoActiveEvent04b(
+			obj,
+			(void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)
+		) == 0) {
 		io_FormatTextBuffer(text, 0x1703, *(unsigned short*) (record + 0x27), record);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	if (he_HasNoActiveAction0x2e(obj, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)) == 0) {
+	if (he_HasNoActiveAction0x2e(
+			obj,
+			(void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)
+		) == 0) {
 		io_FormatTextBuffer(text, 0x1704, *obj);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
@@ -87,7 +103,10 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		d2_ShowModalMessageBox(ev, 0);
 		return 0;
 	}
-	if (he_HasNoActiveAction0x88(obj, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)) == 0) {
+	if (he_HasNoActiveAction0x88(
+			obj,
+			(void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)
+		) == 0) {
 		io_FormatTextBuffer(text, 0x409f, *obj);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
@@ -97,9 +116,11 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	d2_SetForm(dlg, 1);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
-	evid = d2_GetWindowListItem(dlg, 1,
-		io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27),
-			*record * 0xe + 0x48e));
+	evid = d2_GetWindowListItem(
+		dlg,
+		1,
+		io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27), *record * 0xe + 0x48e)
+	);
 	/* The native 0x1705 text and later packet share ev. */
 	memset(ids, 0xff, 6 * sizeof(unsigned int));
 	ids[0] = dlg;
@@ -123,8 +144,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 			cm_SendLogAction((char*) &str_sabotage);
 			cm_SendCopyEntityData(ev);
 			cm_SendTraceEnd((char*) &str_sabotage);
-			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25),
-				*record * 0xe + 0x48e);
+			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25), *record * 0xe + 0x48e);
 			d2_ShowModalMessageBox(text2, 0);
 			d2_DialogCloseRequested = 1;
 			count = 1;

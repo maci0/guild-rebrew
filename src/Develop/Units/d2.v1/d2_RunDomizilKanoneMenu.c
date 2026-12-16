@@ -6,7 +6,7 @@ extern char* g_14b5494;
 extern char* sv_ClickedObjekt;
 
 char* RegisterStatusText(char* name, char* path, int arg);
-int main_RunFrameLoop(void* p, int mask);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_RunDomizilKabinettDialog(int unused, char* p);
 void d2_RunKanoneUI(int h);
 void d2_RunDomizilKanoneMenu(int dlg, char* msg);
@@ -32,7 +32,8 @@ void d2_RunDomizilKanoneMenu(int dlg, char* msg)
 		if (sv_ClickedObjekt != 0) {
 			if (*(int*) (msg + 0x1c) != 0) {
 				d2_RunDomizilKabinettDialog(dlg, msg);
-			} else if (sv_ClickedObjekt == control) {
+			}
+			else if (sv_ClickedObjekt == control) {
 				d2_RunKanoneUI(dlg);
 			}
 		}

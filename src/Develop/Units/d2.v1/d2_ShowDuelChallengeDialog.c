@@ -46,7 +46,7 @@ int cm_SendCopyEntityData(char* packet);
 int cm_GetCommandStatus(int i);
 void cm_StepCommandQueue(void);
 void cm_RequestModifyHealth(int entityId, int delta);
-int main_RunFrameLoop(void* a0, unsigned int flags);
+int main_RunFrameLoop(void* handler_fn, unsigned int flags);
 void d2_FreeWindowSlot(int index);
 /* ADDRESS: GOLD 0x005c9ae0 */
 int d2_ShowDuelChallengeDialog(unsigned char* e)

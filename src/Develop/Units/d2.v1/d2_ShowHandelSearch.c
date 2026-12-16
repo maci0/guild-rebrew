@@ -28,7 +28,7 @@ void d2_SetControlText(int handle, char* name);
 void d2_SetElementEnabled(int handle, int flag);
 void d2_SyncWareProduktionSlotGrid(void* obj, int packet);
 void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, void* building);
-int main_RunFrameLoop(void* fn, int key);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void sv_ClearObjectSelection(void);
 void d2_DestroyForm(int dlg);
 int cm_SendCopyEntityData(char* msg);

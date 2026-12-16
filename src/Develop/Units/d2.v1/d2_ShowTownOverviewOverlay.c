@@ -11,7 +11,7 @@ int d2_LockSurface(char* s);
 void d3_UnlockSurfaceHandle(void* s);
 void d2_BlitSurfaceToSurface(int x, int y, int width, int height, void* src, int sx, int sy, void* dst);
 void* d2_CreateOverlaySprite(int x, int y, int w, int h, char* textureName, int duration, int flags);
-int main_RunFrameLoop(void* cb, int mode);
+int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLD 0x00524050 */
 void d2_ShowTownOverviewOverlay(void)
@@ -31,5 +31,14 @@ void d2_ShowTownOverviewOverlay(void)
 	main_RunFrameLoop(0, 0x1c6);
 	d2_FreeOverlaySprite(sprite);
 	d2_CenterWindowAxes(*(int*) 0x623848, 1);
-	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, *(void**) 0x6ed92c, 0, 0, *(void**) &d2_ScreenSurface);
+	d2_BlitSurfaceToSurface(
+		0,
+		0,
+		d2_ViewportWidth,
+		d2_ScreenHeight,
+		*(void**) 0x6ed92c,
+		0,
+		0,
+		*(void**) &d2_ScreenSurface
+	);
 }

@@ -33,7 +33,7 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win);
 char* _itoa(int value, char* str, int radix);
 void d2_SetControlTextByIndex(int index, char* text);
 void d2_AssignElementFont(int id, int value);
-int main_RunFrameLoop(int a0, unsigned int flags);
+int main_RunFrameLoop(int handler_fn, unsigned int flags);
 int sprintf(char* buffer, const char* format, ...);
 int d2_GetControlValue(int slot);
 void d2_FreeWindowSlot(int index);

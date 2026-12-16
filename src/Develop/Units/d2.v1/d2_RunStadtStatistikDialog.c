@@ -8,8 +8,8 @@ typedef struct Gfx {
 /* Draw entity: 0x2f4 bytes in the g_1015ea0 table. */
 typedef struct Ent {
 	char pad0[0x58];
-	int x58;             /* 0x058 */
-	int x5c;             /* 0x05c */
+	int x58; /* 0x058 */
+	int x5c; /* 0x05c */
 	char pad60[0x294];
 } Ent;
 /* SIZE 0x2f4 */
@@ -38,7 +38,7 @@ int d2_CreateGuiWindow(int id, int mask);
 void d2_DrawLine(int x1, int y1, int x2, int y2, int r, int g, int b);
 void io_FormatTextBuffer(char* buf, int id, ...);
 int d2_GetControlValue(int id);
-int main_RunFrameLoop(void* fn, int id);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(char* dlg);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern double dbl_1_0_alt;
@@ -62,7 +62,7 @@ extern double dbl_2_5;
 #define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (((D2_CONTROL_TL*) d2_Controls)[n].value_05c)
 #define STATS_VALUE_058 (((D2_CONTROL_TL*) d2_Controls)[n].value_058)
-#define STATS_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
+#define STATS_WINDOW_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[3]
 #endif
 /* ADDRESS: GOLDTL 0x005d42e0 */

@@ -1,14 +1,14 @@
-#include "d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "d2_gui.h"
 typedef unsigned short u16;
-typedef unsigned int   u32;
+typedef unsigned int u32;
 void* d2_LoadForm(int a, int b, char* c);
 void d2_CenterDialogWindows(int a);
 void d2_SetForm(int a, int b);
 int io_AppendText(char*, ...);
 void d2_SetOverlayAnimation(int a, int b);
-int main_RunFrameLoop(void* a, int b);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_CloseWindow(int w);
 int d2_DestroyElement(int id);
 int d2_AddElementToWindow(int a, int b, int c, int d);

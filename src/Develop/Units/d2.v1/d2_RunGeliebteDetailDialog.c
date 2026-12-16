@@ -35,7 +35,7 @@ int cm_SendSetHE(int mode, int arg);
 void gm_ModifyHealth(int handle, int value);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int cm_GetCommandStatus(int handle);
-int main_RunFrameLoop(int func, int id);
+int main_RunFrameLoop(int handler_fn, int flags);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"

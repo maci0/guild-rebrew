@@ -1,11 +1,11 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_14ad1b0[];
 extern char d2_SelectedEntityUiFlags[];
 extern char d2_MeisterbriefTextId[];
 extern char sv_ClickedObjekt[];
-int main_RunFrameLoop(void* p, int n);
+int main_RunFrameLoop(void* handler_fn, int flags);
 char* RegisterStatusText(char* name, int id, int len);
 void d2_OpenMeisterbriefDialog(char* obj);
 void d2_ShowMoneyExchangeDialog(char* obj);
@@ -38,7 +38,8 @@ void d2_RunBankContactMenu(char* subject)
 			if (obj == s3) {
 				d2_OpenMeisterbriefDialog(subject);
 				obj = *(char**) &sv_ClickedObjekt;
-			} else if (obj == s4) {
+			}
+			else if (obj == s4) {
 				d2_SelectWealthOverviewTarget(subject);
 				obj = *(char**) &sv_ClickedObjekt;
 			}
@@ -46,13 +47,16 @@ void d2_RunBankContactMenu(char* subject)
 				if (*(unsigned short*) (subject + 0x27) == gm_LocalPlayerSlot) {
 					if (obj == s1) {
 						d2_RunGeldleiheWechselDialog(subject);
-					} else if (obj == s2) {
+					}
+					else if (obj == s2) {
 						d2_RunKreditGeberDialog(subject);
 					}
-				} else {
+				}
+				else {
 					if (obj == s1) {
 						d2_ShowMoneyExchangeDialog(subject);
-					} else if (obj == s2) {
+					}
+					else if (obj == s2) {
 						d2_ShowLoanDialog(subject);
 					}
 				}

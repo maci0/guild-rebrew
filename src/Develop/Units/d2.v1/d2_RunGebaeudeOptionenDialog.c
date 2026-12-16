@@ -109,7 +109,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 void d2_RunSellGebaeudeDialog(char* a);
 void d2_ShowTechTreeEffects(int a);
 void d2_RunFireExtinguishDialog(char* a);
-int main_RunFrameLoop(void* fn, int message);
+int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLDTL 0x005c3f10 */
 /* ADDRESS: GOLD 0x005b8640 */

@@ -11,7 +11,7 @@ void d2_CenterDialogWindows(int h);
 void d2_SetOverlayAnimation(int a, int b);
 void d2_SetForm(int h, int b);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* fn, int y);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
 /* ADDRESS: GOLDDE 0x004e8000 */
@@ -25,7 +25,7 @@ void d2_ShowTaxStatistics(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
 	for (i = 0; i < 0x11; i++) {
-		io_AppendText(str_Runde_i_T_N, (*(int*)&gm_GameTime) + i - 0x10, ((int*)gm_RoundTaxStatHistory)[i]);
+		io_AppendText(str_Runde_i_T_N, (*(int*) &gm_GameTime) + i - 0x10, ((int*) gm_RoundTaxStatHistory)[i]);
 	}
 	do {
 		if (io_RightButtonReleased) {

@@ -44,7 +44,7 @@ void cm_RequestTransferCurrencyNoKill(
 	int slot_kind,
 	unsigned int amount
 );
-int main_RunFrameLoop(void* fn, int id);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int handle);
 
 #if defined(REBREW_GOLD)

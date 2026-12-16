@@ -1,15 +1,25 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char str_BAUEN_STADT_BAUEN[18];
-typedef struct { unsigned char kind, unknown01[0x24c]; } D2_STADT_BAUEN_PROTO;
 typedef struct {
-    char unknown00[4]; unsigned char kind; char unknown05[3];
-    int actor, target; char unknown10[0x18]; pos14_7f4c00 pos;
-    unsigned char mode; char unknown37[0x21];
-    int owner, category, cost; char unknown64[0x1c];
-    float location[3]; char unknown8c[4]; float rotation[3];
-    char name[0x3f], unknowndb[0x1d];
+	unsigned char kind, unknown01[0x24c];
+} D2_STADT_BAUEN_PROTO;
+typedef struct {
+	char unknown00[4];
+	unsigned char kind;
+	char unknown05[3];
+	int actor, target;
+	char unknown10[0x18];
+	pos14_7f4c00 pos;
+	unsigned char mode;
+	char unknown37[0x21];
+	int owner, category, cost;
+	char unknown64[0x1c];
+	float location[3];
+	char unknown8c[4];
+	float rotation[3];
+	char name[0x3f], unknowndb[0x1d];
 } D2_STADT_BAUEN_MSG;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -31,7 +41,6 @@ extern char* d2_Controls;
 extern int str_empty;
 extern int d2_CurrentElementId;
 
-
 int gm_GetGuildHall(int a);
 int gm_QueryEntities(int, int, ...);
 void d2_CenterDialogWindows(int dlg);
@@ -47,7 +56,6 @@ void d3_ComputeObjectYawToTarget(void* a, int b);
 void cm_SendCopyEntityData(void* a);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 void d2_ScrollWindow(int a, int b, int c);
-int main_RunFrameLoop(int a, int b);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00599b00 */
 void d2_RunStadtBauenDialog(void)
@@ -82,7 +90,7 @@ void d2_RunStadtBauenDialog(void)
 	raw = gm_GetGuildHall(1);
 	raw = *(int*) (raw + 0x5d);
 	query = gm_QueryEntities(raw, 2, 6, 0, 0x115);
-	dlg = d2_LoadForm(0, 0, str_BAUEN_STADT_BAUEN);
+	dlg = (int) d2_LoadForm(0, 0, str_BAUEN_STADT_BAUEN);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	i = d2_CurrentWindowId * 3;
@@ -122,7 +130,7 @@ void d2_RunStadtBauenDialog(void)
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
 		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, (int) &str_empty, d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
-		d2_SetLabelText(ent, key);
+		d2_SetLabelText(ent, (int) key);
 		ofs += 0x60;
 		((D2_CONTROL_TL*) (d2_Controls))[ent].width = 0x8c;
 		((D2_CONTROL_TL*) (d2_Controls))[ent].value_06c = 1;
@@ -187,7 +195,7 @@ void d2_RunStadtBauenDialog(void)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int) d2_RunStadtBauenDialog, 0x657c7) == 0) {
+		if (main_RunFrameLoop((void*) d2_RunStadtBauenDialog, 0x657c7) == 0) {
 			if (dlg != -1) {
 				d2_DestroyForm(dlg);
 			}

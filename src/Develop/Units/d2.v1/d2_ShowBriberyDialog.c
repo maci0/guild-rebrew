@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLDDE)
 #define BRIBERY_VA(tl, de) (de)
 #else
@@ -9,11 +9,11 @@
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int g_14abaac;
-int he_HasNoActiveAction0x62(char* obj); OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
+int he_HasNoActiveAction0x62(char* obj);
+OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
@@ -27,7 +27,7 @@ void d2_SetForm(int dlg, int flag);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int dlg, int a, int b);
 void cm_SendCopyEntityData(int a1);
-int main_RunFrameLoop(int a, int b);
+int main_RunFrameLoop(int handler_fn, int flags);
 void d2_DestroyForm(int dlg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0059d6b0 */
@@ -60,7 +60,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 		return;
 	}
 	count = 0;
-	profile = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*)obj];
+	profile = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) obj];
 	entity = (int) d2_VisitedBuilding;
 	if (d2_VisitedBuilding != 0 || (entity = (int) d2_InteriorBuilding) != 0) {
 		other = (int) gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xca);
@@ -90,7 +90,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 		d2_ShowModalMessageBox(msg2, 0);
 		return;
 	}
-	choice = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(obj + 0x27)];
+	choice = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)];
 	option = d2_LoadForm(0, 0, "misc\\Bestechung");
 	d2_CenterDialogWindows(option);
 	d2_SetOverlayAnimation(0, 0);
@@ -114,7 +114,8 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 				*(int*) (packet + 0x58) = *(int*) (obj + 1);
 				*(int*) (packet + 0x5c) = *(int*) (d2_InteriorBuilding + 1);
 				i = 0;
-				for (entity = BRIBERY_VA(0x7f4ca4, 0x79cd44); entity < BRIBERY_VA(0x85a0a4, 0x802144) && i < 8; entity += 0x21c) {
+				for (entity = BRIBERY_VA(0x7f4ca4, 0x79cd44); entity < BRIBERY_VA(0x85a0a4, 0x802144) && i < 8;
+					 entity += 0x21c) {
 					if (*(char*) (entity + 0x184) != 0) {
 						((unsigned int*) (packet + 0x38))[i] = *(unsigned int*) entity;
 						i++;

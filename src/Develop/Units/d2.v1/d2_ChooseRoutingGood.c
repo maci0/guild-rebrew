@@ -15,7 +15,7 @@ int d2_GetFormWindow(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_DestroyForm(int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
-int main_RunFrameLoop(void* fn, int arg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_RadioGroupItems[1];
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4ac7a0: paired native operands (D18) */

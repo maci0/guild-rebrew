@@ -34,7 +34,7 @@ void d3_BlendSceneLightingPreset(int a, int b, float f, int c);
 int evt_StartGfxScript(char* s, void* p);
 int cut_WaitForTimeoutOrInput(int a, int b, int c);
 void d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);
-void main_RunFrameLoop(int a, int b);
+void main_RunFrameLoop(int handler_fn, int flags);
 void sb_PlayVoice(int a, char* s, int b, int c, int d, int e, int f);
 int gm_CountChildren(void* p, void* buf);
 void io_FormatTextBuffer(char* buf, ...);

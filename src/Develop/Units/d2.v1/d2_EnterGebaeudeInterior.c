@@ -8,7 +8,7 @@ int gm_CanEnterGebaeude(unsigned char* a0);
 void sv_ResetSelectionState(void);
 void sv_ClearObjectSelection(void);
 int init_AllocateGebaeudeSceneSlot(unsigned char* a0);
-int main_RunFrameLoop(int a0, int a1);
+int main_RunFrameLoop(int handler_fn, int flags);
 void init_LoadGebaeudeScene(int a0);
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 int d3_SelectSceneContext(int a0, int a1);

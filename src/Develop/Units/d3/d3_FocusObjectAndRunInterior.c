@@ -15,7 +15,7 @@ extern double g_dbl_665fb8;
 
 void d3_SetObjectVisible(char* object, int flag);
 void d3_AnimateObjectTransform(char* camera, float* position, char* view, int limit, int mode);
-int main_RunFrameLoop(int a, int b);
+int main_RunFrameLoop(int handler_fn, int flags);
 void d2_RunDefaultBuildingInterior(int flag);
 
 struct CAMERA_SAVE {

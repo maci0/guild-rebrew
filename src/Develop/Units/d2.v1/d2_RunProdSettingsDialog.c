@@ -48,7 +48,7 @@ void cm_BeginPacketFieldDelta(void* p, unsigned int value);
 void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* value);
 void cm_AppendPacketFieldValue(int a, int b, int off, void* value);
 void cm_RequestChangeAttribute(void);
-int main_RunFrameLoop(void* fn, int msg);
+int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int a);
 
 /* ADDRESS: GOLDTL 0x005ceef0 */
