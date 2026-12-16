@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
-#include <string.h>
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
+#include <string.h>
 
 typedef struct BoxVtx {
 	float p[3];
 	char padc[0x44];
 } BoxVtx;
 
-typedef BoxVtx* (* BoxFn)(char* name, char* obj, float* m);
+typedef BoxVtx* (*BoxFn)(char* name, char* obj, float* m);
 
 typedef struct Query {
 	int count;
@@ -19,9 +19,8 @@ typedef struct Query {
 
 extern int g_aux_entity_count;
 
-
 int _strnicmp(const char* a, const char* b, int n);
-void d3_VisitSceneObjects(int, int, int, int (*)(), Query*);
+void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Query* context);
 void d3_RegisterSceneObjectTl(char* o);
 void d3_SetNodePosition(char* o, float* pos);
 void d3_SetObjectRotation(char* o, float* rot);
@@ -83,12 +82,30 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 			g_aux_entity_buffer[g_aux_entity_count].hi[1] = v->p[1];
 			g_aux_entity_buffer[g_aux_entity_count].hi[2] = v->p[2];
 			for (i = 1; i < 8; i++) {
-				g_aux_entity_buffer[g_aux_entity_count].lo[0] = (double)v[i].p[0] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].lo[0];
-				g_aux_entity_buffer[g_aux_entity_count].lo[1] = (double)v[i].p[1] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].lo[1];
-				g_aux_entity_buffer[g_aux_entity_count].lo[2] = (double)v[i].p[2] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].lo[2];
-				g_aux_entity_buffer[g_aux_entity_count].hi[0] = (double)v[i].p[0] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].hi[0];
-				g_aux_entity_buffer[g_aux_entity_count].hi[1] = (double)v[i].p[1] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].hi[1];
-				g_aux_entity_buffer[g_aux_entity_count].hi[2] = (double)v[i].p[2] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[2] ? (*(2 + v[i].p)) : (*(2 + g_aux_entity_buffer[g_aux_entity_count].hi));
+				g_aux_entity_buffer[g_aux_entity_count].lo[0] =
+					(double) v[i].p[0] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[0]
+						? v[i].p[0]
+						: g_aux_entity_buffer[g_aux_entity_count].lo[0];
+				g_aux_entity_buffer[g_aux_entity_count].lo[1] =
+					(double) v[i].p[1] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[1]
+						? v[i].p[1]
+						: g_aux_entity_buffer[g_aux_entity_count].lo[1];
+				g_aux_entity_buffer[g_aux_entity_count].lo[2] =
+					(double) v[i].p[2] < (double) g_aux_entity_buffer[g_aux_entity_count].lo[2]
+						? v[i].p[2]
+						: g_aux_entity_buffer[g_aux_entity_count].lo[2];
+				g_aux_entity_buffer[g_aux_entity_count].hi[0] =
+					(double) v[i].p[0] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[0]
+						? v[i].p[0]
+						: g_aux_entity_buffer[g_aux_entity_count].hi[0];
+				g_aux_entity_buffer[g_aux_entity_count].hi[1] =
+					(double) v[i].p[1] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[1]
+						? v[i].p[1]
+						: g_aux_entity_buffer[g_aux_entity_count].hi[1];
+				g_aux_entity_buffer[g_aux_entity_count].hi[2] =
+					(double) v[i].p[2] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[2]
+						? (*(2 + v[i].p))
+						: (*(2 + g_aux_entity_buffer[g_aux_entity_count].hi));
 			}
 			g_aux_entity_count++;
 		}

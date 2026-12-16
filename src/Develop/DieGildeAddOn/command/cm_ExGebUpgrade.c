@@ -39,7 +39,7 @@ void d3_CreateEntityFlagPennant(void*);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
 char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
-void d3_VisitSceneObjects(int, int, int, int, void*);
+void d3_VisitSceneObjects(int scene, int node, int flags, int callback, void* context);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(int);
 void gm_UpdateBuildingSmokeEffect(char*);

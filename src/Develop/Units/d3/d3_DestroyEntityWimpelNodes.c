@@ -1,5 +1,5 @@
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* SIZE 0x84 */
 struct D3_WIMPEL_NODE_LIST {
@@ -7,14 +7,11 @@ struct D3_WIMPEL_NODE_LIST {
 	char* a[32];
 };
 
-
-
 #include <string.h>
 
-void d3_VisitSceneObjects(int, char*, int, void*, struct D3_WIMPEL_NODE_LIST*);
+void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, struct D3_WIMPEL_NODE_LIST* context);
 char d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*);
 void d3_RemoveSubTreeFromCellTree(char*, int);
-
 
 #ifdef REBREW_GOLD
 #define OBJ_SND_STATE_OFF 0x1f0
@@ -41,7 +38,8 @@ void d3_DestroyEntityWimpelNodes(char* e)
 			*(int*) (o + OBJ_SND_STATE_OFF) = 0;
 			d3_VisitSceneObjects(d3_ActiveScene, *(char**) (e + 0x61), 0x40, (void*) d3_CollectWimpelNodes, &l);
 			*(int*) (*(char**) (e + 0x61) + OBJ_SND_STATE_OFF) = saved;
-		} else {
+		}
+		else {
 			d3_VisitSceneObjects(d3_ActiveScene, o, 0x40, (void*) d3_CollectWimpelNodes, &l);
 		}
 		for (i = 0; i < l.n; i++) {

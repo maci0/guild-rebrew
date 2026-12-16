@@ -54,7 +54,13 @@ void gm_UpdateBuildingSmokeEffect(char*);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
 char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);

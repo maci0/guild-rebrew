@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int _strcmpi(const char*, const char*);
 
-void d3_VisitSceneObjects(int, char*, int, void*, void*);
+void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, void* context);
 int d3_FindSceneObjectMatchCallback(char*, char**);
 
 /* ADDRESS: GOLD 0x00449710 */
@@ -17,10 +17,12 @@ int d3_FindSceneObjectMatchCallback(char* s, char** st)
 			if (_strcmpi(p, st[0]) == 0 && st[1] == s) {
 				st[2] = s;
 			}
-		} else if (_strcmpi(p, st[0]) == 0) {
+		}
+		else if (_strcmpi(p, st[0]) == 0) {
 			st[2] = s;
 		}
-	} else if (st[1] == s) {
+	}
+	else if (st[1] == s) {
 		st[2] = s;
 	}
 	return st[2] != s;

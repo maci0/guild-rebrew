@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
-void d3_VisitSceneObjects(int, char*, int, void*, void*);
+void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, void* context);
 
 /* ADDRESS: GOLD 0x004495f0 */
 /* ADDRESS: GOLDTL 0x00445560 */
@@ -17,10 +18,12 @@ int d3_MatchSceneObjectCallback(char* obj, char** state)
 			if (strcmp(trimmedName, state[0]) == 0 && state[1] == obj) {
 				state[2] = obj;
 			}
-		} else if (strcmp(trimmedName, state[0]) == 0) {
+		}
+		else if (strcmp(trimmedName, state[0]) == 0) {
 			state[2] = obj;
 		}
-	} else if (state[1] == obj) {
+	}
+	else if (state[1] == obj) {
 		state[2] = obj;
 	}
 	return state[2] != obj;

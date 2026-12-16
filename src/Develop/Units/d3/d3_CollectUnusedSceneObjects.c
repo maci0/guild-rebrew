@@ -6,11 +6,11 @@ extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void d3_VisitSceneObjectsUntilStopped(int, int, int, void*, int);
+void d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, void* callback, int context);
 void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-void d3_VisitSceneObjects(int, int, int, void*, int);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
 char* gm_AddObjekt(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 

@@ -8,7 +8,7 @@ char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
 #define CAMERA_HELPER_CALLBACK (int) d3_InvalidateNodeRenderCacheCallback
 #endif
 
-void d3_VisitSceneObjects(int, int, int, int, int);
+void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 
 /* ADDRESS: GOLDDE 0x00431ca0 */
 void d3_InvalidateSubTreeFlags(int node, int clearBit)

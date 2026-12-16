@@ -1,15 +1,22 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 
 extern int d3_GfxDetails;
 
 #ifdef REBREW_GOLD
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 #define lc_Collect lc_CollectVegetationObjects
 #define lc_WalkScene d3_VisitSceneObjectsUntilStopped
 #else
-char d3_VisitSceneObjects(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 #define lc_Collect lc_CollectVegetationObjects
 #define lc_WalkScene d3_VisitSceneObjects
 #endif

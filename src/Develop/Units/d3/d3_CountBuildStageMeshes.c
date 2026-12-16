@@ -19,7 +19,7 @@ struct list {
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
-void d3_VisitSceneObjects(int, int, int, void*, struct list*);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, struct list* context);
 
 /* ADDRESS: GOLDDE 0x0055a0d0 */
 int d3_CountBuildStageMeshes(char* action)

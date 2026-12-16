@@ -5,7 +5,7 @@ char* gm_StartFilteredEntitySearch(int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 void gm_UpdateBuildingSmokeEffect(char*);
-void d3_VisitSceneObjects(char*, int, int, void*, void*);
+void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void* context);
 void d3sm_Rebuild(int, int);
 
 #if defined(REBREW_GOLD)

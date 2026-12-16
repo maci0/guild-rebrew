@@ -5,7 +5,7 @@
 #include <math.h>
 extern char* d3_CollectedNodes[];
 
-void d3_VisitSceneObjects(char*, int, int, char (*)(char*, char*), ENTITY_SLOT*);
+void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(char*, char*), ENTITY_SLOT* context);
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004c08f0 */

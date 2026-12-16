@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void d3_VisitSceneObjectsUntilStopped(int, char*, int, void*, void*);
+void d3_VisitSceneObjectsUntilStopped(int scene, char* node, int flags, void* callback, void* context);
 char d3_FindSceneObjectMatchCallback(char*, void*);
 
 extern int d3_ActiveScene;

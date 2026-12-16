@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void d3_VisitSceneObjectsUntilStopped(int, char*, int, void*, void*);
+void d3_VisitSceneObjectsUntilStopped(int scene, char* node, int flags, void* callback, void* context);
 
 /* Finds the child of o named name (and equal to ptr when ptr is given);
  * GOLDTL 0x445600 is the counterpart. */

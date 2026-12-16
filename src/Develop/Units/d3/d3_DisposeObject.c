@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_object.h"
-#include <stdio.h>
-
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/object_kinds.h"
-typedef void (* dispose_fn_4398d0)(char* obj);
+
+#include <stdio.h>
+typedef void (*dispose_fn_4398d0)(char* obj);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -13,16 +13,14 @@ extern char d3_Universes[];
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
 void d3_ClearMatchingAuxSlot(void);
-void d3_VisitSceneObjects(char* u, int b, int c, void (* cb)(void), char* obj);
+void d3_VisitSceneObjects(char* scene, int node, int flags, void (*cb)(void), char* obj);
 
 void d3snd_StopSourceVoiceSafe(int a);
-
 
 #if defined(REBREW_GOLD)
 void d3_DestroyEffect(char* object);
 char d3_FreeObjectLightNodes(char* obj, int id);
-char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
-    char (* cb)(char*, void*), void* ctx);
+char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 
 /* ADDRESS: GOLD 0x0043c7a0 */
 void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
@@ -46,8 +44,8 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		idx = (unsigned int) (u - d3_Universes) / 0x3e0;
 		d3_SelectSceneContext(idx, 1);
 	}
-	if (*(dispose_fn_4398d0**) (((char *) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char *) obj) + 0x1ec) != 0) {
-		(**(dispose_fn_4398d0**) (((char *) obj) + 0x1ec))(obj);
+	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
+		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
 	if (obj->f_1d4.vp != 0) {
 		m_FreeTracked(obj->f_1d4.vp);
@@ -56,7 +54,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (obj->f_218.s32 == 1 && obj->f_21c != 1) {
 		obj->f_218.s32 = obj->f_21c;
 	}
-	if (*(char**) 0xfb9900 == ((char *) obj)) {
+	if (*(char**) 0xfb9900 == ((char*) obj)) {
 		p = *(char**) 0xfb9908;
 		if (p != 0) {
 			m_FreeTracked(p);
@@ -67,12 +65,12 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	}
 	for (p = *(char**) (u + 0xa4); p != (char*) 0xfb9280; p = next) {
 		next = *(char**) (p + 0x314);
-		if (*(char**) (p + 0x2e0) == ((char *) obj)) {
+		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
 			d3_DestroyEffect(p);
 		}
 	}
 	if (obj->f_1d0 != 0) {
-		d3_FreeObjectAnimation((char *) obj);
+		d3_FreeObjectAnimation((char*) obj);
 	}
 	if (obj->f_210.u8 & 2) {
 		d3_RemoveObjectFromList((D3_OBJECT*) obj);
@@ -89,13 +87,11 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	}
 	state = obj->f_218.s32;
 	if (state == 6 || (state == 5 && obj->f_0 == 'r')) {
-		d3_FreeObjectLightNodes((char *) obj, 0);
+		d3_FreeObjectLightNodes((char*) obj, 0);
 	}
-	d3_VisitSceneObjectsUntilStopped(u, 0, 0x87,
-	    (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
+	d3_VisitSceneObjectsUntilStopped(u, 0, 0x87, (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
 	if (obj->f_218.s32 == 8) {
-		d3_VisitSceneObjectsUntilStopped(u, 0, 0xc0,
-		    (char (*)(char*, void*)) 0x45cd50, obj);
+		d3_VisitSceneObjectsUntilStopped(u, 0, 0xc0, (char (*)(char*, void*)) 0x45cd50, obj);
 	}
 	if (obj->f_211.u8 & 4) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) obj);
@@ -105,10 +101,10 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		obj->f_1e8.vp = 0;
 	}
 	if (obj->f_1fc.p != 0) {
-		d3_DisposeObject(obj->f_1fc.p);
+		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->f_1fc.p);
 	}
 	if (obj->f_1f0.p != 0 && !(*(unsigned char*) (obj->f_1f0.p + 0x210) & 1)) {
-		d3_DisposeObject(obj->f_1f0.p);
+		d3_DisposeObject((D3_OBJECT_VIEW_GOLD*) obj->f_1f0.p);
 	}
 	d3snd_StopSourceVoiceSafe(obj->f_20c);
 	d3_CleanupObjectDrawData((D3_OBJECT*) obj);
@@ -136,13 +132,13 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	saved = d3_CurrentContextIndex;
 	u = obj->f_20c.p;
 	idx = -1;
-	if (((char*)d3_ActiveScene) != u) {
+	if (((char*) d3_ActiveScene) != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
 		idx = (unsigned int) (u - d3_Universes) / 0x3dc;
 		d3_SelectSceneContext(idx, 1);
 	}
-	if (*(dispose_fn_4398d0**) (((char *) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char *) obj) + 0x1ec) != 0) {
-		(**(dispose_fn_4398d0**) (((char *) obj) + 0x1ec))(obj);
+	if (*(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0 && **(dispose_fn_4398d0**) (((char*) obj) + 0x1ec) != 0) {
+		(**(dispose_fn_4398d0**) (((char*) obj) + 0x1ec))((char*) obj);
 	}
 	if (obj->f_1d4.vp != 0) {
 		m_FreeTracked(obj->f_1d4.vp);
@@ -153,18 +149,18 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	}
 	for (p = *(char**) (u + 0xa4); p != d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
-		if (*(char**) (p + 0x2e4) == ((char *) obj)) {
+		if (*(char**) (p + 0x2e4) == ((char*) obj)) {
 			d3_FreeMeshObject(p);
 		}
 	}
 	if (obj->f_1d0.s32 != 0) {
-		d3_FreeObjectAnimation((char *) obj);
+		d3_FreeObjectAnimation((char*) obj);
 	}
 	if (obj->flags0.u8 & 2) {
 		d3_RemoveObjectFromList((D3_OBJECT*) obj);
 	}
 	if (obj->flags2.s32 == 8) {
-		d3_VisitSceneObjects(u, 0, 0xc0, d3_ClearMatchingAuxSlot, obj);
+		d3_VisitSceneObjects(u, 0, 0xc0, d3_ClearMatchingAuxSlot, (char*) obj);
 	}
 	if (obj->zusatz_flag.u8 & 1) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) (obj));
@@ -174,10 +170,10 @@ void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		obj->f_1e8.vp = 0;
 	}
 	if (obj->kinder.p != 0) {
-		d3_DisposeObject(obj->kinder.p);
+		d3_DisposeObject((D3_OBJECT_VIEW_TL*) obj->kinder.p);
 	}
 	if (obj->naechstes.p != 0 && !(*(unsigned char*) (obj->naechstes.p + 0x214) & 1)) {
-		d3_DisposeObject(obj->naechstes.p);
+		d3_DisposeObject((D3_OBJECT_VIEW_TL*) obj->naechstes.p);
 	}
 	d3snd_StopSourceVoiceSafe(obj->f_210.s32);
 	d3_CleanupObjectDrawData((D3_OBJECT*) (obj));

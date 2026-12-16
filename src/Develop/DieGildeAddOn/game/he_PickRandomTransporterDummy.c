@@ -6,10 +6,9 @@ struct list_55d630 {
 	int n;
 };
 
-
 #include <string.h>
 
-void d3_VisitSceneObjects(int, char*, int, void*, struct list_55d630*);
+void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, struct list_55d630* context);
 char he_CollectTransporterDummies(char*, struct list_55d630*);
 unsigned short gm_RandomMod(int);
 
@@ -34,7 +33,8 @@ char* he_PickRandomTransporterDummy(char* o)
 		*(int*) (o + TRANSP_FILTER_OFF) = 0;
 		d3_VisitSceneObjects(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
 		*(int*) (o + TRANSP_FILTER_OFF) = saved;
-	} else {
+	}
+	else {
 		d3_VisitSceneObjects(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
 	}
 	if (l.n == 0) {

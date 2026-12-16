@@ -32,7 +32,7 @@ void evt_StartShopIntroScript(Player*, void*);
 void d3_TraverseSceneObjects(int, int, int, void*);
 void d3snd_PlayBuildingAmbient(Player*);
 int gm_CheckEntityType(Player*);
-void d3_VisitSceneObjects(int, int, int, void*, Player*);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, Player* context);
 void d3_UpdateSceneDetailLevel(int, char);
 void d3_UpdateTerrainSeasonTextures(void);
 #include "Develop/Units/d3/client_scene_loader.h"

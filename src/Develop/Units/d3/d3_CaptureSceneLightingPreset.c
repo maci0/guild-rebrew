@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 void d3_SaveObjectKeyframe(void);
-int d3_VisitSceneObjects(int, int, int, int, int);
+int d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneAmbientColor;

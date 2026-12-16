@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 /* SIZE 0x21c */
@@ -18,7 +19,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int d3_CollectEntityStageMeshNode(void);
-void d3_VisitSceneObjects(int h, int a, int b, int (* cb)(void), Hits* out);
+void d3_VisitSceneObjects(int scene, int node, int flags, int (*cb)(void), Hits* out);
 void d3_SetSubtreeVisible(int id, int on);
 
 /* ADDRESS: GOLDDE 0x004f0c30 */
@@ -30,10 +31,10 @@ void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 	int i;
 	int k;
 
-	if ((*(int*)&sv_SelectedBuilding) == who) {
+	if ((*(int*) &sv_SelectedBuilding) == who) {
 		for (i = 0; i < 5; i++) {
-			t = (int) (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].levels[i] * flt_inv_42 - flt_0_5) + i * 6 + 0x17f;
-			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].levels[i] == 0) {
+			t = (int) (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].levels[i] * flt_inv_42 - flt_0_5) + i * 6 + 0x17f;
+			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].levels[i] == 0) {
 				t = 0;
 			}
 			want[i] = t;

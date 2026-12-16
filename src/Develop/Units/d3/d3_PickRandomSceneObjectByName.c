@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 typedef struct {
@@ -8,9 +9,8 @@ typedef struct {
 } pickctx;
 /* SIZE 0xa4 */
 
-
 int d3_CollectSceneObjectsByName(char*, pickctx*);
-void d3_VisitSceneObjects(int, int, int, int(*)(char*, pickctx*), pickctx*);
+void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x004aa980 */
@@ -21,7 +21,8 @@ char* d3_PickRandomSceneObjectByName(char* name)
 	c.n = 0;
 	strcpy(c.name, name);
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x380, d3_CollectSceneObjectsByName, &c);
-	if (c.n == 0)
+	if (c.n == 0) {
 		return 0;
+	}
 	return c.list[gm_RandomMod(c.n)];
 }

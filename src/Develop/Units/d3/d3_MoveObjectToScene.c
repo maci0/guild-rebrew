@@ -30,12 +30,18 @@ typedef struct {
 extern char d3_SceneObjectHeadSentinel;
 extern char d3_SceneRootSentinel[];
 
-void d3_VisitSceneObjects(D3_SCENE_CTX* s, D3_SCENE_OBJ* o, int mask, void* callback, void* ctx);
+void d3_VisitSceneObjects(D3_SCENE_CTX* scene, D3_SCENE_OBJ* node, int mask, void* callback, void* ctx);
 void d3_TransferObjectSceneCallback(void);
 void d3_InitSceneLevel(D3_SCENE_CTX* s);
 
 #if defined(REBREW_GOLD)
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 unsigned char d3_RefreshObjectEffects(int, int*);
 char d3_InitializeSceneLevel(char*);
 void d3_InflateObject(char*);

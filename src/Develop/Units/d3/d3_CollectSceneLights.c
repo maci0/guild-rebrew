@@ -17,7 +17,7 @@ extern int d3_DirLightCount;
 extern int d3_PointLightCount;
 extern int d3_ShadowLightCount;
 
-void d3_VisitSceneObjects(int, int, int, void*, int);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
 
 /* ADDRESS: GOLDDE 0x00446890 */
 void d3_CollectSceneLights(int ctx, unsigned char mask)
@@ -25,14 +25,14 @@ void d3_CollectSceneLights(int ctx, unsigned char mask)
 	int i;
 
 	for (i = 0; i < d3_MaxActiveLights; i++) {
-		((D3_LIGHT_SLOT*)d3_ActiveLights)[i].used = 0;
+		((D3_LIGHT_SLOT*) d3_ActiveLights)[i].used = 0;
 	}
 	d3_LightBufferResetSlot = 0;
-	(*(int*)&d3_CulledObjectListHead) = 0;
-	(*(int*)&d3_VisibleObjectListHead) = 0;
-	(*(int*)&d3_SceneLightListHead) = 0;
-	(*(int*)&d3_DirectionalLightList) = 0;
-	(*(int*)&d3_ShadowLightListHead) = 0;
+	(*(int*) &d3_CulledObjectListHead) = 0;
+	(*(int*) &d3_VisibleObjectListHead) = 0;
+	(*(int*) &d3_SceneLightListHead) = 0;
+	(*(int*) &d3_DirectionalLightList) = 0;
+	(*(int*) &d3_ShadowLightListHead) = 0;
 	d3_ShadowLightCount = 0;
 	d3_PointLightCount = 0;
 	d3_DirLightCount = 0;

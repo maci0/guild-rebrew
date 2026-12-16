@@ -8,7 +8,7 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
-void d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 
 /* ADDRESS: GOLD 0x004582c0 */

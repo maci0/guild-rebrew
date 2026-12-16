@@ -1,8 +1,8 @@
 /* Morphs the colour/position tables between animation slots a0 and a0+1 by
  * factor t, scales the first vector by scale, and blends the six palette
  * entries of the slot into d3_ActiveFogPalette. */
-#include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
 extern float flt_0_0;
 extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -16,7 +16,7 @@ typedef struct {
 
 extern char d3_CurrentLightingPreset[];
 
-void d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* context);
 void UpdateSceneLighting(int a);
 
 /* ADDRESS: GOLDTL 0x00445f50 */

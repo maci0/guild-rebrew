@@ -139,7 +139,13 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 }
 
 #include <math.h>
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 
 /* Inferred: recover a texture's coordinates at a screen point from its four corners. */
 /* ADDRESS: GOLD 0x00448e60 */

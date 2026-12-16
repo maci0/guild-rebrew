@@ -12,14 +12,13 @@ struct s_7f4ca0 {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-
 void d3_SelectSceneContext(int, int);
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 char* gm_QueryEntities(int, int, int, int, int, int, int);
 char* gm_NextEntityQueryMatch(void);
-void d3_VisitSceneObjects(int, char*, int, void*, char*);
+void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, char* context);
 int d3_GetContextIndex(int);
 void SelectTextureSet(char*, int, int, int);
 
@@ -33,7 +32,7 @@ void d3_UpdateBuildingWimpelTextures(int idx)
 	int n;
 
 	save = d3_CurrentContextIndex;
-	r = ((struct s_7f4ca0*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
+	r = ((struct s_7f4ca0*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]);
 	d3_SelectSceneContext(0, 1);
 	for (e = gm_StartFilteredEntitySearch(1, 4, idx); e != 0; e = gm_FindNextFilteredEntity()) {
 		if (*(char**) (e + 0x61) != 0) {
@@ -47,8 +46,7 @@ void d3_UpdateBuildingWimpelTextures(int idx)
 			if (r != 0 && r->res != 0 && (r->kind == 5 || r->kind == 6 || r->kind == 7)) {
 				n = r->res - 0x599;
 				if (n != 0) {
-					SelectTextureSet(**(char***) (d + 0x124),
-					             *(int*) (**(char***) (d + 0x124) + 0x1cc), n, 1);
+					SelectTextureSet(**(char***) (d + 0x124), *(int*) (**(char***) (d + 0x124) + 0x1cc), n, 1);
 				}
 			}
 		}

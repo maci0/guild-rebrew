@@ -1,6 +1,5 @@
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+#include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
 
@@ -18,7 +17,7 @@ struct FACKEL_OBJ_LIST {
 	int n;
 };
 
-void d3_VisitSceneObjects(int, int, int, void*, struct FACKEL_OBJ_LIST*);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, struct FACKEL_OBJ_LIST* context);
 
 char d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
 

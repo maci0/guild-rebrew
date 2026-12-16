@@ -1,20 +1,21 @@
 void d3_FreeObjectLightNodes(void);
-void d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
+void d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, int callback, int context);
 void d3_DestroyEffect(int);
 
 /* ADDRESS: GOLD 0x00447f70 */
-unsigned char d3_RefreshObjectEffects(int obj, int *pair)
+unsigned char d3_RefreshObjectEffects(int obj, int* pair)
 {
 	int p;
 	int n;
 
 	d3_VisitSceneObjectsUntilStopped(*pair, 0, 7, (int) d3_FreeObjectLightNodes, obj);
-	*(int *)(obj + 0x208) = pair[1];
-	p = *(int *)(*pair + 0xa4);
+	*(int*) (obj + 0x208) = pair[1];
+	p = *(int*) (*pair + 0xa4);
 	while (p != 0xfb9280) {
-		n = *(int *)(p + 0x314);
-		if (*(int *)(p + 0x2e0) == obj)
+		n = *(int*) (p + 0x314);
+		if (*(int*) (p + 0x2e0) == obj) {
 			d3_DestroyEffect(p);
+		}
 		p = n;
 	}
 	return 1;

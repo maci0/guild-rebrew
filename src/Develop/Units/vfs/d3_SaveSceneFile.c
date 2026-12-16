@@ -23,7 +23,7 @@ extern char d3_CurrentLightingPreset[];
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteInt32(void* s, int v);
 void vfs_WriteVec3(void* s, int* v);
-void d3_VisitSceneObjects(int list, int a, int kind, void* callback, void* ctx);
+void d3_VisitSceneObjects(int scene, int node, int kind, void* callback, void* ctx);
 void vfs_WriteByte(void* s, int v);
 #include "Develop/Units/vfs/vfs.h"
 

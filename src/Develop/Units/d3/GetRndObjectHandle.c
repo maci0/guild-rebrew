@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -9,7 +10,7 @@ typedef struct {
 	char name[0x40];
 } Query;
 
-void d3_VisitSceneObjects(int a, int b, int c, void (* cb)(void), Query* q);
+void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Query* context);
 void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLDDE 0x0040d460 */

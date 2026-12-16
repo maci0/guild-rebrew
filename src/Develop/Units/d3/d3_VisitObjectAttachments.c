@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_ActiveScene;
 
-int d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
-void d3_VisitSceneObjects(int, int, int, int, int);
+int d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, int callback, int context);
+void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d690 */

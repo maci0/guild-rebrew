@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/Units/d3/d3_object.h"
-void d3_VisitSceneObjects(int list, int a, int mask, char(* fn)(void*, int), int arg);
+void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(void*, int), int arg);
 
 /* ADDRESS: GOLDTL 0x00442d50 */
 /* ADDRESS: GOLDDE 0x0043b1a0 */

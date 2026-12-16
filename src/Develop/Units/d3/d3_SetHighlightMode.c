@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void d3_VisitSceneObjects(int list, int a, int mask, char(* fn)(char*, char), int arg);
+void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, char), int arg);
 #include "Develop/Units/d3/client_lighting.h"
 
 /* ADDRESS: GOLD 0x0043e180 */

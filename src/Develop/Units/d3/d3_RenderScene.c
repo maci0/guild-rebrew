@@ -11,7 +11,13 @@ void d3_ClearViewport(void*);
 void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
 void d3_RenderFloor(void*, int);
 void d3_CollectFlaggedObjects(void);
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 char d3_RenderSceneObject(char*, void*);
 char d3_RenderMirroredObject(char*, void*);
 void d3_UpdateAndRenderEffect(char*);

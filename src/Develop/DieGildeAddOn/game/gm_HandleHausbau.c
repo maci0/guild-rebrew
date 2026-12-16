@@ -23,7 +23,7 @@ int evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(int, int, ...);
 int evt_RequestScriptExit(int);
 void evt_RunGfxScript(int);
-void d3_VisitSceneObjects(int, int, int, int, void*);
+void d3_VisitSceneObjects(int scene, int node, int flags, int callback, void* context);
 char d3_DestroyObject(int);
 void d3_SetSubtreeVisible(int, int);
 void d3_SelectSceneContext(int, int);

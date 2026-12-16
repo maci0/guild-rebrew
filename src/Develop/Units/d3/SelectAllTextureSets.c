@@ -1,6 +1,7 @@
-#include <string.h>
-#include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
+
+#include <string.h>
 
 /* SIZE 0xcc */
 struct query_40f4b0 {
@@ -13,7 +14,13 @@ struct query_40f4b0 {
 
 extern char str_empty[];
 
-void d3_VisitSceneObjects(char*, int, int, int (*)(), struct query_40f4b0*);
+void d3_VisitSceneObjects(
+	char* scene,
+	int node,
+	int flags,
+	char (*callback)(void*, void*),
+	struct query_40f4b0* context
+);
 
 /* ADDRESS: GOLDTL 0x0040f4b0 */
 /* ADDRESS: GOLDDE 0x0040e2b0 */
@@ -27,7 +34,7 @@ int SelectAllTextureSets(char** args, char* pflag)
 	q.result = 0;
 	q.flag = *pflag;
 	if (q.name[0] != 0) {
-		d3_VisitSceneObjects(((char*)d3_ActiveScene), 0, 0xc0, d3_SelectMatchingTextureSet, &q);
+		d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0xc0, d3_SelectMatchingTextureSet, &q);
 	}
 	return 0;
 }

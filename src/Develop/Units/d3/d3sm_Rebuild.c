@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-#include <string.h>
 
+#include <string.h>
 
 typedef struct {
 	float mn[4];
 	float mx[4];
 } D3SM_BBOX;
 
-void d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 void d3sm_AccumulateObjectBounds(void);
 void d3sm_DrawMeshTriangles(void);
 void d3_RelabelMatchingCells(int*, int, int);
@@ -39,12 +39,15 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	float range;
 	float maxz;
 
-	if (!m || m[8] <= 0)
+	if (!m || m[8] <= 0) {
 		return;
-	if (m[10] == 0)
+	}
+	if (m[10] == 0) {
 		return;
-	if (!d3_ActiveCamera)
+	}
+	if (!d3_ActiveCamera) {
 		return;
+	}
 	box.mn[0] = 1e10f;
 	box.mn[1] = 1e10f;
 	box.mn[2] = 1e10f;
@@ -73,8 +76,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 			add ecx, ebx
 			rep stosb
 		}
-		for (i = 0; i < m[8] * m[8]; i++)
-			cells[i * 7] = 1;
+		for (i = 0; i < m[8] * m[8]; i++) cells[i * 7] = 1;
 	}
 	if (t) {
 		f = (float*) t;
@@ -83,10 +85,12 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		p = t + 0x28c;
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
-				if (maxb <= p[1])
+				if (maxb <= p[1]) {
 					maxb = p[1];
-				if (minb >= p[0])
+				}
+				if (minb >= p[0]) {
 					minb = p[0];
+				}
 				p += 500;
 			}
 		}
@@ -124,23 +128,31 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		org[1] = -1e10f;
 		maxz = -1e10f;
 		for (i = 0; i < 8; i++) {
-			if (!(pts[i][0] > mn[0]))
+			if (!(pts[i][0] > mn[0])) {
 				mn[0] = pts[i][0];
-			if (!(pts[i][1] > mn[1]))
+			}
+			if (!(pts[i][1] > mn[1])) {
 				mn[1] = pts[i][1];
-			if (!(pts[i][2] > mn[2]))
+			}
+			if (!(pts[i][2] > mn[2])) {
 				mn[2] = pts[i][2];
-			if (!(pts[i][0] < org[0]))
+			}
+			if (!(pts[i][0] < org[0])) {
 				org[0] = pts[i][0];
-			if (!(pts[i][1] < org[1]))
+			}
+			if (!(pts[i][1] < org[1])) {
 				org[1] = pts[i][1];
-			if (!(pts[i][2] < maxz))
+			}
+			if (!(pts[i][2] < maxz)) {
 				maxz = pts[i][2];
+			}
 		}
-		if (!(box.mn[1] < mn[1]))
+		if (!(box.mn[1] < mn[1])) {
 			box.mn[1] = mn[1];
-		if (!(box.mx[1] > org[1]))
+		}
+		if (!(box.mx[1] > org[1])) {
 			box.mx[1] = org[1];
+		}
 		box.mn[0] = mn[0];
 		box.mx[0] = org[0];
 		box.mn[2] = mn[2];
@@ -155,7 +167,8 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	*(float*) (m + 6) = (box.mn[2] - box.mx[2]) / ((float) n - 1.75f);
 	if (t) {
 		d3sm_BuildFromTerrain((int*) t, m);
-	} else {
+	}
+	else {
 		bytes = (unsigned char*) m[10];
 		fn = n * n;
 		/* Reviewed original operand-homed fill (inline fill/copy block). */

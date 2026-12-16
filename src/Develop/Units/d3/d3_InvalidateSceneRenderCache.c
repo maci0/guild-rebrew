@@ -2,7 +2,13 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #ifdef REBREW_GOLD
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+);
 char d3_InvalidateObjectState(char* a, char b);
 void d3_ResetSkyDomeVertices(char*, char);
 /* ADDRESS: GOLD 0x0043b6e0 */
@@ -33,7 +39,7 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 #else
 
 char d3_InvalidateNodeRenderCacheCallback(void* p, int arg);
-void d3_VisitSceneObjects(int list, int a, int mask, char (*callback)(void*, int), int arg);
+void d3_VisitSceneObjects(int scene, int node, int mask, char (*callback)(void*, int), int arg);
 void d3_ResetSkyDomeNormals(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00438af0 */

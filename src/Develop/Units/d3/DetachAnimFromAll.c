@@ -1,6 +1,7 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+
+#include <string.h>
 
 /* SIZE 0xcc */
 struct query_40f400 {
@@ -11,9 +12,7 @@ struct query_40f400 {
 	char flag;
 };
 
-
-void d3_VisitSceneObjects(char*, int, int, int (*)(), struct query_40f400*);
-
+void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(int, int), struct query_40f400* context);
 
 /* Script command: runs the name query callback over every object of the
  * current room. */
@@ -29,7 +28,7 @@ int DetachAnimFromAll(char** args)
 	q.count = 0;
 	q.result = 0;
 	if (q.name[0] != 0) {
-		d3_VisitSceneObjects(((char*)d3_ActiveScene), 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
+		d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0xc0, d3_RemoveAnimationIfNameContains, &q);
 	}
 	return 0;
 }

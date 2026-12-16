@@ -42,11 +42,9 @@ typedef struct {
 	unsigned char flags;
 } Ent;
 
-#include "Develop/Units/d8_vesa/d3d_device_view.h"
-
-
-#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern float d3_ReflectionMatrix[16];
 extern float d3_ReflectionNormalMatrix[16];
 
@@ -57,8 +55,7 @@ Mat* __stdcall D3DXMatrixInverseDispatch(Mat*, float*, Mat*);
 Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
 Plane* __stdcall D3DXPlaneTransformDispatch(Plane*, Plane*, Mat*);
 Plane* __stdcall D3DXMatrixReflectDispatch(void*, Plane*);
-void d3_VisitSceneObjects(int, int, int, void (*)(void), void*);
-
+void d3_VisitSceneObjects(int scene, int node, int flags, void (*callback)(void), void* context);
 
 /* ADDRESS: GOLDTL 0x00451df0 */
 /* ADDRESS: GOLDDE 0x004476a0 */
@@ -84,9 +81,9 @@ void d3_RenderPlanarReflections(Ent* e)
 	D3DXMatrixReflectDispatch((Mat*) d3_ReflectionMatrix, &p);
 	D3DXMatrixInverseDispatch((Mat*) d3_ReflectionNormalMatrix, 0, (Mat*) d3_ReflectionMatrix);
 	D3DXMatrixTranspose((Mat*) d3_ReflectionNormalMatrix, (Mat*) d3_ReflectionNormalMatrix);
-	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
 	d3_ReflectionPassActive = 1;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
 	d3_ReflectionPassActive = 0;
-	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
 }

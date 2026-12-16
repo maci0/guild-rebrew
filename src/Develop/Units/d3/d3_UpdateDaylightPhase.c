@@ -53,7 +53,7 @@ double fabs(double);
 int abs(int);
 #pragma intrinsic(fabs, abs)
 
-void d3_VisitSceneObjects(int list, int a, int mask, char (* fn)(char*, int), int arg);
+void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, int), int arg);
 void d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
 
 /* Day-light phase from the clock. v is reused for the truncated phase so it
@@ -74,23 +74,30 @@ void d3_UpdateDaylightPhase(char* now)
 	s = (((Stamp*) now)->hour * 60 + ((Stamp*) now)->minute) * 60;
 	if (s < g_6a2902) {
 		v = 0;
-	} else if (s < g_6a290c) {
+	}
+	else if (s < g_6a290c) {
 		v = (s - g_6a2902) * 100 / (g_6a290c - g_6a2902);
-	} else if (s < g_6a2916) {
+	}
+	else if (s < g_6a2916) {
 		v = (s - g_6a290c) * 100 / (g_6a2916 - g_6a290c) + 100;
-	} else if (s < g_6a2920) {
+	}
+	else if (s < g_6a2920) {
 		v = (s - g_6a2916) * 200 / (g_6a2920 - g_6a2916) + 200;
-	} else if (s < g_6a292a) {
+	}
+	else if (s < g_6a292a) {
 		v = (s - g_6a2920) * 100 / (g_6a292a - g_6a2920) + 400;
-	} else if (s < d3_DaylightNightStartSec) {
+	}
+	else if (s < d3_DaylightNightStartSec) {
 		v = (s - g_6a292a) * 100 / (d3_DaylightNightStartSec - g_6a292a) + 500;
-	} else {
+	}
+	else {
 		v = 600;
 	}
 	if (d3_CloudSkyLayer != 0) {
 		light = d3_CloudSkyLayer[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
 	}
-	if (((Slot_52a960*)d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0 && (unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
+	if (((Slot_52a960*) d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0 &&
+		(unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
 		d3_InterpolateSceneFog(0, 2, 1.0f);
 		d3_DaylightLightingFrozen = 1;
 		return;
@@ -99,13 +106,16 @@ void d3_UpdateDaylightPhase(char* now)
 		d3_InterpolateSceneFog(0, 1, light);
 		d3_DaylightLightingFrozen = 0;
 	}
-	if ((fabs(d3_DaylightCloudFactor - 1.0f) < 0.1 && abs(d3_LastDaylightTimelinePos - v) < 10 && d3_LastDaylightContextIndex == d3_CurrentContextIndex) || d3_ActiveCameraAnimation != 0) {
+	if ((fabs(d3_DaylightCloudFactor - 1.0f) < 0.1 && abs(d3_LastDaylightTimelinePos - v) < 10 &&
+		 d3_LastDaylightContextIndex == d3_CurrentContextIndex) ||
+		d3_ActiveCameraAnimation != 0) {
 		d3_InterpolateSceneFog(0, 1, light);
 		return;
 	}
 	if (!(fabs(d3_DaylightCloudFactor - 1.0f) > 0.2) && abs(d3_LastDaylightTimelinePos - v) < 100) {
 		changed = d3_LastDaylightContextIndex != d3_CurrentContextIndex;
-	} else {
+	}
+	else {
 		changed = 1;
 	}
 	d3_LastDaylightContextIndex = d3_CurrentContextIndex;
@@ -114,11 +124,12 @@ void d3_UpdateDaylightPhase(char* now)
 	x = (v * 0.01);
 	v = x;
 	idx = v % 7;
-	if (d3_LastDaylightPhaseIndex != idx && ((Slot_52a960*)d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0) {
+	if (d3_LastDaylightPhaseIndex != idx && ((Slot_52a960*) d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0) {
 		if (idx >= 0 && d3_DaylightLampStage == 0) {
 			d3_VisitSceneObjects(d3_ActiveScene, 0, 6, d3_ToggleSceneObjFlag, 0);
 			d3_DaylightLampStage++;
-		} else if (idx >= 3 && d3_DaylightLampStage == 1) {
+		}
+		else if (idx >= 3 && d3_DaylightLampStage == 1) {
 			d3_VisitSceneObjects(d3_ActiveScene, 0, 6, d3_ToggleSceneObjFlag, 1);
 			d3_DaylightLampStage++;
 		}

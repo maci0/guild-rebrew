@@ -10011,3 +10011,349 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x00471b60	d2_RunRoundSummaryDialog:d2_CenterDialogWindows.unnamed1	d2_CenterDialogWindows.dialog	inferred	high	GOLDDE.0x00465060	Selects the form whose windows are centered.
 2026-12-17	GOLDTL.0x004727a0	d2_RunRoundSummaryDialog:d2_SetForm.unnamed1	d2_SetForm.dialog	inferred	high	GOLDDE.0x00465960,GOLD.0x00475f60	Selects the form and indexes its window array.
 2026-12-17	GOLDTL.0x004727a0	d2_RunRoundSummaryDialog:d2_SetForm.unnamed2	d2_SetForm.windowIndex	inferred	high	GOLDDE.0x00465960,GOLD.0x00475f60	Selects the form and indexes its window array.
+2026-12-17	GOLDTL.0x004379a0	cm_ExGebUpgrade:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	cm_ExGebUpgrade:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	cm_ExGebUpgrade:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	cm_ExGebUpgrade:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	cm_ExGebUpgrade:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	cm_ExUpgradeBuilding:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	cm_ExUpgradeBuilding:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	cm_ExUpgradeBuilding:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	cm_ExUpgradeBuilding:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	cm_ExUpgradeBuilding:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	UpdateSceneLighting:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	UpdateSceneLighting:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	UpdateSceneLighting:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	UpdateSceneLighting:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	UpdateSceneLighting:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	gm_HandleHausbau:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	gm_HandleHausbau:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	gm_HandleHausbau:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	gm_HandleHausbau:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	gm_HandleHausbau:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	he_PickRandomTransporterDummy:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	he_PickRandomTransporterDummy:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	he_PickRandomTransporterDummy:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	he_PickRandomTransporterDummy:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	he_PickRandomTransporterDummy:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	lc_GetGebaeudeBauplatz:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	lc_GetGebaeudeBauplatz:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	lc_GetGebaeudeBauplatz:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	lc_GetGebaeudeBauplatz:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	lc_GetGebaeudeBauplatz:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	lc_GetGebaeudeBauplatz:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	lc_GetGebaeudeBauplatz:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	lc_GetGebaeudeBauplatz:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	lc_GetGebaeudeBauplatz:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	lc_GetGebaeudeBauplatz:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	lc_SetVegetationVisible:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	lc_SetVegetationVisible:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	lc_SetVegetationVisible:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	lc_SetVegetationVisible:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	lc_SetVegetationVisible:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	lc_SetVegetationVisible:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	lc_SetVegetationVisible:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	lc_SetVegetationVisible:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	lc_SetVegetationVisible:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	lc_SetVegetationVisible:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_VisitBuildingScene651c0:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_VisitBuildingScene651c0:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_VisitBuildingScene651c0:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_VisitBuildingScene651c0:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_VisitBuildingScene651c0:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d2_ShowSmapDiagnostics:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d2_ShowSmapDiagnostics:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d2_ShowSmapDiagnostics:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d2_ShowSmapDiagnostics:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d2_ShowSmapDiagnostics:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	AttachAnimLoopedToAll:d3_VisitSceneObjects.a	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	AttachAnimLoopedToAll:d3_VisitSceneObjects.b	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	AttachAnimLoopedToAll:d3_VisitSceneObjects.c	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	AttachAnimLoopedToAll:d3_VisitSceneObjects.q	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	DetachAnimFromAll:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	DetachAnimFromAll:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	DetachAnimFromAll:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	DetachAnimFromAll:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	DetachAnimFromAll:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	GetRndObjectHandle:d3_VisitSceneObjects.a	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	GetRndObjectHandle:d3_VisitSceneObjects.b	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	GetRndObjectHandle:d3_VisitSceneObjects.c	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	GetRndObjectHandle:d3_VisitSceneObjects.q	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	SelectAllTextureSets:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	SelectAllTextureSets:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	SelectAllTextureSets:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	SelectAllTextureSets:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	SelectAllTextureSets:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_ApplySceneLightingPreset:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_ApplySceneLightingPreset:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_ApplySceneLightingPreset:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ApplySceneLightingPreset:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ApplySceneLightingPreset:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_BlendSceneLightingPreset:d3_VisitSceneObjects.a	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_BlendSceneLightingPreset:d3_VisitSceneObjects.b	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_BlendSceneLightingPreset:d3_VisitSceneObjects.c	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_BlendSceneLightingPreset:d3_VisitSceneObjects.q	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CaptureSceneLightingPreset:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CaptureSceneLightingPreset:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CaptureSceneLightingPreset:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CaptureSceneLightingPreset:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CaptureSceneLightingPreset:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_CleanupObjectResources:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_CleanupObjectResources:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_CleanupObjectResources:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_CleanupObjectResources:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_CleanupObjectResources:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CleanupObjectResources:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CleanupObjectResources:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CleanupObjectResources:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CleanupObjectResources:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CleanupObjectResources:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectCombatArenaMarkers:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectCombatArenaMarkers:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectCombatArenaMarkers:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectCombatArenaMarkers:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectCombatArenaMarkers:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_CollectFlaggedObjects:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_CollectFlaggedObjects:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_CollectFlaggedObjects:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_CollectFlaggedObjects:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_CollectFlaggedObjects:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_CollectPolyScreenCorners:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_CollectPolyScreenCorners:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_CollectPolyScreenCorners:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_CollectPolyScreenCorners:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_CollectPolyScreenCorners:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectSceneLights:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectSceneLights:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectSceneLights:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectSceneLights:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectSceneLights:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_CollectUnusedSceneObjects:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_CollectUnusedSceneObjects:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_CollectUnusedSceneObjects:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_CollectUnusedSceneObjects:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_CollectUnusedSceneObjects:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectUnusedSceneObjects:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectUnusedSceneObjects:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectUnusedSceneObjects:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectUnusedSceneObjects:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CollectUnusedSceneObjects:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_ComputeSceneBoundingBox:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_ComputeSceneBoundingBox:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_ComputeSceneBoundingBox:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ComputeSceneBoundingBox:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ComputeSceneBoundingBox:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CountBuildStageMeshes:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CountBuildStageMeshes:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CountBuildStageMeshes:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CountBuildStageMeshes:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CountBuildStageMeshes:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_CreateEntityFlagPennant:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_CreateEntityFlagPennant:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_CreateEntityFlagPennant:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CreateEntityFlagPennant:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_CreateEntityFlagPennant:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_DestroyEntityWimpelNodes:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_DestroyEntityWimpelNodes:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_DestroyEntityWimpelNodes:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_DestroyEntityWimpelNodes:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_DestroyEntityWimpelNodes:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_DisposeObject:d3_VisitSceneObjects.u	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_DisposeObject:d3_VisitSceneObjects.b	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_DisposeObject:d3_VisitSceneObjects.c	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestConquerNode:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestConquerNode:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestConquerNode:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestConquerNode:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestConquerNode:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEnemyWare:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEnemyWare:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEnemyWare:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEnemyWare:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEnemyWare:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEscapeNode:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEscapeNode:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEscapeNode:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEscapeNode:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindNearestEscapeNode:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_FindObjectsAtScreenPoint:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_FindObjectsAtScreenPoint:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_FindObjectsAtScreenPoint:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindObjectsAtScreenPoint:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindObjectsAtScreenPoint:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectAtScreenPoint:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectAtScreenPoint:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectAtScreenPoint:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectAtScreenPoint:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectAtScreenPoint:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectByName:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectByName:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectByName:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectByName:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_FindSceneObjectByName:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectGold:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectGold:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectGold:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectGold:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectGold:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectI:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectI:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectI:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectI:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_FindSceneObjectI:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_FreeObjectInflatedBanks:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_FreeObjectInflatedBanks:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_FreeObjectInflatedBanks:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_FreeObjectInflatedBanks:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_FreeObjectInflatedBanks:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_GetSceneMemorySize:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_GetSceneMemorySize:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_GetSceneMemorySize:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_GetSceneMemorySize:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_GetSceneMemorySize:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_InvalidateSceneRenderCache:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_InvalidateSceneRenderCache:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_InvalidateSceneRenderCache:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_InvalidateSceneRenderCache:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_InvalidateSceneRenderCache:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSceneRenderCache:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSceneRenderCache:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSubTreeFlags:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSubTreeFlags:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSubTreeFlags:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSubTreeFlags:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_InvalidateSubTreeFlags:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_MoveObjectToScene:d3_VisitSceneObjects.s	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_MoveObjectToScene:d3_VisitSceneObjects.o	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_MoveObjectToScene:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_MoveObjectToScene:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_MoveObjectToScene:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_MoveObjectToScene:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_MoveObjectToScene:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_PickObject:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_PickObject:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_PickObject:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_PickObject:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_PickObject:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_PickRandomSceneObjectByName:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_PickRandomSceneObjectByName:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_PickRandomSceneObjectByName:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_PickRandomSceneObjectByName:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_PickRandomSceneObjectByName:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_PlaceBuildingProxyBoxes:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_PlaceBuildingProxyBoxes:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_PlaceBuildingProxyBoxes:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_PlaceBuildingProxyBoxes:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_PlaceBuildingProxyBoxes:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_PopulateQuadtreeNode:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_PopulateQuadtreeNode:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_RebuildWorldScene:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_RebuildWorldScene:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_RebuildWorldScene:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_RebuildWorldScene:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_RebuildWorldScene:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_RefreshObjectEffects:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_RefreshObjectEffects:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_RefreshObjectEffects:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_RefreshObjectEffects:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_RefreshObjectEffects:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_ReloadSceneResources:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_ReloadSceneResources:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_ReloadSceneResources:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ReloadSceneResources:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ReloadSceneResources:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_RemoveSubTreeFromCellTree:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_RemoveSubTreeFromCellTree:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_RemoveSubTreeFromCellTree:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_RemoveSubTreeFromCellTree:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_RemoveSubTreeFromCellTree:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_RenderPlanarReflections:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_RenderPlanarReflections:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_RenderPlanarReflections:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_RenderPlanarReflections:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_RenderPlanarReflections:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_RenderScene:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_RenderScene:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_RenderScene:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_RenderScene:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_RenderScene:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_ReparentFackelLights:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_ReparentFackelLights:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_ReparentFackelLights:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ReparentFackelLights:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_ReparentFackelLights:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_SetHighlightMode:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_SetHighlightMode:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_SetSubtreeColor:d3_VisitSceneObjects.a	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_SetSubtreeColor:d3_VisitSceneObjects.e	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_SetSubtreeColor:d3_VisitSceneObjects.c	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_SetSubtreeColor:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_SetSubtreeColor:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_SetSubtreeColor:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_SetSubtreeColor:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_SetSubtreeColor:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_SetSubtreeVisible:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_SetSubtreeVisible:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_SetupInteriorScene:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_SetupInteriorScene:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_SetupInteriorScene:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_SetupInteriorScene:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_SetupInteriorScene:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildStageMeshes:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildStageMeshes:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildStageMeshes:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildStageMeshes:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildStageMeshes:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildingWimpelTextures:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildingWimpelTextures:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildingWimpelTextures:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildingWimpelTextures:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateBuildingWimpelTextures:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateDaylightPhase:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateDaylightPhase:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateEntityStageMeshes:d3_VisitSceneObjects.h	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateEntityStageMeshes:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_UpdateEntityStageMeshes:d3_VisitSceneObjects.b	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_VisitObjectAttachments:d3_VisitSceneObjectsUntilStopped.unnamed1	d3_VisitSceneObjectsUntilStopped.scene	inferred	high	-	A null node selects the scene root list at +0x80.
+2026-12-17	GOLD.0x00438d40	d3_VisitObjectAttachments:d3_VisitSceneObjectsUntilStopped.unnamed2	d3_VisitSceneObjectsUntilStopped.node	inferred	high	-	Traversal starts at this node and descends into children.
+2026-12-17	GOLD.0x00438d40	d3_VisitObjectAttachments:d3_VisitSceneObjectsUntilStopped.unnamed3	d3_VisitSceneObjectsUntilStopped.flags	inferred	high	-	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLD.0x00438d40	d3_VisitObjectAttachments:d3_VisitSceneObjectsUntilStopped.unnamed4	d3_VisitSceneObjectsUntilStopped.callback	inferred	high	-	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLD.0x00438d40	d3_VisitObjectAttachments:d3_VisitSceneObjectsUntilStopped.unnamed5	d3_VisitSceneObjectsUntilStopped.context	inferred	high	-	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitObjectAttachments:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitObjectAttachments:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitObjectAttachments:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitObjectAttachments:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitObjectAttachments:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitSceneMeshesNoop:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitSceneMeshesNoop:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitSceneMeshesNoop:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitSceneMeshesNoop:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_VisitSceneMeshesNoop:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_find:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_find:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_find:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_find:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_find:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_lookup:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_lookup:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_lookup:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_lookup:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_object_lookup:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_slot_scan:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_scene_slot_scan:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3sm_Rebuild:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3sm_Rebuild:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3sm_Rebuild:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3sm_Rebuild:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3sm_Rebuild:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	GetRndSubObjectHandle:d3_VisitSceneObjects.a	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	GetRndSubObjectHandle:d3_VisitSceneObjects.b	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	GetRndSubObjectHandle:d3_VisitSceneObjects.c	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	GetRndSubObjectHandle:d3_VisitSceneObjects.q	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_BuildSceneQuadtree:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_BuildSceneQuadtree:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	d3_BuildSceneQuadtree:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_BuildSceneQuadtree:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	d3_BuildSceneQuadtree:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLDTL.0x004379a0	d3_SaveSceneFile:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	d3_SaveSceneFile:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.

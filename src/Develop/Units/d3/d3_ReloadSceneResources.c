@@ -1,8 +1,7 @@
-#include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 
-
-void d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
 #include "Develop/Units/d3/client_lighting.h"
 
 /* ADDRESS: GOLDDE 0x004339c0 */
