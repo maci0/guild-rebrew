@@ -801256,31 +801256,37 @@ symbol = "_gm_IsActionAllowedForEntity"
 kind = "FUNCTION"
 ["GOLD.0x00426ba0"]
 size = 521
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/Msx/sb_UnloadSampleBank.c"
-name = "sb_UnloadSampleBank"
-symbol = "_sb_UnloadSampleBank"
+updated_by = "test"
+updated_at = "2026-12-16T13:23:02+00:00"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
+name = "sb_ReleaseSampleBank"
+symbol = "_sb_ReleaseSampleBank"
 kind = "FUNCTION"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
+status = "RELOC"
+moved_from = "src/Develop/Units/Msx/sb_UnloadSampleBank.c"
+similarity = 97.468354
 
 ["GOLD.0x00426ba0".verification]
-source_hash = "0aee482c498cb89535a5af367200a1e0e9ad5446c3755d9878f8aa959782e591"
+source_hash = "3d55b69452a2639e2392f1da235cd0ef29a97e405918f7c98b5b8b0e67855854"
 reference_hash = "256df0e5c3f0d09fad4632749f9bc7426df0acf72b29eac34f1debc46e4dab94"
 reference_size = "521"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ef2ecd23a397c312787a5168f35626e270b719056edf9090192e18f6ae8d6d10"
+headers_hash = "283f83d78721697c2ed14be4dfac87d8e2fe7b486d1d1c5f85387a9ed067ae89"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x426ba0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "3fa34f0f54f8cdeee3e908cdb15c79af668a64a80cb13483e87234c09b8ed40c"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:09:31+00:00"
+defines = "REBREW_GOLD"
+input_hash = "4df51d254c89679fd5dc3ca1cad89b3d81f71b637938403a6c43328e4716fa1d"
+aligned_pairs = 154
+target_instructions = 158
+candidate_instructions = 158
+hunks = 2
+similarity = 97.468354
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T13:23:02+00:00"
 
 [["GOLD.0x00426ba0".binding_history]]
 action = "retire"
@@ -801347,6 +801353,12 @@ file = "src/Develop/Unassigned/GOLD.fcn_00426ba0.c"
 name = "fcn_00426ba0"
 symbol = "_fcn_00426ba0"
 kind = "FUNCTION"
+
+[["GOLD.0x00426ba0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-16T13:23:02.513525+00:00"
+updated_by = "test"
 ["GOLD.0x00528f20"]
 size = 520
 updated_by = "test"

@@ -110,18 +110,24 @@ char* sb_FindOldestUnusedSample(void)
 void m_FreeTracked(int);
 void sb_StopVoice(void*, int);
 
-#ifndef REBREW_GOLD
 #include <stdio.h>
 extern char sb_LogBuffer[256];
+#define SB_LOG_BUF sb_LogBuffer
+
+#ifdef REBREW_GOLD
+#define STR_UNLOAD_BEFORE "Unloading Samplebank %s ... MemUsed before unloading %d bytes."
+#define STR_UNLOAD_AFTER "Finished unloading Samplebank %s ... MemUsed after unloading %d bytes."
+#else
 extern char str_Unloading_Samplebank_s_MemUsed_before_unloading
 	[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
 extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
 	[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
-#define SB_LOG_BUF sb_LogBuffer
 #define STR_UNLOAD_BEFORE str_Unloading_Samplebank_s_MemUsed_before_unloading
 #define STR_UNLOAD_AFTER str_Finished_unloading_Samplebank_s_MemUsed_after_un
+#endif
 
+/* ADDRESS: GOLD 0x00426ba0 */
 /* ADDRESS: GOLDTL 0x004230e0 */
 /* ADDRESS: GOLDDE 0x0041fe90 */
 int sb_ReleaseSampleBank(char* bank_to_release)
@@ -208,7 +214,6 @@ found:
 done:
 	return result;
 }
-#endif
 
 /* ADDRESS: GOLDTL 0x004232f0 */
 /* ADDRESS: GOLDDE 0x004200a0 */

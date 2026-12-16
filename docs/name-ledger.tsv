@@ -7868,3 +7868,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDDE.0x00567460	d2_InitTutCh2GildeStep	d2_FocusTutorialBuilding0x0a	inferred	high	-	Chapter two stores 0x5650b0 at both +1182 and +1394. Use the existing German callback for both nodes.
 2026-12-16	GOLDTL.0x0057f2e0	d2_InitTutCh2GildeStep(void)	d2_InitTutCh2GildeStep(int mode)	inferred	high	-	Match the callback definition and its first-pass test.
 2026-12-16	GOLDTL.0x0057f3b0	d2_FocusTutorialBuilding0x0a(void)	d2_FocusTutorialBuilding0x0a(int step)	inferred	high	GOLDDE.0x005650b0	Match the shared callback definition and its first-pass test.
+2026-12-16	GOLD.0x00426ba0	sb_UnloadSampleBank	sb_ReleaseSampleBank	inferred	high	GOLDTL.0x004230e0,GOLDDE.0x0041fe90	All 27 Gold calls under both spellings reach 0x426ba0. The shared release body matches all 521 bytes after relocation masking.
+2026-12-16	GOLD.0x0040ffe0	a	bank_handle	inferred	high	-	The command dereferences the bank handle once and passes the bank to 0x426ba0.

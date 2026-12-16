@@ -4412,7 +4412,7 @@ void __cdecl d2_FlushQueuedQuads(int a, void* b, char* c)
 {
 }
 
-void __cdecl d2_FocusTutorialBuilding0x0a(void)
+void __cdecl d2_FocusTutorialBuilding0x0a(int step)
 {
 }
 
@@ -6410,10 +6410,6 @@ int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char* a, int b)
 }
 
 void __cdecl sb_LoadSampleBank(int a, int b)
-{
-}
-
-void __cdecl sb_ReleaseSampleBank(int a)
 {
 }
 

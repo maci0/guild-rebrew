@@ -1,8 +1,7 @@
 extern int main_PreloadedSampleBanks[0x80];
 /* Drop every entry of a second pointer table. */
 
-int sb_UnloadSampleBank(int);
-void sb_ReleaseSampleBank(int);
+int sb_ReleaseSampleBank(char* bank_to_release);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00538010 */
@@ -11,7 +10,7 @@ void main_ReleasePreloadedSampleBanks(void)
 	int p;
 	for (p = 0x75df20; p < 0x75e120; p += 4) {
 		if (*(int*) p != 0) {
-			sb_UnloadSampleBank(*(int*) p);
+			sb_ReleaseSampleBank(*(char**) p);
 		}
 	}
 }
@@ -24,7 +23,7 @@ void main_ReleasePreloadedSampleBanks(void)
 
 	for (entry = (int*) &main_PreloadedSampleBanks; (int) entry < ((int) &main_PreloadedSampleBanks + 0x200); entry++) {
 		if (*entry != 0) {
-			sb_ReleaseSampleBank(*entry);
+			sb_ReleaseSampleBank((char*) *entry);
 		}
 	}
 }

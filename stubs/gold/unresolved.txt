@@ -6334,12 +6334,6 @@ cut_StartCombatAttack.c.obj : error LNK2001: unresolved external symbol _cut_Bom
 cut_UpdateActiveBombs.c.obj : error LNK2001: unresolved external symbol _cut_BombSampleBank
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _cut_CrossbowSampleBank
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_CrossbowSampleBank
-d2_ShutdownTutorial.c.obj : error LNK2001: unresolved external symbol _sb_ReleaseSampleBank
-d3snd_FreeObjectSoundBanks.c.obj : error LNK2001: unresolved external symbol _sb_ReleaseSampleBank
-cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _sb_ReleaseSampleBank
-cut_MainDuell.c.obj : error LNK2001: unresolved external symbol _sb_ReleaseSampleBank
-cut_ReleaseSceneContexts.c.obj : error LNK2001: unresolved external symbol _sb_ReleaseSampleBank
-cut_UnloadSampleBank.c.obj : error LNK2001: unresolved external symbol _sb_ReleaseSampleBank
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _cut_CombatSampleBank
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _cut_CombatSampleBank
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _cut_CombatMoveMarkerObject
@@ -10470,7 +10464,6 @@ sb_Init.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
 sb_SetVoicePan.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
 sb_SetVoiceVolume.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
 sb_StopVoice.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
-sb_UnloadSampleBank.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
 sb_PrepareVoice.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
 sb_ResumeOrStartVoice.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
 sb_SetMasterVolume.c.obj : error LNK2001: unresolved external symbol _sb_WaveDriver
@@ -10491,14 +10484,12 @@ sb_LoadEntry.c.obj : error LNK2001: unresolved external symbol _MemUsed
 sb_EnsureSampleMemory.c.obj : error LNK2001: unresolved external symbol _MemUsed
 sb_FindVoiceBySample.c.obj : error LNK2001: unresolved external symbol _MemUsed
 sb_LoadSampleBankFromFile.c.obj : error LNK2001: unresolved external symbol _MemUsed
-sb_UnloadSampleBank.c.obj : error LNK2001: unresolved external symbol _MemUsed
 sb_EnsureSampleMemory.c.obj : error LNK2001: unresolved external symbol _sb_MaxSampleMemory
 sb_Init.c.obj : error LNK2001: unresolved external symbol _sb_MaxSampleMemory
 sb_LoadEntry.c.obj : error LNK2001: unresolved external symbol _sb_MaxSampleMemory
 sb_FindVoiceBySample.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
 sb_GetLastBank.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
 sb_LoadSampleBankFromFile.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
-sb_UnloadSampleBank.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
 sb_FindBankByName.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
 sb_FindBankByPath.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
 sb_FindSampleBank.c.obj : error LNK2001: unresolved external symbol _sb_BankListHead
@@ -10524,7 +10515,7 @@ sb_LoadLocalizedSampleBank.c.obj : error LNK2001: unresolved external symbol _ma
 main_ShutdownClientSubsystems.c.obj : error LNK2001: unresolved external symbol _main_IniLanguage
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _main_IniLanguage
 sb_LoadSampleBankFromFile.c.obj : error LNK2001: unresolved external symbol _sb_LogBuffer
-sb_UnloadSampleBank.c.obj : error LNK2001: unresolved external symbol _sb_LogBuffer
+sb_FindVoiceBySample.c.obj : error LNK2001: unresolved external symbol _sb_LogBuffer
 sb_Init.c.obj : error LNK2001: unresolved external symbol _sb_LogBuffer
 sb_LoadEntry.c.obj : error LNK2001: unresolved external symbol _sb_LogBuffer
 sb_LoadSampleBankFromFile.c.obj : error LNK2001: unresolved external symbol _sb_SampleBasePath

@@ -1,9 +1,7 @@
-/* ecmd_KillSampleBank -- sb_UnloadSampleBank(*arg). */
+int sb_ReleaseSampleBank(char* bank_to_release);
 
-int sb_UnloadSampleBank(int);
-
-int ecmd_KillSampleBank(int* a)
+int ecmd_KillSampleBank(char** bank_handle)
 {
-	sb_UnloadSampleBank(*a);
+	sb_ReleaseSampleBank(*bank_handle);
 	return 0;
 }
