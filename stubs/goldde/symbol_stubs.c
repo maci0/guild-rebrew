@@ -4158,10 +4158,6 @@ int __cdecl d2_InitScreenControls(int a, char* b)
 	return 0;
 }
 
-void __cdecl d2_InitTutCh2GildeStep(void)
-{
-}
-
 void __cdecl d2_LoadingScreenTimerCallback(void)
 {
 }

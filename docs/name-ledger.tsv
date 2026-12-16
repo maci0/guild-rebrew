@@ -7865,3 +7865,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x0046a950	d2_AddWindowValueGauge	d2_AddWindowSlider	inferred	high	-	Gold workshop dialog at 0x57d250. Bind 3 native calls to the verified Gold definition. TL calls retain their existing names.
 2026-12-16	GOLD.0x004755f0	d2_CenterDialogWindows	d2_CenterTopLevelWindows	inferred	high	-	Gold workshop dialog at 0x57d250. Bind 1 native call to the verified Gold definition. TL calls retain their existing names.
 2026-12-16	GOLD.0x0052ea60	d2_InitWindowBounds	d2_UpdateWindowSpriteBounds	inferred	high	-	Gold workshop dialog at 0x57d250. Bind 1 native call to the verified Gold definition. TL calls retain their existing names.
+2026-12-16	GOLDDE.0x00567460	d2_InitTutCh2GildeStep	d2_FocusTutorialBuilding0x0a	inferred	high	-	Chapter two stores 0x5650b0 at both +1182 and +1394. Use the existing German callback for both nodes.
+2026-12-16	GOLDTL.0x0057f2e0	d2_InitTutCh2GildeStep(void)	d2_InitTutCh2GildeStep(int mode)	inferred	high	-	Match the callback definition and its first-pass test.
+2026-12-16	GOLDTL.0x0057f3b0	d2_FocusTutorialBuilding0x0a(void)	d2_FocusTutorialBuilding0x0a(int step)	inferred	high	GOLDDE.0x005650b0	Match the shared callback definition and its first-pass test.

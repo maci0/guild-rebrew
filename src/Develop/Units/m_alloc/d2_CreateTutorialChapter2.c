@@ -46,9 +46,9 @@ void d2_CheckTutCh2Step2Done(void);
 void d2_CheckTutCh2Step3Done(void);
 void d2_CheckTutCh2RathausStepDone(void);
 void d2_UpdateTutCh2Cat0dStep(void);
-void d2_InitTutCh2GildeStep(void);
+void d2_InitTutCh2GildeStep(int mode);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void d2_FocusTutorialBuilding0x0a(void);
+void d2_FocusTutorialBuilding0x0a(int step);
 void d2_UpdateTutCh2Node74Step(void);
 
 /* ADDRESS: GOLD 0x00579100 */
@@ -344,7 +344,7 @@ int* d2_CreateTutorialChapter2(void)
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xf] = (int) d2_AllowTutCh2RathausMsg19;
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDE)
 	p[0xd] = (int) d2_FocusTutorialBuilding0x0a;
 #else
 	p[0xd] = (int) d2_InitTutCh2GildeStep;

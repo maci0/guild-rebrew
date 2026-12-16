@@ -128704,26 +128704,26 @@ name = "d2_CreateTutorialChapter2"
 similarity = 88.766519
 
 ["GOLD.0x00579100".verification]
-source_hash = "25fe907362fc4b0830022987e637ba914625bd4c0e51ec95fe4968a9438a390d"
+source_hash = "9582958840a987dce5c1bae5b877cd973cc09d2da535b2befe8b32f5361accb1"
 reference_hash = "f1136c06cedc8a281a8fe463848091159897f73d9fa248004dacda31c6c6ccd0"
 reference_size = "1839"
-headers_hash = "452916cf5b421d68dd5f205328352c0daf22d373af63957544ac00122a448168"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "4ea788bf3c6afccd3c72ca61f47cf60d1fc05695459aeedabaf639618f62860f"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x579100"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a624213a44b4f39a182270d9c28a20216c6550f25e63ab005a9c54d36dc113ad"
+input_hash = "e2e39d12addc8b78c01801cd4c5e139797e86ad23ab74b7d153e4f1d3047b0c8"
 aligned_pairs = 403
 target_instructions = 454
 candidate_instructions = 454
 hunks = 44
 similarity = 88.766519
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-16T13:14:59+00:00"
 
 [["GOLD.0x00579100".status_history]]
 old_status = "RELOC"
@@ -885322,13 +885322,16 @@ source_hash = "3a39a3c04822316cdf88a59cb835f68237972a2855ce0748cc7c770d457ab3e0"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
 
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLD]
-source_hash = "48ef5a7cd914e3ec0f1ca2cecebb2cd2ed10baf2b89c1f5141f04252bc71d2b5"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+source_hash = "175813f1b9da9f9935e1954815259bd69c3b96072b3b9855d254a0dc940222db"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x57912e to 0x57978e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged."
 
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLDDE]
-source_hash = "48ef5a7cd914e3ec0f1ca2cecebb2cd2ed10baf2b89c1f5141f04252bc71d2b5"
-evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+source_hash = "175813f1b9da9f9935e1954815259bd69c3b96072b3b9855d254a0dc940222db"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x56748e to 0x567aee retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged."
 
+[source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLDTL]
+source_hash = "175813f1b9da9f9935e1954815259bd69c3b96072b3b9855d254a0dc940222db"
+evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence. Reviewed 2026-12-16. All nine fills from 0x58171e to 0x581d7e retain the same inline EDI and EBX reloads, LEA alignment, three REP passes and residual count as the other two editions. The callback edits leave the fills unchanged."
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLD]
 source_hash = "7b94eee9cd95b2f31ab191a415db2a8661ac97a3dd258941d824a2a129622887"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
@@ -1082108,26 +1082111,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:53:01+00:00"
 
 ["GOLDDE.0x00567460".verification]
-source_hash = "25fe907362fc4b0830022987e637ba914625bd4c0e51ec95fe4968a9438a390d"
+source_hash = "9582958840a987dce5c1bae5b877cd973cc09d2da535b2befe8b32f5361accb1"
 reference_hash = "4e3ef5a10b709fbd030d34e969580c68e62ec136cff2f6acdcb4a7869e1b2b26"
 reference_size = "1839"
-headers_hash = "452916cf5b421d68dd5f205328352c0daf22d373af63957544ac00122a448168"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4ea788bf3c6afccd3c72ca61f47cf60d1fc05695459aeedabaf639618f62860f"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x567460"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "7e6986ab58061ff8d845a0dba9bba645076f5ad168a7f8127026e71f0c073f63"
+input_hash = "55d540b307d9005293d76aa649dc6745efe0e779375c753ca6e62d592cc2287b"
 aligned_pairs = 403
 target_instructions = 454
 candidate_instructions = 454
 hunks = 44
 similarity = 88.766519
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:40+00:00"
+writer = "test"
+measured_at = "2026-12-16T13:15:42+00:00"
 ["GOLDDE.0x00567b90"]
 file = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c"
 name = "d2_CreateTutorialChapter3"
