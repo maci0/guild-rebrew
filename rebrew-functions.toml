@@ -681272,33 +681272,32 @@ file = "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c"
 symbol = "_gm_GenerateLoanOffers"
 name = "gm_GenerateLoanOffers"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 94.333333
+updated_by = "test"
+updated_at = "2026-12-16T17:33:08+00:00"
+status = "RELOC"
+similarity = 99.333333
 
 ["GOLDTL.0x0050d6d0".verification]
-source_hash = "5d1aff5a8151bfab60c559da096140480be630cb401400c3b2f09785955c4ed0"
+source_hash = "f855540007add1b867adc1bbf824f240bd577bca3ed37d2dc792200572f5c554"
 reference_hash = "760547d5738dcaf6fbc85be453b72535679113bb5246bc0b4f659536596f3946"
 reference_size = "1003"
-headers_hash = "cdc4ed428073c5bfc4cd39e0974558d18de704e617a4b4baf523c0584fcbd8b9"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "7516e0836e0a09217bff74852efd91db3d74718e7c36c73c5c5fd4072a864e9c"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50d6d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "a1130211c544db3bcd21958a33bc601ee264e765dfed9560b7b52743c2e15ec8"
-aligned_pairs = 283
+input_hash = "03721411621661f90e756e14f662fb5956f567ad3bb4dc52b88dbd0948bd9826"
+aligned_pairs = 298
 target_instructions = 300
 candidate_instructions = 300
-hunks = 18
-similarity = 94.333333
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:27+00:00"
+hunks = 2
+similarity = 99.333333
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T17:33:08+00:00"
 
 [["GOLDTL.0x0050d6d0".status_history]]
 old_status = "STUB"
@@ -681310,6 +681309,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-25T07:55:24.950355+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0050d6d0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T17:33:08.481545+00:00"
 updated_by = "test"
 ["GOLDTL.0x004c2860"]
 size = 1008
@@ -843939,35 +843944,35 @@ kind = "FUNCTION"
 ["GOLD.0x0050a250"]
 size = 1003
 updated_by = "test"
-updated_at = "2026-12-02T23:54:22+00:00"
+updated_at = "2026-12-16T17:33:44+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c"
 name = "gm_GenerateLoanOffers"
 symbol = "_gm_GenerateLoanOffers"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 94.333333
+status = "RELOC"
+similarity = 99.333333
 
 ["GOLD.0x0050a250".verification]
-source_hash = "5d1aff5a8151bfab60c559da096140480be630cb401400c3b2f09785955c4ed0"
+source_hash = "f855540007add1b867adc1bbf824f240bd577bca3ed37d2dc792200572f5c554"
 reference_hash = "1ec5ea000370c0defdf22d8fe2f7cb0da66bd3a72fef4d000f45714efbd6a89a"
 reference_size = "1003"
-headers_hash = "cdc4ed428073c5bfc4cd39e0974558d18de704e617a4b4baf523c0584fcbd8b9"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "7516e0836e0a09217bff74852efd91db3d74718e7c36c73c5c5fd4072a864e9c"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x50a250"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e7ad279919dd115a79099d6bbf2bb03b69c68f9820c55d2a6b4a605a1859dd4b"
-aligned_pairs = 283
+input_hash = "676f803832996540c8a0ae006ce1bca47777fc2e67f0440beb97d3339dcabcc7"
+aligned_pairs = 298
 target_instructions = 300
 candidate_instructions = 300
-hunks = 18
-similarity = 94.333333
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:31+00:00"
+hunks = 2
+similarity = 99.333333
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T17:33:44+00:00"
 
 [["GOLD.0x0050a250".binding_history]]
 action = "retire"
@@ -844034,6 +844039,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c"
 name = "gm_GenerateLoanOffers"
 symbol = "_gm_GenerateLoanOffers"
 kind = "FUNCTION"
+
+[["GOLD.0x0050a250".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T17:33:44.151810+00:00"
+updated_by = "test"
 ["GOLD.0x004072a0"]
 size = 1006
 updated_by = "test"
@@ -995885,32 +995896,39 @@ name = "gm_GenerateLoanOffers"
 kind = "FUNCTION"
 symbol = "_gm_GenerateLoanOffers"
 size = 1003
-status = "NEAR_MATCHING"
-similarity = 94.333333
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+status = "RELOC"
+similarity = 99.333333
+updated_by = "test"
+updated_at = "2026-12-16T17:33:27+00:00"
 
 ["GOLDDE.0x004f8420".verification]
-source_hash = "5d1aff5a8151bfab60c559da096140480be630cb401400c3b2f09785955c4ed0"
+source_hash = "f855540007add1b867adc1bbf824f240bd577bca3ed37d2dc792200572f5c554"
 reference_hash = "7b66eef9a7c377a347a9f8c64f2889cbda848516d1a05d48dfa0e6ba7bd86089"
 reference_size = "1003"
-headers_hash = "cdc4ed428073c5bfc4cd39e0974558d18de704e617a4b4baf523c0584fcbd8b9"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "7516e0836e0a09217bff74852efd91db3d74718e7c36c73c5c5fd4072a864e9c"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4f8420"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "4ace26b050114592ce95bb3562188e338a7e44a6277c8c785a9083322ef0822b"
-aligned_pairs = 283
+input_hash = "450c7a8eb2175cd767a19b56f7674de5f73c3048f542be416e1b8bb0fc780982"
+aligned_pairs = 298
 target_instructions = 300
 candidate_instructions = 300
-hunks = 18
-similarity = 94.333333
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:39+00:00"
+hunks = 2
+similarity = 99.333333
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T17:33:27+00:00"
+
+
+[["GOLDDE.0x004f8420".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T17:33:27.028816+00:00"
+updated_by = "test"
 ["GOLDDE.0x004f3e70"]
 file = "src/Develop/DieGildeAddOn/game/gm_GenerateShuffledIndices.c"
 name = "gm_GenerateShuffledIndices"
