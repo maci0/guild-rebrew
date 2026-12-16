@@ -686051,33 +686051,32 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartKreditNehmen.c"
 symbol = "_ai_StartKreditNehmen"
 name = "ai_StartKreditNehmen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-similarity = 90.6832298136646
+updated_by = "test"
+updated_at = "2026-12-16T14:12:35+00:00"
+status = "RELOC"
+similarity = 99.753086
 
 ["GOLDTL.0x0049e900".verification]
-source_hash = "8a5e1cf5f22f8e10b82da9195f5e75491c88bd188030141192929e0dd7639366"
+source_hash = "430fab1c60f5f7b50ba8468a92f96a5022ce2f062a0f02f0dbfe4bbe2740f3a9"
 reference_hash = "193f43cc7c144e1826d95315c55af313c0c78a400dc2f6a42894fef92007c6ab"
 reference_size = "1191"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "00e0f61af27093da2ed9e32ef43d241f7dd73b00b4948021a8a5405a45761046"
+headers_hash = "57e69dd024a43eeed3ed7c3295acc54fc53342e27e3ee29ea6570bfe6382f885"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x49e900"
 context_hash = ""
-defines = "[]"
-input_hash = "444ca2273193fd068d635bfc155f3a57a99901a7093029e1913ffe79bff43d7c"
-aligned_pairs = 365
+defines = "(none)"
+input_hash = "9c080291f3b03ebc894743e2cd7f79672fc3d4b6ea1313228ad3642fd71f68e4"
+aligned_pairs = 404
 target_instructions = 405
-candidate_instructions = 400
-hunks = 27
-similarity = 90.6832298136646
-status = "STUB"
+candidate_instructions = 405
+hunks = 1
+similarity = 99.753086
+status = "RELOC"
 writer = "test"
-measured_at = "2026-11-19T01:46:11+00:00"
+measured_at = "2026-12-16T14:12:35+00:00"
 
 [["GOLDTL.0x0049e900".status_history]]
 old_status = "STUB"
@@ -686089,6 +686088,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-17T12:31:45.539339+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0049e900".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-16T14:12:35.414791+00:00"
 updated_by = "test"
 ["GOLDTL.0x0058bb10"]
 size = 1205
@@ -1107472,32 +1107477,37 @@ kind = "FUNCTION"
 symbol = "_ai_StartKreditNehmen"
 size = 1191
 updated_by = "test"
-updated_at = "2026-12-01T08:11:59+00:00"
-status = "SIZE_MISMATCH"
-similarity = 70.310559
+updated_at = "2026-12-16T14:12:58+00:00"
+status = "RELOC"
+similarity = 99.753086
 
 ["GOLDDE.0x0048d330".verification]
-source_hash = "750af2a75d41353413bc148c619525ace7a8ec20e972c44837cab8f5c94f7d63"
+source_hash = "430fab1c60f5f7b50ba8468a92f96a5022ce2f062a0f02f0dbfe4bbe2740f3a9"
 reference_hash = "30600f602f4c13de53b270b8071872afb6960eecc0e8bc57e4b3475edd371aa8"
 reference_size = "1191"
-headers_hash = "0b1b7231f470c263de2942c9b86db67b2707df95752c87b08e71df9e67713d17"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "57e69dd024a43eeed3ed7c3295acc54fc53342e27e3ee29ea6570bfe6382f885"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x48d330"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "acc5a6e4cda06747199b02405d8e7c4654d0ab3e570c47bcedae150dc35cfaab"
-aligned_pairs = 283
+input_hash = "0cbf2d6a4bb9a4008980ee52c406e8cd61b71f03c14d0a0130e5515485730e8e"
+aligned_pairs = 404
 target_instructions = 405
-candidate_instructions = 400
-hunks = 80
-similarity = 70.310559
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+candidate_instructions = 405
+hunks = 1
+similarity = 99.753086
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T14:12:58+00:00"
 
+[["GOLDDE.0x0048d330".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T14:12:58.269978+00:00"
+updated_by = "test"
 ["GOLDDE.0x0048da30"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartChangeProfession.c"
 name = "ai_StartChangeProfession"

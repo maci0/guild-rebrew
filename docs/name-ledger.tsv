@@ -7884,3 +7884,17 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x0046e700	resource	field	inferred	high	-	Compare the indexed UI_FIELD with the current selection before clearing it.
 2026-12-16	GOLD.0x0046e700	stack	z_order	inferred	high	-	Scan d2_ZOrderStack for the removed control.
 2026-12-16	GOLD.0x0046e700	count	child_count	inferred	high	-	Parent count bounds the child ID scan and list shift.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.v	ai_StartKreditNehmen.step_and_thresholds	inferred	high	GOLDDE.0x0048d330	Slot zero advances the building search. Slots one through three bound budgets by level.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.rec	ai_StartKreditNehmen.offer_terms	inferred	high	GOLDDE.0x0048d330	The selected triple supplies principal, days and interest percent.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.n	ai_StartKreditNehmen.active_action_count	inferred	high	GOLDDE.0x0048d330	Count the 0x23 search results for the target ID before the random check.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.n	ai_StartKreditNehmen.offer_count	inferred	high	GOLDDE.0x0048d330	The loan generator returns the bound for both scoring loops.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.i	ai_StartKreditNehmen.remaining_slots	inferred	high	GOLDDE.0x0048d330	Each search stops after 256 probes.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.i	ai_StartKreditNehmen.offer_index	inferred	high	GOLDDE.0x0048d330	Select the term triple and score for each generated offer.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.j	ai_StartKreditNehmen.building_index	inferred	high	GOLDDE.0x0048d330	The search wraps at 256 and indexes 0xa9-byte building records.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.best	ai_StartKreditNehmen.best_offer	inferred	high	GOLDDE.0x0048d330	The maximum score selects the term triple copied to the action.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.e	ai_StartKreditNehmen.target_building	inferred	high	GOLDDE.0x0048d330	Its entity ID fills loan_target_building_id.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.e2	ai_StartKreditNehmen.lender	inferred	high	GOLDDE.0x0048d330	The kind-five building supplies the lender ID and offers.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.row	ai_StartKreditNehmen.building_prototype	inferred	high	GOLDDE.0x0048d330	The building type indexes a 0x24d-byte prototype for kind and level.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.d	ai_StartKreditNehmen.threshold_scale	inferred	high	GOLDDE.0x0048d330	Square the fraction of the ten-hour window remaining to scale all three thresholds.
+2026-12-16	GOLDTL.0x0049e900	ai_StartKreditNehmen.d	ai_StartKreditNehmen.best_score	inferred	high	GOLDDE.0x0048d330	Compare each score with the running maximum before updating the selected offer.
+2026-12-16	GOLDTL.0x00662a94	g_662a94	flt_neg_1_0	inferred	high	GOLDDE.0x006159b4	Both loan rejection operands load the registered float with bits 0xbf800000. Reuse its name in the loan routine.

@@ -17,7 +17,7 @@ extern int ai_SmallCellSearchSteps[];
 extern int gm_GameTimeHour;
 extern unsigned char* lpGebaeudePROT;
 
-extern float g_662a94;
+extern float flt_neg_1_0;
 extern float flt_0_0;
 
 extern unsigned short gm_RandomMod(int);
@@ -26,6 +26,9 @@ extern char* he_fn_Handlung(void);
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDE 0x0048d330 */
@@ -42,159 +45,159 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 #define AI_CREDIT_THRESHOLD_3 0x664370
 #define AI_CREDIT_RATE_SCALE 0x662dbc
 #endif
-	int v[4];
-	int rec[9];
+	int step_and_thresholds[4];
+	int offer_terms[9];
 	GM_LAW_ENTRY law;
 	float score[4];
-	int n;
-	int i;
-	int j;
-	int t;
-	int best;
-	BUILDING_RECORD* e;
-	BUILDING_RECORD* e2;
-	BuildingRow* row;
-	float d;
+	int offer_count;
+	int remaining_slots;
+	int building_index;
+	int active_action_count;
+	int offer_index;
+	float threshold_scale;
+	int best_offer;
+	BUILDING_RECORD* target_building;
+	BUILDING_RECORD* lender;
+	BuildingRow* building_prototype;
+	float best_score;
 
-	v[0] = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
+	step_and_thresholds[0] = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	if (((char*) target)[2] == 3) {
 		return 0;
 	}
 	if (code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11) {
 		return 0;
 	}
-	n = 0;
-	if (he_StartHandlungSearch(2, 0, 0x23, 2, *(unsigned short*) ent) != 0) {
+	active_action_count = 0;
+	if (he_StartHandlungSearch(2, 0, 0x23, 2, *(unsigned short*) target) != 0) {
 		do {
-			n++;
+			active_action_count++;
 		} while (he_fn_Handlung() != 0);
 	}
-	if (gm_RandomMod(10) <= n) {
+	if (gm_RandomMod(10) < active_action_count + 1) {
 		return 0;
 	}
 	if (code == 0x33) {
-		t = (gm_GameTimeHour & 0xffff) - 8;
-		if (t <= 0 || t < 10) {
-			t = t > 0 ? t : 0;
-		}
-		else {
-			t = 10;
-		}
-		d = (10 - t) * 0.1f;
-		d = d * d;
-		v[1] = (*(float*) AI_CREDIT_THRESHOLD_1 * d);
-		v[2] = (*(float*) AI_CREDIT_THRESHOLD_2 * d);
-		v[3] = (d * *(float*) AI_CREDIT_THRESHOLD_3);
-		i = 0x100;
-		j = gm_RandomMod(i);
+		threshold_scale = (10 - MIN(MAX((gm_GameTimeHour & 0xffff) - 8, 0), 10)) * 0.1f;
+		threshold_scale = threshold_scale * threshold_scale;
+		step_and_thresholds[1] = (*(float*) AI_CREDIT_THRESHOLD_1 * threshold_scale);
+		step_and_thresholds[2] = (*(float*) AI_CREDIT_THRESHOLD_2 * threshold_scale);
+		step_and_thresholds[3] = (threshold_scale * *(float*) AI_CREDIT_THRESHOLD_3);
+		remaining_slots = 0x100;
+		building_index = gm_RandomMod(remaining_slots);
 		for (;;) {
-			e = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
-			if (e->type.c != 0 && e->slot_index.s16 == *target) {
-				row = &((BuildingRow*) lpGebaeudePROT)[e->type.u8];
-				if (((1 << row->kind) & 0x7d4390) != 0 && e->ai_budget_allowance < v[row->level]) {
+			target_building = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + building_index * 0xa9);
+			if (target_building->type.c != 0 && target_building->slot_index.s16 == *target) {
+				building_prototype = &((BuildingRow*) lpGebaeudePROT)[target_building->type.u8];
+				if (((1 << building_prototype->kind) & 0x7d4390) != 0 &&
+					target_building->ai_budget_allowance < step_and_thresholds[building_prototype->level]) {
 					break;
 				}
 			}
-			i--;
-			j = (j + v[0]) % 0x100;
-			if (i == 0) {
+			remaining_slots--;
+			building_index = (building_index + step_and_thresholds[0]) % 0x100;
+			if (remaining_slots == 0) {
 				return 0;
 			}
 		}
-		i = 0x100;
-		j = gm_RandomMod(i);
+		remaining_slots = 0x100;
+		building_index = gm_RandomMod(remaining_slots);
 		for (;;) {
-			e2 = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
-			if (e2->type.c != 0 && e2->slot_index.s16 != *target &&
-				((BuildingRow*) lpGebaeudePROT)[e2->type.u8].kind == 5) {
+			lender = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + building_index * 0xa9);
+			if (lender->type.c != 0 && lender->slot_index.s16 != *target &&
+				((BuildingRow*) lpGebaeudePROT)[lender->type.u8].kind == 5) {
 				break;
 			}
-			i--;
-			j = (j + v[0]) % 0x100;
-			if (i == 0) {
+			remaining_slots--;
+			building_index = (building_index + step_and_thresholds[0]) % 0x100;
+			if (remaining_slots == 0) {
 				return 0;
 			}
 		}
-		n = gm_GenerateLoanOffers((char*) e2, target, 3, rec);
-		if (n <= 0) {
+		offer_count = gm_GenerateLoanOffers((char*) lender, target, 3, offer_terms);
+		if (offer_count <= 0) {
 			return 0;
 		}
 		gm_GetLawEntry(0xe, &law);
-		for (i = 0; i < n; i++) {
-			score[i + 1] = (float) (law.value - 2) / rec[i * 3 + 2] *
-						   (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
+		for (offer_index = 0; offer_index < offer_count; offer_index++) {
+			score[offer_index + 1] = (float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
+									 (offer_terms[offer_index * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) *
+									 offer_terms[offer_index * 3];
 		}
-		d = flt_0_0;
-		best = -1;
-		for (i = 0; i < n; i++) {
-			if (d < score[i + 1]) {
-				d = score[i + 1];
-				best = i;
+		best_score = flt_0_0;
+		best_offer = -1;
+		for (offer_index = 0; offer_index < offer_count; offer_index++) {
+			if (best_score < score[offer_index + 1]) {
+				best_score = score[offer_index + 1];
+				best_offer = offer_index;
 			}
 		}
 		/* Preserve the measured native bounds check. */
-		/* clang-format off */
-		if (best < 0 && best > 2)
-			return 0;
-		/* clang-format on */
+		if (best_offer < 0) {
+			if (best_offer > 2) {
+				return 0;
+			}
+		}
 		((AI_CREDIT_ACTION*) out1)->kind = 4;
-		((AI_CREDIT_ACTION*) out1)->lender_building_id = e2->entity_id.s32;
-		((AI_CREDIT_ACTION*) out1)->loan_target_building_id = e->entity_id.s32;
+		((AI_CREDIT_ACTION*) out1)->lender_building_id = lender->entity_id.s32;
+		((AI_CREDIT_ACTION*) out1)->loan_target_building_id = target_building->entity_id.s32;
 		((AI_CREDIT_TERMS*) out2)->kind = 0x14;
-		((AI_CREDIT_TERMS*) out2)->principal_amount = rec[best * 3];
-		((AI_CREDIT_TERMS*) out2)->term_days = rec[best * 3 + 1];
-		((AI_CREDIT_TERMS*) out2)->interest_rate_percent = rec[best * 3 + 2];
+		((AI_CREDIT_TERMS*) out2)->principal_amount = offer_terms[best_offer * 3];
+		((AI_CREDIT_TERMS*) out2)->term_days = offer_terms[best_offer * 3 + 1];
+		((AI_CREDIT_TERMS*) out2)->interest_rate_percent = offer_terms[best_offer * 3 + 2];
 		return 0x33;
 	}
 	if (((AI_CREDIT_SHORTFALL_REQUEST*) out1)->kind != 0x12) {
 		return 0;
 	}
-	i = 0x100;
-	j = gm_RandomMod(i);
+	remaining_slots = 0x100;
+	building_index = gm_RandomMod(remaining_slots);
 	for (;;) {
-		e2 = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
-		if (e2->type.c != 0 && e2->slot_index.s16 != *target &&
-			((BuildingRow*) lpGebaeudePROT)[e2->type.u8].kind == 5) {
+		lender = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + building_index * 0xa9);
+		if (lender->type.c != 0 && lender->slot_index.s16 != *target &&
+			((BuildingRow*) lpGebaeudePROT)[lender->type.u8].kind == 5) {
 			break;
 		}
-		i--;
-		j = (j + v[0]) % 0x100;
-		if (i == 0) {
+		remaining_slots--;
+		building_index = (building_index + step_and_thresholds[0]) % 0x100;
+		if (remaining_slots == 0) {
 			return 0;
 		}
 	}
-	n = gm_GenerateLoanOffers((char*) e2, target, 3, rec);
-	if (n <= 0) {
+	offer_count = gm_GenerateLoanOffers((char*) lender, target, 3, offer_terms);
+	if (offer_count <= 0) {
 		return 0;
 	}
 	gm_GetLawEntry(0xe, &law);
-	for (i = 0; i < n; i++) {
-		if ((unsigned int) rec[i * 3] > (unsigned int) ((AI_CREDIT_SHORTFALL_REQUEST*) out1)->credit_shortfall) {
-			score[i + 1] = (float) (law.value - 2) / rec[i * 3 + 2] *
-						   (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
+	for (offer_index = 0; offer_index < offer_count; offer_index++) {
+		if ((unsigned int) offer_terms[offer_index * 3] >
+			(unsigned int) ((AI_CREDIT_SHORTFALL_REQUEST*) out1)->credit_shortfall) {
+			score[offer_index + 1] = (float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
+									 (offer_terms[offer_index * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) *
+									 offer_terms[offer_index * 3];
 		}
 		else {
-			score[i + 1] = g_662a94;
+			score[offer_index + 1] = flt_neg_1_0;
 		}
 	}
-	d = flt_0_0;
-	best = -1;
-	for (i = 0; i < n; i++) {
-		if (d < score[i + 1]) {
-			d = score[i + 1];
-			best = i;
+	best_score = flt_0_0;
+	best_offer = -1;
+	for (offer_index = 0; offer_index < offer_count; offer_index++) {
+		if (best_score < score[offer_index + 1]) {
+			best_score = score[offer_index + 1];
+			best_offer = offer_index;
 		}
 	}
-	if (best < 0 || best > 2) {
+	if (best_offer < 0 || best_offer > 2) {
 		return 0;
 	}
 	((AI_CREDIT_ACTION*) out1)->kind = 4;
-	((AI_CREDIT_ACTION*) out1)->lender_building_id = e2->entity_id.s32;
+	((AI_CREDIT_ACTION*) out1)->lender_building_id = lender->entity_id.s32;
 	((AI_CREDIT_ACTION*) out1)->loan_target_building_id = -1;
 	((AI_CREDIT_TERMS*) out2)->kind = 0x14;
-	((AI_CREDIT_TERMS*) out2)->principal_amount = rec[best * 3];
-	((AI_CREDIT_TERMS*) out2)->term_days = rec[best * 3 + 1];
-	((AI_CREDIT_TERMS*) out2)->interest_rate_percent = rec[best * 3 + 2];
+	((AI_CREDIT_TERMS*) out2)->principal_amount = offer_terms[best_offer * 3];
+	((AI_CREDIT_TERMS*) out2)->term_days = offer_terms[best_offer * 3 + 1];
+	((AI_CREDIT_TERMS*) out2)->interest_rate_percent = offer_terms[best_offer * 3 + 2];
 	return 0x33;
 #undef AI_CREDIT_THRESHOLD_1
 #undef AI_CREDIT_THRESHOLD_2
