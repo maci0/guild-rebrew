@@ -1,5 +1,6 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <string.h>
 
 /* SIZE 0x5c */
@@ -32,7 +33,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 Tex* d2_CreateSurface(TexDesc*, int);
-void d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, Tex*);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, Tex* dst);
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
 void d2_LockSurface(Tex*);
 void d2_UnlockSurface(Tex*);

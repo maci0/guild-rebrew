@@ -1,7 +1,6 @@
-#include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef void (__stdcall* ClearFn)(D3D_DEVICE_VIEW*, int, int, int, int, float, int);
-
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
+typedef void(__stdcall* ClearFn)(D3D_DEVICE_VIEW*, int, int, int, int, float, int);
 
 extern int d2_ProgressOverlayGaugeId;
 
@@ -25,7 +24,7 @@ typedef struct D2_PROGRESS_SURF {
 } D2_PROGRESS_SURF;
 
 void d2_DestroyGuiElement(int h);
-void d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* src, int sx, int sy, void* dst);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, void* src, int dst_x, int dst_y, void* dst);
 int d2_ClearSurface(char* surface);
 int d2_LockSurface(char* s);
 void d3_UnlockSurfaceHandle(void* s);
@@ -64,7 +63,8 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 	}
 	if (phase == 0) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max);
-	} else if (phase == 1) {
+	}
+	else if (phase == 1) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max + 200);
 		if (cur >= max - 1) {
 			d2_DestroyGuiElement(d2_ProgressOverlayGaugeId);
@@ -96,9 +96,11 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		d2_SuppressOverlay = 1;
 		d2_UpdateHudVisibility(0);
 		d2_MarkDialogFormControls(1);
-		((ClearFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[36])((d3_Direct3DDevice8), 0, 0, 1, 0, 1.0f, 0);
+		((ClearFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			 ->vtbl->unk_00[36])((d3_Direct3DDevice8), 0, 0, 1, 0, 1.0f, 0);
 		d2_ProgressOverlayStepCounter = 0;
-		d2_ProgressOverlayGaugeId = d2_CreateValueGauge(d2_ViewportWidth / 2 - 0xcd, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
+		d2_ProgressOverlayGaugeId =
+			d2_CreateValueGauge(d2_ViewportWidth / 2 - 0xcd, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, 0);
 		if (d2_ProgressOverlayGaugeId == -1) {
 			d2_ProgressOverlayStepCounter++;
@@ -107,7 +109,8 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 	}
 	if (phase == 0) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max);
-	} else if (phase == 1) {
+	}
+	else if (phase == 1) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max + 200);
 		if (cur >= max - 1) {
 			d2_DestroyElement(d2_ProgressOverlayGaugeId);

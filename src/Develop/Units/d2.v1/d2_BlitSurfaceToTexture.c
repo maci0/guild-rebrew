@@ -4,7 +4,7 @@
 typedef struct Target Target;
 typedef struct BlitTargetVtable {
 	void* entries[5];
-	int (__stdcall *Blt)(Target* dst, int* dst_rect, Target* source, int* src_rect, unsigned long flags, void* effects);
+	int(__stdcall* Blt)(Target* dst, int* dst_rect, Target* source, int* src_rect, unsigned long flags, void* effects);
 } BlitTargetVtable;
 
 struct Target {
@@ -46,7 +46,7 @@ typedef struct Desc {
 /* SIZE 0x5c */
 
 char* d2_CreateSurface(Desc* d, int kind);
-int d2_BlitSurfaceCore(int x, int y, int w, int h, void* a, int sx, int sy, void* b);
+int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, void* src, int dst_x, int dst_y, void* dst);
 void d2_ReleaseSurface(char* img);
 void d2_LockSurface(Target* t);
 void d2_UnlockSurface(Target* t);
@@ -85,8 +85,9 @@ int d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int s
 		sy = 0;
 	}
 #if defined(REBREW_GOLD)
-	if (h == 0 || w == 0)
+	if (h == 0 || w == 0) {
 		return 0;
+	}
 	if (t != 0) {
 		source[0] = x;
 		source[1] = y;
@@ -116,7 +117,8 @@ int d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int s
 				return 0;
 			}
 			t->handle = handle;
-		} else {
+		}
+		else {
 			handle = t->handle;
 		}
 		memset(&d, 0, sizeof(d));
@@ -130,7 +132,8 @@ int d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int s
 	}
 	if (locked != 0) {
 		d2_LockSurface(t);
-	} else {
+	}
+	else {
 		d2_UnlockSurface(t);
 	}
 #endif

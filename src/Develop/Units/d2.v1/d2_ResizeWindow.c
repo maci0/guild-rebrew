@@ -6,8 +6,7 @@ void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #endif
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int w;
 	int h;
@@ -18,16 +17,14 @@ typedef struct
 #endif
 } D2_SURFACE_DESC;
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int w;
 	int h;
 } D2_SURF_VIEW;
 
 #if defined(REBREW_GOLD)
-typedef struct
-{
+typedef struct {
 	char pad0[4];
 	short x;
 	short y;
@@ -51,7 +48,16 @@ typedef struct
 #include "Develop/Units/d2.v1/gold_window.h"
 typedef D2_CONTROL_GOLD ResizeControl;
 int gfx_CreateSurface(int* descriptor, int flags);
-void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, D2_SURF_VIEW* src, int a6, int a7, D2_SURF_VIEW* dst);
+void d2_BlitSurfaceToSurface(
+	int src_x,
+	int src_y,
+	int width,
+	int height,
+	D2_SURF_VIEW* src,
+	int dst_x,
+	int dst_y,
+	D2_SURF_VIEW* dst
+);
 void d2_DestroySurface(int surface);
 void d2_AddDirtyRect(int x, int y, int w, int h);
 
@@ -67,8 +73,7 @@ void d2_AddDirtyRect(int x, int y, int w, int h);
 #define RESIZE_SCREEN_WIDTH d2_ViewportWidth
 #else
 /* SIZE 0x2f4 */
-typedef struct
-{
+typedef struct {
 	char pad0[0x14];
 	int y;
 	int w;
@@ -80,8 +85,7 @@ typedef struct
 	char pad38[0x2f4 - 0x38];
 } D2_WINDOW_ENT;
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x50];
 	short ox;
 	short oy;
@@ -91,14 +95,12 @@ typedef struct
 	short gy;
 } D2_GRID_VIEW;
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x54];
 } D2_FILE_DEF_VIEW;
 
 /* SIZE 0x3cc */
-typedef struct
-{
+typedef struct {
 	int pad0;
 	int x;
 	int y;
@@ -124,9 +126,17 @@ typedef struct
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-
 D2_SURF_VIEW* d2_CreateSurface(D2_SURFACE_DESC* d, int kind);
-void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, D2_SURF_VIEW* src, int a6, int a7, D2_SURF_VIEW* dst);
+void d2_BlitSurfaceToSurface(
+	int src_x,
+	int src_y,
+	int width,
+	int height,
+	D2_SURF_VIEW* src,
+	int dst_x,
+	int dst_y,
+	D2_SURF_VIEW* dst
+);
 void d2_ReleaseSurface(D2_SURF_VIEW* s);
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_TL ResizeControl;
@@ -140,7 +150,6 @@ typedef D2_CONTROL_TL ResizeControl;
 #define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
 #define RESIZE_SCREEN_WIDTH d2_ViewportWidth
 #endif
-
 
 /* ADDRESS: GOLDTL 0x0046eda0 */
 /* ADDRESS: GOLDDE 0x004623d0 */
@@ -197,7 +206,7 @@ void d2_ResizeWindow(int w, int h, int win)
 	p->h += dh;
 #if !defined(REBREW_GOLD)
 	if (p->flags & 4) {
-		g = (D2_GRID_VIEW*)&((D2_FILE_DEF_VIEW*)d2_FileObjTable)[p->def];
+		g = (D2_GRID_VIEW*) &((D2_FILE_DEF_VIEW*) d2_FileObjTable)[p->def];
 		ox = g->ox;
 		oy = g->oy;
 		gx = g->gx;
@@ -217,7 +226,7 @@ void d2_ResizeWindow(int w, int h, int win)
 	}
 #if !defined(REBREW_GOLD)
 	if (p->flags & 4) {
-		g = (D2_GRID_VIEW*)&((D2_FILE_DEF_VIEW*)d2_FileObjTable)[p->def];
+		g = (D2_GRID_VIEW*) &((D2_FILE_DEF_VIEW*) d2_FileObjTable)[p->def];
 		ox = g->ox;
 		oy = g->oy;
 		gx = g->gx;

@@ -35,7 +35,7 @@ typedef struct ObjGold {
 
 void d3_SetTextureColorKey(char* tex, int flag);
 void d2_BlitSurfaceToTexture(int a, int b, int c, int d, int e, int f, int g, char* h);
-void d2_BlitSurfaceToSurface(int a, int b, int c, int d, void* e, int f, int g, void* h);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, void* src, int dst_x, int dst_y, void* dst);
 
 /* ADDRESS: GOLD 0x00474d80 */
 void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)

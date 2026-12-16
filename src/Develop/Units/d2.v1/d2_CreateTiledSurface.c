@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/Units/d2.v1/rgb.h"
+
+#include <string.h>
 
 typedef struct TexDesc {
 	int pad0;
@@ -46,7 +46,7 @@ extern RGB_COLOR shp_KeyColor;
 
 Tiles* d2_AllocShapeBuffer(int, int);
 Tex* d2_CreateSurface(TexDesc* d, int fmt);
-void d2_BlitSurfaceToSurface(int, int, int, int, Img*, int, int, Tex*);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, Img* src, int dst_x, int dst_y, Tex* dst);
 int d2_LockSurface(Tex*);
 void d2_ReadSurfacePixel(int, int, Tex*, RGB_COLOR*);
 void d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, Tex*);
@@ -116,7 +116,8 @@ Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 		d.h = tile;
 		if (d2_UseDxt5Textures) {
 			d.fmt = 0x35545844;
-		} else {
+		}
+		else {
 			d.fmt = d2_DefaultShapeSurfaceFmt;
 		}
 		t2 = d2_CreateSurface(&d, 0);

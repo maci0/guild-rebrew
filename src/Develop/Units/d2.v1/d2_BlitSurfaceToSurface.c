@@ -26,12 +26,22 @@ typedef struct BlitSurf {
 
 int d2_LockSurface(BlitSurf* s);
 int d2_UnlockSurface(BlitSurf* s);
-int d2_BlitSurfaceCore(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst);
-int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int unused);
+int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, BlitSurf* src, int dst_x, int dst_y, BlitSurf* dst);
+int d2_BlitSurface(
+	int src_x,
+	int src_y,
+	int width,
+	int height,
+	BlitSurf* src,
+	int dst_x,
+	int dst_y,
+	BlitSurf* dst,
+	int flags
+);
 
 /* ADDRESS: GOLDTL 0x00476620 */
 /* ADDRESS: GOLDDE 0x004689d0 */
-void d2_BlitSurfaceToSurface(int x, int y, int width, int height, int src, int sx, int sy, int dst)
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst)
 {
-	d2_BlitSurface(x, y, width, height, src, sx, sy, dst, 0);
+	d2_BlitSurface(src_x, src_y, width, height, (BlitSurf*) src, dst_x, dst_y, (BlitSurf*) dst, 0);
 }

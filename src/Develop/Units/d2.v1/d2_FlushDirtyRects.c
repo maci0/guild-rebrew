@@ -14,7 +14,7 @@ extern int g_63120c;
 extern int g_6ed9a4[];
 extern D2_DIRTY_RECT* g_6ed994[];
 extern void* d2_GoldUiDrawingSurface;
-void d2_BlitSurfaceToSurface(int sx, int sy, int sw, int sh, void* src, int dx, int dy, void* dst);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, void* src, int dst_x, int dst_y, void* dst);
 
 /* ADDRESS: GOLD 0x00468e20 */
 void d2_FlushDirtyRects(void)

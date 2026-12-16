@@ -9,7 +9,7 @@ extern int d2_OpenWindowCount;
 void m_FreeTracked(void* p);
 void d2_DestroySurface(int surf);
 void d3_ReleaseSceneResource(int res);
-void d2_BlitSurfaceToSurface(int x, int y, int width, int height, int src, int sx, int sy, int dst);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00472df0 */
 int d2_DestroyElementWindow(int win)

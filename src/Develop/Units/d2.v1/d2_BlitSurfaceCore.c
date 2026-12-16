@@ -29,12 +29,22 @@ typedef struct BlitSurf {
 
 int d2_LockSurface(BlitSurf* s);
 int d2_UnlockSurface(BlitSurf* s);
-int d2_BlitSurfaceCore(int x, int y, int w, int h, char* src, int sx, int sy, char* dst);
-int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int unused);
+int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, char* src, int dst_x, int dst_y, char* dst);
+int d2_BlitSurface(
+	int src_x,
+	int src_y,
+	int width,
+	int height,
+	BlitSurf* src,
+	int dst_x,
+	int dst_y,
+	BlitSurf* dst,
+	int flags
+);
 
 /* ADDRESS: GOLDTL 0x00476120 */
 /* ADDRESS: GOLDDE 0x004684d0 */
-int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int sx, int sy, char* dest)
+int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, char* src, int dst_x, int dst_y, char* dest)
 {
 	int area[6];
 	int params[2];
@@ -45,7 +55,7 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 	int v;
 
 	if ((*(unsigned char*) dest & 0x10) != 0 && *(void**) &d2_RenderToSurface != 0) {
-		if (d2_BuildQuadVertices(left, top, width, height, frame) == 0) {
+		if (d2_BuildQuadVertices(src_x, src_y, width, height, frame) == 0) {
 			return 0;
 		}
 		*(int*) &frame[41] = *(int*) (src + 0x20);
@@ -113,12 +123,12 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 		return 1;
 	}
 
-	params[0] = sx;
-	area[1] = top;
-	params[1] = sy;
-	area[3] = top + height;
-	area[0] = left;
-	area[2] = left + width;
+	params[0] = dst_x;
+	area[1] = src_y;
+	params[1] = dst_y;
+	area[3] = src_y + height;
+	area[0] = src_x;
+	area[2] = src_x + width;
 	if (*(int*) (dest + 0x20) != 0 && *(int*) (dest + 0x24) == 0) {
 		if ((*(int(__stdcall**)(int, int, int*))(*(char**) *(int*) (dest + 0x20) + 0x3c))(
 				*(int*) (dest + 0x20),
