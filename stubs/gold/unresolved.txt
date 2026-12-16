@@ -3111,7 +3111,6 @@ RunSimKrankheiten.c.obj : error LNK2001: unresolved external symbol _flt_100_0
 ai_ComputeActionScore.c.obj : error LNK2001: unresolved external symbol _flt_100_0
 ch_UpdateContextCharacters.c.obj : error LNK2001: unresolved external symbol _flt_100_0
 gm_ApplyCannonImpact.c.obj : error LNK2001: unresolved external symbol _flt_100_0
-RunSimUnfall.c.obj : error LNK2001: unresolved external symbol _he_HandleAccidentOutcome
 SetCharacterStepSample.c.obj : error LNK2001: unresolved external symbol _ch_StepSampleName
 gm_RunGebaeudeVisit.c.obj : error LNK2001: unresolved external symbol _ch_StepSampleName
 d2_EnterGebaeudeInterior.c.obj : error LNK2001: unresolved external symbol _ch_StepSampleName
@@ -5216,7 +5215,6 @@ main_PlayIntroMovies.c.obj : error LNK2001: unresolved external symbol _main_Ins
 ahm_LoadAlchemyDataIni.c.obj : error LNK2001: unresolved external symbol _main_Instance
 hmt_CreateBinaryFile.c.obj : error LNK2001: unresolved external symbol _main_Instance
 am_InitMethods.c.obj : error LNK2001: unresolved external symbol _am_MethodInitScriptBuffer
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartStudium
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartZunftPreismanipulation
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBuergermeisterKerker
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBuergermeisterRathaus
@@ -5225,7 +5223,6 @@ am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_Sta
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBuergermeister
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScoreBuergermeister
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartUsePrivs
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartErpressen
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScoreErpressen
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartPamphlete
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScorePamphlete
@@ -5234,7 +5231,6 @@ am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_Run
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartSpionage
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunUseTrank
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScoreUseTrank
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartEducationObject
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunUseObjectAps
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartUseObjectAps
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartUseObjectMilitary
@@ -5242,7 +5238,6 @@ am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _cm_Run
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBeatUp
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBeatUp
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScoreVerpruegeln
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartSabotieren
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBetriebUpgraden
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBetriebUpgraden
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBetriebUpgradenAP
@@ -5254,7 +5249,6 @@ am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_Sta
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartRaumKaufen
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_RunBuyObjektAP
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_StartBuyObjektAP
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBuyObject
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBuyObjekt
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_RunDummyFortpflanzung
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_RunDummySicherheit
@@ -8646,7 +8640,6 @@ he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunEventMessagebox
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunObjektReparatur
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartHireWorkerJob
-he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunHireWorkerJob
 he_RegisterAssassinHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartAction0x9a
 he_RegisterAssassinHandlers.c.obj : error LNK2001: unresolved external symbol _he_FreeActionEvent154Thunk
 he_RegisterAssassinHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunAssassinAction
@@ -8676,7 +8669,6 @@ he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_R
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_InitSimKrankheiten
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartAllocGeliebte
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunCityPopulationEvent
-he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunBardeEvent
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunTitleGrantEvent
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartSimUnfall
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunUmlandPatrol
@@ -9697,10 +9689,6 @@ sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _sv_SelectedO
 sv_UpdateObjectSelection.c.obj : error LNK2001: unresolved external symbol _sv_SelectedObjekt
 d3_UpdateBuildingInteriorState.c.obj : error LNK2001: unresolved external symbol _sv_SelectedObjekt
 sv_ResetSelectionState.c.obj : error LNK2001: unresolved external symbol _sv_SelectionClearedFlag
-sv_UpdateObjectSelection.c.obj : error LNK2001: unresolved external symbol _d2_AddDisplayCounter
-d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_AddDisplayCounter
-d2_UpdateBuildingWorkerSlots.c.obj : error LNK2001: unresolved external symbol _d2_AddDisplayCounter
-d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _d2_AddDisplayCounter
 sv_UpdateObjectSelection.c.obj : error LNK2001: unresolved external symbol _sv_EntityGreyTintFlags
 sv_UpdateObjectSelection.c.obj : error LNK2001: unresolved external symbol _str_dummy_s
 d3_SpawnCityMarkerObject.c.obj : error LNK2001: unresolved external symbol _str_dummy_s
@@ -13117,7 +13105,6 @@ ecmd_KillObject.c.obj : error LNK2001: unresolved external symbol _str_ecmd_Kill
 gm_LoadCityMap.c.obj : error LNK2001: unresolved external symbol _d3_InheritSceneNodeData
 gm_LoadCityMap.c.obj : error LNK2001: unresolved external symbol _gm_BindBuildingSceneObjects
 gm_LoadCityMap.c.obj : error LNK2001: unresolved external symbol _d3_LoadCityScene
-plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _plt_SetPlantMapSlot
 plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _init_SetPflanzenMap
 plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _g_76fa60
 plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _g_6f0748
@@ -13457,3 +13444,12 @@ vfs_OpenMemoryStream.c.obj : error LNK2001: unresolved external symbol _vfs_Stre
 vfs_InsertDirectoryFile.c.obj : error LNK2001: unresolved external symbol _str_dot_BIN5
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_Crc32Table
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
+GOLD.he_HandleAccidentOutcome.c.obj : error LNK2001: unresolved external symbol _s_6a5930
+GOLD.he_HandleAccidentOutcome.c.obj : error LNK2001: unresolved external symbol _s_6a594c
+GOLD.he_HandleAccidentOutcome.c.obj : error LNK2001: unresolved external symbol _s_6a5960
+GOLD.he_HandleAccidentOutcome.c.obj : error LNK2001: unresolved external symbol _s_6a5968
+GOLD.he_HandleAccidentOutcome.c.obj : error LNK2001: unresolved external symbol _s_6a597c
+GOLD.he_RunHireWorkerJob.c.obj : error LNK2001: unresolved external symbol _s_675908
+GOLD.he_RunHireWorkerJob.c.obj : error LNK2001: unresolved external symbol _s_6a5b54
+GOLD.he_RunHireWorkerJob.c.obj : error LNK2001: unresolved external symbol _s_6a625c
+GOLD.plt_SetPlantMapSlot.c.obj : error LNK2001: unresolved external symbol _plt_NextPlantSlotId

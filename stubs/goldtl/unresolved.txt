@@ -15679,3 +15679,6 @@ DINPUT.lib(dilib2.obj) : error LNK2001: unresolved external symbol _GUID_Key
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_ZAxis
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_YAxis
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_XAxis
+d2_ChooseRoutingGood.c.obj : error LNK2001: unresolved external symbol _g_14a56e8
+evt_EnterFunction.c.obj : error LNK2001: unresolved external symbol _g_14cb540
+evt_EnterFunction.c.obj : error LNK2001: unresolved external symbol _g_6b7ea0

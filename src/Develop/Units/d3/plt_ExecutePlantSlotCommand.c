@@ -6,7 +6,7 @@ extern signed char g_76fa60[];
 
 int plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
 char* plt_FindRecord(void*, unsigned int, unsigned int);
-char* plt_SetPlantMapSlot(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+char* plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode);
 char* plt_FindPlantInfo(int);
 char* gm_StartFilteredEntitySearch(int, ...);
 void d3_SelectSceneContext(int, int);

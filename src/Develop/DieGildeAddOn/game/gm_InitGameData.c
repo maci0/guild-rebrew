@@ -11,6 +11,7 @@ extern unsigned int gm_ProducerInitDataTable[0xaa0];
 
 void* m_alloc(int, char*);
 
+/* ADDRESS: GOLDTL 0x00501040 */
 /* ADDRESS: GOLDDE 0x004ec750 */
 int gm_InitGameData(char* dir)
 {
@@ -18,7 +19,7 @@ int gm_InitGameData(char* dir)
 	unsigned int* dst;
 	FILE* f;
 	unsigned short entry;
-	char category;
+	unsigned char* objp;
 	int count;
 	unsigned short* slot;
 	int left;
@@ -85,15 +86,16 @@ int gm_InitGameData(char* dir)
 			entry = *slot;
 			if (entry != 0xffff) {
 				idx = entry & 0x7fff;
-				category = ((OBJECT_PROTOTYPE*)lpObjektePROT)[idx].kind;
-				if ((category == 2 || category == 6) && idx != 0xfd && (entry & 0x8000) != 0) {
+				objp = &((OBJECT_PROTOTYPE*)lpObjektePROT)[idx].kind;
+				if ((*objp == 2 || *objp == 6) && idx != 0xfd && (entry & 0x8000) != 0) {
 					count++;
 				}
 			}
 			slot++;
 			left--;
 		} while (left != 0);
-		((BUILDING_PROTOTYPE*)(*(char**)&lpGebaeudePROT))[row].count_021 += (char) count;
+		objp = &((BUILDING_PROTOTYPE*)(*(char**)&lpGebaeudePROT))[row].count_021;
+		*objp += (char) count;
 		row++;
 	} while (row < 0x58);
 	srv_SeedRandomWithTime();
