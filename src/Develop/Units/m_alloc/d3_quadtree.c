@@ -45,7 +45,11 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 	char ok;
 	unsigned int i;
 
+#if defined(REBREW_GOLD)
+	if ((int) node[0xc] > 0) {
+#else
 	if (node[0xc] > 0) {
+#endif
 		*((float*) (node + 4)) = 1.0e10f;
 		*((float*) (node + 5)) = 1.0e10f;
 		*((float*) (node + 6)) = 1.0e10f;
