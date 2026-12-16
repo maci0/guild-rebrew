@@ -4487,11 +4487,6 @@ void __cdecl plt_TableLookup(unsigned int a, unsigned short* b)
 {
 }
 
-int __cdecl sub_472380(void* a, int b, int c, int d)
-{
-	return 0;
-}
-
 void __stdcall thunk_FUN_005ebbac(float* out, float* in)
 {
 }

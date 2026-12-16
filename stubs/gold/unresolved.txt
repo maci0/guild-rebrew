@@ -10620,7 +10620,6 @@ d2_BindTutorialAction.c.obj : error LNK2001: unresolved external symbol _d2_Tuto
 d2_CanCloseWindowDuringTutorial.c.obj : error LNK2001: unresolved external symbol _d2_TutorialActive
 d2_CheckTutorialCueClicked.c.obj : error LNK2001: unresolved external symbol _d2_TutorialActive
 d2_DispatchTutorialEvent.c.obj : error LNK2001: unresolved external symbol _d2_TutorialActive
-d2_BlitClippedRegion.c.obj : error LNK2001: unresolved external symbol _sub_47d950
 d2_DrawShapeFrameDispatch.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurfaceWidth
 d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurfaceWidth
 d2_BlitShape.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurfaceWidth
@@ -11624,7 +11623,6 @@ d2_RunKircheMenu.c.obj : error LNK2001: unresolved external symbol _g_14ab918
 d2_RunBeweiseSichtenAltDialog.c.obj : error LNK2001: unresolved external symbol _g_62cd9c
 d2_RunBeweiseSichtenAltDialog.c.obj : error LNK2001: unresolved external symbol _g_62cda8
 d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5828
-d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _sub_472380
 d2_RunWorkshopBookHud.c.obj : error LNK2001: unresolved external symbol _d2_ShowPersonalbuch
 d2_RunZigeunerInteriorHud.c.obj : error LNK2001: unresolved external symbol _d2_ShowPersonalbuch
 d2_RunZollamtMenu.c.obj : error LNK2001: unresolved external symbol _d2_ShowPersonalbuch

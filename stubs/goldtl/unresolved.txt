@@ -15185,7 +15185,6 @@ d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _str_
 d2_RunSoeldnerbuchDialog.c.obj : error LNK2001: unresolved external symbol _str_Buch_Soeldnerbuch_1
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _str_Buch_Soeldnerbuch_1
 d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5828
-d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _sub_472380
 d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _str_misc_Messagebox
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _dbl_0_00392156862745098
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _dbl_128_0

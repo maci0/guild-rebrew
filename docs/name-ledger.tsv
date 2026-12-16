@@ -6943,3 +6943,17 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00472ea0	d2_ClearPaintboxRect.b	d2_ClearPaintboxRect.y	inferred	high	GOLD.0x00476750,GOLDDE.0x00466060	The centered text caller passes the minimum coordinates and dimensions to the rectangle clear operation.
 2026-12-16	GOLDTL.0x00472ea0	d2_ClearPaintboxRect.c	d2_ClearPaintboxRect.width	inferred	high	GOLD.0x00476750,GOLDDE.0x00466060	The centered text caller passes the minimum coordinates and dimensions to the rectangle clear operation.
 2026-12-16	GOLDTL.0x00472ea0	d2_ClearPaintboxRect.d	d2_ClearPaintboxRect.height	inferred	high	GOLD.0x00476750,GOLDDE.0x00466060	The centered text caller passes the minimum coordinates and dimensions to the rectangle clear operation.
+2026-12-16	GOLD.0x0047ce50	d2_BlitClippedRegion.arg0	d2_BlitClippedRegion.x	inferred	high		Pixel column added to the row offset before doubling.
+2026-12-16	GOLD.0x0047ce50	d2_BlitClippedRegion.arg1	d2_BlitClippedRegion.y	inferred	high		Row clipped against the top and bottom before multiplication by pitch.
+2026-12-16	GOLD.0x0047ce50	d2_BlitClippedRegion.arg2	d2_BlitClippedRegion.width	inferred	high		The darkener tests the low bit and halves the count for paired pixels.
+2026-12-16	GOLD.0x0047ce50	d2_BlitClippedRegion.arg3	d2_BlitClippedRegion.height	inferred	high		Vertical clipping reduces the row count passed to the darkener.
+2026-12-16	GOLD.0x0047ce50	d2_BlitClippedRegion.arg4	d2_BlitClippedRegion.surface	inferred	high		The record supplies the pixel base at +0x1c and row width at +0x10.
+2026-12-16	GOLD.0x0047ce50	d2_BlitClippedRegion.save	d2_BlitClippedRegion.saved_surface_width	inferred	high		Restored to d2_RenderSurfaceWidth after darkening.
+2026-12-16	GOLDTL.0x005b8760	d2_RunBonusAmountDialog.ebp	d2_RunBonusAmountDialog.bonus_amount	inferred	high	GOLD.0x005ad150,GOLDDE.0x0059af60	Returns zero on cancellation and the selected control value on acceptance.
+2026-12-16	GOLDTL.0x005b8760	d2_RunBonusAmountDialog.edi	d2_RunBonusAmountDialog.form_id	inferred	high	GOLD.0x005ad150,GOLDDE.0x0059af60	d2_LoadForm returns the form index used to fetch a child and destroy the form.
+2026-12-16	GOLDTL.0x005b8760	d2_RunBonusAmountDialog.esi	d2_RunBonusAmountDialog.control_id	inferred	high	GOLD.0x005ad150,GOLDDE.0x0059af60	d2_GetWindowListItem returns an integer child ID consumed by both value accessors.
+2026-12-16	GOLDTL.0x005b8760	d2_RunBonusAmountDialog.keep	d2_RunBonusAmountDialog.saved_loop_flags	inferred	high	GOLD.0x005ad150,GOLDDE.0x0059af60	The initial main_LoopFlags value survives modal iterations.
+2026-12-16	GOLDTL.0x005b8760	d2_RunBonusAmountDialog.x	d2_RunBonusAmountDialog.loop_argument	inferred	high	GOLD.0x005ad150,GOLDDE.0x0059af60	The first frame receives main_LoopFlags. Subsequent action comparisons use one.
+2026-12-16	GOLDTL.0x005b8760	d2_RunBonusAmountDialog.v	d2_RunBonusAmountDialog.dialog_value	inferred	high	GOLD.0x005ad150,GOLDDE.0x0059af60	The compiler temporary carries a text index, scaled limit and button action in sequence.
+2026-12-16	GOLD.0x0047d950	sub_47d950	d2_DarkenRect16	inferred	high		Gold 0x47cea8 passes the clipped 16-bit pixel address, width and height to the darkener.
+2026-12-16	GOLDTL.0x00472380	sub_472380	d2_SetElementValue	inferred	high	GOLD.0x00475ca0,GOLDDE.0x004656a0	The bonus dialog passes the child ID and three integers to the variadic setter at GoldTL 0x5b880e, Gold 0x5ad1fe and GoldDE 0x59b00e.

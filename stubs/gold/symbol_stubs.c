@@ -5455,7 +5455,7 @@ int __cdecl ecmd_PrintFloat(void)
 	return 0;
 }
 
-char* __cdecl ecmd_RunScriptInt(int* a, int* b)
+char* __cdecl ecmd_RunScriptInt(int* script_name, int* argument)
 {
 	return (void*) 0;
 }
@@ -6441,7 +6441,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 {
 }
 
-char* __cdecl plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, int id, unsigned int mode)
+char* __cdecl plt_SetPlantMapSlot(void* tab, unsigned int map_x, unsigned int map_y, int id, unsigned int mode)
 {
 	return (void*) 0;
 }
@@ -6473,15 +6473,6 @@ void __cdecl sb_ReleaseSampleBank(int a)
 }
 
 void __cdecl sb_StartVoice(void* voice_state, int fadeIn, int loopLimit)
-{
-}
-
-int __cdecl sub_472380(void* a, int b, int c, int d)
-{
-	return 0;
-}
-
-void __cdecl sub_47d950(int a, int b, int c)
 {
 }
 

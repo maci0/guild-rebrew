@@ -2538,7 +2538,6 @@ d2_RunBlutracheDialog.c.obj : error LNK2001: unresolved external symbol _str_WAH
 d2_RunBlutracheDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_zigeuner_blutrache
 d2_RunBlutracheDialog.c.obj : error LNK2001: unresolved external symbol _str_RAUSWURF
 d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5828
-d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _sub_472380
 d2_RunBonusAmountDialog.c.obj : error LNK2001: unresolved external symbol _str_misc_Messagebox
 d2_perfume_production_menus.c.obj : error LNK2001: unresolved external symbol _d2_PersonalbuchTextId
 d2_RunBrauenMenu.c.obj : error LNK2001: unresolved external symbol _g_14ad290

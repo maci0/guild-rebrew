@@ -1,21 +1,25 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_RenderSurfaceWidth;
-void sub_47d950(int, int, int);
+void d2_DarkenRect16(unsigned int*, unsigned int, int);
 
 /* ADDRESS: GOLD 0x0047ce50 */
-void d2_BlitClippedRegion(int arg0, int arg1, int arg2, int arg3, char* arg4)
+void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)
 {
-	int save;
+	int saved_surface_width;
 
-	if (arg1 < d2_ClipTop) {
-		arg3 += arg1 - d2_ClipTop;
-		arg1 = 0;
+	if (y < d2_ClipTop) {
+		height += y - d2_ClipTop;
+		y = 0;
 	}
-	if (arg1 + arg3 > d2_ClipBottom) {
-		arg3 = d2_ClipBottom - arg1 - 1;
+	if (y + height > d2_ClipBottom) {
+		height = d2_ClipBottom - y - 1;
 	}
-	save = d2_RenderSurfaceWidth;
-	d2_RenderSurfaceWidth = *(int*) (arg4 + 0x10);
-	sub_47d950(*(int*) (arg4 + 0x1c) + 2 * (*(int*) (arg4 + 0x10) * arg1 + arg0), arg2, arg3);
-	d2_RenderSurfaceWidth = save;
+	saved_surface_width = d2_RenderSurfaceWidth;
+	d2_RenderSurfaceWidth = *(int*) (surface + 0x10);
+	d2_DarkenRect16(
+		(unsigned int*) (*(int*) (surface + 0x1c) + 2 * (*(int*) (surface + 0x10) * y + x)),
+		(unsigned int) width,
+		height
+	);
+	d2_RenderSurfaceWidth = saved_surface_width;
 }
