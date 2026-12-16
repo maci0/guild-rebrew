@@ -126,11 +126,13 @@ extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
 /* ADDRESS: GOLDDE 0x0041fe90 */
 int sb_ReleaseSampleBank(char* bank_to_release)
 {
-	int sample_index;
+	struct {
+		int sample_index;
+		char* file_path;
+	} release;
 	SB_SAMPLE_BANK* bank;
 	SB_SAMPLE_BANK* previous_bank;
 	SB_BANK_SAMPLE_SLOT* sample_slot;
-	char* file_path;
 	VOICE_ENTRY* voice;
 	int result;
 	int references_left;
@@ -169,13 +171,13 @@ found:
 	else {
 		sb_BankListHead = (char*) bank->next_bank;
 	}
-	file_path = ((SB_SAMPLE_BANK*) bank_to_release)->file_path;
-	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, file_path, MemUsed);
-	sample_index = 0;
+	release.file_path = ((SB_SAMPLE_BANK*) bank_to_release)->file_path;
+	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, release.file_path, MemUsed);
+	release.sample_index = 0;
 	if (bank->sample_count > 0) {
 		do {
-			loaded_payload = bank->sample_slots[sample_index].loaded_payload;
-			sample_slot = &bank->sample_slots[sample_index];
+			loaded_payload = bank->sample_slots[release.sample_index].loaded_payload;
+			sample_slot = &bank->sample_slots[release.sample_index];
 			if (loaded_payload != 0) {
 				voice_index = 0;
 				voice = sb_FindVoiceBySample((int) sample_slot, &voice_index);
@@ -183,25 +185,25 @@ found:
 					sb_StopVoice(voice, 0);
 					voice->sample = 0;
 					voice_index++;
-					voice = sb_FindVoiceBySample((int) &bank->sample_slots[sample_index], &voice_index);
+					voice = sb_FindVoiceBySample((int) &bank->sample_slots[release.sample_index], &voice_index);
 				}
-				if (bank->sample_slots[sample_index].sample_type == 1) {
+				if (bank->sample_slots[release.sample_index].sample_type == 1) {
 					MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
-							   bank->sample_slots[sample_index].loaded_payload->sample_size_or_entries.s32;
+							   bank->sample_slots[release.sample_index].loaded_payload->sample_size_or_entries.s32;
 				}
 				else {
 					MemUsed += -(int) sizeof(SB_SAMPLE_BLOCK_HEADER) -
-							   bank->sample_slots[sample_index].loaded_payload->sample_data_or_group_size.s32;
+							   bank->sample_slots[release.sample_index].loaded_payload->sample_data_or_group_size.s32;
 				}
-				m_FreeTracked((int) bank->sample_slots[sample_index].loaded_payload);
-				bank->sample_slots[sample_index].loaded_payload = 0;
-				bank->sample_slots[sample_index].loaded_payload = 0;
+				m_FreeTracked((int) bank->sample_slots[release.sample_index].loaded_payload);
+				bank->sample_slots[release.sample_index].loaded_payload = 0;
+				bank->sample_slots[release.sample_index].loaded_payload = 0;
 			}
-			sample_index++;
-		} while (sample_index < bank->sample_count);
+			release.sample_index++;
+		} while (release.sample_index < bank->sample_count);
 	}
 	MemUsed -= (int) sizeof(SB_SAMPLE_BANK) + bank->sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT);
-	sprintf(SB_LOG_BUF, STR_UNLOAD_AFTER, file_path, MemUsed);
+	sprintf(SB_LOG_BUF, STR_UNLOAD_AFTER, release.file_path, MemUsed);
 	m_FreeTracked((int) bank);
 done:
 	return result;

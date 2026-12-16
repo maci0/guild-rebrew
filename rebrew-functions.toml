@@ -667170,33 +667170,32 @@ file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 symbol = "_sb_ReleaseSampleBank"
 name = "sb_ReleaseSampleBank"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-13T18:29:27+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 89.873417
+updated_by = "test"
+updated_at = "2026-12-16T12:36:04+00:00"
+status = "RELOC"
+similarity = 97.468354
 
 ["GOLDTL.0x004230e0".verification]
-source_hash = "d2a14596a6ec7a3a1af0122cffa2e36053e3b75399bc546d95c49e76a3c96e24"
+source_hash = "4cb6359dc49e58f6a33f4d8917826f90a505a6d556cb1b465f80df380f953f34"
 reference_hash = "ac2dd678fd75fe623ca89c460f1416272b59cf8c36f959c5c00ddc38d8620b88"
 reference_size = "521"
-headers_hash = "7df830b887f048cfb76ad289b08c9a5a3a0a5d806c54888928079279a12c980b"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "283f83d78721697c2ed14be4dfac87d8e2fe7b486d1d1c5f85387a9ed067ae89"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4230e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "341238dc7dc42bb5da604e6ec982c743cecf4c57fd5034dc711677037f06327c"
-aligned_pairs = 142
+input_hash = "226d1d845458b1d2d5eea7fd0de16267b95289995f4a20577ff527112a737fe0"
+aligned_pairs = 154
 target_instructions = 158
 candidate_instructions = 158
-hunks = 14
-similarity = 89.873417
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:39+00:00"
+hunks = 2
+similarity = 97.468354
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:36:04+00:00"
 
 [["GOLDTL.0x004230e0".status_history]]
 old_status = "STUB"
@@ -667215,6 +667214,12 @@ old_status = "STUB"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:39.355163+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004230e0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:36:04.634688+00:00"
+updated_by = "test"
 ["GOLDTL.0x00508280"]
 size = 521
 file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomDisease.c"
@@ -1106105,38 +1106110,44 @@ name = "sb_ReleaseSampleBank"
 kind = "FUNCTION"
 symbol = "_sb_ReleaseSampleBank"
 size = 521
-updated_by = "rehome"
-updated_at = "2026-12-13T18:29:27+00:00"
-status = "NEAR_MATCHING"
-similarity = 92.405063
+updated_by = "test"
+updated_at = "2026-12-16T12:36:31+00:00"
+status = "RELOC"
+similarity = 97.468354
 
 ["GOLDDE.0x0041fe90".verification]
-source_hash = "d2a14596a6ec7a3a1af0122cffa2e36053e3b75399bc546d95c49e76a3c96e24"
+source_hash = "4cb6359dc49e58f6a33f4d8917826f90a505a6d556cb1b465f80df380f953f34"
 reference_hash = "46bcba6c5ee330c7f5b80192ef082a3bc3ef991e53ba1889eb85e6f76038ab4a"
 reference_size = "521"
-headers_hash = "7df830b887f048cfb76ad289b08c9a5a3a0a5d806c54888928079279a12c980b"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "283f83d78721697c2ed14be4dfac87d8e2fe7b486d1d1c5f85387a9ed067ae89"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x41fe90"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "a03ecb27e93c14cf48d86c2989f5a6dfec8c94f350702168850cbe232cbff36f"
-aligned_pairs = 146
+input_hash = "e0479ab3549b81df2ac0e09a46f5d1af99c93d3c6de45f305ebe39c5a6a69a5f"
+aligned_pairs = 154
 target_instructions = 158
 candidate_instructions = 158
-hunks = 12
-similarity = 92.405063
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:45+00:00"
+hunks = 2
+similarity = 97.468354
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T12:36:31+00:00"
 
 [["GOLDDE.0x0041fe90".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:45.311332+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x0041fe90".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T12:36:31.497496+00:00"
+updated_by = "test"
 ["SERVERDE.0x1000fb20"]
 size = 556
 file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
