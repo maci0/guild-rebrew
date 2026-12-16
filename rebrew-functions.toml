@@ -1052994,32 +1052994,39 @@ name = "d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunGebHotkeysDialog"
 size = 1073
-status = "SIZE_MISMATCH"
-similarity = 93.103448
-updated_by = "rehome"
-updated_at = "2026-12-13T08:49:51+00:00"
+status = "RELOC"
+similarity = 96.54088
+updated_by = "test"
+updated_at = "2026-12-16T15:20:04+00:00"
 
 ["GOLDDE.0x00577b50".verification]
-source_hash = "f7b2c75e2e6c0ade84174b7e97552dcde5d3ed1676f1db0bccdc3c48bc6f629d"
+source_hash = "4535864633528fdaae2eda31fa44f5972222559c4059b83e0a63ead39028b764"
 reference_hash = "2ec6343bfee325a08b77ad621447a9f4661a4e55b0e160ef4165f4a523e6b2c2"
 reference_size = "1073"
-headers_hash = "31cca4078beb09f7b2577abb17aaee44823d1dc52efb466490d98509b190680a"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "be216c96c518f00fd8eeaf5b4a2719c2155d7a8a71f2b26104205886e0d9dcc1"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x577b50"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "2489e6984bca96dd4b0dfcb91589a6391c3720cbe4707613e73e520d494fb2fa"
-aligned_pairs = 297
+input_hash = "a5d7e9e32705b4bda0c3d870f8acefd80b9cb31f8fb41e1379ab5e933e2f30c9"
+aligned_pairs = 307
 target_instructions = 318
-candidate_instructions = 320
-hunks = 18
-similarity = 93.103448
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:31+00:00"
+candidate_instructions = 318
+hunks = 11
+similarity = 96.54088
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T15:20:04+00:00"
+
+
+[["GOLDDE.0x00577b50".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-16T15:20:04.294662+00:00"
+updated_by = "test"
 ["GOLDDE.0x005b8ea0"]
 file = "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c"
 name = "d2_RunGegenspionageDialog"

@@ -1,26 +1,24 @@
 #include <string.h>
 #pragma intrinsic(memset)
 
-
 /* ADDRESS: GOLDTL 0x00591c30 */
 /* ADDRESS: GOLDDE 0x005778e0 */
-void d2_ClearBookmarkSlot(char* p)
+void d2_ClearBookmarkSlot(char* bookmark)
 {
-	*(int*) (p + 4) = -1;
-	*(int*) (p + 8) = -1;
+	*(int*) (bookmark + 4) = -1;
+	*(int*) (bookmark + 8) = -1;
 }
 
 typedef struct {
-	char c;
+	char scan_code;
 	char pad[3];
-	int a;
-	int b;
-} Ent591c;
+	int building_id;
+	int entity_id;
+} CAMERA_BOOKMARK_SLOT;
 /* SIZE 0xc */
 
 #include "Develop/client_types.h"
 extern Slot_779d00 main_CameraBookmarks[];
-
 
 /* ADDRESS: GOLDTL 0x00591c40 */
 /* ADDRESS: GOLDDE 0x005778f0 */
@@ -28,13 +26,13 @@ void d2_ResetBookmarkSlots(void)
 {
 	int i;
 
-	memset(((Ent591c*)main_CameraBookmarks), 0, sizeof(Ent591c[11]));
+	memset(((CAMERA_BOOKMARK_SLOT*) main_CameraBookmarks), 0, sizeof(CAMERA_BOOKMARK_SLOT[11]));
 	for (i = 0; i < 11; i++) {
-		((Ent591c*)main_CameraBookmarks)[i].c = (i + 0x3b);
+		((CAMERA_BOOKMARK_SLOT*) main_CameraBookmarks)[i].scan_code = (i + 0x3b);
 		if (i == 10) {
-			((Ent591c*)main_CameraBookmarks)[10].c = 0x57;
+			((CAMERA_BOOKMARK_SLOT*) main_CameraBookmarks)[10].scan_code = 0x57;
 		}
-		d2_ClearBookmarkSlot((char*) &((Ent591c*)main_CameraBookmarks)[i]);
+		d2_ClearBookmarkSlot((char*) &((CAMERA_BOOKMARK_SLOT*) main_CameraBookmarks)[i]);
 	}
 }
 
@@ -78,160 +76,182 @@ void d2_SaveBookmarkSlot(int);
 void d2_UpdateRadioGroup(int);
 void d2_SetElementEnabled(int, int);
 void d2_FocusBookmarkSlot(void);
-int main_RunFrameLoop(int, int); void d2_DestroyForm(int);
-#include "Develop/Units/d2.v1/d2_gui.h"
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#define ADDR_779D04 ((int) ((char*) main_CameraBookmarks + 4))
-#define ADDR_779D08 ((int) ((char*) main_CameraBookmarks + 8))
-#define ADDR_779D8C ((int) ((char*) main_CameraBookmarks + 0x8c))
-#define ADDR_67D370 ((int) &d2_CurrentElementId)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#define BOOKMARK_BUILDING_IDS ((int) ((char*) main_CameraBookmarks + 4))
+#define BOOKMARK_ENTITY_IDS ((int) ((char*) main_CameraBookmarks + 8))
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
-#define ADDR_6A9B54 0x62aa38
-#define ADDR_6A9B48 0x62aa2c
-#define ADDR_6A9B44 0x62aa28
-#define ADDR_14AD4CC 0x144236c
-#define ADDR_14AD4C8 0x1442368
-#define ADDR_14AD494 0x1442334
+#define BOOKMARK_FORM_NAME 0x62aa38
+#define BOOKMARK_BUILDING_FORMAT 0x62aa2c
+#define BOOKMARK_ENTITY_FORMAT 0x62aa28
+#define BOOKMARK_SAVE_TEXT_SLOT 0x144236c
+#define BOOKMARK_CLEAR_TEXT_SLOT 0x1442368
+#define BOOKMARK_EMPTY_TEXT_SLOT 0x1442334
 #elif defined(REBREW_GOLDDE) /* German twins GOLDDE 0x577b50, paired with GOLDTL operands (D18) */
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
-#define ADDR_6A9B54 0x653cf8
-#define ADDR_6A9B48 0x653cec
-#define ADDR_6A9B44 0x653ce8
-#define ADDR_14AD4CC 0x145242c
-#define ADDR_14AD4C8 0x1452428
-#define ADDR_14AD494 0x14523f4
+#define BOOKMARK_FORM_NAME 0x653cf8
+#define BOOKMARK_BUILDING_FORMAT 0x653cec
+#define BOOKMARK_ENTITY_FORMAT 0x653ce8
+#define BOOKMARK_SAVE_TEXT_SLOT 0x145242c
+#define BOOKMARK_CLEAR_TEXT_SLOT 0x1452428
+#define BOOKMARK_EMPTY_TEXT_SLOT 0x14523f4
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
-#define ADDR_6A9B54 0x6a9b54
-#define ADDR_6A9B48 0x6a9b48
-#define ADDR_6A9B44 0x6a9b44
-#define ADDR_14AD4CC 0x14ad4cc
-#define ADDR_14AD4C8 0x14ad4c8
-#define ADDR_14AD494 0x14ad494
+#define BOOKMARK_FORM_NAME 0x6a9b54
+#define BOOKMARK_BUILDING_FORMAT 0x6a9b48
+#define BOOKMARK_ENTITY_FORMAT 0x6a9b44
+#define BOOKMARK_SAVE_TEXT_SLOT 0x14ad4cc
+#define BOOKMARK_CLEAR_TEXT_SLOT 0x14ad4c8
+#define BOOKMARK_EMPTY_TEXT_SLOT 0x14ad494
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDE 0x00577b50 */
 void d2_RunGebHotkeysDialog(void)
 {
-	int clicks[2];
-	int v3;
-	int win;
-	int old_sel;
-	int last_win;
+	int action_buttons[2];
+	int text_control_id;
+	int building_slot;
+	int form_id;
+	int previous_selection;
+	int radio_group_id;
 	int redraw;
 	int item;
-	int y;
-	int yy;
+	int group_offset;
 	int i;
-	int slot;
-	BUILDING_RECORD* ent;
-	unsigned short* res;
-	int* row;
-	int b1;
-	int b2;
-	int b3;
-	char buf[0x100];
+	int radio_group_offset;
+	BUILDING_RECORD* building;
+	unsigned short* entity_type;
+	int lower_scroll_button_id;
+	int upper_scroll_button_id;
+	int scroll_text_id;
+	char label_text[0x100];
 
-	last_win = -1;
-	old_sel = -1;
+#if defined(REBREW_GOLDDE)
+	previous_selection = -1;
+	radio_group_id = -1;
+#else
+	radio_group_id = -1;
+	previous_selection = -1;
+#endif
 	redraw = 1;
 	d2_PruneBookmarkSlots();
-	win = d2_LoadForm(0, 0, (char*) ADDR_6A9B54);
-	item = win;
-	d2_CenterDialogWindows(win);
-	d2_SetForm(win, 0);
+	form_id = d2_LoadForm(0, 0, (char*) BOOKMARK_FORM_NAME);
+	item = form_id;
+	d2_CenterDialogWindows(form_id);
+	d2_SetForm(form_id, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
-	d2_SetForm(win, 2);
+	d2_SetForm(form_id, 2);
 	io_AppendText((char*) (0x205b));
-	d2_SetForm(win, 0);
-	d2_CreateWindowScrollbar(0x214, 0x168, *&d2_CurrentWindowId, d2_GetFormWindow(win, redraw), 0x38, &b1, &b2, &b3);
-	d2_SetForm(win, 3);
-	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, clicks, 2, *(int*) ADDR_14AD4CC, *(int*) ADDR_14AD4C8);
+	d2_SetForm(form_id, 0);
+	d2_CreateWindowScrollbar(
+		0x214,
+		0x168,
+		*&d2_CurrentWindowId,
+		d2_GetFormWindow(form_id, redraw),
+		0x38,
+		&lower_scroll_button_id,
+		&upper_scroll_button_id,
+		&scroll_text_id
+	);
+	d2_SetForm(form_id, 3);
+	d2_CreateButtonRow(
+		*&d2_CurrentWindowId,
+		0,
+		action_buttons,
+		2,
+		*(int*) BOOKMARK_SAVE_TEXT_SLOT,
+		*(int*) BOOKMARK_CLEAR_TEXT_SLOT
+	);
 	d2_ResetSelectionAndInput();
-	y = -0x8c;
+	group_offset = -0x8c;
 	do {
 		if (redraw) {
-			d2_SetForm(win, 1);
-			if (last_win != -1) {
-				old_sel = *(int*) ((char*) d2_RadioGroupItems + y);
-				d2_ClearRadioGroup(last_win);
+			d2_SetForm(form_id, 1);
+			if (radio_group_id != -1) {
+				previous_selection = *(int*) ((char*) d2_RadioGroupItems + group_offset);
+				d2_ClearRadioGroup(radio_group_id);
 			}
 			d2_ClearWindowChildren(*&d2_CurrentWindowId, 1);
-			last_win = d2_CreateRadioGroup(0);
-			slot = last_win * 0x8c;
-			y = slot;
-			*(int*) ((char*) d2_RadioGroups + y) = 1;
+			radio_group_id = d2_CreateRadioGroup(0);
+			radio_group_offset = radio_group_id * 0x8c;
+			group_offset = radio_group_offset;
+			*(int*) ((char*) d2_RadioGroups + group_offset) = 1;
 			i = 0;
 			do {
-				ent = 0;
-				res = 0;
+				building = 0;
+				entity_type = 0;
 				item = d2_AddElementToWindow(0x10, (i * 0x38 + 9) - 5, i + 0x769, *&d2_CurrentWindowId);
-				d2_AddToRadioGroup(last_win, item);
-				if (((int*) ADDR_779D08)[i * 3 - 1] != -1) {
-					ent = gm_SearchTable67(((int*) ADDR_779D08)[i * 3 - 1]);
+				d2_AddToRadioGroup(radio_group_id, item);
+				if (((int*) BOOKMARK_ENTITY_IDS)[i * 3 - 1] != -1) {
+					building = gm_SearchTable67(((int*) BOOKMARK_ENTITY_IDS)[i * 3 - 1]);
 				}
-				if (((int*) ADDR_779D08)[i * 3] != -1) {
-					res = gm_FindRecordById(((int*) ADDR_779D08)[i * 3]);
+				if (((int*) BOOKMARK_ENTITY_IDS)[i * 3] != -1) {
+					entity_type = gm_FindRecordById(((int*) BOOKMARK_ENTITY_IDS)[i * 3]);
 				}
-				if (ent != 0) {
-					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, ent->type.u8 + 0x427, *&d2_CurrentWindowId);
-					v3 = ent->slot_index.u16;
-					io_FormatTextBuffer(buf, ADDR_6A9B48, v3, ent);
-					v3 = d2_ShowTxt(0x9c, i * 0x38 + 9, buf, *&d2_CurrentWindowId);
-					D2_CTRL_ARR[v3].width = 0x80;
-					D2_CTRL_ARR[v3].font = 0x54;
+				if (building != 0) {
+					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, building->type.u8 + 0x427, *&d2_CurrentWindowId);
+					building_slot = building->slot_index.u16;
+					io_FormatTextBuffer(label_text, BOOKMARK_BUILDING_FORMAT, building_slot, building);
+					text_control_id = d2_ShowTxt(0x9c, i * 0x38 + 9, label_text, *&d2_CurrentWindowId);
+					D2_CTRL_ARR[text_control_id].width = 0x80;
+					D2_CTRL_ARR[text_control_id].font = 0x54;
 				}
 				else {
-					v3 = d2_ShowTxt(0x60, i * 0x38 + 9, *(char**) ADDR_14AD494, *&d2_CurrentWindowId);
-					D2_CTRL_ARR[v3].font = 0x53;
+					text_control_id =
+						d2_ShowTxt(0x60, i * 0x38 + 9, *(char**) BOOKMARK_EMPTY_TEXT_SLOT, *&d2_CurrentWindowId);
+					D2_CTRL_ARR[text_control_id].font = 0x53;
 				}
-				if (res != 0 && *res != 0xfd) {
-					d2_AddElementToWindow(0x128, (i * 0x38 + 9) - 9, *res + 0xdf, *&d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, ADDR_6A9B44, (int) *res * 2 + 0x9a8);
-					v3 = d2_ShowTxt(0x164, (i * 0x38 + 9) + 9, buf, *&d2_CurrentWindowId);
-					D2_CTRL_ARR[v3].width = 0x80;
-					D2_CTRL_ARR[v3].font = 0x54;
+				if (entity_type != 0 && *entity_type != 0xfd) {
+					d2_AddElementToWindow(0x128, (i * 0x38 + 9) - 9, *entity_type + 0xdf, *&d2_CurrentWindowId);
+					io_FormatTextBuffer(label_text, BOOKMARK_ENTITY_FORMAT, (int) *entity_type * 2 + 0x9a8);
+					text_control_id = d2_ShowTxt(0x164, (i * 0x38 + 9) + 9, label_text, *&d2_CurrentWindowId);
+					D2_CTRL_ARR[text_control_id].width = 0x80;
+					D2_CTRL_ARR[text_control_id].font = 0x54;
 				}
 			} while (++i < 11);
-			d2_SelectRadioGroup(last_win, old_sel);
+			d2_SelectRadioGroup(radio_group_id, previous_selection);
 			redraw = 0;
 		}
 		if (io_RightButtonReleased != 0 || *&io_LastKeyScancode == 'X' || *&io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (*&d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == clicks[1]) {
-				if (*(int*) ((char*) d2_RadioGroupItems + y) != -1) {
-					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[*(int*) ((char*) d2_RadioGroupItems + y)]);
+			if (d2_CurrentElementId == action_buttons[1]) {
+				if (*(int*) ((char*) d2_RadioGroupItems + group_offset) != -1) {
+					d2_ClearBookmarkSlot(
+						(char*) &main_CameraBookmarks[*(int*) ((char*) d2_RadioGroupItems + group_offset)]
+					);
 					redraw = 1;
 				}
 			}
-			if (d2_CurrentElementId == clicks[0]) {
-				if (*(int*) ((char*) d2_RadioGroupItems + y) != -1) {
-					d2_SaveBookmarkSlot(*(int*) ((char*) d2_RadioGroupItems + y));
+			if (d2_CurrentElementId == action_buttons[0]) {
+				if (*(int*) ((char*) d2_RadioGroupItems + group_offset) != -1) {
+					d2_SaveBookmarkSlot(*(int*) ((char*) d2_RadioGroupItems + group_offset));
 					redraw = 1;
 				}
 			}
 		}
-		d2_UpdateRadioGroup(last_win);
-		item = *(int*) ((char*) d2_RadioGroupItems + y);
-		if (item != -1 && *(int*) (item * 0xc + ADDR_779D04) != -1) {
-			d2_SetElementEnabled(clicks[1], 1);
+		d2_UpdateRadioGroup(radio_group_id);
+		item = *(int*) ((char*) d2_RadioGroupItems + group_offset);
+		if (item != -1 && *(int*) (item * 0xc + BOOKMARK_BUILDING_IDS) != -1) {
+			d2_SetElementEnabled(action_buttons[1], 1);
 		}
 		else {
-			d2_SetElementEnabled(clicks[1], 0);
+			d2_SetElementEnabled(action_buttons[1], 0);
 		}
-		if (*(int*) ((char*) d2_RadioGroupItems + y) == -1) {
-			d2_SetElementEnabled(clicks[0], 0);
+		if (*(int*) ((char*) d2_RadioGroupItems + group_offset) == -1) {
+			d2_SetElementEnabled(action_buttons[0], 0);
 		}
 		else {
-			d2_SetElementEnabled(clicks[0], 1);
+			d2_SetElementEnabled(action_buttons[0], 1);
 		}
 		d2_FocusBookmarkSlot();
 	} while (main_RunFrameLoop((int) d2_RunGebHotkeysDialog, 0x657c7));
-	d2_ClearRadioGroup(last_win);
-	d2_DestroyForm(win);
+	d2_ClearRadioGroup(radio_group_id);
+	d2_DestroyForm(form_id);
 }
