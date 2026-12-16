@@ -1,13 +1,11 @@
-typedef struct
-{
+typedef struct {
 	int k;
 	int a;
 	int b;
 } D3_CAM_KEY;
 /* SIZE 0xc */
 #include "Develop/Units/d3/d3_object.h"
-typedef struct
-{
+typedef struct {
 	int pos[3];
 	int dir[3];
 	D3_CAM_KEY keys[6];
@@ -25,7 +23,7 @@ extern char d3_CurrentLightingPreset[];
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteInt32(void* s, int v);
 void vfs_WriteVec3(void* s, int* v);
-void d3_VisitSceneObjects(int list, int a, int kind, void* fn, void* ctx);
+void d3_VisitSceneObjects(int list, int a, int kind, void* callback, void* ctx);
 void vfs_WriteByte(void* s, int v);
 #include "Develop/Units/vfs/vfs.h"
 
@@ -46,18 +44,18 @@ void d3_SaveSceneFile(char* name, void* stream)
 	d3_SceneRenderLock++;
 	vfs_WriteInt(s, 0x3a6c00bb);
 	vfs_WriteInt32(s, 0);
-	vfs_WriteVec3(s, ((int*)&d3_SceneAmbientColor));
-	vfs_WriteVec3(s, ((int*)&d3_SceneLightingVec));
+	vfs_WriteVec3(s, ((int*) &d3_SceneAmbientColor));
+	vfs_WriteVec3(s, ((int*) &d3_SceneLightingVec));
 	vfs_WriteInt(s, d3_FogColor);
-	vfs_WriteInt32(s, (*(int*)&d3_SceneFogStart));
-	vfs_WriteInt32(s, (*(int*)&d3_SceneFogEnd));
+	vfs_WriteInt32(s, (*(int*) &d3_SceneFogStart));
+	vfs_WriteInt32(s, (*(int*) &d3_SceneFogEnd));
 	for (i = 0; i < 7; i++) {
-		vfs_WriteVec3(s, (int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a);
-		vfs_WriteVec3(s, (int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b);
+		vfs_WriteVec3(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a);
+		vfs_WriteVec3(s, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].b);
 		for (j = 0; j < 6; j++) {
-			vfs_WriteInt(s, ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[j].color);
-			vfs_WriteInt32(s, *(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[j].f4);
-			vfs_WriteInt32(s, *(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[j].f8);
+			vfs_WriteInt(s, ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].color);
+			vfs_WriteInt32(s, *(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].f4);
+			vfs_WriteInt32(s, *(int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].pal[j].f8);
 		}
 	}
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);

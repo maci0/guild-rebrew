@@ -19,7 +19,7 @@ typedef struct {
 extern char d3_ObjectHasActiveSlotFound;
 
 char d3_CheckObjectHasActiveSlot(void* p, int arg);
-void d3_VisitSceneObjects(int list, int a, int mask, char(* fn)(void*, int), int arg);
+void d3_VisitSceneObjects(int list, int a, int mask, char (*callback)(void*, int), int arg);
 
 /* ADDRESS: GOLDTL 0x004462b0 */
 char d3_CheckObjectHasActiveSlot(Obj* o, int i)

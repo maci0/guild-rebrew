@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_InvalidateSubTreeFlags(char* p, int a);
-void d3_TraverseSceneObjects(int list, char* p, int mask, void(* fn)(void));
+void d3_TraverseSceneObjects(int list, char* p, int mask, void (*callback)(void));
 void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDTL 0x00438bd0 */

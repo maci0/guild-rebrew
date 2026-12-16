@@ -33,7 +33,7 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 #else
 
 char d3_InvalidateNodeRenderCacheCallback(void* p, int arg);
-void d3_VisitSceneObjects(int list, int a, int mask, char (*fn)(void*, int), int arg);
+void d3_VisitSceneObjects(int list, int a, int mask, char (*callback)(void*, int), int arg);
 void d3_ResetSkyDomeNormals(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00438af0 */

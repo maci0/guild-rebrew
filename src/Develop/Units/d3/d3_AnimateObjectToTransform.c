@@ -14,8 +14,8 @@ extern int d3_CameraAnimating;
 extern float d3_CameraTargetPos[3];
 extern float g_14ce890[3];
 int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int count, void* frames);
-void d3_WrapEulerAnglesPi(void* a0, void* a1, void* a2, void* a3);
-void d3_SetObjectRotation(void* a0, void* a1);
+void d3_WrapEulerAnglesPi(void* first_angles, void* second_angles, void* wrapped_first, void* wrapped_second);
+void d3_SetObjectRotation(void* object, void* rotation);
 
 #if defined(REBREW_GOLD)
 #define D3_ANIMATION_ADDRESS(tl, de, gold) gold

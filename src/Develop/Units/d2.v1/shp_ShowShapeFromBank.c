@@ -25,7 +25,7 @@ typedef struct Bank {
 
 extern char s_67da68[];
 
-void d2_BlitShape(int x, int y, int a3, char* sh);
+void d2_BlitShape(int x, int y, int surface, char* sh);
 
 /* ADDRESS: GOLDTL 0x00479af0 */
 int shp_ShowShapeFromBank(int x, int y, int surface, Bank* bank, int idx)

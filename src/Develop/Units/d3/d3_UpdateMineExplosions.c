@@ -56,7 +56,7 @@ int d3_CreateExplosionEmitter(
 int sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 void d3_GridPointToWorld(int g, int x, int z, float* out);
 unsigned int cut_RandMod(unsigned int n);
-void d3_ScheduleActionTimer(int owner, int duration, int a3);
+void d3_ScheduleActionTimer(int owner, int duration, int timer_arg);
 int cut_HandleUnitDefeat(char* e);
 int ch_QueuePlayAnimation(char* e, const char* name, int param);
 void d3_DestroyObject(int p);

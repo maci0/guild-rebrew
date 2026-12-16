@@ -6,11 +6,11 @@ extern float d3_UnitAxisVectors[3];
 extern volatile int gm_GameTicks;
 
 extern int gm_ResolveEntityById(void** dynamic, int existing, int static_ptr, int entity_id);
-extern void d3_SelectSceneContext(int a0, int a1);
-extern void d3_TransformPoint(int a0, int a1, float* out);
+extern void d3_SelectSceneContext(int context_index, int force);
+extern void d3_TransformPoint(int object, int input, float* out);
 extern float d3_WrapYawDelta(float* left, float* right);
-extern int d3_CreateSceneModelObject(int a0, float* a1, float* a2, char* a3);
-extern void d3_ApplyObjectAnimation(int a0, char* a1, int a2);
+extern int d3_CreateSceneModelObject(int parent, float* position, float* rotation, char* model_id);
+extern void d3_ApplyObjectAnimation(int object, char* name, int flags);
 
 typedef struct {
 	float x;

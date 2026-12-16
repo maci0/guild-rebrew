@@ -1,14 +1,11 @@
 #include "Develop/Units/d2.v1/d2_surface.h"
 
-
-typedef struct
-{
+typedef struct {
 	char pad0[0x50];
 	int color;
 } D2_BG_PALETTE;
 
-typedef struct
-{
+typedef struct {
 	char pad0[0x50];
 	short w;
 	short h;
@@ -16,8 +13,7 @@ typedef struct
 /* SIZE 0x54 */
 
 /* SIZE 0x3cc */
-typedef struct
-{
+typedef struct {
 	int pad0;
 	int x;
 	int y;
@@ -43,15 +39,14 @@ typedef struct
 	int img;
 } D2_BG_WINDOW;
 
-
 extern char* d2_BlackTexture;
 extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, void* r);
+void* d2_QueueTexturedQuad(int x, int y, int w, int h, int texture, void* r);
 void d2_SetQuadVertexColor(void* p, int r, int g, int b);
 void d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
-void d2_DrawSprite(int x, int y, int a3, int img);
+void d2_DrawSprite(int x, int y, int unused, int img);
 int d2_GetResourceData(int id);
 void d2_SetClipRect(int a, int b, int c, int d);
 void d2_DrawSpriteFromSet(int x, int y, int surf, int tex, int c);
@@ -78,36 +73,44 @@ void d2_DrawWindowBackground(D2_BG_WINDOW* w, int dst)
 
 	if (w->flags & 0x400) {
 		p = d2_QueueTexturedQuad(w->x, w->y, w->w, w->h, (int) d2_WhiteSurface->surface, 0);
-		if (p != 0)
+		if (p != 0) {
 			d2_SetQuadVertexColor(p, 0, 0, 0);
+		}
 	}
 	x0 = w->ml + w->x;
 	y0 = w->mt + w->y;
 	cw = w->w - w->mr - w->ml;
 	ch = w->h - w->mb - w->mt;
-	if (w->flags & 1)
-		d2_DrawTexturedQuad(x0, y0, cw, ch, ((D2_BG_PALETTE*)d2_BlackTexture)->color, w->alpha);
-	else if (w->pal != 0)
+	if (w->flags & 1) {
+		d2_DrawTexturedQuad(x0, y0, cw, ch, ((D2_BG_PALETTE*) d2_BlackTexture)->color, w->alpha);
+	}
+	else if (w->pal != 0) {
 		d2_DrawTexturedQuad(x0, y0, cw, ch, w->pal->color, w->alpha);
-	else if (w->img != 0)
+	}
+	else if (w->img != 0) {
 		d2_DrawSprite(w->x - w->sx, w->y - w->sy, dst, w->img);
+	}
 	if (w->tex != -1 && (tex = d2_GetResourceData(w->tex)) != 0) {
 		clipLeft = d2_ClipLeft;
 		clipTop = d2_ClipTop;
 		clipRight = d2_ClipRight;
 		clipBottom = d2_ClipBottom;
 		d2_SetClipRect(w->x, w->y, w->w + w->x, w->h + w->y);
-		d = &((D2_BG_TEX_DEF*)d2_FileObjTable)[w->tex];
-		if (w->sy >= 0)
+		d = &((D2_BG_TEX_DEF*) d2_FileObjTable)[w->tex];
+		if (w->sy >= 0) {
 			oy = w->y - w->sy % d->h;
-		else
+		}
+		else {
 			oy = w->y - w->sy % d->h - d->h;
+		}
 		for (rows = 0; rows < w->h / d->h + 1.5; rows++) {
-			for (i = 0; i < w->w / d->w; i++)
+			for (i = 0; i < w->w / d->w; i++) {
 				d2_DrawSpriteFromSet(w->x + d->w * i, d->h * rows + oy, dst, tex, 0);
+			}
 		}
 		d2_SetClipRect(clipLeft, clipTop, clipRight, clipBottom);
 	}
-	if (w->surf != 0)
+	if (w->surf != 0) {
 		d2_DrawSurfaceQuad(w->x, w->y, w->surf->width, w->surf->height, (int) w->surf->surface, 1.0f);
+	}
 }

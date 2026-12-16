@@ -25,7 +25,7 @@ typedef struct Bank {
 
 extern char s_67da68[];
 
-void d2_BlitShape(int x, int y, int a3, char* sh);
+void d2_BlitShape(int x, int y, int surface, char* sh);
 
 #if defined(REBREW_GOLD)
 #define MODE2_CHECK_INDEX(index) ((unsigned short) (unsigned char) (index))
