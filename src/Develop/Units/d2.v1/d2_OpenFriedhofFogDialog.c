@@ -18,8 +18,12 @@ void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_CreateGuiWindow(int, int, int, int);
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#else
 void d2_SetValueGaugeLabel(int, int);
 void d2_SetValueGaugeStepLabels(int, int, int, int, int);
+#endif
 int d2_GetWindowListItem(int, int, int);
 int d2_GetControlValue(int);
 int d2_CheckActionBlocker(int, int);

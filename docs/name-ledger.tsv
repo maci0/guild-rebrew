@@ -9514,3 +9514,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
 2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
 2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLD.0x0046bc60	d2_SetValueGaugeLabel	d2_SetElementLabel	inferred	high	-	28 Gold calls copy up to 63 label bytes to control offset 0x9c. Native call targets identify the provider in seven reviewed dialogs.
+2026-12-17	GOLD.0x0046bdc0	d2_SetValueGaugeFlags	d2_SetElementScrollLimit	inferred	high	-	29 Gold calls write the flag word at control offset 0x88. Native call targets identify the provider in seven reviewed dialogs.
+2026-12-17	GOLD.0x0046bc90	d2_SetValueGaugeStepLabels	d2_SetElementPipeStrings	inferred	high	-	13 Gold calls append the counted labels with pipe separators. Native call targets identify the provider in seven reviewed dialogs.

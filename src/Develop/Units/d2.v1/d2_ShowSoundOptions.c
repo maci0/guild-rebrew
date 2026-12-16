@@ -1,3 +1,6 @@
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#endif
 extern char s_6ad2f8[];
 extern char s_6ad2e8[];
 extern unsigned char msx_AudioVolumeSettings[4];
@@ -19,8 +22,10 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifndef REBREW_GOLD
 void d2_SetValueGaugeLabel(int, int);
 void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+#endif
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int main_RunFrameLoop(void*, int);
 int d2_GetControlValue(int);

@@ -1,3 +1,6 @@
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#endif
 extern char str_menu_choose_opponents[];
 extern char* d2_CurrentWindow;
 extern char* g_14b5e38;
@@ -21,9 +24,11 @@ int io_AppendText(char*, ...);
 int sprintf(char*, const char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifndef REBREW_GOLD
 void d2_SetValueGaugeFlags(int, int);
 void d2_SetValueGaugeLabel(int, char*);
 void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+#endif
 int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void (*)(int), int);
 int d2_GetControlValue(int);

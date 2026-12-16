@@ -1,3 +1,6 @@
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#endif
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/d2_route_state.h"
@@ -23,7 +26,9 @@ int d2_GetWindowListItem(int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_SetControlText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifndef REBREW_GOLD
 void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+#endif
 int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

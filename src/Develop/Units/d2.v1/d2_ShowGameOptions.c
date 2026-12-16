@@ -14,8 +14,12 @@ void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetSlotVisibility(int, int);
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
+#else
 void d2_SetValueGaugeLabel(int, int);
 void d2_SetValueGaugeStepLabels(int, int, ...);
+#endif
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int main_RunFrameLoop(void*, int);
 void d2_SetFormVisibility(int, int);
