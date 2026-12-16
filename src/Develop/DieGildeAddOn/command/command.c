@@ -3376,21 +3376,27 @@ void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
 /* ADDRESS: GOLDDE 0x004b5190 */
 int cm_ExChangePlayerIdentity(char* cmd, char* result)
 {
-	int idx;
-	int h;
-	char* obj;
-	int* val;
+	int source_slot;
+	int target_entity;
+	int* graveyard_slot;
 
-	idx = gm_TransferDynastyEstate(*(int*) (cmd + 0x10), *(int*) (cmd + 0x14));
+	source_slot = gm_TransferDynastyEstate(*(int*) (cmd + 0x10), *(int*) (cmd + 0x14));
 	if (result != 0) {
 		result[0] = 1;
-		if (idx >= 0) {
-			h = gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
-			if (gv_FindEntityGraveyardSlot(h, &obj, &val) != 0) {
-				gv_RequestAddCandidateToOfficePool(h, obj, *val, gm_GetEntitySlotIndex(*(int*) (obj + 0x65), val));
+		if (source_slot >= 0) {
+			char* graveyard_building;
+
+			target_entity = gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
+			if (gv_FindEntityGraveyardSlot(target_entity, &graveyard_building, &graveyard_slot) != 0) {
+				gv_RequestAddCandidateToOfficePool(
+					target_entity,
+					graveyard_building,
+					*graveyard_slot,
+					gm_GetEntitySlotIndex(*(int*) (graveyard_building + 0x65), graveyard_slot)
+				);
 			}
 			result[1] = 1;
-			*(ENTITY_RECORD_VIEW**) (result + 6) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable) + idx;
+			*(ENTITY_RECORD_VIEW**) (result + 6) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable) + source_slot;
 		}
 		else {
 			result[1] = 0;

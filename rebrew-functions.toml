@@ -81896,26 +81896,26 @@ similarity = 98.461538
 moved_from = "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerIdentity.c"
 
 ["GOLD.0x004c6e10".verification]
-source_hash = "a4f9da5be23474da076f516bacb63c2b4d3d01f9912a124935eee11fbba3a26e"
+source_hash = "119cd5de590745261a079f0f46eac8a0ecfd86251577ca44703f5288424e3ac3"
 reference_hash = "dea3792b253aca9ee33151cd4217f7649593f0a73ba8e80d6c5a4dee9f80d858"
 reference_size = "162"
-headers_hash = "11f747ca0cd5076bddb1e21bddab58109c5ebe768ccd01da584b785644d16b23"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "53ea7f35be706b2c4fe8382fb26bcdef3c682832eabe3b5b0b1600da227593ea"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4c6e10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "42ab07be9aa0bdf00b714c44fd427fb9b11244d573ac8c1264fc9cbc9b13788b"
+input_hash = "cbd5330b7e1b1642f03a03a1db098ee3fa6dd01defe905094066abfbead2abe1"
 aligned_pairs = 64
 target_instructions = 65
 candidate_instructions = 65
 hunks = 1
 similarity = 98.461538
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:29+00:00"
+writer = "test"
+measured_at = "2026-12-16T13:40:07+00:00"
 
 ["GOLD.0x004c6f60"]
 size = 174
@@ -231288,26 +231288,26 @@ similarity = 98.461538
 moved_from = "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerIdentity.c"
 
 ["GOLDTL.0x004c79b0".verification]
-source_hash = "a4f9da5be23474da076f516bacb63c2b4d3d01f9912a124935eee11fbba3a26e"
+source_hash = "119cd5de590745261a079f0f46eac8a0ecfd86251577ca44703f5288424e3ac3"
 reference_hash = "8fcf6cf253d4cb2b8c49132159910fe0cbba83c05d3d7b2adedea1e161ccca0b"
 reference_size = "162"
-headers_hash = "11f747ca0cd5076bddb1e21bddab58109c5ebe768ccd01da584b785644d16b23"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "53ea7f35be706b2c4fe8382fb26bcdef3c682832eabe3b5b0b1600da227593ea"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c79b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e0e1f5d28019049bf90b755dfdec810e2a1a6556f261ec463747613300647c3c"
+input_hash = "76001917689897a7eec7347b9299d5040644962c88206fe9830b5e2b2e204ec5"
 aligned_pairs = 64
 target_instructions = 65
 candidate_instructions = 65
 hunks = 1
 similarity = 98.461538
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:26+00:00"
+writer = "test"
+measured_at = "2026-12-16T13:39:34+00:00"
 
 ["GOLDTL.0x004c7b00"]
 size = 174
@@ -946279,26 +946279,26 @@ updated_at = "2026-12-14T12:21:56+00:00"
 moved_from = "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerIdentity.c"
 
 ["GOLDDE.0x004b5190".verification]
-source_hash = "a4f9da5be23474da076f516bacb63c2b4d3d01f9912a124935eee11fbba3a26e"
+source_hash = "119cd5de590745261a079f0f46eac8a0ecfd86251577ca44703f5288424e3ac3"
 reference_hash = "f3d8a7cb2ab0badb63453dec83f41dda71bd723b420ae588ced72d940e446b6f"
 reference_size = "162"
-headers_hash = "11f747ca0cd5076bddb1e21bddab58109c5ebe768ccd01da584b785644d16b23"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "53ea7f35be706b2c4fe8382fb26bcdef3c682832eabe3b5b0b1600da227593ea"
+compiler_hash = "36f72f1ffe683113d2256593eb494407e771ae16f4d069200a912ef53cc158c7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4b5190"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "da1305a202f17ad4173522a90bd4033587047744675a410509b1b0e91a9d9f29"
+input_hash = "c4831612589fb879fa2c42ab59918dee76695ac79e0e3bf76f66f451b3ba5acb"
 aligned_pairs = 64
 target_instructions = 65
 candidate_instructions = 65
 hunks = 1
 similarity = 98.461538
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:38+00:00"
+writer = "test"
+measured_at = "2026-12-16T13:40:43+00:00"
 ["GOLDDE.0x004b7490"]
 file = "src/Develop/DieGildeAddOn/command/cm_ExClearEvidenceLink.c"
 name = "cm_ExClearEvidenceLink"
