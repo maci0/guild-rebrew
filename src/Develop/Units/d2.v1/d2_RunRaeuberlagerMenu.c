@@ -24,6 +24,7 @@ extern char s_6aa34c[];
 extern char s_6a9924[];
 
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_SetSubtreeVisible(int, int);
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -55,13 +56,13 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 	d2_ClearStatusTextSlots();
 	t = &((Shop*) lpGebaeudePROT)[building[0]];
 	if (t->x247 >= 2) {
-		r = d3_FindSceneObject(0, 0xc0, 0, s_6ab260);
+		r = (int) d3_FindSceneObject(0, 0xc0, 0, s_6ab260);
 		if (r != 0) {
 			d3_SetSubtreeVisible(r, 1);
 		}
 	}
 	else {
-		r = d3_FindSceneObject(0, 0xc0, 0, s_6ab260);
+		r = (int) d3_FindSceneObject(0, 0xc0, 0, s_6ab260);
 		if (r != 0) {
 			d3_SetSubtreeVisible(r, 0);
 		}

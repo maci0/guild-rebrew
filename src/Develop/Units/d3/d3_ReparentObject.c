@@ -52,6 +52,7 @@ struct Ent {
 };
 
 int d3_FindSceneObject(Ent* rootObj, int flags, Ent* matchPtr, int matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(Ent*, void*, Vec4*);
 void d3_SetObjectRotation(Ent*, void*);
 void d3_ComposeObserverMatrix(Ent*, char*, int, Mat*);
@@ -83,7 +84,7 @@ char d3_ReparentObject(Ent* e, Ent* parent)
 				return 1;
 			}
 		}
-		if (d3_FindSceneObject(e, 0x1ff, parent, 0) != 0) {
+		if ((int) d3_FindSceneObject(e, 0x1ff, parent, 0) != 0) {
 			return 0;
 		}
 	}

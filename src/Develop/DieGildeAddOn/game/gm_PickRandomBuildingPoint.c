@@ -6,6 +6,7 @@ int gm_CheckEntityType(char*);
 int gm_IsWarehouse(char*);
 unsigned short gm_RandomMod(unsigned short);
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004aa740 */

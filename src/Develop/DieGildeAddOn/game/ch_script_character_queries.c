@@ -2,6 +2,7 @@ extern char evt_CurrentScript[];
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040cd00 */
@@ -39,5 +40,5 @@ int GetCharacterSubObjectHandle(char** character, int* selector)
 		);
 		return 0;
 	}
-	return d3_FindSceneObject(*(int*) (p + 0x34), 0x140, 0, *selector);
+	return (int) d3_FindSceneObject(*(int*) (p + 0x34), 0x140, 0, *selector);
 }

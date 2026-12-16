@@ -9929,3 +9929,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.b	d3_FindSceneObject.flags	inferred	high	GOLDDE.0x0043d390	Traversal receives the mask with bit 0x200 set.
 2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.c	d3_FindSceneObject.matchPtr	inferred	high	GOLDDE.0x0043d390	Callback compares state slot one to the current object.
 2026-12-17	GOLDTL.0x00445600	d3snd_AttachNamedObjectSound:d3_FindSceneObject.d	d3_FindSceneObject.matchName	inferred	high	GOLDDE.0x0043d390	Callback compares state slot zero to the trimmed object name.
+2026-12-17	GOLD.0x00449690	d3_FindSceneObject	d3_FindSceneObjectGold	inferred	high	-	30 direct calls in 21 Gold units reach the lookup that saves the sibling at +0x1f0. The TL lookup uses +0x1f4.

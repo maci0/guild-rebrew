@@ -18,6 +18,7 @@ struct list {
 
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_VisitSceneObjects(int, int, int, void*, struct list*);
 
 /* ADDRESS: GOLDDE 0x0055a0d0 */
@@ -38,7 +39,7 @@ int d3_CountBuildStageMeshes(char* action)
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	sprintf(buf, "he_%i", ((HE_ACTION_RECORD*) action)->serial);
-	l.handle = d3_FindSceneObject(0, 0x1c0, 0, buf);
+	l.handle = (int) d3_FindSceneObject(0, 0x1c0, 0, buf);
 	l.count = 0;
 	d3_VisitSceneObjects(d3_ActiveScene, l.handle, 0x2c0, d3_CollectObjectCallback, &l);
 	for (i = 1; i < l.count; i++) {

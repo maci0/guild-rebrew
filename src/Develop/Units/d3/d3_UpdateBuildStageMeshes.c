@@ -11,6 +11,7 @@ void d3_VisitSceneObjects(int, int, int, int, void*);
 void d3_SetSubtreeVisible(int, int);
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_RemoveSubTreeFromCellTree(int, int);
 int gm_SearchTable67(int);
 int atoi(char*);
@@ -57,7 +58,7 @@ void d3_UpdateBuildStageMeshes(int action)
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	sprintf(name, "he_%i", *(int*) (action + 4));
-	obj = d3_FindSceneObject(0, 0x1c0, 0, name);
+	obj = (int) d3_FindSceneObject(0, 0x1c0, 0, name);
 	cur = *(int*) (action + 0xc8);
 	if (cur == -1 && obj != 0) {
 		list.count = 0;

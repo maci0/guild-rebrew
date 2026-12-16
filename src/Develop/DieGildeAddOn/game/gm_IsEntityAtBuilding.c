@@ -1,4 +1,5 @@
 char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 

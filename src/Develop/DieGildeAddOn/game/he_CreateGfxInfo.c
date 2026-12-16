@@ -8,6 +8,7 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
 void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */

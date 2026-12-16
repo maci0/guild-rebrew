@@ -26,6 +26,7 @@ typedef struct {
 
 void* gm_QueryEntities(int, int, int, ...);
 Contact* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_SetObjectVisible(Contact*, int);
 void evt_StartShopIntroScript(Player*, void*);
 void d3_TraverseSceneObjects(int, int, int, void*);
@@ -48,18 +49,18 @@ void d3_SetupInteriorScene(Player* p, void* unit)
 	if (unit == 0) {
 		unit = gm_QueryEntities(p->home, 2, 6, 0, 0xfd);
 	}
-	c = d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF");
+	c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF");
 	if (c == 0) {
-		c = d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_METALL");
+		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_METALL");
 	}
 	if (c == 0) {
-		c = d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_SKRIPTE");
+		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_SKRIPTE");
 	}
 	if (c == 0) {
-		c = d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_HOLZ");
+		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_HOLZ");
 	}
 	if (c == 0) {
-		c = d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_STEIN");
+		c = (Contact*) d3_FindSceneObject(0, 0xa0, 0, "contact_EINKAUF_STEIN");
 	}
 	if (c != 0) {
 		if (p->slot == gm_LocalPlayerSlot) {

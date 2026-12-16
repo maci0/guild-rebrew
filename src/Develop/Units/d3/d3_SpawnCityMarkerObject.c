@@ -24,6 +24,7 @@ extern char str_dummy_s[9];
 char* _strupr(char*);
 int sprintf(char*, const char*, ...);
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(char* src, char* pos, float* out);
 Obj* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_ApplyObjectAnimation(Obj*, char*, int);
