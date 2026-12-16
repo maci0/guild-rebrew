@@ -155,11 +155,11 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 	if (!(value > 3200.0f)) {
 		value = 3200.0f;
 	}
-	count = value;
+	upper = value;
 	value = ((float) strength * 0.15f < 160000.0f) ? (float) strength * 0.15f : 160000.0f;
 	out2->kind = 0x12;
 	out2->f1 = 0;
-	chosen = (gm_RandomFloat01() * ((int) value - count) + count);
+	chosen = (gm_RandomFloat01() * ((int) value - upper) + upper);
 	out2->f2 = chosen;
 	out2->f4 =
 		((float) (unsigned int) chosen * 500.0f /

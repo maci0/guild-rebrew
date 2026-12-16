@@ -18,7 +18,8 @@ struct d2_daterec {
 	char day;
 	char month;
 	short year;
-	int time;
+	short time_lo;
+	short time_hi;
 	short rest;
 };
 
@@ -93,9 +94,9 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	unsigned short* person;
 
 	person = raw_person;
-	r1 = -1;
 	r5 = -1;
 	r3 = -1;
+	r1 = -1;
 	ok = 0;
 	r4 = -1;
 	r2 = -1;
@@ -117,19 +118,25 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	else {
 		io_AppendText("$5<$R%s$0<$3>$L%i$A$0>", 0x1f54, (int) gm_GetEntityAge(*person));
 	}
-	if (*((char*) person + 0x164) != 0) {
-		io_AppendText(
-			"$5<$R%s$0<$3>$L%s$A$0>",
-			0x1f55,
-			*((unsigned char*) person + 0x164) + (*((char*) person + 9) != 0 ? 0x18f : 0x130)
-		);
+	if (*((unsigned char*) person + 0x164) != 0) {
+		int title_base;
+		if (*((char*) person + 9) != 0) {
+			title_base = 0x18f;
+		}
+		else {
+			title_base = 0x130;
+		}
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f55, title_base + *((unsigned char*) person + 0x164));
 	}
-	else if (*((char*) person + 0x165) != 0) {
-		io_AppendText(
-			"$5<$R%s$0<$3>$L%s$A$0>",
-			0x1f56,
-			*((unsigned char*) person + 0x165) + (*((char*) person + 9) != 0 ? 0x230 : 0x20d)
-		);
+	else if (*((unsigned char*) person + 0x165) != 0) {
+		int title_base;
+		if (*((char*) person + 9) != 0) {
+			title_base = 0x230;
+		}
+		else {
+			title_base = 0x20d;
+		}
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f56, title_base + *((unsigned char*) person + 0x165));
 	}
 	t = *((char*) person + 9) != 0 ? 0x27b : 0x253;
 	if (*((char*) person + 0x166) == 0 && *((char*) person + 0x169) == 0) {

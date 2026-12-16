@@ -22,8 +22,9 @@ void d2_PositionControl(int, int, int);
 short* gm_ResolveParentEntity(short*);
 
 #if defined(REBREW_GOLD)
-#include <math.h>
 #include "Develop/Units/d2.v1/gold_window.h"
+
+#include <math.h>
 int d2_ScrollMinimapViewport(char*);
 void ShowPersonTooltip(char*);
 int d2_CreateElementAt(short, short, int);
@@ -46,12 +47,12 @@ void d2_DestroyGuiElement(int);
 #define MAP_CREATE d2_CreateElementAt
 #define MAP_MOVE d2_MoveElement
 #define MAP_DESTROY d2_DestroyGuiElement
-#define MAP_WIN_X (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->x)
-#define MAP_WIN_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
-#define MAP_WIN_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
-#define MAP_WIN_HEIGHT (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->height)
-#define MAP_SCROLL_X (*(short*) &((GOLD_GUI_WINDOW*)d2_CurrentWindow)->scroll_state[0x0c])
-#define MAP_SCROLL_Y (*(short*) &((GOLD_GUI_WINDOW*)t)->scroll)
+#define MAP_WIN_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
+#define MAP_WIN_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
+#define MAP_WIN_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
+#define MAP_WIN_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
+#define MAP_SCROLL_X (*(short*) &((GOLD_GUI_WINDOW*) d2_CurrentWindow)->scroll_state[0x0c])
+#define MAP_SCROLL_Y (*(short*) &((GOLD_GUI_WINDOW*) t)->scroll)
 #define MAP_CLIP_LEFT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_left)
 #define MAP_CLIP_RIGHT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_right)
 #define MAP_CLIP_TOP (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_top)
@@ -93,11 +94,11 @@ void d2_DestroyGuiElement(int);
 #define MAP_WIN_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
 #define MAP_SCROLL_X (*(int*) (d2_CurrentWindow + 0x268))
 #define MAP_SCROLL_Y (*(int*) (t + 0x258))
-#define MAP_CLIP_LEFT (((D2_CONTROL_TL*)d2_Controls)[*slot].clip_left)
-#define MAP_CLIP_RIGHT (((D2_CONTROL_TL*)d2_Controls)[*slot].clip_right)
-#define MAP_CLIP_TOP (((D2_CONTROL_TL*)d2_Controls)[*slot].clip_top)
-#define MAP_CLIP_BOTTOM (((D2_CONTROL_TL*)d2_Controls)[*slot].clip_bottom)
-#define MAP_FORM (*(char**) &((D2_CONTROL_TL*)d2_Controls)[*slot].value_050)
+#define MAP_CLIP_LEFT (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_left)
+#define MAP_CLIP_RIGHT (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_right)
+#define MAP_CLIP_TOP (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_top)
+#define MAP_CLIP_BOTTOM (((D2_CONTROL_TL*) d2_Controls)[*slot].clip_bottom)
+#define MAP_FORM (*(char**) &((D2_CONTROL_TL*) d2_Controls)[*slot].value_050)
 #endif
 /* ADDRESS: GOLDTL 0x005b11f0 */
 /* ADDRESS: GOLDDE 0x00595bf0 */
@@ -150,7 +151,7 @@ void d2_UpdateCityScrollMap(int* state)
 			if (i != -1 && i == *(int*) (p - 4)) {
 				w = *(unsigned short*) (*(int*) p + 0x27);
 				if (w != 0xffff && *(unsigned char*) (w * 0x21c + ADDR_7F4CA2) < 10) {
-					MAP_PERSON((char*) (ADDR_7F4CA0 + w * 0x21c));
+					MAP_PERSON(gm_EntitySlotTable + w * 0x21c);
 					i = d2_CurrentElementId;
 				}
 			}
@@ -159,11 +160,9 @@ void d2_UpdateCityScrollMap(int* state)
 		} while (n < state[0x9e9]);
 	}
 	d2_CurrentWindowId = state[2];
-	list = (int*) ADDR_14D0020;
-	slot = slot + 795;
-	slot = slot + 796;
-	do {
-		obj = *list;
+	for (i = 0; i < 0x300; i++) {
+		slot = state + 0x637 + i;
+		obj = (int) ch_CharacterSlots[i];
 		if (obj == 0) {
 			goto next;
 		}
@@ -172,9 +171,13 @@ void d2_UpdateCityScrollMap(int* state)
 		}
 		e = *(char**) (obj + 0x34);
 		d3_TransformPoint(e, e + 0x4c, pos);
-		x = (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10) - *(int*) (view + 0x20) * 0.5);
+		x =
+			(((double) pos[0] - *(float*) view) / *(float*) (view + 0x10) -
+			 *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5);
 		x = x * flt_5_33;
-		y = (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18) - *(int*) (view + 0x20) * 0.5);
+		y =
+			(((double) pos[2] - *(float*) (view + 8)) / *(float*) (view + 0x18) -
+			 *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5);
 		y = y * flt_5_33;
 		q = (fabs(x) / (d2_CityMapWidth * 0.5f));
 		qy = (fabs(y) / (d2_CityMapHeight * 0.5f));
@@ -266,10 +269,8 @@ void d2_UpdateCityScrollMap(int* state)
 			MAP_DESTROY(*slot);
 			*slot = -1;
 		}
-	next:
-		slot += 1;
-		list += 1;
-	} while (list < (int*) ADDR_14D0C20);
+	next:;
+	}
 	if (io_UpKeyDown) {
 		d2_ScrollWindow(0, -4, d2_CurrentWindowId);
 		return;

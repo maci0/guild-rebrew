@@ -1,3 +1,113 @@
+#if defined(REBREW_GOLD)
+typedef struct List {
+	char pad0[0x18];
+	int* ids;
+	short count;
+} List;
+typedef struct Item {
+	int pad0;
+	int x;
+	int y;
+	char padc[0xc];
+	int f18;
+	int f1c;
+	char pad20[8];
+	unsigned char flags;
+	char pad29[3];
+	char text[0x100];
+	int f12c;
+	char pad130[4];
+	int slot;
+	int font;
+} Item;
+typedef struct Slot {
+	char pad0[0xc];
+	Item* item;
+	char pad10[0x1c];
+	int active;
+	List* parent;
+	char pad34[0x2b8];
+} Slot;
+typedef struct Pair {
+	int count;
+	Item* item;
+} Pair;
+
+extern Slot* d2_Controls;
+extern Item* tp_d2_SelectedControl;
+extern int d2_ComboCycleIndex;
+extern int d2_EditCursorPosX;
+extern int d2_EditCursorPosY;
+extern int d2_TextCaretElementId;
+extern int g_5febac;
+extern int d2_HeadlineGoldBigResourceId;
+
+Pair CountDisplayCounters(void);
+int d2_CalcTextWidth(char* text, int font);
+int d2_CreateElementAt(int x, int y, int type);
+void d2_MoveElement(int x, int y, int id);
+void d2_DestroyGuiElement(int index);
+/* ADDRESS: GOLD 0x00478310 */
+void d2_SelectControl(int slot)
+{
+	Item* it;
+	Item* cur;
+	List* list;
+	Pair pair;
+	int i;
+
+	it = d2_Controls[slot].item;
+	if (tp_d2_SelectedControl == it) {
+		return;
+	}
+	if (tp_d2_SelectedControl != 0) {
+		d2_Controls[tp_d2_SelectedControl->slot].active = 0;
+	}
+	tp_d2_SelectedControl = it;
+	d2_Controls[it->slot].active = 1;
+	cur = tp_d2_SelectedControl;
+	list = d2_Controls[cur->slot].parent;
+	i = 0;
+	if (list != 0) {
+		while (1) {
+			if (i >= list->count) {
+				break;
+			}
+			if (list->ids[i] == it->slot) {
+				d2_ComboCycleIndex = i;
+			}
+			i++;
+		}
+	}
+	if ((cur->flags & 0x40) && cur->f18 == 0 && cur->f1c == 0) {
+		pair = CountDisplayCounters();
+		cur = pair.item;
+		if (pair.count == 0 && cur->f12c == 0) {
+			cur->f12c = -1;
+			cur = tp_d2_SelectedControl;
+		}
+	}
+	if ((cur->flags & 2) && cur->f18 != 0) {
+		cur->f12c = 1;
+		cur = tp_d2_SelectedControl;
+	}
+	if (cur->flags & 1) {
+		d2_EditCursorPosX = d2_CalcTextWidth(cur->text, cur->font) + tp_d2_SelectedControl->x;
+		d2_EditCursorPosY = tp_d2_SelectedControl->y;
+		if (d2_TextCaretElementId == -1) {
+			d2_TextCaretElementId =
+				d2_CreateElementAt(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_HeadlineGoldBigResourceId);
+			return;
+		}
+		d2_MoveElement(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_TextCaretElementId);
+		return;
+	}
+	if (d2_TextCaretElementId != -1) {
+		d2_DestroyGuiElement(d2_TextCaretElementId);
+		d2_TextCaretElementId = -1;
+	}
+}
+#else
 int CountDisplayCounters(void);
 typedef struct List0474cf0 {
 #if defined(REBREW_GOLD)
@@ -15,13 +125,13 @@ typedef struct Item0474cf0 {
 	int x;
 	int y;
 	char padc[0xc];
-	int max;
-	int min;
+	int x18;
+	int x1c;
 	char pad20[8];
 	unsigned char flags;
 	char pad29[3];
 	char text[0x100];
-	int value;
+	int x12c;
 	char pad130[4];
 	int slot;
 	int font;
@@ -52,7 +162,6 @@ extern int d2_HeadlineGoldBigResourceId;
 #define SELECT_TEXT_Y d2_EditCursorPosY
 #define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET (*(int*) 0x5febac)
-#define EXTRA_SYMBOL_CARET_INDEX 8
 #define SELECT_CURSOR_IMAGE d2_HeadlineGoldBigResourceId
 #define SELECT_MEASURE d2_CalcTextWidth
 #define SELECT_DESTROY d2_DestroyGuiElement
@@ -90,8 +199,7 @@ extern int d2_ExtraSymbolsResourceId;
 #define SELECT_TEXT_Y d2_EditCursorPosY
 #define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET 7
-#define EXTRA_SYMBOL_CARET_INDEX 8
-#define SELECT_CURSOR_IMAGE (d2_ExtraSymbolsResourceId + EXTRA_SYMBOL_CARET_INDEX)
+#define SELECT_CURSOR_IMAGE (d2_ExtraSymbolsResourceId + 8)
 #define SELECT_MEASURE d2_MeasureTextWidth
 #define SELECT_DESTROY d2_DestroyElement
 #define SELECT_CREATE d2_CreateElement
@@ -128,12 +236,12 @@ void d2_SelectControl(int slot)
 		}
 		i++;
 	}
-	if ((SELECT_CURRENT->flags & 0x40) && SELECT_CURRENT->max == 0 && SELECT_CURRENT->min == 0 &&
-		CountDisplayCounters() == 0 && SELECT_CURRENT->value == 0) {
-		SELECT_CURRENT->value = -1;
+	if ((SELECT_CURRENT->flags & 0x40) && SELECT_CURRENT->x18 == 0 && SELECT_CURRENT->x1c == 0 &&
+		CountDisplayCounters() == 0 && SELECT_CURRENT->x12c == 0) {
+		SELECT_CURRENT->x12c = -1;
 	}
-	if ((SELECT_CURRENT->flags & 2) && SELECT_CURRENT->max != 0) {
-		SELECT_CURRENT->value = 1;
+	if ((SELECT_CURRENT->flags & 2) && SELECT_CURRENT->x18 != 0) {
+		SELECT_CURRENT->x12c = 1;
 	}
 	if ((SELECT_CURRENT->flags & 1) != 0) {
 #ifdef REBREW_GOLD
@@ -155,3 +263,4 @@ void d2_SelectControl(int slot)
 		SELECT_CURSOR_SLOT = -1;
 	}
 }
+#endif

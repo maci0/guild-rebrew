@@ -77,8 +77,8 @@ void cut_UpdateCombatHoverTarget(void)
 		}
 	}
 	if (*(int*) &d2_HoveredSceneObject == 0) {
-		*(int*) &sv_HoveredCharacter = 0;
 		*(int*) ADDR_772E90 = 0;
+		*(int*) &sv_HoveredCharacter = 0;
 		return;
 	}
 	count = 0;

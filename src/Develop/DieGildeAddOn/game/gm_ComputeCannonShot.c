@@ -28,7 +28,7 @@ float gm_GetCannonPowerScale(char*);
 int gm_SolveBallisticTrajectory(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 int __ftol(void);
 float gm_CalcArtilleryVolleyCost(int, int, int);
-int gm_CanFireCannonShot(int, int, int, int, void*, void*);
+int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2);
 int gm_SumQueryEntryValues(int, unsigned char);
 int gm_RandomMod(int);
 
@@ -146,7 +146,7 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	if (spread > *(float*) (p + 2 + shot.row)) {
 		return 0;
 	}
-	if (gm_CanFireCannonShot((int) actor, shot.col, state, shot.row + 1, &shot.res.amount, &shot.res.cost) == 0) {
+	if (gm_CanFireCannonShot(actor, shot.col, state, shot.row + 1, &shot.res.amount, &shot.res.cost) == 0) {
 		return 0;
 	}
 	shot.value.cash = gm_SumQueryEntryValues(*(int*) (actor + 0x178), gm_ActiveTownIndex);

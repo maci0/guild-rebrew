@@ -1,13 +1,13 @@
-#include <stdio.h>
-#include <string.h>
-
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern char ch_MorphAnimFmt[]; /* morph_%i */
-extern char str_character_s_s_baf[]; /* character/%s/%s.baf */
+#include <stdio.h>
+#include <string.h>
+
+extern char ch_MorphAnimFmt[];                                      /* morph_%i */
+extern char str_character_s_s_baf[];                                /* character/%s/%s.baf */
 extern char str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr[]; /* could not attach CurrentAnimStream */
-extern char str_ch_CheckAniMorph_huston_we_got_a_problem[]; /* huston we got a problem */
+extern char str_ch_CheckAniMorph_huston_we_got_a_problem[];         /* huston we got a problem */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ch_MorphFrameValue;
 
@@ -29,12 +29,12 @@ int d3_GetSceneContextIndex(char*);
 #define MORPH_MODEL_FIELD2 0x40c
 #endif
 
-
 /* Completes a pending animation morph on the character. A finished morph is
  * reported and released, a pending morph stream is created against the
  * current animation, and a plain pending animation stream is attached after
  * its name is resolved. The entity's animation slot is cleared in each
  * completed path. */
+/* ADDRESS: GOLD 0x00403dc0 */
 /* ADDRESS: GOLDTL 0x004045c0 */
 /* ADDRESS: GOLDDE 0x00403af0 */
 void ch_CheckAniMorph(char* obj)
@@ -52,6 +52,7 @@ void ch_CheckAniMorph(char* obj)
 	int step;
 	int d;
 	int interp;
+	char c;
 
 	cleared = 0;
 	src = *(char**) (obj + 0x70);
@@ -136,18 +137,18 @@ void ch_CheckAniMorph(char* obj)
 	}
 	if (anim != 0 && *(char**) (obj + 0x7c) == 0 && *(char**) (obj + 0x70) == 0) {
 		/* attach the pending animation stream by name */
+		memset(&opt, 0, sizeof(opt));
 		*(int*) &opt = 0;
-		d = *(int*) &opt;
-		*(int*) &opt = cleared;
 		opt.mode = 1;
-		*(int*) ((char*) &opt + 8) = d;
-		*(char*) ((char*) &opt + 8) = (char) d | 2;
-		if ((signed char) obj[0x84] >= 1) {
-			opt.mode = (unsigned char) obj[0x84];
+		opt.queue = 1;
+		c = obj[0x84];
+		if (c >= 1) {
+			opt.mode = c;
 		}
+		opt.layer = c == 1 ? 0x18 : 0x08;
+		opt.loop = 0;
+		opt.reverse = 0;
 		*(int*) (anim + 0x14c) = *(int*) (anim + 0x14c) - 1;
-		opt.layer = (unsigned char) obj[0x84] == 1 ? 0x18 : 0x08;
-		*(int*) ((char*) &opt + 4) = d & 0xfffffffc;
 		if (d3_FindAnimByName(*(char**) (obj + 0x80)) == 0) {
 			sprintf(path, str_character_s_s_baf, obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
 			d3_LoadAnimStream(path, *(char**) (obj + 0x80), 0);
@@ -156,11 +157,11 @@ void ch_CheckAniMorph(char* obj)
 		*(char**) (obj + 0x70) = anim;
 		obj[0x85] = -1;
 		if (anim != 0) {
-			if (d3_GetContextIndex(*(char**) (obj + 0x88)) != 0) {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
+			if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
 			}
 			else {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
 			}
 			frame = *(int*) ((char*) *(char**) (obj + 0x80) + 0x150);
 			if (frame != -1 && cleared != 0) {

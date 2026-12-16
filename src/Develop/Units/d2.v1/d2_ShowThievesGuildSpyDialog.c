@@ -2,11 +2,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 typedef struct Ent {
-	unsigned short id;      /* +0x00 */
-	char pad2[2];           /* +0x02 */
-	int field4;             /* +0x04 */
-	char pad8[0x180];       /* +0x08 .. +0x187 */
-	unsigned char flag188;  /* +0x188 */
+	unsigned short id;     /* +0x00 */
+	char pad2[2];          /* +0x02 */
+	int field4;            /* +0x04 */
+	char pad8[0x180];      /* +0x08 .. +0x187 */
+	unsigned char flag188; /* +0x188 */
 	char pad189[0x21c - 0x189];
 } Ent;
 /* SIZE 0x21c */
@@ -14,7 +14,7 @@ typedef struct Ent {
 /* unit type record, 0x24d stride, table g_868050 */
 typedef struct TypeRec {
 	char pad[0x247];
-	unsigned char maxcount;  /* +0x247 */
+	unsigned char maxcount; /* +0x247 */
 	char pad248[0x24d - 0x248];
 } TypeRec;
 /* SIZE 0x24d */
@@ -148,10 +148,10 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 							for (i = 0; i < 8; i = i + 1) {
 								msg.ids[i] = -1;
 							}
-							msg.owner = *((int*) (obj + 1));
 							msg.type = 0x40;
-							msg.flag = 1;
 							msg.value = gm_EntitySlotTable[gm_LocalPlayerSlot].field4;
+							msg.flag = 1;
+							msg.owner = *((int*) (obj + 1));
 							msg.owner2 = *((int*) (d2_VisitedBuilding + 1));
 							t = (char*) &gm_EntitySlotTable[0].field4;
 							i = 0;
