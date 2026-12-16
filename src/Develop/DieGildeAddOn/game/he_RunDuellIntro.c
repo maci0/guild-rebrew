@@ -31,7 +31,7 @@ extern char* d3snd_SystemSampleBank;
 
 int he_StartHandlungSearch(int, int, int);
 char* gm_LookupEntityRecordById(int);
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 void he_DeclineDuell(char*, char*, unsigned char*);
 void he_AcceptDuell(char*, char*, char*);
 void d2_CloseActionPopup(char*);

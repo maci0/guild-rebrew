@@ -6,7 +6,7 @@ extern char gm_GameTime[];
 extern char* cm_PacketDeltaBase;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);

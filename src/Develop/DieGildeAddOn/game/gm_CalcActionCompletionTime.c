@@ -16,7 +16,7 @@ extern Ent gm_EntitySlotTable[];
 int gm_GetOppositeStatIndex(int stat);
 int gm_MapEntityStatRange(int stat);
 float gm_GetEntitySkill(Ent* e, int k);
-int gm_CompareGameTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+int gm_CompareGameTime(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time);
 int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 

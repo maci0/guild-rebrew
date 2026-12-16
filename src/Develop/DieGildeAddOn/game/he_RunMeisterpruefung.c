@@ -12,7 +12,7 @@ void d2_CenterDialogWindows(int id);
 void d2_SetForm(int a, int b);
 void d3snd_QueueSound(int a, int b, char* c, int d, int e);
 int io_AppendText(char*, ...);
-int gm_CompareGameTime(void* a, void* b);
+int gm_CompareGameTime(void* first_time, void* second_time);
 
 /* ADDRESS: GOLDTL 0x0057b1f0 */
 /* ADDRESS: GOLDDE 0x00561050 */

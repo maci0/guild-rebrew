@@ -38,7 +38,7 @@ void cm_RequestKillSpieler(int, int);
 void cm_SendCancelCharacterActions(unsigned int);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void gm_AddTime(void*, int, int, int);
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 int gm_IsEntityAtBuilding(void*, void*);
 
 /* ADDRESS: GOLD 0x0055a280 */

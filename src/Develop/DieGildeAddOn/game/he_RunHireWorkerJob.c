@@ -13,7 +13,7 @@ extern char s_675908[];
 extern char s_6a625c[];
 extern char s_6a5b54[];
 
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 void gm_AddTime(void*, int, int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 float gm_GetHireWage(unsigned char*, int, int, int);

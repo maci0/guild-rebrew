@@ -27,7 +27,7 @@ struct house {
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 
 unsigned short gm_RandomMod(unsigned short);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);

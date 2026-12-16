@@ -10,7 +10,7 @@ extern int gm_CollectedTradeItemIds[];
 unsigned short gm_RandomMod(unsigned short);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void he_FreeAction(char*);
-int gm_CompareGameTime(char*, int);
+int gm_CompareGameTime(char* first_time, int second_time);
 int gm_ResolveEntityById(void**, void**, void**, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 char* gm_QueryEntities(int, int, int, int);

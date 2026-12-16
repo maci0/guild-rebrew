@@ -25,7 +25,7 @@ extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
 
 char* gm_LookupEntityRecordById(int);
-int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_GetBuildingTechEffect(char*, int, int);
 typedef struct Time Time;

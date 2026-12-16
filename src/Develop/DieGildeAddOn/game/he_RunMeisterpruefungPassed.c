@@ -13,7 +13,7 @@ extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 int gm_LookupEntityRecordById(int);
 void d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void he_FreeAction(char*);

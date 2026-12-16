@@ -24,7 +24,7 @@ char* gm_FindBuildingPrimarySlot(char* objekt);
 char* gm_FindBuildingOwner(int objekt);
 int gm_eval_SlotVoll(char* objekt, int ware, int menge);
 void gm_AddTime(pos14_7f4c00* zeit, int a, int b, int c);
-int gm_CompareGameTime(pos14_7f4c00* a, pos14_7f4c00* b);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 typedef struct Time Time;
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 int gm_GetBuildingTechEffect(unsigned char* objekt, int art, int modus);

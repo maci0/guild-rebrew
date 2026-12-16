@@ -12,7 +12,7 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 unsigned char* gm_StartFilteredEntitySearch(int, ...);

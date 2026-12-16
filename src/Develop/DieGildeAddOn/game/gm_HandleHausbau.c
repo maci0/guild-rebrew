@@ -44,7 +44,7 @@ void cm_RequestSysMessage(int, void*);
 void cm_RequestDestroyBuilding(int);
 void sim_PriorityUpdate(void*, int);
 void gm_AddTime(void*, int, int, int);
-int gm_CompareGameTime(int*, int*);
+int gm_CompareGameTime(int* first_time, int* second_time);
 int gm_GetSeason(int);
 void gm_ResolveEntityById(void*, int, int, int);
 int gm_GetEntityTableEntry(int);

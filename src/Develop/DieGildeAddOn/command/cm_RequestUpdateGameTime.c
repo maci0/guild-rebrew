@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #if defined(REBREW_SERVERDE)
 #define CM_GAME_CLOCK ((pos14_7f4c00*) &gm_CurrentYear)
 #else
@@ -8,7 +8,7 @@
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
-int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 
 /* ADDRESS: GOLD 0x004c4d40 */
 /* ADDRESS: GOLDTL 0x004c5700 */

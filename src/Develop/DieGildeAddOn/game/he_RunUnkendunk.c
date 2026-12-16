@@ -12,7 +12,7 @@ double gm_RandomFloat01(void);
 unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-int gm_CompareGameTime(void* a, void* b);
+int gm_CompareGameTime(void* first_time, void* second_time);
 void he_FreeAction(char* u);
 
 /* ADDRESS: GOLDTL 0x00558220 */

@@ -25,7 +25,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);

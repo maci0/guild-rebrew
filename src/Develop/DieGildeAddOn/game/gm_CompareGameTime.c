@@ -1,30 +1,29 @@
 #pragma pack(push, 2)
-typedef struct
-{
+typedef struct {
 	int day;
 	unsigned short hour;
-	int min;
-	int sec;
-} Time;
+	int minute;
+	int second;
+} GAME_TIME_COMPARISON;
 /* SIZE 0xe */
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004ec3f0 */
-int gm_CompareGameTime(Time* a, Time* b)
+int gm_CompareGameTime(GAME_TIME_COMPARISON* first_time, GAME_TIME_COMPARISON* second_time)
 {
-	int ta;
-	int tb;
+	int first_seconds;
+	int second_seconds;
 
-	if (a->day < b->day) {
+	if (first_time->day < second_time->day) {
 		return -1;
 	}
-	if (a->day > b->day) {
+	if (first_time->day > second_time->day) {
 		return 1;
 	}
-	ta = (a->hour * 60 + a->min) * 60 + a->sec;
-	tb = (b->hour * 60 + b->min) * 60 + b->sec;
-	if (ta < tb) {
+	first_seconds = (first_time->hour * 60 + first_time->minute) * 60 + first_time->second;
+	second_seconds = (second_time->hour * 60 + second_time->minute) * 60 + second_time->second;
+	if (first_seconds < second_seconds) {
 		return -1;
 	}
-	return ta > tb;
+	return first_seconds > second_seconds;
 }

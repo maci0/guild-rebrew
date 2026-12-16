@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char str_Berufe_Messagebox_Meisterpruefung[];
 extern char str_empty[];
 
-int gm_CompareGameTime(pos14_7f4c00*, char*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void he_FreeAction(char*);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

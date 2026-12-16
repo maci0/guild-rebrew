@@ -26,7 +26,7 @@ void he_FreeAction(char* dlg);
 void gm_ResolveEntityById(int* out, int existing, int static_ptr, int entity_id);
 int gm_IsEntityAtBuilding(char* e, char* h);
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
-int gm_CompareGameTime(char* a, char* b);
+int gm_CompareGameTime(char* first_time, char* second_time);
 void gm_AddTime(int* r, int a, int b, int c);
 float gm_GetEntitySkill(char* e, int i);
 float gm_RandomFloat01(void);

@@ -26,7 +26,7 @@ typedef struct S55cc80Packet {
 #pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int d2_BuildingUiRefreshNeeded;
-int gm_CompareGameTime(char*, char*);
+int gm_CompareGameTime(char* first_time, char* second_time);
 char* gm_StartFilteredEntitySearch(int, int, int);
 float gm_GetHireWage(char*, int, int, int);
 int gm_AccumulateTyped2(char*);

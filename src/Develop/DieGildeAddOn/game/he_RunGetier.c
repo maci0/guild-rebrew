@@ -11,7 +11,7 @@ extern double dbl_1_0_alt;
 int gm_LookupEntityRecordById(int);
 void ch_StartMovement(int, int, int, int, int, char*);
 int gm_AddTime(unsigned int*, int, int, int);
-int gm_CompareGameTime(int, int);
+int gm_CompareGameTime(int first_time, int second_time);
 unsigned short gm_RandomMod(int);
 int gm_StartFilteredEntitySearch(int, int, int);
 int gm_QueryEntities(int, int, int, ...);

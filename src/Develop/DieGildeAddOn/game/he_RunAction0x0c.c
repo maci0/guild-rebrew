@@ -5,7 +5,7 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 char* cm_GetCommandResult(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);

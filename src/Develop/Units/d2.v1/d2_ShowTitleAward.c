@@ -17,7 +17,7 @@ int* d3snd_QueueSound(int, int, char*, int, int);
 void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDE 0x005412d0 */

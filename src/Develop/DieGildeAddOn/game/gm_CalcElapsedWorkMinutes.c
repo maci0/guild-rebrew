@@ -27,7 +27,7 @@ typedef struct {
 
 int gm_GetSeason(int* p);
 int gm_GetElapsedMinutes(TimeKey* a, TimeKey* b);
-int gm_CompareGameTime(Time* a, Time* b);
+int gm_CompareGameTime(Time* first_time, Time* second_time);
 
 /* Interpolates the sync time between two dated times: the start record's
  * minute-of-day is scaled, the remainder is distributed over the days

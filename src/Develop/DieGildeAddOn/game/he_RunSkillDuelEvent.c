@@ -15,7 +15,7 @@ int io_AppendText(char*, ...);
 int d2_SetForm(int, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void cm_RequestCopyEntityData(int, int, int, int);
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 void gm_AddTime(void*, int, int, int);
 
 extern pos14_7f4c00 gm_GameTime;

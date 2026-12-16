@@ -23,7 +23,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
 
-int gm_CompareGameTime(void*, void*);
+int gm_CompareGameTime(void* first_time, void* second_time);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void he_FreeAction(char*);
 void d2_CenterDialogWindows(int);

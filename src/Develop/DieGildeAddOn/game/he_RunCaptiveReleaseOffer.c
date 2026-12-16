@@ -5,7 +5,7 @@
 extern char gm_GameTime[];
 extern char str_Berufe_Messagebox_Meisterpruefung[];
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int gm_CompareGameTime(void*, int);
+int gm_CompareGameTime(void* first_time, int second_time);
 void d2_CreateActionPopupSlot(int, int, int, int, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);

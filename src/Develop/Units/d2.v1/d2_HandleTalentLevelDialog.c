@@ -24,7 +24,7 @@ typedef struct {
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
-int gm_CompareGameTime(char* name, char* list);
+int gm_CompareGameTime(char* first_time, char* second_time);
 void d2_CloseActionPopup(Panel* p);
 void he_FreeAction(Panel* p);
 void d2_CreateActionPopupSlot(Panel* p, int a1, int a2, char* fmt, int a4);

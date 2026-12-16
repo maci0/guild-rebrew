@@ -10,7 +10,7 @@ extern char* gm_CityEntity;
 extern float flt_0_03;
 extern char str_Berufe_Messagebox_Meisterpruefung[];
 
-int gm_CompareGameTime(pos14_7f4c00*, char*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void cm_RequestMoveCredits(int, int, unsigned char, int);

@@ -9,7 +9,7 @@ extern pos14_7f4c00 gm_GameTime;
 void d3_SelectSceneContext(int, int);
 char* he_SpawnTimedRauchEffect(char*);
 char* he_SpawnTimedPunkteEffect(char*);
-int gm_CompareGameTime(pos14_7f4c00*, char*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void he_FreeAction(char*);
 

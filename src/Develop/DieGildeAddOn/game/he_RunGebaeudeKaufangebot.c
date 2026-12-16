@@ -24,7 +24,7 @@ void he_FreeAction(char* e);
 void d2_CreateActionPopupSlot(char* e, int a, int b, char* tag, int c);
 void d2_SetForm(int dlg, int page);
 int io_AppendText(char*, ...);
-int gm_CompareGameTime(int* pos, int base);
+int gm_CompareGameTime(int* first_time, int second_time);
 int gm_CalculateGebaeudeValue(char* e, int n);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
 int gm_FindNextFilteredEntity(void);

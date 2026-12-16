@@ -25,7 +25,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 void d2_CloseActionPopup(int a);
 void he_FreeAction(int a);
-int gm_CompareGameTime(void* sel, int* out);
+int gm_CompareGameTime(void* first_time, int* second_time);
 void d2_CreateActionPopupSlot(int a, int b, int c, char* caption, int d);
 int main_GetLanguage(void);
 int gm_AddTime(int* sel, int a, int b, int c);

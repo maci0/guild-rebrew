@@ -71,7 +71,7 @@ int he_BuyTransportCargoAtStop(void*, char);
 void cm_RequestSysMessage(int, void*);
 void cm_SendKillTransporter(int);
 int gm_AddTime(char*, int, int, int);
-int gm_CompareGameTime(char*, int);
+int gm_CompareGameTime(char* first_time, int second_time);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_GetBuildingTechEffect(char*, int, int);
 void gm_ChangeObjektZustand(char*, int);

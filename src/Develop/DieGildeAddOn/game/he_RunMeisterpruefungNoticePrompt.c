@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
 extern char str_Berufe_Messagebox_Meisterpruefung[];
 
-int gm_CompareGameTime(pos14_7f4c00*, char*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 void he_FreeAction(char*);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);

@@ -21,7 +21,7 @@ int cm_SendSetHE(int, char*);
 int gm_HasActiveSpecialObject(char*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void cm_RequestCopyEntityData(int, int, int, int);
-int gm_CompareGameTime(char*, pos14_7f4c00*);
+int gm_CompareGameTime(char* first_time, pos14_7f4c00* second_time);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x005329a0 */

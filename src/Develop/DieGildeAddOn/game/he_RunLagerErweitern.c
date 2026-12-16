@@ -7,7 +7,7 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 
-int gm_CompareGameTime(void*, char*);
+int gm_CompareGameTime(void* first_time, char* second_time);
 void gm_AddTime(void*, int, int, int);
 int gm_ResolveEntityById(void**, void**, void**, int);
 void ReportClientMessage(const char*);

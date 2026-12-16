@@ -4,7 +4,7 @@ extern float flt_1020_0; /* 1020.0 */
 extern float flt_1380_0; /* 1380.0 */
 extern float flt_360_0;  /* 360.0 */
 
-int gm_CompareGameTime(int* a, int* b);
+int gm_CompareGameTime(int* first_time, int* second_time);
 int sim_SetSyncParams(int* a, int mode, int b, int c);
 
 /* ADDRESS: GOLDTL 0x0050cad0 */

@@ -12,7 +12,7 @@
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
+int gm_CompareGameTime(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time);
 
 /* ADDRESS: GOLD 0x004c88a0 */
 /* ADDRESS: GOLDTL 0x004c9440 */

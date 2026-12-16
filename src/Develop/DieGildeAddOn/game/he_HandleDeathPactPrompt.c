@@ -17,7 +17,7 @@ extern char str_NACHRICHTEN_FRIEDHOF_09[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
-int gm_CompareGameTime(pos14_7f4c00*, char*);
+int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 void he_DeclineDeathPactPayment(char*, struct house*);
 void he_AcceptDeathPactPayment(char*, struct house*);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);

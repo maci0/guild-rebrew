@@ -23,7 +23,7 @@ extern char str_MausclickLinks_s_01[];
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int gm_CompareGameTime(char*, char*);
+int gm_CompareGameTime(char* first_time, char* second_time);
 char* gm_LookupEntityRecordById(int);
 void d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void he_FreeAction(char*);

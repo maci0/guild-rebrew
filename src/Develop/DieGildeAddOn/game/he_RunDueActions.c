@@ -7,7 +7,7 @@ extern void (*he_EventDispatchHandlers[])(unsigned char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 void he_CreateEventGfxInfo(HE_ACTION*);
-int gm_CompareGameTime(char*, char*);
+int gm_CompareGameTime(char* first_time, char* second_time);
 void he_CancelInvalidBuildingAction(HE_ACTION*);
 
 /* ADDRESS: GOLDDE 0x0052d390 */

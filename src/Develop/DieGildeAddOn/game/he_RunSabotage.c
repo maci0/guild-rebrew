@@ -28,7 +28,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_AddTime(void*, int, int, int);
 int he_DetectNearbyPatrolAction(void*);
 int gm_TryRecordCrime(int, int, int, int, int);
-int gm_CompareGameTime(void*, int*);
+int gm_CompareGameTime(void* first_time, int* second_time);
 float gm_CalcSkillDuelScore(void*, void*, int);
 float gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(void*, int);
