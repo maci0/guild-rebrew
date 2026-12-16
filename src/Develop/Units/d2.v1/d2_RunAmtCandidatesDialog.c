@@ -3,6 +3,12 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/entity.h"
+#define CANDIDATE_SLOTS ((char*) g_slot_table)
+#else
+#define CANDIDATE_SLOTS gm_EntitySlotTable
+#endif
 extern char str_Z_s[9];
 extern float flt_350_0;
 extern float flt_650_0;
@@ -44,6 +50,7 @@ typedef struct {
 	int pad34;
 } D2_AMT_CANDIDATE_REC;
 
+/* ADDRESS: GOLD 0x005c1650 */
 /* ADDRESS: GOLDTL 0x005cd810 */
 /* ADDRESS: GOLDDE 0x005af2a0 */
 void d2_RunAmtCandidatesDialog(int office)
@@ -67,7 +74,11 @@ void d2_RunAmtCandidatesDialog(int office)
 	candidateCount = 0;
 	selectedEntity = 0;
 	formId = d2_LoadForm(0, 0, "special\\amt2");
+#if defined(REBREW_GOLD)
+	d2_CenterTopLevelWindows(formId);
+#else
 	d2_CenterDialogWindows(formId);
+#endif
 	hasSelection = 0;
 	refreshGrid = 1;
 	for (;;) {
@@ -117,7 +128,7 @@ void d2_RunAmtCandidatesDialog(int office)
 				}
 				candidate->text1 = candidateEntity[0xc] ? 0x6c9 : 0x6ca;
 				candidate->text2 = 0;
-				if ((*(unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 9) !=
+				if ((*(unsigned char*) (CANDIDATE_SLOTS + gm_LocalPlayerSlot * 0x21c + 9) !=
 					 *(unsigned char*) (candidateEntity + 9)) &&
 					(*(unsigned int*) (candidateEntity + 0x1c8) & 0x800000)) {
 					action = he_StartHandlungSearch(1, 0, 0x6f);
@@ -176,7 +187,7 @@ void d2_RunAmtCandidatesDialog(int office)
 			if (office && (office != 7)) {
 				gridFocus = (char*) selectedEntity;
 				if (!gridFocus) {
-					gridFocus = (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
+					gridFocus = (gm_LocalPlayerSlot * 0x21c + CANDIDATE_SLOTS);
 				}
 				d2_DrawOfficeCandidateGrid(
 					d2_CurrentWindowId,
@@ -190,14 +201,22 @@ void d2_RunAmtCandidatesDialog(int office)
 			else {
 				gridFocus = (char*) selectedEntity;
 				if (!gridFocus) {
-					gridFocus = (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
+					gridFocus = (gm_LocalPlayerSlot * 0x21c + CANDIDATE_SLOTS);
 				}
 				d2_DrawPersonCardGrid(d2_CurrentWindowId, office, 0, candidateCount, (int) candidates, (int) gridFocus);
 			}
 			for (i = 0; i < candidateCount; i++) {
+#if defined(REBREW_GOLD)
+				d2_SetElementEnabledVisibility(candidates[i].infoElementId, 1);
+#else
 				d2_SetElementEnabled(candidates[i].infoElementId, 1);
+#endif
 				if (candidates[i].selectionElementId != -1) {
+#if defined(REBREW_GOLD)
+					d2_SetElementEnabledVisibility(candidates[i].selectionElementId, 1);
+#else
 					d2_SetElementEnabled(candidates[i].selectionElementId, 1);
+#endif
 				}
 			}
 			refreshGrid = 0;
@@ -260,7 +279,11 @@ void d2_RunAmtCandidatesDialog(int office)
 		}
 	loopend:
 		if (!main_RunFrameLoop((int) d2_RunAmtCandidatesDialog, 0x657c7)) {
+#if defined(REBREW_GOLD)
+			d2_FreeWindowSlot(formId);
+#else
 			d2_DestroyForm(formId);
+#endif
 			return;
 		}
 	}

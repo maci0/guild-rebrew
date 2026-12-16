@@ -1,6 +1,6 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_special_amtinfo[];
 extern char str_Z_s_A_Z[];
 
@@ -36,12 +36,12 @@ void d2_ShowAmtInfo(int k)
 #include "Develop/Units/vfs/txt_text_entries.h"
 void d2_RunAmtChamberMenu(void*, int, int);
 void d3_EndCameraAndUiMode(void);
-void d2_ShowBardPoemDialog(void); /* GOLD 0x005c1650: no recovered definition */
+void d2_RunAmtCandidatesDialog(int office);
 
 /* ADDRESS: GOLD 0x005c1c70 */
 void d2_RunModalDialogAndRestoreCamera(void)
 {
-	d2_RunAmtChamberMenu((void*) d2_ShowBardPoemDialog, (int) txt_TextEntries[140], 1);
+	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextEntries[140], 1);
 	d3_EndCameraAndUiMode();
 }
 #endif

@@ -821959,26 +821959,26 @@ status = "RELOC"
 similarity = 85.714285
 
 ["GOLD.0x005c1c70".verification]
-source_hash = "445e55aebc7e0453ceb89f007f4047c84c4ff770cb5c4c5d026ebe3a3094ef08"
+source_hash = "55b1f17f6e7ba48c5dea4b1554b8faf90a0992895d3748a1e6574f64863c9416"
 reference_hash = "42df535b446845d08d2489ce5c11cf4801524d0be6f3d0d104b7d06bbdc1b3eb"
 reference_size = "26"
-headers_hash = "19e8b94133f8329c6713cb12b488d4cdba9d3f10e1766292d343a76fc539df79"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "93a3291c9b1ff772bba18cf67bcdca0f9e39c6f2cddcc4402b9327b757d83a97"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5c1c70"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9316f70c8727ec96d9fc7e66eefb16b7fec3b361b4380cc2fbca0ff47cc23073"
+input_hash = "33545f923ba746d4b5e49e46829a2faac5602e5bb48df75139d3074c3bae424a"
 aligned_pairs = 6
 target_instructions = 7
 candidate_instructions = 7
 hunks = 1
 similarity = 85.714285
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-16T07:23:38+00:00"
 
 [["GOLD.0x005c1c70".binding_history]]
 action = "retire"
@@ -1115622,9 +1115622,36 @@ status = "RELOC"
 measured_at = "2026-12-12T00:56:32+00:00"
 ["GOLD.0x005c1650"]
 size = 1394
-updated_by = "fix-sizes"
-updated_at = "2026-12-02T01:15:19+00:00"
+updated_by = "test"
+updated_at = "2026-12-16T07:23:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c"
+name = "d2_RunAmtCandidatesDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunAmtCandidatesDialog"
+status = "RELOC"
+similarity = 97.641509
 
+["GOLD.0x005c1650".verification]
+source_hash = "66d97e874d2dfa7f0ca26da2767457194dee7118b539904fdac6b12d63503ef2"
+reference_hash = "24cf26e6a7840bbecd6c894d228accb6af5f5dd93ff38fb0ea0111777956f2da"
+reference_size = "1394"
+headers_hash = "af09f3a9f12b96f33075acbb9c5f0f4aef2e303fe8429699ea355e5055034594"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5c1650"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "d2d525852d699479b78e22f3ef21775e00b9411501d36bc3ea822165bd952faf"
+aligned_pairs = 414
+target_instructions = 424
+candidate_instructions = 424
+hunks = 10
+similarity = 97.641509
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T07:23:10+00:00"
 ["GOLD.0x005c1f60"]
 size = 846
 updated_by = "fix-sizes"

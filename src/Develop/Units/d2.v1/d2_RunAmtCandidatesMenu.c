@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int g_14a5550;
 
-void d2_RunAmtCandidatesDialog(void);
+void d2_RunAmtCandidatesDialog(int office);
 
 /* ADDRESS: GOLDDE 0x005af8c0 */
 void d2_RunAmtCandidatesMenu(void)

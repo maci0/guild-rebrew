@@ -7318,3 +7318,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.id	d2_RunAmtCandidatesDialog.candidateId	inferred	high	GOLDDE.0x005af2a0	The entity id at offset four feeds CountMatchingStraftatEntries.
 2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.j	d2_RunAmtCandidatesDialog.action	inferred	high	GOLDDE.0x005af2a0	he_StartHandlungSearch and he_fn_Handlung return the action record.
 2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.rp	d2_RunAmtCandidatesDialog.candidate	inferred	high	GOLDDE.0x005af2a0	The loop indexes the current row before setting its four text ids.
+2026-12-16	GOLD.0x005c1650	fcn.005c1650	d2_RunAmtCandidatesDialog	inferred	high	GOLDTL.0x005cd810,GOLDDE.0x005af2a0	All 424 instructions align with the GoldTL candidate dialog. Gold loads special\amt2, reads the office argument and builds the same grids. The 1394-byte body ends before 14 alignment bytes.
+2026-12-16	GOLD.0x005c1c70	d2_ShowBardPoemDialog	d2_RunAmtCandidatesDialog	inferred	high	-	The menu wrapper passes 0x5c1650 to d2_RunAmtChamberMenu. The actual bard dialog at 0x5b5b70 keeps its name.
