@@ -3,24 +3,24 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-extern int gm_CollectEntityCarts(int a0, int out);
-extern int io_FormatTextBuffer(char* a0, char* a1, ...);
-extern int d2_ShowModalMessageBox(char* a0, int a1);
-extern int d2_LoadForm(int a0, int a1, char* a2);
-extern void d2_CenterDialogWindows(int a0);
-extern void d2_SetForm(int a0, int a1);
+extern int gm_CollectEntityCarts(int owner_entity, int out);
+extern int io_FormatTextBuffer(char* output, char* format_selector, ...);
+extern int d2_ShowModalMessageBox(char* text, int flags);
+extern int d2_LoadForm(int x, int y, char* form_name);
+extern void d2_CenterDialogWindows(int form_id);
+extern void d2_SetForm(int form_id, int window_index);
 int io_AppendText(char*, ...);
-extern int d2_GetWindowListItem(int a0, int a1, int a2);
-extern void d2_DrawPanelFrame(int a0, int a1, int a2);
-extern int d2_CreateRadioGroup(int a0, int a1, int a2, int a3);
-extern int d2_SelectRadioGroup(int a0, int sel);
+extern int d2_GetWindowListItem(int form_id, int window_index, int item_index);
+extern void d2_DrawPanelFrame(int window_id, int page, int icon);
+extern int d2_CreateRadioGroup(int count, int first_button_id, int second_button_id, int third_button_id);
+extern int d2_SelectRadioGroup(int group_id, int sel);
 
 extern int main_RunFrameLoop(void* handler_fn, int flags);
-extern void d2_DestroyForm(int a0);
-extern int d2_ClearRadioGroup(int a0);
-extern float eval_ObjektPreis2Credits(int a0, int a1);
+extern void d2_DestroyForm(int form_id);
+extern int d2_ClearRadioGroup(int group_id);
+extern float eval_ObjektPreis2Credits(int object_type, int price_percentage);
 extern int gm_CheckEntityStock(char* entity, int amount, unsigned char item_id);
-extern void d2_SetControlText(int a0, char* text);
+extern void d2_SetControlText(int control_id, char* text);
 extern void d2_CenterElement(int slot);
 extern void cm_RequestTransferCurrencyNoKill(
 	int destination_entity_id,
@@ -28,16 +28,16 @@ extern void cm_RequestTransferCurrencyNoKill(
 	char slot_kind,
 	int amount
 );
-extern int gm_GetEntityTableEntry(int a0);
+extern int gm_GetEntityTableEntry(int entity);
 extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
 extern int d2_RadioGroupItems[1];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59c180: addresses read from its body (D18) */
-#define ADDR_6AC354 0x655f24
+#define NEW_CART_FORM_NAME_ADDRESS 0x655f24
 #elif defined(REBREW_GOLD)
-#define ADDR_6AC354 0x62cc6c
+#define NEW_CART_FORM_NAME_ADDRESS 0x62cc6c
 #else
-#define ADDR_6AC354 0x6ac354
+#define NEW_CART_FORM_NAME_ADDRESS 0x6ac354
 #endif
 /* ADDRESS: GOLDTL 0x005b9980 */
 /* ADDRESS: GOLDDE 0x0059c180 */
@@ -50,10 +50,10 @@ void d2_ShowNewCartDialog(int sourceObj)
 	int optionButtons[3];
 	char messageBuf[512];
 	char confirmBuf[1024];
-	int h;
-	int i;
+	int form_id;
+	int option_index;
 	int priceValue;
-	ENTITY_TABLE_ENTRY* v;
+	ENTITY_TABLE_ENTRY* player_entry;
 
 	choiceIndex &= 0;
 	if (gm_CollectEntityCarts(sourceObj, 0) >= 3) {
@@ -61,25 +61,25 @@ void d2_ShowNewCartDialog(int sourceObj)
 		d2_ShowModalMessageBox(messageBuf, 0);
 		return;
 	}
-	h = d2_LoadForm(0, 0, (char*) ADDR_6AC354);
-	d2_CenterDialogWindows(h);
-	d2_SetForm(h, 2);
+	form_id = d2_LoadForm(0, 0, (char*) NEW_CART_FORM_NAME_ADDRESS);
+	d2_CenterDialogWindows(form_id);
+	d2_SetForm(form_id, 2);
 	io_AppendText((char*) (0xd8));
-	optionButtons[0] = d2_GetWindowListItem(h, 1, 0);
-	optionButtons[1] = d2_GetWindowListItem(h, 1, 1);
-	optionButtons[2] = d2_GetWindowListItem(h, 1, 2);
-	d2_SetForm(h, 0);
+	optionButtons[0] = d2_GetWindowListItem(form_id, 1, 0);
+	optionButtons[1] = d2_GetWindowListItem(form_id, 1, 1);
+	optionButtons[2] = d2_GetWindowListItem(form_id, 1, 2);
+	d2_SetForm(form_id, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x741);
-	d2_SetForm(h, 3);
-	confirmButton = d2_GetWindowListItem(h, 3, io_AppendText((char*) (0xdb)));
+	d2_SetForm(form_id, 3);
+	confirmButton = d2_GetWindowListItem(form_id, 3, io_AppendText((char*) (0xdb)));
 	groupId = d2_CreateRadioGroup(3, optionButtons[0], optionButtons[1], optionButtons[2]);
 	d2_SelectRadioGroup(groupId, 0);
 	groupOffset = 35 * groupId;
 	do {
 		if (d2_DialogButtonAction >= 0x5e2 && d2_DialogButtonAction <= 0x5e4) {
-			for (i = 0; i < 3; i++) {
-				if (d2_CurrentElementId == optionButtons[i]) {
-					choiceIndex = i;
+			for (option_index = 0; option_index < 3; option_index++) {
+				if (d2_CurrentElementId == optionButtons[option_index]) {
+					choiceIndex = option_index;
 				}
 			}
 		}
@@ -113,11 +113,11 @@ void d2_ShowNewCartDialog(int sourceObj)
 							gm_ActiveTownIndex,
 							priceValue
 						);
-						v = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(
+						player_entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(
 							gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable
 						);
-						if (v != 0) {
-							v->f_50 = v->f_50 + priceValue;
+						if (player_entry != 0) {
+							player_entry->f_50 = player_entry->f_50 + priceValue;
 						}
 						cm_SendSellObjekt(*(int*) (sourceObj + 1), -1, choiceIndex + 0x134, 1, gm_ActiveTownIndex, 0);
 						d2_DialogCloseRequested = 1;
@@ -139,6 +139,6 @@ void d2_ShowNewCartDialog(int sourceObj)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowNewCartDialog, 0x677c7) != 0);
-	d2_DestroyForm(h);
+	d2_DestroyForm(form_id);
 	d2_ClearRadioGroup(groupId);
 }
