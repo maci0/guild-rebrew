@@ -7673,3 +7673,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x00424270	sbs_AddSampleToSet.set_name	sbs_AddSampleToSet.set_name_address	inferred	high	-	Set lookup compares a name. The sample path supplies the file size. Each branch clears the allocated entry.
 2026-12-16	GOLDTL.0x00424270	sbs_AddSampleToSet.sampleName	sbs_AddSampleToSet.sample_path	inferred	high	-	Set lookup compares a name. The sample path supplies the file size. Each branch clears the allocated entry.
 2026-12-16	GOLDTL.0x00424270	sbs_AddSampleToSet.fill	sbs_AddSampleToSet.clear_target	inferred	high	-	Set lookup compares a name. The sample path supplies the file size. Each branch clears the allocated entry.
+2026-12-16	GOLDTL.0x00423e10	sbs_FindSet.s	sbs_FindSet.set_name	inferred	high	-	The local prototype now follows the definition. The lookup compares the set name before insertion.
