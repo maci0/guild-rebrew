@@ -3,16 +3,15 @@ void d2_ClearSurface(int a);
 
 #if defined(REBREW_GOLD)
 
-
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
 extern int d2_CurrentWindowId; /* 0x006ed938 */
-extern char s_005feb68[]; /* 0x005feb68 */
-extern char s_005feb3c[]; /* 0x005feb3c */
+extern char s_005feb68[];      /* 0x005feb68 */
+extern char s_005feb3c[];      /* 0x005feb3c */
 
 void ReportClientMessage(const char* msg);
-int d2_ClearSurfaceClippedRect(int param_1, int param_2, int param_3, int param_4, char *param_5);
+int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surface);
 
 #else
 #include "Develop/client_types.h"
@@ -55,8 +54,7 @@ extern char s_67d844[];
 extern char s_67d818[];
 
 void d2_ClearSurfaceRect(int a, int b, int c, int d, int e);
-typedef struct
-{
+typedef struct {
 	int i[0x3cc / 4];
 } D2_PAINTBOX_WIN;
 
@@ -115,7 +113,7 @@ void d2_ClearPaintbox(void)
 {
 	char* m;
 
-	m = ((char*)d2_Windows) + d2_CurrentWindowId * 0x3cc;
+	m = ((char*) d2_Windows) + d2_CurrentWindowId * 0x3cc;
 	if (((D2_WIN_VIEW_TL*) m)->active == 0) {
 		ReportClientMessage("d2_ClearPaintbox:Invalidate window!");
 		return;
@@ -133,7 +131,7 @@ void d2_ClearPaintboxRect(int a, int b, int c, int d)
 {
 	Win* w;
 
-	w = &((Win*)d2_Windows)[d2_CurrentWindowId];
+	w = &((Win*) d2_Windows)[d2_CurrentWindowId];
 	if (!w->used) {
 		ReportClientMessage(s_67d844);
 		return;
@@ -151,7 +149,7 @@ void d2_DrawShape(int x, int y, int id)
 	D2_PAINTBOX_WIN* w;
 	int src;
 
-	w = &((D2_PAINTBOX_WIN*)d2_Windows)[d2_CurrentWindowId];
+	w = &((D2_PAINTBOX_WIN*) d2_Windows)[d2_CurrentWindowId];
 	if (w->i[0x290 / 4] == 0) {
 		ReportClientMessage(s_67d890);
 		return;

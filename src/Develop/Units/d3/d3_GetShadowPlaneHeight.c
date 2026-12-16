@@ -186,10 +186,10 @@ void d3_RenderObjectShadowMap(
 	int i;
 	double t;
 	float dx, dy, dz;
-	double adx, adz, a1, a2, a3, a4;
+	double adx, adz, maxXCheck, minXCheck, maxZCheck, minZCheck;
 	int mapW, bx0, bx1, by0, by1, bx, by, count;
 	unsigned char* cellPtr;
-	unsigned int maxStep, mask, v16, v17;
+	unsigned int maxStep, mask, alignedEndX, alignedEndY;
 	float* smap;
 	float scaleX, scaleZ;
 	int facePtr;
@@ -261,8 +261,10 @@ void d3_RenderObjectShadowMap(
 			}
 		}
 	}
-	if (!((a1 = maxX) < 0.0 ? -a1 : a1) > 16384.0 && !((a2 = minX) < 0.0 ? -a2 : a2) > 16384.0 &&
-				!((a3 = maxZ) < 0.0 ? -a3 : a3) > 16384.0 && !((a4 = minZ) < 0.0 ? -a4 : a4) > 16384.0 &&
+	if (!((maxXCheck = maxX) < 0.0 ? -maxXCheck : maxXCheck) > 16384.0 &&
+				!((minXCheck = minX) < 0.0 ? -minXCheck : minXCheck) > 16384.0 &&
+				!((maxZCheck = maxZ) < 0.0 ? -maxZCheck : maxZCheck) > 16384.0 &&
+				!((minZCheck = minZ) < 0.0 ? -minZCheck : minZCheck) > 16384.0 &&
 				(adx = (double) maxX - (double) minX) >= 0.0
 			? !(adx > 16384.0)
 		: !(-adx > 16384.0) && (adz = (double) maxZ - (double) minZ) >= 0.0 ? !(adz > 16384.0)
@@ -312,17 +314,17 @@ void d3_RenderObjectShadowMap(
 					if (maxStep >= 2) {
 						mask = ~(maxStep - 1);
 						decal[0x17] = ((unsigned int) decal[0x17] & mask);
-						v16 = decal[0x18];
-						if (v16 & (maxStep - 1)) {
-							v16 = (v16 + maxStep) & mask;
+						alignedEndX = decal[0x18];
+						if (alignedEndX & (maxStep - 1)) {
+							alignedEndX = (alignedEndX + maxStep) & mask;
 						}
-						decal[0x18] = v16;
+						decal[0x18] = alignedEndX;
 						decal[0x19] = ((unsigned int) decal[0x19] & mask);
-						v17 = decal[0x1a];
-						if (v17 & (maxStep - 1)) {
-							v17 = (v17 + maxStep) & mask;
+						alignedEndY = decal[0x1a];
+						if (alignedEndY & (maxStep - 1)) {
+							alignedEndY = (alignedEndY + maxStep) & mask;
 						}
-						decal[0x1a] = v17;
+						decal[0x1a] = alignedEndY;
 					}
 					decal[3] = lodMap[4];
 					decal[4] = lodMap[0];

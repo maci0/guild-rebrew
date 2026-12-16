@@ -17,7 +17,7 @@ int srv_GetEntityOfficeSlot(char* e, void* a, void* b);
 int gm_RandomMod(int code);
 int amt_AdjustOfficeHoldersFavor(char* e, int a, int b);
 int cm_RequestCopyEntityData(int a, int b, int c, int d);
-int gm_AdvanceGameTime(char* p, int id, int a, int b, int c);
+int gm_AdvanceGameTime(char* clock, int unused, int hours, int minutes, int seconds);
 int cm_SendCopyEntityData(void* p);
 
 /* ADDRESS: GOLDTL 0x0054f910 */

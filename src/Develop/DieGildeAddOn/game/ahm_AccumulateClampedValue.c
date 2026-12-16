@@ -1,13 +1,12 @@
 /* ADDRESS: GOLD 0x004ecdb0 */
 /* ADDRESS: GOLDTL 0x004eebb0 */
 /* ADDRESS: GOLDDE 0x004daf80 */
-int ahm_AccumulateClampedValue(void *a, void *b)
+int ahm_AccumulateClampedValue(void* a, void* b)
 {
-    float t;
+	float clamped_sum;
 
-    t = *(float *)((char *)a + 0x10) + *(float *)((char *)b + 4);
-    t = (t > 0.0f ? t : 0.0f) < 1.0f
-        ? (t > 0.0f ? t : 0.0f) : 1.0f;
-    *(float *)((char *)b + 4) = t;
-    return 1;
+	clamped_sum = *(float*) ((char*) a + 0x10) + *(float*) ((char*) b + 4);
+	clamped_sum = (clamped_sum > 0.0f ? clamped_sum : 0.0f) < 1.0f ? (clamped_sum > 0.0f ? clamped_sum : 0.0f) : 1.0f;
+	*(float*) ((char*) b + 4) = clamped_sum;
+	return 1;
 }

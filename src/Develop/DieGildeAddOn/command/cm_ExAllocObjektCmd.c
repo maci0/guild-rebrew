@@ -8,7 +8,7 @@
 /* ADDRESS: GOLDDE 0x004b61a0 */
 int cm_ExAllocObjektCmd(char* packet, char* response)
 {
-	char* p;
+	char* object;
 	int parentId;
 
 	if (*&nt_ClientSocket != -1) {
@@ -16,12 +16,12 @@ int cm_ExAllocObjektCmd(char* packet, char* response)
 	}
 	parentId = cm_ResolveSpecialEntityId(packet, *(int*) (packet + 0x10));
 	*(int*) (packet + 0x10) = parentId;
-	p = gm_AllocObjekt(parentId, *(unsigned short*) (packet + 0x14), 1);
-	if (p == 0) {
+	object = gm_AllocObjekt(parentId, *(unsigned short*) (packet + 0x14), 1);
+	if (object == 0) {
 		return 1;
 	}
-	*(int*) cm_LastObjectId = ((OBJECT_INSTANCE*) p)->entity_id.s32;
-	memcpy(p + 0x1c, packet + 0x16, 0x1f);
+	*(int*) cm_LastObjectId = ((OBJECT_INSTANCE*) object)->entity_id.s32;
+	memcpy(object + 0x1c, packet + 0x16, 0x1f);
 	if (response != 0) {
 		*response = 1;
 	}
