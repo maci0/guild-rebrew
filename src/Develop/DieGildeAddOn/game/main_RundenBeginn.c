@@ -13,10 +13,10 @@ int gm_CheckStatLevel(int id, int index);
 int gm_GetOppositeStatIndex(int kind);
 int he_RegisterApEvent(int id, char* text, int kind, int arg);
 int gm_HasActiveSpecialObject(void* slot, int key);
-void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void gm_BuildDealSummary(int id, char* out);
 int gm_GetBuildingTechEffect(int a1, int a2, int a3);
-void* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+void* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 void* gm_FindNextFilteredEntity(void);
 int he_SumEventValuesForSubject(int id);
 void io_FormatTextBuffer(char* buf, int id, ...);
@@ -45,23 +45,28 @@ void main_RundenBeginn(void)
 	int tmp;
 
 	bufA[0] = *(char*) &str_empty;
-	for (i = 1; i < 0x100; i++)
+	for (i = 1; i < 0x100; i++) {
 		bufA[i] = 0;
+	}
 	nt_FormatPacketStats();
 	nt_ResetPacketStats();
 	sprintf(bufA, "main_RundenBeginn(): init round no %i", *&gm_TurnTickCounter);
 	slot2 = (char*) &gm_SlotTableKindView;
 	do {
-		if (*(unsigned short*) (slot2 - 2) == 0xffff)
+		if (*(unsigned short*) (slot2 - 2) == 0xffff) {
 			goto next;
+		}
 		slot = slot2 - 2;
-		if (*(unsigned char*) slot2 < 1 || *(unsigned char*) slot2 > 8)
+		if (*(unsigned char*) slot2 < 1 || *(unsigned char*) slot2 > 8) {
 			goto next;
+		}
 		if (*&nt_ClientSocket != -1) {
-			if (gm_IsLocalSimEntity(slot) == 0)
+			if (gm_IsLocalSimEntity(slot) == 0) {
 				goto next;
-			if (*&nt_ClientSocket != -1 && *(unsigned char*) slot2 == 7)
+			}
+			if (*&nt_ClientSocket != -1 && *(unsigned char*) slot2 == 7) {
 				goto next;
+			}
 		}
 		if (*(unsigned char*) slot2 == 6 || *(unsigned char*) slot2 == 5) {
 			v5 = gm_GetEntityTableEntry(slot);
@@ -71,8 +76,9 @@ void main_RundenBeginn(void)
 				if (gm_GetOppositeStatIndex(i) == 6) {
 					io_FormatTextBuffer(bufF, 0x15c5, *(unsigned char*) (n + 0x74 + v5) + 0x130);
 					p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufF, 1, 0);
-					if (p)
+					if (p) {
 						*p -= 1;
+					}
 				}
 				n++;
 			} while (n < 0x11);
@@ -80,22 +86,25 @@ void main_RundenBeginn(void)
 		if (gm_HasActiveSpecialObject(slot, 0x2c1) != 0) {
 			io_FormatTextBuffer(bufE, 0x2052, 0xf2a);
 			p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufE, 6, 0);
-			if (p)
+			if (p) {
 				*p -= 1;
+			}
 		}
 		if (gm_HasActiveSpecialObject(slot, 0x15b) != 0) {
 			io_FormatTextBuffer(bufD, 0x2052, 0xc5e);
 			p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufD, 1, 0);
-			if (p)
+			if (p) {
 				*p -= 1;
+			}
 		}
 		v5 = gm_HasActiveSpecialObject(slot, 0x2c4) != 0;
 		if (*(int*) (slot + 0x1cc) & 0x100000) {
 			if (v5 == 0) {
 				io_FormatTextBuffer(bufC, 0x2054, 0xf18);
 				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufC, -3, 0);
-				if (p)
+				if (p) {
 					*p -= 1;
+				}
 			}
 			cm_RequestChangeBits(*(int*) (slot + 4), 0x1cc, 4, 0, 0x100000);
 		}
@@ -103,8 +112,9 @@ void main_RundenBeginn(void)
 			if (v5 == 0) {
 				io_FormatTextBuffer(bufB, 0x2054, 0xf2c);
 				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufB, -8, 0);
-				if (p)
+				if (p) {
 					*p -= 1;
+				}
 			}
 			cm_RequestChangeBits(*(int*) (slot + 4), 0x1cc, 4, 0, 0x200000);
 		}
@@ -114,8 +124,9 @@ void main_RundenBeginn(void)
 			if (v5 != 0) {
 				io_FormatTextBuffer(bufH, 0x2053, *(int*) (slot + 0x170));
 				p = (char*) he_RegisterApEvent(*(unsigned short*) slot, bufH, v5, 0);
-				if (p)
+				if (p) {
 					*p -= 1;
+				}
 			}
 		}
 		p = (char*) gm_StartFilteredEntitySearch(2, 4, *(unsigned short*) slot, 5, 5);
@@ -124,15 +135,16 @@ void main_RundenBeginn(void)
 			if (eventValue != 0) {
 				io_FormatTextBuffer(bufG, 0x3fd7, p);
 				n = he_RegisterApEvent(*(unsigned short*) slot, bufG, eventValue, 0);
-				if (n != 0)
+				if (n != 0) {
 					*(char*) n -= 1;
+				}
 			}
 			p = gm_FindNextFilteredEntity();
 		}
 		tmp = *(int*) (disp + 0x31) + 4;
 		tmp += he_SumEventValuesForSubject(*(unsigned short*) slot);
 		cm_RequestModifyHealth(*(int*) (slot + 4), tmp);
-next:
+	next:
 		slot2 += 0x21c;
 	} while ((int) slot2 < (int) &g_85a0a2);
 }

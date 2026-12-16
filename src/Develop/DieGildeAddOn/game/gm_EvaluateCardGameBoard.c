@@ -1,10 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void gm_ConvertUnitsToAmount(int amount, unsigned char k);
-void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int amount);
+void cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	unsigned char slot_kind,
+	int amount
+);
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
-
 
 /* The 0x180-byte native table is addressed literally; no data row owns it. */
 #ifdef REBREW_GOLD

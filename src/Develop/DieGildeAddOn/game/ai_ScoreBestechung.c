@@ -28,7 +28,7 @@ extern char* gm_RichterEvangelisch;
 extern char* ai_FeudTargetEntity;
 
 char* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 char* he_StartHandlungSearch(int type, int a, int b);
 char* he_fn_Handlung(void);
 #include "Develop/DieGildeAddOn/game/game_law.h"

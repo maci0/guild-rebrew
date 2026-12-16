@@ -20,7 +20,7 @@ typedef struct {
 extern char str_fmt_s[];
 extern float flt_0_1;
 
-void* gm_StartFilteredEntitySearch(int a, int b, int c);
+void* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int sprintf(char* buf, char* fmt, ...);
 int cut_RandMod(int a);
 void msx_StartMusicIfAllowed(int a);
@@ -40,7 +40,7 @@ void cut_WaitForScript(int a);
 void cut_RunTurnRound(int arg, int* ids);
 void cut_WaitTicks(int a);
 int gm_GetGuildHall(int a);
-int gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void cm_SendSetGebBesitzer(int a, int b, int c);
 void cut_FadeToBlack(void);
 void evt_StopScriptIfActive(int a);

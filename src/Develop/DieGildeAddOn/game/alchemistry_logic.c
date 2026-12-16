@@ -659,7 +659,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 }
 #endif
 #if !defined(REBREW_SERVER)
-char* gm_QueryEntities(int a, int b, int c, int d, int e);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void gm_RefreshLocalMarketStock(int season);
 
 /* ADDRESS: GOLDTL 0x004ee8c0 */

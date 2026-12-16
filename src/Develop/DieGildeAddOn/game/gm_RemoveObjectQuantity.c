@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-OBJECT_INSTANCE* gm_QueryEntities(int list, int a, int b, int c);
+OBJECT_INSTANCE* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2);
 OBJECT_INSTANCE* gm_AllocObjekt(int a, int b, int c);
 int gm_RemoveObjectByType(char* list, int b);
 int sprintf(char* buf, const char* fmt, ...);

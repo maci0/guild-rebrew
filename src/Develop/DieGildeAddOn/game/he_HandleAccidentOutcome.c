@@ -37,7 +37,7 @@ extern char s_6a597c[];
 int evt_FindScriptById(int a);
 void evt_RequestScriptExit(int a);
 int cm_SendCopyEntityData(ACCIDENT_DEATH_MSG* msg);
-void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
 float gm_GetEntityMaxHealth(unsigned short* e);
 void io_FormatTextBuffer(char* buf, int fmt, ...);

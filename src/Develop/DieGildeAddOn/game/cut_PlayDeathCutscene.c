@@ -43,7 +43,7 @@ void d2_RunStammbaumDialog(int a, int b, int c, int d);
 void cm_BeginPacketFieldDelta(void* a, int b);
 void cm_AppendPacketFieldDelta(int a, int b, int c, void* p);
 void cm_RequestChangeAttribute(void);
-void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void main_ExitToFrameHandler(int p);
 void gm_LiquidateEntityAssets(void* a, void* b, int c);
 void evt_StopScriptIfActive(void* h);

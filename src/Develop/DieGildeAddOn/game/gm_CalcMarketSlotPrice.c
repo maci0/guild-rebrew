@@ -7,7 +7,7 @@ extern float flt_1;
 
 char* gm_FindCityItemHolder(int id);
 char* gm_FindKind47ByOwner(int owner);
-char* gm_QueryEntities(int a, int b, ...);
+char* gm_QueryEntities(int container_id, int arg_count, ...);
 float eval_ObjektPreis2Credits(int id, int arg);
 
 /* Slot price of one season slot: stock against the slot's base rate, clamped

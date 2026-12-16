@@ -26,7 +26,7 @@ int ai_FindEntityInFavorRange(
 	float maximum,
 	int* resultId
 );
-extern int gm_ResolveEntityById(void** a0, void** a1, void** a2, int a3);
+extern int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 extern int gm_SumQueryEntryValues(int a0, unsigned char a1);
 extern unsigned short gm_RandomMod(int a0);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"

@@ -22,9 +22,14 @@ extern float eval_ObjektPreis2Credits(int a0, int a1);
 extern int gm_CheckEntityStock(char* a0, int a1, unsigned char a2);
 extern void d2_SetControlText(int a0, char* a1);
 extern void d2_CenterElement(int a0);
-extern void cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
+extern void cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	char slot_kind,
+	int amount
+);
 extern int gm_GetEntityTableEntry(int a0);
-extern void cm_SendSellObjekt(int a0, int a1, int a2, int a3, char a4, int a5);
+extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
 extern int d2_RadioGroupItems[1];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59c180: addresses read from its body (D18) */

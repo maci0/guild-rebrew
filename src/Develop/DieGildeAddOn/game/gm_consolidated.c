@@ -10,7 +10,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char s_67fb2c[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 unsigned short gm_RandomMod(int n);
 void cm_SendLogAction(char* s);
 void cm_SendCopyEntityData(char* msg);

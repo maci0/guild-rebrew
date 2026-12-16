@@ -19,7 +19,7 @@ typedef struct Rec18 {
 int amt_GetRoleTemplate(int idx, Rec18* out);
 int amt_CollectOfficeSlotsByGroup(int k, int max, Rec18* out);
 Ent* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0049fe50 */
@@ -42,9 +42,11 @@ int ai_SelectZunftPrivilege0x20Target(char* e)
 	}
 	if (((Ent*) e)->x168 != 0) {
 		n = ((Ent*) e)->x168;
-	} else if (((Ent*) e)->x166 != 0) {
+	}
+	else if (((Ent*) e)->x166 != 0) {
 		n = ((Ent*) e)->x166;
-	} else if (((Ent*) e)->x167 != 0) {
+	}
+	else if (((Ent*) e)->x167 != 0) {
 		n = ((Ent*) e)->x167;
 	}
 	if (n != 0) {
@@ -56,7 +58,8 @@ int ai_SelectZunftPrivilege0x20Target(char* e)
 			for (i = 0; i < 6; i++) {
 				ord[i] = (i + 4) % 6 + 1;
 			}
-		} else if (j == 2) {
+		}
+		else if (j == 2) {
 			for (i = 0; i < 6; i++) {
 				ord[i] = 6 - i;
 			}

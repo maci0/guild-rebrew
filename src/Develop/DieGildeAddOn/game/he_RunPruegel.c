@@ -4,8 +4,13 @@
 int cm_GetCommandStatus(int a0);
 int cm_GetCommandResult(int a0);
 int gm_GetEntityTableEntry(int a0);
-int cm_RequestTransferCurrencyNoKill(int a0, int a1, unsigned char a2, int a3);
-int gm_StartFilteredEntitySearch(int a0, int a1, int a2);
+int cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	unsigned char slot_kind,
+	int amount
+);
+int gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int ch_StartMovement(int a0, int a1, int a2, int a3, int a4, int a5);
 int gm_LookupEntityRecordById(int a0);
 void gm_AddTime(int* p, int a1, int a2, int a3);
@@ -16,7 +21,7 @@ void gm_ModifyHealth(int a0, int a1);
 void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int a0, int a1, char* buf, int a3, int a4, char* text);
 int gm_TryRecordCrime(int a0, int a1, int a2, int a3, int a4);
-void cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int he_DetectNearbyPatrolAction(int* a0);
 int he_StartHandlungSearch(int a0, int a1, int a2);
 int cm_RequestLinkEvidence(int a0, int a1);

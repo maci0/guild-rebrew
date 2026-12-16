@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
-int gm_StartFilteredEntitySearch(int a, int b, int c);
-void* gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
+void* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void* gm_LookupEntityRecordById(int id);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(void* p);

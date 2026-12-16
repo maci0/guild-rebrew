@@ -5,7 +5,7 @@ unsigned short gm_RandomMod(unsigned short n);
 char* gm_LookupEntityRecordById(int id);
 int amt_GetRoleTemplate(int kind, int* out);
 int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned int gm_FindEntityCandidatesInRange(
 	unsigned short* a0,
 	unsigned int a1,

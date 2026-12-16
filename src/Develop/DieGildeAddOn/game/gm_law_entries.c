@@ -79,7 +79,7 @@ int gm_SumStraftatSeverity(int entityId)
 #define EVIDENCE_KIND_FIELD 0x9a381c
 #define EVIDENCE_ENTITY_FIELD 0x9a3816
 #endif
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDTL 0x004f7120 */
 /* ADDRESS: GOLDDE 0x004e2f00 */

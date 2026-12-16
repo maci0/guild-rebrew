@@ -1,6 +1,6 @@
 extern char str_gm_ChangeObjektZustand_Could_not_find_Object[];
 
-unsigned char* gm_QueryEntities(int list, int a, int b, int c, int d);
+unsigned char* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 int sprintf(char* buf, const char* fmt, ...);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void cm_AppendPacketFieldValue(int a, int b, int c, char* v);

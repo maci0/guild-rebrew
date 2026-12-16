@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-void* gm_QueryEntities(int list, int a, int b, int c, int d);
+void* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 int gm_GetEntityMood(unsigned char* e);
 
 /* ADDRESS: GOLDDE 0x004f74b0 */
@@ -14,7 +13,7 @@ int gm_GetBuildingTechEffect(unsigned char* e, int kind, int flag)
 	int w;
 
 	sum = 0;
-	t = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[e[0]];
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e[0]];
 	for (i = 0; i < 0x40; i++) {
 		w = t->components[i] & 0x7fff;
 		if (w != 0 && t->component_kind[i] == kind && gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, w)) {

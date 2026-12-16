@@ -16,11 +16,9 @@ typedef struct Query {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 unsigned short gm_RandomMod(int);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* Collects up to max entities near e's level into out, walking the entity
  * table from a random start with a random stride: first those with a job
@@ -28,7 +26,14 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 /* ADDRESS: GOLD 0x004a5ef0 */
 /* ADDRESS: GOLDTL 0x004a5960 */
 /* ADDRESS: GOLDDE 0x00494360 */
-unsigned int gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2, float lo, float hi, unsigned short* out)
+unsigned int gm_FindSimilarEntities(
+	unsigned short* e,
+	unsigned int max,
+	int a2,
+	float lo,
+	float hi,
+	unsigned short* out
+)
 {
 	Query q;
 	int step;
@@ -54,11 +59,11 @@ unsigned int gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2,
 	cnt = 0;
 	i = gm_RandomMod(0x300);
 	while (cnt < max && tries != 0) {
-		t = ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state;
+		t = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state;
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
-			job = ((ENTITY_RECORD*)gm_EntitySlotTable)[i].stat_category;
-			if (job != 0 && job != 0x52 && gm_MatchesTargetFilter(*e, i, &q, 0) != 0
-			    && abs(a2 - gm_GetEntityOfficeRank(i, 0)) < 6) {
+			job = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category;
+			if (job != 0 && job != 0x52 && gm_MatchesTargetFilter(*e, i, (unsigned char*) &q, 0) != 0 &&
+				abs(a2 - gm_GetEntityOfficeRank(i, 0)) < 6) {
 				if (!ranged || (f = gm_CalcEntityFavor(i, *e, 1), !(f < lo) && !(f > hi))) {
 					out[cnt++] = i;
 				}
@@ -70,10 +75,11 @@ unsigned int gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2,
 	tries = 0x300;
 	i = gm_RandomMod(0x300);
 	while (cnt < max && tries != 0) {
-		t = ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state;
+		t = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state;
 		if (t != 8 && t != 7 && t != 5 && t != 9 && t != 0x14) {
-			if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].stat_category == 0 && gm_MatchesTargetFilter(*e, i, &q, 0) != 0
-			    && abs(a2 - gm_GetEntityOfficeRank(i, 0)) < 6) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].stat_category == 0 &&
+				gm_MatchesTargetFilter(*e, i, (unsigned char*) &q, 0) != 0 &&
+				abs(a2 - gm_GetEntityOfficeRank(i, 0)) < 6) {
 				if (!ranged || (f = gm_CalcEntityFavor(i, *e, 1), !(f < lo) && !(f > hi))) {
 					out[cnt++] = i;
 				}

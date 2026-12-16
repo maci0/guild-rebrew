@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 int gm_ConvertUnitsToAmount(int a, unsigned char k);
-void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void io_FormatTextBuffer(char* buf, int text, ...);
 void he_FreeAction(char* u);
 int he_MessageBoxQuickjump(

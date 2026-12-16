@@ -4,7 +4,7 @@ extern void* gm_CityEntity;
 int gm_LookupEntityRecordById(int);
 int gm_CheckEntityAgeLimit(unsigned int);
 int gm_IsNpcEntityState(void*);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDTL 0x005cf720 */
 /* ADDRESS: GOLDDE 0x005b1140 */

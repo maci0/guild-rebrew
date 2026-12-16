@@ -12,7 +12,7 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 int gm_GetSeasonTreasury(char*, unsigned char);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_HasActiveSpecialObject(void*, int);
 
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))

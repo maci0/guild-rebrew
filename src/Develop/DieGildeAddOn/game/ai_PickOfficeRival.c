@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-
 typedef struct Rec18 {
 	char pad0[8];
 	unsigned char x8;
@@ -8,12 +7,10 @@ typedef struct Rec18 {
 } Rec18;
 /* SIZE 0x18 */
 
-
-
 int amt_GetRoleTemplate(int idx, Rec18* out);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 int amt_CollectOfficeCandidates(int k, int max, ENTITY_RECORD** out);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int ai_SelectRankedCandidates(ENTITY_RECORD* e, int a, int* b, int c, float r, int* out);
 
 /* ADDRESS: GOLDTL 0x0049fc80 */
@@ -34,12 +31,14 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 
 		amt_GetRoleTemplate(subject->role_flags[2], &roleTmpl);
 		for (i = 0; i < 768; i++) {
-			candidate = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i]);
-			if (candidate->role_flags[1] != 0 && srv_GetEntityOfficeSlot((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
+			candidate = ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
+			if (candidate->role_flags[1] != 0 &&
+				srv_GetEntityOfficeSlot((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
 				if (best == 0) {
 					best = candidate;
 					bestFavor = gm_CalcEntityFavor(subject->entity_index, candidate->entity_index, 1);
-				} else {
+				}
+				else {
 					favor = gm_CalcEntityFavor(subject->entity_index, candidate->entity_index, 1);
 					if (favor < bestFavor) {
 						bestFavor = favor;
@@ -48,7 +47,8 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		if (subject->role_flags[3] != 0) {
 			int candidateCount;
 			float bestFavor;
@@ -60,7 +60,8 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 						if (best == 0) {
 							best = list[i];
 							bestFavor = gm_CalcEntityFavor(subject->entity_index, best->entity_index, 1);
-						} else {
+						}
+						else {
 							favor = gm_CalcEntityFavor(subject->entity_index, list[i]->entity_index, 1);
 							if (favor < bestFavor) {
 								best = list[i];
@@ -82,7 +83,7 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 
 			mask = 0xc00;
 			if (ai_SelectRankedCandidates(subject, 1, &mask, 0, 25.0f, &idx) != 0) {
-				return ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(unsigned short) idx]);
+				return ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(unsigned short) idx]);
 			}
 		}
 	}

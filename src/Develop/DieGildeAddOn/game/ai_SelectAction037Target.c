@@ -3,7 +3,7 @@
 unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 char* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDDE 0x00497ce0 */
 int ai_SelectAction037Target(char* unused1, char* e, char* context, char* unused2, char* out)
@@ -26,9 +26,11 @@ int ai_SelectAction037Target(char* unused1, char* e, char* context, char* unused
 	}
 	if (*(int*) context == 1) {
 		id = *(int*) (e + 4);
-	} else if (*(int*) context == 2 && *(char**) (context + 0x21c) != 0) {
+	}
+	else if (*(int*) context == 2 && *(char**) (context + 0x21c) != 0) {
 		id = *(int*) (*(char**) (context + 0x21c) + 4);
-	} else {
+	}
+	else {
 		return 0;
 	}
 	n = amt_FindOfficeSlotsByKind(5, 6, recs);

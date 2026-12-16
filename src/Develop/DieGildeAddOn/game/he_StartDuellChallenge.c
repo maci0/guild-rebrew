@@ -16,11 +16,11 @@ void gm_AddTime(pos14_7f4c00* s, int a2, int a3, int a4);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void gm_TryRecordCrime(int a, int b, int c, int d, int e);
-void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void gm_GenerateShuffledIndices(int n, int* out);
 void cm_RequestClearEvidenceLink(int a1, int a2, int a3);
 int gm_IncrementMissionActionCount(char* a1, int kind);
-void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void cm_RequestModifyHealth(int a1, int a2);
 int cm_SendSetHE(int a1, char* e);
 

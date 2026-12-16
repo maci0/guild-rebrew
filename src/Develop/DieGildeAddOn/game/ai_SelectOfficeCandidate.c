@@ -2,7 +2,7 @@
 int amt_FindOfficeSlotByKey(int, void*);
 char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_HasActiveSpecialObject(void*, int);
 unsigned short gm_RandomMod(unsigned short);
 
@@ -12,7 +12,6 @@ struct OFFICE_SLOT_INFO {
 	char pad9[15];
 };
 /* SIZE 0x18 */
-
 
 /* ADDRESS: GOLDTL 0x004aae50 */
 /* ADDRESS: GOLDDE 0x00499190 */
@@ -30,18 +29,22 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 	int k;
 
 	*unusedOut = 0;
-	if (amt_FindOfficeSlotByKey(officeKey, &info) == 0)
+	if (amt_FindOfficeSlotByKey(officeKey, &info) == 0) {
 		return -1;
+	}
 	for (i = 0; i < 4; i++) {
 		candidate = gm_LookupEntityRecordById(candidateIds[i]);
 		candidates[i] = candidate;
 		if (candidate != 0 && amt_GetOfficeAffinity((unsigned char*) candidate, info.kind, &bonus) != 0) {
 			score[i] = gm_CalcEntityFavor(((ENTITY_SLOT*) candidate)->entity_index.u16, *referenceId, 1) + bonus;
-			if (gm_HasActiveSpecialObject(candidate, 0x2be) != 0)
+			if (gm_HasActiveSpecialObject(candidate, 0x2be) != 0) {
 				score[i] += 0.2f;
-			if ((((ENTITY_SLOT*) candidate)->entity_flags.s32 & 0x400000) != 0)
+			}
+			if ((((ENTITY_SLOT*) candidate)->entity_flags.s32 & 0x400000) != 0) {
 				score[i] -= 0.2f;
-		} else {
+			}
+		}
+		else {
 			score[i] = -1000.0f;
 		}
 	}
@@ -53,14 +56,17 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 			best = score[i];
 			tie = 0;
 			idx = i;
-		} else if (candidates[i] != 0 && score[i] == best) {
+		}
+		else if (candidates[i] != 0 && score[i] == best) {
 			tie = 1;
 		}
 	}
-	if (idx < 0)
+	if (idx < 0) {
 		return -1;
-	if (tie == 0)
+	}
+	if (tie == 0) {
 		return *(int*) (candidates[idx] + 4);
+	}
 	idx = -1;
 	i = gm_RandomMod(4);
 	for (k = 4; k != 0; k--, i = (i + 1) % 4) {
@@ -69,7 +75,8 @@ int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* ca
 			break;
 		}
 	}
-	if (idx < 0)
+	if (idx < 0) {
 		return -1;
+	}
 	return *(int*) (candidates[idx] + 4);
 }

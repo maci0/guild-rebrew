@@ -16,7 +16,7 @@ typedef struct {
 
 int gm_CanEvaluateMaster(char* e);
 int gm_RandomMod(unsigned short n);
-OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_kind, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 void gm_AddTime(SIM_CLOCK_489920* clock, int arg2, int arg3, int arg4);
 void cm_SendCopyEntityData(int msg);

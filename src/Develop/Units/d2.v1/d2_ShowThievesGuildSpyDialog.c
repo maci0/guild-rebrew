@@ -51,7 +51,7 @@ extern char s_6ab1b8[];
 int he_HasNoActiveAction0x62(void*);
 void io_FormatTextBuffer(char* buf, int id, ...);
 int d2_ShowModalMessageBox(char* buf, int zero);
-int gm_QueryEntities(int val, int a, int b, int c);
+int gm_QueryEntities(int val, int arg_count, int filter_kind, int filter_word_2);
 int gm_NextEntityQueryMatch(void);
 int he_StartHandlungSearch(int a, int b, int idx, int c, int d);
 int he_fn_Handlung(void);

@@ -1,4 +1,4 @@
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x0050e720 */

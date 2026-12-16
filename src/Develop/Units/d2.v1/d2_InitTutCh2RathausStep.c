@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 
 /* ADDRESS: GOLD 0x00576b60 */
 /* ADDRESS: GOLDTL 0x0057f100 */

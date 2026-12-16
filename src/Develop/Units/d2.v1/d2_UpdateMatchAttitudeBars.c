@@ -6,7 +6,7 @@ typedef struct {
 	int pad[11];
 } Match;
 
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005ae690 */
@@ -20,7 +20,7 @@ void d2_UpdateMatchAttitudeBars(unsigned short* self, unsigned int n, Match* arr
 			other = arr->who;
 			if (other != 0 && *other != 0xffff && arr->h != -1) {
 				if ((((char*) self)[2] == 6 || ((char*) self)[2] == 7) &&
-				    (((char*) other)[2] == 6 || ((char*) other)[2] == 7)) {
+					(((char*) other)[2] == 6 || ((char*) other)[2] == 7)) {
 					d2_SetElementValue(arr->h, 0, 100, 0);
 				}
 				else {

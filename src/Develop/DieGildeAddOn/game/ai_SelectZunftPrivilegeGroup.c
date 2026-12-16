@@ -21,7 +21,7 @@ typedef struct {
 int amt_GetRoleTemplate(int idx, ZUNFT_GROUP_SLOT* out);
 int amt_CollectOfficeSlotsByGroup(int k, int max, ZUNFT_GROUP_SLOT* out);
 ZUNFT_GROUP_ENTITY* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a0020 */

@@ -35,7 +35,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_SendCopyEntityData(char* msg);
-void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void io_FormatTextBuffer(void* out, int id, ...);
 void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
 

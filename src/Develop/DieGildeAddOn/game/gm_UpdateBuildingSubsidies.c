@@ -5,8 +5,9 @@
 extern char g_85a210[];
 #define SLOT_TABLE_END ((int) &g_85a210)
 #endif
-#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+
+#include <stdlib.h>
 extern int gm_QueuedCommandCount;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
@@ -17,9 +18,9 @@ char* gm_FindPublicTreasury(int a);
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
 void cm_StepCommandQueue(void);
 int gm_AccumulateTyped2(char* rec);
-void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 float gm_ApplyEntityHealthDelta(unsigned short, int);
-void cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
+void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 /* ADDRESS: GOLD 0x004fa580 */
 /* ADDRESS: GOLDTL 0x004fcc20 */
@@ -37,7 +38,8 @@ int gm_UpdateBuildingSubsidies()
 
 	handle = (int) gm_FindPublicTreasury(1);
 	gm_GetLawEntry(5, &law);
-	r = 0xe - law.value; n = gm_ConvertUnitsToAmount(r, gm_ActiveTownIndex);
+	r = 0xe - law.value;
+	n = gm_ConvertUnitsToAmount(r, gm_ActiveTownIndex);
 	i = 0;
 	gm_QueuedCommandCount = 0;
 	q = (char*) ((int) &gm_EntitySlotTable + 0x170);
@@ -47,8 +49,9 @@ int gm_UpdateBuildingSubsidies()
 			cm_StepCommandQueue();
 			gm_QueuedCommandCount = 0;
 		}
-		if (*(unsigned short*) rec != 0xffff && *(unsigned char*) (rec + 8) != 0 && *(unsigned char*) (rec + 2) == 0 && *(int*) (rec + 0x170) != 0) {
-			e = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) *(int*) (rec + 0x170)];
+		if (*(unsigned short*) rec != 0xffff && *(unsigned char*) (rec + 8) != 0 && *(unsigned char*) (rec + 2) == 0 &&
+			*(int*) (rec + 0x170) != 0) {
+			e = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) *(int*) (rec + 0x170)];
 			r = gm_AccumulateTyped2(rec);
 			if (r < 0) {
 				int obj;
@@ -62,8 +65,12 @@ int gm_UpdateBuildingSubsidies()
 					}
 				}
 				if (obj != 0) {
-					cm_RequestCopyEntityData(((ENTITY_RECORD*) &gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)].entity_id,
-					    *(int*) (rec + 4), -0xa, 1);
+					cm_RequestCopyEntityData(
+						((ENTITY_RECORD*) &gm_EntitySlotTable)[*(unsigned short*) (obj + 0x27)].entity_id,
+						*(int*) (rec + 4),
+						-0xa,
+						1
+					);
 					gm_QueuedCommandCount++;
 				}
 			}

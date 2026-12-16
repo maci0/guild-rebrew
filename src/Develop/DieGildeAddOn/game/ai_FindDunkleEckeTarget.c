@@ -14,7 +14,7 @@ typedef struct Kind {
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
 char* gm_AddObjekt(void);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, int d);
+OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x004ab010 */

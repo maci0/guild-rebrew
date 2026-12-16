@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/studium_method_records.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int study_request);
 void cm_SendCopyEntityData(int study_request);
-void cm_RequestChangeBits(int study_request, int study_details, int a3, int a4, int a5);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 
 /* ADDRESS: GOLD 0x004a1640 */
 /* ADDRESS: GOLDTL 0x004a1080 */

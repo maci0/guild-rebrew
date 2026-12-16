@@ -1,10 +1,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <string.h>
 
 extern char* d2_CurrentWindow;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_slot_table[];
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
@@ -37,7 +38,12 @@ void cm_SendLogAction(char* text);
 void cm_SendTraceEnd(char* text);
 void cm_RequestElectionOrTrade(void* msg);
 void cm_RequestLinkEvidence(int a, unsigned int b);
-void cm_RequestTransferCurrencyNoKill(unsigned int a, unsigned int b, int c, unsigned int d);
+void cm_RequestTransferCurrencyNoKill(
+	unsigned int destination_entity_id,
+	unsigned int source_entity_id,
+	int slot_kind,
+	unsigned int amount
+);
 int main_RunFrameLoop(void* fn, int id);
 void d2_DestroyForm(int handle);
 

@@ -1,8 +1,8 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+#include <string.h>
+
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 void d2_BuildPersonStatusDesc(void*);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
@@ -21,8 +21,8 @@ int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3
 	if (n == 0) {
 		h = (char*) &gm_EntitySlotTable;
 		while ((int) h < ((int) &gm_EntitySlotTable + 0x65400)) {
-			if (h != sourceRecord && *(unsigned short*) h != 0xffff
-			    && *(unsigned char*) (h + 2) >= 2 && *(unsigned char*) (h + 2) <= 7) {
+			if (h != sourceRecord && *(unsigned short*) h != 0xffff && *(unsigned char*) (h + 2) >= 2 &&
+				*(unsigned char*) (h + 2) <= 7) {
 				d = gm_CalcEntityFavor(*(unsigned short*) sourceRecord, *(unsigned short*) h, 1);
 				if (d >= flt_75_0 && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
 					count++;
@@ -35,8 +35,8 @@ int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3
 	memset(results, 0, n * 0x38);
 	h = (char*) &gm_EntitySlotTable;
 	while ((int) h < ((int) &gm_EntitySlotTable + 0x65400)) {
-		if (h != sourceRecord && *(unsigned short*) h != 0xffff
-		    && *(unsigned char*) (h + 2) >= 2 && *(unsigned char*) (h + 2) <= 7) {
+		if (h != sourceRecord && *(unsigned short*) h != 0xffff && *(unsigned char*) (h + 2) >= 2 &&
+			*(unsigned char*) (h + 2) <= 7) {
 			d = gm_CalcEntityFavor(*(unsigned short*) sourceRecord, *(unsigned short*) h, 1);
 			if (d >= flt_75_0 && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
 				if ((float) *(int*) (results + n * 0x38 - 0xc) < d) {
@@ -63,8 +63,12 @@ int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3
 	}
 	for (i = 0; i < count; i++) {
 		d2_BuildPersonStatusDesc(results + i * 0x38);
-		*(int*) (results + i * 0x38 + 0x30) = gm_MatchesTargetFilter(*(unsigned short*) sourceRecord,
-			*(unsigned short*) *(int*) (results + i * 0x38), a3, 0);
+		*(int*) (results + i * 0x38 + 0x30) = gm_MatchesTargetFilter(
+			*(unsigned short*) sourceRecord,
+			*(unsigned short*) *(int*) (results + i * 0x38),
+			(unsigned char*) a3,
+			0
+		);
 	}
 	return count;
 }

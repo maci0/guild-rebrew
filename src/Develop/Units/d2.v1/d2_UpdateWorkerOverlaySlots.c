@@ -17,7 +17,7 @@ int d2_AddElementToWindow(int x, int y, int id, int win);
 void d2_SetLabelText(int element, char* text);
 void d2_SetControlText(int element, int a2);
 void d2_SetElementFont(int element, int a2);
-char* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_EntityAccumulate(int entity);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 void d2_EnterBuildingObjekt(char* text, int a2, int a3);

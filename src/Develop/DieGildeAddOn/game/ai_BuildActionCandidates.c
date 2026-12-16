@@ -21,7 +21,7 @@ int amt_GetRoleTemplate(int idx, Rec18* out);
 int amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);
 int amt_CollectOfficeCandidates(int k, int max, char** out);
 char* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_RandomMod(int n);
 
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;

@@ -12,7 +12,7 @@ extern char* d3_ViewedBuildingRecord;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char d3_CurrentSeason;
 
-extern void* gm_QueryEntities(int list, int a, int b, ...);
+extern void* gm_QueryEntities(int list, int arg_count, int filter_kind, ...);
 extern void* gm_NextEntityQueryMatch(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 extern void d3_SetSubtreeVisible(char* record, int mode);

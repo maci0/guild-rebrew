@@ -16,7 +16,7 @@ void cm_RequestChangeAttribute(void);
 void gm_ApplyRandomDisease(char* slot, int a, int b);
 int gm_HasActiveSpecialObject(char* slot, int mode);
 double gm_RandomFloat01(void);
-int gm_StartFilteredEntitySearch(int a, int b, int c);
+int gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 
 /* Handles the two result kinds of a diebesgilde spionage dialog: report the

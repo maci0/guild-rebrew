@@ -1,8 +1,8 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-typedef void (* Cb5a80d0a)(int a0, int a1, int a2, int a3);
-typedef void (* Cb5a80d0b)(int a0, int a1, int a2, int a3);
+typedef void (*Cb5a80d0a)(int a0, int a1, int a2, int a3);
+typedef void (*Cb5a80d0b)(int a0, int a1, int a2, int a3);
 
 int gm_CanEnterGebaeude(unsigned char* a0);
 void sv_ResetSelectionState(void);
@@ -10,7 +10,7 @@ void sv_ClearObjectSelection(void);
 int init_AllocateGebaeudeSceneSlot(unsigned char* a0);
 int main_RunFrameLoop(int a0, int a1);
 void init_LoadGebaeudeScene(int a0);
-int gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 int d3_SelectSceneContext(int a0, int a1);
 void d3_InitUniverse(int a0);
 void d3_SetupInteriorScene(int a0, unsigned char* a1);
@@ -166,16 +166,18 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 					v10 = *(int*) &d3_ActiveCamera + 0x90;
 					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
 				}
-				else if (CompareVector3WithinTolerance(
-							 (float*) (*(int*) &d3_ActiveCamera + 0x114),
-							 (float*) &d3_ZeroVec4,
-							 0.1f
-						 ) == 0 &&
-						 CompareVector3WithinTolerance(
-							 (float*) (*(int*) &d3_ActiveCamera + 0x120),
-							 (float*) &d3_ZeroVec4,
-							 0.1f
-						 ) == 0) {
+				else if (
+					CompareVector3WithinTolerance(
+						(float*) (*(int*) &d3_ActiveCamera + 0x114),
+						(float*) &d3_ZeroVec4,
+						0.1f
+					) == 0 &&
+					CompareVector3WithinTolerance(
+						(float*) (*(int*) &d3_ActiveCamera + 0x120),
+						(float*) &d3_ZeroVec4,
+						0.1f
+					) == 0
+				) {
 					d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x114));
 					v10 = *(int*) &d3_ActiveCamera + 0x120;
 					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);

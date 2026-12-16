@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a03d0 */

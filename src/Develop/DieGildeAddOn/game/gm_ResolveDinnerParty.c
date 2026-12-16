@@ -27,8 +27,8 @@ typedef struct {
 
 unsigned short gm_RandomMod(unsigned short range);
 int gm_CalcPersonWealth(unsigned short id);
-void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 typedef BANQUET_PARTY Party;
 
@@ -69,21 +69,24 @@ int gm_ResolveDinnerParty(Party* p, int flag)
 			return -6;
 		}
 		value = sum - amt_GetEffectiveRoleLevel(p->members[i].ent->slot, 0);
-		if (2 <= value)
+		if (2 <= value) {
 			goto clamp_hi;
+		}
 		if (value > -2) {
-			if (value < 2)
+			if (value < 2) {
 				goto clamp_store;
-clamp_hi:
+			}
+		clamp_hi:
 			value = 2;
-		} else {
+		}
+		else {
 			value = -2;
 		}
-clamp_store:
+	clamp_store:
 		p->members[i].value = value;
 	}
 	for (i = 0; i < p->count; i++) {
-			switch (p->members[i].value) {
+		switch (p->members[i].value) {
 		case -2:
 			x = -0x10 - gm_RandomMod(0x10);
 			break;

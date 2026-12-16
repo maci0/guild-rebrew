@@ -14,7 +14,7 @@ struct PLAYER_RANK_ROW {
 
 int amt_GetRoleTemplate(int, int*);
 int gm_CalcPersonWealth(unsigned short);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f4350: addresses read from its body (D18) */
@@ -107,7 +107,8 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		v = gm_CalcPersonWealth(r->id);
 		if (v > 1) {
 			v = gm_CalcPersonWealth(r->id);
-		} else {
+		}
+		else {
 			v = 1;
 		}
 		r->count = v;
@@ -126,8 +127,17 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		fsum += r->ratio * 0.3f;
 		r->comb = fsum + r->v18 * 0.25f;
 		r->points = (fpts * r->comb);
-		sprintf(buf, "player %i: sum:%f points:%i verm\xf6gen:%i vermoegen_trend:%f ansehen:%f talente:%f amt:%f",
-		        i, (double) r->comb, r->points, r->count, (double) r->ratio,
-		        (double) r->v14, (double) r->v18, (double) r->v10);
+		sprintf(
+			buf,
+			"player %i: sum:%f points:%i verm\xf6gen:%i vermoegen_trend:%f ansehen:%f talente:%f amt:%f",
+			i,
+			(double) r->comb,
+			r->points,
+			r->count,
+			(double) r->ratio,
+			(double) r->v14,
+			(double) r->v18,
+			(double) r->v10
+		);
 	}
 }

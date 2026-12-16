@@ -2,7 +2,7 @@
 extern char* gm_DuelistEquippedItems[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
 
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
 void cm_RequestChangeAttribute(void);
@@ -23,8 +23,11 @@ void gm_EquipDuelist(char* obj, unsigned char mode)
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
 		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
 		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
-		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x156, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x156, 1, (*(char*) &gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(
+			*(unsigned short*) gm_DuelistEquippedItems[i],
+			-*(int*) (gm_DuelistEquippedItems[i] + 0x24)
+		);
 		v = 0xa8;
 		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
 		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
@@ -32,8 +35,11 @@ void gm_EquipDuelist(char* obj, unsigned char mode)
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
 		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
 		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
-		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x156, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x156, 1, (*(char*) &gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(
+			*(unsigned short*) gm_DuelistEquippedItems[i],
+			-*(int*) (gm_DuelistEquippedItems[i] + 0x24)
+		);
 		v = 0xa8;
 		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
 		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
@@ -43,8 +49,11 @@ void gm_EquipDuelist(char* obj, unsigned char mode)
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
 		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
 		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
-		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x158, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x158, 1, (*(char*) &gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(
+			*(unsigned short*) gm_DuelistEquippedItems[i],
+			-*(int*) (gm_DuelistEquippedItems[i] + 0x24)
+		);
 		v = 0xd2;
 		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
 		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
@@ -52,8 +61,11 @@ void gm_EquipDuelist(char* obj, unsigned char mode)
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
 		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
 		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
-		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x160, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x160, 1, (*(char*) &gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(
+			*(unsigned short*) gm_DuelistEquippedItems[i],
+			-*(int*) (gm_DuelistEquippedItems[i] + 0x24)
+		);
 		v = 0xd2;
 		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
 		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);

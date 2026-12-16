@@ -3,7 +3,7 @@
 unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 char* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDDE 0x00497b60 */
 int ai_CheckAction035Predicate(char* unused, char* entity, char* ctx, char* unused2, char* out)

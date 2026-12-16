@@ -4,7 +4,7 @@
 unsigned short gm_RandomMod(int n);
 int io_FormatTextBuffer(char* dst, int id, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
-void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 int he_FreeAction(char* entity);
 
 /* ADDRESS: GOLDTL 0x00550be0 */

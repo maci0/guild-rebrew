@@ -43,7 +43,7 @@ typedef struct {
 int amt_GetRoleTemplate(int idx, Rec* out);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 Ent* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDDE 0x00496bd0 */

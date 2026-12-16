@@ -11,7 +11,7 @@ typedef struct OfficeCandidateHit {
 	float f;
 } OfficeCandidateHit;
 
-void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void io_FormatTextBuffer(char* buf, int a, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 

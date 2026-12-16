@@ -22,14 +22,14 @@ extern int gm_GetSeason(int* p);
 extern void gm_AddTime(void* clock, int a, int b, int c);
 extern void he_FreeAction(char* record);
 extern void* gm_LookupEntityRecordById(int id);
-extern void* gm_StartFilteredEntitySearch(int a, int b, int c);
-extern void* gm_QueryEntities(int list, int a, int b, int c, int d);
+extern void* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
+extern void* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 extern int gm_GetElapsedMinutes(void* p, int v);
 extern int gm_GetBuildingTechEffect(void* p, int a, int b);
 extern int he_CountActionActors(char* record);
 extern int gm_FindBuildingOwner(void* p);
 extern int gm_eval_SlotVoll(int a, int b, int c);
-extern void cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
+extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
 extern void io_FormatTextBuffer(char* buf, int id, ...);
 extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e, int f, int g, int h, char* i);
 #include "Develop/DieGildeAddOn/game/he_action.h"

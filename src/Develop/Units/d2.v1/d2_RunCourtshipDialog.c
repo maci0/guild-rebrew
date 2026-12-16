@@ -19,7 +19,7 @@ int d2_DestroyForm(int);
 int main_RunFrameLoop(void*, int);
 int gm_RandomMod(unsigned short n);
 void cm_SendCopyEntityData(char* a);
-void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void gm_AddTime(char*, int, int, int);
 int gm_CheckEntityStock(char*, int, char);
 int d2_ShowModalMessageBox(char*, int);

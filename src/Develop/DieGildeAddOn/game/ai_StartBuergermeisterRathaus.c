@@ -28,7 +28,7 @@ int ai_FindEntityInFavorRange(
 	float maximum,
 	int* resultId
 );
-int gm_ResolveEntityById(void** out, int a, int b, int c);
+int gm_ResolveEntityById(void** out, int existing, int static_ptr, int entity_id);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, unsigned char b);
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);

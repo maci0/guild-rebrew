@@ -21,7 +21,7 @@ extern int d2_CurrentElementId;
 extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;
 
-unsigned short* gm_QueryEntities(int a, int b, int c, int d);
+unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);
 int d2_LoadForm(int a, int b, char* name);
 void d2_SetFormVisibility(int a, int b);
@@ -52,7 +52,7 @@ int main_RunFrameLoop(void* fn, int msg);
 int cm_GetCommandResult(int a);
 float eval_ObjektPreis2Credits(int, int);
 
-void cm_RequestMoveCredits(int a, int b, unsigned char c, int d);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, unsigned char slot_kind, int amount);
 int init_SetPflanzenMap(int a, int b);
 void d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
 void d2_SelectRadioGroup(int a, int b);

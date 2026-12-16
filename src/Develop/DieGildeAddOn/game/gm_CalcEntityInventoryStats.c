@@ -14,7 +14,7 @@ typedef struct {
 } Stats;
 /* SIZE 0xb8 */
 
-char* gm_QueryEntities(int list, int a, int b, ...);
+char* gm_QueryEntities(int list, int arg_count, int filter_kind, ...);
 char* gm_NextEntityQueryMatch(void);
 int gm_GetStorageSlotCapacity(char* q, int id);
 float eval_ObjektPreis2Credits(int id, int n);

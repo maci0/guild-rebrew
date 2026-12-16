@@ -9,7 +9,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int a0);
 void cm_BeginPacketFieldDelta(char* a0, int a1);
 void cm_AppendCommandSyncField(int a0, int a1, int a2, int* a3);
 int gm_GetEntityRelation(int a0, int a1);
-void cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int gm_FindFallbackPublicBuilding(char* a0, int* a1, int* a2);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void he_FreeAction(int a0);

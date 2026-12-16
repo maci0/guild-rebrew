@@ -16,12 +16,12 @@ extern float g_1009b8c;
 extern float g_1009b94;
 extern float g_1009b9c;
 
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-int gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void cm_BeginPacketFieldDelta(int a0, int a1);
 void cm_AppendPacketFieldValue(int a0, int a1, int a2, char* a3);
 int cm_RequestChangeAttribute(void);
-int cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
+int cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void gs_ClearTargetStraftaten(int a0, int a1);
 void he_NotifyAblassPurchase(int a0, char* a1, int a2, int a3, int a4);
 void gm_ModifyHealth(int a0, int a1);

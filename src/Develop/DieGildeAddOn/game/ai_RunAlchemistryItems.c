@@ -1,6 +1,6 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* s;
 	int id;
@@ -13,11 +13,11 @@ typedef struct Req {
 extern float g_100af14;
 extern float g_100af34;
 
-char* gm_QueryEntities(int a, int b, int c, ...);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, ...);
 float* gm_LookupSpecialObject(int id);
 char* gm_StartFilteredEntitySearch(int arg_count, ...);
-int cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
-void cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
+void cm_RequestChangeBits(int id, int offset, int size, int setMask, int clearMask);
 
 /* ADDRESS: GOLD 0x0048f980 */
 /* ADDRESS: GOLDTL 0x0048ef30 */

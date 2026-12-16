@@ -4,7 +4,7 @@ unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
 #else
 extern char* gm_CityEntity;
 
-int gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 unsigned char* FindSlotEntryFiltered(int a, char* e, unsigned char* prev, void* filter, int mask);
 int gm_IsSlotEntryValid(void);
 #endif

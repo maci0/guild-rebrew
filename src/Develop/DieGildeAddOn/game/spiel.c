@@ -2504,7 +2504,7 @@ extern char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[];
 #if defined(__clang__)
 void* gm_QueryEntities(int container_id, int arg_count, ...);
 #else
-void* gm_QueryEntities(int list, int a, int b, int c);
+void* gm_QueryEntities(int list, int arg_count, int filter_kind, int object_type);
 #endif
 
 /* ADDRESS: GOLDTL 0x005037c0 */

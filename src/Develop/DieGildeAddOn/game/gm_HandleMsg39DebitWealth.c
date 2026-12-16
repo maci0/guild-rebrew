@@ -1,15 +1,20 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char dbl_1_0_alt[];
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_RandomMod(int a);
 int gm_CalcPersonWealth(short);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
 void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
-void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
+void cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	unsigned char slot_kind,
+	int amount
+);
 
 /* Entity command: sends the timed command text built from the entity record and
  * the current frame timing back to the sender slot. Native function spans

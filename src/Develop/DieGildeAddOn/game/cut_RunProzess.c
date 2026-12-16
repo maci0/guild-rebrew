@@ -26,14 +26,19 @@ unsigned int* gm_SelectEntityHeadSet(unsigned int a0);
 int io_AppendText(char*, ...);
 int sprintf(char*, const char*, ...);
 unsigned int strlen(const char*);
-float gm_CalcEntityFavor(unsigned int a, unsigned int b, unsigned int c);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int d3snd_QueueSoundIfAllowed(int a1, int a2, char* s, int a4, int a5);
 
 int gm_CalcTrialTortureFee(int a, int b);
 int gm_CalcTrialTortureRounds(void* m);
 void cut_EvaluateTortureStep(void* m);
-int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
-void cm_RequestCopyEntityData(int a, int b, int c, int d);
+int cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	unsigned char slot_kind,
+	int amount
+);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int gm_HasActiveSpecialObject(int a, int b);
 void gm_ValidateProzessCharge(int a, int b);
 void cut_FormatProzessPunishment(int a, int b, char* s);

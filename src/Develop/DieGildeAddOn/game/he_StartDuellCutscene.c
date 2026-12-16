@@ -9,14 +9,14 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_AddTime(char* sel, int a, int b, int c);
 int gm_TryRecordCrime(int a, int b, int c, int d, int e);
 double gm_RandomFloat01(void);
-int cm_RequestChangeBits(int a, int b, int c, int d, int e);
+int cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int cm_SendSetHE(int a, char* e);
 int io_FormatTextBuffer(char* buf, int fmt, ...);
 int he_PostEntityMessage(int a, int b, char* s, int c, int d, int e);
 int srv_GetEntityOfficeSlot(char* e, void* a, void* b);
 int gm_RandomMod(int code);
 int amt_AdjustOfficeHoldersFavor(char* e, int a, int b);
-int cm_RequestCopyEntityData(int a, int b, int c, int d);
+int cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int gm_AdvanceGameTime(char* clock, int unused, int hours, int minutes, int seconds);
 int cm_SendCopyEntityData(void* p);
 

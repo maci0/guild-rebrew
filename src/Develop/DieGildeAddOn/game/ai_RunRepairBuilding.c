@@ -8,7 +8,7 @@ extern char str_renovieren[];
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char* entity);
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
-void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x00497ed0 */

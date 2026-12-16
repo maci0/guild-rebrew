@@ -2,7 +2,7 @@
 extern int d3snd_ShopGreetingSampleBank;
 
 unsigned short gm_RandomMod(int);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_CollectBuildingStock(void*, void*, int);
 int gm_CollectStockEntries(void*, void*, int);
 void d3snd_PlaySoundEffect(int, int, int, int);

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include <string.h>
 #include "Develop/client_types.h"
+
+#include <string.h>
 extern unsigned char g_entity_base[];
 
 typedef struct Hit4ad6a0 {
@@ -12,21 +13,21 @@ typedef struct Hit4ad6a0 {
  * record, only the fields written below are evidenced. */
 typedef struct Msg4ad6a0 {
 	char pad0[4];
-	unsigned char type;   /* +0x04 */
+	unsigned char type; /* +0x04 */
 	char pad5[3];
-	int id;               /* +0x08 */
-	int unk_c;            /* +0x0c */
-	double unk_10;        /* +0x10 */
-	int unk_18;           /* +0x18 */
-	int unk_1c;           /* +0x1c */
-	int unk_20;           /* +0x20 */
-	int unk_24;           /* +0x24 */
+	int id;                 /* +0x08 */
+	int unk_c;              /* +0x0c */
+	double unk_10;          /* +0x10 */
+	int unk_18;             /* +0x18 */
+	int unk_1c;             /* +0x1c */
+	int unk_20;             /* +0x20 */
+	int unk_24;             /* +0x24 */
 	pos14_7f4c00 timestamp; /* +0x28 */
-	unsigned char flag;   /* +0x36 */
-	char pad37[0x31];     /* +0x37 */
-	int unk_68;           /* +0x68 */
-	int unk_6c;           /* +0x6c */
-	char pad70[0x88];     /* +0x70 */
+	unsigned char flag;     /* +0x36 */
+	char pad37[0x31];       /* +0x37 */
+	int unk_68;             /* +0x68 */
+	int unk_6c;             /* +0x6c */
+	char pad70[0x88];       /* +0x70 */
 } Msg4ad6a0;
 
 extern int amt_SelectedSpecialOfficeIdx;
@@ -43,7 +44,7 @@ extern unsigned char g_slot_table[];
 int amt_FindOfficeSlotByType(int id, int* out);
 char* amt_GetOfficeOverlord(int kind);
 float amt_ScoreOfficeCandidate(unsigned char* a1, unsigned short* a2, int a3, int a4);
-void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 int amt_SendOfficeCommand(unsigned char a1, char* a2, char* a3, int a4, int a5);
 void cm_SendCopyEntityData(char* msg);
 void amt_SendSpecialOfficeSlot(int a1);
@@ -124,8 +125,7 @@ void amt_AssignSpecialOffices(void)
 	best = 0;
 	highestScore = -1.0;
 	for (i = 0; i < count; i++) {
-		hits[i].f = amt_ScoreOfficeCandidate((unsigned char*) hits[i].p,
-		    (unsigned short*) obj, id, 1);
+		hits[i].f = amt_ScoreOfficeCandidate((unsigned char*) hits[i].p, (unsigned short*) obj, id, 1);
 	}
 	for (i = 0; i < count; i++) {
 		if (hits[i].f > highestScore) {
@@ -136,7 +136,9 @@ void amt_AssignSpecialOffices(void)
 	if (best != 0) {
 		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
-			struct { int year, hour, owner; } selected;
+			struct {
+				int year, hour, owner;
+			} selected;
 			selected.year = gm_GameTime;
 			selected.hour = gm_GameTimeHour;
 			selected.owner = ((ENTITY_SLOT*) best)->entity_id.s32;
@@ -153,8 +155,7 @@ void amt_AssignSpecialOffices(void)
 			msg.unk_68 = selectedOwnerId;
 			cm_SendCopyEntityData((char*) &msg);
 			for (rec = gm_EntitySlotTable + 2; (int) rec < (int) gm_EntitySlotTable + 0x65402; rec += 0x21c) {
-				if (*(unsigned short*) (rec - 2) != 0xffff && rec - 2 != best &&
-				    (*rec == 6 || *rec == 7)) {
+				if (*(unsigned short*) (rec - 2) != 0xffff && rec - 2 != best && (*rec == 6 || *rec == 7)) {
 					msg.id = *(int*) (rec + 2);
 					cm_SendCopyEntityData((char*) &msg);
 				}

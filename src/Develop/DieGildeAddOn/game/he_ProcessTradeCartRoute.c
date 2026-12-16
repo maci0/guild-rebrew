@@ -15,7 +15,7 @@ extern char* gm_ResolveParentEntity(void* record);
 extern int gm_RandomMod(int range);
 extern void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 extern float eval_ObjektPreis2Credits(int id, int pct);
-extern void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+extern void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 extern void cm_SendCopyEntityData(int block);
 extern void* gm_GetChainNodeAtIndex(int a, int b);
 extern void* gm_SearchTable67(int value);

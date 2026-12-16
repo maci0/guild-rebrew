@@ -30,7 +30,7 @@ void d2_CreateActionPopupSlot(int a, int b, int c, char* caption, int d);
 int main_GetLanguage(void);
 int gm_AddTime(int* sel, int a, int b, int c);
 void cm_SendSetHE(int a, int b);
-void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void d3snd_QueueSound(int a, int b, char* name, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00553110 */

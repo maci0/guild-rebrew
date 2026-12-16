@@ -36,7 +36,7 @@ extern char s_6a3004[];
 extern char s_6a300c[];
 extern char s_68b3f8[];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-char* gm_QueryEntities(int a0, int a1, int a2, int a3);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);
 int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);

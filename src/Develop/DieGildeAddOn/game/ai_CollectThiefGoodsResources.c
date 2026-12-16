@@ -51,10 +51,10 @@ typedef struct {
 extern unsigned char* lpGebaeudeINST;
 extern char* gm_MarketEntity;
 
-char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_FindNextFilteredEntity(void);
 char* gm_NextEntityQueryMatch(void);
-char* gm_QueryEntities(int container, int a, ...);
+char* gm_QueryEntities(int container, int arg_count, ...);
 char* gm_FindSlotById(int a, int b);
 int gm_GetBuildingTypeCategory(int a);
 float gm_GetSeasonPrice(int id, unsigned char a);

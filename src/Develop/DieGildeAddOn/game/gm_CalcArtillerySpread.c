@@ -3,7 +3,7 @@ extern float flt_0_03;
 extern float flt_0_004;
 extern float flt_0_04;
 
-int gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
 /* ADDRESS: GOLDDE 0x004dd430 */
 void gm_CalcArtillerySpread(char* p, float* o1, float* o2)

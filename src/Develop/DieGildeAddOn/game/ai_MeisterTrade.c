@@ -192,7 +192,7 @@ void gm_AddTime(void*, int, int, int);
 void cm_BeginPacketFieldDelta(char* a, int b);
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void cm_RequestChangeAttribute(void);
-int cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
+int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags);
 void cm_SendCopyEntityData(int a1);
 char* gm_FindCityItemHolder(int who);
 double gm_RandomFloat01(void);

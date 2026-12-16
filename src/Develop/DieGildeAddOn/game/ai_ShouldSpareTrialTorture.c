@@ -1,5 +1,5 @@
 unsigned short* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/game/trial_event_view.h"
 

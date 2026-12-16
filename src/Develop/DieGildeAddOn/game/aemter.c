@@ -148,12 +148,12 @@ void amt_NotifyOfficeAppointed(void*, int);
 void amt_NotifyOfficeLost(void*, int);
 int cm_GetCommandStatus(int);
 void cm_StepCommandQueue(void);
-void cm_RequestCopyEntityData(int a, int b, int value, int flag);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int flag);
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_BeginPacketFieldDelta(char* base, int entity_id);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
-void cm_RequestChangeBits(int handle, int a, int b, int c, int d);
+void cm_RequestChangeBits(int handle, int offset, int size, int setMask, int clearMask);
 void gm_ModifyHealth(int id, int amount);
 void* gm_StartFilteredEntitySearch(int filter_count, int filter_tag, int filter_value);
 void* gm_FindNextFilteredEntity(void);
@@ -163,7 +163,7 @@ void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int a1, int a2, void* p, int a4, int a5, void* p6);
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 char* gm_AddObjekt(void);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 #undef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 int amt_IsNextOfficeStep(void* rec, int role);

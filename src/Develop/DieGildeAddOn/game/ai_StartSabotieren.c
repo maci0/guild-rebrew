@@ -29,7 +29,7 @@ extern char* ai_FeudTargetEntity;
 
 int gm_GetSeasonTreasury(char* e, unsigned char flag);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
-int gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 unsigned short gm_RandomMod(int a);
 int ai_FindEntityInFavorRange(
@@ -41,7 +41,7 @@ int ai_FindEntityInFavorRange(
 	float maximum,
 	int* resultId
 );
-void gm_ResolveEntityById(int* out, int a, int b, int id);
+void gm_ResolveEntityById(int* out, int existing, int static_ptr, int id);
 int he_HasNoActiveAction0x88(char* obj, char* e);
 int gm_CalculateGebaeudeValue(int* p, int n);
 int gm_CalcPersonWealth(unsigned short id);

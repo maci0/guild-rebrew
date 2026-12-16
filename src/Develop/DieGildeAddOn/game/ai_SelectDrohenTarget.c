@@ -4,7 +4,7 @@ unsigned short gm_RandomMod(unsigned short n);
 int gm_CollectTopStraftaten(int* ids, int* counts, unsigned short id);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int he_HasNoActiveAction0x2e(char* a, char* b);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLD 0x004aa6a0 */
 /* ADDRESS: GOLDTL 0x004aa7c0 */
@@ -38,7 +38,7 @@ int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 		if (!target) {
 			return 0;
 		}
-		if (!he_HasNoActiveAction0x2e(entity, (char *) target)) {
+		if (!he_HasNoActiveAction0x2e(entity, (char*) target)) {
 			return 0;
 		}
 		*(double*) vb = gm_CalcEntityFavor(*(unsigned short*) entity, target->entity_index.u16, 1);

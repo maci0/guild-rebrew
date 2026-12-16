@@ -4,8 +4,7 @@ extern char str_NACHRICHTEN_HS_20[];
 
 #include <string.h>
 
-typedef struct
-{
+typedef struct {
 	int x0;
 	int x4;
 	__int64 mask;
@@ -14,8 +13,7 @@ typedef struct
 } Query;
 /* SIZE 0x50 */
 
-typedef struct
-{
+typedef struct {
 	unsigned short id;
 	unsigned char type;
 	char pad3;
@@ -31,8 +29,8 @@ int gm_CalcPersonWealth(unsigned short id);
 int gm_AccumulateTyped2(char* a);
 unsigned short gm_RandomMod(int a);
 int gm_GetEntityRelation(int a, int i);
-void cm_RequestCopyEntityData(int a, int b, int c, int d);
-void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void io_FormatTextBuffer(void* out, int id, ...);
 void he_PostEntityMessage(int a, int b, char* text, int c, int d, char* file);
 int d2_OpenTargetPicker(Query* q, char* text, int a, void* b);
@@ -103,11 +101,25 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 		cm_RequestModifyHealth(*(int*) (actor + 4), -4);
 		if (firstEntity->type == 6 || firstEntity->type == 7) {
 			io_FormatTextBuffer(buf, 0x1dd3, secondEntity->id, secondEntity->id);
-			he_PostEntityMessage(firstEntity->handle, firstEntity->handle, buf, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
+			he_PostEntityMessage(
+				firstEntity->handle,
+				firstEntity->handle,
+				buf,
+				0,
+				0x5fb,
+				(char*) &str_NACHRICHTEN_HS_20
+			);
 		}
 		if (secondEntity->type == 6 || secondEntity->type == 7) {
 			io_FormatTextBuffer(buf, 0x1dd3, firstEntity->id, firstEntity->id);
-			he_PostEntityMessage(secondEntity->handle, secondEntity->handle, buf, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
+			he_PostEntityMessage(
+				secondEntity->handle,
+				secondEntity->handle,
+				buf,
+				0,
+				0x5fb,
+				(char*) &str_NACHRICHTEN_HS_20
+			);
 		}
 		return 0x10;
 	}
@@ -141,34 +153,44 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == r1) {
 				if (d2_CheckActionBlocker(actor, 4) != 0 &&
-				    gm_CheckEntityStock(actor, v, *(char*) &gm_ActiveTownIndex) != 0) {
+					gm_CheckEntityStock(actor, v, *(char*) &gm_ActiveTownIndex) != 0) {
 					w1 = gm_RandomMod(0x1e) + 3;
 					w2 = gm_RandomMod(0x1e) + 3;
 					d1 = gm_GetEntityRelation(firstEntity->id, secondEntity->id);
 					d2 = gm_GetEntityRelation(secondEntity->id, firstEntity->id);
-					cm_RequestCopyEntityData(firstEntity->handle, secondEntity->handle,
-						     w1 - d1 - 0x7f, 1);
-					cm_RequestCopyEntityData(secondEntity->handle, firstEntity->handle,
-						     w2 - d2 - 0x7f, 1);
-					cm_RequestMoveCredits(-1, *(int*) (actor + 4),
-						     *(char*) &gm_ActiveTownIndex, v);
+					cm_RequestCopyEntityData(firstEntity->handle, secondEntity->handle, w1 - d1 - 0x7f, 1);
+					cm_RequestCopyEntityData(secondEntity->handle, firstEntity->handle, w2 - d2 - 0x7f, 1);
+					cm_RequestMoveCredits(-1, *(int*) (actor + 4), *(char*) &gm_ActiveTownIndex, v);
 					cm_RequestModifyHealth(*(int*) (actor + 4), -4);
 					io_FormatTextBuffer(buf, 0x1dd2, firstEntity->id, secondEntity->id);
 					d2_ShowModalMessageBox(buf, 0);
 					if (firstEntity->type == 6 || firstEntity->type == 7) {
 						io_FormatTextBuffer(buf, 0x1dd3, secondEntity->id, secondEntity->id);
-						he_PostEntityMessage(firstEntity->handle, firstEntity->handle, buf,
-							     0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
+						he_PostEntityMessage(
+							firstEntity->handle,
+							firstEntity->handle,
+							buf,
+							0,
+							0x5fb,
+							(char*) &str_NACHRICHTEN_HS_20
+						);
 					}
 					if (secondEntity->type == 6 || secondEntity->type == 7) {
 						io_FormatTextBuffer(buf, 0x1dd3, firstEntity->id, firstEntity->id);
-						he_PostEntityMessage(secondEntity->handle, secondEntity->handle, buf,
-							     0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
+						he_PostEntityMessage(
+							secondEntity->handle,
+							secondEntity->handle,
+							buf,
+							0,
+							0x5fb,
+							(char*) &str_NACHRICHTEN_HS_20
+						);
 					}
 					d2_DialogCloseRequested = 1;
 					rc = 1;
 				}
-			} else if (d2_CurrentElementId == r2) {
+			}
+			else if (d2_CurrentElementId == r2) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

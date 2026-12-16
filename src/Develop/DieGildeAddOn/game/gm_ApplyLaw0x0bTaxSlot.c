@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_0;
 extern int gm_QueuedCommandCount;
 extern int g_99f7f0;
@@ -7,7 +7,7 @@ extern int g_99f7f0;
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
-void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
+void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
 /* ADDRESS: GOLDDE 0x004e85a0 */
 int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags)

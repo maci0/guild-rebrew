@@ -3,7 +3,7 @@
 #if defined(REBREW_SERVERDE)
 unsigned short* gm_ff_Objekt(int container, int count, int first, ...);
 #else
-int gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 #endif
 
 /* ADDRESS: GOLDDE 0x004e0830 */

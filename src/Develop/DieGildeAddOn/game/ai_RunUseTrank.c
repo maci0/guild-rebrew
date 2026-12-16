@@ -12,7 +12,7 @@ typedef struct Req {
 extern float am_MethodEffectValues[];
 extern float g_1009a64[8];
 
-unsigned short* gm_QueryEntities(int a, int b, int c, int d);
+unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 float* gm_LookupSpecialObject(int id);
 
 /* ADDRESS: GOLDTL 0x0049be10 */

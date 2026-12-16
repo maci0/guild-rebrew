@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/trial_event_view.h"
 
 char* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(int a, int b, int c);
+float gm_CalcEntityFavor(int entityId, int targetId, int flags);
 int gm_HasActiveSpecialObject(char* a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00493a30 */

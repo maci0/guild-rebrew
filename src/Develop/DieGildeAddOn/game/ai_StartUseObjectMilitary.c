@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
+
+#include <string.h>
 extern unsigned char g_entity_base[];
 typedef struct {
 	unsigned char valid;
@@ -31,12 +32,19 @@ typedef struct {
 
 extern int g_7f4e0c[];
 
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
-void gm_ResolveEntityById(char** out, int a2, int a3, int a4);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
+void gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_RandomMod(unsigned short n);
-
 
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDE 0x00488800 */
@@ -61,7 +69,8 @@ int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, P
 	if (busy == 0 && methodKindArg == 0) {
 		f.mask = 0x90010;
 		f.b = 0;
-		if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &found) != 0) {
+		if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+				 ai_FindEntityInFavorRange)(e, 4, f, 0, 100.0f, &found) != 0) {
 			gm_ResolveEntityById(&p, 0, 0, found);
 			if (p != 0) {
 				count = 0;

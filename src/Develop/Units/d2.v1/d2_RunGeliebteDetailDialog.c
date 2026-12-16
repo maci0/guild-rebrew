@@ -33,7 +33,7 @@ void* d2_OpenTargetPicker(void* desc, int a, int b, int c);
 int d2_CheckActionBlocker(void* p, int flag);
 int cm_SendSetHE(int mode, int arg);
 void gm_ModifyHealth(int handle, int value);
-void cm_RequestCopyEntityData(int a, int b, int c, int d);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int cm_GetCommandStatus(int handle);
 int main_RunFrameLoop(int func, int id);
 

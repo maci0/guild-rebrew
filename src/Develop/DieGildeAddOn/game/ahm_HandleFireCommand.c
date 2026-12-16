@@ -3,7 +3,7 @@
 
 #include <string.h>
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-char* gm_QueryEntities(int a, int b, int c, int d, int e);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 void gm_RemoveObjectByType(void* list, unsigned int id);
 void gm_KillSpieler(unsigned int idx, int param);
 

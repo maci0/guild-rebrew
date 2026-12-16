@@ -27,9 +27,9 @@ extern int gm_EntityIdField[];
 
 unsigned short gm_RandomMod(int n);
 float gm_RandomFloat01(void);
-char* gm_QueryEntities(int id, int a, int b, int c, int d);
+char* gm_QueryEntities(int id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 unsigned short* gm_LookupEntityRecordById(int id);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDDE 0x0048dcc0 */
 /* ADDRESS: GOLD 0x0049f850 */

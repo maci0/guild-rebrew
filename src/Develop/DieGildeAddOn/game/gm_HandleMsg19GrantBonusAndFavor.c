@@ -5,9 +5,14 @@ extern char gm_SlotTableKindView[];
 extern unsigned short* gm_LookupEntityRecordById(int id);
 extern int gm_HasActiveSpecialObject(unsigned short* rec, int mode);
 extern int gm_RandomMod(int range);
-extern void cm_RequestCopyEntityData(int a, int b, int c, int d);
+extern void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 extern int gm_CalcPersonWealth(unsigned short v);
-extern void cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
+extern void cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	char slot_kind,
+	int amount
+);
 extern void io_FormatTextBuffer(char* buf, int a, ...);
 extern void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 extern double dbl_1_0_alt;

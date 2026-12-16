@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 char* gm_FindCityItemHolder(int id);
 void* gm_FindKind47ByOwner(int owner);
-void* gm_QueryEntities(int a, int b, ...);
+void* gm_QueryEntities(int container_id, int arg_count, ...);
 float eval_ObjektPreis2Credits(int id, int percentage);
 
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90]) gm_MarketStockTable)
@@ -42,7 +41,8 @@ float gm_CalcMarketPriceFactor(int season, int slot)
 		last = *(float*) &gm_SEASON_TABLES[season][0x38 + slot * 0x80];
 		if (stock > *(float*) &gm_SEASON_TABLES[season][0x20 + slot * 0x80] && *def != 0x17) {
 			factor = *(float*) &gm_SEASON_TABLES[season][0x20 + slot * 0x80] / (stock < 1.0 ? 1.0 : stock);
-		} else {
+		}
+		else {
 			factor = 1.0f;
 		}
 		x *= factor;
@@ -53,7 +53,8 @@ float gm_CalcMarketPriceFactor(int season, int slot)
 		if (*(float*) &gm_SEASON_TABLES[season][0x38 + slot * 0x80] <= 0.0f) {
 			return eval_ObjektPreis2Credits(id, 100) < 512.0f ? 512.0f : eval_ObjektPreis2Credits(id, 100);
 		}
-	} else {
+	}
+	else {
 		x = eval_ObjektPreis2Credits(id, 100);
 	}
 	return x;

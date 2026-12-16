@@ -28,37 +28,37 @@ int main_RunFrameLoop(void* handler, int screen_id);
 
 /* One lot/party record, stride 0x21c. */
 typedef struct D2_LAW_HOUSE_SLOT {
-	unsigned short id;              /* 0x000 */
+	unsigned short id; /* 0x000 */
 	char pad2[0x16a];
-	int f16c;                       /* 0x16c */
-	int f170;                       /* 0x170 */
+	int f16c; /* 0x16c */
+	int f170; /* 0x170 */
 	char pad174[0x18];
-	int f18c;                       /* 0x18c */
+	int f18c; /* 0x18c */
 	char pad190[0x8c];
-} D2_LAW_HOUSE_SLOT;                     /* SIZE 0x21c */
+} D2_LAW_HOUSE_SLOT; /* SIZE 0x21c */
 
 /* Entity type record, stride 0x24d. */
 typedef struct D2_LAW_ENT_INFO {
-	unsigned char type;             /* 0x000 */
+	unsigned char type; /* 0x000 */
 	char pad1[0x24c];
-} D2_LAW_ENT_INFO;                   /* SIZE 0x24d */
+} D2_LAW_ENT_INFO; /* SIZE 0x24d */
 
 /* One selectable law row. */
 typedef struct D2_LAW_SLOT_ITEM {
-	int btn;                        /* 0x00 */
-	int label;                      /* 0x04 */
-	int name;                       /* 0x08 */
-	int slider;                     /* 0x0c */
-	int pad10;                      /* 0x10 */
-	int id;                         /* 0x14 */
-	int pad18[2];                   /* 0x18 */
-} D2_LAW_SLOT_ITEM;                       /* SIZE 0x20 */
+	int btn;        /* 0x00 */
+	int label;      /* 0x04 */
+	int name;       /* 0x08 */
+	int slider;     /* 0x0c */
+	int pad10;      /* 0x10 */
+	int id;         /* 0x14 */
+	int pad18[2];   /* 0x18 */
+} D2_LAW_SLOT_ITEM; /* SIZE 0x20 */
 
 /* Screen geometry source (offsets 4/8 are the placement origin). */
 typedef struct D2_LAW_SCREEN_INFO {
 	int pad0;
-	int x;                          /* 0x04 */
-	int y;                          /* 0x08 */
+	int x; /* 0x04 */
+	int y; /* 0x08 */
 } D2_LAW_SCREEN_INFO;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -75,7 +75,7 @@ void d2_ClearWindowChildren(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateRadioGroup(int, ...);
 void d2_AddToRadioGroup(int, int);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 int d2_ShowTxt(int, int, char*, int);
 void d2_SetElementFont(int, int);
@@ -198,8 +198,9 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 					s = &slots[i];
 					flag = 1;
 					if (a2 == 0 || *(int*) (a2 + 4) == 0 ||
-						((v = (flag = ((int (*)(int, int, char, int)
-							   ) gm_MatchesTargetFilter)(gm_LocalPlayerSlot, s->id, a2, (int) rec)) |
+						((v = (flag = ((
+								   int (*)(int, int, char, int)
+							   ) gm_MatchesTargetFilter)(gm_LocalPlayerSlot, s->id, (char) (int) a2, (int) rec)) |
 							  (*(int*) a2)) != 0)) {
 						btn = d2_AddElementToWindow(0x96, y, 0x5db, d2_CurrentWindowId);
 						s->btn = btn;
@@ -220,7 +221,7 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 														 *(int*) ((char*) gm_EntitySlotTable + s->id * 0x21c + 0x18c),
 														 d2_CurrentWindowId);
 						}
-						((int (*)(int, char, int)) io_FormatTextBuffer)(text, (int) str_1N3, s->id);
+						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) str_1N3, s->id);
 						name = d2_ShowTxt(0x9e - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
 						s->name = name;
 						((D2_CONTROL_TL*) (d2_Controls))[name].value_06c = 1;

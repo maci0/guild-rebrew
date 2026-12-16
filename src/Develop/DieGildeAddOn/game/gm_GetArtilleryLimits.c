@@ -1,4 +1,4 @@
-int gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
 /* ADDRESS: GOLDDE 0x004dd340 */
 void gm_GetArtilleryLimits(char* p, int* a, int* b)
@@ -7,16 +7,20 @@ void gm_GetArtilleryLimits(char* p, int* a, int* b)
 	*a = 0;
 	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x265)) {
 		*a = 2;
-	} else {
+	}
+	else {
 		*a = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x263) != 0;
 	}
 	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x264)) {
 		*b = 4;
-	} else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x262)) {
+	}
+	else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x262)) {
 		*b = 3;
-	} else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25e)) {
+	}
+	else if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25e)) {
 		*b = 2;
-	} else {
+	}
+	else {
 		*b = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25a) != 0;
 	}
 }

@@ -1,7 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void gm_ConvertUnitsToAmount(int amount, unsigned char k);
-void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int amount);
+void cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	unsigned char slot_kind,
+	int amount
+);
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
 
@@ -11,12 +16,12 @@ extern Card_1007ce0 gm_CardGameSlots[24];
 /* ADDRESS: GOLDDE 0x004962e0 */
 void gm_CountBoardCardRanksAndSuits(int* h, int* rank_n, int* rank, int* suit_n, int* suit)
 {
-	int suits[4] = { 0 };
-	int ranks[6] = { 0 };
+	int suits[4] = {0};
+	int ranks[6] = {0};
 	int n;
 	int i;
 
-	n = ((unsigned char*)gm_CardGameState)[0xb5];
+	n = ((unsigned char*) gm_CardGameState)[0xb5];
 	for (i = 2; i < n; i++) {
 		suits[gm_CardGameSlots[h[i + 2]].suit]++;
 		ranks[gm_CardGameSlots[h[i + 2]].rank]++;

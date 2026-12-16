@@ -13,7 +13,7 @@ extern char str_upgr_kerker[];
 char* gm_FindPublicTreasury(int k);
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
-void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDE 0x0048caf0 */

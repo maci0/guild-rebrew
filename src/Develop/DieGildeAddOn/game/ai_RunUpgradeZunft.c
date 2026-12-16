@@ -14,7 +14,7 @@ extern char str_upgr_ai_zunfthaus[];
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
-void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDE 0x0048f2d0 */

@@ -25,7 +25,7 @@ typedef struct {
 	int amount;
 } CM_ELECTION_TRADE_CMD;
 
-void* gm_QueryEntities(int a, int b, int c, int d, ...);
+void* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, ...);
 void gm_HandleAllianceCommand(
 	int a,
 	int b,

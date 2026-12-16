@@ -1,4 +1,4 @@
-void* gm_StartFilteredEntitySearch(int a, int b, int c);
+void* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 
 /* ADDRESS: GOLDDE 0x004f91e0 */
 void* gm_GetGuildHall(int building_slot)

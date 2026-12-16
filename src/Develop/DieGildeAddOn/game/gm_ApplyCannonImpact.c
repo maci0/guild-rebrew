@@ -91,7 +91,7 @@ int d3_SpawnRockDebrisEffect(
 int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
 int sb_PrepareVoice(int a1, char* name);
 void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
-int gm_ResolveEntityById(char** out, int a, int b, int c);
+int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
 void cm_BeginPacketFieldDelta(char* a1, int a2);
 void cm_AppendPacketFieldValue(int a1, int a2, int a3, void* a4);
 void cm_RequestChangeAttribute(void);

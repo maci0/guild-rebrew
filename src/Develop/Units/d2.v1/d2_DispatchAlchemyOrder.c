@@ -13,7 +13,7 @@ int gm_CheckEntityStock(void* tbl, int a2, char a3);
 int d2_ShowModalMessageBox(void* buf, int a2);
 void io_FormatTextBuffer(void* buf, int id, ...);
 int main_RunFrameLoop(int a1, int a2);
-void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 #if defined(REBREW_GOLD)
 #define AHM_ERR_BUSY_STR 0x144a2e0

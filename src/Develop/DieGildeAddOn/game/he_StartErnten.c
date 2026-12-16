@@ -6,10 +6,10 @@
 extern pos14_7f4c00 gm_GameTime;
 
 void gm_AddTime(char* dst, int a, int b, int c);
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 PLANT_RECORD* plt_FindRecordById(int a, int b);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-int gm_QueryEntities(int a, int b, int c, int d);
+int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 int cm_SendChainRecordLookup(
 	int entity_id,

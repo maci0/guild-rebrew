@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include <string.h>
 
+#include <string.h>
 
 /* SIZE 0xe */
 
@@ -15,8 +15,8 @@ typedef struct Kind {
 } Kind;
 /* SIZE 0x24d */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
@@ -25,10 +25,9 @@ unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
 
 unsigned short gm_RandomMod(unsigned short);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
 void cm_SendCopyEntityData(void*);
-
 
 /* ADDRESS: GOLD 0x004ba0b0 */
 /* ADDRESS: GOLDTL 0x004ba480 */
@@ -52,27 +51,32 @@ int gm_HandleMsg2eSendAction4a(int* request)
 
 	n = 0;
 	e = gm_LookupEntityRecordById(request[0]);
-	if (e == 0)
+	if (e == 0) {
 		return 1;
+	}
 	for (it = gm_StartFilteredEntitySearch(1, 3, *e); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
 		k = gm_GetBuildingTypeCategory(it[0]);
-		if (k == 1 || k == 2)
+		if (k == 1 || k == 2) {
 			ents[n++] = it;
+		}
 	}
-	if (n == 0)
+	if (n == 0) {
 		goto fail;
+	}
 	cnt = 0;
 	lim = gm_RandomMod(0x14) + 0x19;
 	chosen = ents[gm_RandomMod(n)];
-	kind = &((Kind*)lpGebaeudePROT)[chosen[0]];
+	kind = &((Kind*) lpGebaeudePROT)[chosen[0]];
 	for (i = 0; i < 768; i++) {
 		rec = gm_EntitySlotTable + i * 540;
 		if (rec[2] == 0 && ((ENTITY_SLOT*) rec)->home_building.up == chosen) {
-			if (gm_CalcEntityFavor(*e, i, 1) < lim)
+			if (gm_CalcEntityFavor(*e, i, 1) < lim) {
 				goto fail;
+			}
 			cnt++;
-			if (cnt >= kind->slots_b + kind->slots_a)
+			if (cnt >= kind->slots_b + kind->slots_a) {
 				goto fail;
+			}
 		}
 	}
 	if (cnt >= 2) {

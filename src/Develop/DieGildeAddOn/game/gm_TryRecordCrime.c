@@ -5,7 +5,7 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int a1);
-int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
+int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
 float gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(char* a1, int a2);
 

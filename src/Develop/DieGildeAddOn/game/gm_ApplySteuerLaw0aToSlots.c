@@ -17,7 +17,7 @@ extern int g_99f724;
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int obj, int mode, ...);
-void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
+void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
 /* ADDRESS: GOLDDE 0x004e8230 */
 int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned char flags)
@@ -38,7 +38,7 @@ int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned 
 	if (i >= 6) {
 		return 0;
 	}
-	wealth = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].value_19c);
+	wealth = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].value_19c);
 	calc_amount = wealth * (offer.value * 0.01f);
 	if (!(calc_amount > 0.0f)) {
 		calc_amount = 0.0f;
@@ -51,7 +51,12 @@ int gm_ApplySteuerLaw0aToSlots(unsigned short id, GM_TAX_SLOTS* slots, unsigned 
 		if (flags & 1) {
 			treasury = gm_GetGuildHall(1);
 			treasury = gm_QueryEntities(*(int*) (treasury + 0x5d), 2, 6, 0, 0x115);
-			cm_RequestTransferCurrencyNoKill(*(int*) (treasury + 2), (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), 0, tax_amount);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (treasury + 2),
+				(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+				0,
+				tax_amount
+			);
 			gm_QueuedCommandCount++;
 		}
 		if (flags & 2) {

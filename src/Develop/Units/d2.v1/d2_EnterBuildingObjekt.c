@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 extern char* d2_EnteredBuildingEntity;
 extern char* d2_EnteredBuildingObjekt;
 extern char d2_EnteredBuildingObjektName[];
@@ -17,7 +17,7 @@ extern char* d2_InteriorBuilding;
 extern char gm_EntityBlockedField[];
 extern char g_1043690[];
 
-char* gm_QueryEntities(int a0, int a1, int a2, int a3);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 int gm_CheckEntityType(void* p);
 int gm_IsWarehouse(void* p);
 int init_EnsureObjektSceneContext(void* p);

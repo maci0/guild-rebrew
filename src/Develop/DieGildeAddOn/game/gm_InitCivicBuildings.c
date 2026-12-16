@@ -7,11 +7,11 @@ typedef struct {
 	int w[4];
 } CIVIC_BLK16;
 
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id);
-char* gm_QueryEntities(int a, int b, int c, int d, ...);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int id);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, ...);
 void gm_AssignBuildingOwner(char* e, int a, int b);
 void d3_UpdateEntityStageMeshes(char* e, char* q, int a);
-int cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 void cm_RequestAssignWorker(char* e, int a, int b, int c);
 void cm_BeginCommandSync(void);
 void cm_EndCommandSync(void);

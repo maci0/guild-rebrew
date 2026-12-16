@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 char* gm_GetGuildHall(int k);
-void* gm_QueryEntities(int list, int a, int b, int c, int d);
+void* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
 /* ADDRESS: GOLDDE 0x004f2bb0 */
 void* gm_FindBuildingTreasury(unsigned char* e)

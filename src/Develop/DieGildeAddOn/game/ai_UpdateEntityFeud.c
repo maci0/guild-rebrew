@@ -12,7 +12,7 @@ extern int gm_DifficultyLevel;
 
 int gm_IsNpcEntityState(void*);
 int amt_GetEffectiveRoleLevel(int, int);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int);
 void cm_BeginPacketFieldDelta(int, int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);

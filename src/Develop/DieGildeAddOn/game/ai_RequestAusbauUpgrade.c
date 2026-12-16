@@ -12,7 +12,7 @@ unsigned short gm_RandomMod(int n);
 struct unit;
 struct unit* he_StartHandlungSearch(int n, ...);
 void cm_SendCopyEntityData(int a1);
-void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 /* ADDRESS: GOLD 0x00488730 */
 /* ADDRESS: GOLDTL 0x00487c00 */

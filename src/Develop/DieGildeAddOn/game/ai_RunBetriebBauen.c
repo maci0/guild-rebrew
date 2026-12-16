@@ -13,7 +13,7 @@ char* he_StartHandlungSearch(int, int, int);
 void gm_BuyBuilding(int, int, int, char*, int);
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
-void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
 void cm_RequestChangeBits(int, int, int, int, int);

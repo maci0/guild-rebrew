@@ -1,14 +1,22 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* g_entity_ptr;
 
 unsigned short gm_RandomMod(int a0);
-float gm_CalcEntityFavor(int a0, int a1, int a2);
+float gm_CalcEntityFavor(int entityId, int targetId, int flags);
 
 /* ADDRESS: GOLDTL 0x004a5e60 */
 /* ADDRESS: GOLDDE 0x00494860 */
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId)
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+)
 {
 	int buf[20];
 	int step;
@@ -44,7 +52,7 @@ int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, in
 			*resultId = ent->entity_id.s32;
 			found = 1;
 		}
-next:
+	next:
 		i--;
 		idx = (idx + step) % 256;
 	}

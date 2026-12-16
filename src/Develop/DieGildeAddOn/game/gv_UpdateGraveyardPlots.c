@@ -38,7 +38,7 @@ extern void* gm_LookupEntityRecordById(int id);
 extern int gm_GetSeasonTreasury(char* slot, char mode);
 extern void cm_PollCommandQueue(void);
 extern int cm_ExecCommand(void);
-extern int cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
+extern int cm_RequestCopyEntityData(unsigned int targetId, unsigned int sourceId, int value, int mode);
 
 extern int gm_IsSlotEntryValid();
 extern int cm_SendCopyEntityData(void* msg);

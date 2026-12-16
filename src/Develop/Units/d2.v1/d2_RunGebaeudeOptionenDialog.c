@@ -95,7 +95,7 @@ void d2_DestroyForm(int a);
 int d2_GetControlValue(int a);
 void cm_BeginPacketFieldDelta(char* ent, int id);
 void cm_AppendCommandSyncField(int a, int b, int c, void* d);
-void cm_RequestMoveCredits(int a, int b, int c, int d);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 void cm_RequestChangeAttribute(void);
 void cm_SendCopyEntityData(void* msg);
 void cm_SendSetGebBesitzer(int a, int b, int c);

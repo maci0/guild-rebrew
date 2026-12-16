@@ -28,11 +28,16 @@ int gm_CompareGameTime(int* pos, int base);
 int gm_CalculateGebaeudeValue(char* e, int n);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
 int gm_FindNextFilteredEntity(void);
-float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 void io_FormatTextBuffer(char* buf, int id, ...);
 void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
-void cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int n);
+void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
+void cm_RequestTransferCurrencyNoKill(
+	int destination_entity_id,
+	int source_entity_id,
+	unsigned char slot_kind,
+	int amount
+);
 void cm_SendSetGebBesitzer(int a, int b, int c);
 
 #ifdef REBREW_GOLD

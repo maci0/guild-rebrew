@@ -3,7 +3,7 @@
 #include "game_data.h"
 
 #include <string.h>
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 int gm_GetLawEntry(int idx, void* dst);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

@@ -1,10 +1,12 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <string.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern int d2_DialogButtonAction; extern float flt_0_005;
+extern int d2_DialogButtonAction;
+extern float flt_0_005;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -16,8 +18,8 @@ int io_AppendText(char*, ...);
 void amt_ProcessPrivilegeIncome(u16 id, int a, void* out);
 int gm_RandomMod(int a);
 int __ftol(void);
-int cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
-int cm_RequestChangeBits(int a, int b, int c, int d, int e);
+int cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
+int cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void cm_StepCommandQueue(void);
 void io_FormatTextBuffer(char* out, int id, ...);
 int d2_ShowModalMessageBox(char* text, int a);

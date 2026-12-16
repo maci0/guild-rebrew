@@ -21,7 +21,7 @@ void cm_SendCancelCharacterActions(unsigned int h);
 void ch_StartMovement(unsigned int h, unsigned int id, int a3, int a4, int a5, char* tag);
 void gm_AddTime(void* q, int a2, int a3, int a4);
 void* gm_LookupEntityRecordById(unsigned int slot_id);
-void gm_ResolveEntityById(char** out, int a2, int a3, int id);
+void gm_ResolveEntityById(char** out, int existing, int static_ptr, int id);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 int gm_IsEntityAtBuilding(char* a, char* b);
 void he_FreeAction(void* ev);

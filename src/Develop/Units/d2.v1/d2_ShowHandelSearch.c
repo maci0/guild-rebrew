@@ -12,7 +12,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int gm_QueryEntities(int a, int b, ...);
+int gm_QueryEntities(int container_id, int arg_count, ...);
 int d2_CheckOwnerBlocked(void* obj);
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 HE_ACTION_RECORD* he_fn_Handlung(void);

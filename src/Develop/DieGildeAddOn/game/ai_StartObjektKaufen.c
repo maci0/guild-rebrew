@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 char* gm_FindCityItemHolder(int id);
-char* gm_QueryEntities(int a, int b, int c, int d);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 int gm_GetMsgField(char* g, char* s);
 int gm_GetSeasonTreasury(int a, unsigned char k);
 float gm_GetSeasonPrice(int id, unsigned char k);

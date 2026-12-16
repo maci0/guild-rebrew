@@ -19,17 +19,17 @@ extern char str_cut_MainDuell_Could_not_create_character[44];
    the 0x21c-byte entity snapshots, builds the intro dialog pages and scores the
    duel. */
 typedef struct {
-    int  id;                /* +0x000  entity id (low word used) */
-    int  idx;               /* +0x004  lookup key for gm_FindPlayerById */
-    char pad8[0x1c];
-    int  acc;               /* +0x024  accumulated duel score */
-    char pad28[0x15c];
-    int  entity;            /* +0x184  created entity object */
-    char pad188[0x94];
-} Snap;                     /* 0x21c */
+	int id;  /* +0x000  entity id (low word used) */
+	int idx; /* +0x004  lookup key for gm_FindPlayerById */
+	char pad8[0x1c];
+	int acc; /* +0x024  accumulated duel score */
+	char pad28[0x15c];
+	int entity; /* +0x184  created entity object */
+	char pad188[0x94];
+} Snap; /* 0x21c */
 
 typedef struct {
-    int v[6];
+	int v[6];
 } Chunk24;
 
 extern int cut_SkipMode;
@@ -41,10 +41,9 @@ extern char cut_DuelDamageReductionA;
 extern char cut_DuelDamageReductionB;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cut_DuelHudFormId;
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char* cut_DuelFighterA;
 extern char* cut_DuelFighterB;
@@ -54,7 +53,6 @@ extern char str_empty[];
 
 unsigned short gm_RandomMod(int a);
 char* gm_LookupEntityRecordById(int id);
-void cut_ResetEventSlots(void* event);
 int gm_GetSeason(int* p);
 int d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3);
 void msx_StartMusicIfAllowed(char* s);
@@ -71,7 +69,7 @@ char* d3_FindSceneObject(int o, int flags, int ptr, char* name);
 char* ch_CreateAction(char* e, int kind, int p);
 char* ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int d3snd_PlaySoundEffect(int a, int b, int c, int d);
-void cm_RequestCopyEntityData(int a, int b, int c, int d);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void cut_RunTurnRound(unsigned int* a0, int a1);
 int gm_FindPlayerById(int a1);
 int cut_RandMod(int n);
@@ -157,7 +155,7 @@ void cut_MainDuell(char* a0)
 		cut_HandleDuellOfficeLoss(a0);
 		return;
 	}
-	cut_ResetEventSlots(a0);
+	cut_ResetEventSlots((int*) a0);
 	lvl = (signed char) a0[0x7c];
 	cut_StartSceneCutscene(scene[lvl]);
 	cut_InitShufflePool(0xa);
@@ -220,9 +218,9 @@ void cut_MainDuell(char* a0)
 		} while (i < 3);
 
 		ch_QueueWalkToDummy((char*) sB.entity, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_START_A));
-		ch_CreateAction((char*) sB.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_A));
+		ch_CreateAction((char*) sB.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_A));
 		ch_QueueWalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_START_B));
-		ch_CreateAction((char*) sA.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_B));
+		ch_CreateAction((char*) sA.entity, 0x35, (int) d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_B));
 
 		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText(str_dollar_C);

@@ -12,13 +12,13 @@
 #include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
 extern int gm_AllEntitiesControllable;
-char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_LookupEntityRecordById(int id);
 void ch_StartMovement(int a, int b, int c, int d, int e, char* label);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_AddTime(char* sel, int a, int b, int c);
 int gm_GetBuildingTechEffect(char* e, int a, int b);
-char* gm_QueryEntities(int a, int b, int c, int d);
+char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 char* gm_NextEntityQueryMatch(void);
 int gm_RandomMod(int code);
 int io_FormatTextBuffer(char* buf, int fmt, ...);

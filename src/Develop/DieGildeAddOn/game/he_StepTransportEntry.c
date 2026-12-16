@@ -25,12 +25,12 @@ typedef struct {
 extern char* tp_ch_PathGrid[];
 extern unsigned char g_slot_table[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-void* gm_StartFilteredEntitySearch(int a, ...);
+void* gm_StartFilteredEntitySearch(int arg_count, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int id);
 int d3_SelectSceneContext(int a, int b);
 char d3sm_3D2SuperMap(char* map, float* out, int* x, int* y, float* z);
 int cm_RequestMoveObjekt(int a, int b, int c);
-int cm_RequestChangeBits(int a, int b, int c, int d, int e);
+int cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void cm_RequestWalkOnPath(int who, int x, int y, int id);
 void cm_RequestChrMoveToUniverse(int a, int b, int c, char* name);
 void cm_SendCancelCharacterActions(unsigned int h);

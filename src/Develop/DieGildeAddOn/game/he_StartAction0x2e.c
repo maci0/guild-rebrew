@@ -19,7 +19,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 char* gm_LookupEntityRecordById(int a1);
 void gm_AddTime(SIM_CLOCK* clock, int arg2, int arg3, int arg4);
-void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 int io_FormatTextBuffer(char* dst, int id, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 void gm_TryRecordCrime(int a, int b, int c, int d, int e);
