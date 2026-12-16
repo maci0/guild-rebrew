@@ -774858,37 +774858,36 @@ symbol = "_he_DeclineDuell"
 kind = "FUNCTION"
 ["GOLD.0x00441c50"]
 size = 346
-updated_by = "match"
-updated_at = "2026-12-13T10:27:25+00:00"
+updated_by = "test"
+updated_at = "2026-12-16T11:05:53+00:00"
 file = "src/Develop/Units/d3/d3_InitFloorChunkGeometry.c"
 name = "d3_InitFloorChunkGeometry"
 symbol = "_d3_InitFloorChunkGeometry"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 99.145299
-blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 60 generations at best score 1400.00; run `rebrew prove` for PROVEN"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00441c50".verification]
-source_hash = "e6692bdf3a59b457c8562de3559991537ae2bbf655d2d23a4b73f66a5cfd7139"
+source_hash = "bd0da5a44610d83a47abfd28590f3691743fb4cc955296c62ff94151790a12c2"
 reference_hash = "325961b78d84fe7f69f8c7a79452775b29680dfd0f65b011d642f7835004d74d"
 reference_size = "346"
-headers_hash = "2b01d00e5865098a0e199369c3f1259228bf5cb31803f678e4c896839c0aff69"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "49ea93410ff4944291b60511de5985f6f4eac1d6408e15ab5decfd2c4209e89f"
+compiler_hash = "e443dfe3dd45d8e88ebcd5945c508c2cb13697b5b2174955202904416276186e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x441c50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "c1d46ffce0352d4f5acd8d0b24b7aea4116ff5af5ae5322fec877120198e94b9"
-aligned_pairs = 116
+input_hash = "feda4aeef5c2d36ceae3e44dea732b79ebcbb02fc54a091499ad2c4c1fb105ff"
+aligned_pairs = 117
 target_instructions = 117
 candidate_instructions = 117
-hunks = 1
-similarity = 99.145299
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:27+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-16T11:05:53+00:00"
 
 [["GOLD.0x00441c50".binding_history]]
 action = "retire"
@@ -774960,6 +774959,12 @@ kind = "FUNCTION"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-10T12:49:55.451486+00:00"
+updated_by = "test"
+
+[["GOLD.0x00441c50".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-16T11:05:53.613684+00:00"
 updated_by = "test"
 ["GOLD.0x00448ac0"]
 size = 347

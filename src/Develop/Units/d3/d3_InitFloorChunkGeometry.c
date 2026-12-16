@@ -5,12 +5,12 @@
 /* ADDRESS: GOLD 0x00441c50 */
 void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, unsigned char lod)
 {
-	unsigned int side, count, i;
+	unsigned int side, count, byte_offset;
 	char* point;
 	char* polygon;
-	int value;
+	int point_default;
 
-	value = 0xffffff;
+	point_default = 0xffffff;
 	side = width >> lod;
 	count = (unsigned int) chunk->pointBuffer;
 	chunk->currentLodStep = 255;
@@ -68,18 +68,18 @@ L_cb:
 	if (count <= 0) {
 		goto L_100;
 	}
-	i = 0;
+	byte_offset = 0;
 	while (1) {
 		point = chunk->pointBuffer;
-		i = i + 0x50;
+		byte_offset = byte_offset + 0x50;
 		count = count - 1;
-		*(int*) (i + point - 8) = 0;
+		*(int*) (byte_offset + point - 8) = 0;
 		point = chunk->pointBuffer;
-		*(char*) (i + point - 4) = 0;
+		*(char*) (byte_offset + point - 4) = 0;
 		point = chunk->pointBuffer;
-		*(int*) (i + point - 0xc) = value;
+		*(int*) (byte_offset + point - 0xc) = point_default;
 		point = chunk->pointBuffer;
-		*(int*) (i + point - 0x10) = value;
+		*(int*) (byte_offset + point - 0x10) = point_default;
 		if (count != 0) {
 			goto L_dd;
 		}
@@ -92,28 +92,28 @@ L_100:
 	if (count == 0) {
 		goto L_156;
 	}
-	i = 0;
+	byte_offset = 0;
 	while (1) {
 		polygon = chunk->polygonBuffer;
-		i = i + 0x28;
-		count = count - 1;
-		*(float*) (polygon + i - 0x10) = 16.0f;
+		*(float*) (polygon + byte_offset + 0x18) = 16.0f;
 		polygon = chunk->polygonBuffer;
-		*(int*) (polygon + i - 8) = 0;
+		*(int*) (polygon + byte_offset + 0x20) = 0;
 		polygon = chunk->polygonBuffer;
-		*(int*) (polygon + i - 0xc) = 0;
+		*(int*) (polygon + byte_offset + 0x1c) = 0;
 		polygon = chunk->polygonBuffer;
-		*(char*) (polygon + i - 4) = 0;
+		*(char*) (polygon + byte_offset + 0x24) = 0;
 		polygon = chunk->polygonBuffer;
-		*(int*) (i + polygon - 0x28) = 0;
+		*(int*) (byte_offset + polygon) = 0;
 		polygon = chunk->polygonBuffer;
-		*(int*) (polygon + i - 0x24) = 0;
+		byte_offset += 0x28;
+		count--;
+		*(int*) (polygon + byte_offset - 0x24) = 0;
 		polygon = chunk->polygonBuffer;
-		*(int*) (polygon + i - 0x20) = 0;
+		*(int*) (polygon + byte_offset - 0x20) = 0;
 		polygon = chunk->polygonBuffer;
-		*(int*) (polygon + i - 0x18) = 0;
+		*(int*) (polygon + byte_offset - 0x18) = 0;
 		polygon = chunk->polygonBuffer;
-		*(int*) (polygon + i - 0x14) = 0;
+		*(int*) (polygon + byte_offset - 0x14) = 0;
 		if (count != 0) {
 			goto L_111;
 		}
