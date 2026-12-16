@@ -2328,19 +2328,19 @@ void srv_InitBuildingTypeTable(void)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d4020: addresses read from its body (D18) */
-#define ADDR_665190 0x618078
+#define OFFICE_STAT_END 0x618078
 #define OFFICE_STAT_BASE 0x617e20
 #define OFFICE_STAT_VALUE 0x617e24
 #define OFFICE_RANK_BASE 0x618080
 #define OFFICE_RANK_VALUE 0x618084
-#define ADDR_665260 0x618148
+#define OFFICE_RANK_END 0x618148
 #else
-#define ADDR_665190 0x665190
+#define OFFICE_STAT_END 0x665190
 #define OFFICE_STAT_BASE 0x664f38
 #define OFFICE_STAT_VALUE 0x664f3c
 #define OFFICE_RANK_BASE 0x665198
 #define OFFICE_RANK_VALUE 0x66519c
-#define ADDR_665260 0x665260
+#define OFFICE_RANK_END 0x665260
 #endif
 /* ADDRESS: GOLDTL 0x004e7990 */
 /* ADDRESS: GOLDDE 0x004d4020 */
@@ -2372,7 +2372,7 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 			}
 			tbl += 10;
 			j++;
-		} while ((int) tbl < ADDR_665190);
+		} while ((int) tbl < OFFICE_STAT_END);
 	}
 	code = *(int*) (target + 0x1cc);
 	if (code & 0x1000) {
@@ -2418,7 +2418,7 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 				}
 				tbl += 10;
 				j++;
-			} while ((int) tbl < ADDR_665260);
+			} while ((int) tbl < OFFICE_RANK_END);
 		}
 		if (buildingQual >= 3) {
 			v = v + 10.0f;

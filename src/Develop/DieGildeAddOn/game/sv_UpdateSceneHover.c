@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
 extern short d2_CursorStateId;
@@ -42,17 +43,17 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 0x623dd8
-#define ADDR_14A552C 0x144a48c
+#define HOVER_ENTER_BUILDING_HINT_ADDR 0x144a48c
 #define ADDR_14A5530 0x144a490
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 0x5f8318
-#define ADDR_14A552C 0x143a3cc
+#define HOVER_ENTER_BUILDING_HINT_ADDR 0x143a3cc
 #define ADDR_14A5530 0x143a3d0
 #define ADDR_7E46C0 0x760640
 #else
 #define ADDR_679060 0x679060
-#define ADDR_14A552C 0x14a552c
+#define HOVER_ENTER_BUILDING_HINT_ADDR 0x14a552c
 #define ADDR_14A5530 0x14a5530
 #define ADDR_7E46C0 0x7e46c0
 #endif
@@ -147,7 +148,12 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			c = *(g_item_def_table + (v << 6) + v);
 			if ((c == 6 || c == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) ADDR_14A552C);
+				sprintf(
+					d2_HoverTextBuffer,
+					s_68b3f8,
+					d2_ObjektNameTable[v * 2],
+					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+				);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
@@ -262,7 +268,7 @@ void sv_UpdateSceneHover(void)
 								d2_HoverTextBuffer,
 								s_68b3f8,
 								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
-								*(char**) ADDR_14A552C
+								*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
 							);
 						}
 					}
@@ -283,7 +289,7 @@ void sv_UpdateSceneHover(void)
 					s_6a2ff8,
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5,
-					*(char**) ADDR_14A552C
+					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
 				);
 				goto done;
 			}
@@ -292,7 +298,7 @@ void sv_UpdateSceneHover(void)
 				d2_HoverTextBuffer,
 				s_68b3f8,
 				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
-				*(char**) ADDR_14A552C
+				*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
 			);
 		}
 		else {

@@ -744,11 +744,11 @@ int ls_SaveDynamicEntities(void* f)
  * fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds back and the server's
  * loader does not. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x508750: addresses read from its body (D18) */
-#define ADDR_774970 0x71da90
+#define LOCAL_PLAYER_SLOT_ADDR 0x71da90
 #elif defined(REBREW_GOLD)
-#define ADDR_774970 0x6f25b8
+#define LOCAL_PLAYER_SLOT_ADDR 0x6f25b8
 #else
-#define ADDR_774970 0x774970
+#define LOCAL_PLAYER_SLOT_ADDR 0x774970
 #endif
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
@@ -775,7 +775,7 @@ int ls_SaveEntities(void* file)
 		return 0;
 	}
 #else
-	if (vfs_fwrite((void*) ADDR_774970, 2, 1, s) <= 0) {
+	if (vfs_fwrite((void*) LOCAL_PLAYER_SLOT_ADDR, 2, 1, s) <= 0) {
 		return 0;
 	}
 #endif

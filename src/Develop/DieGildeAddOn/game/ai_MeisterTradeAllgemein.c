@@ -141,17 +141,17 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47a0f0: addresses read from its body (D18) */
 #define ADDR_100B0FC 0xfb2c3c
-#define ADDR_100B0AC 0xfb2bec
+#define PRODUCTION_GOODS_COUNT_ADDR 0xfb2bec
 #define ADDR_100B0C0 0xfb2c00
 #define ADDR_67E358 0x6289a8
 #elif defined(REBREW_GOLD)
 #define ADDR_100B0FC 0xf86a7c
-#define ADDR_100B0AC 0xf86a2c
+#define PRODUCTION_GOODS_COUNT_ADDR 0xf86a2c
 #define ADDR_100B0C0 0xf86a40
 #define ADDR_67E358 0x5ff6f0
 #else
 #define ADDR_100B0FC 0x100b0fc
-#define ADDR_100B0AC 0x100b0ac
+#define PRODUCTION_GOODS_COUNT_ADDR 0x100b0ac
 #define ADDR_100B0C0 0x100b0c0
 #define ADDR_67E358 0x67e358
 #endif
@@ -234,7 +234,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 			{
 				Town* w = (Town*) TOWN_STOCK_TABLE_BASE;
 
-				for (i = 0; i < *(int*) ADDR_100B0AC; i++, w = (Town*) ((char*) w + 0x58)) {
+				for (i = 0; i < *(int*) PRODUCTION_GOODS_COUNT_ADDR; i++, w = (Town*) ((char*) w + 0x58)) {
 					if ((w->flags54 & 6) != 0) {
 						continue;
 					}
@@ -283,7 +283,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					Town* w = (Town*) TOWN_STOCK_TABLE_BASE;
 
 					do {
-						if (i >= *(int*) ADDR_100B0AC) {
+						if (i >= *(int*) PRODUCTION_GOODS_COUNT_ADDR) {
 							break;
 						}
 						if ((w->flags54 & 6) != 0) {
@@ -319,7 +319,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 			{
 				Town* w = (Town*) TOWN_STOCK_TABLE_BASE;
 
-				for (i = 0; i < *(int*) ADDR_100B0AC; i++, w++) {
+				for (i = 0; i < *(int*) PRODUCTION_GOODS_COUNT_ADDR; i++, w++) {
 					if ((w->flags54 & 6) != 0) {
 						continue;
 					}
@@ -638,7 +638,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 			{
 				Town* w = (Town*) TOWN_STOCK_TABLE_BASE;
 
-				for (j = 0; !found && j < *(int*) ADDR_100B0AC; j++, w = (Town*) ((char*) w + 0x58)) {
+				for (j = 0; !found && j < *(int*) PRODUCTION_GOODS_COUNT_ADDR; j++, w = (Town*) ((char*) w + 0x58)) {
 					if (w->id == id) {
 						found = 1;
 					}
@@ -707,7 +707,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 			{
 				Town* w = (Town*) ((char*) TOWN_STOCK_TABLE_BASE + 0x44);
 
-				for (i = 0; i < *(int*) ADDR_100B0AC; i++, w = (Town*) ((char*) w + 0x58)) {
+				for (i = 0; i < *(int*) PRODUCTION_GOODS_COUNT_ADDR; i++, w = (Town*) ((char*) w + 0x58)) {
 					if (*(int*) w == 0) {
 						continue;
 					}

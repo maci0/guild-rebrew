@@ -170,14 +170,14 @@ int d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598b00: addresses read from its body (D18) */
 #define ADDR_773D75 0x71d095
-#define ADDR_774970 0x71da90
+#define LOCAL_PLAYER_SLOT_ADDR 0x71da90
 #define ADDR_14ABBF8 0x1450b58
 #define ADDR_67D370 0x627b78
 #define ADDR_7F4C00 0x79cca0
 #define ADDR_7F4CA4 0x79cd44
 #else
 #define ADDR_773D75 0x773d75
-#define ADDR_774970 0x774970
+#define LOCAL_PLAYER_SLOT_ADDR 0x774970
 #define ADDR_14ABBF8 0x14abbf8
 #define ADDR_67D370 0x67d370
 #define ADDR_7F4C00 0x7f4c00
@@ -423,14 +423,14 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		}
 	L6901:
 		d2_SetForm(G(f.book + 0x228), 4);
-		gm_CalcBuildingRoundBalance((int) a1, *(unsigned short*) ADDR_774970, f.rec2);
+		gm_CalcBuildingRoundBalance((int) a1, *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR, f.rec2);
 		io_AppendText((char*) (0x1a2c), G(f.rec2 + 0xc));
 		f.v2c = (int) gm_FindBuildingOwner(a1);
 		n = G(&f.sel.a1c);
 		if (f.v2c == 0) {
 			goto L6993;
 		}
-		if (*(unsigned short*) f.v2c == *(unsigned short*) ADDR_774970) {
+		if (*(unsigned short*) f.v2c == *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR) {
 			goto L698c;
 		}
 		if (*(char*) (f.v2c + 8) == 0) {
@@ -499,7 +499,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			}
 			y = (int) e / f.v38;
 			x = (int) ((unsigned int) y % 3);
-			trec = *(unsigned short*) ADDR_774970 * 0x21c;
+			trec = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 			t = gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75);
 			if (gm_CheckEntityStock((trec + PERSONAL_ADDR_7F4CA0), t) == 0) {
 				goto L6cb7;
@@ -517,7 +517,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 							*(char*) ADDR_773D75,
 							gm_ConvertUnitsToAmount(y, *(char*) ADDR_773D75)
 						);
-						trec = *(unsigned short*) ADDR_774970 * 0x21c;
+						trec = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 						cm_RequestCopyEntityData(G(ADDR_7F4CA4 + trec), G(e + 4), x, 0);
 						cm_SendTraceEnd((int) str_pay_worker);
 					}
@@ -532,11 +532,11 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 					*(char*) ADDR_773D75,
 					gm_ConvertUnitsToAmount(y, *(char*) ADDR_773D75)
 				);
-				trec = *(unsigned short*) ADDR_774970 * 0x21c;
+				trec = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 				cm_RequestCopyEntityData(G(ADDR_7F4CA4 + trec), G(f.sel.a08 + 4), x, 0);
 				cm_SendTraceEnd(PERSONAL_ADDR_6AC2B0);
 			}
-			trec = *(unsigned short*) ADDR_774970 * 0x21c;
+			trec = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 			cm_RequestMoveCredits(
 				G(ADDR_7F4CA4 + trec),
 				-1,
@@ -568,7 +568,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			f.msg.b36 = 1;
 			f.msg.f5c[0] = 1;
 			f.msg.f0c = *(int*) (a1 + 1);
-			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
+			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 			f.msg.f28 = G(ADDR_7F4C00);
 			f.msg.f2c = G((int) &gm_GameTimeHour);
 			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
@@ -610,7 +610,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		memset(&f.msg, 0, 0xf8);
 		f.msg.type = 0x31;
 		f.msg.b36 = 1;
-		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
+		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 		f.msg.f0c = *(int*) (a1 + 1);
 		f.msg.f28 = G(ADDR_7F4C00);
 		f.msg.f2c = G((int) &gm_GameTimeHour);
@@ -770,7 +770,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 6;
 				f.msg.b36 = 1;
-				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
+				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 				f.msg.f0c = *(int*) (a1 + 1);
 				f.msg.f28 = G(ADDR_7F4C00);
 				f.msg.f2c = G((int) &gm_GameTimeHour);
@@ -811,7 +811,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			memset(&f.msg, 0, 0xf8);
 			f.msg.type = 0x31;
 			f.msg.b36 = 1;
-			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
+			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 			f.msg.f0c = *(int*) (a1 + 1);
 			f.msg.f28 = G(ADDR_7F4C00);
 			f.msg.f2c = G((int) &gm_GameTimeHour);
@@ -874,7 +874,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 0x32;
 				f.msg.b36 = 2;
-				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
+				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 				f.msg.f0c = *(int*) (a1 + 1);
 				f.msg.f28 = G(ADDR_7F4C00);
 				f.msg.f2c = G((int) &gm_GameTimeHour);
