@@ -256,7 +256,7 @@ Supply `original/de/GildeGold_TL.exe` and prepare the pinned VC6 SP5 Processor P
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build/goldde \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
-  -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLDDE=ON
+  -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLDDETL=ON
 uv run --frozen cmake --build build/goldde --config Release --target gildegold_tl --parallel "$(nproc)"
 ```
 
