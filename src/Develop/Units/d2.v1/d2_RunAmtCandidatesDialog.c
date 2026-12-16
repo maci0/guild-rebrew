@@ -28,9 +28,9 @@ int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
 typedef struct {
-	int ent;
-	int h1;
-	int h2;
+	int candidateEntity;
+	int infoElementId;
+	int selectionElementId;
 	int text;
 	int pad10;
 	int pad14;
@@ -48,210 +48,219 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x005af2a0 */
 void d2_RunAmtCandidatesDialog(int office)
 {
-	char src1[0x90];
-	char src2[0x90];
-	D2_AMT_CANDIDATE_REC rec[8];
-	short* sel2;
-	int sel;
-	int dlg;
-	char* ent;
-	char* p;
-	float f;
-	int count;
-	int again;
+	char officeSlots[0x90];
+	char group7Slots[0x90];
+	D2_AMT_CANDIDATE_REC candidates[8];
+	short* selectedEntity;
+	int hasSelection;
+	int formId;
+	char* candidateEntity;
+	char* gridFocus;
+	float health;
+	int candidateCount;
+	int refreshGrid;
 	int i;
-	int id;
-	HE_ACTION_RECORD* j;
-	D2_AMT_CANDIDATE_REC* rp;
+	int candidateId;
+	HE_ACTION_RECORD* action;
+	D2_AMT_CANDIDATE_REC* candidate;
 
-	count = 0;
-	sel2 = 0;
-	dlg = d2_LoadForm(0, 0, "special\\amt2");
-	d2_CenterDialogWindows(dlg);
-	sel = 0;
-	again = 1;
+	candidateCount = 0;
+	selectedEntity = 0;
+	formId = d2_LoadForm(0, 0, "special\\amt2");
+	d2_CenterDialogWindows(formId);
+	hasSelection = 0;
+	refreshGrid = 1;
 	for (;;) {
-		if (again) {
-			d2_SetForm(dlg, 2);
+		if (refreshGrid) {
+			d2_SetForm(formId, 2);
 			io_AppendText(str_dollar_C);
-			if (sel) {
-				io_AppendText((char*) (0xa0), (unsigned short) *sel2);
+			if (hasSelection) {
+				io_AppendText((char*) (0xa0), (unsigned short) *selectedEntity);
 			}
 			else {
 				io_AppendText(str_Z_s, office + 0x12b2);
 			}
-			d2_SetForm(dlg, 3);
+			d2_SetForm(formId, 3);
 			io_AppendText(str_dollar_C);
-			d2_SetForm(dlg, 1);
+			d2_SetForm(formId, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			for (i = 0; i < 8; i++) {
-				rec[i].ent = 0;
-				rec[i].h1 = -1;
-				rec[i].text = 0;
+				candidates[i].candidateEntity = 0;
+				candidates[i].infoElementId = -1;
+				candidates[i].text = 0;
 			}
 			if (((0 < office) && (office < 7)) || (office == 8)) {
-				count = amt_FindOfficeSlotsByKind(office, 6, src1);
-				for (i = 0; i < count; i++) {
-					rec[i].ent = gm_LookupEntityRecordById(*(int*) (src1 + i * 0x18 + 4));
-					rec[i].text = *(unsigned char*) (src1 + i * 0x18 + 8);
+				candidateCount = amt_FindOfficeSlotsByKind(office, 6, officeSlots);
+				for (i = 0; i < candidateCount; i++) {
+					candidates[i].candidateEntity = gm_LookupEntityRecordById(*(int*) (officeSlots + i * 0x18 + 4));
+					candidates[i].text = *(unsigned char*) (officeSlots + i * 0x18 + 8);
 				}
 			}
 			else if (office == 7) {
-				count = amt_CollectOfficeGroup7(0, 6, src2);
-				for (i = 0; i < count; i++) {
-					rec[i].ent = gm_LookupEntityRecordById(*(int*) (src2 + i * 0x18 + 4));
-					rec[i].text = *(unsigned char*) (src2 + i * 0x18 + 8);
+				candidateCount = amt_CollectOfficeGroup7(0, 6, group7Slots);
+				for (i = 0; i < candidateCount; i++) {
+					candidates[i].candidateEntity = gm_LookupEntityRecordById(*(int*) (group7Slots + i * 0x18 + 4));
+					candidates[i].text = *(unsigned char*) (group7Slots + i * 0x18 + 8);
 				}
 			}
 			else {
 				return;
 			}
-			if (!count) {
+			if (!candidateCount) {
 				return;
 			}
-			for (i = 0; i < count; i++) {
-				rp = &rec[i];
-				ent = (char*) rp->ent;
-				if (!ent) {
+			for (i = 0; i < candidateCount; i++) {
+				candidate = &candidates[i];
+				candidateEntity = (char*) candidate->candidateEntity;
+				if (!candidateEntity) {
 					continue;
 				}
-				rp->text1 = ent[0xc] ? 0x6c9 : 0x6ca;
-				rp->text2 = 0;
-				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) &&
-					(*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
-					j = he_StartHandlungSearch(1, 0, 0x6f);
-					while (j) {
-						if ((j->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) &&
-							(*(int*) (ent + 4) == j->f_b0)) {
-							rp->text2 = 0x6cc;
+				candidate->text1 = candidateEntity[0xc] ? 0x6c9 : 0x6ca;
+				candidate->text2 = 0;
+				if ((*(unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 9) !=
+					 *(unsigned char*) (candidateEntity + 9)) &&
+					(*(unsigned int*) (candidateEntity + 0x1c8) & 0x800000)) {
+					action = he_StartHandlungSearch(1, 0, 0x6f);
+					while (action) {
+						if ((action->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) &&
+							(*(int*) (candidateEntity + 4) == action->f_b0)) {
+							candidate->text2 = 0x6cc;
 							break;
 						}
-						j = he_fn_Handlung();
+						action = he_fn_Handlung();
 					}
 				}
-				id = *(int*) (ent + 4);
-				rp->text3 = 0;
-				if (CountMatchingStraftatEntries(id, gm_LocalPlayerSlot) > 0) {
-					rp->text3 = 0x6cd;
+				candidateId = *(int*) (candidateEntity + 4);
+				candidate->text3 = 0;
+				if (CountMatchingStraftatEntries(candidateId, gm_LocalPlayerSlot) > 0) {
+					candidate->text3 = 0x6cd;
 				}
 				else {
-					j = he_StartHandlungSearch(1, 0, 0x18);
-					while (j) {
-						if ((j->house == gm_LocalPlayerSlot) && (*(int*) (ent + 4) == j->f_c4.s32)) {
-							rp->text3 = 0x6ce;
+					action = he_StartHandlungSearch(1, 0, 0x18);
+					while (action) {
+						if ((action->house == gm_LocalPlayerSlot) &&
+							(*(int*) (candidateEntity + 4) == action->f_c4.s32)) {
+							candidate->text3 = 0x6ce;
 							break;
 						}
-						j = he_fn_Handlung();
+						action = he_fn_Handlung();
 					}
 				}
-				rp->text4 = 0;
-				j = he_StartHandlungSearch(1, 0, 0x45);
-				while (j) {
-					if ((j->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) &&
-						(*(int*) (ent + 4) == j->f_b0)) {
-						rp->text4 = 0x6cb;
+				candidate->text4 = 0;
+				action = he_StartHandlungSearch(1, 0, 0x45);
+				while (action) {
+					if ((action->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) &&
+						(*(int*) (candidateEntity + 4) == action->f_b0)) {
+						candidate->text4 = 0x6cb;
 						goto check4;
 					}
-					j = he_fn_Handlung();
+					action = he_fn_Handlung();
 				}
 			check4:
-				if (!rp->text4) {
-					f = gm_GetEntityHealth(ent);
-					if (f < flt_100_0) {
-						rp->text4 = 0x6d2;
+				if (!candidate->text4) {
+					health = gm_GetEntityHealth(candidateEntity);
+					if (health < flt_100_0) {
+						candidate->text4 = 0x6d2;
 					}
-					else if (f < flt_350_0) {
-						rp->text4 = 0x6d1;
+					else if (health < flt_350_0) {
+						candidate->text4 = 0x6d1;
 					}
-					else if (f < flt_650_0) {
-						rp->text4 = 0x6d0;
+					else if (health < flt_650_0) {
+						candidate->text4 = 0x6d0;
 					}
 					else {
-						rp->text4 = 0x6cf;
+						candidate->text4 = 0x6cf;
 					}
 				}
 			}
 			if (office && (office != 7)) {
-				p = (char*) sel2;
-				if (!p) {
-					p = (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
+				gridFocus = (char*) selectedEntity;
+				if (!gridFocus) {
+					gridFocus = (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
 				}
-				d2_DrawOfficeCandidateGrid(d2_CurrentWindowId, office, 0, count, (int) rec, (short*) p);
+				d2_DrawOfficeCandidateGrid(
+					d2_CurrentWindowId,
+					office,
+					0,
+					candidateCount,
+					(int) candidates,
+					(short*) gridFocus
+				);
 			}
 			else {
-				p = (char*) sel2;
-				if (!p) {
-					p = (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
+				gridFocus = (char*) selectedEntity;
+				if (!gridFocus) {
+					gridFocus = (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
 				}
-				d2_DrawPersonCardGrid(d2_CurrentWindowId, office, 0, count, (int) rec, (int) p);
+				d2_DrawPersonCardGrid(d2_CurrentWindowId, office, 0, candidateCount, (int) candidates, (int) gridFocus);
 			}
-			for (i = 0; i < count; i++) {
-				d2_SetElementEnabled(rec[i].h1, 1);
-				if (rec[i].h2 != -1) {
-					d2_SetElementEnabled(rec[i].h2, 1);
+			for (i = 0; i < candidateCount; i++) {
+				d2_SetElementEnabled(candidates[i].infoElementId, 1);
+				if (candidates[i].selectionElementId != -1) {
+					d2_SetElementEnabled(candidates[i].selectionElementId, 1);
 				}
 			}
-			again = 0;
+			refreshGrid = 0;
 		}
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}
 		else {
 			if (io_MiddleButtonHeld) {
-				if (!sel) {
-					sel2 = 0;
-					for (i = 0; i < count; i++) {
-						if (rec[i].h2 == d2_CurrentElementId) {
+				if (!hasSelection) {
+					selectedEntity = 0;
+					for (i = 0; i < candidateCount; i++) {
+						if (candidates[i].selectionElementId == d2_CurrentElementId) {
 							goto found2;
 						}
 					}
 					goto loopend;
 				found2:
-					if ((i > -1) && (i < count)) {
-						ent = (char*) rec[i].ent;
-						if (ent) {
-							sel2 = 0;
-							again = 1;
-							if (*(unsigned short*) ent != 0xffff) {
-								sel2 = (short*) ent;
-								sel = 1;
+					if ((i > -1) && (i < candidateCount)) {
+						candidateEntity = (char*) candidates[i].candidateEntity;
+						if (candidateEntity) {
+							selectedEntity = 0;
+							refreshGrid = 1;
+							if (*(unsigned short*) candidateEntity != 0xffff) {
+								selectedEntity = (short*) candidateEntity;
+								hasSelection = 1;
 							}
 						}
 					}
 					goto loopend;
 				}
 			}
-			else if (sel) {
-				sel = 0;
-				sel2 = 0;
-				again = 1;
+			else if (hasSelection) {
+				hasSelection = 0;
+				selectedEntity = 0;
+				refreshGrid = 1;
 				goto loopend;
 			}
 			if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
-				for (i = 0; i < count; i++) {
-					if (rec[i].h1 == d2_CurrentElementId) {
+				for (i = 0; i < candidateCount; i++) {
+					if (candidates[i].infoElementId == d2_CurrentElementId) {
 						goto found1;
 					}
 				}
 				goto setagain1;
 			found1:
-				if ((i > -1) && (i < count)) {
-					ent = (char*) rec[i].ent;
-					if (!ent || (*(unsigned short*) ent == 0xffff)) {
-						sel2 = 0;
-						sel = 0;
+				if ((i > -1) && (i < candidateCount)) {
+					candidateEntity = (char*) candidates[i].candidateEntity;
+					if (!candidateEntity || (*(unsigned short*) candidateEntity == 0xffff)) {
+						selectedEntity = 0;
+						hasSelection = 0;
 					}
-					d2_SetFormVisibility(dlg, 0);
-					d2_ShowAmtInfo(rec[i].text, (int) ent);
-					d2_SetFormVisibility(dlg, 1);
+					d2_SetFormVisibility(formId, 0);
+					d2_ShowAmtInfo(candidates[i].text, (int) candidateEntity);
+					d2_SetFormVisibility(formId, 1);
 				}
 			setagain1:
-				again = 1;
+				refreshGrid = 1;
 			}
 		}
 	loopend:
 		if (!main_RunFrameLoop((int) d2_RunAmtCandidatesDialog, 0x657c7)) {
-			d2_DestroyForm(dlg);
+			d2_DestroyForm(formId);
 			return;
 		}
 	}

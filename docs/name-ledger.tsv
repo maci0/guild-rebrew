@@ -7301,3 +7301,20 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLDTL.0x006acfdc	s_6acfdc	str_menu_loadgame_new	inferred	high	GOLD.0x0062d82c,GOLDDE.0x00656ae4	d2_ShowNetworkLoadGame passes the 18-byte form path to d2_LoadForm. Gold had the save format here.
 2026-12-16	GOLDTL.0x006acff0	s_6acff0	str_gamedata_network	inferred	high	GOLD.0x0062d840,GOLDDE.0x00656af8	d2_ShowNetworkLoadGame passes the 17-byte network directory to d2_PopulateSaveSlotList.
 2026-12-16	GOLDTL.0x006a3a54	s_6a3a54	str_Gamedata_network_s_SAV	inferred	high	GOLD.0x00624b7c,GOLDDE.0x0064de1c	d2_ShowNetworkLoadGame formats the selected name with this 24-byte save path. Gold had the form path here.
+2026-12-16	GOLDTL.0x005cd810	D2_AMT_CANDIDATE_REC.h1	D2_AMT_CANDIDATE_REC.infoElementId	inferred	high	GOLDDE.0x005af2a0	Left clicks match this element before d2_ShowAmtInfo.
+2026-12-16	GOLDTL.0x005cd810	D2_AMT_CANDIDATE_REC.h2	D2_AMT_CANDIDATE_REC.selectionElementId	inferred	high	GOLDDE.0x005af2a0	Middle clicks match this element before selecting a candidate.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.src1	d2_RunAmtCandidatesDialog.officeSlots	inferred	high	GOLDDE.0x005af2a0	amt_FindOfficeSlotsByKind fills six 0x18-byte entries.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.src2	d2_RunAmtCandidatesDialog.group7Slots	inferred	high	GOLDDE.0x005af2a0	amt_CollectOfficeGroup7 fills the second six-entry array.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.rec	d2_RunAmtCandidatesDialog.candidates	inferred	high	GOLDDE.0x005af2a0	Both grids consume the eight candidate rows.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.sel2	d2_RunAmtCandidatesDialog.selectedEntity	inferred	high	GOLDDE.0x005af2a0	The middle click stores the entity pointer after checking the slot index.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.sel	d2_RunAmtCandidatesDialog.hasSelection	inferred	high	GOLDDE.0x005af2a0	The middle click sets this flag. Releasing it clears the selection.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.dlg	d2_RunAmtCandidatesDialog.formId	inferred	high	GOLDDE.0x005af2a0	d2_LoadForm returns this id for d2_SetForm and d2_DestroyForm.
+2026-12-16	GOLDTL.0x005cd810	D2_AMT_CANDIDATE_REC.ent	D2_AMT_CANDIDATE_REC.candidateEntity	inferred	high	GOLDDE.0x005af2a0	gm_LookupEntityRecordById provides the entity for this row.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.ent	d2_RunAmtCandidatesDialog.candidateEntity	inferred	high	GOLDDE.0x005af2a0	gm_LookupEntityRecordById provides the entity for this row.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.p	d2_RunAmtCandidatesDialog.gridFocus	inferred	high	GOLDDE.0x005af2a0	Both grid calls use the selected entity or the local player.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.f	d2_RunAmtCandidatesDialog.health	inferred	high	GOLDDE.0x005af2a0	gm_GetEntityHealth provides the value compared with three thresholds.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.count	d2_RunAmtCandidatesDialog.candidateCount	inferred	high	GOLDDE.0x005af2a0	Both office queries return the grid row count.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.again	d2_RunAmtCandidatesDialog.refreshGrid	inferred	high	GOLDDE.0x005af2a0	This flag gates the grid rebuild after selection changes.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.id	d2_RunAmtCandidatesDialog.candidateId	inferred	high	GOLDDE.0x005af2a0	The entity id at offset four feeds CountMatchingStraftatEntries.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.j	d2_RunAmtCandidatesDialog.action	inferred	high	GOLDDE.0x005af2a0	he_StartHandlungSearch and he_fn_Handlung return the action record.
+2026-12-16	GOLDTL.0x005cd810	d2_RunAmtCandidatesDialog.rp	d2_RunAmtCandidatesDialog.candidate	inferred	high	GOLDDE.0x005af2a0	The loop indexes the current row before setting its four text ids.
