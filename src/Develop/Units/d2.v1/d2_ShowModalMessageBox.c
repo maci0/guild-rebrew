@@ -34,13 +34,12 @@ void d2_CenterDialogWindows(int);
 int d2_CreateRadioGroup(int);
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int main_RunFrameLoop(void*, int);
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void d2_DestroyForm(int);
-
 
 /* Modal message box: flags pick the layout (2, 0x10, 0x20, 0x100), 8 the
  * wait value, 0x80 a progress bar, 4 closes after 0x1f4 ticks of g_6b7fac,
@@ -61,7 +60,7 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	int i;
 	int id;
 
-	start = (*(unsigned int*)&gm_GameTicks);
+	start = (*(unsigned int*) &gm_GameTicks);
 	timer = -1;
 	result = 0;
 	if (d2_ModalMsgBoxActiveLock != 0) {
@@ -70,14 +69,18 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	wait = main_LoopFlags & ~0x38;
 	if (flags & 2) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_Autosize");
-	} else if (flags & 0x10) {
+	}
+	else if (flags & 0x10) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
-	} else if (flags & 0x20) {
+	}
+	else if (flags & 0x20) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_VERY_BIG");
-	} else if (flags & 0x100) {
+	}
+	else if (flags & 0x100) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_SetForm(dlg, 1);
-	} else {
+	}
+	else {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	if (flags & 8) {
@@ -88,8 +91,8 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	d2_CenterDialogWindows(dlg);
 	d2_ModalMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
-	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
-		id = ((Screen*)d2_CurrentWindow)->ids[i];
+	for (i = 0; i < ((Screen*) d2_CurrentWindow)->count; i++) {
+		id = ((Screen*) d2_CurrentWindow)->ids[i];
 		if (((D2_CONTROL_TL*) d2_Controls)[id].kind != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(list, id);
 		}
@@ -98,7 +101,16 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	d2_SetForm(dlg, 0);
 	bar = flags & 0x80;
 	if (bar) {
-		timer = d2_AddWindowValueGauge(0x1c, ((Screen*)d2_CurrentWindow)->x10 - 0x18, ((Screen*)d2_CurrentWindow)->xc - 0x40, 0, 0x1f4, 0x83, 0x42, d2_CurrentWindowId);
+		timer = d2_AddWindowValueGauge(
+			0x1c,
+			((Screen*) d2_CurrentWindow)->x10 - 0x18,
+			((Screen*) d2_CurrentWindow)->xc - 0x40,
+			0,
+			0x1f4,
+			0x83,
+			0x42,
+			d2_CurrentWindowId
+		);
 	}
 	while (main_RunFrameLoop((void*) d2_ShowModalMessageBox, wait) != 0) {
 		d2_UpdateRadioGroup(list);
@@ -106,9 +118,10 @@ int d2_ShowModalMessageBox(char* text, int flags)
 			d2_BringFormToFront(dlg);
 		}
 		if (d2_DialogButtonAction == 2 && d2_HoveredWindow == screen) {
-			result = ((int*)d2_RadioGroupItems)[list * 35] + 1;
+			result = ((int*) d2_RadioGroupItems)[list * 35] + 1;
 			d2_DialogCloseRequested = 1;
-		} else if ((d2_DialogButtonAction == 1 && d2_HoveredWindow == screen) || io_LastKeyScancode == 1) {
+		}
+		else if ((d2_DialogButtonAction == 1 && d2_HoveredWindow == screen) || io_LastKeyScancode == 1) {
 			result = 0;
 			d2_DialogCloseRequested = 1;
 		}
@@ -116,9 +129,9 @@ int d2_ShowModalMessageBox(char* text, int flags)
 			d2_DialogCloseRequested = 1;
 		}
 		if (bar && timer != -1) {
-			d2_SetElementValue(timer, 0, 0x1f4, (int) ((*(unsigned int*)&gm_GameTicks) - start));
+			d2_SetElementValue(timer, 0, 0x1f4, (int) ((*(unsigned int*) &gm_GameTicks) - start));
 		}
-		if ((flags & 4) && (*(unsigned int*)&gm_GameTicks) > start + 0x1f4) {
+		if ((flags & 4) && (*(unsigned int*) &gm_GameTicks) > start + 0x1f4) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

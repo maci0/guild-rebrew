@@ -12,8 +12,8 @@
 #define D2_POPUP_WINDOW_VALUE_TYPE int
 #endif
 
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_EntityStatusPopupWinIds[0x20];
 
 char d3_GetObjectScreenRect(int, int*);
@@ -21,7 +21,7 @@ void gm_FindOrCreateEntitySlot(int, int);
 int d2_CreateWindow(int, int, int, int, int);
 void d2_AddElementToWindow(int, int, int, int);
 int gm_GetScaledEntitySkill(char*, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
 typedef struct {
 	char pad[0x188];
@@ -59,7 +59,8 @@ void d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
 			d2_EntityStatusPopupWinIds[slot] = d2_CreateWindow(x0, y0, w, h, 0x10);
 			d2_AddElementToWindow(0, 0, 0x7b0, d2_CurrentWindowId);
 			d2_AddElementToWindow(w - 0x18, 0, 0x7b1, d2_CurrentWindowId);
-			*(D2_POPUP_WINDOW_VALUE_TYPE*) (D2_POPUP_WINDOW_VALUE_ADDRESS + d2_CurrentWindowId * D2_POPUP_WINDOW_STRIDE) = 0x54;
+			*(D2_POPUP_WINDOW_VALUE_TYPE*) (D2_POPUP_WINDOW_VALUE_ADDRESS +
+											d2_CurrentWindowId * D2_POPUP_WINDOW_STRIDE) = 0x54;
 			d2_DrawSegmentedBar(4, 4, gm_GetScaledEntitySkill((char*) targetEntity, 3), 0x4df);
 			scaledValue = (gm_GetEntityHealthRatio((char*) targetEntity) * 100.0);
 			rectValue = d2_AddWindowValueGauge(0, 0xe, 0x40, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);

@@ -79,7 +79,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 int d2_ShowTxt(int, int, char*, int);
 void d2_SetElementFont(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_SetElementValue(int, ...);
 void d2_SetElementEnabled(int, int);
 void d2_PositionControl(int, int, int);

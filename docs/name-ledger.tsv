@@ -9197,3 +9197,320 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x00500cb0	d2_HandleTalentLevelDialog:gm_CompareGameTime.list	gm_CompareGameTime.second_time	inferred	high	GOLD.0x004fe210,GOLDDE.0x004ec3f0	All three exact definitions compare days first, then seconds within each day, returning -1 when the first time is earlier.
 2026-12-17	GOLDTL.0x00500cb0	d2_ShowTitleAward:gm_CompareGameTime.unnamed1	gm_CompareGameTime.first_time	inferred	high	GOLD.0x004fe210,GOLDDE.0x004ec3f0	All three exact definitions compare days first, then seconds within each day, returning -1 when the first time is earlier.
 2026-12-17	GOLDTL.0x00500cb0	d2_ShowTitleAward:gm_CompareGameTime.unnamed2	gm_CompareGameTime.second_time	inferred	high	GOLD.0x004fe210,GOLDDE.0x004ec3f0	All three exact definitions compare days first, then seconds within each day, returning -1 when the first time is earlier.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	cut_PromptProzessChoice:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	cut_RunAuctionBidDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateCannonControls:d2_AddWindowValueGauge.a3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateCannonControls:d2_AddWindowValueGauge.a4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateCannonControls:d2_AddWindowValueGauge.a5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateCannonControls:d2_AddWindowValueGauge.a6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateCannonControls:d2_AddWindowValueGauge.a7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_CreateRouteWareSlot:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_InitCombatHud:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.a	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.b	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.c	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.d	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.e	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.f	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.g	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_LoadForm:d2_AddWindowValueGauge.h	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.a	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.b	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.c	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.d	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.e	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.f	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.g	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenBuildingInfoPanel:d2_AddWindowValueGauge.h	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenEntityStatusPopup:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenFriedhofFogDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.a	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.b	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.c	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.d	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.e	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.f	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.g	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenPersonInfoPanel:d2_AddWindowValueGauge.h	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.a	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.b	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.c	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.d	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.e	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.f	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.g	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTransporterInfoPanel:d2_AddWindowValueGauge.h	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_OpenTutorialProgress:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_PopulateProdSettingBars:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunAlchemistryWorkshopDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBeweiseFaelschenDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunBlutracheDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunChooseOpponentsDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCompareDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunCouncilVoteDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunEhrerbietungDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunLawTargetSelectDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMeisterpruefungDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunMessageBox:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPersonalbuchDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunPlayerRankingDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSoeldnerbuchDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpionageDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_RunSpyCabinetDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowAlchemyFormulaBook:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBlutracheDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowBuildingInfoPanel:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowCabinetSpyDialog:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowGreenMessageBox:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowLoadingScreen:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowModalMessageBox:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_ShowTechTreeEffects:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateCardGameBetGauge:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_UpdateProduktionSlotTile:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_duell_prompts:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed1	d2_AddWindowValueGauge.x	inferred	high	GOLDDE.0x0045b210	Window left plus x sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed2	d2_AddWindowValueGauge.y	inferred	high	GOLDDE.0x0045b210	Window top minus the scroll offset plus y sets the gauge origin.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed3	d2_AddWindowValueGauge.barLength	inferred	high	GOLDDE.0x0045b210	Gauge creation divides length by the segment size.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed4	d2_AddWindowValueGauge.value	inferred	high	GOLDDE.0x0045b210	The constructor receives the starting value before the limit.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed5	d2_AddWindowValueGauge.maxValue	inferred	high	GOLDDE.0x0045b210	The upper limit follows the starting value.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed6	d2_AddWindowValueGauge.resourceId	inferred	high	GOLDDE.0x0045b210	The resource index selects the first gauge image.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed7	d2_AddWindowValueGauge.flags	inferred	high	GOLDDE.0x0045b210	Flag bit zero selects the gauge orientation.
+2026-12-17	GOLDTL.0x004677e0	d2_group:d2_AddWindowValueGauge.unnamed8	d2_AddWindowValueGauge.win	inferred	high	GOLDDE.0x0045b210	The window index selects the parent and registers the child.

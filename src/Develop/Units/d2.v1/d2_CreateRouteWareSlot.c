@@ -2,17 +2,16 @@
 extern int d2_ObjektNameTable[];
 
 int gm_GetStorageSlotCapacity(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_AddWindowField(int, int, int, int, int);
 void d2_SetElementFont(int, int);
 int sprintf(char*, char*, ...);
-
 
 /* ADDRESS: GOLDTL 0x004bf000 */
 /* ADDRESS: GOLDDE 0x004acb80 */
 int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
 {
-	int tbl[3][3] = { { 0x51, 0, 0 }, { 0x30, 0x71, 0 }, { 0x11, 0x52, 0x93 } };
+	int tbl[3][3] = {{0x51, 0, 0}, {0x30, 0x71, 0}, {0x11, 0x52, 0x93}};
 	int k;
 	int r;
 	int id;
@@ -34,10 +33,10 @@ int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, i
 	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
 	sprintf(((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
 #else
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 0x22;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1dc)) = 4;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1e0)) = 0xf;
-	sprintf(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc), "%s", ((char**)d2_ObjektNameTable)[a3 * 2]);
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
+	sprintf(((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
 #endif
 	return id;
 }

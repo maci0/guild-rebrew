@@ -21,7 +21,7 @@ float gm_CalcActionCompletionTime(int, int*);
 void d2_InitWindowBounds(int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 void gm_ModifyHealth(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void gm_AddTime(void*, int, int, int);
 void cm_SendCopyEntityData(char*);
 void io_FormatTextBuffer(char*, int, int);

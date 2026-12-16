@@ -35,7 +35,7 @@ int d2_SetForm(int k, int i);
 void d2_CreateGuiWindow(int k, int a1, int a2, int a3, ...);
 void d2_SetValueGaugeLabel(int id, int value);
 void d2_SetValueGaugeStepLabels(int slot, int n, ...);
-int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 float gm_GetNormalizedWeatherStrength(int a0);
 extern int gm_GameTicks;
 extern int d2_CurrentWindowId;

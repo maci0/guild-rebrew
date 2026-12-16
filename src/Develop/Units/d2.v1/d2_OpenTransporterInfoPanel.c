@@ -1,7 +1,6 @@
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
-
 /* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x5c];
@@ -38,7 +37,7 @@ void d2_SetForm(int h, int mode);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int x, int y, int kind, int owner);
 int d2_CreateWindowTextButton(int x, int y, int z);
-int d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
@@ -70,7 +69,7 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 			d2_SetForm(d2_InfoPanelFormId, 1);
 			io_AppendText(str_Z_2N1_A_s, *parent, *e * 2 + 0x9a8);
 			d2_SetForm(d2_InfoPanelFormId, 0);
-			x = ((((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) - 1;
+			x = ((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) - 1;
 			id = d2_AddElementToWindow(x, 0x30, *e + 0xdf, d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[id].value_05c = 1;
 			if (*parent == gm_LocalPlayerSlot) {

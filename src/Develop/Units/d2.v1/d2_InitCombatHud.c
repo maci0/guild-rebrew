@@ -1,7 +1,7 @@
 extern int d2_CombatTurnTimerGaugeId;
 extern char d2_CurrentWindowId[];
 extern char g_14a9a14[];
-extern char *d2_Controls;
+extern char* d2_Controls;
 extern char str_dollar_C[];
 /* Build the two dialog windows for the current city record and initialize
  * their screen offsets. */
@@ -11,8 +11,16 @@ void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int d2_AddWindowTextButton(int, int, int, unsigned int, unsigned int);
 void d2_CenterElement(int);
-int d2_AddWindowValueGauge(int, int, int, int, unsigned int, int, int,
-                        unsigned int);
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	unsigned int maxValue,
+	int resourceId,
+	int flags,
+	unsigned int win
+);
 int io_AppendText(char*, ...);
 void d2_ClearCombatHudSlots(void);
 void d2_InitCombatUnitCards(void);
@@ -62,25 +70,29 @@ void d2_InitCombatHud(void)
 	*(unsigned int*) ((int) &d2_CurrentWindowId + HUD_DIALOG_SLOT_OFF) = dialog;
 	d2_CenterForm(dialog, 3);
 	d2_SetForm(dialog, 0);
-	*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) = d2_AddWindowTextButton(0x10, 0xc, 0xbf,
-	                                         *(unsigned int*) &g_14a9a14,
-	                                         *(unsigned int*) &d2_CurrentWindowId);
+	*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) =
+		d2_AddWindowTextButton(0x10, 0xc, 0xbf, *(unsigned int*) &g_14a9a14, *(unsigned int*) &d2_CurrentWindowId);
 	*(unsigned int*) (*(unsigned int*) (int) &d2_Controls +
-	                  *(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) * HUD_CTRL_STRIDE +
-	                  HUD_CTRL_FLAG_A) = 1;
+					  *(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4) * HUD_CTRL_STRIDE + HUD_CTRL_FLAG_A) =
+		1;
 	d2_CenterElement(*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + 0x4));
 	*(unsigned int*) &d2_CombatTurnTimerGaugeId = d2_AddWindowValueGauge(
-	    (HUD_WIN_WIDTH(*(unsigned int*) ((int) &d2_CurrentWindowId + 0x48)) - 0x190) / 2, 0x37, 0x190, 0,
-	    *(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + HUD_GAUGE_MAX_OFF), 0x83, 0x42,
-	    *(unsigned int*) &d2_CurrentWindowId);
+		(HUD_WIN_WIDTH(*(unsigned int*) ((int) &d2_CurrentWindowId + 0x48)) - 0x190) / 2,
+		0x37,
+		0x190,
+		0,
+		*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + HUD_GAUGE_MAX_OFF),
+		0x83,
+		0x42,
+		*(unsigned int*) &d2_CurrentWindowId
+	);
 	*(HUD_CTRL_GAUGE_TYPE*) (*(unsigned int*) (int) &d2_Controls +
-	                         *(unsigned int*) &d2_CombatTurnTimerGaugeId * HUD_CTRL_STRIDE +
-	                         HUD_CTRL_GAUGE_OFF) = 0x54;
+							 *(unsigned int*) &d2_CombatTurnTimerGaugeId * HUD_CTRL_STRIDE + HUD_CTRL_GAUGE_OFF) = 0x54;
 	*(unsigned int*) (*(unsigned int*) (int) &d2_Controls +
-	                  *(int*) (*(unsigned int*) &d2_CurrentWindowId * HUD_WIN_STRIDE +
-	                           ((int) &d2_Controls + HUD_WIN_CHILD_OFF)) *
-	                      HUD_CTRL_STRIDE +
-	                  HUD_CTRL_FLAG_B) = 1;
+					  *(int*) (*(unsigned int*) &d2_CurrentWindowId * HUD_WIN_STRIDE +
+							   ((int) &d2_Controls + HUD_WIN_CHILD_OFF)) *
+						  HUD_CTRL_STRIDE +
+					  HUD_CTRL_FLAG_B) = 1;
 	d2_SetForm(*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + HUD_SUBFORM_OFF), 0);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	d2_ClearCombatHudSlots();

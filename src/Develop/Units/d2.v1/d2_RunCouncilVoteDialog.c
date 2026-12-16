@@ -10,10 +10,9 @@ void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
-
 
 #if defined(REBREW_GOLD)
 #define VOTE_WIN_WIDTH() (*(short*) (d2_CurrentWindow + 8))
@@ -48,11 +47,13 @@ int d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out
 	while (main_RunFrameLoop(d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			res = 0;
 			d2_DialogCloseRequested = 1;
-			if (d2_CurrentElementId != b0)
+			if (d2_CurrentElementId != b0) {
 				res = (d2_CurrentElementId != b2) + 1;
+			}
 		}
 	}
 	d2_DestroyForm(h);

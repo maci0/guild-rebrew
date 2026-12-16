@@ -10,7 +10,7 @@ typedef struct {
 	int w;
 	int h;
 	char pad14[0x14];
-	int *ids;
+	int* ids;
 	int count;
 } Screen;
 typedef struct {
@@ -30,13 +30,13 @@ extern List8c_102cbc8 d2_RadioGroupItems[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int d2_LoadForm(int, int, char *);
+int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_CenterDialogWindows(int);
 int d2_CreateRadioGroup(int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int main_RunFrameLoop(void *, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
+int main_RunFrameLoop(void*, int);
 void d2_UpdateRadioGroup(int);
 void d2_DestroyForm(int);
 
@@ -50,11 +50,15 @@ int d2_UpdateProgressBar(int h, int total, int reset)
 
 	pct = 100;
 	if (reset != 0) {
-		d2_ProgressBarStartTick = (*(unsigned int*)&gm_GameTicks);
+		d2_ProgressBarStartTick = (*(unsigned int*) &gm_GameTicks);
 		d2_ProgressBarTotalDuration = total;
 		d2_SetElementEnabled(h, 0);
-	} else {
-		v = ((1.0f - (float) ((*(unsigned int*)&gm_GameTicks) - d2_ProgressBarStartTick) / d2_ProgressBarTotalDuration) * 100.0f);
+	}
+	else {
+		v =
+			((1.0f -
+			  (float) ((*(unsigned int*) &gm_GameTicks) - d2_ProgressBarStartTick) / d2_ProgressBarTotalDuration) *
+			 100.0f);
 		pct = MAX(v, 0);
 	}
 	d2_SetElementValue(h, 0, 100, pct);
@@ -63,7 +67,7 @@ int d2_UpdateProgressBar(int h, int total, int reset)
 
 /* ADDRESS: GOLDTL 0x004e6eb0 */
 /* ADDRESS: GOLDDE 0x004d3650 */
-int d2_ShowMessageBox(char *text, unsigned int flags)
+int d2_ShowMessageBox(char* text, unsigned int flags)
 {
 	int mode;
 	int result;
@@ -76,7 +80,7 @@ int d2_ShowMessageBox(char *text, unsigned int flags)
 	int i;
 	int k;
 
-	start = (*(unsigned int*)&gm_GameTicks);
+	start = (*(unsigned int*) &gm_GameTicks);
 	id = -1;
 	result = 0;
 	if (d2_MessageBoxActiveLock != 0) {
@@ -85,14 +89,18 @@ int d2_ShowMessageBox(char *text, unsigned int flags)
 	mode = main_LoopFlags & ~0x38;
 	if (flags & 2) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_Autosize");
-	} else if (flags & 0x10) {
+	}
+	else if (flags & 0x10) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
-	} else if (flags & 0x20) {
+	}
+	else if (flags & 0x20) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_VERY_BIG");
-	} else if (flags & 0x100) {
+	}
+	else if (flags & 0x100) {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_SetForm(h, 1);
-	} else {
+	}
+	else {
 		h = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	if (flags & 8) {
@@ -103,12 +111,12 @@ int d2_ShowMessageBox(char *text, unsigned int flags)
 	d2_CenterDialogWindows(h);
 	d2_MessageBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
-	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
-		k = ((Screen*)d2_CurrentWindow)->ids[i];
+	for (i = 0; i < ((Screen*) d2_CurrentWindow)->count; i++) {
+		k = ((Screen*) d2_CurrentWindow)->ids[i];
 #if defined(REBREW_GOLD)
-		if (((Obj2f4*)d2_Controls)[k].kind != 0x40) {
+		if (((Obj2f4*) d2_Controls)[k].kind != 0x40) {
 #else
-		if (((D2_CONTROL_TL*)d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
+		if (((D2_CONTROL_TL*) d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
 #endif
 			d2_AddToRadioGroup(list, k);
 		}
@@ -117,7 +125,16 @@ int d2_ShowMessageBox(char *text, unsigned int flags)
 	d2_SetForm(h, 0);
 	f80 = flags & 0x80;
 	if (f80) {
-		id = d2_AddWindowValueGauge(0x1c, ((Screen*)d2_CurrentWindow)->h - 0x18, ((Screen*)d2_CurrentWindow)->w - 0x40, 0, 500, 0x83, 0x42, d2_CurrentWindowId);
+		id = d2_AddWindowValueGauge(
+			0x1c,
+			((Screen*) d2_CurrentWindow)->h - 0x18,
+			((Screen*) d2_CurrentWindow)->w - 0x40,
+			0,
+			500,
+			0x83,
+			0x42,
+			d2_CurrentWindowId
+		);
 	}
 	while (main_RunFrameLoop(d2_ShowMessageBox, mode) != 0) {
 		d2_UpdateRadioGroup(list);
@@ -127,7 +144,8 @@ int d2_ShowMessageBox(char *text, unsigned int flags)
 		if (d2_DialogButtonAction == 2 && d2_HoveredWindow == me) {
 			result = d2_RadioGroupItems[list].n + 1;
 			d2_DialogCloseRequested = 1;
-		} else if ((d2_DialogButtonAction == 1 && d2_HoveredWindow == me) || io_LastKeyScancode == 1) {
+		}
+		else if ((d2_DialogButtonAction == 1 && d2_HoveredWindow == me) || io_LastKeyScancode == 1) {
 			result = 0;
 			d2_DialogCloseRequested = 1;
 		}
@@ -135,9 +153,9 @@ int d2_ShowMessageBox(char *text, unsigned int flags)
 			d2_DialogCloseRequested = 1;
 		}
 		if (f80 && id != -1) {
-			d2_SetElementValue(id, 0, 500, (int) ((*(unsigned int*)&gm_GameTicks) - start));
+			d2_SetElementValue(id, 0, 500, (int) ((*(unsigned int*) &gm_GameTicks) - start));
 		}
-		if ((flags & 4) && (*(unsigned int*)&gm_GameTicks) > start + 500) {
+		if ((flags & 4) && (*(unsigned int*) &gm_GameTicks) > start + 500) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

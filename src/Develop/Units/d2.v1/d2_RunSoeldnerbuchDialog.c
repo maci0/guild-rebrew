@@ -151,7 +151,7 @@ void cm_SendCopyEntityData(void*);
 void d2_DestroyElement(int);
 int gm_CollectBuildingObjectSlots(unsigned char*, int*);
 int d2_AddElementToWindow(int, int, int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_SetLabelText(int, char*);
 int d2_EqualizeWindowButtonWidths(int, int, char*, int);
 int he_StartHandlungSearch(int, int, int, int, int);

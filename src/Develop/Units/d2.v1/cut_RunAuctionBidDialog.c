@@ -13,7 +13,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int main_RunFrameLoop(void*, int);
 char* d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(char*, unsigned char);
@@ -46,25 +46,30 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 
 	*(int*) (a + 0x98) = 0;
 	for (i = 0; i < b[0x12]; i++) {
-		if (b[9 + i] == *(int*) (a + 0x10))
+		if (b[9 + i] == *(int*) (a + 0x10)) {
 			break;
+		}
 	}
-	if (i >= b[0x12])
+	if (i >= b[0x12]) {
 		return;
-	if (b[i] == -1)
+	}
+	if (b[i] == -1) {
 		return;
+	}
 	*(int*) (a + 0x94) = b[8];
 	gm_StartFilteredEntitySearch(1, 1, b[0x11]);
 	val = b[8];
 	o = gm_LookupEntityRecordById(*(int*) (a + 0x10));
-	if (o == 0)
+	if (o == 0) {
 		return;
+	}
 	cap = gm_AccumulateTyped2(o);
 	d2_ClampAmountToRange(val, cap, 0x20, &max);
 	lo = gm_AmountToUnits(val, gm_ActiveTownIndex);
 	hi = gm_AmountToUnits(max, gm_ActiveTownIndex);
-	if (cap < val)
+	if (cap < val) {
 		return;
+	}
 	dlg = d2_LoadForm(0, 0, "cutscenes\\pacht");
 	d2_CenterForm(dlg, 3);
 	d2_DialogButtonAction = -1;
@@ -79,7 +84,8 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 	while (main_RunFrameLoop(cut_RunAuctionBidDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(bar, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
-		} else {
+		}
+		else {
 			x = d2_DialogButtonAction;
 			if (x != -1) {
 				d2_DialogCloseRequested = 1;

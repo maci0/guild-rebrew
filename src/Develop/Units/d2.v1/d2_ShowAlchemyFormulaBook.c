@@ -44,7 +44,7 @@ void d2_AddToRadioGroup(int, int);
 void d2_ClearRadioGroup(int);
 void d2_UpdateRadioGroup(int);
 int d2_AddElementToWindow(int, int, int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_SetElementEnabled(int, int);
 void d2_SetElementFont(int, int);
 void io_FormatTextBuffer(char*, char*, ...);

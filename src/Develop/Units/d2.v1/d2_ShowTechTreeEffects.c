@@ -15,7 +15,7 @@ int d2_GetWindowListItem(int, int, int);
 int gm_GetBuildingTechEffect(unsigned char*, int, int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_SetControlText(int, char*);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void io_FormatTextBuffer(char*, char*, ...);
 int d2_ShowModalMessageBox(void*, int);
 int main_RunFrameLoop(void*, int);

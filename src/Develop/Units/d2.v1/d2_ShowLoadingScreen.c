@@ -37,7 +37,7 @@ int d2_LoadForm(int, int, char*);
 void d2_PositionControl(int, int, int);
 void d2_PositionWindow(int, int);
 void d2_SetForm(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_RenderAndPresentFrame(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #ifdef REBREW_GOLD

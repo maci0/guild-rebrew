@@ -33,7 +33,7 @@ int txt_FindEntryIndex(const char*);
 int d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
 int d2_AttachWindowInputIcon(int, int, int, int, unsigned char, int);
 int d2_AddWindowSlider(int, int, unsigned char, int, int, int, unsigned char, int);
-int d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_MoveElement(short, short, int);
 void d2_PositionControl(int x, int y, int slot);
 

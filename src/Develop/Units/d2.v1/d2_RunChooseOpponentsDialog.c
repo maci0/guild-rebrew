@@ -19,7 +19,7 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int sprintf(char*, const char*, ...);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void d2_SetValueGaugeFlags(int, int);
 void d2_SetValueGaugeLabel(int, char*);

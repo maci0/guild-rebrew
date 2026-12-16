@@ -103,7 +103,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_SetElementEnabled(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005b07a0 */

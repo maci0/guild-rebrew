@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdio.h>
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -48,7 +49,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_ShowCenteredText(char*, int, int, int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -83,7 +84,8 @@ void d2_RunCompareDialog(void)
 	d2_DispatchTutorialInput(10, 0, 0, 0);
 	if (count <= 6) {
 		dlg = d2_LoadForm(0, 0, s_6acc18);
-	} else {
+	}
+	else {
 		dlg = d2_LoadForm(0, 0, s_6acc08);
 	}
 	d2_SetOverlayAnimation(0, 0);
@@ -93,16 +95,28 @@ void d2_RunCompareDialog(void)
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < count; i++) {
 		fl = (list[i].f1c * 100.0f);
-		h = d2_AddElementToWindow(0x28, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
-			((House*)gm_EntitySlotTable)[list[i].id].f54, d2_CurrentWindowId);
-		((Slot*)d2_Controls)[h].shown = 1;
-		((Slot*)d2_Controls)[h].style = 3;
-		((Slot*)d2_Controls)[h].house = &((House*)gm_EntitySlotTable)[list[i].id];
+		h = d2_AddElementToWindow(
+			0x28,
+			(count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
+			((House*) gm_EntitySlotTable)[list[i].id].f54,
+			d2_CurrentWindowId
+		);
+		((Slot*) d2_Controls)[h].shown = 1;
+		((Slot*) d2_Controls)[h].style = 3;
+		((Slot*) d2_Controls)[h].house = &((House*) gm_EntitySlotTable)[list[i].id];
 		sprintf(text, s_6a9680, list[i].id);
 		d2_ShowCenteredText(text, 0x36, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 0x22, 0x12c, 0x56);
-		v = MIN(MAX(((House*)gm_EntitySlotTable)[list[i].id].f54 - 0x59a, 0), 7);
-		h = d2_AddWindowValueGauge(0x5a, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 7, 0x12c, 0, 0x64,
-			cols[v], 0x42, d2_CurrentWindowId);
+		v = MIN(MAX(((House*) gm_EntitySlotTable)[list[i].id].f54 - 0x59a, 0), 7);
+		h = d2_AddWindowValueGauge(
+			0x5a,
+			(count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 7,
+			0x12c,
+			0,
+			0x64,
+			cols[v],
+			0x42,
+			d2_CurrentWindowId
+		);
 		d2_SetElementValue(h, 0, 0x64, fl);
 		sprintf(text, s_67d444, list[i].f20);
 		d2_ShowCenteredText(text, 0x1f4, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2), 0xc8, 0x55);

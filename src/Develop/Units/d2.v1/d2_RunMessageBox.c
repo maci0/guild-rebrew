@@ -29,7 +29,7 @@ void d2_CenterDialogWindows(int);
 int d2_CreateRadioGroup(int);
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int main_RunFrameLoop(void*, int);
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
@@ -62,11 +62,14 @@ int d2_RunMessageBox(int parent, int flags)
 	style = main_LoopFlags & ~0x38;
 	if (flags & 2) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_Autosize");
-	} else if (flags & 0x10) {
+	}
+	else if (flags & 0x10) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
-	} else if (flags & 0x20) {
+	}
+	else if (flags & 0x20) {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox_VERY_BIG");
-	} else {
+	}
+	else {
 		dlg = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	if (flags & 8) {
@@ -85,7 +88,16 @@ int d2_RunMessageBox(int parent, int flags)
 	d2_SelectRadioGroup(list, 0);
 	d2_SetForm(dlg, 0);
 	if (flags & 0x80) {
-		h = d2_AddWindowValueGauge(0x1c, d2_CurrentWindow->x10 - 0x20, d2_CurrentWindow->xc - 0x40, 0, 0x1f4, 0x83, 0x42, d2_CurrentWindowId);
+		h = d2_AddWindowValueGauge(
+			0x1c,
+			d2_CurrentWindow->x10 - 0x20,
+			d2_CurrentWindow->xc - 0x40,
+			0,
+			0x1f4,
+			0x83,
+			0x42,
+			d2_CurrentWindowId
+		);
 	}
 	while (main_RunFrameLoop((void*) d2_RunMessageBox, style) != 0) {
 		d2_UpdateRadioGroup(list);
@@ -97,7 +109,8 @@ int d2_RunMessageBox(int parent, int flags)
 				d2_DialogCloseRequested = 1;
 				n = 0;
 			}
-		} else {
+		}
+		else {
 			d2_DialogCloseRequested = 1;
 			n = 1;
 		}

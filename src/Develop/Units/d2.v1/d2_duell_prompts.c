@@ -12,7 +12,7 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 extern int cut_DuelTurnCounter;
@@ -47,12 +47,14 @@ void d2_PromptDuellAcceptDialog(char* state)
 	w = d2_AddWindowValueGauge((DUELL_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, cut_TurnDurationTicks * 75, 1);
 	while (main_RunFrameLoop(d2_PromptDuellAcceptDialog, cut_EventLoopFlags) != 0) {
-		if (d2_UpdateProgressBar(w, 0, 0) == 0)
+		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
+		}
 		if (d2_DialogButtonAction == DUELL_ACCEPT_ACTION) {
 			state[0x94] = 1;
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction == 1) {
+		}
+		else if (d2_DialogButtonAction == 1) {
 			state[0x94] = 0;
 			d2_DialogCloseRequested = 1;
 		}
@@ -76,14 +78,21 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 
 	x = gm_LookupEntityRecordById(event[13]);
 	y = gm_LookupEntityRecordById(event[14]);
-	if (((ENTITY_SLOT*) x)->entity_id.s32 == ((int*)cut_ActivePlayerEntity)[1])
+	if (((ENTITY_SLOT*) x)->entity_id.s32 == ((int*) cut_ActivePlayerEntity)[1]) {
 		who = y;
-	else
+	}
+	else {
 		who = x;
+	}
 	h = d2_LoadForm(0, 0, str_cutscenes_duell);
 	d2_CenterForm(h, 3);
 	d2_SetForm(h, 0);
-	t = io_AppendText((char*) (0x10e6), cut_DuelTurnCounter, *(unsigned short*) ((int*)cut_ActivePlayerEntity), who->entity_index.u16);
+	t = io_AppendText(
+		(char*) (0x10e6),
+		cut_DuelTurnCounter,
+		*(unsigned short*) ((int*) cut_ActivePlayerEntity),
+		who->entity_index.u16
+	);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	b1 = d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
@@ -94,16 +103,20 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	while (main_RunFrameLoop(d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {
 		d2_UpdateFloatingStatTexts();
 		if (d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == b0)
+			if (d2_CurrentElementId == b0) {
 				state[0x94] = 2;
-			else if (d2_CurrentElementId == b1)
+			}
+			else if (d2_CurrentElementId == b1) {
 				state[0x94] = 3;
-			else if (d2_CurrentElementId == b2)
+			}
+			else if (d2_CurrentElementId == b2) {
 				state[0x94] = 4;
+			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_UpdateProgressBar(w, 0, 0) == 0)
+		if (d2_UpdateProgressBar(w, 0, 0) == 0) {
 			d2_DialogCloseRequested = 1;
+		}
 	}
 	d2_DestroyForm(h);
 }
@@ -115,7 +128,8 @@ void d2_RunDuellPromptDialog(void)
 {
 	if (cut_DuelTurnCounter == 0) {
 		d2_PromptDuellAcceptDialog();
-	} else {
+	}
+	else {
 		d2_PromptDuellChoiceDialog();
 	}
 }

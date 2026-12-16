@@ -89,7 +89,6 @@ void d2_SetLabelText(int, const char*);
 extern double dbl_128_0;
 extern double dbl_0_00392156862745098;
 int d2_AddElementToWindow(int, int, int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void d3_CloseBookPagerDialog(char*);
 void io_FormatTextBuffer(char*, char*, ...);
 int gm_CheckEntityType(int);
@@ -160,6 +159,9 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	int ret;
 	char* p;
 	Row* r;
+	/* File scope changes the German instruction order. */
+	int
+	d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
 	cnt = 0;
 	ent = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) building];

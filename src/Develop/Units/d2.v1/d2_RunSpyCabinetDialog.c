@@ -1,12 +1,15 @@
-#include <string.h>
-#include "Develop/client_types.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+
+/* Dialog dependencies */
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern int d2_WindowMetricsView[1];
 extern char str_KOMMENTARE[11];
 #ifdef REBREW_GOLD
@@ -49,14 +52,22 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_SetElementFont(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_SetValueGaugeStepLabels(int, int, ...);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int d2_GetControlValue(int);
 int d2_CheckActionBlocker(char*, int);
 void gm_ModifyHealth(int, int);
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);

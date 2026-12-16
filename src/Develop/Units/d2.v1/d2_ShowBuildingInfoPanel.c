@@ -66,7 +66,7 @@ void d2_SetForm(int h, int mode);
 void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, char* out);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int x, int y, int kind, int owner);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {

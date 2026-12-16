@@ -69,7 +69,7 @@ int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int
 #else
 void d2_SetElementFont(int, int);
 void d2_DestroyForm(int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_CenterDialogWindows(int);
 void d2_InitWindowBounds(int);
 #endif

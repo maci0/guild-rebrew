@@ -37,7 +37,7 @@ extern char d2_Windows[];
 extern int d2_ObjektNameTable[];
 extern char* g_14b52c0;
 
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_AddWindowField(int, int, int, int, int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_SetForm(int, int);

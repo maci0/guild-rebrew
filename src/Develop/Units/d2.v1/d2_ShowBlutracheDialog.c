@@ -13,40 +13,38 @@
  * (add esp,0x128; jmp 0x532ef0, 1215 bytes). Bytes 0x5e6360-0x5e664f are a
  * separate dialog callback (frame 0x458, own ret) that the inventory has not
  * split out, so the row cannot be byte-exact until the extent is repaired. */
-#include <string.h>
-
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_player.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
-
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
 
+#include <string.h>
 
 /* 0xf8-byte dialog panel record handed to cm_SendCopyEntityData. */
 typedef struct {
-	int f0;                     /* 0x00 */
-	unsigned char b4;           /* 0x04 */
+	int f0;           /* 0x00 */
+	unsigned char b4; /* 0x04 */
 	char pad5[3];
-	int f8;                     /* 0x08 */
-	int fc;                     /* 0x0c */
-	char pad10[0x18];           /* 0x10 */
-	pos14_7f4c00 pos;           /* 0x28 */
-	unsigned char b36;          /* 0x36 */
-	char pad37[0x21];           /* 0x37 */
-	int sel;                    /* 0x58 */
-	char pad5c[0x9c];           /* 0x5c */
-} Panel;                        /* SIZE 0xf8 */
+	int f8;            /* 0x08 */
+	int fc;            /* 0x0c */
+	char pad10[0x18];  /* 0x10 */
+	pos14_7f4c00 pos;  /* 0x28 */
+	unsigned char b36; /* 0x36 */
+	char pad37[0x21];  /* 0x37 */
+	int sel;           /* 0x58 */
+	char pad5c[0x9c];  /* 0x5c */
+} Panel;               /* SIZE 0xf8 */
 
 /* 0x21c-byte house record indexed by g_774970. */
 typedef struct {
-	int f0;                     /* 0x00 */
-	int f4;                     /* 0x04 */
+	int f0; /* 0x00 */
+	int f4; /* 0x04 */
 	char pad8[0x180];
-	unsigned char b188;         /* 0x188 */
+	unsigned char b188; /* 0x188 */
 	char pad189[0x93];
-} House;                        /* SIZE 0x21c */
+} House; /* SIZE 0x21c */
 
 extern char s_6ad434[];
 extern char s_6811b0[];
@@ -62,7 +60,7 @@ void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "d2_gui.h"
 void d2_CreateButtonRow(int, int, int*, int, int, int);
 int he_HasActiveAction0xa0(char*);
@@ -106,9 +104,27 @@ void d2_ShowBlutracheDialog(char* participant)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, stage);
 #ifdef REBREW_GOLD
-	timer1 = d2_AddWindowValueGauge((*(short*) (d2_CurrentWindow + 8) - 300) / 2, 10, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	timer1 = d2_AddWindowValueGauge(
+		(*(short*) (d2_CurrentWindow + 8) - 300) / 2,
+		10,
+		300,
+		0,
+		100,
+		0x75,
+		0x42,
+		d2_CurrentWindowId
+	);
 #else
-	timer1 = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 300) / 2, 10, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	timer1 = d2_AddWindowValueGauge(
+		(*(int*) (d2_CurrentWindow + 0xc) - 300) / 2,
+		10,
+		300,
+		0,
+		100,
+		0x75,
+		0x42,
+		d2_CurrentWindowId
+	);
 #endif
 	d2_SetElementValue(timer1, 0, 100, 0);
 	d2_SetForm(dlg, 2);
@@ -127,8 +143,12 @@ void d2_ShowBlutracheDialog(char* participant)
 				st.hour += *(int*) (entity + 0x70) ? 0 : 2;
 				value = gm_GetElapsedMinutes(entity + 0x44, (void*) ((int) &gm_GameTime));
 				n = gm_GetElapsedMinutes(entity + 0x44, &st);
-				d2_SetElementValue(timer1, 0, 100,
-					(int) ((((float) value / n < 1.0f) ? ((float) value / n) : 1.0f) * 100.0f));
+				d2_SetElementValue(
+					timer1,
+					0,
+					100,
+					(int) ((((float) value / n < 1.0f) ? ((float) value / n) : 1.0f) * 100.0f)
+				);
 			}
 			else {
 				st = *(GAME_TIMESTAMP*) &gm_GameTime;

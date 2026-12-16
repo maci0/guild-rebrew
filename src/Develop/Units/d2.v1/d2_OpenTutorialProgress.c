@@ -7,7 +7,7 @@ extern s_1015f4c d2_WindowMetricsView[];
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
 /* ADDRESS: GOLDDE 0x00566300 */
 void d2_OpenTutorialProgress(void)
@@ -18,8 +18,8 @@ void d2_OpenTutorialProgress(void)
 #if defined(REBREW_GOLD)
 #define TUTORIAL_WIDTH() (*(short*) (0x00f8f128 + d2_CurrentWindowId * 964))
 #else
-#define TUTORIAL_WIDTH() (((int*)d2_WindowMetricsView)[d2_CurrentWindowId * 243])
+#define TUTORIAL_WIDTH() (((int*) d2_WindowMetricsView)[d2_CurrentWindowId * 243])
 #endif
-	d2_TutorialState[27] = d2_AddWindowValueGauge(TUTORIAL_WIDTH() / 2 - 200, 5, 0x190, 0, 0x190, 0x75,
-	    0x42, d2_CurrentWindowId);
+	d2_TutorialState[27] =
+		d2_AddWindowValueGauge(TUTORIAL_WIDTH() / 2 - 200, 5, 0x190, 0, 0x190, 0x75, 0x42, d2_CurrentWindowId);
 }
