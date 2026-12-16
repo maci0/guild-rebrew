@@ -27,7 +27,7 @@ int d2_AddElementToWindow(int a, int b, int c, int d);
 void d2_SetControlText(int handle, char* name);
 void d2_SetElementEnabled(int handle, int flag);
 void d2_SyncWareProduktionSlotGrid(void* obj, int packet);
-void d2_RefreshWorkshopInventoryGrids(int dlg, int a, int b, void* obj);
+void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, void* building);
 int main_RunFrameLoop(void* fn, int key);
 void sv_ClearObjectSelection(void);
 void d2_DestroyForm(int dlg);

@@ -89,7 +89,7 @@ int gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h
 int init_SpawnBuildingCharacter(int, int, int, int, int);
 int d2_ReadBmp24Dimensions(const char* name);
 int d2_LoadBmp24Surface(char* path);
-int shp_CreateSpriteFromSurface(int a, int b, int c, int d, int h, int e, int f);
+int shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, int surface, int mode, int alpha);
 void d2_AppendShapeToBank(int o, int x);
 void m_FreeTracked(void*);
 void d2_ReleaseSurface(int h);

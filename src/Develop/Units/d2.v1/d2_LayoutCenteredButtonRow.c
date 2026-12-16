@@ -1,7 +1,8 @@
+#include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/client_types.h"
+
 #include <stdarg.h>
 #include <string.h>
-#include "Develop/client_types.h"
-#include "Develop/Units/d2.v1/d2_win.h"
 
 extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
@@ -9,8 +10,8 @@ extern char* d2_Controls;
 #endif
 
 int d2_MeasureTextWidth(char* s, int font);
-int d2_AddWindowTextButton(int a1, int a2, int a3, int a4, int i);
-void d2_SetElementWidth(int a1, int a2);
+int d2_AddWindowTextButton(int x, int y, int resource_id, int text, int window_id);
+void d2_SetElementWidth(int element, int width);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
@@ -26,7 +27,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDE 0x0051c4a0 */
-void d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, ...)
+void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelCount, ...)
 {
 #ifdef REBREW_GOLD
 	D2_WIN* winp;
@@ -60,16 +61,18 @@ void d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, .
 		span = step * labelCount;
 		if (span > winp->width) {
 			start = (span - winp->width) / 2 + step / 2;
-		} else {
+		}
+		else {
 			start = (winp->width - span) / 2 + step / 2;
 		}
-	} else {
+	}
+	else {
 		step = q;
 	}
 
 	for (i = 0; i < labelCount; i++, start += step) {
-		w = d2_AddWindowTextButton(start - maxw / 2, a1, 0xc5, (int) buf[i], windowId);
-		a2[i] = w;
+		w = d2_AddWindowTextButton(start - maxw / 2, y, 0xc5, (int) buf[i], windowId);
+		button_ids[i] = w;
 		((D2_CONTROL_TL*) (d2_Controls))[w].font = 0x54;
 		d2_SetElementWidth(w, maxw);
 	}
@@ -101,16 +104,18 @@ void d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, .
 		step = maxw + 8;
 		if (step * labelCount > winp->width) {
 			start = (step * labelCount - winp->width) / 2 + step / 2;
-		} else {
+		}
+		else {
 			start = (winp->width - step * labelCount) / 2 + step / 2;
 		}
-	} else {
+	}
+	else {
 		step = start;
 	}
 	for (i = 0; i < labelCount; i++) {
-		w = d2_AddWindowTextButton(start + step * i - maxw / 2, a1, 0xc5, (int) buf[i], windowId);
-		a2[i] = w;
-		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[w].font)) = 0x54;
+		w = d2_AddWindowTextButton(start + step * i - maxw / 2, y, 0xc5, (int) buf[i], windowId);
+		button_ids[i] = w;
+		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[w].font)) = 0x54;
 		d2_SetElementWidth(w, maxw);
 	}
 #endif

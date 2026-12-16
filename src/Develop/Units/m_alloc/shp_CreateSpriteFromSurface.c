@@ -2,11 +2,11 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int p0;
-	int x4;
+	int row_stride;
 	char p8[0xc];
 	unsigned char bpp;
 	char p15[7];
-	int x1c;
+	int source_pixels;
 } Surf;
 
 /* SIZE 0xe */
@@ -22,7 +22,7 @@ Img* shp_GrabBit24NoRS(int, int, int, int, int, int, int);
 Img* shp_GrabBit16(int, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004788b0 */
-Img* shp_CreateSpriteFromSurface(int a1, int a2, int a3, int a4, Surf* surface, int mode, char alpha)
+Img* shp_CreateSpriteFromSurface(int originX, int originY, int width, int height, Surf* surface, int mode, char alpha)
 {
 	Img* imageResult;
 	int kind;
@@ -31,15 +31,25 @@ Img* shp_CreateSpriteFromSurface(int a1, int a2, int a3, int a4, Surf* surface, 
 	if (alpha) {
 		switch (surface->bpp) {
 		case 0x18:
-			imageResult = shp_GrabBit24(a1, a2, a3, a4, surface->x1c, mode, surface->x4);
+			imageResult =
+				shp_GrabBit24(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 2;
 			break;
 		case 0x10:
-			imageResult = shp_EncodeSpriteBlock(a1, a2, a3, a4, surface->x1c, mode, surface->x4);
+			imageResult = (Img*) shp_EncodeSpriteBlock(
+				originX,
+				originY,
+				width,
+				height,
+				surface->source_pixels,
+				mode,
+				surface->row_stride
+			);
 			kind = 1;
 			break;
 		case 8:
-			imageResult = d2_GrabBit8(a1, a2, a3, a4, surface->x1c, mode, surface->x4);
+			imageResult =
+				d2_GrabBit8(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 0;
 			break;
 		default:
@@ -49,11 +59,13 @@ Img* shp_CreateSpriteFromSurface(int a1, int a2, int a3, int a4, Surf* surface, 
 	else {
 		switch (surface->bpp) {
 		case 0x18:
-			imageResult = shp_GrabBit24NoRS(a1, a2, a3, a4, surface->x1c, mode, surface->x4);
+			imageResult =
+				shp_GrabBit24NoRS(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 2;
 			break;
 		case 0x10:
-			imageResult = shp_GrabBit16(a1, a2, a3, a4, surface->x1c, mode, surface->x4);
+			imageResult =
+				shp_GrabBit16(originX, originY, width, height, surface->source_pixels, mode, surface->row_stride);
 			kind = 1;
 			break;
 		default:

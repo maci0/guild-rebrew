@@ -30,7 +30,7 @@ typedef struct {
 	int x;
 	int y;
 	char p8[0x1c];
-	int *ids;
+	int* ids;
 	int n;
 	char p30[0x3cc - 0x30];
 } Win2_469;
@@ -44,17 +44,16 @@ typedef struct {
 	int y2;
 } Rect469;
 
-
 extern Win2_469 d2_Windows[0x60];
 extern UI_FIELD d2_UiFields[0x10];
 
 /* ADDRESS: GOLDTL 0x00469c40 */
 /* ADDRESS: GOLDDE 0x0045d560 */
-void d2_PositionControl(int a1, int a2, int index)
+void d2_PositionControl(int x, int y, int index)
 {
-	D2_CONTROL_TL *e;
-	Rect469 *r;
-	Win2_469 *w;
+	D2_CONTROL_TL* e;
+	Rect469* r;
+	Win2_469* w;
 	int kind;
 	int t;
 	int i;
@@ -62,10 +61,10 @@ void d2_PositionControl(int a1, int a2, int index)
 	int xo;
 	int yo;
 
-	e = (D2_CONTROL_TL *) d2_Controls + index;
+	e = (D2_CONTROL_TL*) d2_Controls + index;
 	kind = e->kind;
-	e->x = a1;
-	e->y = a2;
+	e->x = x;
+	e->y = y;
 	e->value_07c = 8;
 	e->value_07d = 8;
 	if (kind != 0x40) {
@@ -73,20 +72,19 @@ void d2_PositionControl(int a1, int a2, int index)
 		e->clip_bottom = d2_ScreenHeight;
 		e->clip_left = 0;
 		e->clip_right = d2_ViewportWidth;
-	} else {
-		e->clip_top = a2;
-		e->clip_bottom = a2 + e->height;
-		e->clip_left = a1;
-		e->clip_right = a1 + e->width;
+	}
+	else {
+		e->clip_top = y;
+		e->clip_bottom = y + e->height;
+		e->clip_left = x;
+		e->clip_right = x + e->width;
 	}
 	if (e->parent != 0) {
 		r = e->parent;
 		t = (r->y1 > e->clip_top) ? r->y1 : e->clip_top;
 
-
 		e->clip_top = t;
 		t = (r->y2 + r->y1 < e->clip_bottom) ? r->y2 + r->y1 : e->clip_bottom;
-
 
 		e->clip_bottom = t;
 		if (t >= d2_ScreenHeight) {
@@ -95,10 +93,8 @@ void d2_PositionControl(int a1, int a2, int index)
 		e->clip_bottom = t;
 		t = (r->x1 > e->clip_left) ? r->x1 : e->clip_left;
 
-
 		e->clip_left = t;
 		t = (r->x1 + r->x2 < e->clip_right) ? r->x1 + r->x2 : e->clip_right;
-
 
 		e->clip_right = t;
 		if (t >= d2_ViewportWidth) {
@@ -108,15 +104,15 @@ void d2_PositionControl(int a1, int a2, int index)
 	}
 	switch (kind) {
 	case 4:
-		*(unsigned short *) ((char*) d2_AnimationSlots + 0xe + e->value_088 * 20) = e->x;
-		*(unsigned short *) ((char*) d2_AnimationSlots + 0x10 + e->value_088 * 20) = e->y;
+		*(unsigned short*) ((char*) d2_AnimationSlots + 0xe + e->value_088 * 20) = e->x;
+		*(unsigned short*) ((char*) d2_AnimationSlots + 0x10 + e->value_088 * 20) = e->y;
 		break;
 	case 0x40:
 		w = &d2_Windows[e->value_088];
 		xo = w->x;
 		yo = w->y;
-		w->x = a1;
-		w->y = a2;
+		w->x = x;
+		w->y = y;
 		if (e->clip_right > d2_ViewportWidth) {
 			e->clip_right = d2_ViewportWidth;
 		}
@@ -124,14 +120,14 @@ void d2_PositionControl(int a1, int a2, int index)
 			e->clip_bottom = d2_ScreenHeight;
 		}
 		for (i = 0; i < w->n; i++) {
-			D2_CONTROL_TL *c;
+			D2_CONTROL_TL* c;
 			idx = w->ids[i];
-			c = (D2_CONTROL_TL *) d2_Controls + idx;
+			c = (D2_CONTROL_TL*) d2_Controls + idx;
 			d2_PositionControl(c->x - xo + w->x, c->y - yo + w->y, idx);
 		}
 		break;
 	case 0x41:
-		d2_UiFields[e->value_088].x = a1;
+		d2_UiFields[e->value_088].x = x;
 		d2_UiFields[e->value_088].y = e->y;
 		break;
 	}

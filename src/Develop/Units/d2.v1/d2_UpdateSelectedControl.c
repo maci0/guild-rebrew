@@ -77,7 +77,7 @@ extern int io_RightButtonReleased;
 #else
 extern void d2_ClearSelectedControl(void);
 extern void d2_DestroyElement(int a);
-extern void d2_PositionControl(int a, int b, int c);
+extern void d2_PositionControl(int x, int y, int slot);
 extern int d2_CreateElement(short a, short b, int c);
 extern int d2_UpdateSelectedControlDrag(void);
 extern void d2_SetFieldTextId(int a, int b);

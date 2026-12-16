@@ -30,7 +30,7 @@ char* d2_GetResourceData(int id);
 int d2_LockSurface(char* surface);
 int d2_ClearSurface(char* surface);
 int d2_DrawShapeFrame(int x, int y, char* surface, char* shape, unsigned char frame);
-void* shp_CreateShapeFromSurface(int x, int y, int w, int h, char* surface, int a, int b);
+void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
 int d3_UnlockSurfaceHandle(void* surface);
 char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElementAt(int a, int b, int c);

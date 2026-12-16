@@ -1,14 +1,14 @@
 int sprintf(char*, char*, ...);
-int d2_BlitShape(int a1, int a2, int a3, char* a4);
+int d2_BlitShape(int x, int y, int surface, char* sprite);
 
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 #if defined(REBREW_GOLD)
-#define WITH_MODE_CHECK_INDEX(index) ((unsigned short)(unsigned char)(index))
+#define WITH_MODE_CHECK_INDEX(index) ((unsigned short) (unsigned char) (index))
 #else
 #define WITH_MODE_CHECK_INDEX(index) (index)
 #endif
 /* ADDRESS: GOLDTL 0x00479e40 */
-int shp_ShowShapeFromBankWithMode(void* a1, void* a2, int a3, char* record, int entryIndex)
+int shp_ShowShapeFromBankWithMode(void* x, void* y, int surface, char* record, int entryIndex)
 {
 	char buf[0x80];
 	char* entry;
@@ -27,13 +27,13 @@ int shp_ShowShapeFromBankWithMode(void* a1, void* a2, int a3, char* record, int 
 		entry = record + *slot;
 		saved = entry[0xd];
 		entry[0xd] = 5;
-		d2_BlitShape((int) a1, (int) a2, a3, record + *slot);
+		d2_BlitShape((int) x, (int) y, surface, record + *slot);
 	}
 #else
 	entry = record + *(int*) (record + entryIndex * 4 + 0x45);
 	saved = entry[0xd];
 	entry[0xd] = 5;
-	d2_BlitShape((int) a1, (int) a2, a3, record + *(int*) (record + entryIndex * 4 + 0x45));
+	d2_BlitShape((int) x, (int) y, surface, record + *(int*) (record + entryIndex * 4 + 0x45));
 #endif
 	entry[0xd] = saved;
 	return 1;

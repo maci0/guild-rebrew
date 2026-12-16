@@ -6,8 +6,14 @@ int d2_SetForm(int win, int layer);
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int d2_PositionControl(int x, int y, int slot);
 int d2_GetControlValue(int element);
-void d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
-                          unsigned int a5);
+void d2_UpdateProduktionSlotTile(
+	int dialog,
+	int form,
+	int* row,
+	int make_icon,
+	int flags,
+	unsigned int building_address
+);
 
 #include "Develop/client_types.h"
 typedef struct {
@@ -21,22 +27,22 @@ extern Pair d2_WareInputLanes[4];
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Pair d2_WareOutputLanes[2];
 #define ADDR_778D40 ((int) d2_WareInputLanes)
-#define ADDR_778D44 ((int) ((char *)d2_WareInputLanes + 0x04))
+#define ADDR_778D44 ((int) ((char*) d2_WareInputLanes + 0x04))
 /* d2_WareInputLanes + 8: raw 0x7210c8 lets MSVC fold k*0x14 into a scaled lea; native keeps [eax*4 + 0x7210c8]. */
-#define ADDR_778D48 ((int) ((char *)d2_WareInputLanes + 0x08))
-#define ADDR_778D4C ((int) ((char *)d2_WareInputLanes + 0x0c))
-#define ADDR_778D50 ((int) ((char *)d2_WareInputLanes + 0x10))
-#define ADDR_778D9C ((int) ((char *)d2_WareInputLanes + 0x5c))
+#define ADDR_778D48 ((int) ((char*) d2_WareInputLanes + 0x08))
+#define ADDR_778D4C ((int) ((char*) d2_WareInputLanes + 0x0c))
+#define ADDR_778D50 ((int) ((char*) d2_WareInputLanes + 0x10))
+#define ADDR_778D9C ((int) ((char*) d2_WareInputLanes + 0x5c))
 #define ADDR_778DA0 ((int) d2_StockUiSlots)
-#define ADDR_778DAC ((int) ((char *)d2_StockUiSlots + 0x0c))
-#define ADDR_778DB0 ((int) ((char *)d2_StockUiSlots + 0x10))
-#define ADDR_779120 ((int) ((char *)d2_WareOutputLanes - 0x08))
-#define ADDR_779124 ((int) ((char *)d2_WareOutputLanes - 0x04))
+#define ADDR_778DAC ((int) ((char*) d2_StockUiSlots + 0x0c))
+#define ADDR_778DB0 ((int) ((char*) d2_StockUiSlots + 0x10))
+#define ADDR_779120 ((int) ((char*) d2_WareOutputLanes - 0x08))
+#define ADDR_779124 ((int) ((char*) d2_WareOutputLanes - 0x04))
 #define ADDR_779128 ((int) d2_WareOutputLanes)
-#define ADDR_77912C ((int) ((char *)d2_WareOutputLanes + 0x04))
-#define ADDR_779130 ((int) ((char *)d2_WareOutputLanes + 0x08))
-#define ADDR_779154 ((int) ((char *)d2_WareOutputLanes + 0x2c))
-#define ADDR_779158 ((int) ((char *)d2_WareOutputLanes + 0x30))
+#define ADDR_77912C ((int) ((char*) d2_WareOutputLanes + 0x04))
+#define ADDR_779130 ((int) ((char*) d2_WareOutputLanes + 0x08))
+#define ADDR_779154 ((int) ((char*) d2_WareOutputLanes + 0x2c))
+#define ADDR_779158 ((int) ((char*) d2_WareOutputLanes + 0x30))
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x57beb0: paired operands, all English - 0x57c80 (D18) */
 #define ADDR_7796EC 0x721a6c
 #define ADDR_7796F0 0x721a70
@@ -50,10 +56,10 @@ extern Pair d2_WareOutputLanes[2];
 #endif
 /* ADDRESS: GOLDTL 0x005963f0 */
 /* ADDRESS: GOLDDE 0x0057beb0 */
-void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int a3)
+void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsigned int building_address)
 {
 	int idx;
-	int v1;
+	int window_width;
 	int i;
 	int n;
 	int k;
@@ -63,7 +69,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int
 
 	idx = d2_FormPageWindows[form + dialog * 0xaf];
 	p = (int*) d2_Windows + idx * 0xf3;
-	v1 = p[3];
+	window_width = p[3];
 
 	d2_SetForm(dialog, form);
 
@@ -91,7 +97,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int
 		}
 		v[-1] = *v;
 		if (*v >= 2) {
-			v[-3] = (v1 - *(short*) (tbl + 0x261a4 + *v * 0x54)) >> 1;
+			v[-3] = (window_width - *(short*) (tbl + 0x261a4 + *v * 0x54)) >> 1;
 			v[-2] = (*(short*) (tbl + 0x2624e) + 0x16) * i;
 		}
 		v += 5;
@@ -108,7 +114,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int
 		}
 		v[-1] = *v;
 		if (*v >= 2) {
-			v[-3] = (v1 - *(short*) (tbl + 0x261a4 + *v * 0x54)) >> 1;
+			v[-3] = (window_width - *(short*) (tbl + 0x261a4 + *v * 0x54)) >> 1;
 			v[-2] = (*(short*) (tbl + 0x2624e) + 0x16) * i + 0xb6;
 		}
 		v += 5;
@@ -127,7 +133,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int
 		}
 	}
 
-	idx = a2;
+	idx = make_icon;
 	n = 0;
 	k = 0;
 	v = (int*) ADDR_778DAC;
@@ -141,7 +147,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int
 		}
 		*v = *(int*) ((char*) ADDR_778D44 + k * 0x14);
 		v[-1] = *(int*) ((char*) ADDR_778D40 + k * 0x14) + n * 0x44 - 0x44;
-		d2_UpdateProduktionSlotTile(dialog, form, v - 3, idx, 2, a3);
+		d2_UpdateProduktionSlotTile(dialog, form, v - 3, idx, 2, building_address);
 		v += 0xe;
 	} while ((int) v < ADDR_77912C);
 
@@ -176,7 +182,7 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int
 		}
 		v[-1] = *(int*) ((char*) ADDR_779120 + k * 0x14) + n * 0x44 - 0x44;
 		*v = *(int*) ((char*) ADDR_779124 + k * 0x14);
-		d2_UpdateProduktionSlotTile(dialog, form, v - 3, idx, 2, a3);
+		d2_UpdateProduktionSlotTile(dialog, form, v - 3, idx, 2, building_address);
 		v += 0xe;
 	} while ((int) v < ADDR_7798AC);
 

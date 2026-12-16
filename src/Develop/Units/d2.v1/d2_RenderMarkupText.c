@@ -139,7 +139,7 @@ void d2_SelectFont(int font);
 int d2_MeasureTextWidth(char* text, int font);
 void d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color, int xr, int yr);
 void d2_ResizeWindow(int x, int y, int a1);
-void d2_PositionControl(int a, int b, int c);
+void d2_PositionControl(int x, int y, int slot);
 void d2_SetClipRect(int a, int b, int c, int d);
 void d2_DrawSpriteFromSet(int x, int y, int a0, int text);
 void d2_NormalizeWindowButtonWidths(int a1);
