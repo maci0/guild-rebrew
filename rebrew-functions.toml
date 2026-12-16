@@ -1131819,3 +1131819,478 @@ kind = "LIBRARY"
 size = 28
 updated_by = "fix-sizes"
 updated_at = "2026-12-15T03:18:55+00:00"
+
+["GOLDDE.0x005ccd63"]
+size = 148
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixPerspectiveFovLH@20"
+name = "D3DXMatrixPerspectiveFovLH"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:41:04+00:00"
+
+["GOLDDE.0x005ccd63".native_identity]
+symbol = "_D3DXMatrixPerspectiveFovLH@20"
+size = 148
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "e1be1ced1b28175c071fd8d6fda60f5b01f8d21158a45224a50d254d4c944358"
+reason = "Complete 148-byte _D3DXMatrixPerspectiveFovLH@20 in d3dxmath.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:41:31.849096+00:00"
+
+["GOLDDE.0x005ccd63".native_identity.bindings]
+
+["GOLDDE.0x005ccd63".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixPerspectiveFovLH@20"
+name = "D3DXMatrixPerspectiveFovLH"
+kind = "LIBRARY"
+
+["GOLDDE.0x005cef68"]
+size = 56
+file = "src/library_d3dx8.h"
+symbol = "?BFloatsEqual@@YAHMMM@Z"
+name = "BFloatsEqual_YAHMMM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:42:06+00:00"
+
+["GOLDDE.0x005cef68".native_identity]
+symbol = "?BFloatsEqual@@YAHMMM@Z"
+size = 56
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 56-byte ?BFloatsEqual@@YAHMMM@Z in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:42:37.007999+00:00"
+
+["GOLDDE.0x005cef68".native_identity.bindings]
+
+["GOLDDE.0x005cef68".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?BFloatsEqual@@YAHMMM@Z"
+name = "BFloatsEqual_YAHMMM_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005cf084"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "?SetIndices@DXCrackFVF@@QAEXPAXK@Z"
+name = "SetIndices_DXCrackFVF_QAEXPAXK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:43:07+00:00"
+
+["GOLDDE.0x005cf084".native_identity]
+symbol = "?SetIndices@DXCrackFVF@@QAEXPAXK@Z"
+size = 28
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 28-byte ?SetIndices@DXCrackFVF@@QAEXPAXK@Z in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:43:33.502697+00:00"
+
+["GOLDDE.0x005cf084".native_identity.bindings]
+
+["GOLDDE.0x005cf084".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?SetIndices@DXCrackFVF@@QAEXPAXK@Z"
+name = "SetIndices_DXCrackFVF_QAEXPAXK_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005cf499"]
+size = 37
+file = "src/library_d3dx8.h"
+symbol = "??0?$CFaceListIter@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@@Z"
+name = "_0_CFaceListIter_G_00_0PPPP_QAE_PAV_GXTri3Mesh_G_00_0PPPP_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:44:04+00:00"
+
+["GOLDDE.0x005cf499".native_identity]
+symbol = "??0?$CFaceListIter@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@@Z"
+size = 37
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 37-byte ??0?$CFaceListIter@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@@Z in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:44:30.499803+00:00"
+
+["GOLDDE.0x005cf499".native_identity.bindings]
+
+["GOLDDE.0x005cf499".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "??0?$CFaceListIter@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@@Z"
+name = "_0_CFaceListIter_G_00_0PPPP_QAE_PAV_GXTri3Mesh_G_00_0PPPP_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005d02bd"]
+size = 31
+file = "src/library_d3dx8.h"
+symbol = "?IFindInitialFace@?$CMeshStatus@I$0A@$0?0@@QAEIXZ"
+name = "IFindInitialFace_CMeshStatus_I_0A_0_0_QAEIXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:44:57+00:00"
+
+["GOLDDE.0x005d02bd".native_identity]
+symbol = "?IFindInitialFace@?$CMeshStatus@I$0A@$0?0@@QAEIXZ"
+size = 31
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 31-byte ?IFindInitialFace@?$CMeshStatus@I$0A@$0?0@@QAEIXZ in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:45:24.254189+00:00"
+
+["GOLDDE.0x005d02bd".native_identity.bindings]
+
+["GOLDDE.0x005d02bd".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?IFindInitialFace@?$CMeshStatus@I$0A@$0?0@@QAEIXZ"
+name = "IFindInitialFace_CMeshStatus_I_0A_0_0_QAEIXZ"
+kind = "LIBRARY"
+
+["GOLDDE.0x005d02dc"]
+size = 41
+file = "src/library_d3dx8.h"
+symbol = "?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ"
+name = "IFindInitialFace_CMeshStatus_G_00_0PPPP_QAEGXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:45:55+00:00"
+
+["GOLDDE.0x005d02dc".native_identity]
+symbol = "?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ"
+size = 41
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 41-byte ?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:46:23.558554+00:00"
+
+["GOLDDE.0x005d02dc".native_identity.bindings]
+
+["GOLDDE.0x005d02dc".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ"
+name = "IFindInitialFace_CMeshStatus_G_00_0PPPP_QAEGXZ"
+kind = "LIBRARY"
+
+["GOLDDE.0x005d0373"]
+size = 36
+file = "src/library_d3dx8.h"
+symbol = "?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z"
+name = "InsertElement_CIndexQueue_I_0_0_QAEXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:46:54+00:00"
+
+["GOLDDE.0x005d0373".native_identity]
+symbol = "?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z"
+size = 36
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 36-byte ?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:47:23.267473+00:00"
+
+["GOLDDE.0x005d0373".native_identity.bindings]
+
+["GOLDDE.0x005d0373".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z"
+name = "InsertElement_CIndexQueue_I_0_0_QAEXI_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005d4692"]
+size = 216
+file = "src/library_d3dx8.h"
+symbol = "?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z"
+name = "IFindNextFace_CMeshStatus_I_0A_0_0_QAEII_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:47:58+00:00"
+
+["GOLDDE.0x005d4692".native_identity]
+symbol = "?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z"
+size = 216
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 216-byte ?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:48:30.972800+00:00"
+
+["GOLDDE.0x005d4692".native_identity.bindings]
+
+["GOLDDE.0x005d4692".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z"
+name = "IFindNextFace_CMeshStatus_I_0A_0_0_QAEII_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005d5293"]
+size = 299
+file = "src/library_d3dx8.h"
+symbol = "?IndexedHeapSort@@YAXPAKPAMK@Z"
+name = "IndexedHeapSort_YAXPAKPAMK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:49:01+00:00"
+
+["GOLDDE.0x005d5293".native_identity]
+symbol = "?IndexedHeapSort@@YAXPAKPAMK@Z"
+size = 299
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "ec5c0e60690592f094902480c5f41f20c22340becfd835951bad96bc19fc656e"
+reason = "Complete 299-byte ?IndexedHeapSort@@YAXPAKPAMK@Z in createmesh.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:49:29.827602+00:00"
+
+["GOLDDE.0x005d5293".native_identity.bindings]
+
+["GOLDDE.0x005d5293".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?IndexedHeapSort@@YAXPAKPAMK@Z"
+name = "IndexedHeapSort_YAXPAKPAMK_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005de22d"]
+size = 398
+file = "src/library_d3dx8.h"
+symbol = "?BltSame_DXTn@CD3DXBlt@@IAEJXZ"
+name = "BltSame_DXTn_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:50:00+00:00"
+
+["GOLDDE.0x005de22d".native_identity]
+symbol = "?BltSame_DXTn@CD3DXBlt@@IAEJXZ"
+size = 398
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "2180cb784f19c5f329ba2682ab3e95ae6fed8195bd3b7ca0852c91ed0146195a"
+reason = "Complete 398-byte ?BltSame_DXTn@CD3DXBlt@@IAEJXZ in cd3dxblt.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:50:26.659663+00:00"
+
+["GOLDDE.0x005de22d".native_identity.bindings]
+
+["GOLDDE.0x005de22d".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?BltSame_DXTn@CD3DXBlt@@IAEJXZ"
+name = "BltSame_DXTn_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+
+["GOLDDE.0x005defe4"]
+size = 289
+file = "src/library_d3dx8.h"
+symbol = "?BltBox2D_X4R4G4B4@CD3DXBlt@@IAEJXZ"
+name = "BltBox2D_X4R4G4B4_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:50:57+00:00"
+
+["GOLDDE.0x005defe4".native_identity]
+symbol = "?BltBox2D_X4R4G4B4@CD3DXBlt@@IAEJXZ"
+size = 289
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "2180cb784f19c5f329ba2682ab3e95ae6fed8195bd3b7ca0852c91ed0146195a"
+reason = "Complete 289-byte ?BltBox2D_X4R4G4B4@CD3DXBlt@@IAEJXZ in cd3dxblt.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:51:22.307773+00:00"
+
+["GOLDDE.0x005defe4".native_identity.bindings]
+
+["GOLDDE.0x005defe4".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?BltBox2D_X4R4G4B4@CD3DXBlt@@IAEJXZ"
+name = "BltBox2D_X4R4G4B4_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+
+["GOLDDE.0x005df251"]
+size = 319
+file = "src/library_d3dx8.h"
+symbol = "?BltBox2D_A4L4@CD3DXBlt@@IAEJXZ"
+name = "BltBox2D_A4L4_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:51:56+00:00"
+
+["GOLDDE.0x005df251".native_identity]
+symbol = "?BltBox2D_A4L4@CD3DXBlt@@IAEJXZ"
+size = 319
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "2180cb784f19c5f329ba2682ab3e95ae6fed8195bd3b7ca0852c91ed0146195a"
+reason = "Complete 319-byte ?BltBox2D_A4L4@CD3DXBlt@@IAEJXZ in cd3dxblt.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:52:25.026383+00:00"
+
+["GOLDDE.0x005df251".native_identity.bindings]
+
+["GOLDDE.0x005df251".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?BltBox2D_A4L4@CD3DXBlt@@IAEJXZ"
+name = "BltBox2D_A4L4_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+
+["GOLDDE.0x005e1b6a"]
+size = 759
+file = "src/library_d3dx8.h"
+symbol = "?Convert@CD3DXCodec@@IAEPAUD3DXCOLOR@@PAU2@@Z"
+name = "Convert_CD3DXCodec_IAEPAUD3DXCOLOR_PAU2_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:53:00+00:00"
+
+["GOLDDE.0x005e1b6a".native_identity]
+symbol = "?Convert@CD3DXCodec@@IAEPAUD3DXCOLOR@@PAU2@@Z"
+size = 759
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "f7e31f5ccd68527623b211afc1c27ecdabc4858dd7f8f09d61d6a132ea422f4e"
+reason = "Complete 759-byte ?Convert@CD3DXCodec@@IAEPAUD3DXCOLOR@@PAU2@@Z in cd3dxcodec.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:53:27.694084+00:00"
+
+["GOLDDE.0x005e1b6a".native_identity.bindings]
+
+["GOLDDE.0x005e1b6a".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?Convert@CD3DXCodec@@IAEPAUD3DXCOLOR@@PAU2@@Z"
+name = "Convert_CD3DXCodec_IAEPAUD3DXCOLOR_PAU2_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005e8752"]
+size = 132
+file = "src/library_d3dx8.h"
+symbol = "?jpeg_read_scanlines@D3DX@@YAIPAUjpeg_decompress_struct@1@PAPAEI@Z"
+name = "jpeg_read_scanlines_D3DX_YAIPAUjpeg_decompress_struct_1_PAPAEI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:53:56+00:00"
+
+["GOLDDE.0x005e8752".native_identity]
+symbol = "?jpeg_read_scanlines@D3DX@@YAIPAUjpeg_decompress_struct@1@PAPAEI@Z"
+size = 132
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "434ff7283272654a817a36474016c2fade42f056a58b153cd63a0092acc54a1d"
+reason = "Complete 132-byte ?jpeg_read_scanlines@D3DX@@YAIPAUjpeg_decompress_struct@1@PAPAEI@Z in jdapistd.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:54:25.828219+00:00"
+
+["GOLDDE.0x005e8752".native_identity.bindings]
+
+["GOLDDE.0x005e8752".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?jpeg_read_scanlines@D3DX@@YAIPAUjpeg_decompress_struct@1@PAPAEI@Z"
+name = "jpeg_read_scanlines_D3DX_YAIPAUjpeg_decompress_struct_1_PAPAEI_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005ea162"]
+size = 26
+file = "src/library_d3dx8.h"
+symbol = "?png_set_error_fn@D3DX@@YAXPAUpng_struct_def@1@PAXP6AX0PBD@Z3@Z"
+name = "png_set_error_fn_D3DX_YAXPAUpng_struct_def_1_PAXP6AX0PBD_Z3_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:54:58+00:00"
+
+["GOLDDE.0x005ea162".native_identity]
+symbol = "?png_set_error_fn@D3DX@@YAXPAUpng_struct_def@1@PAXP6AX0PBD@Z3@Z"
+size = 26
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "e2edc284720ae886aa09fe9c4f7e59d53e25576ac29c7a940f78d01718a03926"
+reason = "Complete 26-byte ?png_set_error_fn@D3DX@@YAXPAUpng_struct_def@1@PAXP6AX0PBD@Z3@Z in pngerror.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:55:24.656854+00:00"
+
+["GOLDDE.0x005ea162".native_identity.bindings]
+
+["GOLDDE.0x005ea162".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?png_set_error_fn@D3DX@@YAXPAUpng_struct_def@1@PAXP6AX0PBD@Z3@Z"
+name = "png_set_error_fn_D3DX_YAXPAUpng_struct_def_1_PAXP6AX0PBD_Z3_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x005fec91"]
+size = 108
+file = "src/library_d3dx8.h"
+symbol = "?prescan_quantize@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z"
+name = "prescan_quantize_D3DX_YAXPAUjpeg_decompress_struct_1_PAPAE1H_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:55:57+00:00"
+
+["GOLDDE.0x005fec91".native_identity]
+symbol = "?prescan_quantize@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z"
+size = 108
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "255ca8278d782f756c2c711676d71a05d824891bcf2c439d18a24a55c45498df"
+reason = "Complete 108-byte ?prescan_quantize@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z in jquant2.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:56:22.339767+00:00"
+
+["GOLDDE.0x005fec91".native_identity.bindings]
+
+["GOLDDE.0x005fec91".native_identity.claim]
+file = "src/library_d3dx8.h"
+symbol = "?prescan_quantize@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z"
+name = "prescan_quantize_D3DX_YAXPAUjpeg_decompress_struct_1_PAPAE1H_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x006084b3"]
+size = 20
+file = "src/library_libcmt.h"
+symbol = "__finite"
+name = "_finite"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:56:50+00:00"
+
+["GOLDDE.0x006084b3".native_identity]
+symbol = "__finite"
+size = 20
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "1c7305bd57daccf06ffecaea43d26419058b3ee9f4ead92ed19beab6f16e51b0"
+reason = "Complete 20-byte __finite in ieeemisc.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:57:17.314127+00:00"
+
+["GOLDDE.0x006084b3".native_identity.bindings]
+
+["GOLDDE.0x006084b3".native_identity.claim]
+file = "src/library_libcmt.h"
+symbol = "__finite"
+name = "_finite"
+kind = "LIBRARY"
+
+["GOLDDE.0x0060f9f0"]
+size = 41
+file = "src/library_libcmt.h"
+symbol = "__set_exp"
+name = "_set_exp"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:57:44+00:00"
+
+["GOLDDE.0x0060f9f0".native_identity]
+symbol = "__set_exp"
+size = 41
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "4aeeb0b1796ace6865231a0df67173976bf0115842d4ab5aaf0caff37825c00f"
+reason = "Complete 41-byte __set_exp in util.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:58:08.712967+00:00"
+
+["GOLDDE.0x0060f9f0".native_identity.bindings]
+
+["GOLDDE.0x0060f9f0".native_identity.claim]
+file = "src/library_libcmt.h"
+symbol = "__set_exp"
+name = "_set_exp"
+kind = "LIBRARY"
+
+["GOLDDE.0x00611d40"]
+size = 31
+file = "src/library_libcmt.h"
+symbol = "__allshl"
+name = "_allshl"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-16T05:58:34+00:00"
+
+["GOLDDE.0x00611d40".native_identity]
+symbol = "__allshl"
+size = 31
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+object_hash = "7225c5451f6f88b04a4ece74f8454ade6c91c0e6618b990dd0f59fadafdaf4df"
+reason = "Complete 31-byte __allshl in llshl.obj from the pinned archive. All typed operands and literals match through the next native entry."
+reviewed_at = "2026-12-16T05:58:57.565707+00:00"
+
+["GOLDDE.0x00611d40".native_identity.bindings]
+
+["GOLDDE.0x00611d40".native_identity.claim]
+file = "src/library_libcmt.h"
+symbol = "__allshl"
+name = "_allshl"
+kind = "LIBRARY"

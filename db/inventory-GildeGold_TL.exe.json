@@ -27723,8 +27723,17 @@
   },
   {
     "va": 6081891,
-    "size": 232,
-    "name": "fcn.005ccd63"
+    "size": 148,
+    "name": "fcn.005ccd63",
+    "extent_history": [
+      {
+        "old_size": 232,
+        "new_size": 148,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6082039,
@@ -28300,8 +28309,17 @@
   },
   {
     "va": 6090600,
-    "size": 119,
-    "name": "fcn.005cef68"
+    "size": 56,
+    "name": "fcn.005cef68",
+    "extent_history": [
+      {
+        "old_size": 119,
+        "new_size": 56,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6090656,
@@ -28315,8 +28333,17 @@
   },
   {
     "va": 6090884,
-    "size": 94,
-    "name": "fcn.005cf084"
+    "size": 28,
+    "name": "fcn.005cf084",
+    "extent_history": [
+      {
+        "old_size": 94,
+        "new_size": 28,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6090912,
@@ -28557,8 +28584,17 @@
   },
   {
     "va": 6091929,
-    "size": 69,
-    "name": "fcn.005cf499"
+    "size": 37,
+    "name": "fcn.005cf499",
+    "extent_history": [
+      {
+        "old_size": 69,
+        "new_size": 37,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6091966,
@@ -28702,13 +28738,31 @@
   },
   {
     "va": 6095549,
-    "size": 70,
-    "name": "fcn.005d02bd"
+    "size": 31,
+    "name": "fcn.005d02bd",
+    "extent_history": [
+      {
+        "old_size": 70,
+        "new_size": 31,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6095580,
-    "size": 94,
-    "name": "fcn.005d02dc"
+    "size": 41,
+    "name": "fcn.005d02dc",
+    "extent_history": [
+      {
+        "old_size": 94,
+        "new_size": 41,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6095621,
@@ -28722,8 +28776,17 @@
   },
   {
     "va": 6095731,
-    "size": 52,
-    "name": "fcn.005d0373"
+    "size": 36,
+    "name": "fcn.005d0373",
+    "extent_history": [
+      {
+        "old_size": 52,
+        "new_size": 36,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6095767,
@@ -28990,8 +29053,17 @@
   },
   {
     "va": 6112914,
-    "size": 219,
-    "name": "fcn.005d4692"
+    "size": 216,
+    "name": "fcn.005d4692",
+    "extent_history": [
+      {
+        "old_size": 219,
+        "new_size": 216,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6113130,
@@ -29062,8 +29134,17 @@
   },
   {
     "va": 6115987,
-    "size": 302,
-    "name": "fcn.005d5293"
+    "size": 299,
+    "name": "fcn.005d5293",
+    "extent_history": [
+      {
+        "old_size": 302,
+        "new_size": 299,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6116286,
@@ -29768,8 +29849,17 @@
   },
   {
     "va": 6152749,
-    "size": 404,
-    "name": "fcn.005de22d"
+    "size": 398,
+    "name": "fcn.005de22d",
+    "extent_history": [
+      {
+        "old_size": 404,
+        "new_size": 398,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6153147,
@@ -29861,8 +29951,17 @@
   },
   {
     "va": 6156260,
-    "size": 301,
-    "name": "fcn.005defe4"
+    "size": 289,
+    "name": "fcn.005defe4",
+    "extent_history": [
+      {
+        "old_size": 301,
+        "new_size": 289,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6156549,
@@ -29871,8 +29970,17 @@
   },
   {
     "va": 6156881,
-    "size": 385,
-    "name": "fcn.005df251"
+    "size": 319,
+    "name": "fcn.005df251",
+    "extent_history": [
+      {
+        "old_size": 385,
+        "new_size": 319,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6157200,
@@ -29961,8 +30069,17 @@
   },
   {
     "va": 6167402,
-    "size": 868,
-    "name": "fcn.005e1b6a"
+    "size": 759,
+    "name": "fcn.005e1b6a",
+    "extent_history": [
+      {
+        "old_size": 868,
+        "new_size": 759,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6168161,
@@ -30824,8 +30941,17 @@
   },
   {
     "va": 6195026,
-    "size": 504,
-    "name": "fcn.005e8752"
+    "size": 132,
+    "name": "fcn.005e8752",
+    "extent_history": [
+      {
+        "old_size": 504,
+        "new_size": 132,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6195158,
@@ -30998,8 +31124,17 @@
   },
   {
     "va": 6201698,
-    "size": 34,
-    "name": "fcn.005ea162"
+    "size": 26,
+    "name": "fcn.005ea162",
+    "extent_history": [
+      {
+        "old_size": 34,
+        "new_size": 26,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6201724,
@@ -33808,8 +33943,17 @@
   },
   {
     "va": 6286481,
-    "size": 184,
-    "name": "fcn.005fec91"
+    "size": 108,
+    "name": "fcn.005fec91",
+    "extent_history": [
+      {
+        "old_size": 184,
+        "new_size": 108,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6286589,
@@ -34694,8 +34838,17 @@
   },
   {
     "va": 6325427,
-    "size": 66,
-    "name": "fcn.006084b3"
+    "size": 20,
+    "name": "fcn.006084b3",
+    "extent_history": [
+      {
+        "old_size": 66,
+        "new_size": 20,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6325447,
@@ -35888,8 +36041,17 @@
   },
   {
     "va": 6355440,
-    "size": 105,
-    "name": "fcn.0060f9f0"
+    "size": 41,
+    "name": "fcn.0060f9f0",
+    "extent_history": [
+      {
+        "old_size": 105,
+        "new_size": 41,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6355481,
@@ -36235,8 +36397,17 @@
   },
   {
     "va": 6364480,
-    "size": 72,
-    "name": "fcn.00611d40"
+    "size": 31,
+    "name": "fcn.00611d40",
+    "extent_history": [
+      {
+        "old_size": 72,
+        "new_size": 31,
+        "reason": "Complete D3DX8 and LIBCMT archive functions match through the next inventory start, including typed operands and literal checks. Trim overlapping tails and preserve every adjacent start.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-16T05:40:48.124346+00:00"
+      }
+    ]
   },
   {
     "va": 6364511,
