@@ -10,6 +10,7 @@ struct D3_WIMPEL_NODE_LIST {
 #include <string.h>
 
 void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, struct D3_WIMPEL_NODE_LIST* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 char d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*);
 void d3_RemoveSubTreeFromCellTree(char*, int);
 

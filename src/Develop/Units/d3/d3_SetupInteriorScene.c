@@ -33,6 +33,7 @@ void d3_TraverseSceneObjects(int, int, int, void*);
 void d3snd_PlayBuildingAmbient(Player*);
 int gm_CheckEntityType(Player*);
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, Player* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_UpdateSceneDetailLevel(int, char);
 void d3_UpdateTerrainSeasonTextures(void);
 #include "Develop/Units/d3/client_scene_loader.h"

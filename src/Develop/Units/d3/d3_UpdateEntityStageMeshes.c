@@ -20,6 +20,7 @@ typedef struct {
 
 int d3_CollectEntityStageMeshNode(void);
 void d3_VisitSceneObjects(int scene, int node, int flags, int (*cb)(void), Hits* out);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_SetSubtreeVisible(int id, int on);
 
 /* ADDRESS: GOLDDE 0x004f0c30 */

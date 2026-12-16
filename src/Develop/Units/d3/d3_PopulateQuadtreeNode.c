@@ -3,6 +3,7 @@
 void d3_FreeQuadtreeNode(int* n);
 char d3_CollectActiveMeshObjects(void* p, int* n);
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(void*, int*), int* arg);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 
 /* ADDRESS: GOLD 0x004587a0 */

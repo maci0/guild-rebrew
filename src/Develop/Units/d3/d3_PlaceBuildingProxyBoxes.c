@@ -19,8 +19,10 @@ typedef struct Query {
 
 extern int g_aux_entity_count;
 
-int _strnicmp(const char* a, const char* b, int n);
 void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Query* context);
+#ifdef REBREW_GOLD
+#include "d3_gold_scene_visit.h"
+#endif
 void d3_RegisterSceneObjectTl(char* o);
 void d3_SetNodePosition(char* o, float* pos);
 void d3_SetObjectRotation(char* o, float* rot);
@@ -114,13 +116,13 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 		oo = q.list[j];
 		e = d3_SpawnObject(2, name);
 		d3_RegisterSceneObjectTl(e);
-		d3_ReparentObject(e, *(char**) (oo + D3_OBJ_PARENT_OFF));
+		d3_ReparentObject((struct Ent*) e, *(struct Ent**) (oo + D3_OBJ_PARENT_OFF));
 		d3_SetNodePosition(e, (float*) (oo + 0x4c));
 		d3_SetObjectRotation(e, (float*) (oo + 0x84));
 		c = *(char**) (oo + D3_OBJ_CHILD_OFF);
 		while (c != 0) {
 			next = *(char**) (c + D3_OBJ_NEXT_OFF);
-			d3_ReparentObject(c, e);
+			d3_ReparentObject((struct Ent*) c, (struct Ent*) e);
 			c = next;
 		}
 		d3_DetachSceneObject(oo);

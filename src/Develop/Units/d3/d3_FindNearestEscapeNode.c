@@ -5,6 +5,9 @@
 #include <math.h>
 
 void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(char*, char**), char** context);
+#ifdef REBREW_GOLD
+#include "d3_gold_scene_visit.h"
+#endif
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004c07e0 */

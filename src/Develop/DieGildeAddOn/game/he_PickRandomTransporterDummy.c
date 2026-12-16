@@ -9,6 +9,7 @@ struct list_55d630 {
 #include <string.h>
 
 void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, struct list_55d630* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 char he_CollectTransporterDummies(char*, struct list_55d630*);
 unsigned short gm_RandomMod(int);
 

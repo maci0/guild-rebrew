@@ -3,6 +3,7 @@
 
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, char), int arg);
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLD 0x0043e180 */
 /* ADDRESS: GOLDTL 0x0043ace0 */

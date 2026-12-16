@@ -12,6 +12,7 @@ typedef struct {
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Query* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLD 0x0040d7b0 */

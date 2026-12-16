@@ -18,6 +18,7 @@ typedef struct Ctx {
 #include "Develop/Units/d3/d3_object.h"
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDE 0x0043c040 */
 char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)

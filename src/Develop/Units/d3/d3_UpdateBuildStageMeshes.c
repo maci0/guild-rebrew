@@ -8,6 +8,9 @@ extern int crt_CtypeTablePtr;
 #include <string.h>
 
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, void* context);
+#ifdef REBREW_GOLD
+#include "d3_gold_scene_visit.h"
+#endif
 void d3_SetSubtreeVisible(int, int);
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);

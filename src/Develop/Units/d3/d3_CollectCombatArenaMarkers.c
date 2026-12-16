@@ -4,6 +4,7 @@ extern int cut_CombatUnitCount;
 /* d3_CollectCombatArenaMarkers -- start the worker with the fixed queue geometry. */
 
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLD 0x004d0ca0 */
 /* ADDRESS: GOLDTL 0x004d1cf0 */

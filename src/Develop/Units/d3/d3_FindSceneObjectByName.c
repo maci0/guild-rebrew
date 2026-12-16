@@ -3,6 +3,9 @@
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
 #include "Develop/Units/d3/client_scene_loader.h"
+#ifdef REBREW_GOLD
+#include "d3_gold_scene_visit.h"
+#endif
 
 /* ADDRESS: GOLDDE 0x00411620 */
 int d3_FindSceneObjectByName(int search_name, int flags)

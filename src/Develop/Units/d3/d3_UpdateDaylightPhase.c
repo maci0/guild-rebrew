@@ -54,6 +54,9 @@ int abs(int);
 #pragma intrinsic(fabs, abs)
 
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, int), int arg);
+#ifdef REBREW_GOLD
+#include "d3_gold_scene_visit.h"
+#endif
 void d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
 
 /* Day-light phase from the clock. v is reused for the truncated phase so it

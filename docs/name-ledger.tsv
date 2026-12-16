@@ -10357,3 +10357,9 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-17	GOLDTL.0x004379a0	d3_BuildSceneQuadtree:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
 2026-12-17	GOLDTL.0x004379a0	d3_SaveSceneFile:d3_VisitSceneObjects.list	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
 2026-12-17	GOLDTL.0x004379a0	d3_SaveSceneFile:d3_VisitSceneObjects.a	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	ch_dummy_nodes:d3_VisitSceneObjects.unnamed1	d3_VisitSceneObjects.scene	inferred	high	GOLDDE.0x00430bf0	A null node selects the scene root list at +0x80.
+2026-12-17	GOLDTL.0x004379a0	ch_dummy_nodes:d3_VisitSceneObjects.unnamed2	d3_VisitSceneObjects.node	inferred	high	GOLDDE.0x00430bf0	Traversal starts at this node and descends into children.
+2026-12-17	GOLDTL.0x004379a0	ch_dummy_nodes:d3_VisitSceneObjects.unnamed3	d3_VisitSceneObjects.flags	inferred	high	GOLDDE.0x00430bf0	Type mask filters nodes and bit 0x200 limits sibling traversal.
+2026-12-17	GOLDTL.0x004379a0	ch_dummy_nodes:d3_VisitSceneObjects.unnamed4	d3_VisitSceneObjects.callback	inferred	high	GOLDDE.0x00430bf0	Called on matching nodes. Zero stops traversal.
+2026-12-17	GOLDTL.0x004379a0	ch_dummy_nodes:d3_VisitSceneObjects.unnamed5	d3_VisitSceneObjects.context	inferred	high	GOLDDE.0x00430bf0	Forwarded as the second callback argument.
+2026-12-17	GOLD.0x00438d40	d3_VisitSceneObjects	d3_VisitSceneObjectsUntilStopped	inferred	high	-	33 Gold calls in 29 files reach the visitor that follows children at +0x1fc and siblings at +0x1f0.

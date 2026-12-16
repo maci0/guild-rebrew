@@ -14,6 +14,7 @@ struct s_1041d80 {
 extern char d3_CurrentLightingPreset[];
 
 void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDE 0x005139e0 */
 void d3_ApplySceneLightingPreset(void)

@@ -9,6 +9,7 @@ char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
 #endif
 
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDE 0x00431ca0 */
 void d3_InvalidateSubTreeFlags(int node, int clearBit)

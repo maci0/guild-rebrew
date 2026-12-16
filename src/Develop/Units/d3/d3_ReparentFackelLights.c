@@ -18,6 +18,7 @@ struct FACKEL_OBJ_LIST {
 };
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, struct FACKEL_OBJ_LIST* context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 char d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
 

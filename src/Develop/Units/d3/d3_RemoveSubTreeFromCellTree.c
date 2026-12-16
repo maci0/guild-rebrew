@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+#include "Develop/Units/d3/d3_gold_scene_visit.h"
 char d3_RemoveObjectFromCellTree(char*, char*);
 
 /* ADDRESS: GOLDDE 0x0044a960 */
