@@ -105,17 +105,18 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 					out2,
 					&idx[j]
 				)) {
-				if (*(int*) (a1 + 0x1c + j * 4) != seen[j]) {
+				found = *(int*) (a1 + 0x1c + j * 4);
+				if (seen[j] != found) {
 					changed = 1;
 				}
-				seen[j] = *(int*) (a1 + 0x1c + j * 4);
 				sel[j].who = (char*) &g_slot_table[(out2[0] & 0xffff) * 0x21c];
+				seen[j] = found;
 				vals[j] = out1;
 			}
 			else if (seen[j] != -1) {
-				seen[j] = -1;
 				changed = 1;
 				sel[j].who = 0;
+				seen[j] = -1;
 				vals[j] = 0;
 			}
 		}
@@ -123,11 +124,8 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 			d2_SetForm(handle, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
-			height = EVIDENCE_WINDOW_WIDTH / 2;
-			x = height;
-			found = *(short*) (d2_FileObjTable + 0x1ebd8);
-			height -= found;
-			height -= 0x28;
+			x = EVIDENCE_WINDOW_WIDTH;
+			height = x / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) - 0x28;
 			for (line = 0x46, j = 0; line < 0x181; line += 0x69, j++) {
 				sel[j].x14 = line - 0x1e;
 				sel[j].x10 = height;
@@ -140,7 +138,7 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 				else {
 					io_FormatTextBuffer(buf, 0x18a5, idx[j] * 5 + 0x13fd, vals[j]);
 				}
-				d2_ShowWrappedText(buf, x, line, 0xf0, 0x54);
+				d2_ShowWrappedText(buf, x / 2, line, 0xf0, 0x54);
 			}
 			changed = 0;
 		}

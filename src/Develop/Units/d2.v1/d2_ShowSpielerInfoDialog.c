@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 extern int main_LoopFlags;
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
@@ -10,8 +9,6 @@ extern char* d2_Controls;
 extern int d2_PlayerInfoPartnerLabel;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern char gm_EntitySlotTable[];
 
 struct d2_daterec {
@@ -32,7 +29,6 @@ void d2_DestroyForm(int);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetElementEnabled(int, int);
 int gm_HasActiveMission(int);
-void d2_ShowMissionForEntity(int);
 void cm_SendChangePlayerIdentity(int, int);
 char* gm_LookupEntityRecordById(int);
 float gm_GetEntityAge(unsigned short);
@@ -44,14 +40,11 @@ int io_AppendText(char*, ...);
 void io_FormatTextBuffer();
 int d2_ShowModalMessageBox(char*, int);
 void d2_CreateButtonRow(int, int, int*, int, char*, char*);
-void d2_DrawSkillBar(int, int, char*, int, int);
 int main_RunFrameLoop(int, int);
 char* he_StartHandlungSearch(int, ...);
 char* he_fn_Handlung(void);
 int d2_ShowGiftDialog(void*, void*);
-int d2_ShowChooseProfessionDialog2(void*, void*);
 int __ftol(void);
-int d2_ShowTxt(int, int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_minus[2];
 #if defined(REBREW_GOLD)

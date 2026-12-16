@@ -5,6 +5,7 @@ char* m_alloc(int, const char*);
 void gm_InitItemBuildingMap(void);
 void gm_KillAllSpieler(void);
 void srv_SeedRandomWithTime(void);
+typedef struct ENTITY_TYPE { char head[0x21]; char count; char pad; char slots[0x80]; char rest[0x1aa]; } ENTITY_TYPE;
 extern char *g_entity_type_table, *g_item_def_table; extern unsigned char *g_entity_ptr; extern unsigned short *g_query_base;
 /* ADDRESS: GOLD 0x004fe570 */
 int gm_InitializeGameTables(char* prefix)
@@ -76,7 +77,7 @@ int gm_InitializeGameTables(char* prefix)
 	i = 0;
 	do {
 		n = 0;
-		p = g_entity_type_table + i + 0x23;
+		p = ((ENTITY_TYPE*) g_entity_type_table)[i].slots;
 		j = 0x40;
 		do {
 			id = *(unsigned short*) p;
@@ -89,9 +90,10 @@ int gm_InitializeGameTables(char* prefix)
 			}
 			p += 2;
 		} while (--j != 0);
-		i += 0x24d;
-		*(unsigned char*) (g_entity_type_table + i - 0x22c) += (unsigned char) n;
-	} while (i < 0xca78);
+		items = g_entity_type_table;
+		((ENTITY_TYPE*) items)[i].count = ((ENTITY_TYPE*) items)[i].count + (char) n;
+		i++;
+	} while (i < 0x58);
 	srv_SeedRandomWithTime();
 	result = 0;
 done:

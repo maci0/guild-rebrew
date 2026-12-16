@@ -16,6 +16,7 @@ int d2_AddElementToWindow(int, int, int, int);
 void d2_DestroyForm(int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int main_RunFrameLoop(void* fn, int arg);
+void* memset(void*, int, unsigned int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_RadioGroupItems[1];
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4ac7a0: paired native operands (D18) */
@@ -23,6 +24,7 @@ extern int d2_RadioGroupItems[1];
 #else
 #define ADDR_14A56E8 0x14a56e8
 #endif
+extern int g_14a56e8[];
 /* ADDRESS: GOLDTL 0x004bec20 */
 /* ADDRESS: GOLDDE 0x004ac7a0 */
 unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, unsigned int current_good_type)
@@ -64,33 +66,30 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 	d2_SetForm(g, 3);
 	k = d2_CreateRadioGroup(0);
 	n = 4;
-	off = 0;
+	i = 0;
 	do {
-		control_id_or_category_object = d2_CreateWindowTextButton(0, n, *(int*) (ADDR_14A56E8 + off));
-		handles[off / 4] = control_id_or_category_object;
-		category_entity = (unsigned int) gm_QueryEntities(route_building->object_list_head.s32, 2, 6, 0, ids[off / 4]);
+		control_id_or_category_object = d2_CreateWindowTextButton(0, n, g_14a56e8[i]);
+		handles[i] = control_id_or_category_object;
+		category_entity = (unsigned int) gm_QueryEntities(route_building->object_list_head.s32, 2, 6, 0, ids[i]);
 		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].associated_object) = category_entity;
 		d2_AddToRadioGroup(k, control_id_or_category_object);
-		off += 4;
 		n += 0x1e;
+		i++;
 	} while (n < 0xd6);
 	d2_SelectRadioGroup(k, 0);
 	d2_ResetSelectionAndInput();
-	n = k * 0x23;
-	for (;;) {
+	do {
 		if (io_RightButtonReleased != 0 || selection != 0 ||
 			(d2_DialogButtonAction != -1 && d2_CurrentElementId == closeButton)) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_RadioGroupItems[n] != previous_radio_selection || refresh_selection_list != 0) {
+		if (d2_RadioGroupItems[k * 0x23] != previous_radio_selection || refresh_selection_list != 0) {
 			d2_SetForm(g, 2);
 			d2_ClearWindowChildren(d2_GetFormWindow(g, 2), 0);
-			for (i = 0; i < 0x30; i++) {
-				list[i] = -1;
-			}
+			memset(list, 0xff, sizeof(list));
 			i = 0;
 			control_id_or_category_object =
-				*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handles[d2_RadioGroupItems[n]]].associated_object);
+				*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handles[d2_RadioGroupItems[k * 0x23]]].associated_object);
 			if (control_id_or_category_object) {
 				p = gm_QueryEntities(*(unsigned int*) (control_id_or_category_object + 0x14), 1, 0, 0xff);
 			}
@@ -125,7 +124,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 			refresh_selection_list = 0;
 			((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
 			((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
-			previous_radio_selection = d2_RadioGroupItems[n];
+			previous_radio_selection = d2_RadioGroupItems[k * 0x23];
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 0x30; i++) {
@@ -135,11 +134,9 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 				}
 			}
 		}
-		if (!main_RunFrameLoop((void*) d2_ChooseRoutingGood, 0x657c7)) {
-			d2_ClearRadioGroup(k);
-			d2_DestroyForm(g);
-			io_ClearInputState();
-			return selection;
-		}
-	}
+	} while (main_RunFrameLoop((void*) d2_ChooseRoutingGood, 0x657c7));
+	d2_ClearRadioGroup(k);
+	d2_DestroyForm(g);
+	io_ClearInputState();
+	return selection;
 }
