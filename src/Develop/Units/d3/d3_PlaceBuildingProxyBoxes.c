@@ -26,7 +26,6 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Que
 void d3_RegisterSceneObjectTl(char* o);
 void d3_SetNodePosition(char* o, float* pos);
 void d3_SetObjectRotation(char* o, float* rot);
-void d3_DetachSceneObject(char* o);
 #if defined(REBREW_GOLD)
 void d3_SetIdentityMatrix4x4(float* m);
 #define D3_OBJ_PARENT_OFF 0x1f8
@@ -125,6 +124,6 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 			d3_ReparentObject((struct Ent*) c, (struct Ent*) e);
 			c = next;
 		}
-		d3_DetachSceneObject(oo);
+		d3_DestroyObject((D3_OBJECT*) oo);
 	}
 }
