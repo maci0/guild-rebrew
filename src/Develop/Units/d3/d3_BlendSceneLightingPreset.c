@@ -83,13 +83,13 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	rows = (unsigned char*) d3_ActiveSky;
 	*(int*) 0x67a95c = slot;
 	if (rows != 0) {
-		*((unsigned char*) (d3_ActiveSky + 0x0a)) =
+		rows[0x0a] =
 			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv +
 				   ((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
-		*((unsigned char*) (d3_ActiveSky + 0x09)) =
+		rows[0x09] =
 			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv +
 				   ((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
-		*((unsigned char*) (d3_ActiveSky + 0x08)) =
+		rows[0x08] =
 			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv +
 				   ((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
 	}
