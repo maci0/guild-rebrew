@@ -61,7 +61,7 @@ int ai_StartBuergermeister(
 			continue;
 		}
 		flags = *(unsigned short*) (e + 0x5a);
-		if ((flags & 0x45) == 0) {
+		if ((flags) & 0x1) {} else if ((flags) & 0x4) {} else if ((flags) & 0x40) {} else {
 			if (*(char*) (e + 0x5c) < 0x50 && (best == 0 || *(char*) (best + 0x5c) > *(char*) (e + 0x5c))) {
 				best = e;
 			}
@@ -81,7 +81,7 @@ int ai_StartBuergermeister(
 			}
 		}
 	}
-	if (buf[3] <= (*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) {
+	if ((*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32 >= buf[3]) {
 		if (vals[0] != 0 && ptrs[0] != 0) {
 			e = (unsigned char*) ptrs[0];
 			*(unsigned char*) primary_order = 4;
@@ -123,7 +123,7 @@ int ai_StartBuergermeister(
 	}
 	else if (best != 0) {
 		val = *(char*) (best + 0x5c);
-		if (val - (gm_RandomMod(0x20) & 0xffff) < 0x42) {
+		if (0x42 > val - (gm_RandomMod(0x20) & 0xffff)) {
 			ptrs[1] = *(int*) (best + 1);
 			*(unsigned char*) ptrs = 4;
 			ptrs[2] = 1;

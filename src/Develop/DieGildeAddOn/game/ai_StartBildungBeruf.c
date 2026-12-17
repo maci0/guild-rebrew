@@ -137,11 +137,10 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			extra.values[loop] = 0xfc;
 		}
 		r = gm_CheckPrivilege(privilege_ids[loop], obj, frame);
-		if ((r & 2) == 0) {
-			bonus = 0.0f;
-		}
-		else {
+		if ((r & 2) != 0) {
 			bonus = -1.0f;
+		} else {
+			bonus = 0.0f;
 		}
 		if ((unsigned char) obj[loop + 0x80] < 0x2a) {
 			costs[loop] = 1;

@@ -36,10 +36,10 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 
 	best1 = 1e8f;
 	m = *(char**) ((char*) d3_ActiveScene + 0xb0);
-	x2 = 0;
+	best2 = 0.0f;
 	x1 = 0;
 	y1 = 0;
-	best2 = 0.0f;
+	x2 = 0;
 	y2 = 0;
 	found = 0;
 	i = 0;

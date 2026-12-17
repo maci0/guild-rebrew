@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDETL 0x00496600 */
 short gm_ResolveCardGameWinner(void)
 {
+    short _sr_ret;
 	int a[3];
 	int b[3];
 	int res[3] = {0};
@@ -17,7 +18,6 @@ short gm_ResolveCardGameWinner(void)
 	int r1;
 	int r2;
 	int i;
-	int x;
 	int y;
 
 	tbl = gm_CardGameState;
@@ -61,7 +61,7 @@ short gm_ResolveCardGameWinner(void)
 		else {
 			switch (r0) {
 			case 1:
-				if (a[1] < a[0]) {
+				if (a[0] > a[1]) {
 					i = 0;
 				}
 				else if (a[1] > a[0]) {
@@ -105,100 +105,102 @@ short gm_ResolveCardGameWinner(void)
 	}
 	if (flag[2] != 0) {
 		*(int*) (tbl + 0xbc) = res[i];
-		return i;
+		{ _sr_ret = (i); goto _sr_done; }
 	}
 	if (res[i] == 0 && r2 == 0) {
-		x = gm_GetHighestCard((int*) (tbl + i * 0x34 + 0xc), 0);
+		r0 = gm_GetHighestCard((int*) (tbl + i * 0x34 + 0xc), 0);
 		y = gm_GetHighestCard((int*) (tbl + 0x40), 0);
-		if (x <= y) {
+		if (r0 <= y) {
 			i = 1;
 		}
-		return i;
+		{ _sr_ret = (i); goto _sr_done; }
 	}
 	if (res[i] == 0) {
 		*(int*) (tbl + 0xbc) = r2;
-		return 2;
+		{ _sr_ret = (2); goto _sr_done; }
 	}
 	if (r2 != 0 && r2 >= res[i]) {
 		if (r2 > res[i]) {
 			*(int*) (tbl + 0xbc) = r2;
-			return 2;
+			{ _sr_ret = (2); goto _sr_done; }
 		}
 		if (r2 == res[i]) {
 			switch (res[i]) {
 			case 1:
 				if (a[2] < a[i]) {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{ _sr_ret = (i); goto _sr_done; }
 				}
 				else if (a[2] > a[i]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				else if (b[i] <= b[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				else {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{ _sr_ret = (i); goto _sr_done; }
 				}
 			case 2:
 				if (a[2] < a[i]) {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{ _sr_ret = (i); goto _sr_done; }
 				}
 				else if (a[2] > a[i]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				else if (c[2] < c[i]) {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{ _sr_ret = (i); goto _sr_done; }
 				}
 				else if (c[2] > c[i]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				else if (b[i] <= b[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				else {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{ _sr_ret = (i); goto _sr_done; }
 				}
 			case 3:
 			case 5:
 			case 7:
 				if (a[i] <= a[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				*(int*) (tbl + 0xbc) = res[i];
-				return i;
+				{ _sr_ret = (i); goto _sr_done; }
 			case 4:
-				x = gm_GetHighestCard((int*) (tbl + i * 0x34 + 0xc), 0);
+				r0 = gm_GetHighestCard((int*) (tbl + i * 0x34 + 0xc), 0);
 				y = gm_GetHighestCard((int*) (tbl + 0x74), 0);
-				if (x <= y) {
+				if (r0 <= y) {
 					i = 2;
 				}
 				*(int*) (tbl + 0xbc) = res[i];
-				return i;
+				{ _sr_ret = (i); goto _sr_done; }
 			case 6:
 			case 8:
 				if (b[i] <= b[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{ _sr_ret = (2); goto _sr_done; }
 				}
 				*(int*) (tbl + 0xbc) = res[i];
-				return i;
+				{ _sr_ret = (i); goto _sr_done; }
 			}
-			return i;
+			{ _sr_ret = (i); goto _sr_done; }
 		}
 		*(int*) (tbl + 0xbc) = r2;
-		return 2;
+		{ _sr_ret = (2); goto _sr_done; }
 	}
 	*(int*) (tbl + 0xbc) = res[i];
-	return i;
+	{ _sr_ret = (i); goto _sr_done; }
+_sr_done:
+    return _sr_ret;
 }

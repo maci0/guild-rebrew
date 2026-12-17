@@ -499,6 +499,7 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 /* ADDRESS: GOLDDETL 0x004d4600 */
 int amt_ValidateOfficeApplication(unsigned char* arg)
 {
+    int _sr_ret;
 	unsigned char* owner;
 	OFFICE_SLOT_VIEW* slot;
 	OFFICE_SLOT_VIEW* other;
@@ -528,7 +529,7 @@ int amt_ValidateOfficeApplication(unsigned char* arg)
 		}
 	}
 fail:
-	return 0;
+	{ _sr_ret = (0); goto _sr_done; }
 found:
 	if (i >= 0x1e) {
 		goto fail;
@@ -546,7 +547,7 @@ found:
 				goto found2;
 			}
 		}
-		return 0;
+		{ _sr_ret = (0); goto _sr_done; }
 	found2:
 		if (j >= 0x1e) {
 			goto fail;
@@ -579,7 +580,7 @@ found:
 		*(unsigned char*) (owner + 0x168) = ((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag;
 		((OFFICE_SLOT_VIEW*) g_office_slots)[i].count++;
 		((OFFICE_SLOT_VIEW*) g_office_slots)[j].count++;
-		return 1;
+		{ _sr_ret = (1); goto _sr_done; }
 	}
 	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1) {
 		goto fail;
@@ -592,7 +593,9 @@ found:
 	}
 	*(unsigned char*) (owner + 0x168) = c;
 	((OFFICE_SLOT_VIEW*) g_office_slots)[i].count++;
-	return 1;
+	{ _sr_ret = (1); goto _sr_done; }
+_sr_done:
+    return _sr_ret;
 }
 #endif
 
@@ -2964,7 +2967,6 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 	int id;
 	int j;
 	int best;
-	int pick;
 	int tie;
 	char* h;
 
@@ -3127,26 +3129,26 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 					continue;
 				}
 				for (j = 0; j < n; j++) {
-					if (*(int*) ((char*) work.recs[j] + 4) == work.score[k]) {
+					if (work.score[k] == *(int*) ((char*) work.recs[j] + 4)) {
 						work.vote[j]++;
 					}
 				}
 			}
 			best = -1;
-			pick = -1;
+			remain = -1;
 			tie = 1;
 			for (j = 0; j < n; j++) {
 				if ((int) work.vote[j] > best) {
 					tie = 0;
 					best = work.vote[j];
-					pick = j;
+					remain = j;
 				}
 				else if ((int) work.vote[j] == best) {
 					tie = 1;
 				}
 			}
 			if (!tie) {
-				version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[pick], 0, 1, 0xff);
+				version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[remain], 0, 1, 0xff);
 				if (version != -1) {
 					do {
 						if (cm_GetCommandStatus(version) != 0) {
@@ -3160,12 +3162,12 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 				k = (unsigned short) gm_RandomMod(n);
 				for (j = n; j != 0; j--) {
 					if (work.vote[k] == best) {
-						pick = k;
+						remain = k;
 						break;
 					}
 					k = (k + 1) % n;
 				}
-				version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[pick], 0, 1, 0xff);
+				version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[remain], 0, 1, 0xff);
 				if (version != -1) {
 					do {
 						if (cm_GetCommandStatus(version) != 0) {

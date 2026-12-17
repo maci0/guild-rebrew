@@ -350,8 +350,10 @@ int ai_MeisterTrade(char* o, char* bld)
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
-				price = (int) gm_GetSeasonPrice(t->object_id, gm_ActiveTownIndex);
-				j = 0x7d00 / price;
+				{
+    				price = (int) gm_GetSeasonPrice(t->object_id, gm_ActiveTownIndex);
+    				j = 0x7d00 / price;
+				}
 				if (j < 1) {
 					j = 1;
 				}
@@ -371,7 +373,7 @@ int ai_MeisterTrade(char* o, char* bld)
 			/* 0x02a5-0x0334: dump full town stock */
 			for (i = 0; i < ai_ProductionGoodsCount; i++) {
 				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
-				if ((t->flags54 & 6) != 0) {
+				if (0 != (t->flags54 & 6)) {
 					continue;
 				}
 				if (t->available_quantity <= gm_GetStorageSlotCapacity(bld, t->object_id) * 3 / 4) {
@@ -382,7 +384,7 @@ int ai_MeisterTrade(char* o, char* bld)
 					tmp = 5;
 				}
 				t->sell_quantity = tmp;
-				if (tmp > t->available_quantity) {
+				if (t->available_quantity < tmp) {
 					t->sell_quantity = t->available_quantity;
 					tmp = t->available_quantity;
 				}
@@ -456,7 +458,7 @@ next_request:
 		return 1;
 	}
 	tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
-	if (r->f_1c.s32 != tp->entity_id.s32) {
+	if (tp->entity_id.s32 != r->f_1c.s32) {
 		goto tail;
 	}
 	if (r->f_12.u8 < 0x21) {

@@ -123,9 +123,9 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		int die;
 		skill = gm_GetEntitySkill(entity, 0);
 		r2 = gm_RandomFloat01();
-		val = *diceCount;
-		i = 0;
 		sum = 0;
+		i = 0;
+		val = *diceCount;
 		while (i < val) {
 			sum += dice[i];
 			i++;

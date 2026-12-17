@@ -171,7 +171,7 @@ void cut_RunAuction(int* arg)
 		sprintf(label, str_fmt_s, "W1");
 	}
 	npc = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
-	if (npc != 0) {
+	if (0 != npc) {
 		d3_TransformPoint(npc, npc + 0x4c, bid);
 	}
 	auctioneer = (int) cut_CreateCharacterAtPosition(line, bid);
@@ -255,7 +255,7 @@ void cut_RunAuction(int* arg)
 			if (table[1] != 0 && bidders[i] != 0) {
 				cand = table[0];
 				states[i] = cand;
-				if (cand > best) {
+				if (best < cand) {
 					best = cand;
 					besti = i;
 					price = cand;
@@ -319,7 +319,7 @@ void cut_RunAuction(int* arg)
 			);
 			other = gm_GetGuildHall(1);
 			other = gm_QueryEntities(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
-			if (found == bidders[besti]) {
+			if (bidders[besti] == found) {
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) ((char*) other + 2),
 					*(int*) ((char*) bidders[besti] + 4),
@@ -355,7 +355,7 @@ void cut_RunAuction(int* arg)
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 7, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa5, (void*) building);
-		if (((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == arg[3]) {
+		if (arg[3] == ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) {
 			cm_SendSetGebBesitzer(
 				*(int*) ((char*) building + 1),
 				*(int*) (gm_CityEntity + 4),

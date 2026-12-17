@@ -288,7 +288,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			}
 
 			for (j = 0; j < candidate_count; j++) {
-				if (ai_ActionCandidates[j].entity == (char*) arr[2 + i]) {
+				if ((char*) arr[2 + i] == ai_ActionCandidates[j].entity) {
 					ai_ActionCandidates[j].flags |= 2;
 
 					break;

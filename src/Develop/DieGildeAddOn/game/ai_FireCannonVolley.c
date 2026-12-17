@@ -129,9 +129,9 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		pos.z += delta.z;
 		delta.x = flt_neg_5_0 * gm_CannonSpreadAxisX;
 		delta.y = flt_neg_5_0 * gm_CannonSpreadAxisY;
-		delta.z = flt_neg_5_0 * gm_CannonSpreadAxisZ;
-		pos2.x += delta.x;
 		pos2.y += delta.y;
+		pos2.x += delta.x;
+		delta.z = flt_neg_5_0 * gm_CannonSpreadAxisZ;
 		pos2.z += delta.z;
 		d3_SpawnPhysicsParticle(buf2, &pos.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
 		d3_SpawnPhysicsParticle(buf1, &pos2.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);

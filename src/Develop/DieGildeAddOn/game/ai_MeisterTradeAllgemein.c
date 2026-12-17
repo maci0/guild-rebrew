@@ -690,7 +690,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					break;
 				}
 			}
-			if (*p != 0) {
+			if (0 != *p) {
 				goto next_collect;
 			}
 		clear_slot:
