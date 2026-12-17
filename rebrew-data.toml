@@ -136482,3 +136482,117 @@ size = 19
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-17T07:55:30+00:00"
+
+["GOLDTL.0x006ad56c"]
+type = "int[5]"
+name = "d2_CardGameButtonIds"
+size = 20
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:37+00:00"
+
+["GOLDTL.0x014b5c48"]
+type = "char*[5]"
+name = "d2_CardGameButtonText"
+size = 20
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T19:16:03+00:00"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+
+["GOLDTL.0x006ad5d8"]
+type = "char[25]"
+name = "str_Locations_zigeuner_poker"
+size = 25
+section = ".data"
+kind = "STRING"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:37+00:00"
+
+["GOLD.0x0062dda0"]
+type = "int"
+name = "d2_CardGameFormId"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:39+00:00"
+
+["GOLD.0x0062dda4"]
+type = "int[5]"
+name = "d2_CardGameButtonIds"
+size = 20
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:39+00:00"
+
+["GOLD.0x0062ddb8"]
+type = "int"
+name = "d2_CardGameBetGaugeId"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:39+00:00"
+
+["GOLD.0x0062ddbc"]
+type = "CARD_ROW_WIN[3]"
+name = "d2_CardGameRowWindows"
+size = 84
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:39+00:00"
+
+["GOLD.0x0144aae8"]
+type = "char*[5]"
+name = "d2_CardGameButtonText"
+size = 20
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T19:16:05+00:00"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+
+["GOLD.0x0062de10"]
+type = "char[25]"
+name = "str_Locations_zigeuner_poker"
+size = 25
+section = ".data"
+kind = "STRING"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:39+00:00"
+
+["GOLDDETL.0x00657074"]
+type = "int[5]"
+name = "d2_CardGameButtonIds"
+size = 20
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:41+00:00"
+
+["GOLDDETL.0x0145aba8"]
+type = "char*[5]"
+name = "d2_CardGameButtonText"
+size = 20
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-17T19:16:07+00:00"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+
+["GOLDDETL.0x006570e0"]
+type = "char[25]"
+name = "str_Locations_zigeuner_poker"
+size = 25
+section = ".data"
+kind = "STRING"
+updated_by = "data"
+updated_at = "2026-12-17T18:48:41+00:00"

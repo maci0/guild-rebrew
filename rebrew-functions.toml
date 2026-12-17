@@ -661957,36 +661957,36 @@ changed_at = "2026-11-20T11:31:56.178316+00:00"
 updated_by = "test"
 ["GOLDTL.0x005e6ba0"]
 size = 359
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T19:18:09+00:00"
 file = "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c"
 kind = "FUNCTION"
 name = "d2_OpenPokerDialog"
 symbol = "_d2_OpenPokerDialog"
-status = "EXACT"
+status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x005e6ba0".verification]
-source_hash = "4c5b610b5168d80eac5ddd5a1f2567317abb44802f9bc41a5a07b62f39fd9a58"
+source_hash = "10cbb7dd37601ddf28e0e007781fc3b8ba0e6a13d25d52d8a77f47ecfd8e2602"
 reference_hash = "65c768949aa94d841fd440a7472348868a817ea559118abf6349127458267406"
 reference_size = "359"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a235f287c03ad4c0c7860adbe392720a047f8430e3f12d0c22263108a2ad1b53"
+compiler_hash = "8163ff37206784ec1d0f4c88acdb7eeedc8e84845b8843f2678eecc612a5ca42"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e6ba0"
 context_hash = ""
 defines = "(none)"
-input_hash = "39de0cb593628d1620930839be5923c40a51c18c954d75712f7d3ffe90c99724"
+input_hash = "2482f04d7312a9f010bc46bcb00106d0c7510d5204606504e25744b43c7a5c05"
 aligned_pairs = 93
 target_instructions = 93
 candidate_instructions = 93
 hunks = 0
 similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-12T00:55:30+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T19:18:09+00:00"
 
 [["GOLDTL.0x005e6ba0".binding_history]]
 action = "retire"
@@ -662058,6 +662058,12 @@ symbol = "_fcn_005e6ba0"
 old_status = "STUB"
 new_status = "EXACT"
 changed_at = "2026-10-25T18:32:15.597081+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005e6ba0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-17T19:18:09.526850+00:00"
 updated_by = "test"
 ["GOLDTL.0x0040f1c0"]
 size = 371
@@ -781992,37 +781998,36 @@ symbol = "_d3_ComputeObjectBounds"
 kind = "FUNCTION"
 ["GOLD.0x005d9f30"]
 size = 359
-updated_by = "blocker"
-updated_at = "2026-12-08T19:15:13+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T19:18:14+00:00"
 file = "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c"
 name = "d2_OpenPokerDialog"
 symbol = "_d2_OpenPokerDialog"
 kind = "FUNCTION"
-status = "STUB"
+status = "RELOC"
 similarity = 100.0
-blocker = "Instruction stream equals the GOLDTL EXACT body; every mismatch is a data relocation (poker dialog state at Gold 0x62dda0..0x62de10) whose symbols have no GOLD data rows yet."
 
 ["GOLD.0x005d9f30".verification]
-source_hash = "4c5b610b5168d80eac5ddd5a1f2567317abb44802f9bc41a5a07b62f39fd9a58"
+source_hash = "10cbb7dd37601ddf28e0e007781fc3b8ba0e6a13d25d52d8a77f47ecfd8e2602"
 reference_hash = "7d0c6b125d853caf336fe48bcdd3ce1d5616256ba7a8ed725443298ffd266bf6"
 reference_size = "359"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "a235f287c03ad4c0c7860adbe392720a047f8430e3f12d0c22263108a2ad1b53"
+compiler_hash = "1e5d8e2670c9c49e4e82be9268e3143bf2d2bea8c2923fbe0c1c9161fdd47ae2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d9f30"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "014851686d195490750dc2aa506fe89311518a64e4c5dc4c16b1ad777da6a49d"
+input_hash = "0caecaf0bacfc3b57d7c3c2e8a522f6b3bc2d86595240f4a9700798529050b0b"
 aligned_pairs = 93
 target_instructions = 93
 candidate_instructions = 93
 hunks = 0
 similarity = 100.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:56:33+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T19:18:14+00:00"
 
 [["GOLD.0x005d9f30".binding_history]]
 action = "retire"
@@ -782168,6 +782173,12 @@ file = "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c"
 name = "d2_OpenPokerDialog"
 symbol = "_d2_OpenPokerDialog"
 kind = "FUNCTION"
+
+[["GOLD.0x005d9f30".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T19:18:14.991973+00:00"
+updated_by = "test"
 ["GOLD.0x0048ff40"]
 size = 361
 updated_by = "test"
@@ -890556,10 +890567,6 @@ evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that me
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLDTL]
 source_hash = "2e925fef1b14de0e09c921f2f0ead2cf216d9cebc15ab3560daa027ea00c853f"
 evidence = "Manual register bank (push edi/esi/eax/ebx/edx/ecx/ebp with duplicated edi/esi saves), shared mid-body epilogue at 0x47a55e, rep movsd run copy and and 0x3def / 0x3defbdef mask merges; 0x60 PUSHAD-family and 16-bit masks are not compiler-emitted for this routine. Reconstructed as a normal C function with an inline __asm block over 0x47a326..0x47a564; absolute scratch/mask operands emitted as native bytes. EXACT 586/586, reloc 0."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_OpenPokerDialog.c".d2_OpenPokerDialog.GOLDTL]
-source_hash = "320fb73449f3c7ae00c5ac2faa77764bd191ea136142a86e91631550fefe21f8"
-evidence = "Whole-function naked assembly: the reference extent is an ABI shape MSVC 6 C mode cannot express; bytes transcribed instruction for instruction. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/net/nt_ListenForServerAnnouncements.c".nt_ListenForServerAnnouncements.GOLD]
 source_hash = "3bb0656426b2d91ee837686949cf9d6f97f927a778d629aaccc2de9ce0739fd9"
@@ -1056280,33 +1056287,39 @@ name = "d2_OpenPokerDialog"
 kind = "FUNCTION"
 symbol = "_d2_OpenPokerDialog"
 size = 359
-blocker = "German twin of the shared GOLDTL 0x005e6ba0 definition does not reproduce the German bytes (rebrew test STUB: STUB: 146 byte diffs). German variant not reconstructed yet."
-status = "STUB"
+status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T19:18:19+00:00"
 
 ["GOLDDETL.0x005c7e60".verification]
-source_hash = "4c5b610b5168d80eac5ddd5a1f2567317abb44802f9bc41a5a07b62f39fd9a58"
+source_hash = "10cbb7dd37601ddf28e0e007781fc3b8ba0e6a13d25d52d8a77f47ecfd8e2602"
 reference_hash = "7580bf7c04bee7bce4d76d5a2951e44df3ab3040d50daa11bc4fdfc47378f544"
 reference_size = "359"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a235f287c03ad4c0c7860adbe392720a047f8430e3f12d0c22263108a2ad1b53"
+compiler_hash = "8163ff37206784ec1d0f4c88acdb7eeedc8e84845b8843f2678eecc612a5ca42"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5c7e60"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "fae5359e0c1cab769af859b5dc92372e8fe0747f9db75118618423fa283ccf82"
+input_hash = "d2e56c6f451929aef53fec1e97923dfed97d7db1468afca4517940533764a000"
 aligned_pairs = 93
 target_instructions = 93
 candidate_instructions = 93
 hunks = 0
 similarity = 100.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:57:41+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T19:18:19+00:00"
+
+
+[["GOLDDETL.0x005c7e60".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T19:18:19.446385+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00582cf0"]
 file = "src/Develop/Units/d2.v1/d2_OpenRaubzugDialog.c"
 name = "d2_OpenRaubzugDialog"

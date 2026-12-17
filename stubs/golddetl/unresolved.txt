@@ -659,7 +659,7 @@ cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_Sky
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_Tod_ed3
 d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SuppressOverlay
 d2_ShowCombatEndCutscene.c.obj : error LNK2001: unresolved external symbol _cut_CombatAttackerEntity
-d2_quick_slots_gelage.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindowId
+d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindowId
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindow
 cut_QueueHideCharacter.c.obj : error LNK2001: unresolved external symbol _cut_DefaultStamp14
 cut_RandFloat.c.obj : error LNK2001: unresolved external symbol _str_cut_rndfloat_f
@@ -2410,6 +2410,10 @@ d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_Scrollb
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_ScrollbarDownButtonId
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsActiveTab
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _str_Panel_player_stats
+d2_OpenPokerDialog.c.obj : error LNK2001: unresolved external symbol _d2_CardGameButtonIds
+d2_OpenPokerDialog.c.obj : error LNK2001: unresolved external symbol _d2_CardGameButtonText
+d2_OpenPokerDialog.c.obj : error LNK2001: unresolved external symbol _d2_CardGameBetGaugeId
+d2_OpenPokerDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_zigeuner_poker
 d2_OpenRathausGebInfo.c.obj : error LNK2001: unresolved external symbol _s_6b5c60
 d2_OpenRathausGebInfo.c.obj : error LNK2001: unresolved external symbol _s_6aade4
 d2_OpenRaubzugDialog.c.obj : error LNK2001: unresolved external symbol _g_14abd04
@@ -3082,7 +3086,6 @@ d2_UpdateBuildingGroundplan.c.obj : error LNK2001: unresolved external symbol _d
 d2_UpdateBuildingGroundplan.c.obj : error LNK2001: unresolved external symbol _d2_GroundplanCachedContextIdx
 d2_UpdateCardGameBetGauge.c.obj : error LNK2001: unresolved external symbol _g_776648
 d2_UpdateCardGameBetGauge.c.obj : error LNK2001: unresolved external symbol _g_776644
-d2_UpdateCardGameBetGauge.c.obj : error LNK2001: unresolved external symbol _d2_CardGameBetGaugeId
 d2_UpdateCityScrollMap.c.obj : error LNK2001: unresolved external symbol _d2_HoverLatchedFlag
 d2_UpdateCombatFrame.c.obj : error LNK2001: unresolved external symbol _d2_CombatSpecialActionBtnId
 d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _str_1N1_i

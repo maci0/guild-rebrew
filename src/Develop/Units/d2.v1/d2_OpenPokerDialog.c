@@ -1,465 +1,65 @@
-/* Whole-function naked transcription of the reference extent. Reference
- * relocations at call sites are not reproduced; the emitted bytes are the
- * reference encodings. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+/* SIZE 0x1c */
+typedef struct {
+	int win;
+	int items[6];
+} CARD_ROW_WIN;
+
+extern char str_Locations_zigeuner_poker[];
+extern int d2_CardGameFormId;
+extern int d2_CardGameButtonIds[5];
+extern int d2_CardGameBetGaugeId;
+extern CARD_ROW_WIN d2_CardGameRowWindows[];
+extern char* d2_CardGameButtonText[5];
+
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+int d2_SetForm(int, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+#if defined(REBREW_GOLD)
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_SetElementEnabled d2_SetElementEnabledVisibility
+#else
+void d2_CenterDialogWindows(int);
+void d2_SetElementEnabled(int, int);
+#endif
+
+static __inline void d2_ResetCardRow(CARD_ROW_WIN* row, int active)
+{
+	int i;
+	row->win = d2_CurrentWindowId;
+	for (i = 0; i < 5; i++) {
+		row->items[i] = -1;
+	}
+	row->items[5] = active;
+}
+
 /* ADDRESS: GOLDTL 0x005e6ba0 */
 /* ADDRESS: GOLD 0x005d9f30 */
 /* ADDRESS: GOLDDETL 0x005c7e60 */
-__declspec(naked) void d2_OpenPokerDialog(void)
+int d2_OpenPokerDialog(void)
 {
-	/* clang-format off */
-	__asm {
-		/* 0x005E6BA0  mov eax, dword ptr [0x6ad568] */
-		_emit 0xA1
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BA5  push edi */
-		_emit 0x57
-		/* 0x005E6BA6  or edi, 0xffffffff */
-		_emit 0x83
-		_emit 0xCF
-		_emit 0xFF
-		/* 0x005E6BA9  cmp eax, edi */
-		_emit 0x3B
-		_emit 0xC7
-		/* 0x005E6BAB  je 0x5e6bb1 */
-		_emit 0x74
-		_emit 0x04
-		/* 0x005E6BAD  xor eax, eax */
-		_emit 0x33
-		_emit 0xC0
-		/* 0x005E6BAF  pop edi */
-		_emit 0x5F
-		/* 0x005E6BB0  ret  */
-		_emit 0xC3
-		/* 0x005E6BB1  push 0x6ad5d8 */
-		_emit 0x68
-		_emit 0xD8
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BB6  push 0 */
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BB8  push 0 */
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BBA  call 0x470820 */
-		_emit 0xE8
-		_emit 0x61
-		_emit 0x9C
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6BBF  add esp, 0xc */
-		_emit 0x83
-		_emit 0xC4
-		_emit 0x0C
-		/* 0x005E6BC2  cmp eax, edi */
-		_emit 0x3B
-		_emit 0xC7
-		/* 0x005E6BC4  mov dword ptr [0x6ad568], eax */
-		_emit 0xA3
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BC9  jne 0x5e6bcf */
-		_emit 0x75
-		_emit 0x04
-		/* 0x005E6BCB  xor eax, eax */
-		_emit 0x33
-		_emit 0xC0
-		/* 0x005E6BCD  pop edi */
-		_emit 0x5F
-		/* 0x005E6BCE  ret  */
-		_emit 0xC3
-		/* 0x005E6BCF  push 0 */
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BD1  push 0 */
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BD3  mov dword ptr [0x6ad580], edi */
-		_emit 0x89
-		_emit 0x3D
-		_emit 0x80
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BD9  call 0x473a90 */
-		_emit 0xE8
-		_emit 0xB2
-		_emit 0xCE
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6BDE  mov eax, dword ptr [0x6ad568] */
-		_emit 0xA1
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BE3  push eax */
-		_emit 0x50
-		/* 0x005E6BE4  call 0x471b60 */
-		_emit 0xE8
-		_emit 0x77
-		_emit 0xAF
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6BE9  mov ecx, dword ptr [0x6ad568] */
-		_emit 0x8B
-		_emit 0x0D
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BEF  push 1 */
-		_emit 0x6A
-		_emit 0x01
-		/* 0x005E6BF1  push ecx */
-		_emit 0x51
-		/* 0x005E6BF2  call 0x4727a0 */
-		_emit 0xE8
-		_emit 0xA9
-		_emit 0xBB
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6BF7  mov ecx, dword ptr [0x6ad568] */
-		_emit 0x8B
-		_emit 0x0D
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6BFD  mov edx, dword ptr [0x772514] */
-		_emit 0x8B
-		_emit 0x15
-		_emit 0x14
-		_emit 0x25
-		_emit 0x77
-		_emit 0x00
-		/* 0x005E6C03  mov eax, edi */
-		_emit 0x8B
-		_emit 0xC7
-		/* 0x005E6C05  push 2 */
-		_emit 0x6A
-		_emit 0x02
-		/* 0x005E6C07  mov dword ptr [0x6ad5a4], eax */
-		_emit 0xA3
-		_emit 0xA4
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C0C  push ecx */
-		_emit 0x51
-		/* 0x005E6C0D  mov dword ptr [0x6ad5a8], eax */
-		_emit 0xA3
-		_emit 0xA8
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C12  mov dword ptr [0x6ad5a0], edx */
-		_emit 0x89
-		_emit 0x15
-		_emit 0xA0
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C18  mov dword ptr [0x6ad5ac], eax */
-		_emit 0xA3
-		_emit 0xAC
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C1D  mov dword ptr [0x6ad5b8], 0 */
-		_emit 0xC7
-		_emit 0x05
-		_emit 0xB8
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		/* 0x005E6C27  mov dword ptr [0x6ad5b0], eax */
-		_emit 0xA3
-		_emit 0xB0
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C2C  mov dword ptr [0x6ad5b4], eax */
-		_emit 0xA3
-		_emit 0xB4
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C31  call 0x4727a0 */
-		_emit 0xE8
-		_emit 0x6A
-		_emit 0xBB
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6C36  mov ecx, dword ptr [0x6ad568] */
-		_emit 0x8B
-		_emit 0x0D
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C3C  mov edx, dword ptr [0x772514] */
-		_emit 0x8B
-		_emit 0x15
-		_emit 0x14
-		_emit 0x25
-		_emit 0x77
-		_emit 0x00
-		/* 0x005E6C42  mov eax, edi */
-		_emit 0x8B
-		_emit 0xC7
-		/* 0x005E6C44  push 3 */
-		_emit 0x6A
-		_emit 0x03
-		/* 0x005E6C46  mov dword ptr [0x6ad5c0], eax */
-		_emit 0xA3
-		_emit 0xC0
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C4B  push ecx */
-		_emit 0x51
-		/* 0x005E6C4C  mov dword ptr [0x6ad5c4], eax */
-		_emit 0xA3
-		_emit 0xC4
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C51  mov dword ptr [0x6ad5bc], edx */
-		_emit 0x89
-		_emit 0x15
-		_emit 0xBC
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C57  mov dword ptr [0x6ad5c8], eax */
-		_emit 0xA3
-		_emit 0xC8
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C5C  mov dword ptr [0x6ad5d4], 0 */
-		_emit 0xC7
-		_emit 0x05
-		_emit 0xD4
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		/* 0x005E6C66  mov dword ptr [0x6ad5cc], eax */
-		_emit 0xA3
-		_emit 0xCC
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C6B  mov dword ptr [0x6ad5d0], eax */
-		_emit 0xA3
-		_emit 0xD0
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C70  call 0x4727a0 */
-		_emit 0xE8
-		_emit 0x2B
-		_emit 0xBB
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6C75  mov eax, dword ptr [0x6ad568] */
-		_emit 0xA1
-		_emit 0x68
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C7A  mov edx, dword ptr [0x772514] */
-		_emit 0x8B
-		_emit 0x15
-		_emit 0x14
-		_emit 0x25
-		_emit 0x77
-		_emit 0x00
-		/* 0x005E6C80  mov dword ptr [0x6ad588], edi */
-		_emit 0x89
-		_emit 0x3D
-		_emit 0x88
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C86  push 6 */
-		_emit 0x6A
-		_emit 0x06
-		/* 0x005E6C88  mov dword ptr [0x6ad58c], edi */
-		_emit 0x89
-		_emit 0x3D
-		_emit 0x8C
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C8E  push eax */
-		_emit 0x50
-		/* 0x005E6C8F  mov dword ptr [0x6ad590], edi */
-		_emit 0x89
-		_emit 0x3D
-		_emit 0x90
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C95  mov dword ptr [0x6ad584], edx */
-		_emit 0x89
-		_emit 0x15
-		_emit 0x84
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6C9B  mov dword ptr [0x6ad594], edi */
-		_emit 0x89
-		_emit 0x3D
-		_emit 0x94
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6CA1  mov dword ptr [0x6ad59c], 1 */
-		_emit 0xC7
-		_emit 0x05
-		_emit 0x9C
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		_emit 0x01
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		/* 0x005E6CAB  mov dword ptr [0x6ad598], edi */
-		_emit 0x89
-		_emit 0x3D
-		_emit 0x98
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6CB1  call 0x4727a0 */
-		_emit 0xE8
-		_emit 0xEA
-		_emit 0xBA
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6CB6  mov ecx, dword ptr [0x14b5c58] */
-		_emit 0x8B
-		_emit 0x0D
-		_emit 0x58
-		_emit 0x5C
-		_emit 0x4B
-		_emit 0x01
-		/* 0x005E6CBC  mov edx, dword ptr [0x14b5c54] */
-		_emit 0x8B
-		_emit 0x15
-		_emit 0x54
-		_emit 0x5C
-		_emit 0x4B
-		_emit 0x01
-		/* 0x005E6CC2  mov eax, dword ptr [0x14b5c50] */
-		_emit 0xA1
-		_emit 0x50
-		_emit 0x5C
-		_emit 0x4B
-		_emit 0x01
-		/* 0x005E6CC7  push ecx */
-		_emit 0x51
-		/* 0x005E6CC8  mov ecx, dword ptr [0x14b5c4c] */
-		_emit 0x8B
-		_emit 0x0D
-		_emit 0x4C
-		_emit 0x5C
-		_emit 0x4B
-		_emit 0x01
-		/* 0x005E6CCE  push edx */
-		_emit 0x52
-		/* 0x005E6CCF  mov edx, dword ptr [0x14b5c48] */
-		_emit 0x8B
-		_emit 0x15
-		_emit 0x48
-		_emit 0x5C
-		_emit 0x4B
-		_emit 0x01
-		/* 0x005E6CD5  push eax */
-		_emit 0x50
-		/* 0x005E6CD6  mov eax, dword ptr [0x772514] */
-		_emit 0xA1
-		_emit 0x14
-		_emit 0x25
-		_emit 0x77
-		_emit 0x00
-		/* 0x005E6CDB  push ecx */
-		_emit 0x51
-		/* 0x005E6CDC  push edx */
-		_emit 0x52
-		/* 0x005E6CDD  push 5 */
-		_emit 0x6A
-		_emit 0x05
-		/* 0x005E6CDF  push 0x6ad56c */
-		_emit 0x68
-		_emit 0x6C
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6CE4  push 0 */
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6CE6  push eax */
-		_emit 0x50
-		/* 0x005E6CE7  call 0x533a60 */
-		_emit 0xE8
-		_emit 0x74
-		_emit 0xCD
-		_emit 0xF4
-		_emit 0xFF
-		/* 0x005E6CEC  mov ecx, dword ptr [0x6ad574] */
-		_emit 0x8B
-		_emit 0x0D
-		_emit 0x74
-		_emit 0xD5
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6CF2  add esp, 0x50 */
-		_emit 0x83
-		_emit 0xC4
-		_emit 0x50
-		/* 0x005E6CF5  push 0 */
-		_emit 0x6A
-		_emit 0x00
-		/* 0x005E6CF7  push ecx */
-		_emit 0x51
-		/* 0x005E6CF8  call 0x472640 */
-		_emit 0xE8
-		_emit 0x43
-		_emit 0xB9
-		_emit 0xE8
-		_emit 0xFF
-		/* 0x005E6CFD  add esp, 8 */
-		_emit 0x83
-		_emit 0xC4
-		_emit 0x08
-		/* 0x005E6D00  mov eax, 1 */
-		_emit 0xB8
-		_emit 0x01
-		_emit 0x00
-		_emit 0x00
-		_emit 0x00
-		/* 0x005E6D05  pop edi */
-		_emit 0x5F
-		/* 0x005E6D06  ret  */
-		_emit 0xC3
+	if (d2_CardGameFormId != -1) {
+		return 0;
 	}
-	/* clang-format on */
+	d2_CardGameFormId = d2_LoadForm(0, 0, str_Locations_zigeuner_poker);
+	if (d2_CardGameFormId == -1) {
+		return 0;
+	}
+	d2_CardGameBetGaugeId = -1;
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterDialogWindows(d2_CardGameFormId);
+	d2_SetForm(d2_CardGameFormId, 1);
+	d2_ResetCardRow(&d2_CardGameRowWindows[1], 0);
+	d2_SetForm(d2_CardGameFormId, 2);
+	d2_ResetCardRow(&d2_CardGameRowWindows[2], 0);
+	d2_SetForm(d2_CardGameFormId, 3);
+	d2_ResetCardRow(&d2_CardGameRowWindows[0], 1);
+	d2_SetForm(d2_CardGameFormId, 6);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, d2_CardGameButtonIds, 5, d2_CardGameButtonText[0],
+		d2_CardGameButtonText[1], d2_CardGameButtonText[2], d2_CardGameButtonText[3], d2_CardGameButtonText[4]);
+	d2_SetElementEnabled(d2_CardGameButtonIds[2], 0);
+	return 1;
 }

@@ -71,3 +71,5 @@ GOLDDETL 0x004b1eb0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/1
 
 # 2026-12-17: stray row dropped with rebrew orphans drop (docs/provenance.md); 0x57d250 is a Gold VA, inside he_UpdateEvent0a1 in GoldTL.
 GOLDTL 0x0057d250 Reviewed 2026-12-17: stray Gold-VA test row dropped, not a GoldTL function start
+# 2026-12-18: d2_OpenPokerDialog replaced its whole-function _emit transcription with C (docs/provenance.md); RELOC 359/359, and the raw GoldTL link places only 15 of 5167 functions at their reference VA, so linked EXACT cannot be re-earned yet.
+GOLDTL 0x005e6ba0 Reviewed 2026-12-18: naked transcription replaced by C, RELOC 359/359; linked EXACT awaits a placement-matched raw link
