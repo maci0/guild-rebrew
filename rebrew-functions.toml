@@ -957769,8 +957769,10 @@ target_instructions = 43
 candidate_instructions = 43
 hunks = 3
 similarity = 90.697674
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
+
 ["GOLDDETL.0x004edb20"]
 file = "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c"
 name = "gm_CalcTownSlotProductionSupply"
@@ -957800,8 +957802,10 @@ target_instructions = 67
 candidate_instructions = 67
 hunks = 1
 similarity = 98.507462
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
+
 ["GOLDDETL.0x004ee060"]
 file = "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c"
 name = "gm_QueryEntities"
@@ -967756,8 +967760,10 @@ target_instructions = 114
 candidate_instructions = 114
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x0048caf0"]
 file = "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterKerker.c"
 name = "ai_RunBuergermeisterKerker"
@@ -967884,8 +967890,10 @@ target_instructions = 127
 candidate_instructions = 127
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x0047d650"]
 file = "src/Develop/DieGildeAddOn/game/ai_RunCannonTower.c"
 name = "ai_RunCannonTower"
@@ -969987,8 +969995,10 @@ target_instructions = 109
 candidate_instructions = 109
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x00483c40"]
 file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 name = "ai_SelectEntityMethod"
@@ -971622,8 +971632,10 @@ target_instructions = 149
 candidate_instructions = 149
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x0049a160"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
 name = "ai_StartEhrerbietung"
@@ -971685,8 +971697,10 @@ target_instructions = 46
 candidate_instructions = 46
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x004721a0"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
 name = "ai_StartGrabpflege"
@@ -972127,8 +972141,10 @@ target_instructions = 217
 candidate_instructions = 217
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x00499f20"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
 name = "ai_StartTheater"
@@ -1007632,8 +1007648,10 @@ target_instructions = 37
 candidate_instructions = 37
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
+
 ["GOLDDETL.0x00496600"]
 file = "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c"
 name = "gm_ResolveCardGameWinner"
@@ -1014604,26 +1014622,26 @@ updated_by = "test"
 updated_at = "2026-12-17T03:58:25+00:00"
 
 ["GOLDDETL.0x0052fac0".verification]
-source_hash = "9ee937bca2a26fa67fce23e198db25a1afb3cb36365366e838e91f1215e75e33"
+source_hash = "03f132ad8a87d172d26ae11ffa5111c54c25cc5267b74c7d1f5588b9b06382fd"
 reference_hash = "79be682a72429169b70ec0452d8500a7c8ba324fecbe93c5a187c161a37fe6bf"
 reference_size = "808"
 headers_hash = "45902cd2dc0ccd583d3936d012678d8339a7d0d89ed8e9b8263370325f05c268"
-compiler_hash = "8b47fe0b1784b8df9b341910c4a363988f3ca2471fedae0badb3c8dee3e0fd64"
+compiler_hash = "d76de3862ead13403dfcb52972864947946cf7fa91b1e214770ed8eccad2ffa1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x52fac0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "50a639fd75e9e72559e5672249368c7a3fc50f20cb1bb3aad54d02daf2627ee9"
-aligned_pairs = 235
+input_hash = "2c58e431371371889b8195e7d003d4c1763cc10c9ff367451cc7a114bd7a2920"
+aligned_pairs = 236
 target_instructions = 243
 candidate_instructions = 243
-hunks = 9
-similarity = 96.707818
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:39+00:00"
+hunks = 7
+similarity = 97.119341
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T05:55:10+00:00"
 ["GOLDDETL.0x00531770"]
 file = "src/Develop/DieGildeAddOn/game/he_HandleAction0x2e.c"
 name = "he_HandleAction0x2e"
@@ -1017149,8 +1017167,10 @@ target_instructions = 19
 candidate_instructions = 19
 hunks = 3
 similarity = 84.210526
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
+
 ["GOLDDETL.0x005979b0"]
 file = "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof13.c"
 name = "he_NotifyFriedhof13"
@@ -1017180,8 +1017200,10 @@ target_instructions = 19
 candidate_instructions = 19
 hunks = 3
 similarity = 84.210526
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
+
 ["GOLDDETL.0x005976b0"]
 file = "src/Develop/DieGildeAddOn/game/he_NotifyFriedhofEvent08.c"
 name = "he_NotifyFriedhofEvent08"
@@ -1026822,8 +1026844,10 @@ target_instructions = 184
 candidate_instructions = 184
 hunks = 6
 similarity = 96.73913
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x0049d720"]
 file = "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c"
 name = "hst_HandleStadtkasse"
@@ -1038177,8 +1038201,10 @@ target_instructions = 13
 candidate_instructions = 13
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
+
 ["GOLDDETL.0x00427bb0"]
 file = "src/Develop/Units/m_alloc/tb_StartTimer.c"
 name = "tb_StartTimer"
@@ -1042756,8 +1042782,10 @@ target_instructions = 33
 candidate_instructions = 33
 hunks = 6
 similarity = 78.787878
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x00462ca0"]
 file = "src/Develop/Units/d2.v1/d2_AddElementToWindow.c"
 name = "d2_AddElementToWindow"
@@ -1054195,8 +1054223,10 @@ target_instructions = 8
 candidate_instructions = 8
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
+
 ["GOLDDETL.0x004663c0"]
 file = "src/Develop/Units/d2.v1/d2_ResetSelectionAndInput.c"
 name = "d2_ResetSelectionAndInput"
@@ -1065035,8 +1065065,10 @@ target_instructions = 14
 candidate_instructions = 14
 hunks = 1
 similarity = 92.857142
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
+
 ["GOLDDETL.0x00566770"]
 file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_ResetTutorialStep"
@@ -1065104,8 +1065136,10 @@ target_instructions = 5
 candidate_instructions = 5
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
+
 ["GOLDDETL.0x00566380"]
 file = "src/Develop/Units/d2.v1/d2_tutorial.c"
 name = "d2_CloseTutorialProgress"
@@ -1065135,8 +1065169,10 @@ target_instructions = 10
 candidate_instructions = 10
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
+
 ["GOLDDETL.0x004d14a0"]
 file = "src/Develop/Units/d2.v1/d3snd_PlaySoundEffectIfAllowed.c"
 name = "d3snd_PlaySoundEffectIfAllowed"
@@ -1072539,8 +1072575,10 @@ target_instructions = 183
 candidate_instructions = 183
 hunks = 7
 similarity = 96.174863
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
+
 ["GOLDDETL.0x0052ce60"]
 file = "src/Develop/Units/d3/d3_FreeEventGfxSlot.c"
 name = "d3_FreeEventGfxSlot"
@@ -1076080,8 +1076118,10 @@ target_instructions = 44
 candidate_instructions = 44
 hunks = 0
 similarity = 100.0
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
+
 ["GOLDDETL.0x00443bb0"]
 file = "src/Develop/Units/d3/d3_ReadFaceMaterialId.c"
 name = "d3_ReadFaceMaterialId"
@@ -1087499,8 +1087539,10 @@ target_instructions = 106
 candidate_instructions = 106
 hunks = 3
 similarity = 97.169811
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
+
 ["GOLDDETL.0x00451e40"]
 file = "src/Develop/Units/d3/d3_LoadTextureSurfaceTl.c"
 name = "d3_LoadTextureSurfaceTl"
@@ -1089166,8 +1089208,10 @@ target_instructions = 8
 candidate_instructions = 8
 hunks = 1
 similarity = 87.5
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
 ["GOLDDETL.0x004a9ca0"]
 file = "src/Develop/Units/m_alloc/gm_FreeAmbientAnimalSlots.c"
 name = "gm_FreeAmbientAnimalSlots"
@@ -1091288,8 +1091332,10 @@ target_instructions = 62
 candidate_instructions = 62
 hunks = 1
 similarity = 98.387096
+writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
+
 ["GOLDDETL.0x00443e80"]
 file = "src/Develop/Units/d3/d3_LoadFlInfoChunks.c"
 name = "d3_LoadFlInfoChunks"
@@ -1136959,17 +1137005,22 @@ source_hash = "4652944652f29fd0d0d94602ad4fdef9cc67a44dd30773fd14a92827e15c4625"
 reference_hash = "550a877cdcc790fabbc59d85bd471307c4b7a4ed6a754f44625e28b99e290ee7"
 reference_size = "19"
 headers_hash = "8983f5d1021f86e5f406646ae4aeb36d35158d84018fcaaec4728da3b84a58ef"
-compiler_hash = "2ff16a2773176ae9db0228d78895990e0cf3e139fdd32c0a61655caca8fe56be"
+compiler_hash = "d76de3862ead13403dfcb52972864947946cf7fa91b1e214770ed8eccad2ffa1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x465820"
 context_hash = ""
 defines = "(none)"
-input_hash = "dc90c2581212c81c2ae28cca9bb1658de98f362621c87d9ce0f6a1a150e332b4"
+input_hash = "2be0c0c0bb1e022455ef64bad09730a4606c3e029648540dc09a98bb532386d7"
 aligned_pairs = 6
 target_instructions = 6
 candidate_instructions = 6
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T05:55:04+00:00"
 
 ["GOLD.0x005135c0"]
 file = "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c"
