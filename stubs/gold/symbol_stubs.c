@@ -71,6 +71,7 @@ const int ai_SmallPrimeSteps[1] = {0};
 int ai_StartBuergermeister = 0;
 int ai_StartZunftPreismanipulation = 0;
 int ai_SupplyCandidates[1] = {0};
+int ai_SysMessageRoundFlag = 0;
 int ai_TickEnabled = 0;
 int ai_TrackedGoodPlanCount = 0;
 int ai_TrackedGoodPlanCounts[1] = {0};
@@ -121,6 +122,7 @@ int ch_RenderSectorId = 0;
 char ch_SceneBusyTable[1] = {0};
 int ch_SkipUpdateFlag = 0;
 char ch_StepSampleName[1] = {0};
+int ch_UpdateCharactersEnabled = 0;
 int ch_UpdateTime = 0;
 char ch_WalkPathCells[1] = {0};
 char cm_GameSpeedSetting[1] = {0};
@@ -322,6 +324,7 @@ char* d2_GroundplanMaskSurface = 0;
 int d2_HistorySpeedMode = 0;
 int d2_HoverLatchedFlag = 0;
 char d2_HoverTextBuffer[1] = {0};
+int d2_HoverTextEnabled = 0;
 int d2_HoverTooltipEntries[64] = {0};
 char d2_HoverTooltipSlots[1] = {0};
 char* d2_HoveredSceneObject = 0;
@@ -509,6 +512,7 @@ char d3_ActiveBombs[1] = {0};
 int d3_ActiveCamera = 0;
 int d3_ActiveFogPalette[6] = {0};
 int d3_ActiveFogPaletteIndex = 0;
+int d3_ActiveRain = 0;
 int d3_ActiveSky = 0;
 unsigned int d3_AnimCacheBudget = 0;
 char* d3_AnimListHead = 0;
@@ -568,6 +572,7 @@ char d3_CurrentSeason = 0;
 int d3_CurrentTick = 0;
 int d3_CutsceneSkyDome = 0;
 int d3_CutsceneSkyLayer = 0;
+char d3_D3DViewport[1] = {0};
 float d3_DaylightCloudFactor = 0;
 char d3_DaylightLampStage = 0;
 int d3_DaylightLightingFrozen = 0;
@@ -997,6 +1002,7 @@ const float flt_9_0 = 0;
 const float flt_9_81 = 0;
 const float flt_half_pi = 0;
 const float flt_inv_120_0 = 0;
+const float flt_inv_127 = 0;
 float flt_inv_148 = 0;
 const float flt_inv_252 = 0;
 const float flt_inv_32767 = 0;
@@ -1166,7 +1172,9 @@ char* g_14a5310[1] = {0};
 char* g_14a5398 = 0;
 char* g_14a5450[1] = {0};
 int g_14a5508 = 0;
+int g_14a5524 = 0;
 int g_14a5538 = 0;
+int g_14a5544 = 0;
 int g_14a5548 = 0;
 int g_14a554c = 0;
 int g_14a5550 = 0;
@@ -1271,6 +1279,7 @@ int g_14abcf0 = 0;
 int g_14abd04 = 0;
 int g_14abd28 = 0;
 int g_14abd48 = 0;
+int g_14ac5e8 = 0;
 char* g_14ac604 = 0;
 int g_14ac608 = 0;
 char* g_14ac648 = 0;
@@ -1394,6 +1403,8 @@ int g_14b5ec4 = 0;
 int g_14b5ed8[1] = {0};
 char g_14b5f00[1] = {0};
 float g_14ce890[3] = {0};
+int g_538060 = 0;
+char g_5438c0[1] = {0};
 char g_5c0d90[1] = {0};
 float g_5eb780 = 0;
 float g_5eb788 = 0;
@@ -1676,6 +1687,7 @@ char g_773d75 = 0;
 int g_773d7c = 0;
 int g_773d8c = 0;
 int g_773da8 = 0;
+char g_774988[1] = {0};
 char g_774e80[1] = {0};
 int g_7763a4 = 0;
 int g_7763a8 = 0;
@@ -2313,6 +2325,7 @@ int io_LeftButtonDragLock = 0;
 int io_LeftButtonHeld = 0;
 int io_LeftButtonPressed = 0;
 int io_LeftClickDownTick = 0;
+char io_LeftControlKeyDown = 0;
 int io_LeftDoubleClickTick = 0;
 char io_LeftKeyDown = 0;
 char io_MessageFormatBuf[1] = {0};
@@ -2402,13 +2415,18 @@ int main_BaseFrameLoopDepth = 0;
 int main_CameraBookmarks[1] = {0};
 char main_CitiesDataPath[128] = {0};
 int main_DebugHotkeysEnabled = 0;
+char main_DemoRecordTriggerFlag = 0;
 int main_ExitGameLoopFlag = 0;
+unsigned int main_FrameCountdownTicks = 0;
 int main_FrameCounter = 0;
 int main_FrameHandlerStack[1] = {0};
+int main_FrameLoopArg0 = 0;
 int main_FrameLoopDepth = 0;
 float main_FrameRate = 0;
+int main_FrameSkipRenderFlag = 0;
 int main_GameWindow = 0;
 char main_GfxPath[1] = {0};
+char main_HudOverlayTriggered = 0;
 char main_IniDirPath[1] = {0};
 char main_IniLanguage[64] = {0};
 int main_IniTextureDivider = 0;
@@ -2422,11 +2440,15 @@ char main_PauseMenuOpen = 0;
 int main_PostInitMenuFlag = 0;
 int main_PreloadedSampleBanks[128] = {0};
 int main_QuitAppFlag = 0;
+int main_RenderHudLayerFlag = 0;
+int main_RenderSceneLayerFlag = 0;
 unsigned char main_ResolutionIndex = 0;
+int main_RoundEndRequested = 0;
 int main_ScreenHeight = 0;
 int main_ScreenWidth = 0;
 int main_SoundEnabledInitFlag = 0;
 unsigned char main_WindowActivated = 0;
+int main_WindowMinimized = 0;
 int msx_AmbientDriver = 0;
 int msx_AmbientVolume = 0;
 unsigned char msx_AudioExtraSettings[4] = {0};
@@ -2548,6 +2570,7 @@ char str_ATTR4[1] = {0};
 char str_ATTR5[1] = {0};
 char str_AUFTRAEGE_ALLGEMEIN[20] = {0};
 char str_AUFTRAEGE_ERFOLG_HS_2d[26] = {0};
+char str_AUTOSAVE[1] = {0};
 char str_Abbau[1] = {0};
 char str_Amtsbewerbung[14] = {0};
 char str_Athmo_Marktplatz_Mono_4Bit[1] = {0};
@@ -2722,6 +2745,7 @@ char str_Familienname[13] = {0};
 char str_GEIST_KOMMT[1] = {0};
 char str_GEIST_KOMMT_NICHT[1] = {0};
 const char str_GERMAN[320] = {0};
+char str_GILDE_SAVEGAME_i[1] = {0};
 char str_Game[5] = {0};
 char str_Gamedata_network_s_SAV[1] = {0};
 char str_Gesetze_Gesetzbuch_Info[1] = {0};
@@ -2760,6 +2784,7 @@ char str_Locations_zigeuner_blutrache[29] = {0};
 char str_Loesegeld[9] = {0};
 char str_MAIN_PLAYER_SPECS[1] = {0};
 char str_MAIN_RECIPES_SPECS[1] = {0};
+char str_MASTER_Function_already_registrated[1] = {0};
 char str_MausclickLinks_s_01[1] = {0};
 char str_MegaCam[8] = {0};
 char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65] = {0};
@@ -2820,6 +2845,7 @@ char str_PreloadAnim[12] = {0};
 char str_PreloadAnimation_Invalid_character[1] = {0};
 char str_Produktion[1] = {0};
 char str_Pruegel[7] = {0};
+char str_QUICKSAVE[1] = {0};
 char str_RCPID[1] = {0};
 char str_RCP_li[1] = {0};
 char str_Random_decision_interrupt_running_track_s_propab[1] = {0};
@@ -4325,6 +4351,10 @@ int __cdecl d2_CreateWindow(int x, int y, int w, int h, int flags)
 	return 0;
 }
 
+void __cdecl d2_DrawMouseTooltip(void)
+{
+}
+
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 {
 }
@@ -4455,6 +4485,14 @@ int __cdecl d2_RenderAndPresentFrame(void)
 	return 0;
 }
 
+void __cdecl d2_RenderHoverTooltips(void)
+{
+}
+
+void __cdecl d2_ResetDrawState(void)
+{
+}
+
 void __cdecl d2_ResetUiInputAndBounds(void)
 {
 }
@@ -4576,6 +4614,14 @@ int __cdecl d2_RunMeisterListeDialog(void)
 	return 0;
 }
 
+void __cdecl d2_RunMessageBox(int a, int b)
+{
+}
+
+void __cdecl d2_RunMessageFilterDialog(void)
+{
+}
+
 void __cdecl d2_RunMetalProduktionDialog(char* a)
 {
 }
@@ -4601,6 +4647,10 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
 int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 {
 	return 0;
+}
+
+void __cdecl d2_RunPlayerRankingDialog(void)
+{
 }
 
 void __cdecl d2_RunProductionTradeDialog(int a)
@@ -4753,6 +4803,10 @@ void __cdecl d2_ShowIntimidationDialog(void)
 {
 }
 
+void __cdecl d2_ShowInventoryDialog(void)
+{
+}
+
 void __cdecl d2_ShowKircheTop5(void)
 {
 }
@@ -4831,6 +4885,10 @@ void __cdecl d2_SubRefcount(int bild)
 {
 }
 
+void __cdecl d2_SweepFadeOverlays(void)
+{
+}
+
 int __cdecl d2_SyncProduktionSlotGrid(int a, int b)
 {
 	return 0;
@@ -4841,6 +4899,10 @@ void __cdecl d2_SyncWareProduktionSlotGrid(int a, int b)
 }
 
 void __cdecl d2_UnlockSurface(char* a)
+{
+}
+
+void __cdecl d2_UpdateActionPopupFocus(void)
 {
 }
 
@@ -5028,6 +5090,10 @@ void __cdecl d3_DestroySnowEffect(int p)
 {
 }
 
+void __cdecl d3_DrawSelectionBox(void)
+{
+}
+
 char* __cdecl d3_DuplicateObject(char* a)
 {
 	return (void*) 0;
@@ -5128,6 +5194,10 @@ unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int inde
 }
 
 void __cdecl d3_PrecacheAllSceneTextures(int a)
+{
+}
+
+void __cdecl d3_PresentFrame(void)
 {
 }
 
@@ -5239,6 +5309,10 @@ void __cdecl d3_UpdateBuildingSlotVisibility(void)
 {
 }
 
+void __cdecl d3_UpdateCharacterBoxSelection(void)
+{
+}
+
 void __cdecl d3_UpdateFloorLighting(int a)
 {
 }
@@ -5246,6 +5320,10 @@ void __cdecl d3_UpdateFloorLighting(int a)
 int __cdecl d3_UpdateObjectAnimPose(char* a)
 {
 	return 0;
+}
+
+void __cdecl d3_UpdateSelectionBoxCharacters(void)
+{
 }
 
 int __cdecl d3sm_CreateMap(int a, int b, int c)
@@ -5597,6 +5675,10 @@ void __cdecl gm_UpdateAllTownSeasonPrices(void)
 {
 }
 
+void __cdecl gm_UpdateAmbientAudio(void)
+{
+}
+
 void __cdecl gm_UpdateCityEconomyStats(void* a)
 {
 }
@@ -5940,10 +6022,6 @@ void __cdecl he_StartDeathPact(void)
 {
 }
 
-void __cdecl he_StartEinbruch(void)
-{
-}
-
 void __cdecl he_StartErnten(void)
 {
 }
@@ -5961,10 +6039,6 @@ void __cdecl he_StartFreeAction(void)
 }
 
 void __cdecl he_StartFriedhofStealAction(char* object)
-{
-}
-
-void __cdecl he_StartGebAbreissen(void)
 {
 }
 
@@ -6133,6 +6207,10 @@ void __cdecl main_ClearStartupBuffer(void)
 }
 
 void __cdecl main_ExitToGameLoop(void* fn)
+{
+}
+
+void __cdecl main_FrameLoopNoop(void)
 {
 }
 
