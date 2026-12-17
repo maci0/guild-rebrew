@@ -365,8 +365,8 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 }
 
 extern int gm_RandomMod(int n);
-extern int amt_FindEntity26(int entity_id);
-extern int amt_FindEntity27(int entity_id);
+extern void amt_SetType26OfficeHolder(int entity_id);
+extern void amt_SetOfficeType0x27Handle(int entity_id);
 extern int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 extern unsigned char g_current_season;
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
@@ -388,13 +388,13 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 		flags = *(int*) ((char*) entity + 0x1cc);
 		flags |= 0x1000;
 		*(int*) ((char*) entity + 0x1cc) = flags;
-		amt_FindEntity26(*(int*) ((char*) entity + 4));
+		amt_SetType26OfficeHolder(*(int*) ((char*) entity + 4));
 	}
 	else {
 		flags = *(int*) ((char*) entity + 0x1cc);
 		flags |= 0x2000;
 		*(int*) ((char*) entity + 0x1cc) = flags;
-		amt_FindEntity27(*(int*) ((char*) entity + 4));
+		amt_SetOfficeType0x27Handle(*(int*) ((char*) entity + 4));
 	}
 	*(unsigned short*) ((char*) entity + 0xa) = word_arg;
 	*(char*) ((char*) entity + 0xc) = 0;

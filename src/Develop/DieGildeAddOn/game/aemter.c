@@ -752,7 +752,7 @@ int amt_ValidateOfficeRequest(unsigned char* m)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000b4d0 */
-int amt_ExecuteOfficeAssignment(char* cmd_payload)
+int amt_ApplyOfficeAssignment(char* cmd_payload)
 {
 	int iStack;
 	int ent;
@@ -1175,7 +1175,7 @@ int amt_ApplyOfficeAssignment(char* requestData)
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000b820 */
 /* ADDRESS: SERVERDE 0x1000ac40 */
-void amt_FindEntity26(int val)
+void amt_SetType26OfficeHolder(int val)
 {
 	unsigned int i;
 	for (i = 0x29; i != 0; i--) {
@@ -1208,7 +1208,7 @@ void amt_SetType26OfficeHolder(int holder)
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000b850 */
 /* ADDRESS: SERVERDE 0x1000ac70 */
-void amt_FindEntity27(int val)
+void amt_SetOfficeType0x27Handle(int val)
 {
 	unsigned int i;
 	for (i = 0x29; i != 0; i--) {
@@ -1400,7 +1400,7 @@ int amt_SwapOfficeOccupants(unsigned char* request)
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVER 0x1000b990 */
-int amt_ClearEntityLinks(char* entity)
+int amt_ClearEntityOffices(char* entity)
 {
 	OFFICE_SLOT* slot;
 	unsigned short default_val;
@@ -1595,7 +1595,7 @@ void amt_ReleaseEntityOffices(char* obj, int flag)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004e6e20 */
-void ClearUserRecords(GOLDUser* p, int who)
+void amt_ReleaseEntityOffices(GOLDUser* p, int who)
 {
 	int a;
 	int v;
@@ -4240,7 +4240,7 @@ ret0:
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000ba30 */
 /* ADDRESS: SERVERDE 0x1000ae50 */
-void amt_UpdateEntityLinks(char* entity, int arg2)
+void amt_ReleaseEntityOffices(char* entity, int arg2)
 {
 	OFFICE_SLOT* slot;
 	unsigned short default_val;
@@ -5192,7 +5192,7 @@ void* amt_GetTownHallHolder(unsigned char* building)
 #endif
 
 #if defined(REBREW_SERVER)
-int amt_CountTownHallSeats(char* entity)
+int ahm_CountActiveSlots(char* entity)
 {
 	int ahm_CheckFlag(void* entity);
 	char* seats;

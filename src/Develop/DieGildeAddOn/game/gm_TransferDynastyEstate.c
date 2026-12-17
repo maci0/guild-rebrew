@@ -1,9 +1,9 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include <string.h>
 extern char* gm_CityEntity;
 extern char* lpObjektePROT;
 extern unsigned char* g_entity_ptr;
@@ -15,7 +15,6 @@ extern int gm_AssignBuildingOwner(void* record, int a, int b);
 extern int gm_CalcPersonWealth(unsigned short raw_idx);
 extern void he_FreeActionsByKind(void* entity);
 extern void he_ClearEntityActions(void* entity);
-extern void amt_ClearEntityOffices(void* entity);
 extern void* gm_GetEntityTableEntry(void* entity);
 extern char* gm_FindOrAllocHeadSet(int a, int b);
 extern void gm_AddObjekt(int record, int item, int value);
@@ -79,7 +78,7 @@ int gm_TransferDynastyEstate(int sourceId, int targetId)
 	if (p->max_hp != q->max_hp) {
 		q->max_hp = p->max_hp;
 	}
-	amt_ClearEntityOffices(p);
+	amt_ClearEntityOffices((char*) p);
 
 	memcpy(&rec_a, q, 0x21c);
 	rec_a.current_building = p->current_building;

@@ -419,8 +419,8 @@ extern char* lpObjektePROT;
 
 int ahm_CheckFlag(void* a);
 char* ahm_InitRandomEntity(void);
-int amt_ClearEntityLinks(char* entity);
-int amt_ExecuteOfficeAssignment(char* cmd_payload);
+int amt_ClearEntityOffices(char* entity);
+int amt_ApplyOfficeAssignment(char* cmd_payload);
 int amt_GetRoleLevel(int role);
 int amt_SwapOfficeHolders(int* arg1);
 unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1);

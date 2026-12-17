@@ -2300,7 +2300,7 @@ void gm_AllocBuildingDefaults(uchar*);
 void gv_UpgradeField(uchar*);
 void gm_ObjectsAvailble(int);
 
-int amt_ExecuteOfficeAssignment(char*);
+int amt_ApplyOfficeAssignment(char*);
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -2322,7 +2322,7 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 int cm_ChkCutsceneReady(char*);
 
-void amt_UpdateEntityLinks(int, int);
+void amt_ReleaseEntityOffices(int, int);
 int amt_SwapOfficeHolders(int*);
 
 extern void* gm_SearchTable67(int);
@@ -6770,7 +6770,7 @@ int cm_ExExecuteOffice(void* cmd, char* result)
 
 	(void) result;
 
-	assignResult = amt_ExecuteOfficeAssignment((char*) ((int) cmd + 0x10));
+	assignResult = amt_ApplyOfficeAssignment((char*) ((int) cmd + 0x10));
 	return assignResult == 0;
 }
 
@@ -7474,7 +7474,7 @@ int cm_ExModifyStamina(int cmd)
 		stamina = 0;
 	}
 	*(char*) (entity + 0x1b1) = (char) stamina;
-	amt_UpdateEntityLinks(entity, *(int*) (cmd + 0x18));
+	amt_ReleaseEntityOffices(entity, *(int*) (cmd + 0x18));
 	return 0;
 }
 
