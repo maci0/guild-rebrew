@@ -631509,10 +631509,10 @@ name = "cm_ExAllocCutscene"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExAllocCutscene"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T00:49:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:09:42+00:00"
 status = "STUB"
-blocker = "Codegen wall, best body 109/190 (NEAR needs 114). Reference layout: [test][hot falls through to join][tail][epilogue+ret][cold 'mov ebx,1; jmp join' at 0x4c9ed7]. Every C shape compiles to [test][hot][jmp join][cold inline][join]. Additional round-18 attempts, both 71/190: (a) goto cold with the cold label placed after the return and a backward goto join, (b) do{...continue;}while(0) around the hot block. Reverted to the 109 body. Remaining lever would be a compiler block-placement change or assembly evidence, none available."
+blocker = "Codegen wall, best body 109/190 (NEAR needs 114). Native: [test][hot falls through to join][tail][epilogue+ret][cold 'mov ebx,1; jmp join' at 0x4c9ed7]. Every C shape gives [test][hot][jmp join][cold inline][join] (109) or the inverted [jne hot][cold][jmp][hot] (71). Tried: if/else both polarities, goto cold after return (the 2026-11-24 RELOC file now measures 95/190 under the current toolchain), jump-threaded double tests, for/do-while/while/switch wrappers, duplicated post-allocation tails (no cross-jump, 273-283 bytes). Remaining lever is a block-placement change or assembly evidence"
 blocker_delta = 81
 similarity = 93.103448
 
@@ -633038,33 +633038,33 @@ name = "io_AppendText"
 file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
+updated_by = "test"
+updated_at = "2026-12-17T08:09:30+00:00"
+status = "SIZE_MISMATCH"
 blocker = "third callee-saved register unreachable from source, with the register roles mapped on both sides. Reference keeps the text index in ebx, zeroed at 0x5191a6 and used as the zero for early stores, compared at 0x519289 and indexed as [esp+ebx+0x260]; it keeps the state base in esi, loaded at 0x519295 and reused at 0x519902; edi is scratch. This build keeps the index in esi and spills it to [esp+0x8] around the copy intrinsic, and the state base is memory-resident at [esp+0x24], reloaded thirteen times. Twelve shapes measured and none produced the third push: aggregate sizes that do not change the aligned size are inert, both 0x17cc and 0x17d0 give 0x2fa0; separate state pointer, retyped pointer, declaration-first, initialiser form, split reuse, live-across-call and nested-loop rotation all keep two pushes and 0x31f0. The state base is not a register candidate in this build at all, since it is rematerialised rather than kept. Frame invariant to respect: immediate plus four times pushes equals text offset plus 0x2fa0, so the reference immediate 0x31f4 follows only from a third push. Do not change flags: an /O1 build reproduces the x87 form and drops windows to 51 but shrinks the object to 6544, a false realignment"
-similarity = 26.733102253032932
+similarity = 54.048187
 
 ["GOLDTL.0x00519190".verification]
-source_hash = "97e67e86b4d02b6a13421c4c5e45de9fd4d8286e3ae36bd8286ce36115112899"
+source_hash = "e105eff3e1c6d77825e397c3a153dc7ac1b624de99638b73e0d82ea20f198917"
 reference_hash = "283201a1d2df5b8c13d4f629ea92321371b62b9ddb9ed52e57a428bb3f3d01b6"
 reference_size = "7527"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "00e0f61af27093da2ed9e32ef43d241f7dd73b00b4948021a8a5405a45761046"
+headers_hash = "fe75a1ade7eb89a48628ad0bf6e8bc00ddaf8bb639e208720f3471d245fe3f82"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x519190"
 context_hash = ""
-defines = "[]"
-input_hash = "671e3e9cad1a85fe23ccf5124b1e4aa233f60d489315e25d471979f03aaadfcc"
-aligned_pairs = 617
+defines = "(none)"
+input_hash = "49046fefa00e7945213ee6ab8959252d4085214331466bed4ed32baeaf057c61"
+aligned_pairs = 1245
 target_instructions = 2327
-candidate_instructions = 2289
-hunks = 255
-similarity = 26.733102253032932
-status = "STUB"
+candidate_instructions = 2280
+hunks = 510
+similarity = 54.048187
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-19T06:48:39+00:00"
+measured_at = "2026-12-17T08:09:30+00:00"
 
 [["GOLDTL.0x00519190".status_history]]
 old_status = "STUB"
@@ -633088,6 +633088,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-03T04:12:21.346406+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00519190".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:09:30.201535+00:00"
 updated_by = "test"
 ["GOLD.0x00515990"]
 size = 7536
@@ -675679,18 +675685,18 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-07T22:39:58.085898+00:00"
 updated_by = "test"
-["GOLDTL.0x00493200"]
-size = 694
-file = "src/Develop/DieGildeAddOn/game/ai_SelectThemaPredigt.c"
-symbol = "_ai_SelectThemaPredigt"
-name = "ai_SelectThemaPredigt"
-kind = "FUNCTION"
 
 [["GOLDTL.0x00476120".status_history]]
 old_status = "STUB"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-17T07:47:38.546581+00:00"
 updated_by = "test"
+["GOLDTL.0x00493200"]
+size = 694
+file = "src/Develop/DieGildeAddOn/game/ai_SelectThemaPredigt.c"
+symbol = "_ai_SelectThemaPredigt"
+name = "ai_SelectThemaPredigt"
+kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-11T23:48:58+00:00"
 status = "RELOC"
@@ -696497,18 +696503,18 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-04T00:54:47.698793+00:00"
 updated_by = "test"
-["GOLDTL.0x00553490"]
-size = 1992
-file = "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c"
-symbol = "_he_RunSchutzgeld"
-name = "he_RunSchutzgeld"
-kind = "FUNCTION"
 
 [["GOLDTL.0x0055ea30".status_history]]
 old_status = "STUB"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-17T08:07:56.708720+00:00"
 updated_by = "test"
+["GOLDTL.0x00553490"]
+size = 1992
+file = "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c"
+symbol = "_he_RunSchutzgeld"
+name = "he_RunSchutzgeld"
+kind = "FUNCTION"
 updated_by = "blocker"
 updated_at = "2026-12-08T15:11:23+00:00"
 status = "NEAR_MATCHING"
@@ -1044333,6 +1044339,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-07T22:44:57.444705+00:00"
 updated_by = "test"
+
+[["GOLDDETL.0x004684d0".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T07:47:56.321101+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004689d0"]
 file = "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c"
 name = "d2_BlitSurfaceToSurface"
@@ -1044352,12 +1044364,6 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
-
-[["GOLDDETL.0x004684d0".status_history]]
-old_status = "STUB"
-new_status = "NEAR_MATCHING"
-changed_at = "2026-12-17T07:47:56.321101+00:00"
-updated_by = "test"
 module = "GOLDDETL"
 va = "0x4689d0"
 context_hash = ""
