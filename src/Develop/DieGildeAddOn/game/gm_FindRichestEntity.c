@@ -71,6 +71,7 @@ int gm_FindRichestEntity(short* out, int* value)
 	if (rec != 0) {
 		id = *(short*) rec;
 		*out = id;
+		*value = *(int*) RICHEST_CACHE_VALUE;
 		return 1;
 	}
 no_record:
