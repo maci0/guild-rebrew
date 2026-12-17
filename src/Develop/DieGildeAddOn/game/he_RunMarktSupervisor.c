@@ -258,7 +258,14 @@ void he_RunMarktSupervisor(char* action)
 				rec.f24 = rec.f24 + g * flt_0_8;
 				if (gm_RandomFloat01() < 0.25) {
 					units = (gm_RandomMod(3) & 0xffff) + 1;
-					cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1, rec.id, units, gm_ActiveTownIndex, 0);
+					cm_SendSellObjekt(
+						((OBJECT_INSTANCE*) ent)->entity_id.s32,
+						-1,
+						rec.id,
+						units,
+						gm_ActiveTownIndex,
+						0
+					);
 					rec.f24 = units * g * flt_0_6 + rec.f24;
 				}
 				rec.f24 = rec.f20 * dbl_3_0 < rec.f24 ? rec.f20 * dbl_3_0 : rec.f24;
