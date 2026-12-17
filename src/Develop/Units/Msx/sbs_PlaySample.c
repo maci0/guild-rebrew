@@ -6,7 +6,7 @@
 extern char str_pct_lang[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* _wfopen(char* path, char* mode);
+char* fopen(char* path, char* mode);
 int msx_AllocateSampleHandle(int handle, void* out);
 void msx_InitSample(int handle);
 void msx_StartSample(int handle);
@@ -57,7 +57,7 @@ int sbs_PlaySample(char* name, char* ext)
 		if (sbs_PreviewSampleData == 0) {
 			goto fail;
 		}
-		file = _wfopen(path, str_rb);
+		file = fopen(path, str_rb);
 		if (file != 0) {
 			if (fread(sbs_PreviewSampleData, size, 1, file) == 1) {
 				if (sbs_GetAudioFormat(name) == 1) {

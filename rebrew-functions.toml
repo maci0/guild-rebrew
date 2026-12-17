@@ -298838,12 +298838,12 @@ symbol = "__fsopen"
 name = "_fsopen"
 kind = "LIBRARY"
 ["GOLDTL.0x0064e2f9"]
-updated_by = "rehome"
-updated_at = "2026-11-21T06:11:02+00:00"
+updated_by = "rename"
+updated_at = "2026-12-17T12:43:07+00:00"
 size = 19
 file = "src/library_libcmt.h"
-symbol = "__wfopen"
-name = "_wfopen"
+symbol = "_fopen"
+name = "fopen"
 kind = "LIBRARY"
 
 [["GOLDTL.0x0064e2f9".status_history]]
@@ -1131178,11 +1131178,11 @@ updated_at = "2026-12-03T02:45:15+00:00"
 ["GOLDDETL.0x006066e9"]
 size = 19
 file = "src/library_libcmt.h"
-symbol = "__wfopen"
-name = "_wfopen"
+symbol = "_fopen"
+name = "fopen"
 kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-12-03T02:45:30+00:00"
+updated_by = "rename"
+updated_at = "2026-12-17T12:43:11+00:00"
 
 ["GOLDDETL.0x00606938"]
 size = 25

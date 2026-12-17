@@ -42,7 +42,7 @@ int txt_LoadTextFileDefinition(char* path)
 	else {
 		txt_TextSourceDir[0] = str_empty[0];
 	}
-	f = _wfopen(path, "rt");
+	f = fopen(path, "rt");
 	n = 0;
 	if (!f) {
 		MessageBoxA(0, "Could not open Textfiledefinition!", "Error", 0x30);

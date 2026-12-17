@@ -1,5 +1,5 @@
 extern int sprintf(void*, unsigned long, unsigned long, unsigned long, void*);
-extern void* _wfopen(void*, unsigned long);
+extern void* fopen(void*, unsigned long);
 extern void fseek(void*, int, int);
 extern void fwrite(void*, int, int, void*);
 extern void fclose(void*);
@@ -22,7 +22,7 @@ int txt_SaveTextFile(int a)
 	int *first, *last;
 
 	sprintf(buf, 0x679de4, (unsigned long) txt_TextSourceDir, (unsigned long) main_IniLanguage, txt_TextBanks[a]);
-	f = _wfopen(buf, (unsigned long) str_wb);
+	f = fopen(buf, (unsigned long) str_wb);
 	if (f == 0) {
 		MessageBoxA(0, "Could not write ResourceFile!", "txt_SaveTextFile", 0x30);
 		m_FreeTracked((unsigned long) txt_TextBuffer);

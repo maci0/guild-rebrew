@@ -145,7 +145,7 @@ void cm_RequestMoveCredits(int, int, int, int);
 int gm_ConvertUnitsToAmount(int, int);
 void ls_LoadNetworkGame(void*);
 void ls_StartNetworkGame(void*);
-void* _wfopen(char*, const char*);
+void* fopen(char*, const char*);
 long ftell(void* stream);
 void* m_alloc(int, const char*);
 void m_FreeTracked(void*);
@@ -584,14 +584,14 @@ void main_RunGameLoop(int skipBuildingInit)
 			ls_SaveSlotIndex &= (0);
 			if (!(gm_ClientModeFlags & 4)) {
 				sprintf(name, str_s_gamedata_saves_autosave_sav, main_GfxPath);
-				fp = _wfopen(name, str_rb);
+				fp = fopen(name, str_rb);
 				if (fp != 0) {
 					sprintf(path, str_s_gamedata_saves_autosave_bak, main_GfxPath);
 					fseek(fp, 0, 2);
 					n = ftell(fp);
 					fseek(fp, 0, 0);
 					base = m_alloc(n, str_tmp);
-					c = _wfopen(path, str_wb);
+					c = fopen(path, str_wb);
 					if (base) {
 						if (c != 0) {
 							fread(base, n, 1, fp);

@@ -4,11 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#if defined(REBREW_GOLD)
 #define BMP_OPEN(path, mode) fopen(path, mode)
-#else
-#define BMP_OPEN(path, mode) _wfopen((const wchar_t*) (path), (const wchar_t*) (mode))
-#endif
 #define BMP_SEEK fseek
 #define BMP_READ fread
 #define BMP_CLOSE fclose

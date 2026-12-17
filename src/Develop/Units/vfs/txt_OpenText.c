@@ -133,7 +133,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
 
-	fp = (FILE*) _wfopen(definitionPath, "rt");
+	fp = (FILE*) fopen(definitionPath, "rt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not open Textfiledefinition!", "Error", 0x30);
 		goto pass1_fail;
@@ -218,7 +218,7 @@ pass2_start:;
 		strcpy(line, txt_TextSourceDir);
 		fileName = included_source_paths[fileIndex];
 		strcat(line, fileName);
-		fp = (FILE*) _wfopen(line, "rt");
+		fp = (FILE*) fopen(line, "rt");
 		if (fp == 0) {
 			sprintf(msg, "Could not open TextFile: '%s' !", line);
 			MessageBoxA((HWND) 0, msg, "Error", 0x30);
@@ -511,7 +511,7 @@ pass2_start:;
 		BANK(fileIndex).first = startEntry;
 		BANK(fileIndex).count = txt_EntryCount - 1;
 		strcat(line, ".res");
-		fp = (FILE*) _wfopen(line, "wb");
+		fp = (FILE*) fopen(line, "wb");
 		if (fp == 0) {
 			MessageBoxA((HWND) 0, "Could not write ResourceFile!", "txt_OpenText", 0x30);
 			m_FreeTracked(txt_TextBuffer);
@@ -547,7 +547,7 @@ pass2_start:;
 	}
 	strcpy(line, txt_TextSourceDir);
 	strcat(line, txt_HeaderFileName);
-	fp = (FILE*) _wfopen(line, "wt");
+	fp = (FILE*) fopen(line, "wt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
 		m_FreeTracked(txt_TextBuffer);

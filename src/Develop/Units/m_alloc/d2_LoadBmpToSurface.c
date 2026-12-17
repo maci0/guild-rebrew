@@ -50,7 +50,7 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 	unsigned char t;
 	void* f;
 
-	f = _wfopen(name, (char*) str_rb);
+	f = fopen(name, (char*) str_rb);
 	if (f != 0) {
 		fseek(f, 0xe, 0);
 		fread(&bi, 1, 0x28, f);

@@ -1,4 +1,4 @@
-void* _wfopen(const char*, const char*);
+void* fopen(const char*, const char*);
 int fseek(void*, int, int);
 int fread(void*, int, int, void*);
 int fclose(void*);
@@ -13,7 +13,7 @@ int d2_GetBmpBitDepth(const char* name)
 	unsigned char hdr[40];
 	void* f;
 
-	f = _wfopen(name, str_rb);
+	f = fopen(name, str_rb);
 	if (f != 0) {
 		fseek(f, 14, 0);
 		fread(hdr, 1, 40, f);

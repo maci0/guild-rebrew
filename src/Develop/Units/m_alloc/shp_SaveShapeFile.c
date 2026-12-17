@@ -1,4 +1,4 @@
-void* _wfopen(const char*, const char*);
+void* fopen(const char*, const char*);
 int fseek(void*, int, int);
 int fwrite(const void*, int, int, void*);
 int fclose(void*);
@@ -10,7 +10,7 @@ int shp_SaveShapeFile(const char* name, char* data)
 {
 	void* f;
 
-	f = _wfopen(name, str_wb);
+	f = fopen(name, str_wb);
 	if (f == 0) {
 		return 0;
 	}
