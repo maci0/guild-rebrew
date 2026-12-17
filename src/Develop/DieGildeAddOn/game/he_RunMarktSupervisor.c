@@ -95,6 +95,7 @@ void he_RunMarktSupervisor(char* action)
 	int v;
 	char* lager;
 	int t;
+	int units;
 	MarktSlot rec;
 	char scratch[0x100];
 	MarktSlot* slot;
@@ -157,7 +158,7 @@ void he_RunMarktSupervisor(char* action)
 			d = (double) v * dbl_inv_60;
 			uf = (rec.f34 * 0.0714285746f * d);
 			up.n = gm_RandomMod(100) & 0xffff;
-			uf = (up.n + 20.0f) * uf * 0.01f;
+			uf = (up.n + 80.0f) * uf * 0.01f;
 			if (uf != flt_0_0) {
 				if (flt_1_0 > uf) {
 					uf = 1.0f;
@@ -256,15 +257,15 @@ void he_RunMarktSupervisor(char* action)
 			else {
 				rec.f24 = rec.f24 + g * flt_0_8;
 				if (gm_RandomFloat01() < 0.25) {
-					t = (gm_RandomMod(3) & 0xffff) + 1;
-					cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1, rec.id, t, gm_ActiveTownIndex, 0);
-					rec.f24 = g * flt_0_6 + rec.f24;
+					units = (gm_RandomMod(3) & 0xffff) + 1;
+					cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1, rec.id, units, gm_ActiveTownIndex, 0);
+					rec.f24 = units * g * flt_0_6 + rec.f24;
 				}
 				rec.f24 = rec.f20 * dbl_3_0 < rec.f24 ? rec.f20 * dbl_3_0 : rec.f24;
 			}
 			if (rec.f20 * 1.5f < rec.f24) {
 				if (gm_RandomFloat01() > (rec.f20 * 1.5f) / rec.f24) {
-					rec.f24 = (float) t < rec.f20 * dbl_0_5 ? rec.f20 * 0.400000006f : rec.f20 * flt_0_8;
+					rec.f24 = (float) t < rec.f20 * dbl_0_5 ? rec.f20 * flt_0_8 : rec.f20 * 0.400000006f;
 				}
 			}
 			else if (rec.f20 * 0.400000006f > rec.f24) {
