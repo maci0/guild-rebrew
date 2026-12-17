@@ -377,8 +377,8 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned short*) EVT_DELIMITER_SLOT_ASTERISK = wd;
 	*(unsigned long*) EVT_KEYWORD_SLOT_WHILE = la;
 	ba = *(unsigned char*) EVT_LITERAL_DO_KEYWORD_NUL;
-	*(unsigned char*) EVT_KEYWORD_SLOT_DO_NUL = ba;
 	wd = *(unsigned short*) EVT_LITERAL_DO_KEYWORD;
+	*(unsigned char*) EVT_KEYWORD_SLOT_DO_NUL = ba;
 	la = *(unsigned long*) EVT_LITERAL_RETURN_KEYWORD;
 	*(unsigned long*) EVT_KEYWORD_SLOT_RETURN = la;
 	*(unsigned short*) EVT_KEYWORD_SLOT_WHILE_BYTES_4_TO_5 = wc;

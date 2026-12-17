@@ -653168,7 +653168,7 @@ hunks = 5
 similarity = 93.617021
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:47:49+00:00"
+measured_at = "2026-12-17T12:28:08+00:00"
 
 [["GOLDTL.0x00436930".status_history]]
 old_status = "STUB"
@@ -672120,14 +672120,14 @@ file = "src/Develop/Units/d3/d3_GetObjectScreenRect.c"
 symbol = "_d3_GetObjectScreenRect"
 name = "d3_GetObjectScreenRect"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-17T12:25:25+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 99.135446
+similarity = 92.21902
 
 ["GOLDTL.0x00443e10".verification]
-source_hash = "6a00d563398930a8da4d31f80c2d8a3c7db4568eea6e5fe0c1ab0f39e90ae769"
+source_hash = "e04997513800dbf150feaa3c6b674835bbbc5116015ba10132bda92a8ad7d622"
 reference_hash = "a02116b8b5bd13fde87653b955388d1e66e088388932e92e9992950961287c79"
 reference_size = "553"
 headers_hash = "a627592819bfee02b0a48dbb1ed2c3281df400c6e83db01524dd9699b9a1b569"
@@ -672138,20 +672138,26 @@ module = "GOLDTL"
 va = "0x443e10"
 context_hash = ""
 defines = "(none)"
-input_hash = "6932c13a95d7b8b59a73db439687a749c5c8888201a416940ad39a425bdce061"
-aligned_pairs = 172
+input_hash = "61c5ccfb61fad0f80e652cfa9bac9b2750828d0a18ff7f1a46cc55d051826803"
+aligned_pairs = 160
 target_instructions = 173
 candidate_instructions = 174
-hunks = 2
-similarity = 99.135446
-status = "SIZE_MISMATCH"
+hunks = 6
+similarity = 92.21902
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:49:46+00:00"
+measured_at = "2026-12-17T12:25:25+00:00"
 
 [["GOLDTL.0x00443e10".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T04:07:46.653357+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00443e10".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T12:25:25.150650+00:00"
 updated_by = "test"
 ["GOLDTL.0x00515010"]
 size = 561
@@ -681807,14 +681813,14 @@ file = "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c"
 symbol = "_evt_AllocScriptEngineBuffers"
 name = "evt_AllocScriptEngineBuffers"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:42+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-17T12:23:24+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 92.682926
+similarity = 91.463414
 
 ["GOLDTL.0x00429920".verification]
-source_hash = "de263689ea12b3baede283ca259751336dd4a420ef2322d732e9093efbd5fa3f"
+source_hash = "c088208c10e2dfb66597e4a54d605cdbae5902136080319b1de049a9847dd4fd"
 reference_hash = "a3df4063ef81dd78d182b5b0efb01f0b4cf425bc5109a947b989c735ddfefef3"
 reference_size = "948"
 headers_hash = "27eb1926f539de1d942a83d6d13b3b4a3ee14e6bb401f091fb6bddaf18d6a0dd"
@@ -681825,20 +681831,26 @@ module = "GOLDTL"
 va = "0x429920"
 context_hash = ""
 defines = "(none)"
-input_hash = "d0895359d7fccdb5cf8dcf5a9f9d92153360374812ecfbc01a708c01bfdeeecc"
-aligned_pairs = 152
+input_hash = "a81def6ba60942568ae836d3b6010c155709961b1afe23e3cbc4ff78e49c20b7"
+aligned_pairs = 150
 target_instructions = 165
 candidate_instructions = 163
-hunks = 14
-similarity = 92.682926
-status = "SIZE_MISMATCH"
+hunks = 13
+similarity = 91.463414
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:51:28+00:00"
+measured_at = "2026-12-17T12:23:24+00:00"
 
 [["GOLDTL.0x00429920".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T18:04:16.083101+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00429920".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T12:23:24.083042+00:00"
 updated_by = "test"
 ["GOLDTL.0x00482b60"]
 size = 948
@@ -809028,26 +809040,26 @@ status = "SIZE_MISMATCH"
 similarity = 99.135446
 
 ["GOLD.0x004486e0".verification]
-source_hash = "eb7aed5cd76a9a67bd53588f550300791d4db2e672b6980427090927a825bded"
+source_hash = "e04997513800dbf150feaa3c6b674835bbbc5116015ba10132bda92a8ad7d622"
 reference_hash = "31a80d2a177de0bc58ad9905a419b9224a9f77bc63439a5d46572791a486316a"
 reference_size = "547"
-headers_hash = "3e859bf86576a725a111078cc64f27785c8c2c235e508f4c9a53278eed1a9c05"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "a627592819bfee02b0a48dbb1ed2c3281df400c6e83db01524dd9699b9a1b569"
+compiler_hash = "2c5f16ad5c43946035617193ab924ef95ccae5157a928f5b4172068e40624016"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4486e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3533a63b30d1e13ab379ddb40c44f1fd3c4ab7d18ce38dfa5d3d89f18f4cb13e"
+input_hash = "1989417bddb398312ac9082fe9246b7514f99888f4cc35a2409433606f738c36"
 aligned_pairs = 172
 target_instructions = 173
 candidate_instructions = 174
 hunks = 2
 similarity = 99.135446
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-17T12:25:29+00:00"
 
 [["GOLD.0x004486e0".binding_history]]
 action = "retire"
@@ -1076350,32 +1076362,39 @@ name = "d3_GetObjectScreenRect"
 kind = "FUNCTION"
 symbol = "_d3_GetObjectScreenRect"
 size = 553
-status = "SIZE_MISMATCH"
-similarity = 99.135446
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+status = "NEAR_MATCHING"
+similarity = 92.21902
+updated_by = "test"
+updated_at = "2026-12-17T12:25:33+00:00"
 
 ["GOLDDETL.0x0043c0f0".verification]
-source_hash = "eb7aed5cd76a9a67bd53588f550300791d4db2e672b6980427090927a825bded"
+source_hash = "e04997513800dbf150feaa3c6b674835bbbc5116015ba10132bda92a8ad7d622"
 reference_hash = "3346b193d30ec8acfd6d185feaada1fff87e6d3b7c28cbd22bcdf8fe9f2ab6db"
 reference_size = "553"
-headers_hash = "3e859bf86576a725a111078cc64f27785c8c2c235e508f4c9a53278eed1a9c05"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a627592819bfee02b0a48dbb1ed2c3281df400c6e83db01524dd9699b9a1b569"
+compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x43c0f0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "261c27828fdcad946e1cd88a147a0c74c06aaf559a3afe77356fc9247e0cda4a"
-aligned_pairs = 172
+input_hash = "e5bb62ac6237c2143d43cafe5f89a5c6c416f0efa4803c652f3ca18f8a2aa2df"
+aligned_pairs = 160
 target_instructions = 173
 candidate_instructions = 174
-hunks = 2
-similarity = 99.135446
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:36+00:00"
+hunks = 6
+similarity = 92.21902
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T12:25:33+00:00"
+
+
+[["GOLDDETL.0x0043c0f0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T12:25:33.056916+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00411990"]
 file = "src/Develop/Units/d3/d3_GetObjectVerticalBounds.c"
 name = "d3_GetObjectVerticalBounds"
@@ -1092083,13 +1092102,13 @@ name = "evt_AllocScriptEngineBuffers"
 kind = "FUNCTION"
 symbol = "_evt_AllocScriptEngineBuffers"
 size = 948
-status = "SIZE_MISMATCH"
-similarity = 92.682926
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:42+00:00"
+status = "NEAR_MATCHING"
+similarity = 91.463414
+updated_by = "test"
+updated_at = "2026-12-17T12:23:28+00:00"
 
 ["GOLDDETL.0x00424340".verification]
-source_hash = "de263689ea12b3baede283ca259751336dd4a420ef2322d732e9093efbd5fa3f"
+source_hash = "c088208c10e2dfb66597e4a54d605cdbae5902136080319b1de049a9847dd4fd"
 reference_hash = "e10039a8bf890075329acfe8ee9b492682fdefb153fa9531e1d337e18322a0b1"
 reference_size = "948"
 headers_hash = "27eb1926f539de1d942a83d6d13b3b4a3ee14e6bb401f091fb6bddaf18d6a0dd"
@@ -1092100,15 +1092119,22 @@ module = "GOLDDETL"
 va = "0x424340"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "4f61ad20f8a34b5fa2394185f93f54f6c2541c2570ab83ee6ce87f79a851927f"
-aligned_pairs = 152
+input_hash = "1c2b17a21aafbda66e62b2caab1e0d0cd9ba73731512c56f8c8fb127e5135b01"
+aligned_pairs = 150
 target_instructions = 165
 candidate_instructions = 163
-hunks = 14
-similarity = 92.682926
-status = "SIZE_MISMATCH"
+hunks = 13
+similarity = 91.463414
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:51:32+00:00"
+measured_at = "2026-12-17T12:23:28+00:00"
+
+
+[["GOLDDETL.0x00424340".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T12:23:28.545948+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004221a0"]
 file = "src/Develop/Units/m_alloc/evt_AllocVariable.c"
 name = "evt_AllocVariable"
