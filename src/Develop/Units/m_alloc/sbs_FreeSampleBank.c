@@ -7,43 +7,41 @@
 /* ADDRESS: GOLDTL 0x00424040 */
 int sbs_FreeSampleBank(char* set_name)
 {
-	char* sample_set;
-	int release_all_result;
+	int result;
 	char* previous_set;
-	volatile int saved_remove_result;
-	int remove_result;
+	char* sample_set;
 
-	release_all_result = 0;
+	result = 0;
 	previous_set = 0;
 
 	if (set_name != 0) {
-		remove_result = sbs_RemoveSetSamples(set_name, 0);
-		saved_remove_result = remove_result;
-		if (remove_result != 0) {
-			return remove_result;
-		}
-		for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
-			 sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p) {
-			if (strcmp(((SBS_SET_RECORD*) sample_set)->set_name, set_name) == 0) {
-				if (previous_set != 0) {
-					((SBS_SET_RECORD*) previous_set)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+		result = sbs_RemoveSetSamples(set_name, 0);
+		if (result == 0) {
+			for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
+				 sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p) {
+				if (strcmp(((SBS_SET_RECORD*) sample_set)->set_name, set_name) == 0) {
+					if (previous_set != 0) {
+						((SBS_SET_RECORD*) previous_set)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+					}
+					else {
+						((SBS_SET_RECORD*) sbs_BankManager)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+					}
+					m_FreeTracked(sample_set);
+					sbs_BankCount++;
+					break;
 				}
-				else {
-					((SBS_SET_RECORD*) sbs_BankManager)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
-				}
-				m_FreeTracked(sample_set);
-				sbs_BankCount++;
-				return saved_remove_result;
+				previous_set = sample_set;
 			}
-			previous_set = sample_set;
 		}
-		return saved_remove_result;
+		return result;
 	}
 	for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
-		 sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p, sbs_BankCount++) {
+		 sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p) {
 		if (sbs_FreeSampleBank(sample_set) != 0) {
-			return -1;
+			result = -1;
+			break;
 		}
+		sbs_BankCount++;
 	}
-	return release_all_result;
+	return result;
 }

@@ -654456,34 +654456,33 @@ file = "src/Develop/Units/m_alloc/sbs_FreeSampleBank.c"
 symbol = "_sbs_FreeSampleBank"
 name = "sbs_FreeSampleBank"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-cflags = "/O2 /G6 /Gd"
-similarity = 70.70707070707071
+updated_by = "blocker"
+updated_at = "2026-12-17T07:58:13+00:00"
+status = "SIZE_MISMATCH"
+blocker = "236 of 237 bytes, 90 of 100 instructions aligned. Native pushes edi before the set_name test and keeps the zero result in esi for the release-all path while returning -1 directly; this C either folds that zero to xor eax,eax or emits or esi,-1. The found path's count store is scheduled before the epilogue pops instead of between them."
+similarity = 90.452261
 
 ["GOLDTL.0x00424040".verification]
-source_hash = "9529f8fa8c48b38b66b6b247e7f78dea1e8b73aa72da39c04cb2cc4486ba2f01"
+source_hash = "f57c348c60177549e5664b051c6ae1cc65f09c1102c9b30e36c95b14deb71a79"
 reference_hash = "1852cbbcc9cf74bdfa04a102befaff3d3364bdd17fbe88f9247b1fbbe365f764"
 reference_size = "237"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "acb48bf53eb63cd1fe6691ee15506889240f226303c27b17085affa2a05b37dc"
+headers_hash = "840b8a4d2f7a3e730f2fa6a7e6f5ba79eee9cc6db9b91ace2993c7b9af7c29de"
+compiler_hash = "583eb129e108ab08345739c4cc685ffadd8ec0e16cb86722f4c07a39ea86388d"
 toolchain = "(default)"
-cflags = "/O2 /G6 /Gd"
+cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x424040"
 context_hash = ""
-defines = "[]"
-input_hash = "86ec91b3d5a1ea74c15170cff69cf59b9ef46ae652fd7564fbd4c0f40d15c170"
-aligned_pairs = 70
+defines = "(none)"
+input_hash = "3fea6d9b39b1b578d6281919b4ff0741679a494af46ee14b879785b36d305902"
+aligned_pairs = 90
 target_instructions = 100
-candidate_instructions = 98
-hunks = 19
-similarity = 70.70707070707071
-status = "STUB"
+candidate_instructions = 99
+hunks = 12
+similarity = 90.452261
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-14T04:20:29+00:00"
+measured_at = "2026-12-17T07:58:01+00:00"
 
 [["GOLDTL.0x00424040".status_history]]
 old_status = "STUB"
@@ -654495,6 +654494,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-14T04:20:29.803652+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00424040".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T07:58:01.550096+00:00"
 updated_by = "test"
 ["GOLDTL.0x004f7120"]
 size = 229
