@@ -11,6 +11,7 @@ char* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_SendCmdMessage(char*, char*, char*, char*);
 
+/* ADDRESS: GOLD 0x004e0040 */
 /* ADDRESS: GOLDTL 0x004e1960 */
 /* ADDRESS: GOLDDETL 0x004ce370 */
 int cut_NotifyHinrichtung(char* x)

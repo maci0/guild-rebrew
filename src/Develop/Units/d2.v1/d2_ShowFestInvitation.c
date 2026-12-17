@@ -69,7 +69,7 @@ int gm_StartFilteredEntitySearch();
 int gm_LookupEntityRecordById();
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
-int d3_AnimateCameraToStoredTransform();
+void d3_AnimateCameraToStoredTransform(void);
 void sv_ResetSelectionState(void);
 int d3_EndCameraAndUiMode();
 int d2_CreateButtonRow();

@@ -60,7 +60,7 @@ int gm_AmountToUnits(int a, unsigned char b);
 int gm_CalcPersonWealth(unsigned short a);
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
-int d3_AnimateCameraToStoredTransform();
+void d3_AnimateCameraToStoredTransform(void);
 void sv_ResetSelectionState(void);
 int d2_InitWindowBounds();
 int main_RunFrameLoop();

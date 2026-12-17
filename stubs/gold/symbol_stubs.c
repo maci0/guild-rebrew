@@ -232,6 +232,7 @@ int d2_ClipRight = 0;
 int d2_ClipTop = 0;
 int d2_CombatSpecialActionBtnId = 0;
 int d2_CombatTurnTimerGaugeId = 0;
+char d2_CombatUnitCardFormId[1] = {0};
 int d2_CombatUnitCards[6] = {0};
 int d2_ComboCycleIndex = 0;
 int d2_CompletedTutorialFlags[5] = {0};
@@ -1197,6 +1198,7 @@ int g_14a9a0c = 0;
 char* g_14a9a10 = 0;
 char g_14a9a14[1] = {0};
 char* g_14a9a28 = 0;
+char* g_14a9a44 = 0;
 char* g_14a9a54 = 0;
 char* g_14a9a58 = 0;
 char* g_14a9a5c = 0;
@@ -2195,6 +2197,7 @@ int he_SensenmannMusicActive = 0;
 int he_StreifeTargetGroup = 0;
 void* he_TradeCartSearchList = 0;
 const int hp_SpecialProdEntries[1] = {0};
+int hst_CommandTagFourcc = 0;
 int hst_CommandlineErrorFlag = 0;
 int hst_DueEventEndOffset = 0;
 int hst_DueEventReadOffset = 0;
@@ -2207,7 +2210,6 @@ void* hst_HistoricalRulerEntries = 0;
 int hst_HistoricalRulerEntryCount = 0;
 char hst_HistoryGroups[1] = {0};
 char hst_HistoryTextActive = 0;
-int hst_HistoryTextBase = 0;
 int hst_HistoryTextCursor = 0;
 int hst_HistoryTextSize = 0;
 int imp_AIL_close_stream = 0;
@@ -2833,6 +2835,7 @@ char str_Run_script_s[15] = {0};
 char str_Runde_i_T_N[1] = {0};
 int str_SCENARIO = 0;
 char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
+char str_SET_cmd[5] = {0};
 char str_SIM_WIRTSHAUS[1] = {0};
 char str_SPIONAGE[1] = {0};
 char str_STADTAUSWAHL_s_INFO_0[24] = {0};
@@ -3068,6 +3071,8 @@ char str_he_fn_Handlung_invalid_Handlungen_LAST[42] = {0};
 char str_historie_prefix[1] = {0};
 char str_historie_text_H_s[1] = {0};
 char str_hp_AddProdSetting[1] = {0};
+char str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[1] = {0};
+char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er[1] = {0};
 char str_hund_HUND[1] = {0};
 char str_i_c[5] = {0};
 char str_i_s[1] = {0};
@@ -4168,11 +4173,6 @@ void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
 
-int __cdecl cut_NotifyHinrichtung(char* event)
-{
-	return 0;
-}
-
 void __cdecl cut_PauseWorldAndCharacters(void)
 {
 }
@@ -4202,10 +4202,6 @@ void __cdecl cut_RunProzess(char* event)
 {
 }
 
-void __cdecl cut_RunTobyCutscene(char* event)
-{
-}
-
 void __cdecl cut_RunTurnRound(unsigned int* a0, int a1)
 {
 }
@@ -4217,10 +4213,6 @@ void __cdecl cut_SetRandSeed(int a)
 int __cdecl cut_ShowSessionDialog(char c, char* a, int* args, int* out)
 {
 	return 0;
-}
-
-void __cdecl cut_SkipCombatCutscene(void* p, void* q)
-{
 }
 
 void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
@@ -4331,10 +4323,6 @@ void __cdecl d2_CreateRightAlignedText(char* a, int b, int c, int d, int e)
 int __cdecl d2_CreateWindow(int x, int y, int w, int h, int flags)
 {
 	return 0;
-}
-
-void __cdecl d2_DestroyCombatHud(void)
-{
 }
 
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
@@ -4895,11 +4883,6 @@ void* __cdecl d3_AllocMaterialClipBuffer(void* a, char* b)
 	return (void*) 0;
 }
 
-int __cdecl d3_AnimateCameraToStoredTransform(void)
-{
-	return 0;
-}
-
 void __cdecl d3_ApplyGraphicsOptions(void)
 {
 }
@@ -5301,7 +5284,15 @@ void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {
 }
 
-char __cdecl dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags)
+char __cdecl dd_InitDisplayMode(
+	unsigned int w,
+	unsigned int h,
+	int driver,
+	int mode,
+	int a2,
+	int a3,
+	unsigned char flags
+)
 {
 	return 0;
 }
