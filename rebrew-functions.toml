@@ -887717,27 +887717,33 @@ file = "src/Develop/DieGildeAddOn/game/cut_RunProzess.c"
 name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:42:14+00:00"
-status = "STUB"
-blocker = "the thirteenth stack slot's POSITION is the blocker, not the frame total. Baseline has twelve live words at V 0x10..0x3c with p38's home at 0x18, message at 0x40, table at 0xb0 and record at 0x240, which reproduces every native aggregate base at frame 0x760. Adding the native head initialisations makes thirteen live values, and the thirteenth, p38's home, is placed between the message and the table at V 0xb0, pushing the table to 0xb4 and the record to 0x244, so the whole aggregate block shifts by four whatever the frame total is. Shrinking a buffer therefore cannot fix it, and no aggregate is oversized. Dropping the didFolter head store is the only move that restores 0x760 and it removes a native initialisation, so it is not admissible. p38 never gets a register here because ebx is reused as a loop counter in the selection fill, the filter, the float accumulation and the copy loops; freeing it needs those loop shapes changed, not a frame give-back. Measured: baseline 2345 at 8798/0x760; native head 1617 at 8818/0x764; native head without the redundant float re-zero 1689; that plus removing an unused padding local 1887 at 8804, the best native-head result; without the didFolter head store 1635 at 8811/0x760 with the first 21 bytes matching native exactly; and the best native-head shape plus a smaller buffer 1888 at 8804 with the first fault moving from offset 2 to 10 because the record base is 0x244 against native 0x240"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:04:18+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Current source compiles to 8776 of 8798 bytes (frame 0x760, 91.0 aligned). Native also zeroes two head slots (esp+0x2c, esp+0x1c) and places the i = 4 clamp block out of line after the cut_RandMod jump; a nested-if clamp gives the native jge but keeps the block inline. Earlier measurement (2026-11): adding the head stores makes a thirteenth live stack value that shifts the message/table/record aggregates by 4 (table 0xb4, record 0x244 against native 0xb0, 0x240), and ebx stays a loop counter in the selection, filter, float and copy loops, so p38 never gets a register."
+similarity = 90.994652
 
 ["GOLDTL.0x004dcf50".verification]
-source_hash = "b253a42562dd28c839d8699daf9944fa43528e1af731d3b1adb76b41b0f6cc58"
+source_hash = "4eed7512a45823cdcdf40d9c8995abe09e7aea9b5a8fc24e9e15779cced65eac"
 reference_hash = "de5919be9c5674c24e6f180f5ed469ce11ffc23f5f03f1697c4d3e4d9550ef64"
 reference_size = "8798"
-headers_hash = "153434ce6fd0c7855c8d334a0f472f0c3850b3888e9c2366d6eddcdb5c286398"
-compiler_hash = "92446fa5a7edfb0046a864dba70193f19c7917f7c4c64e30feb1c14855cc447b"
+headers_hash = "3f28123b9776a73399082efbe44f27a5084c00cc0f05d400e37e41eae0f61c28"
+compiler_hash = "a48b3a371f504ca7d755c74d901f40dc456ba10aaf4d1572db846cf54a5691fc"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4dcf50"
 context_hash = ""
-defines = "[]"
-input_hash = "e4248f1f3ffd8923d7bf26da067f0ac1384a88ad28d68dbe95412bcf9dd2e829"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:19:59+00:00"
+defines = "(none)"
+input_hash = "4bca64a1fd10c780e89f4be28cefab541d0b26621bf8c6a7b156eed4a2d6c942"
+aligned_pairs = 2127
+target_instructions = 2340
+candidate_instructions = 2335
+hunks = 182
+similarity = 90.994652
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:04:05+00:00"
 
 [["GOLDTL.0x004dcf50".status_history]]
 old_status = "STUB"
@@ -887749,6 +887755,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-02T11:09:42.551050+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004dcf50".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:04:05.634649+00:00"
 updated_by = "test"
 ["GOLDTL.0x00546480"]
 size = 262
