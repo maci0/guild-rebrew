@@ -1,14 +1,10 @@
-/* clang-format off */
 #include <math.h>
-/* clang-format on */
 
 /* SIZE 0x4 */
-/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-/* clang-format on */
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -35,6 +31,7 @@ float gm_CalcEntityFlatDistance(char*, char*);
 char* gm_FindEntitySlot(char*);
 char* gm_LookupEntityRecordIn32SlotTable(int);
 void d3_SetObjectEulerRotation(char*, int, float, int);
+
 
 /* Ages the effect timers of the 32 tracked records, then drives their
    proximity/visibility states against the current selection. */
@@ -76,8 +73,8 @@ void cut_UpdateCombatEffects(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) +
-									 (unsigned char) d[5]) *
+				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5]
+						   ) *
 						   *(float*) (e + 0x1c) * 0.01);
 				cm_RequestReduceLifespan(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
 			}
@@ -105,6 +102,7 @@ void cut_UpdateCombatEffects(void)
 					*(char**) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x1cc),
 					c
 				);
+				*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) |= 0x80;
 			}
 			else {
 				found = 0;
@@ -120,8 +118,7 @@ void cut_UpdateCombatEffects(void)
 					if (g->health.c == 0) {
 						continue;
 					}
-					o = *(char**) ((char*) g + 0x184);
-					v = gm_CalcEntityFlatDistance(e, *(char**) (o + 0x34));
+					v = gm_CalcEntityFlatDistance(e, *(char**) (*(char**) ((char*) g + 0x184) + 0x34));
 					if (v < 100.0f) {
 						found = 1;
 						if (v < best) {
@@ -129,25 +126,22 @@ void cut_UpdateCombatEffects(void)
 						}
 					}
 				}
-				o = *(char**) (e + 0x184);
-				d3_SetSubtreeVisible((int) *(char**) (o + 0x34), found);
+				d3_SetSubtreeVisible((int) *(char**) (*(char**) (e + 0x184) + 0x34), found);
 				if (found) {
 					*(unsigned int*) &c = 0;
 					c.f1 = 0;
 					v = best * 0.01f;
 					c.r = (unsigned char) (int) (255.0f - v * 255.0f);
-					o = *(char**) (e + 0x184);
-					*(unsigned char*) (*(char**) (o + 0x34) + 0x215) &= 0x7f;
-					o = *(char**) (e + 0x184);
-					d3_ChangeObjectTransparency(*(char**) (o + 0x34), *(char**) (*(char**) (o + 0x34) + 0x1cc), c);
-				}
-				else {
-					goto other_effect;
+					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) &= 0x7f;
+					d3_ChangeObjectTransparency(
+						*(char**) (*(char**) (e + 0x184) + 0x34),
+						*(char**) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x1cc),
+						c
+					);
+					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) |= 0x80;
 				}
 			}
-			*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) |= 0x80;
 		}
-	other_effect:
 		s = gm_FindEntitySlot(e);
 		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
 			g = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
@@ -190,3 +184,5 @@ unsigned char _dpad_7e42e4[28];
 unsigned char _dpad_7e4324[92];
 unsigned char _dpad_7e4384[28];
 #endif
+
+

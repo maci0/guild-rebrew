@@ -1,35 +1,51 @@
+#include <string.h>
+#include <stdio.h>
+#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/client_types.h"
-
-#include <string.h>
-
-/* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct {
-	int f0;           /* 0x00 */
-	unsigned char b4; /* 0x04 */
-	char pad5[3];
-	int f8;            /* 0x08 */
-	int fc;            /* 0x0c */
-	char pad10[0x18];  /* 0x10 */
-	pos14_7f4c00 pos;  /* 0x28 */
-	unsigned char b36; /* 0x36 */
-	char pad37[0x21];  /* 0x37 */
-	int val;           /* 0x58 */
-	int target_id;     /* 0x5c */
-	char pad60[0x98];  /* 0x60 */
-} BLUTRACHE_PACKET_F8; /* SIZE 0xf8 */
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+
+/* Text-ID / picker globals referenced by the dialog. */
+extern int g_14b5a24;
+extern int g_14b5a28;
+extern int g_14b5a2c;
+extern int g_14b5a48;
+extern int g_14b5a4c;
+extern int g_14b5a50;
+extern int g_14b5a54;
+extern int g_14b5a58;
+extern int g_14b5a5c;
+extern int g_14b5a80;
+extern int g_14b5a84;
 
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
 extern int io_RightButtonReleased;
-extern int gm_TargetPersonTypeMask, gm_TargetPersonFilter;
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char str_Locations_zigeuner_blutrache[29];
-extern char str_RAUSWURF[9];
-extern char str_WAHRSAGERIN_FLUCH_0_d[23];
+extern int gm_TargetPersonTypeMask;
+extern int gm_TargetPersonFilter;
+extern char str_Locations_zigeuner_blutrache[];
+extern char str_RAUSWURF[];
+extern char str_WAHRSAGERIN_FLUCH_0_d[];
+extern char str_dollar_C[];
+
+/* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
+typedef struct {
+	int f0;                     /* 0x00 */
+	unsigned char b4;           /* 0x04 */
+	char pad5[3];
+	int f8;                     /* 0x08 */
+	int fc;                     /* 0x0c */
+	char pad10[0x18];           /* 0x10 */
+	pos14_7f4c00 pos;           /* 0x28 */
+	unsigned char b36;          /* 0x36 */
+	char pad37[0x21];           /* 0x37 */
+	int val;                    /* 0x58 */
+	int target_id;              /* 0x5c */
+	char pad60[0x98];           /* 0x60 */
+} BLUTRACHE_PACKET_F8;          /* SIZE 0xf8 */
+
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void d2_ShowGreenMessageBox(int, int, int);
 char* d2_OpenTargetPicker(int*, int, int, void*);
@@ -38,8 +54,8 @@ void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, ...);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int gm_GetBuildingSlotCapacity(char*);
 int d2_GetControlValue(int);
@@ -52,39 +68,12 @@ void cm_SendCopyEntityData(void*);
 void d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
-
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c6d10: addresses read from its body (D18) */
-#define ADDR_14B5A24 0x145a984
-#define ADDR_14B5A28 0x145a988
-#define ADDR_14B5A2C 0x145a98c
-#define ADDR_14B5A48 0x145a9a8
-#define ADDR_14B5A4C 0x145a9ac
-#define ADDR_14B5A50 0x145a9b0
-#define ADDR_14B5A54 0x145a9b4
-#define ADDR_14B5A58 0x145a9b8
-#define ADDR_14B5A5C 0x145a9bc
-#define ADDR_14B5A80 0x145a9e0
-#define ADDR_14B5A84 0x145a9e4
-#else
-#define ADDR_14B5A24 0x14b5a24
-#define ADDR_14B5A28 0x14b5a28
-#define ADDR_14B5A2C 0x14b5a2c
-#define ADDR_14B5A48 0x14b5a48
-#define ADDR_14B5A4C 0x14b5a4c
-#define ADDR_14B5A50 0x14b5a50
-#define ADDR_14B5A54 0x14b5a54
-#define ADDR_14B5A58 0x14b5a58
-#define ADDR_14B5A5C 0x14b5a5c
-#define ADDR_14B5A80 0x14b5a80
-#define ADDR_14B5A84 0x14b5a84
-#endif
 /* ADDRESS: GOLDTL 0x005e5a50 */
 /* ADDRESS: GOLDDETL 0x005c6d10 */
 void d2_RunBlutracheDialog(char* entity)
 {
 	char text[512];
 	char buf[100];
-	BLUTRACHE_PACKET_F8 pkt;
 	int query[20];
 	int ids[2];
 	int control;
@@ -92,20 +81,21 @@ void d2_RunBlutracheDialog(char* entity)
 	char* target;
 	int max_val;
 	int val;
+	int tid;
 
-	if (*(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) {
+	if ((((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) != 0) {
 		d3snd_PlaySoundEffect(-7, 0, str_RAUSWURF, -1);
-		d2_ShowGreenMessageBox(*(int*) ADDR_14B5A24, *(int*) ADDR_14B5A28, 0);
+		d2_ShowGreenMessageBox(g_14b5a24, g_14b5a28, 0);
 		return;
 	}
 	memset(query, 0, sizeof(query));
 	memset(query + 7, -1, 8 * sizeof(int));
-	query[2] = gm_TargetPersonTypeMask;
-	query[3] = gm_TargetPersonFilter;
-	query[4] = 6;
 	query[0] = 1;
 	query[1] = 0x400;
-	target = d2_OpenTargetPicker(query, *(int*) ADDR_14B5A2C, 0, 0);
+	query[2] = gm_TargetPersonTypeMask;
+	query[4] = 6;
+	query[3] = gm_TargetPersonFilter;
+	target = d2_OpenTargetPicker(query, g_14b5a2c, 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -118,18 +108,10 @@ void d2_RunBlutracheDialog(char* entity)
 	d2_SetForm(dialog, 2);
 	control = d2_AddWindowValueGauge(0x57, 7, 200, 0, 100, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(control, 0, 5, 0, 1);
-	d2_SetValueGaugeStepLabels(
-		control,
-		6,
-		*(int*) ADDR_14B5A48,
-		*(int*) ADDR_14B5A4C,
-		*(int*) ADDR_14B5A50,
-		*(int*) ADDR_14B5A54,
-		*(int*) ADDR_14B5A58,
-		*(int*) ADDR_14B5A5C
-	);
+	d2_SetValueGaugeStepLabels(control, 6, g_14b5a48, g_14b5a4c,
+	             g_14b5a50, g_14b5a54, g_14b5a58, g_14b5a5c);
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, *(int*) ADDR_14B5A80, *(int*) ADDR_14B5A84);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5a80, g_14b5a84);
 	do {
 		max_val = gm_GetBuildingSlotCapacity(entity) - 1;
 		val = d2_GetControlValue(control);
@@ -139,37 +121,25 @@ void d2_RunBlutracheDialog(char* entity)
 		d2_SetElementValue(control, 0, max_val, val, 1);
 		io_FormatTextBuffer(text, val + 0x41d0, ((ENTITY_SLOT*) target)->entity_index.u16);
 		d2_SetForm(dialog, 1);
-		io_AppendText((char*) ((int) str_dollar_C));
-		io_AppendText((char*) (0x41d6), 0x41c1, val + 0x41c4, text);
+		io_AppendText(str_dollar_C);
+		io_AppendText((char*) 0x41d6, 0x41c1, val + 0x41c4, text);
 		if (gm_LocalPlayerSlot != *(unsigned short*) (entity + 0x27)) {
-			io_AppendText((char*) (0x41d7), (val > 1 ? val : 1) * 32000);
+			io_AppendText((char*) 0x41d7, (val > 1 ? val : 1) * 32000);
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		}
-		else if (d2_DialogButtonAction != -1) {
+		} else if (d2_DialogButtonAction != -1) {
 			int clicked = d2_CurrentElementId;
 			if (clicked == ids[0]) {
-				if (gm_CheckEntityStock(
-						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
-						val,
-						gm_ActiveTownIndex
-					) != 0) {
-					cm_RequestChangeBits(
-						((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
-						0x1cc,
-						4,
-						0x10,
-						0
-					);
+				if (gm_CheckEntityStock((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], val, gm_ActiveTownIndex) != 0) {
+					BLUTRACHE_PACKET_F8 pkt;
+
+					cm_RequestChangeBits(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, 0x1cc, 4, 0x10, 0);
 					if (gm_LocalPlayerSlot != *(unsigned short*) (entity + 0x27)) {
-						cm_RequestTransferCurrencyNoKill(
-							-1,
-							((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
-							gm_ActiveTownIndex,
-							(val > 1 ? val : 1) * 32000
-						);
+						cm_RequestTransferCurrencyNoKill(-1, ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+						             gm_ActiveTownIndex, (val > 1 ? val : 1) * 32000);
 					}
+					tid = ((ENTITY_SLOT*) target)->entity_id.s32;
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.b4 = 0x9d;
 					pkt.fc = -1;
@@ -177,7 +147,7 @@ void d2_RunBlutracheDialog(char* entity)
 					pkt.val = val;
 					pkt.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					pkt.pos = gm_GameTime;
-					pkt.target_id = ((ENTITY_SLOT*) target)->entity_id.s32;
+					pkt.target_id = tid;
 					cm_SendCopyEntityData(&pkt);
 					io_FormatTextBuffer(text, 0x41da, 0x41c1);
 					sprintf(buf, str_WAHRSAGERIN_FLUCH_0_d, val);
@@ -185,8 +155,7 @@ void d2_RunBlutracheDialog(char* entity)
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;
 				}
-			}
-			else if (clicked == ids[1]) {
+			} else if (clicked == ids[1]) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

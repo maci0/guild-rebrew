@@ -1,7 +1,7 @@
 int he_RegisterHandler(int, void (*)(char*), void (*)(char*));
 int he_RegisterActionMeta(int, char*, int, int, int);
 void he_StartAction0x88(void);
-void he_RunHeimsuchung(void);
+void he_RunHeimsuchung(char* obj);
 void he_RunHauchDesVerfalls(void);
 void he_StartRohstoffsuchen(void);
 void he_RunRohstoffsuchen(void);

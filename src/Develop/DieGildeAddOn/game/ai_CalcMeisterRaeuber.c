@@ -25,6 +25,7 @@ extern int ai_MeisterAssignedEntityId;
 unsigned short gm_RandomMod(int);
 double gm_RandomFloat01(void);
 int gm_AccumulateTyped2(char*);
+void* gm_SearchTable67(int);
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_PosToStatsGrid(int, int*, int*);
 int gm_CheckEntityType(unsigned char*);
@@ -84,6 +85,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 	int found;
 	int idx;
 	int scanned;
+	ENTITY_RECORD_VIEW* e;
 
 	meister = (ENTITY_SLOT*) master;
 	res = gm_QueryEntities(*(int*) (meister->home_building.p + 0x5d), 2, 6, 0, 0x116);
@@ -109,38 +111,38 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		meister->f_1b4.s32 |= 0x20;
 		hits = 0;
 		freehits = 0;
-		p = gm_EntitySlotTable;
-		do {
-			if (*(unsigned char*) (p + 8) == 0) {
+		for (i = 0; i < 768; i++) {
+			if (*(unsigned char*) &gm_EntitySlotTable[i * 0x21c + 8] <= 0) {
 				continue;
 			}
-			if (*(short*) p == -1) {
+			if (*(unsigned short*) &gm_EntitySlotTable[i * 0x21c] == 0xffff) {
 				continue;
 			}
-			if (*(unsigned char*) (p + 2) == 0x0a) {
+			if (gm_EntitySlotTable[i * 0x21c + 2] == 0x0a) {
 				continue;
 			}
-			if (*(int*) (p + 0x16c) != meister->home_building.s32) {
+			if (*(int*) &gm_EntitySlotTable[i * 0x21c + 0x16c] != meister->home_building.s32) {
 				continue;
 			}
-			if (*(unsigned char*) (p + 0x165) == 0) {
+			if (gm_EntitySlotTable[i * 0x21c + 0x165] == 0) {
 				continue;
 			}
-			if (*(int*) (p + 0x184) == 0) {
+			if (*(int*) &gm_EntitySlotTable[i * 0x21c + 0x184] == 0) {
 				continue;
 			}
-			if (*(int*) (*(int*) (p + 0x184) + 0x2c) != *(int*) (*(int*) (p + 0x16c) + 1)) {
+			if (*(int*) (*(int*) &gm_EntitySlotTable[i * 0x21c + 0x184] + 0x2c) !=
+				*(int*) (*(int*) &gm_EntitySlotTable[i * 0x21c + 0x16c] + 1)) {
 				continue;
 			}
 			hits++;
-			if (*(int*) (p + 0x17c) == 0) {
+			if (*(int*) &gm_EntitySlotTable[i * 0x21c + 0x17c] == 0) {
 				freehits++;
 			}
-		} while ((int) (p += sizeof(ENTITY_RECORD)) < ENTITY_SCAN_END);
+		}
 		if (ai_MeisterDebugState.owner == meister->home_building.s32) {
 			ai_MeisterHelperCount = freehits;
-			if (meister->ai_target_entity_id + 1 != 0) {
-				ai_MeisterAssignedEntityId = gm_AccumulateTyped2((char*) meister->ai_target_entity_id);
+			if (meister->ai_target_entity_id != -1) {
+				ai_MeisterAssignedEntityId = (int) gm_SearchTable67(meister->ai_target_entity_id);
 			}
 		}
 		half = hits >> 1;
@@ -163,7 +165,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		}
 		else {
 			action = (unsigned short) gm_RandomMod(2);
-			if (action != 0 && meister->ai_target_entity_id + 1 != 0 && gm_RandomMod(2) != 0) {
+			if (action != 0 && meister->ai_target_entity_id != -1 && gm_RandomMod(2) != 0) {
 				goto send48;
 			}
 		}
@@ -186,9 +188,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 			i = 8;
 			j = 8;
 			coord_x = 8;
-			coord_y = 8;
 			p = (char*) ai_CRIME_GRID_BASE + 2;
-			for (; p < (char*) ai_CRIME_GRID_BASE + 2 + 0xc0; p += 0x18) {
+			coord_y = 8;
+			for (; (int) p < ai_CRIME_GRID_BASE + 2 + 0xc0; p += 0x18) {
 				for (cell = (Cell99ef80*) p, j = 8; j != 0; j--, cell = (Cell99ef80*) ((char*) cell + 0xc0)) {
 					v = (float) *(unsigned short*) ((char*) cell - 2) * 0.125f + (float) *(unsigned short*) cell;
 					if (!(fmax > v)) {

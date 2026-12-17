@@ -12,7 +12,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int gm_QueryEntities(int container_id, int arg_count, ...);
+int gm_QueryEntities(int a, int b, ...);
 int d2_CheckOwnerBlocked(void* obj);
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 HE_ACTION_RECORD* he_fn_Handlung(void);
@@ -27,8 +27,8 @@ int d2_AddElementToWindow(int a, int b, int c, int d);
 void d2_SetControlText(int handle, char* name);
 void d2_SetElementEnabled(int handle, int flag);
 void d2_SyncWareProduktionSlotGrid(void* obj, int packet);
-void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, void* building);
-int main_RunFrameLoop(void* handler_fn, int flags);
+void d2_RefreshWorkshopInventoryGrids(int dlg, int a, int b, void* obj);
+int main_RunFrameLoop(void* fn, int key);
 void sv_ClearObjectSelection(void);
 void d2_DestroyForm(int dlg);
 int cm_SendCopyEntityData(char* msg);
@@ -40,6 +40,30 @@ extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];
 extern char str_fmt_s[];
 #define ADDR_679060 ((int) str_fmt_s)
+
+/* SIZE 0xf8 */
+typedef struct {
+	char pad0[4];
+	unsigned char kind;    /* +0x04 */
+	char pad5[3];
+	int owner;             /* +0x08 */
+	int self;              /* +0x0c */
+	char pad10[0x18];
+	int date0;             /* +0x28 */
+	int date1;             /* +0x2c */
+	int date2;             /* +0x30 */
+	short date3;           /* +0x34 */
+	unsigned char flag;    /* +0x36 */
+	char pad37;
+	int list[6];           /* +0x38 */
+	char pad50[8];
+	unsigned char count;   /* +0x58 */
+	char pad59;
+	unsigned short good;   /* +0x5a */
+	int extra;             /* +0x5c */
+	char pad60[0x98];
+} HANDEL_SEARCH_REQ;
+
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLDDETL 0x005835c0 */
 void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
@@ -52,13 +76,13 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	int ids[7];
 	int y;
 	int dlg;
-	char pkt[0xf8];
+	HANDEL_SEARCH_REQ pkt;
 	int handles[3];
 	char buf[0x100];
 	int j;
 	int k;
 	int h;
-	DWORD x;
+	int savedDlg;
 	unsigned char type;
 	signed char kind;
 	char* rec;
@@ -117,6 +141,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 		} while (entity != 0);
 	}
 	dlg = d2_LoadForm(0, 0, str_HANDEL_HANDEL_SUCHEN);
+	savedDlg = dlg;
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
@@ -129,9 +154,9 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	i = 0;
 	y = *(int*) (0x3cc * d2_CurrentWindowId + 0x1015f4c) / 2 - 0xa8;
 	if (count > 0) {
-		x = 0x19;
+		dlg = 0x19;
 		do {
-			h = d2_AddElementToWindow(y + 0x28, x, ids[i] + 0xdf, d2_CurrentWindowId);
+			h = d2_AddElementToWindow(y + 0x28, dlg, ids[i] + 0xdf, d2_CurrentWindowId);
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x5c) = 1;
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1d0) = 3;
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1dc) = 100;
@@ -143,8 +168,9 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 			}
 			d2_SetElementEnabled(h, 1);
 			(i)++;
-			x += 0x50;
+			dlg += 0x50;
 		} while (i < count);
+		dlg = savedDlg;
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(targetBuilding, ids[6]);
@@ -182,18 +208,17 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 				for (j = 0; !(j >= count); ++j) {
 					if (handles[j] == d2_CurrentElementId) {
 						if (j != -1) {
-							memset(pkt, 0, sizeof(pkt));
-							pkt[4] = 0x14;
-							pkt[0x36] = 1;
-							((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
-								*&((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
-							((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (1 + targetBuilding);
-							((HE_MESSAGE_HEADER*) pkt)->game_time = gm_GameTime;
-							(*((HE_MESSAGE_HEADER*) pkt)).game_time_hour.s32 = gm_GameTimeHour;
-							((HE_MESSAGE_HEADER*) pkt)->game_time_slice = gm_GameTimeSliceDword;
-							((HE_MESSAGE_HEADER*) pkt)->game_time_tail.s16 = gm_GameTimeTailWord;
-							*(unsigned short*) (pkt + 0x5a) = ids[j];
-							*(int*) (pkt + 0x5c) = *(volatile int*) (a1 + 2);
+							memset(&pkt, 0, sizeof(pkt));
+							pkt.kind = 0x14;
+							pkt.flag = 1;
+							pkt.owner = ((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
+							pkt.self = *(int*) (targetBuilding + 1);
+							pkt.date0 = gm_GameTime;
+							pkt.date1 = gm_GameTimeHour;
+							pkt.date2 = gm_GameTimeSliceDword;
+							pkt.date3 = gm_GameTimeTailWord;
+							pkt.good = ids[j];
+							pkt.extra = *(int*) (a1 + 2);
 							j = 0;
 							p = (int) gm_EntityIdField;
 							do {
@@ -202,7 +227,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 								}
 								else {
 									if (*(char*) (p + 0x184) != 0) {
-										*(int*) (pkt + 0x38 + j * 4) = *(int*) p;
+										pkt.list[j] = *(int*) p;
 										j++;
 									}
 									p = p + 0x21c;
@@ -211,15 +236,15 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 							if (j < 6) {
 								k = j;
 								while (k < 6) {
-									*(int*) (pkt + 0x38 + k * 4) = -1;
+									pkt.list[k] = -1;
 									k++;
 								}
 							}
-							pkt[0x58] = j;
+							pkt.count = j;
 							if (j != 0) {
 								d3snd_PlayWorkerOrderVoice();
 								sv_ClearObjectSelection();
-								h = cm_SendCopyEntityData(pkt);
+								h = cm_SendCopyEntityData((char*) &pkt);
 								while (cm_GetCommandStatus(h) == 0) {
 									main_RunFrameLoop(0, 0x20007);
 								}

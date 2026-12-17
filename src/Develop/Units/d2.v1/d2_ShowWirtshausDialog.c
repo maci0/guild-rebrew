@@ -79,28 +79,29 @@ void d3_EndCameraAndUiMode(void);
 
 #define offer_fields_after_price ((int*) (frame + 0x04))
 #define offer_price (*(unsigned int*) (frame + 0x00))
-#define first_dice_option_text (*(char*) (frame + 0x64))
-#define second_dice_option_text (*(char*) (frame + 0x170))
-#define third_dice_option_text (*(char*) (frame + 0x27c))
+#define first_dice_option_text (*(char*) (dice_frame + 0x0c))
+#define second_dice_option_text (*(char*) (dice_frame + 0x118))
+#define third_dice_option_text (*(char*) (dice_frame + 0x224))
 #define buyer_dice_player ((int*) (frame + 0x30))
-#define dice_options ((int*) (frame + 0x58))
+#define dice_options ((int*) (dice_frame))
+#define local_dice_player ((int*) decline_offer_item_id)
 #define seller_dice_action (*(unsigned int*) (frame + 0x28))
 #define buyer_dice_action (*(unsigned int*) (frame + 0x4c))
 #define round_payout (*(unsigned int*) (frame + 0x54))
-#define second_dice_option_item_id (*(unsigned int*) (frame + 0x164))
-#define second_dice_option_action (*(unsigned int*) (frame + 0x168))
-#define second_dice_option_aux (*(unsigned int*) (frame + 0x16c))
-#define third_dice_option_item_id (*(unsigned int*) (frame + 0x270))
-#define third_dice_option_action (*(unsigned int*) (frame + 0x274))
-#define third_dice_option_aux (*(unsigned int*) (frame + 0x278))
+#define second_dice_option_item_id (*(unsigned int*) (dice_frame + 0x10c))
+#define second_dice_option_action (*(unsigned int*) (dice_frame + 0x110))
+#define second_dice_option_aux (*(unsigned int*) (dice_frame + 0x114))
+#define third_dice_option_item_id (*(unsigned int*) (dice_frame + 0x218))
+#define third_dice_option_action (*(unsigned int*) (dice_frame + 0x21c))
+#define third_dice_option_aux (*(unsigned int*) (dice_frame + 0x220))
 
 /* ADDRESS: GOLDTL 0x005a1430 */
 /* ADDRESS: GOLDDETL 0x005862b0 */
+/* ADDRESS: GOLD 0x00598250 */
 void d2_ShowWirtshausDialog(void)
 {
 	int* dice_option_cursor;
 	int wealth_offer_item_or_dice_option;
-	int* local_dice_player;
 	int selected_item_id;
 	int* guest_dice_player;
 	unsigned int windowId;
@@ -114,7 +115,8 @@ void d2_ShowWirtshausDialog(void)
 	int rules_item_id;
 	int local_player_entity;
 	int remaining_dice_options;
-	unsigned char frame[0x37c];
+	unsigned char dice_frame[0x324];
+	unsigned char frame[0x58];
 	offer_price = 0;
 	offer_declined_or_refresh_needed = 1;
 	local_player_entity = (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_BASE;
@@ -185,15 +187,15 @@ void d2_ShowWirtshausDialog(void)
 		(*&d2_DialogButtonAction) = -1;
 		do {
 			if ((*&d2_DialogButtonAction) != -1) {
-				selected_item_id = (*(int*) WIRT_CHOICE_ID);
 				offer_kind_dice_action_or_text_handle = 1;
-				if (selected_item_id != wealth_offer_item_or_dice_option) {
-					if (selected_item_id == player_profile_or_second_offer_item) {
-						offer_kind_dice_action_or_text_handle = 2;
-					}
-					else if (selected_item_id == third_offer_item_id) {
-						offer_kind_dice_action_or_text_handle = 4;
-					}
+				if (d2_CurrentElementId == wealth_offer_item_or_dice_option) {
+					offer_kind_dice_action_or_text_handle = 1;
+				}
+				else if (d2_CurrentElementId == player_profile_or_second_offer_item) {
+					offer_kind_dice_action_or_text_handle = 2;
+				}
+				else if (d2_CurrentElementId == third_offer_item_id) {
+					offer_kind_dice_action_or_text_handle = 4;
 				}
 				gm_ResolveWirtshausOffer(local_player_entity, &offer_price, offer_kind_dice_action_or_text_handle);
 				d2_DialogCloseRequested = 1;
@@ -213,22 +215,22 @@ void d2_ShowWirtshausDialog(void)
 			io_AppendText((char*) (0x187f));
 			(*&d2_DialogButtonAction) = -1;
 			do {
-				if ((*&d2_DialogButtonAction) == 2) {
+				if ((*&d2_DialogButtonAction) == 0) {
 					d2_DialogCloseRequested = 1;
 				}
 			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
 			if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
 				d2_DestroyForm(windowId);
-				dice_options[1] = 2;
 				dice_options[0] = -1;
+				dice_options[1] = 2;
 				dice_options[2] = 0;
 				first_dice_option_text = 0;
-				offer_declined_or_refresh_needed = 1;
 				memset((char*) dice_options + 0xd, 0, 0xff);
 				second_dice_option_item_id = 0xffffffff;
 				second_dice_option_action = 3;
 				second_dice_option_aux = 0;
 				second_dice_option_text = 0;
+				rules_item_id = 1;
 				memset((char*) &second_dice_option_item_id + 0xd, 0, 0xff);
 				third_dice_option_item_id = 0xffffffff;
 				third_dice_option_action = 4;
@@ -239,13 +241,13 @@ void d2_ShowWirtshausDialog(void)
 				io_FormatTextBuffer(&second_dice_option_text, 0x1881, offer_fields_after_price[0]);
 				io_FormatTextBuffer(&third_dice_option_text, 0x1882);
 				if (local_player_entity == offer_fields_after_price[2]) {
-					local_dice_player = &offer_fields_after_price[2];
+					decline_offer_item_id = (int) &offer_fields_after_price[2];
 					guest_dice_player = buyer_dice_player;
 					local_goes_first_or_action_complete = 1;
 				}
 				else {
 					guest_dice_player = &offer_fields_after_price[2];
-					local_dice_player = buyer_dice_player;
+					decline_offer_item_id = (int) buyer_dice_player;
 					local_goes_first_or_action_complete = 0;
 				}
 				windowId = d2_LoadForm(0, 0, (char*) WIRT_GAME_FORM);
@@ -397,8 +399,8 @@ void d2_ShowWirtshausDialog(void)
 										if (local_goes_first_or_action_complete) {
 											d2_DialogCloseRequested = 1;
 										}
-										else if (offer_declined_or_refresh_needed) {
-											offer_declined_or_refresh_needed = 0;
+										else if (rules_item_id) {
+											rules_item_id = 0;
 											d2_SetForm(windowId, 4);
 											d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
 											io_AppendText((char*) (WIRT_EMPTY_TEXT));
@@ -431,7 +433,7 @@ void d2_ShowWirtshausDialog(void)
 											dice_option_cursor = dice_options;
 											do {
 												if (selected_item_id == *dice_option_cursor) {
-													offer_declined_or_refresh_needed = 1;
+													rules_item_id = 1;
 													d2_SetForm(windowId, 4);
 													io_AppendText((char*) (WIRT_EMPTY_TEXT));
 													d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);

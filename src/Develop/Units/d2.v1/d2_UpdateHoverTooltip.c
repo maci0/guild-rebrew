@@ -123,13 +123,13 @@ void d2_UpdateHoverTooltip(void)
 		if (i == 0x0b || i == 0x0c) {
 			mode = 0;
 			idx = gm_RandomMod(4) + 1;
-			if (idx == 3) {
-				idx = 4;
-			}
 		}
 		else {
 		set_idx_00531d20:
 			idx = gm_RandomMod(4) + 1;
+		}
+		if (mode == 0 && idx == 3) {
+			idx = 4;
 		}
 		rec = *(int*) (sv_HoveredCharacter + 0x17c);
 		if (rec != 0) {

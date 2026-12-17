@@ -1,3 +1,5 @@
+extern unsigned short *g_1463590;
+extern int g_14661a0;
 /* ADDRESS: GOLD 0x0041e740 */
 int d3_UnlockSurface(void* surface)
 {
@@ -12,50 +14,49 @@ int d3_UnlockSurface(void* surface)
 
 /* Inferred name: native axis-aligned paths omit the final pixel. */
 /* ADDRESS: GOLD 0x0041e760 */
-void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
+void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 {
-	int dx, dy, stepX, stepY, error, increment;
-	unsigned short* pixel;
-	int stride;
-	unsigned short* base;
+	int dx, dy, stepX, stepY, incDiag, increment, error;
+	int idx, stride;
+	unsigned short *base;
 
 	if (y == endY) {
-		stride = *(int*) 0x14661a0;
+		stride = g_14661a0;
 		if (endX < x) {
-			increment = stride * y + endX;
+			idx = stride * y + endX;
 			dy = x - endX;
 		}
 		else {
-			increment = stride * y + x;
+			idx = stride * y + x;
 			dy = endX - x;
 		}
 		if (dy > 0) {
-			error = increment * 2;
+			error = idx;
 			do {
-				base = *(unsigned short**) 0x1463590;
-				error += 2;
+				base = g_1463590;
+				base[error++] = color;
 				--dy;
-				*(unsigned short*) ((char*) base + error - 2) = color;
+
 			} while (dy != 0);
 		}
 		return;
 	}
 	if (x == endX) {
-		stride = *(int*) 0x14661a0;
+		stride = g_14661a0;
 		if (endY < y) {
-			increment = stride * endY + x;
+			idx = stride * endY + x;
 			dy = y - endY;
 		}
 		else {
-			increment = stride * y + x;
+			idx = stride * y + x;
 			dy = endY - y;
 		}
 		if (dy > 0) {
 			do {
-				base = *(unsigned short**) 0x1463590;
-				*(unsigned short*) ((char*) base + increment * 2) = color;
-				stride = *(int*) 0x14661a0;
-				increment += stride;
+				base = g_1463590;
+				*(unsigned short *)((int)base + idx * 2) = color;
+				stride = g_14661a0;
+				idx += stride;
 				--dy;
 			} while (dy != 0);
 		}
@@ -77,45 +78,47 @@ void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
 		stepY = -1;
 		dy = y - endY;
 	}
-	stride = *(int*) 0x14661a0;
-	base = *(unsigned short**) 0x1463590;
-	stride = *(int*) 0x14661a0;
-	*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
+	stride = g_14661a0;
+	base = g_1463590;
+	stride = g_14661a0;
+	*(unsigned short *)((char *)base + (stride * y + x) * 2) = color;
 	if (dx > dy) {
-		error = dy * 2 - dx;
-		increment = (dy - dx) * 2;
+		incDiag = (dy - dx) * 2;
+		increment = dy * 2;
+		error = increment - dx;
 		do {
 			x += stepX;
 			if (error >= 0) {
 				y += stepY;
-				error += increment;
+				error += incDiag;
 			}
 			else {
-				error += dy * 2;
+				error += increment;
 			}
-			stride = *(int*) 0x14661a0;
-			base = *(unsigned short**) 0x1463590;
-			*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
+			stride = g_14661a0;
+			base = g_1463590;
+			*(unsigned short *)((char *)base + (stride * y + x) * 2) = color;
 			if (x == endX) {
 				break;
 			}
 		} while (1);
 	}
 	else {
-		increment = (dx - dy) * 2;
-		error = dx * 2 - dy;
+		incDiag = (dx - dy) * 2;
+		increment = dx * 2;
+		error = increment - dy;
 		do {
 			y += stepY;
 			if (error >= 0) {
 				x += stepX;
-				error += increment;
+				error += incDiag;
 			}
 			else {
-				error += dx * 2;
+				error += increment;
 			}
-			stride = *(int*) 0x14661a0;
-			base = *(unsigned short**) 0x1463590;
-			*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
+			stride = g_14661a0;
+			base = g_1463590;
+			*(unsigned short *)((char *)base + (stride * y + x) * 2) = color;
 			if (y == endY) {
 				break;
 			}
