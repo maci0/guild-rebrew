@@ -136447,3 +136447,38 @@ section = ".data"
 note = "Owned by the stock d3dx8.lib member d3dxmath.obj (?g_D3DXFastTable@@3UD3DXFASTTABLE@@A, .data+0, 0xe8 bytes); g_D3DXFastTableC follows at +0xe8 (native 0x6ad720). The public D3DX math entries jump through its slots: slot = 0x6ad638 + the stock thunk operand for eight entries (D3DXMatrixMultiply +0xc, D3DXPlaneFromPointNormal +0x30, D3DXMatrixInverse +0x48, D3DXMatrixTranslation +0x68, D3DXMatrixShadow +0x6c, D3DXMatrixReflect +0x70, D3DXMatrixRotationX +0x78, D3DXMatrixTranspose +0x94), and each slot+0xe8 holds the matching c_ variant."
 updated_by = "data"
 updated_at = "2026-12-17T02:50:30+00:00"
+
+["GOLDTL.0x006b85a5"]
+storage_kind = "object"
+type = "char"
+name = "d3_DebugHotkeyLastScancode"
+size = 1
+section = ".data"
+kind = "GLOBAL"
+note = "Last scancode handled by d3_HandleDebugCameraHotkeys (0x448b10), which compares io_LastKeyScancode against it and stores the new key before dispatching."
+updated_by = "data"
+updated_at = "2026-12-17T07:46:29+00:00"
+
+["GOLDTL.0x006ab334"]
+type = "char[19]"
+name = "str_contact_ENTFUEHREN"
+size = 19
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-17T07:55:30+00:00"
+
+["GOLDTL.0x006ab320"]
+type = "char[18]"
+name = "str_contact_LOESEGELD"
+size = 18
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-17T07:55:30+00:00"
+
+["GOLDTL.0x006ab30c"]
+type = "char[19]"
+name = "str_contact_AUSBRECHEN"
+size = 19
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-17T07:55:30+00:00"

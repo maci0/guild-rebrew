@@ -664421,27 +664421,34 @@ file = "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c"
 symbol = "_d3_HandleDebugCameraHotkeys"
 name = "d3_HandleDebugCameraHotkeys"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
+updated_by = "blocker"
+updated_at = "2026-12-17T07:56:11+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Block layout: native places the shared InvalidateSceneRenderCache/ResetRenderStates tail directly after case 0x30 and case 0x1f jumps back to it; MSVC6 places the join after case 0x1f for every break, goto and label placement tried, so case 0x30 jumps forward and the candidate is 12 bytes longer"
+similarity = 80.985915
+blocker_delta = 12
 
 ["GOLDTL.0x00448b10".verification]
-source_hash = "90c778235d3f59fc4531517b3fe2b1183e8271737902b844a4fefcbac3d6d472"
+source_hash = "27e041a9bce8ecc22a188c30d08274378f07b01fe797ce5ed31043c352ab0d50"
 reference_hash = "ae1ba84a9ffcfd896d3d8fed0f250db313ff2795c876609056ec847e46523ebe"
 reference_size = "425"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "92446fa5a7edfb0046a864dba70193f19c7917f7c4c64e30feb1c14855cc447b"
+headers_hash = "a627592819bfee02b0a48dbb1ed2c3281df400c6e83db01524dd9699b9a1b569"
+compiler_hash = "bea03dcac4b1e6132fe395dbc9535a3c59a122cfeda0e8c2171473e44a13af5f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x448b10"
 context_hash = ""
-defines = "[]"
-input_hash = "cb012b39221a6da23a3411cc5c29d25f673c68af57a9f57fbdecb5d219d296e2"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:19:59+00:00"
+defines = "(none)"
+input_hash = "9379fd6cd60ae26e51c41b4d46a7441e8d5b91be2c22a6c015231ad13edb2c38"
+aligned_pairs = 115
+target_instructions = 139
+candidate_instructions = 145
+hunks = 5
+similarity = 80.985915
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T07:55:58+00:00"
 
 [["GOLDTL.0x00448b10".status_history]]
 old_status = "STUB"
@@ -664453,6 +664460,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-01T07:32:54.435660+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00448b10".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T07:55:58.146301+00:00"
 updated_by = "test"
 ["GOLDTL.0x0047bdd0"]
 size = 423
@@ -890917,39 +890930,43 @@ file = "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c"
 symbol = "_d2_RunKerkerZelleMenu"
 name = "d2_RunKerkerZelleMenu"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-status = "STUB"
-cflags = "/O2 /Gd /G6"
-similarity = 71.48014440433214
-blocker = "Body is native size (418 B) with 97/141 aligned pairs after the dword ID, void return and named-global fixes; remaining gap is register allocation and instruction scheduling, so the row stays STUB on positional bytes (r3-03, .scratch/sol/r3/03/5af140-record.json)"
+updated_by = "test"
+updated_at = "2026-12-17T07:55:14+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x005af140".verification]
-source_hash = "ce38c68350fc733743679a34e9a0ef838c2d4721e3837e91d6dbbb97c2541c1a"
+source_hash = "8f9d94fa8e4e8a07aecfa4a7d92860d819dae3e93c956d02d3038c7653418518"
 reference_hash = "37226a9301cc6e4b20757461d1f2702666b6cd5cfb47220ea14ac142749474e9"
 reference_size = "418"
-headers_hash = "a48430742efbec25194e4cf1391603e1464457a612a9dbf72a429e681c28c744"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "23864fbe2f5c3332cc62b43394a42927e90d7a96115bc8303bd152eaef3fbbc1"
+compiler_hash = "bea03dcac4b1e6132fe395dbc9535a3c59a122cfeda0e8c2171473e44a13af5f"
 toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
+cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5af140"
 context_hash = ""
 defines = "(none)"
-input_hash = "3bc13eaf2b70a1a70f706b4099e64bd6ed471bdc7e7039dffdd95a16f8ba14ea"
-aligned_pairs = 99
+input_hash = "d2a67a7258242aeae3304b46f830fd08177bfd0033411678fec7d07423405400"
+aligned_pairs = 141
 target_instructions = 141
-candidate_instructions = 136
-hunks = 30
-similarity = 71.48014440433214
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-08T17:52:22+00:00"
+candidate_instructions = 141
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T07:55:14+00:00"
 
 [["GOLDTL.0x005af140".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-13T05:57:45.020778+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005af140".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T07:55:14.105320+00:00"
 updated_by = "test"
 ["GOLDTL.0x00597bb0"]
 size = 778

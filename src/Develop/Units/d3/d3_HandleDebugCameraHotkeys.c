@@ -1,34 +1,32 @@
 /* clang-format off */
-#include <string.h>
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 void d3_ClearAuxSlotState(void);
-extern char io_LastKeyScancode;
-extern unsigned char d3_ShadowRenderEnabled;
-extern char* d3_ObjectListHead;
-int d3_SetFogEnabled(int enable);
-void* d3_NextVisibleSceneNode(void* node);
-int d3_TraverseSceneObjects(int a, int b, int c, const char* s);
-int d3_InvalidateSceneRenderCache(int a);
+void d3_SetFogEnabled(char on);
+char* d3_NextVisibleSceneNode(char* node);
+void d3_TraverseSceneObjects(int list, char* p, int mask, void (*fn)(void));
+void d3_InvalidateSceneRenderCache(unsigned char a);
+extern unsigned char d3_RenderQualityFlags[8];
+extern unsigned char d3_NoTextures;
+extern char d3_DebugHotkeyLastScancode;
 
 /* ADDRESS: GOLDTL 0x00448b10 */
 char d3_HandleDebugCameraHotkeys(void)
 {
 	unsigned char flags[8];
 	char* node;
-	unsigned char value;
 	void* dst;
 	int count;
 
-	if (io_LastKeyScancode != *(char*) 0x6b85a5) {
+	if (io_LastKeyScancode != d3_DebugHotkeyLastScancode) {
 		count = 8;
 		dst = flags;
 		/* clang-format off */
 		__asm {
 			mov edi, dst
-			mov esi, 0x1052bd0
+			mov esi, offset d3_RenderQualityFlags
 			mov ebx, count
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -44,29 +42,24 @@ char d3_HandleDebugCameraHotkeys(void)
 			rep movsb
 		}
 		/* clang-format on */
-		*(char*) 0x6b85a5 = io_LastKeyScancode;
+		d3_DebugHotkeyLastScancode = io_LastKeyScancode;
 		switch ((unsigned char) io_LastKeyScancode) {
 		case 0x30:
-			value = flags[0];
-			flags[0] = value ^ ((unsigned char) (~(value >> 1) << 1 ^ value) & 2);
-			d3_InvalidateSceneRenderCache(0);
-			d3_ResetRenderStates(flags);
-			return 0;
+			flags[0] ^= ((unsigned char) (~(flags[0] >> 1) << 1) ^ flags[0]) & 2;
+			break;
 		case 0x2e:
 			node = d3_ActiveCamera;
-			if (*(char**) 0x1041d0c == node) {
-				node = d3_ObjectListHead;
-				while (*(int*) (node + 0x218) != 4) {
-					if (node == (char*) 0x1042340) {
+			if (d3_DebugSelectedNode == (int) node) {
+				for (node = d3_ObjectListHead; *(int*) (node + 0x218) != 4; node = d3_NextVisibleSceneNode(node)) {
+					if (node == d3_SceneObjectSentinel) {
 						return 0;
 					}
-					node = d3_NextVisibleSceneNode(node);
 				}
-				if (node == (char*) 0x1042340) {
+				if (node == d3_SceneObjectSentinel) {
 					return 0;
 				}
 			}
-			*(char**) 0x1041d0c = node;
+			d3_DebugSelectedNode = (int) node;
 			return 0;
 		case 0x1f:
 			if (flags[0] & 0x1c) {
@@ -81,17 +74,19 @@ char d3_HandleDebugCameraHotkeys(void)
 				d3_ShadowRenderEnabled = 0;
 				flags[0] = (flags[0] & 0xe7) | 4;
 			}
-			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff, (const char*) d3_ClearAuxSlotState);
-			d3_InvalidateSceneRenderCache(0);
-			d3_ResetRenderStates(flags);
-			return 0;
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff, d3_ClearAuxSlotState);
+			break;
 		case 0x14:
-			*(char*) 0x6b8019 = !*(char*) 0x6b8019;
+			d3_NoTextures = !d3_NoTextures;
 			return 0;
 		case 0x15:
-			d3_SetFogEnabled(!*(char*) 0x6b7ff9);
+			d3_SetFogEnabled(!d3_WBufferEnabled);
+			return 0;
+		default:
 			return 0;
 		}
+		d3_InvalidateSceneRenderCache(0);
+		d3_ResetRenderStates(flags);
 	}
 	return 0;
 }

@@ -1,91 +1,82 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern void* gm_LookupEntityRecordById(int);
-extern void* ch_SpawnEntityCharacter(void*, void*, int, int, int, unsigned long);
-extern void cm_RequestChrMoveToUniverse(void*, int, int, unsigned long);
-extern int main_RunFrameLoop(unsigned long, int);
-extern void* RegisterStatusText(unsigned long, long, int);
-extern void d2_StartEntfuehrungDialog(long);
-extern void d2_RunLoesegeldDialog(long);
-extern void d2_AttemptThiefRescue(long);
-extern void ch_DestroyCharacter(void*);
-extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags;
-/* ADDRESS: GOLDTL 0x005af140 */
-void d2_RunKerkerZelleMenu(void* buildingEntity, void* visitMessage)
-{
-	register void* esi;
-	register void* edi;
-	register void* ebx;
-	register void* ebp;
-	long made;
-	register int v;
-	register int w;
+#include "Develop/DieGildeAddOn/command/command.h"
+int gm_LookupEntityRecordById(int id);
+int ch_SpawnEntityCharacter(ENTITY_SLOT* slot, int context, int a, int b, int c, char* dummy_name);
+int main_RunFrameLoop(void* handler_fn, int flags);
+int RegisterStatusText(char* name, int text, int slot);
+void d2_StartEntfuehrungDialog(char* building);
+void d2_RunLoesegeldDialog(char* building);
+void d2_AttemptThiefRescue(char* building);
+int ch_DestroyCharacter(char* obj);
+extern int sv_ClickedObjekt;
+extern int d2_SelectedEntityUiFlags;
+extern char str_dummy_EINGANG_ZELLE[];
+extern char str_contact_ENTFUEHREN[];
+extern char str_contact_LOESEGELD[];
+extern char str_contact_AUSBRECHEN[];
 
-	v = *(int*) ((char*) buildingEntity + 0x65);
-	esi = 0;
-	edi = 0;
-	ebp = 0;
-	ebx = 0;
-	made = 0;
-	if (v != -1) {
-		esi = gm_LookupEntityRecordById(v);
-		if (esi != 0) {
-			if (((ENTITY_SLOT*) esi)->character_instance.vp == 0) {
-				if ((unsigned char) *((char*) esi + 2) != 6 && (unsigned char) *((char*) esi + 2) != 7) {
-					w = d3_CurrentContextIndex;
-					made = (long) ch_SpawnEntityCharacter(esi, (void*) w, 0, 0, 0, 0x6a69a8);
-				}
+/* ADDRESS: GOLDTL 0x005af140 */
+void d2_RunKerkerZelleMenu(char* building, char* visitMessage)
+{
+	ENTITY_SLOT* prisoner;
+	int kidnap;
+	int ransom;
+	int escape;
+	int character;
+	int id;
+
+	id = *(int*) (building + 0x65);
+	kidnap = 0;
+	ransom = 0;
+	escape = 0;
+	prisoner = 0;
+	character = 0;
+	if (id != -1) {
+		prisoner = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
+		if (prisoner != 0) {
+			if (prisoner->character_instance.vp == 0 && prisoner->entity_state.u8 != 6 &&
+				prisoner->entity_state.u8 != 7) {
+				character =
+					ch_SpawnEntityCharacter(prisoner, d3_CurrentContextIndex, 0, 0, 0, str_dummy_EINGANG_ZELLE);
 			}
-			if (((ENTITY_SLOT*) esi)->character_instance.vp != 0) {
-				w = *(int*) (((ENTITY_SLOT*) esi)->character_instance.p + 0x30);
-				v = *(int*) ((char*) visitMessage + 2);
-				if (w != v) {
-					cm_RequestChrMoveToUniverse(
-						((ENTITY_SLOT*) esi)->entity_id.vp,
-						*(int*) ((char*) buildingEntity + 1),
-						v,
-						0x6a69a8
-					);
-				}
+			if (prisoner->character_instance.vp != 0 &&
+				*(int*) (prisoner->character_instance.p + 0x30) != *(int*) (visitMessage + 2)) {
+				cm_RequestChrMoveToUniverse(
+					prisoner->entity_id.s32,
+					*(int*) (building + 1),
+					*(int*) (visitMessage + 2),
+					str_dummy_EINGANG_ZELLE
+				);
 			}
 		}
 	}
-
 	d2_ClearStatusTextSlots();
-	if (main_RunFrameLoop(0x5af140, 0x67fff)) {
-		do {
-			v = d2_SelectedEntityUiFlags;
-			if (v & 0x200) {
-				edi = RegisterStatusText(0x6ab334, *(long*) 0x14ab9fc, 0x16);
-				ebp = RegisterStatusText(0x6ab320, *(long*) 0x14aba2c, 0x16);
+	while (main_RunFrameLoop((void*) d2_RunKerkerZelleMenu, 0x67fff)) {
+		if (d2_SelectedEntityUiFlags & 0x200) {
+			kidnap = RegisterStatusText(str_contact_ENTFUEHREN, (int) txt_TextEntries[6583], 0x16);
+			ransom = RegisterStatusText(str_contact_LOESEGELD, (int) txt_TextEntries[6595], 0x16);
+		}
+		if (prisoner != 0 &&
+			((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32 == prisoner->entity_id.s32 &&
+			prisoner->f_1b1.u8 > 0) {
+			escape = RegisterStatusText(str_contact_AUSBRECHEN, (int) txt_TextEntries[16367], 0x16);
+		}
+		if (sv_ClickedObjekt != 0) {
+			if (sv_ClickedObjekt == kidnap) {
+				d2_StartEntfuehrungDialog(building);
 			}
-			if (esi != 0) {
-				w = ((ENTITY_SLOT*) esi)->entity_id.s32;
-				v = gm_LocalPlayerSlot;
-				if (((int (*)[135]) gm_EntityIdField)[v][0] == w) {
-					if ((unsigned char) *((char*) esi + 0x1b1) > 0) {
-						ebx = RegisterStatusText(0x6ab30c, *(long*) 0x14b52dc, 0x16);
-					}
-				}
+			else if (sv_ClickedObjekt == ransom) {
+				d2_RunLoesegeldDialog(building);
 			}
-			if (sv_ClickedObjekt != 0) {
-				if (sv_ClickedObjekt == (long) edi) {
-					d2_StartEntfuehrungDialog(made);
-				}
-				else if (sv_ClickedObjekt == (long) ebx) {
-					d2_RunLoesegeldDialog(made);
-				}
-				else if (sv_ClickedObjekt == (long) ebp) {
-					d2_AttemptThiefRescue(made);
-				}
+			else if (sv_ClickedObjekt == escape) {
+				d2_AttemptThiefRescue(building);
 			}
-		} while (main_RunFrameLoop(0x5af140, 0x67fff));
+		}
 	}
-
-	if (made != 0 && esi != 0) {
-		ch_DestroyCharacter((void*) made);
-		((ENTITY_SLOT*) esi)->character_instance.vp = 0;
+	if (character != 0 && prisoner != 0) {
+		ch_DestroyCharacter((char*) character);
+		prisoner->character_instance.vp = 0;
 	}
-	return;
 }
