@@ -163,7 +163,7 @@ void he_RunUmlandPatrol(char* obj)
 					((CM_CUTSCENE_PACKET_03*) msg)->f_10c = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_108 = -1;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_104 = -1;
-					gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0x1e, 0, 0);
+					gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x1e, 0);
 					((HE_ACTION_RECORD*) obj)->f_d8 = cm_EnqueueStagedPacket(msg);
 					((HE_ACTION_RECORD*) obj)->action_state = 3;
 					gm_AddTime(time, 0, 0xa, 0);
