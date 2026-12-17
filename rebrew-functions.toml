@@ -675640,33 +675640,33 @@ symbol = "_d2_BlitSurfaceCore"
 name = "d2_BlitSurfaceCore"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-07T22:46:58+00:00"
-status = "STUB"
-blocker = "97/690 same-offset bytes, obj 690/690 after climb statement moves (was 70/707): native callee-saved ebx/ebp/esi with dest in ebx, src in esi, interleaved vtable argument stores; candidate prologue/sharing differs. Size now exact; residual is register/thread scheduling, not missing arms."
-blocker_delta = 7
-similarity = 56.26373626373626
+updated_at = "2026-12-17T07:48:14+00:00"
+status = "NEAR_MATCHING"
+blocker = "680/690, size exact: register swap (eax/ecx) for src_x and src_y in the CopyRects rect setup; statement order, operand order, climb and qualifier sweep leave it unchanged"
+blocker_delta = 10
+similarity = 96.995708
 
 ["GOLDTL.0x00476120".verification]
-source_hash = "b3b676bc3e8ca7aed3ce63a1ed2b2cb1f77fcfb1e21a623a68e2fe1d04219a1f"
+source_hash = "62df6566236d2842a762ccc05674fbe7fba649e49234c6fcae6e4a6ff5a23fca"
 reference_hash = "d9624e3c35f93407eae8ac98dbb28bd077e0aa1232d7f7d14618c1c5fd36b8ac"
 reference_size = "690"
-headers_hash = "9ba9a867848802c8473ff77b79ee2e6422755bdf0bc8e16a3000a2a4d909eafb"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "7cd3492d459a6f75c325b74326bf8b7ba8f8048e1aac632e7c7bea70f4f42b80"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x476120"
 context_hash = ""
 defines = "(none)"
-input_hash = "e9bc5898c8127a66e81f579b402383c3571134a72b2469056e1003bb7208fe82"
-aligned_pairs = 128
+input_hash = "af2a98d8f1193b043829c30763b2ce22ac36f4e3a5725f34f7ed8fdbe1189e97"
+aligned_pairs = 226
 target_instructions = 233
-candidate_instructions = 222
-hunks = 49
-similarity = 56.26373626373626
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-08T17:52:16+00:00"
+candidate_instructions = 233
+hunks = 3
+similarity = 96.995708
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T08:16:50+00:00"
 
 [["GOLDTL.0x00476120".status_history]]
 old_status = "STUB"
@@ -675685,6 +675685,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_SelectThemaPredigt.c"
 symbol = "_ai_SelectThemaPredigt"
 name = "ai_SelectThemaPredigt"
 kind = "FUNCTION"
+
+[["GOLDTL.0x00476120".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T07:47:38.546581+00:00"
+updated_by = "test"
 updated_by = "test"
 updated_at = "2026-12-11T23:48:58+00:00"
 status = "RELOC"
@@ -1044280,33 +1044286,34 @@ name = "d2_BlitSurfaceCore"
 kind = "FUNCTION"
 symbol = "_d2_BlitSurfaceCore"
 size = 690
-status = "STUB"
-similarity = 56.26373626373626
+status = "NEAR_MATCHING"
+similarity = 96.995708
 updated_by = "blocker"
-updated_at = "2026-12-07T22:47:32+00:00"
-blocker = "97/690 same-offset bytes, obj 690/690 after climb statement moves (was 70/707): native callee-saved ebx/ebp/esi with dest in ebx, src in esi, interleaved vtable argument stores; candidate prologue/sharing differs. Size now exact; residual is register/thread scheduling, not missing arms."
+updated_at = "2026-12-17T07:48:18+00:00"
+blocker = "680/690, size exact: register swap (eax/ecx) for src_x and src_y in the CopyRects rect setup; statement order, operand order, climb and qualifier sweep leave it unchanged"
+blocker_delta = 10
 
 ["GOLDDETL.0x004684d0".verification]
-source_hash = "b3b676bc3e8ca7aed3ce63a1ed2b2cb1f77fcfb1e21a623a68e2fe1d04219a1f"
+source_hash = "62df6566236d2842a762ccc05674fbe7fba649e49234c6fcae6e4a6ff5a23fca"
 reference_hash = "a1d59615579556c2f01bdcb267a1dcacabf0f8877a1bacab32c22f8af292f037"
 reference_size = "690"
-headers_hash = "9ba9a867848802c8473ff77b79ee2e6422755bdf0bc8e16a3000a2a4d909eafb"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "7cd3492d459a6f75c325b74326bf8b7ba8f8048e1aac632e7c7bea70f4f42b80"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4684d0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "43641a2adef3fb9939c23d295c34a7048e002f1b867ca49b4e9a94b380b6b7b8"
-aligned_pairs = 128
+input_hash = "487c797dd23e9b2d1d1b3b0788241580f849d04ca2aa775a6b9bbca04967a591"
+aligned_pairs = 226
 target_instructions = 233
-candidate_instructions = 222
-hunks = 49
-similarity = 56.26373626373626
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-08T17:54:37+00:00"
+candidate_instructions = 233
+hunks = 3
+similarity = 96.995708
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T08:16:57+00:00"
 
 [["GOLDDETL.0x004684d0".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1044332,6 +1044339,12 @@ headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
+
+[["GOLDDETL.0x004684d0".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T07:47:56.321101+00:00"
+updated_by = "test"
 module = "GOLDDETL"
 va = "0x4689d0"
 context_hash = ""
