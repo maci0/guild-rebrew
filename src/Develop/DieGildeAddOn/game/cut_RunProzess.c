@@ -535,7 +535,7 @@ int cut_RunProzess(int event)
 				i = 0;
 				if (cnt2 > 0) {
 					do {
-						if (*(int*) (0x9b0e30 + i * 0x35c) == msg.id[2]) {
+						if (*(int*) (0x9b0e30 + i * 0x35c) == msg.id[5]) {
 							break;
 						}
 						i++;
