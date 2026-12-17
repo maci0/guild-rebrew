@@ -35,8 +35,8 @@ int d2_GetWindowListItem(int, int, int);
 void d2_SetElementValue(int, int, int, int);
 #define D2_SET_CONTROL_PROP d2_SetElementValue
 #else
-void d2_CreateGuiWindow(int, int, int, int);
-#define D2_SET_CONTROL_PROP d2_CreateGuiWindow
+void d2_SetElementValue(int, int, int, int);
+#define D2_SET_CONTROL_PROP d2_SetElementValue
 #endif
 int d2_GetControlValue(int);
 int d2_CheckActionBlocker(char*, int);

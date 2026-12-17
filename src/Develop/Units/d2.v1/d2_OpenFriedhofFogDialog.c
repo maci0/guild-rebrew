@@ -17,7 +17,6 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-void d2_CreateGuiWindow(int, int, int, int);
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #else

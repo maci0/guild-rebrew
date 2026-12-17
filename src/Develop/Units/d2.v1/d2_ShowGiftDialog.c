@@ -8,7 +8,6 @@ void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
-void d2_CreateGuiWindow(int, int, int, int);
 int gm_AmountToUnits(int, unsigned char);
 int gm_ConvertUnitsToAmount(int, int);
 int gm_CheckEntityStock(void*, int, int);
@@ -22,7 +21,7 @@ int d2_GetControlValue(int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 extern int io_RightButtonReleased;
-#define SHP_REC (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]))
+#define SHP_REC (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
 #define SHP_ID (*(unsigned short*) SHP_REC)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_gift[5];
@@ -97,7 +96,7 @@ int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 		hv = io_AppendText((char*) (0x1f4e));
 		confirm = d2_GetWindowListItem(dlg, 1, hv);
 		vc = d2_GetWindowListItem(dlg, 1, hv + 1);
-		d2_CreateGuiWindow(
+		d2_SetElementValue(
 			slider,
 			gm_AmountToUnits(v14, *&gm_ActiveTownIndex),
 			gm_AmountToUnits(ebp, *&gm_ActiveTownIndex),

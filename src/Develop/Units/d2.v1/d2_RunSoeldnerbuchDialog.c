@@ -153,13 +153,12 @@ int gm_CollectBuildingObjectSlots(unsigned char*, int*);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_SetLabelText(int, char*);
-int d2_EqualizeWindowButtonWidths(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 float gm_GetHireWage(unsigned char*, int, int, int);
 int d2_ShowModalMessageBox(char*, int);
 int io_FormatTextBuffer(char*, char*, ...);
 int gm_GetEntityRelation(int, int);
-void d2_CreateGuiWindow(int, int, int, int);
 int d2_CreateRadioGroup(int, int);
 void d3_CloseBookPagerDialog(char*);
 int gm_CheckEntityType(char*);
@@ -299,17 +298,13 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			d2_AddToRadioGroup(f.hRadio, f.rows[i].selection_element);
 		}
 		f.tv -= 0x36;
-		f.rows[i].name_label = d2_EqualizeWindowButtonWidths(
-			f.tv,
-			f.rows[i].row_y - 0x11,
-			*(char**) ADDR_14ABC28,
-			*(int*) ((int) &d2_CurrentWindowId)
-		);
+		f.rows[i].name_label =
+			d2_ShowTxt(f.tv, f.rows[i].row_y - 0x11, *(char**) ADDR_14ABC28, *(int*) ((int) &d2_CurrentWindowId));
 		GUI(f.rows[i].selection_element).value_05c = 1;
 		GUI(f.rows[i].name_label).width = 0xa0;
 		GUI(f.rows[i].name_label).value_06c = 1;
 		f.rows[i].value_label =
-			d2_EqualizeWindowButtonWidths(f.tv, f.rows[i].row_y + 0x44, str_empty, *(int*) ((int) &d2_CurrentWindowId));
+			d2_ShowTxt(f.tv, f.rows[i].row_y + 0x44, str_empty, *(int*) ((int) &d2_CurrentWindowId));
 		f.rows[i].entity_record = 0;
 		GUI(f.rows[i].value_label).width = 0xa0;
 		GUI(f.rows[i].value_label).value_06c = 1;
@@ -513,7 +508,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 							*(unsigned short*) r->entity_record
 						);
 						percent = (f.tv + 128.0) * 100.0;
-						d2_CreateGuiWindow(r->relation_gauge, 0, 0x64, (percent * 0.00392156862745098));
+						d2_SetElementValue(r->relation_gauge, 0, 0x64, (int) (percent * 0.00392156862745098));
 					}
 				}
 				else if (f.pg != 0 && ((char*) f.pg)[0xac] == 0x13 && *f.pIt != 0) {

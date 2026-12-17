@@ -33,8 +33,6 @@ int io_AppendText(char*, ...);
 float gm_GetCityStatsSummary(Gfx* g);
 void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int rec);
 char* d2_AddElementToWindow(int x, int y, int id, int layer);
-void d2_EqualizeWindowButtonWidths(int a, int y, char* text, int rec);
-int d2_CreateGuiWindow(int id, int mask);
 void d2_DrawLine(int x1, int y1, int x2, int y2, int r, int g, int b);
 void io_FormatTextBuffer(char* buf, int id, ...);
 int d2_GetControlValue(int id);
@@ -53,8 +51,6 @@ extern double dbl_2_5;
 #define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[1]
 #define dbl_1_0 dbl_1_0_alt
-#define d2_EqualizeWindowButtonWidths d2_ShowTxt
-#define d2_CreateGuiWindow d2_SetElementValue
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
 #else
 #endif
@@ -139,10 +135,10 @@ void d2_RunStadtStatistikDialog(void)
 		n = d2_AddElementToWindow(5, i + 1, 2, d2_CurrentWindowId);
 		items[row] = n;
 		io_FormatTextBuffer(buf, row + 0x1f25);
-		d2_EqualizeWindowButtonWidths(0x19, i, buf, d2_CurrentWindowId);
+		d2_ShowTxt(0x19, i, buf, d2_CurrentWindowId);
 		STATS_VALUE_05C = 1;
 		STATS_VALUE_058 = 1;
-		d2_CreateGuiWindow(n, mask);
+		d2_SetElementValue(n, mask);
 		*(char*) &b = cp[1];
 		*(char*) &g = cp[0];
 		*(char*) &r = cp[-1];

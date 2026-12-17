@@ -22,7 +22,6 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int io_AppendText(char*, ...);
 int d2_AddWindowField(int, int, int, int, int);
 int d2_GetControlValue(int);
-void d2_CreateGuiWindow(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
@@ -120,7 +119,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 				d2_TrainingRows[i].item[j].objekt_id = item->type.u16;
 			present:
 				v = d2_GetControlValue(d2_TrainingRows[i].item[j].button);
-				d2_CreateGuiWindow(d2_TrainingRows[i].item[j].button, 0, item->quantity, v);
+				d2_SetElementValue(d2_TrainingRows[i].item[j].button, 0, item->quantity, v);
 			}
 			item = gm_NextEntityQueryMatch();
 		}

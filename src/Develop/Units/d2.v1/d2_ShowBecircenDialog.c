@@ -14,7 +14,6 @@ void d2_CenterDialogWindows(int dlg);
 void d2_SetForm(int dlg, int a);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int dlg, int a, int b);
-void d2_CreateGuiWindow(int a, int b, int c, int d);
 void io_FormatTextBuffer(char* out, int id, ...);
 int d2_ShowModalMessageBox(char* buf, int a);
 int main_RunFrameLoop(void* handler_fn, int flags);
@@ -129,7 +128,7 @@ int d2_ShowBecircenDialog(unsigned short* target)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	wnd = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1db4), *(u16*) entity, *(u16*) entity));
-	d2_CreateGuiWindow(wnd, 1, 5, 1);
+	d2_SetElementValue(wnd, 1, 5, 1);
 	d2_DialogButtonAction = -1;
 	for (;;) {
 		if (d2_DialogButtonAction != -1) {

@@ -7,8 +7,8 @@ extern char d2_MenuPlayerSetup[];
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -16,7 +16,6 @@ int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_GetWindowListItem(int, int, int);
-int d2_CreateGuiWindow(int, char*);
 int d2_GetControlValue(int);
 void d2_ResetSelectionAndInput(void);
 void d2_DestroyForm(int);
@@ -85,8 +84,8 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 	*(unsigned int*) (d2_BildArgument2 + ((D2_CONTROL_TL*) d2_Controls)[w3].value_088 * 0x160) = 0xc;
 	*(unsigned int*) (d2_BildArgument2 + ((D2_CONTROL_TL*) d2_Controls)[w4].value_088 * 0x160) = 0xc;
 	if (d2_PlayerFirstName[0]) {
-		d2_CreateGuiWindow(w3, d2_PlayerFirstName);
-		d2_CreateGuiWindow(w4, d2_PlayerFamilyName);
+		d2_SetElementValue(w3, d2_PlayerFirstName);
+		d2_SetElementValue(w4, d2_PlayerFamilyName);
 		for (i = 0; i < 8; i++) {
 			if (((D2_CONTROL_TL*) d2_Controls)[items[i]].value_008 == d2_PlayerCoatOfArms) {
 				((D2_CONTROL_TL*) d2_Controls)[items[i]].value_038 = 1;
@@ -127,7 +126,8 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 			} while (ch);
 			d2_DialogCloseRequested = 1;
 			changed = 1;
-		} else if (d2_DialogButtonAction >= 0x59a && d2_DialogButtonAction < 0x5a2) {
+		}
+		else if (d2_DialogButtonAction >= 0x59a && d2_DialogButtonAction < 0x5a2) {
 			for (i = 0; i < 8; i++) {
 				elementAddress = (int) &((D2_CONTROL_TL*) d2_Controls)[items[i]];
 				found = 0;
@@ -135,7 +135,8 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 					((D2_CONTROL_TL*) d2_Controls)[items[i]].value_038 = 0;
 					((D2_CONTROL_TL*) d2_Controls)[items[i]].value_03c = 0;
 					((D2_CONTROL_TL*) d2_Controls)[items[i]].value_060 = 1;
-				} else {
+				}
+				else {
 					sel = items[i];
 					found = 1;
 				}

@@ -27,10 +27,10 @@ int d2_AddElementToWindow(int, int, int, int);
 #define D2_CTRL_HEIGHT(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].height)
 #define D2_SHOW_TXT_CALL d2_ShowTxt
 #else
-int d2_EqualizeWindowButtonWidths(int, int, char*, int);
-#define D2_CTRL_WIDTH(idx) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[(idx)].width)
-#define D2_CTRL_HEIGHT(idx) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[(idx)].height)
-#define D2_SHOW_TXT_CALL d2_EqualizeWindowButtonWidths
+int d2_ShowTxt(int, int, char*, int);
+#define D2_CTRL_WIDTH(idx) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[(idx)].width)
+#define D2_CTRL_HEIGHT(idx) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[(idx)].height)
+#define D2_SHOW_TXT_CALL d2_ShowTxt
 #endif
 int sprintf(char*, char*, ...);
 
@@ -47,24 +47,28 @@ void d2_DrawNetLobbyPlayerInfo(void)
 	int z;
 
 	rec = d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + d2_NetLobbySelectedPlayerIdx * 4 + 4));
-	if (rec != 0)
+	if (rec != 0) {
 		g_779c6c = rec->f_c;
+	}
 	d2_SetForm(d2_NetLobbyForm, 3);
 	io_AppendText((char*) ((int) str_dollar_C));
 	i = D2_CTRL_WIDTH(d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)) + 0xf;
 	if (!g_779c70) {
 		v = txt_MaleTitleFirst;
-	} else {
+	}
+	else {
 		v = txt_FemaleTitleFirst;
 	}
 	sprintf(buf, "%s %s %s", v, g_779c72, g_779c82);
 	x = 10;
 	y = D2_CTRL_HEIGHT(D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId)) + 2;
 	x = x + y;
-	if (g_779c70 == 1)
+	if (g_779c70 == 1) {
 		v = g_14a595c[g_779c6b];
-	else
+	}
+	else {
 		v = txt_TextEntries_view_at_1216[g_779c6b];
+	}
 	sprintf(buf, "%s: %s", g_14b5d40, v);
 	D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId);
 	v = txt_TextEntries_view_at_4632[g_779c71];

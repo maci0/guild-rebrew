@@ -56,10 +56,8 @@ void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int d2_EqualizeWindowButtonWidths(int, int, int, int);
 void d2_SetElementFont(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-void d2_CreateGuiWindow(int, int, int, int, int);
 void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
@@ -110,13 +108,13 @@ void d2_ShowCabinetSpyDialog(char* building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	i = d2_EqualizeWindowButtonWidths(0, 3, *(int*) CABINET_TEXT_TABLE, *&d2_CurrentWindowId);
+	i = d2_ShowTxt(0, 3, *(char**) CABINET_TEXT_TABLE, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) d2_Controls)[i].value_06c = 1;
 	((D2_CONTROL_TL*) d2_Controls)[i].width = ((int*) &d2_WindowMetricsView)[*&d2_CurrentWindowId * 0xf3];
 	d2_SetElementFont(i, 0x54);
 	lst = d2_AddWindowValueGauge(0x57, 0x14, 200, 0, 100, 0x7b, 2, *&d2_CurrentWindowId);
 	act.offer_list_control_id = lst;
-	d2_CreateGuiWindow(lst, 0, 2, 0, 1);
+	d2_SetElementValue(lst, 0, 2, 0, 1);
 	d2_SetValueGaugeStepLabels(
 		lst,
 		3,

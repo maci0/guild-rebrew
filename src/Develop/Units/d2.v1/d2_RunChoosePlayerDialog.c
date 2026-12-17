@@ -51,7 +51,7 @@ char* d2_GetControlValue(int);
 #endif
 void d2_SetSlotVisibility(int, int);
 int d2_GetWindowListItem(int, int, int);
-void d2_CreateGuiWindow(int, ...);
+void d2_SetElementValue(int, ...);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
@@ -70,7 +70,6 @@ void d2_SelectControl(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
-#define d2_CreateGuiWindow d2_SetElementValue
 extern char io_GameIniPath[];
 extern char d2_MenuPlayerSetup[];
 extern char str_Network[8];
@@ -197,8 +196,8 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	}
 	d2_SetForm(dlg, 6);
 	close_button_id = d2_GetWindowListItem(dlg, 6, io_AppendText((char*) (0x7e)));
-	d2_CreateGuiWindow(firstNameField, d2_PlayerFirstName);
-	d2_CreateGuiWindow(surnameField, d2_PlayerFamilyName);
+	d2_SetElementValue(firstNameField, d2_PlayerFirstName);
+	d2_SetElementValue(surnameField, d2_PlayerFamilyName);
 	for (j = 0; j < 8; j++) {
 		if (PLAYER_CONTROL_RESOURCE(coat_element_ids[j]) == d2_PlayerCoatOfArms) {
 			d2_SelectRadioGroup(list, j);

@@ -46,7 +46,6 @@ int gm_QueryEntities(int, int, ...);
 void d2_CenterDialogWindows(int dlg);
 int gm_CalcBuildingCost(int a, int b);
 int d2_AddElementToWindow(int a, int b, int c, int d);
-int d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
 void d2_SetElementFont(int a, int b);
 void d2_SetLabelText(int a, int b);
 int d2_CheckFundsAndNotify(int, int, int, char);
@@ -128,7 +127,7 @@ void d2_RunStadtBauenDialog(void)
 		} while (c != 0);
 		((D2_CONTROL_TL*) d2_Controls)[raw].value_1cc = 0x54;
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
-		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, (int) &str_empty, d2_CurrentWindowId);
+		ent = d2_ShowTxt(ofs + 2, row, (char*) &str_empty, d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
 		d2_SetLabelText(ent, (int) key);
 		ofs += 0x60;

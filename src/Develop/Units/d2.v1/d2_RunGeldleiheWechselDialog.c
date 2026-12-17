@@ -32,7 +32,6 @@ int d2_GetWindowListItem(int, int, int);
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 int d2_DrawPanelFrame(int, int, int);
-int d2_EqualizeWindowButtonWidths(int, int, void*, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int gm_SumContainerCredits(int);
 void d2_PopulateGeldleiheRows(void*, int, int, int);
@@ -45,7 +44,6 @@ int d2_PopulateInventoryGrid(int, ListRow*, int, int, char);
 int d2_FindSelectedListRow(ListRow*);
 int d2_ConfirmExchangeGoods(char*, int, int, unsigned char);
 void d2_ClearSelectedControl(void);
-void d2_CreateGuiWindow(int, int, int, int);
 int d2_CountActiveListRows(ListRow*);
 void d2_SetSlotVisibility(int, int);
 void d2_SetLabelText(int, void*);
@@ -89,10 +87,10 @@ void d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_BUTTON2 d2_WechselButton2Text
 #define WECHSEL_ACCEPT 2
 #define WECHSEL_FRAME d2_DrawPanelFrame
-#define WECHSEL_TEXT d2_EqualizeWindowButtonWidths
+#define WECHSEL_TEXT d2_ShowTxt
 #define WECHSEL_VISIBLE d2_SetSlotVisibility
 #define WECHSEL_CLEAR d2_ClearSelectedControl
-#define WECHSEL_VALUE d2_CreateGuiWindow
+#define WECHSEL_VALUE d2_SetElementValue
 #define WECHSEL_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
 #define WECHSEL_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
 #define WECHSEL_HEIGHT(id) (((D2_CONTROL_TL*) d2_Controls)[id].height)

@@ -1,7 +1,8 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include "client_sprites.h"
 
-
-/* d2_TickFadeOverlays -- table: if(n && *(int*)n&8) { d2_FreeOverlaySprite(n); *p=0; } else if(n) *(int*)n|=4. */
+/* Sprites flagged 8 are released and their slot cleared; the rest get flag 4.
+ * Calls d2_ReleaseOverlaySprite (GOLDTL 0x00473150), not Gold's d2_FreeOverlaySprite. */
 
 /* ADDRESS: GOLDDE 0x00466330 */
 void d2_SweepFadeOverlays(void)
@@ -14,9 +15,10 @@ void d2_SweepFadeOverlays(void)
 		if (n != 0) {
 			f = *(int*) n;
 			if (f & 8) {
-				d2_FreeOverlaySprite((void*) n);
+				d2_ReleaseOverlaySprite((char*) n);
 				*(int*) p = 0;
-			} else {
+			}
+			else {
 				*(int*) n = f | 4;
 			}
 		}

@@ -19,7 +19,7 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_GetControlValue(int a);
 int gm_QueryEntitySum(int a, unsigned char b);
 int gm_AccumulateTyped2(int a);
-void d2_CreateGuiWindow(int a, ...);
+void d2_SetElementValue(int a, ...);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_BeginPacketFieldDelta(void* a, int b);
 void cm_AppendPacketFieldDelta(int a, int b, int c, void* d);
@@ -38,7 +38,7 @@ void d2_DestroyForm(int a);
 #define FREIGABE_REGIONS ((int) &gm_TownRegionTable)
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 2
-#define FREIGABE_CONTROL d2_CreateGuiWindow
+#define FREIGABE_CONTROL d2_SetElementValue
 #define FREIGABE_ENTITIES ((int) &gm_EntitySlotTable)
 #endif
 

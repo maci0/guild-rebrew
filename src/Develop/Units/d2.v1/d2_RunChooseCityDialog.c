@@ -33,7 +33,7 @@ typedef struct {
 } CITY_MAP_FILE_SLOT;
 int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
 int vfs_Tfopen(char*, char*, int);
-int d2_InitScreenControls(int, char*);
+int ls_LoadSavegameHeader(void*, char*);
 void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
 int txt_FindEntryIndex(char*);
@@ -70,7 +70,7 @@ extern char str_NET[5];
 #if defined(REBREW_GOLD)
 #define d2_ClearStatusTextSlots ((void (*)(void)) 0x52e1c0)
 #define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) 0x449de0)
-#define d2_InitScreenControls ((int (*)(int, char*)) 0x51cf10)
+#define ls_LoadSavegameHeader ((int (*)(void*, char*)) 0x51cf10)
 #define d3_SpawnCityMapMarker ((char* (*)(char*) ) 0x59a3a0)
 #define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) 0x446e10)
 #define d3_ApplyObjectAnimation ((void (*)(char*, char*, int)) 0x411960)
@@ -174,7 +174,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		if (h == zero) {
 			return zero;
 		}
-		if (d2_InitScreenControls(h, data.hdr) == zero) {
+		if (ls_LoadSavegameHeader((void*) h, data.hdr) == zero) {
 			CloseVfsStream(h);
 			return zero;
 		}

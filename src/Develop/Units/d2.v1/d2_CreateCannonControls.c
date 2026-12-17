@@ -32,7 +32,6 @@ int d2_LoadForm(int a0, int a1, char* text);
 void d2_CenterForm(int k, int flags);
 void d2_SetFormVisibility(int k, int flag);
 int d2_SetForm(int k, int i);
-void d2_CreateGuiWindow(int k, int a1, int a2, int a3, ...);
 void d2_SetValueGaugeLabel(int id, int value);
 void d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -129,7 +128,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_bc].flags_1d0) = 3;
 	d2_SetForm(w->f_a4, one);
 	w->f_b0 = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
-	d2_CreateGuiWindow(w->f_b0, 0, 4, *(int*) ADDR_9A9214, one);
+	d2_SetElementValue(w->f_b0, 0, 4, *(int*) ADDR_9A9214, one);
 	d2_SetValueGaugeLabel(w->f_b0, *(int*) CANNON_LABEL_14B54A4);
 	d2_SetValueGaugeStepLabels(
 		w->f_b0,
@@ -141,7 +140,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 		*(int*) CANNON_LABEL_14B54BC
 	);
 	w->f_b4 = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82, *&d2_CurrentWindowId);
-	d2_CreateGuiWindow(w->f_b4, 0, 100, *(int*) ADDR_9A9218, one);
+	d2_SetElementValue(w->f_b4, 0, 100, *(int*) ADDR_9A9218, one);
 	d2_SetValueGaugeLabel(w->f_b4, *(int*) CANNON_LABEL_14B54A8);
 	w->f_c8 = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_c8].value_05c) = one;
@@ -162,14 +161,14 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	);
 	d2_SetForm(w->f_c0, one);
 	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_CreateGuiWindow(w->f_a8, 0, 100, (gm_GetNormalizedWeatherStrength(one) * 100.0f));
+	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength(one) * 100.0f));
 	d2_SetValueGaugeLabel(w->f_a8, *(int*) CANNON_LABEL_14B5498);
 	tmp = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	w->f_ac = tmp;
-	d2_CreateGuiWindow(w->f_ac, 0, 100, (gm_GetNormalizedWeatherStrength(one) * 100.0f));
+	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength(one) * 100.0f));
 	d2_SetValueGaugeLabel(w->f_ac, *(int*) CANNON_LABEL_14B549C);
 	w->f_c4 = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_CreateGuiWindow(w->f_c4, 0, 100, (*(float*) (a1 + w->f_a0 * 4 + 8) * 100.0f), one);
+	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (a1 + w->f_a0 * 4 + 8) * 100.0f), one);
 	d2_SetValueGaugeLabel(w->f_c4, *(int*) CANNON_LABEL_14B54A0);
 	w->f_74 = d2_LoadForm(0, 0, (char*) CANNON_AIM_FORM);
 	d2_CenterForm(w->f_74, 3);

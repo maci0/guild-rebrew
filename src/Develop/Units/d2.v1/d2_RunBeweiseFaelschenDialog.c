@@ -61,10 +61,8 @@ void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int d2_EqualizeWindowButtonWidths(int, int, int, int);
 void d2_SetElementFont(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-void d2_CreateGuiWindow(int, int, int, int, int);
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #else
@@ -157,11 +155,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-#if defined(REBREW_GOLD)
 	elem = d2_ShowTxt(0, 3, txt_TextEntries[0x4010], d2_CurrentWindowId);
-#else
-	elem = d2_EqualizeWindowButtonWidths(0, 3, (int) txt_TextEntries[0x4010], d2_CurrentWindowId);
-#endif
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[elem].value_06c)) = 1;
 #if defined(REBREW_GOLD)
 	((D2_CONTROL_TL*) d2_Controls)[elem].width = *(short*) (d2_CurrentWindowId * 0x3c4 + (int) d2_WindowMetricsView);
@@ -171,11 +165,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 #endif
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
-#if defined(REBREW_GOLD)
 	d2_SetElementValue(elem, 0, 2, 0, 1);
-#else
-	d2_CreateGuiWindow(elem, 0, 2, 0, 1);
-#endif
 	d2_SetValueGaugeStepLabels(
 		elem,
 		3,

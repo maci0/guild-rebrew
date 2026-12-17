@@ -7,7 +7,6 @@ void d2_CenterDialogWindows(int dlg);
 void d2_SetForm(int dlg, int a);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int dlg, int a, int b);
-void d2_CreateGuiWindow(int w, int a, int b, int c);
 int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_GetControlValue(int w);
 void cm_BeginPacketFieldDelta(char* o, int v);
@@ -27,7 +26,7 @@ void d2_SetElementValue(int, ...);
 #else
 #define WECHSEL_FORM "locations\\geldleihe\\geldleihe_WechselGebuehren"
 #define WECHSEL_ACCEPT 2
-#define WECHSEL_VALUE d2_CreateGuiWindow
+#define WECHSEL_VALUE d2_SetElementValue
 #endif
 
 /* ADDRESS: GOLD 0x0059d420 */
