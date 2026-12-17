@@ -8009,8 +8009,17 @@
   },
   {
     "va": 4572688,
-    "size": 976,
-    "name": "fcn.0045c610"
+    "size": 928,
+    "name": "fcn.0045c610",
+    "extent_history": [
+      {
+        "old_size": 976,
+        "new_size": 928,
+        "reason": "Native body ends at RET 0x45c9af; 0x45c9b0 begins the next function (mov eax,[esp+4]; test [eax+0x211],4)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:43:36.998878+00:00"
+      }
+    ]
   },
   {
     "va": 4573664,
