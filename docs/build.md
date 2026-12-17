@@ -377,7 +377,7 @@ Capture the logs from clean builds of every tree in the [build trees](#build-tre
 table, then preview and apply:
 
 ```sh
-uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --clean-first > .scratch/clients.log 2>&1
+uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --clean-first --parallel "$(nproc)" > .scratch/clients.log 2>&1
 uv run --frozen python scripts/drop_unused_locals.py .scratch/clients.log
 uv run --frozen python scripts/drop_unused_locals.py --apply .scratch/clients.log
 ```
