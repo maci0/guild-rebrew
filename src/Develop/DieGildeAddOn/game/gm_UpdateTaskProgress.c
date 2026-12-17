@@ -364,8 +364,7 @@ void gm_UpdateTaskProgress(char* context)
 						walkable_row,
 						(char*) (*(int*) (*(int*) (tgt + 0x184) + 0x34))
 					);
-				}
-				if (ent->f_58 == 1 || ent->f_0 == 0x176) {
+				} else if (ent->f_58 == 1 || ent->f_0 == 0x176) {
 					if (p->c1d) {
 						goto lvl3;
 					}
