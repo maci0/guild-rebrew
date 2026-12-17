@@ -218,9 +218,9 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	buffer_vtable = *(void***) index_buffer;
 	((void(__stdcall*)(void*, unsigned int, unsigned int, void**, unsigned int))
 		 buffer_vtable[11])(index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
-	indices = locked_indices;
-	alpha_cell = sky + 0x60;
 	sample_index = 0;
+	alpha_cell = sky + 0x60;
+	indices = locked_indices;
 	for (row = 0; row < 5; row++) {
 		for (column = 0; column < 7; column++, alpha_cell++, sample_index++) {
 			if (alpha_cell[-0x30] && sky[0x31 + sample_index] && sky[0x38 + sample_index] && sky[0x39 + sample_index]) {

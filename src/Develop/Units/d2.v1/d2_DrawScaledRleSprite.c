@@ -114,18 +114,16 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 	unsigned short* src;
 	int first;
 	unsigned int h;
-	unsigned short height;
-	unsigned short width;
+	unsigned int height;
+	unsigned int width;
 
 	q = (unsigned int*) ((char*) spr + 0x36);
 	line = (unsigned int*) ((char*) spr + 0x32);
 	dst = (unsigned short*) (*(int*) (s + 0x1c) + (*(int*) (s + 0x10) * (int) y + x) * 2);
-	height = 0;
 	height = *(unsigned short*) ((char*) spr + 0xa);
 	if ((int) (height + y) < d2_ClipTop) {
 		return 0;
 	}
-	width = 0;
 	width = *(unsigned short*) ((char*) spr + 6);
 	if (x + (int) width / (int) zoom > d2_ClipRight) {
 		return 0;
