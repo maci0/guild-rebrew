@@ -687347,33 +687347,34 @@ file = "src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c"
 symbol = "_d2_LoadBuildingGroundplan"
 name = "d2_LoadBuildingGroundplan"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T07:18:11+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-similarity = 57.943925233644855
+updated_by = "blocker"
+updated_at = "2026-12-17T08:18:24+00:00"
+status = "NEAR_MATCHING"
+blocker = "NEAR_MATCHING, 1150/1187 bytes. Source tests the 0xfd id before the kind byte; native tests the kind byte first (cmp cl,2/6 then cmp eax,0xfd), but that order leaves the id in ecx instead of eax and the object 2 bytes short (no mov eax,ecx before the match-index increment). Spill slots of pixel_rgb, building_record, the row (ebx) and column (edi) indices are in reverse order (native 0x14/0x18/0x1c/0x20 after pushes); declaration order does not move them."
+similarity = 95.174262
+blocker_delta = 37
 
 ["GOLDTL.0x00527540".verification]
-source_hash = "fc5cbdffbdf17618b5776d5bf6bf852e1b37e19230f9f990ec67fed5c20e221e"
+source_hash = "9b40dcec3df35835a9638486c10e9824c50b65878350d675e3360b834abede3e"
 reference_hash = "aef003963f7b659cd15a300f9eff7efea4f46d9c604be15e88df96d61de8b435"
 reference_size = "1187"
-headers_hash = "21ed4dbdec6bff41c238f33e037427e499d6d3bb2c0778966e5c1cfa7d3d10ce"
-compiler_hash = "410fcd7e311a12ca3ee35004a099a0bdd762b0c23d281dd24eb14e48730acb17"
+headers_hash = "7da8aa802be7cb947dbf06239bb80a162cc123777574f8018bfa17b33335f7fc"
+compiler_hash = "99c8fa2b9dc09d48e7c64567fe112a6ddca9073c57e4515a37ae3c9e294603e5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x527540"
 context_hash = ""
-defines = "[]"
-input_hash = "2b377ba5cfa7af787e7c09d48ed93026ca14781cf80c31b99a8c01045521e9d2"
-aligned_pairs = 217
+defines = "(none)"
+input_hash = "d3e6952a6fc493940d362fbdb487cb30d4b770e3f12262371de07b8f9bc7e945"
+aligned_pairs = 355
 target_instructions = 373
-candidate_instructions = 376
-hunks = 57
-similarity = 57.943925233644855
-status = "STUB"
+candidate_instructions = 373
+hunks = 16
+similarity = 95.174262
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-11-20T08:38:49+00:00"
+measured_at = "2026-12-17T08:17:45+00:00"
 
 [["GOLDTL.0x00527540".status_history]]
 old_status = "STUB"
@@ -687385,6 +687386,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-16T05:25:48.270644+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00527540".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T08:17:45.042867+00:00"
 updated_by = "test"
 ["GOLDTL.0x0053abe0"]
 size = 1199
@@ -857728,29 +857735,29 @@ name = "d2_LoadBuildingGroundplan"
 symbol = "_d2_LoadBuildingGroundplan"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 90.621193
+similarity = 98.30097
 
 ["GOLD.0x005224e0".verification]
-source_hash = "9f3ad920b0e6fa1f7ed5bf70dc8d04b47d71f14f5c32d5d3a881d5dae735370d"
+source_hash = "9b40dcec3df35835a9638486c10e9824c50b65878350d675e3360b834abede3e"
 reference_hash = "8e1e3f01d639dc7854ebc49e2ee48b5da4212184289cfff4b603227ed56b3bba"
 reference_size = "1286"
-headers_hash = "83cb47d721ee169524abaa3e3a01076acb7aa82f809e7d8f58d287b093bbad7b"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "7da8aa802be7cb947dbf06239bb80a162cc123777574f8018bfa17b33335f7fc"
+compiler_hash = "859d048d1514121d99b01b164220947ca72022a1f1f4cb58a2512ec2d0e2769d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5224e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "0dd05162066d4d258f5afd3c088fcd350edf88044ed114e5f92d9d36d8380859"
-aligned_pairs = 372
+input_hash = "ceded366053dad9e2d61e30ed46d9c1a1cb406a212dbe3fa998155ff66cc0c93"
+aligned_pairs = 405
 target_instructions = 412
-candidate_instructions = 409
-hunks = 34
-similarity = 90.621193
-writer = "verify"
+candidate_instructions = 412
+hunks = 8
+similarity = 98.30097
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:31+00:00"
+writer = "test"
+measured_at = "2026-12-17T08:17:49+00:00"
 
 [["GOLD.0x005224e0".binding_history]]
 action = "retire"
@@ -1114058,33 +1114065,40 @@ name = "d2_LoadBuildingGroundplan"
 kind = "FUNCTION"
 symbol = "_d2_LoadBuildingGroundplan"
 size = 1187
-updated_by = "rehome"
-updated_at = "2026-12-02T07:18:11+00:00"
-status = "SIZE_MISMATCH"
-similarity = 69.179004
+updated_by = "blocker"
+updated_at = "2026-12-17T08:18:27+00:00"
+status = "NEAR_MATCHING"
+similarity = 95.174262
+blocker = "NEAR_MATCHING, 1150/1187 bytes. Source tests the 0xfd id before the kind byte; native tests the kind byte first (cmp cl,2/6 then cmp eax,0xfd), but that order leaves the id in ecx instead of eax and the object 2 bytes short (no mov eax,ecx before the match-index increment). Spill slots of pixel_rgb, building_record, the row (ebx) and column (edi) indices are in reverse order (native 0x14/0x18/0x1c/0x20 after pushes); declaration order does not move them."
+blocker_delta = 37
 
 ["GOLDDETL.0x00510750".verification]
-source_hash = "9f3ad920b0e6fa1f7ed5bf70dc8d04b47d71f14f5c32d5d3a881d5dae735370d"
+source_hash = "9b40dcec3df35835a9638486c10e9824c50b65878350d675e3360b834abede3e"
 reference_hash = "e2bc096a21498393077e5eea2aba41ef3a5a6e746b4f2110f8342d6c05734e71"
 reference_size = "1187"
-headers_hash = "83cb47d721ee169524abaa3e3a01076acb7aa82f809e7d8f58d287b093bbad7b"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "7da8aa802be7cb947dbf06239bb80a162cc123777574f8018bfa17b33335f7fc"
+compiler_hash = "99c8fa2b9dc09d48e7c64567fe112a6ddca9073c57e4515a37ae3c9e294603e5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x510750"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "32fab84ad05d8bb884b6554097d357a6c28cef9df1f8723b092a63bfcd186344"
-aligned_pairs = 257
+input_hash = "e09d403beb3bcc0e143da400f05f90637e89cf8b75c57cf16bbc085e23eb2602"
+aligned_pairs = 355
 target_instructions = 373
-candidate_instructions = 370
-hunks = 80
-similarity = 69.179004
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:39+00:00"
+candidate_instructions = 373
+hunks = 16
+similarity = 95.174262
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T08:17:52+00:00"
 
+[["GOLDDETL.0x00510750".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T08:17:52.594181+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00536200"]
 file = "src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c"
 name = "he_RunDuellCutscene"
