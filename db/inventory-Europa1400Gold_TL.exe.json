@@ -83284,6 +83284,20 @@
     ]
   },
   {
+    "va": 5711728,
+    "size": 1,
+    "name": "fcn.00572770",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "Reviewed native boundary: each start is a run/start handler pushed by he_RegisterCoreActionHandlers (0x57577c, 0x575880, 0x57587b); the body is one ret (C3) followed by NOP fill to the next 16-byte aligned function, and no inventory row covers it (prev rows end at 0x572765 and 0x575448).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:52.691192+00:00"
+      }
+    ]
+  },
+  {
     "va": 5711744,
     "size": 101,
     "name": "fcn.00572780",
@@ -83609,6 +83623,34 @@
         "reason": "reviewed extent: the switch jump table's last dword ends at 0x575447, and 0x575448..0x575460 is linker fill (eight 0x90, a 0xC3 fill byte, fifteen 0x90, a final 0xC3) with no reachable instruction, so the code extent is 0xF88 = 3976 rather than the inventoried 4001",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-02T21:58:04.728267+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5723216,
+    "size": 1,
+    "name": "fcn.00575450",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "Reviewed native boundary: each start is a run/start handler pushed by he_RegisterCoreActionHandlers (0x57577c, 0x575880, 0x57587b); the body is one ret (C3) followed by NOP fill to the next 16-byte aligned function, and no inventory row covers it (prev rows end at 0x572765 and 0x575448).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:52.691192+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5723232,
+    "size": 1,
+    "name": "fcn.00575460",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "Reviewed native boundary: each start is a run/start handler pushed by he_RegisterCoreActionHandlers (0x57577c, 0x575880, 0x57587b); the body is one ret (C3) followed by NOP fill to the next 16-byte aligned function, and no inventory row covers it (prev rows end at 0x572765 and 0x575448).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:52.691192+00:00"
       }
     ]
   },
