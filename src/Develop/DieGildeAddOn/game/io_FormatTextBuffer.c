@@ -1,5 +1,5 @@
-#include <string.h>
 #include <ctype.h>
+#include <string.h>
 
 /*
  * io_Text-family output-buffer grammar expansion (attested "io_Text()"
@@ -82,16 +82,16 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int gm_FormatEntityTitleAndName(int, int, int, char*);
 int ReportClientMessage(char*);
 int gm_RandomMod(int);
-int __isctype(int, int);
+int _isctype(int, int);
 int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDE)
-#define io_DirectivePrefixB ((char **)0x144a360)
-#define io_DirectivePrefixU ((char **)0x144a36c)
-#define io_DirectivePrefixE ((char **)0x144a378)
-#define g_14a5450 ((char **)0x144a3b0)
-#define d2_ObjektNameTable ((char **)0x144c920)
+#define io_DirectivePrefixB ((char**) 0x144a360)
+#define io_DirectivePrefixU ((char**) 0x144a36c)
+#define io_DirectivePrefixE ((char**) 0x144a378)
+#define g_14a5450 ((char**) 0x144a3b0)
+#define d2_ObjektNameTable ((char**) 0x144c920)
 #define IO_FORMAT_ENTITY_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define IO_FORMAT_ENTITY_BASE 0x7e3f94
@@ -224,7 +224,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				e = i - k - 1;
 				while (e >= 0) {
 					if (crt_MbCurMax > 1) {
-						res = __isctype(text.buf[e], 4);
+						res = _isctype(text.buf[e], 4);
 					}
 					else {
 						res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
@@ -599,7 +599,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				e = i - k - 1;
 				while (e >= 0) {
 					if (crt_MbCurMax > 1) {
-						res = __isctype(text.buf[e], 4);
+						res = _isctype(text.buf[e], 4);
 					}
 					else {
 						res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
@@ -675,7 +675,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				e = i + 3;
 				do {
 					if (crt_MbCurMax > 1) {
-						res = __isctype(text.buf[e++], 4);
+						res = _isctype(text.buf[e++], 4);
 					}
 					else {
 						res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e++] * 2] & 4;

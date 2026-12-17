@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __stdcall exit(int);
+__declspec(noreturn) void exit(int);
 
 int main_VerifyMath64Protection(void)
 {

@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
-#include <string.h>
-#include <ctype.h>
 
+#include <ctype.h>
+#include <string.h>
 
 /*
  * io_Text: localized markup formatter. Native frame 0x3294, locals
@@ -53,7 +53,7 @@ int gm_RandomMod(int);
 int gm_PackGameTime(void*, void*);
 int gm_GetSeasonFromDate(void*, int);
 int _ltoa(long, char*, int);
-int __isctype(int, int);
+int _isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x0051c840 */
 int d2_AppendPlaceholderMarkup(int id)
@@ -182,7 +182,7 @@ int d2_AppendPlaceholderMarkup(int id)
 			e = i - k - 1;
 			while (e >= 0) {
 				if (crt_MbCurMax > 1) {
-					res = __isctype(buf[e], 4);
+					res = _isctype(buf[e], 4);
 				}
 				else {
 					res = ((unsigned char*) crt_CtypeTablePtr)[buf[e] * 2] & 4;
@@ -530,7 +530,7 @@ int d2_AppendPlaceholderMarkup(int id)
 			k = i + 3;
 			do {
 				if (crt_MbCurMax > 1) {
-					res = __isctype(buf[k++], 4);
+					res = _isctype(buf[k++], 4);
 				}
 				else {
 					res = ((unsigned char*) crt_CtypeTablePtr)[buf[k++] * 2] & 4;

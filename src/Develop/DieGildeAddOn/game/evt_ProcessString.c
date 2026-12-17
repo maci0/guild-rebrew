@@ -1,6 +1,6 @@
 extern char str_evt_ProcessString_Missing[29];
-int strchr_64e790(char* s, int c);
-void memcpy_64d530(void* d, void* s, unsigned int n);
+char* strchr(const char* s, int c);
+char* strncpy(char* dst, const char* src, unsigned int n);
 void evt_LogScriptError(char* s, int a, char* fmt);
 
 /* ADDRESS: GOLDTL 0x00427000 */
@@ -10,8 +10,8 @@ int evt_ProcessString(char* msg, char* src, char* dst)
 	char* semi;
 	unsigned int n;
 
-	quote = strchr_64e790(src, 0x22);
-	semi = strchr_64e790(src, 0x3b);
+	quote = strchr(src, 0x22);
+	semi = strchr(src, 0x3b);
 	if (quote != 0) {
 		if ((unsigned int) semi < (unsigned int) quote) {
 			evt_LogScriptError(msg, 0, str_evt_ProcessString_Missing);
@@ -19,7 +19,7 @@ int evt_ProcessString(char* msg, char* src, char* dst)
 		}
 	}
 	n = (quote - src);
-	memcpy_64d530(dst, src, n);
+	strncpy(dst, src, n);
 	dst[n] = 0;
 	return (int) (quote + 1);
 }

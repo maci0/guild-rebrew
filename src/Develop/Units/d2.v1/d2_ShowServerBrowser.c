@@ -53,7 +53,7 @@ int* d2_CreateRadioGroup(int);
 int vfs_Tfopen(char*, int, int);
 int d2_InitScreenControls(int, char*);
 int CloseVfsStream(int);
-int __strupr(char*);
+char* _strupr(char*);
 int sprintf(char*, const char*, ...);
 int d2_FindResourceByName(char*);
 int d2_AddElementToWindow(int, int, int, int);
@@ -77,13 +77,11 @@ void d2_SetElementEnabledVisibility(int, int);
 void d2_FreeWindowSlot(int);
 int ls_LoadSavegameHeader(void*, char*);
 void d2_AssignElementFont(int, int);
-char* _strupr(char*);
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_InitScreenControls(stream, header) ls_LoadSavegameHeader((void*) (stream), (header))
 #define d2_SetElementFont d2_AssignElementFont
-#define __strupr _strupr
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0
@@ -235,7 +233,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 						goto advance_server_row;
 					}
 					{
-						__strupr(mapName);
+						_strupr(mapName);
 						sprintf(crestName, s_6a2e38, mapName);
 						scan_offset_or_result = d2_FindResourceByName(crestName);
 						if (scan_offset_or_result == -1) {
