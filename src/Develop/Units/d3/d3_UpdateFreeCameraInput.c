@@ -136,7 +136,7 @@ int d3_UpdateFreeCameraInput(void)
 		horizontal_drag_delta = (float) ((double) mouse_delta_x / (double) (unsigned int) d3_ScreenWidth);
 		vertical_drag_delta = (float) mouse_delta_y / (float) d3_ScreenHeight;
 		horizontal_drag_scale =
-			(double) (unsigned int) d3_ScreenWidth / ((fabs((double) mouse_delta_x) + dbl_1_0_alt) * flt_30_0);
+			(fabs((double) mouse_delta_x) + dbl_1_0_alt) * flt_30_0 / (double) (unsigned int) d3_ScreenWidth;
 		horizontal_drag_scale = flt_3_0 < horizontal_drag_scale ? flt_3_0 : horizontal_drag_scale;
 		vertical_drag_scale = ((fabs((double) mouse_delta_y) + dbl_1_0_alt) * flt_30_0 / (float) d3_ScreenHeight);
 		vertical_drag_scale = flt_3_0 < vertical_drag_scale ? flt_3_0 : vertical_drag_scale;
