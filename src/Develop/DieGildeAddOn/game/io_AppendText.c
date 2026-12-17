@@ -971,7 +971,7 @@ int io_AppendText(char* format_selector, ...)
 		case '%':
 			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
 			S.text[text_index - 1] = 0x16;
-			memcpy(S.text + text_index + 4, S.text + text_index + 1, argument_or_buffer_length_or_result);
+			memcpy(S.text + text_index, S.text + text_index + 1, argument_or_buffer_length_or_result);
 			text_index += 0;
 			continue;
 		default:
