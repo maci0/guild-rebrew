@@ -708,7 +708,7 @@ done_loop:
 					);
 				}
 				if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) != ent &&
-					((D2_CONTROL_TL*) ent)->value_038) {
+					!((D2_CONTROL_TL*) ent)->value_038) {
 					if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
 						((D2_CONTROL_TL*) ent)->value_03c = 0;
 					}
