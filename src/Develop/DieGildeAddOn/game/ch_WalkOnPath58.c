@@ -90,8 +90,10 @@ void ch_WalkOnPath58(char* obj)
 		}
 		r = m_alloc(0x200, "ch_t:waypoints");
 		*(int*) (obj + 0xf4) = r;
-		if (*(int*) (obj + 0xf4) == 0) {
-			*(int*) (obj + 0xf4) = *(int*) (*(int*) (obj + 0xf4));
+		if (r == 0) {
+			/* clang-format off */
+			__asm { int 3 }
+			/* clang-format on */
 		}
 		*(int*) (obj + 0xf0) = 0x100;
 		*(int*) (obj + 0xf8) = 0;
