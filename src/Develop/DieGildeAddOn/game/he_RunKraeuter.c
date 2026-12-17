@@ -56,7 +56,6 @@ void he_RunKraeuter(char* action)
 	int rec;
 	int i;
 	int t;
-	BUILDING_RECORD* e;
 
 	win = gm_GetSeason(&gm_GameTime);
 	value = gm_GameTimeHour & 0xffff;
@@ -100,7 +99,7 @@ void he_RunKraeuter(char* action)
 					nearest = cur;
 				}
 				cur = gm_FindNextFilteredEntity();
-			} while (e);
+			} while (cur);
 			if (!nearest) {
 			nearest_failed:
 				((HE_ACTION_RECORD*) action)->action_state = -1;
