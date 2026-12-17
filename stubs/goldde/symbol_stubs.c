@@ -3965,86 +3965,12 @@ void d2_WindowScrollChangedNoop(int index)
 }
 
 /* Function stubs */
-int __stdcall D3DXMatrixReflectDispatch(int a, int b, int c)
-{
-	return 0;
-}
-
-void* __stdcall D3DXMatrixInverseDispatch(void* a, float* b, void* c)
-{
-	return (void*) 0;
-}
-
-float* __stdcall D3DXMatrixMultiplyDispatch(float* a, const float* b, const float* c)
-{
-	return (void*) 0;
-}
-
-void __stdcall D3DXMatrixOrthoOffCenterRHDispatch(float* out, float l, float r, float b, float t, float zn, float zf)
-{
-}
-
-void __stdcall D3DXMatrixRotationXDispatch(float* out, float angle)
-{
-}
-
-float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float d)
-{
-	return (void*) 0;
-}
-
-void __stdcall D3DXPlaneFromPointNormalDispatch(float* plane, float* point, float* normal)
-{
-}
-
-void* __stdcall D3DXPlaneFromPointsDispatch(void* out, void* a, void* b, void* c)
-{
-	return (void*) 0;
-}
-
-void* __stdcall D3DXPlaneNormalizeDispatch(void* out, void* in)
-{
-	return (void*) 0;
-}
-
-void* __stdcall D3DXPlaneTransformDispatch(void* a, void* b, void* c)
-{
-	return (void*) 0;
-}
-
-void __stdcall D3DXVec3ProjectDispatch(float* dst, unsigned int* src, char* a, float* b, float* c, void* ctx)
-{
-}
-
-void __stdcall D3DXVec3TransformCoordDispatch(float* dst, unsigned int* src, void* ctx)
-{
-}
-
-void __stdcall D3DXVec3TransformNormalDispatch(void* a, void* b, float* c)
-{
-}
-
 int __cdecl PrintInt(void)
 {
 	return 0;
 }
 
 int __cdecl RunScriptString(void)
-{
-	return 0;
-}
-
-int __cdecl __isctype(int a, int b)
-{
-	return 0;
-}
-
-int __cdecl __itoa(int a, char* b, int c)
-{
-	return 0;
-}
-
-int __cdecl __strupr(char* a)
 {
 	return 0;
 }
@@ -4094,35 +4020,6 @@ int __cdecl am_StartBuyObjektAP(void)
 	return 0;
 }
 
-int __cdecl amt_ClearEntityLinks(char* entity)
-{
-	return 0;
-}
-
-int __cdecl amt_CountTownHallSeats(void)
-{
-	return 0;
-}
-
-int __cdecl amt_ExecuteOfficeAssignment(char* a)
-{
-	return 0;
-}
-
-int __cdecl amt_FindEntity26(int entity_id)
-{
-	return 0;
-}
-
-int __cdecl amt_FindEntity27(int entity_id)
-{
-	return 0;
-}
-
-void __cdecl amt_UpdateEntityLinks(int a, int b)
-{
-}
-
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
 {
 }
@@ -4166,25 +4063,12 @@ int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
 	return 0;
 }
 
-void __cdecl d2_ResetDirtyRectOwner(char* p)
-{
-}
-
 int __cdecl d2_ReturnEmptyLawTargetSelection(char* s)
 {
 	return 0;
 }
 
 void __cdecl d2_RunKerkerZelleMenu(int a, void* b)
-{
-}
-
-void* __cdecl d3_CreateConfiguredEmitter(int a, const char* b, int c, float d, int e, void* f)
-{
-	return (void*) 0;
-}
-
-void __cdecl d3_DetachSceneObject(char* o)
 {
 }
 
@@ -4240,19 +4124,6 @@ void __cdecl evt_GetLoadAndRunGfxScriptFunc(void)
 int __cdecl evt_PrintStub(void)
 {
 	return 0;
-}
-
-int __cdecl fcn_005135c0(int arg1, int arg2)
-{
-	return 0;
-}
-
-void __cdecl fill_window(void* s)
-{
-}
-
-void __cdecl flush_pending(int strm)
-{
 }
 
 void __cdecl gm_ClearMissionJobs(void)
@@ -4442,11 +4313,6 @@ void __cdecl he_StartWorkerStealAction(void)
 {
 }
 
-int __cdecl longest_match(void* s, int cur_match)
-{
-	return 0;
-}
-
 void __cdecl main_FrameLoopNoop(void)
 {
 }
@@ -4460,10 +4326,6 @@ void __cdecl main_NoopCrashCallback(void)
 {
 }
 
-void __cdecl plt_TableLookup(unsigned int a, unsigned short* b)
-{
-}
-
 int __cdecl shp_CreateSpriteFromSurface(
 	int originX,
 	int originY,
@@ -4473,15 +4335,6 @@ int __cdecl shp_CreateSpriteFromSurface(
 	int mode,
 	int alpha
 )
-{
-	return 0;
-}
-
-void __stdcall thunk_FUN_005ebbac(float* out, float* in)
-{
-}
-
-int __cdecl vfs_FlushAndClose(int a)
 {
 	return 0;
 }

@@ -573,6 +573,7 @@ int d3_DefaultMipLevels = 0;
 float d3_DefaultParticleColor = 0;
 int d3_Direct3DDevice8 = 0;
 char d3_EditorModeEnabled = 0;
+char d3_FloorDetailStep = 0;
 char d3_FloorFogClampEnabled = 0;
 int d3_FloorGeometryDirty = 0;
 unsigned int d3_FloorTileTexResolution = 0;
@@ -3772,11 +3773,6 @@ void __cdecl WaitForSample(int* sample)
 {
 }
 
-int __cdecl __isctype(int a, int b)
-{
-	return 0;
-}
-
 float __cdecl ahm_CalcResearchStep(char* actor, void* recipe, int* maxDuration)
 {
 	return 0.0f;
@@ -4027,31 +4023,7 @@ float __cdecl amt_CalcOfficeFavor(void* a, void* b, int c, unsigned int d)
 	return 0.0f;
 }
 
-void __cdecl amt_ClearEntityOffices(void* entity)
-{
-}
-
-int __cdecl amt_CountTownHallSeats(void)
-{
-	return 0;
-}
-
 int __cdecl amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
-{
-	return 0;
-}
-
-int __cdecl amt_ExecuteOfficeAssignment(char* a)
-{
-	return 0;
-}
-
-int __cdecl amt_FindEntity26(int entity_id)
-{
-	return 0;
-}
-
-int __cdecl amt_FindEntity27(int entity_id)
 {
 	return 0;
 }
@@ -4070,17 +4042,9 @@ int __cdecl amt_RankAvailableOffices(void* a, int b, void* c, int* d)
 	return 0;
 }
 
-void __cdecl amt_ReleaseEntityOffices(char* a, int b)
-{
-}
-
 int __cdecl amt_UpdateAllOffices(void)
 {
 	return 0;
-}
-
-void __cdecl amt_UpdateEntityLinks(int a, int b)
-{
 }
 
 void __cdecl ch_AssignHeadIcon(unsigned short* a)
@@ -5030,11 +4994,6 @@ char __cdecl d3_ComputeObjectBoundingSphere(int a, int b, void* c, void* d)
 	return 0;
 }
 
-void* __cdecl d3_CreateConfiguredEmitter(int a, const char* b, int c, float d, int e, void* f)
-{
-	return (void*) 0;
-}
-
 void __cdecl d3_CreateEntityFlagPennant(void* a)
 {
 }
@@ -5058,7 +5017,7 @@ void __cdecl d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, fl
 {
 }
 
-int* __cdecl d3_CreateParticleSystem(int n, const char* name, int f, float a, int b, void* cb)
+void* __cdecl d3_CreateParticleSystem(int a, const char* b, int c, float d, int e, void* f)
 {
 	return (void*) 0;
 }
@@ -5078,10 +5037,6 @@ void __cdecl d3_DeinitUniverse(int a)
 }
 
 void __cdecl d3_DestroySnowEffect(int p)
-{
-}
-
-void __cdecl d3_DetachSceneObject(char* o)
 {
 }
 
@@ -5329,10 +5284,6 @@ int __cdecl d3_UpdateObjectAnimPose(char* a)
 	return 0;
 }
 
-void __cdecl d3_UpdateSceneDetailLevel(int a, int b)
-{
-}
-
 int __cdecl d3sm_CreateMap(int a, int b, int c)
 {
 	return 0;
@@ -5434,11 +5385,6 @@ void __cdecl fcn_004c2d20(void)
 
 void __cdecl fcn_004fb890(int* a)
 {
-}
-
-int __cdecl fcn_005135c0(int arg1, int arg2)
-{
-	return 0;
 }
 
 void __cdecl fcn_00521180(int a0, int a1)
@@ -6349,10 +6295,6 @@ int __cdecl nt_Recv(void)
 }
 
 void __cdecl ob_HandleBepflanzung(char* gebaeude)
-{
-}
-
-void __cdecl plt_TableLookup(unsigned int a, unsigned short* b)
 {
 }
 

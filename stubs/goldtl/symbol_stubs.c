@@ -4227,10 +4227,6 @@ float d3_ZeroVec4[4] = {0};
 
 unsigned char evt_DefaultEmitterConfig[0xa4] = {0};
 
-void __cdecl fill_window(void* s)
-{
-}
-
 const float flt_1_2 = 1.2f;
 
 float flt_677684[] = {0};
@@ -4242,10 +4238,6 @@ const float flt_inches_per_meter = 39.370079f;
 const float flt_inv_74 = 0.01351351384f;
 
 const float flt_neg_1_0 = -1.0f;
-
-void __cdecl flush_pending(int strm)
-{
-}
 
 void* g_100b0c4 = 0;
 
@@ -4293,180 +4285,15 @@ short gm_FilterOwnerSlot = 32767;
 
 int int_67769c[] = {0};
 
-int __cdecl longest_match(void* s, int cur_match)
-{
-	return 0;
-}
-
 int ls_SaveVersion = 65626;
 
 #include "Develop/Units/m_alloc/group_node.h"
 struct ALLOC_GROUP_NODE m_AllocRoot = {0};
 
-void __cdecl memcpy_64d530(void* d, void* s, unsigned int n)
-{
-}
-
 char str_6776b8[] = {0};
 
-int __cdecl strchr_64e790(char* s, int c)
-{
-	return 0;
-}
-
 /* Function stubs */
-int __stdcall D3DXMatrixReflectDispatch(int a, int b, int c)
-{
-	return 0;
-}
-
-void* __stdcall D3DXMatrixInverseDispatch(void* a, float* b, void* c)
-{
-	return (void*) 0;
-}
-
-float* __stdcall D3DXMatrixMultiplyDispatch(float* a, const float* b, const float* c)
-{
-	return (void*) 0;
-}
-
-void __stdcall D3DXMatrixOrthoOffCenterRHDispatch(float* out, float l, float r, float b, float t, float zn, float zf)
-{
-}
-
-void __stdcall D3DXMatrixRotationXDispatch(float* out, float angle)
-{
-}
-
-float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float d)
-{
-	return (void*) 0;
-}
-
-void __stdcall D3DXPlaneFromPointNormalDispatch(float* plane, float* point, float* normal)
-{
-}
-
-void* __stdcall D3DXPlaneFromPointsDispatch(void* out, void* a, void* b, void* c)
-{
-	return (void*) 0;
-}
-
-void* __stdcall D3DXPlaneNormalizeDispatch(void* out, void* in)
-{
-	return (void*) 0;
-}
-
-void* __stdcall D3DXPlaneTransformDispatch(void* a, void* b, void* c)
-{
-	return (void*) 0;
-}
-
-void __stdcall D3DXVec3ProjectDispatch(float* dst, unsigned int* src, char* a, float* b, float* c, void* ctx)
-{
-}
-
-void __stdcall D3DXVec3TransformCoordDispatch(float* dst, unsigned int* src, void* ctx)
-{
-}
-
-void __stdcall D3DXVec3TransformNormalDispatch(void* a, void* b, float* c)
-{
-}
-
-int __cdecl __isctype(int a, int b)
-{
-	return 0;
-}
-
-int __cdecl __itoa(int a, char* b, int c)
-{
-	return 0;
-}
-
-int __cdecl __strupr(char* a)
-{
-	return 0;
-}
-
-int __cdecl amt_ClearEntityLinks(char* entity)
-{
-	return 0;
-}
-
-int __cdecl amt_CountTownHallSeats(void)
-{
-	return 0;
-}
-
-int __cdecl amt_ExecuteOfficeAssignment(char* a)
-{
-	return 0;
-}
-
-int __cdecl amt_FindEntity26(int entity_id)
-{
-	return 0;
-}
-
-int __cdecl amt_FindEntity27(int entity_id)
-{
-	return 0;
-}
-
-void __cdecl amt_UpdateEntityLinks(int a, int b)
-{
-}
-
 int __cdecl d2_InitScreenControls(int a, char* b)
-{
-	return 0;
-}
-
-void* __cdecl d3_CreateConfiguredEmitter(int a, const char* b, int c, float d, int e, void* f)
-{
-	return (void*) 0;
-}
-
-void __cdecl d3_DetachSceneObject(char* o)
-{
-}
-
-void __stdcall exit(int a)
-{
-}
-
-int __cdecl fcn_005135c0(int arg1, int arg2)
-{
-	return 0;
-}
-
-void* __cdecl gfx_CreateSurface(void* a, int b)
-{
-	return (void*) 0;
-}
-
-void __cdecl he_RunFreieArbeit(char* a)
-{
-}
-
-void __cdecl he_RunGebaeudeBauen(char* a)
-{
-}
-
-void __cdecl he_StartGebaeudeBauen(char* a)
-{
-}
-
-void __cdecl plt_TableLookup(unsigned int a, unsigned short* b)
-{
-}
-
-void __stdcall thunk_FUN_005ebbac(float* out, float* in)
-{
-}
-
-int __cdecl vfs_FlushAndClose(int a)
 {
 	return 0;
 }

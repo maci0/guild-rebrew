@@ -409,27 +409,6 @@ impl = "int d2_TutorialSampleBanks[6] = {0};"
 [specials.cm_CrimeRecords]
 impl = "unsigned char cm_CrimeRecords[512 * 0x2d] = {0};"
 
-# Placeholder bodies below keep the TL comparison link resolvable; they are
-# not providers. 0x64d530 is _strncpy and the 0x64e790 call site targets
-# _strchr (library_libcmt.h). evt_ProcessString.c calls the address-suffixed
-# names, so no configured archive exports _memcpy_64d530/_strchr_64e790.
-# Retire these placeholders only with the provider fix: rename the caller to
-# _strncpy/_strchr.
-[specials.memcpy_64d530]
-impl = """
-void __cdecl memcpy_64d530(void* d, void* s, unsigned int n)
-{
-}
-"""
-
-[specials.strchr_64e790]
-impl = """
-int __cdecl strchr_64e790(char* s, int c)
-{
-	return 0;
-}
-"""
-
 # The allocator follows the link at offset 36 of this comparison record.
 [specials.m_AllocRoot]
 impl = """
