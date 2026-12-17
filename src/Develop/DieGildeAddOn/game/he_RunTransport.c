@@ -99,6 +99,7 @@ void he_RunTransport(char* action)
 	int destination_building_id;
 	char* q;
 	float condition_chance_percent;
+	float condition_chance_fraction;
 	char* r;
 	char town_index;
 	int n;
@@ -209,7 +210,8 @@ void he_RunTransport(char* action)
 			}
 		}
 		n = gm_RandomMod(0x69);
-		if ((double) n > (condition_chance_percent * 0.01) * (double) *(unsigned char*) (q + 0x12)) {
+		condition_chance_fraction = (float) (condition_chance_percent * 0.01);
+		if (n > condition_chance_fraction * *(unsigned char*) (q + 0x12)) {
 			if ((TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) action)->house].kind == 6 ||
 				 TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) action)->house].kind == 7) &&
 				(*(unsigned char*) (q + 0x20) & 1) == 0) {
