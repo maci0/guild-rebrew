@@ -25,11 +25,13 @@ extern int d2_MousePressedRectId;
 extern int d2_MouseHoveredRectId;
 extern int d2_ActiveFormId;
 void d2_NoOp(int);
+int d2_HitTestGui(short x, short y);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
 #define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
-#define MOUSE_RADIO ((D2_RADIO_GROUP*) 0xfa5aa4)
+extern D2_RADIO_GROUP g_00fa5aa4[8];
+#define MOUSE_RADIO g_00fa5aa4
 #define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) d2_Windows)[i])
 #define MOUSE_CHILDREN(w) ((w).list)
@@ -39,8 +41,10 @@ SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int v
 #define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
 #define MOUSE_SET_RADIO d2_SetElementValue
 #define MOUSE_SCROLL_CHANGED d2_NoOp
-#define MOUSE_X (*(short*) &d2_MouseX)
-#define MOUSE_Y (*(short*) &d2_MouseY)
+extern short g_f8a674;
+extern short g_f8a676;
+#define MOUSE_X g_f8a674
+#define MOUSE_Y g_f8a676
 #define MOUSE_ACTION d2_HoveredControlId
 #define MOUSE_HIT_WINDOW d2_HitWindowResult
 #define MOUSE_WINDOW_ID d2_HoveredWindow
@@ -131,6 +135,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDETL 0x00467b80 */
+/* ADDRESS: GOLD 0x004784b0 */
 void d2_ProcessMouseInput(void)
 {
 	int v4;
@@ -155,8 +160,8 @@ void d2_ProcessMouseInput(void)
 		MOUSE_WINDOW_ID = MOUSE_HIT_WINDOW;
 		MOUSE_CHILD_INDEX = -1;
 		v5 = (int*) &MOUSE_WINDOW(MOUSE_HIT_WINDOW);
-		for (v4 = 0; v4 < MOUSE_FIELD((int) v5, 0x2c, 0x2c); v4++) {
-			if (((int*) MOUSE_FIELD((int) v5, 0x28, 0x28))[v4] == MOUSE_CONTROL_ID) {
+		for (v4 = 0; v4 < MOUSE_DIMENSION((int) v5, 0x1c, 0x2c); v4++) {
+			if (((int*) MOUSE_FIELD((int) v5, 0x18, 0x28))[v4] == MOUSE_CONTROL_ID) {
 				MOUSE_CHILD_INDEX = v4;
 				break;
 			}

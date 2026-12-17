@@ -843990,36 +843990,36 @@ changed_at = "2026-12-06T17:02:34.108942+00:00"
 updated_by = "test"
 ["GOLD.0x004784b0"]
 size = 929
-updated_by = "verify"
-updated_at = "2026-12-01T15:43:10+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T18:51:31+00:00"
 file = "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c"
 name = "d2_ProcessMouseInput"
 symbol = "_d2_ProcessMouseInput"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 82.481751
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x004784b0".verification]
-source_hash = "c2c6020d12a2d7a8663b4fe34a75e95390de977120165779d783deff46bf9351"
+source_hash = "fb89bfd2a65662cfc3e706cb7870441208c96f80214588066e67f886bdff057e"
 reference_hash = "3de59e08fd336f78c6fadba9d96ce548f807a916dc73723b790c6f00d172f1ac"
 reference_size = "929"
-headers_hash = "2419548d5617096a2be8857051159e6c6a0f2f05b73cb49a8fd885b3bfede0ea"
-compiler_hash = "e4c740cb4c4673f838eb8e4e8f8ffe3e15d9905a7c07c5039f43dad0701f8e51"
+headers_hash = "9525f4375d74179d6e945ed76cb3807b96ab3b8b7d07c22fb21b8e716138aa7d"
+compiler_hash = "5cb1c4203156244ec4c5e15735c94a4d50d604b1145d1afd71a91ace8a888da0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4784b0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3e7edd2d24362874591d75f5a5a6be2c9d759930cafa1fbcdac01dc3484d54d1"
-aligned_pairs = 226
+input_hash = "9184699f93200367a7cef964bb7b78f6623df48abc029cf224df9e206c5ce264"
+aligned_pairs = 276
 target_instructions = 276
-candidate_instructions = 272
-hunks = 22
-similarity = 82.481751
-status = "SIZE_MISMATCH"
+candidate_instructions = 276
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T03:59:01+00:00"
+measured_at = "2026-12-17T18:51:55+00:00"
 
 [["GOLD.0x004784b0".binding_history]]
 action = "retire"
@@ -844086,6 +844086,12 @@ file = "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c"
 name = "d2_ProcessMouseInput"
 symbol = "_d2_ProcessMouseInput"
 kind = "FUNCTION"
+
+[["GOLD.0x004784b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T18:51:31.133922+00:00"
+updated_by = "test"
 ["GOLD.0x00513080"]
 size = 934
 updated_by = "rehome"
