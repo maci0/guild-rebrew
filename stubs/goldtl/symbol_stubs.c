@@ -508,6 +508,7 @@ char * d2_RedrawInfo1 = 0;
 char * d2_RedrawInfo2 = 0;
 int d2_RenderSurfaceWidth = 0;
 void * d2_RenderToSurface = 0;
+int d2_RleSpriteDataOffset = 0;
 int d2_RenderedFrameCounter = 0;
 char d2_ResourceBaseDir[1] = {0};
 int d2_ResourceCacheBytes = 0;
