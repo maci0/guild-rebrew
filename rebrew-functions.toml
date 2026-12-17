@@ -889805,8 +889805,8 @@ source_hash = "ef6771f79a8abe8f81ef64bdcbbf11ba78ff1c17ca9d3873a49cbc4ff3878f0a"
 evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]
-source_hash = "dc4efa3e4b2e0f099e5cbb965f82f4aeb2dba2046f3b44cb33a12509f320da76"
-evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 after failed waypoint allocation. The fleet revision retains that instruction. The surrounding C changed. The reviewed assembly block is unchanged."
+source_hash = "d184237c6d119f8904dd0fd075cc0813ca4f5d18c0b37cc936a22be5087b44e8"
+evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLD]
 source_hash = "12ca29077633c09047072961c3ff298a5abf41a14c577562b44f99d301ea54f7"
