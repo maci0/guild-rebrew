@@ -260,19 +260,17 @@ void cut_RunOfficeSessions(char* event)
 	msx_StartMusicIfAllowed(0);
 
 	s44 = 0;
-	if (*(unsigned char*) (event + 0x30) != 0) {
+	{
 		int* pa;
 		pa = (int*) (event + 0x34);
-		n = 0;
-		do {
+		for (n = 0; n < *(unsigned char*) (event + 0x30); n++) {
 			k = gm_LookupEntityRecordById(*pa);
 			if (k) {
 				blkB.sF4[s44] = k;
 				s44 += 1;
 			}
-			n += 1;
 			pa += 1;
-		} while (n < (int) *(unsigned char*) (event + 0x30));
+		}
 	}
 	k = s44;
 	i = k;

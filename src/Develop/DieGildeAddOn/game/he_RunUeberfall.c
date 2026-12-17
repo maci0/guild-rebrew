@@ -182,11 +182,11 @@ check_raid_proximity:
 		saved = *(int*) &d3_CurrentContextIndex;
 		nearby = 1;
 		door = 0;
-		prev = -1;
-		count = 0;
 		list[0] = 0;
 		list[1] = 0;
 		list[2] = 0;
+		count = 0;
+		prev = -1;
 		d3_SelectSceneContext(0, 1);
 		door = d3_FindSceneObject(0, 0x100, 0, obj + 0xac);
 		if (door != 0) {
