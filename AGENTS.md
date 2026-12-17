@@ -91,66 +91,9 @@ also in the `rebrew-workflow` skill.
   for commands that require terminal stdin or `--force`. For those commands,
   applying with `--json` requires `--force`. Preview with `--dry-run` where offered.
 
-### Inventory and Inspection
-
-| Command | Use |
-|---------|-----|
-| `rebrew source findings 0x<VA> --json` | Search address-keyed findings before repeating experiments |
-| `rebrew source units --json` | Native source-path strings and bounded direct references; conflicts and unattributed references stay explicit |
-| `rebrew todo --json` | Prioritized action items (compile errors, near misses, new functions) |
-| `rebrew data list --json` | Inventory globals in .data/.rdata/.bss |
-| `rebrew types check` | Check layouts and stale type bindings; `--compile` repeats target sizeof/offsetof assertions |
-| `rebrew orphans list` | List orphaned metadata using source and inventory evidence |
-| `rebrew source graph --format summary` | Dependency graph stats and blockers |
-| `rebrew library inspect <archive> --defines <symbol>` | Find native archive members and their code/data definitions |
-| `rebrew library vendor <manifest>...` | Verify pristine source pins plus patches; `--apply` regenerates outputs |
-| `rebrew library scan-signatures --json` | FLIRT scan for known library functions |
-| `rebrew binary extract list --json` | List uncovered function candidates |
-| `rebrew binary extract show 0x<VA> --json` | Inspect one function candidate |
-| `rebrew binary asm show 0x<VA> --size 128 --json` | Quick offline disassembly |
-
-### Comparison and Verification
-
-| Command | Use |
-|---------|-----|
-| `rebrew test <file> --json` | Compile and byte-compare against target |
-| `rebrew test --all --json` | Every reversed .c file in the selected target |
-| `rebrew diff <file> --json` | Structured byte diff vs target |
-| `rebrew match run <file> --json` | Run GA matching engine on one function |
-| `rebrew match batch --json` | Batch GA on all STUB functions |
-| `rebrew match batch --near-miss --threshold 5` | Batch GA on NEAR_MATCHING functions with small deltas (Δ ≤ threshold) |
-| `rebrew verify --json` | Eligible function bindings in the selected target, reusing cached results unless `--no-cache` |
-| `rebrew lint --json` | Validate source bindings and the stores: invalid source tags (E024), stale addresses (W028), redundant cflags (W029), function/data store shapes the writers reject (W031), data rows whose size disagrees with the owning definition (W037) or overlaps another row (W038) |
-| `rebrew verify --data --built build/Europa1400Gold_TL.exe` | Byte-compare built data sections per symbol |
-| `rebrew verify --whole-binary --built build/Europa1400Gold_TL.exe` | Sections/exports/imports/rsrc/headers + layout freshness |
-| `rebrew verify --text --raw-link --built <raw-link-path>` | Check .text placement and record linked EXACT from the unmodified linker output |
-| `rebrew binary relocs --json` | Compare reference/raw-link relocation sites, symbols and targets |
-| `rebrew build check-data-placement --json` | Compare linked data symbol addresses against managed rows |
-| `rebrew build check-text-placement --json` | Compare linked function placement against reference identities |
-| `rebrew build round-trip --dry-run --json` | Resolve object operands and compare complete compiled bodies in a PE or ELF reference copy |
-
-### Source and Metadata Changes
-
-| Command | Use |
-|---------|-----|
-| `rebrew skeleton 0x<VA>` | Generate C skeleton from address |
-| `rebrew source rename <old> <new>` | Rename a function, global (`--data`), type (`--type`) or member (`--field`) everywhere; `MODULE.0xVA` picks one identity, `--shared-definition` acknowledges only rows for the selected definition; `--all-modules` also selects independent definitions |
-| `rebrew data move 0xOLD 0xNEW` | Re-address a data row; drops its verdict, keeps verification history |
-| `rebrew types bind ID FILE C_NAME --size N --native-size N --evidence TEXT` | Register or refresh a stable type ID and target layout in managed `rebrew-types.toml` |
-| `rebrew types apply FILE --param 0 --type TYPE --dry-run` | Preview a change to the first parameter's type |
-| `rebrew orphans prune` | Remove orphaned metadata through the locked writer. Unless `--include-matched` is set, preserve `EXACT`, `RELOC`, `PROVEN`, and data `VERIFIED` verdicts. Preview with `--dry-run`. |
-| `rebrew source symbolize <file> --dry-run` | Preview replacing raw data-address casts with verified named globals |
-| `rebrew binary extract batch <count>` | Write selected function artifacts |
-
-### Coverage and Interchange
-
-| Command | Use |
-|---------|-----|
-| `rebrew coverage catalog --json` | Catalog summary (no artifact of its own) |
-| `rebrew coverage export --output snapshots/ --json` | Export optional portable snapshots for offline viewing |
-| `rebrew status --json` | Separate file agreement, accounted .text, and stored data verification; counts and bytes reconcile |
-| `rebrew sync push --state-dir <dir>` | Export names, types, and metadata fields to the BinSync state dir |
-| `rebrew sync summary --state-dir <dir> --json` | Preview what would be synced |
+For command examples, see the [CLI reference](https://github.com/maci0/rebrew/blob/main/docs/CLI.md#command-reference)
+and [inspection and linkage commands](.agents/skills/rebrew-workflow/references/advanced-commands.md).
+Use the installed version's help for exact flags.
 
 ## Source Addresses and Metadata
 
