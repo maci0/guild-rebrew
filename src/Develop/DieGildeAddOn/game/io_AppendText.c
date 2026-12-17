@@ -705,11 +705,11 @@ int io_AppendText(char* format_selector, ...)
 			inflection_mode = 3;
 			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
 			memmove(
-				S.text + directive_position_or_group + 2,
+				S.text + directive_position_or_group,
 				S.text + text_index + 1,
 				argument_or_buffer_length_or_result
 			);
-			text_index = directive_position_or_group;
+			text_index = directive_position_or_group - 1;
 			continue;
 		case 'B':
 			directive_position_or_group = text_index - (digit != -1 ? 2 : 1);
@@ -720,11 +720,11 @@ int io_AppendText(char* format_selector, ...)
 			inflection_mode = 4;
 			argument_or_buffer_length_or_result = (int) strlen(S.text) - text_index;
 			memmove(
-				S.text + directive_position_or_group + 2,
+				S.text + directive_position_or_group,
 				S.text + text_index + 1,
 				argument_or_buffer_length_or_result
 			);
-			text_index = directive_position_or_group;
+			text_index = directive_position_or_group - 1;
 			continue;
 		case 'e':
 			inflection_mode = 5;
