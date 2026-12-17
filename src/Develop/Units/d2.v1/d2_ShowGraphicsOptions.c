@@ -329,6 +329,17 @@ void d2_ShowGraphicsOptions(void)
 				else if (clicked_control_id == cancel_button_id) {
 					*(unsigned int*) GFX_OPTIONS_CLOSE_STATE = 1;
 				}
+#if !defined(REBREW_GOLD)
+				else if (clicked_control_id == button_ids[2]) {
+					d2_SetFormVisibility(dialog_id, 0);
+					d2_RunAdvancedGfxOptionsDialog();
+					d2_SetFormVisibility(dialog_id, 1);
+					d2_SetSlotVisibility(terrain_detail_control, 0);
+					if (*(unsigned char*) GFX_OPTIONS_RESOLUTION_LOCK) {
+						d2_SetSlotVisibility(resolution_control, 0);
+					}
+				}
+#endif
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowGraphicsOptions, frame_flags_or_resolution));
 		if (apply_settings) {
