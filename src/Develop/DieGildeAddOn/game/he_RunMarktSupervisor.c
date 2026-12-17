@@ -386,7 +386,7 @@ void he_RunMarktSupervisor(char* action)
 				ub.n = gm_eval_SlotVoll(ent, ((MarktSlot*) scratch)->id, uf);
 				uf = ub.n;
 				ub.n = gm_GetMsgField(ent, q);
-				if (ub.n > ((MarktSlot*) scratch)->f20 * dbl_0_5) {
+				if (ub.n < ((MarktSlot*) scratch)->f20 * dbl_0_5) {
 					cm_SendSellObjekt(
 						((OBJECT_INSTANCE*) ent)->entity_id.s32,
 						-1,
@@ -397,8 +397,8 @@ void he_RunMarktSupervisor(char* action)
 					);
 					((MarktSlot*) scratch)->f24 = g * dbl_0_5 + ((MarktSlot*) scratch)->f24;
 					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f20 * dbl_3_0 < ((MarktSlot*) scratch)->f24
-													  ? ((MarktSlot*) scratch)->f24
-													  : ((MarktSlot*) scratch)->f20 * dbl_3_0;
+													  ? ((MarktSlot*) scratch)->f20 * dbl_3_0
+													  : ((MarktSlot*) scratch)->f24;
 				}
 				else {
 					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 - g * 0.1;
