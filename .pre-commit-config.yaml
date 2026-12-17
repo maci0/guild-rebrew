@@ -18,6 +18,8 @@ repos:
         # C++-mangled names) read the same .clang-format as every .c;
         # types: [c] never selected it.
         types_or: [c, c++]
+        # Vendored library sources under references/ stay as upstream shipped them.
+        exclude: '^references/'
 
     -   id: clang-tidy
         name: clang-tidy
@@ -28,7 +30,14 @@ repos:
         # TU was invisible to types: [c], so its enabled checks never ran.
         types_or: [c, c++]
         # Headers need their translation unit's declarations and flags.
-        exclude: '\.h$'
+        # The listed sources have no compile_commands.json entry (unbuilt, or
+        # compiled by a custom server step), so clang-tidy has no flags for them.
+        exclude: |
+          (?x)(\.h$|^references/
+          |^src/crt_region/(data_globals|data_restore|rdata_restore)\.c$
+          |^src/Develop/DieGildeAddOn/game/io_PollInputSnapshots\.c$
+          |^src/Develop/Units/d2\.v1/d2_AddSlotDirtyRect\.c$
+          |^src/Develop/Units/vfs/unz_(GetCurrentFilePosition|ReadCurrentFileMetadata)\.c$)
 
     # Shell scripts: gate.sh (bash) and the pre-push hook (POSIX sh) only;
     # each file carries its dialect so hook, `make lint` and gate agree

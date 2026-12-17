@@ -23,14 +23,16 @@ void d2_AddSlotDirtyRect(int x, int y, int w, int h)
 	if (x & 1) {
 		x--;
 		ww = (w + 2) & ~1;
-	} else {
+	}
+	else {
 		ww = w;
 	}
 	bottom = y + h;
 	right = x + ww;
 	if (bottom > *(int*) 0x5fed60) {
 		hh = *(int*) 0x5fed60 - y;
-	} else {
+	}
+	else {
 		hh = h;
 	}
 	if (right > d2_ClipRight) {
