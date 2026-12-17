@@ -751,18 +751,19 @@ l_sel:
 				break;
 			}
 		}
+		j = he_StartHandlungSearch(
+			3,
+			0,
+			0xf,
+			2,
+			(*(unsigned short*) ((int) &gm_LocalPlayerSlot)),
+			3,
+			*(int*) (f.v20 + 2)
+		);
 		if (i >= 16) {
 			goto l_fill_next;
 		}
-		if (he_StartHandlungSearch(
-				3,
-				0,
-				0xf,
-				2,
-				(*(unsigned short*) ((int) &gm_LocalPlayerSlot)),
-				3,
-				*(int*) (f.v20 + 2)
-			) != 0) {
+		if (j != 0) {
 			goto l_fill_next;
 		}
 		j = i * ((int) (*(short*) (*(int*) ADDR_772500 + 0x1ee7a)) + 0x16);
@@ -998,7 +999,8 @@ l_sel:
 				}
 				for (i = 0; i < f.inventory_slot_count; i++) {
 					if (*(int*) ((char*) e + 0xd8 + i * 4) == -1) {
-						f.v30 = gm_GetStorageSlotCapacity(
+						int cap;
+						cap = gm_GetStorageSlotCapacity(
 							*(int*) (f.inventory_stats_body + 0xb0),
 							(*(unsigned short*) (f.inventory_stats_body + 0x44 + f.v24 * 2))
 						);
@@ -1011,7 +1013,7 @@ l_sel:
 							f.v1c - 5,
 							0x2f,
 							0,
-							f.v30,
+							cap,
 							0x6a,
 							0x2d,
 							*(int*) ((int) &d2_CurrentWindowId)
